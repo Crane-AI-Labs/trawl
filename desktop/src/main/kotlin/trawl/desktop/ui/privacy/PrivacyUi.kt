@@ -186,7 +186,10 @@ fun EnableLockDialog(c: PrivacyController, onDone: (Boolean) -> Unit) {
   var useOs by remember { mutableStateOf(true) }
   var error by remember { mutableStateOf<String?>(null) }
   var busy by remember { mutableStateOf(false) }
-  val scope = androidx.compose.runtime.rememberCoroutineScope()
+  val scope = trawl.desktop.rememberSafeCoroutineScope("privacy-enable-lock") {
+    busy = false
+    error = trawl.desktop.UserErrorMapper.toUserMessage(it, "clean_error_failed")
+  }
 
   fun go() {
     if (busy) return
@@ -200,10 +203,13 @@ fun EnableLockDialog(c: PrivacyController, onDone: (Boolean) -> Unit) {
           val enableOs = useOs && prompt != null
           one = ""; two = ""; busy = true
           scope.launch {
-            val res = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-              c.enableLock(chars, useOsPrompt = enableOs)
+            val res = try {
+              kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                c.enableLock(chars, useOsPrompt = enableOs)
+              }
+            } finally {
+              busy = false
             }
-            busy = false
             when (res) {
               PrivacyController.ChangeResult.OK -> onDone(true)
               PrivacyController.ChangeResult.NEEDS_PROOF -> error = t("privacy_need_proof")

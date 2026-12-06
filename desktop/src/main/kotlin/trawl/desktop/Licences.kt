@@ -163,6 +163,10 @@ object Licences {
       "Opens WebP, Photoshop, TGA, PNM, PCX and icon pictures. Its licence text is below.", "github.com/haraldk/TwelveMonkeys", "com.twelvemonkeys.imageio:imageio-webp",
     ) { it.group == "com.twelvemonkeys.imageio" || it.group == "com.twelvemonkeys.common" },
     Family(
+      "Zstd-JNI, by Luben Karavelov",
+      "Lossless Zstandard text compression and on-device dictionary training for the search index.", "github.com/luben/zstd-jni", "com.github.luben:zstd-jni",
+    ) { it.group == "com.github.luben" },
+    Family(
       "Small support libraries", "Helpers the libraries above need: annotations, Gson, JSpecify and the JetBrains Runtime API.", "",
       null,
     ) { it.key in SUPPORT || starts(it, "org.jspecify", "com.google.errorprone", "com.google.code.gson", "org.jetbrains.runtime") },

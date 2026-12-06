@@ -32,23 +32,27 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.craneai.findr.core.FileKind
+import com.craneai.findr.core.KindFilter
 import com.craneai.findr.core.MatchReason
 import com.craneai.findr.ui.common.formatDuration
 import com.craneai.findr.ui.common.highlightedSnippet
 import com.craneai.findr.ui.theme.LocalSunlight
 import java.io.File
-import java.util.concurrent.Executors
-import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
+import trawl.desktop.AppController
+import trawl.desktop.Clip
 import trawl.desktop.FrameThumbs
+import trawl.desktop.InlineQueryFilters
 import trawl.desktop.ResultRow
 import trawl.desktop.Thumbnails
+import trawl.desktop.apps.AppCatalog
+import trawl.desktop.apps.AppEntry
+import trawl.desktop.apps.AppIconCache
 import trawl.desktop.t
-
-/** Two threads decode thumbnails, so a screen of pictures never starves the index worker or the window. */
-private val thumbPool = Executors.newFixedThreadPool(2) { r -> Thread(r, "trawl-thumb").apply { isDaemon = true } }.asCoroutineDispatcher()
 
 /** A picture being decoded ([done] false), decoded, or not readable by this computer ([done] with a null [bitmap]: HEIC, WebP, a damaged file). */
 class ThumbState(val done: Boolean, val bitmap: ImageBitmap?)
@@ -56,17 +60,14 @@ class ThumbState(val done: Boolean, val bitmap: ImageBitmap?)
 @Composable
 fun rememberThumb(file: File, side: Int, modifiedMillis: Long? = null): ThumbState {
   // Strictly keyed mutableStateOf (never produceState!) guarantees switching files NEVER freezes a cached image or bleeds
-  // the previous file's bitmap while the new file decodes.
+  // the previous file's bitmap while the new file decodes. Uses the LIFO cancellable ThumbDecodeQueue.
   val path = file.absolutePath
   var state by remember(path, side, modifiedMillis) {
     mutableStateOf(Thumbnails.peek(file, side, modifiedMillis)?.let { ThumbState(true, it) } ?: ThumbState(false, null))
   }
   LaunchedEffect(path, side, modifiedMillis) {
     if (state.done) return@LaunchedEffect
-    val bmp = withContext(thumbPool) {
-      currentCoroutineContext().ensureActive()
-      Thumbnails.load(file, side, modifiedMillis)
-    }
+    val bmp = Thumbnails.loadSuspend(file, side, modifiedMillis)
     currentCoroutineContext().ensureActive()
     state = ThumbState(true, bmp)
   }
@@ -267,5 +268,127 @@ object PathText {
       path.startsWith("$h/") || path.startsWith("$h\\") -> "~" + path.substring(h.length)
       else -> path
     }
+  }
+}
+
+/** Crisp async native desktop application icon tile (macOS NSWorkspace / Windows FileSystemView / Linux icon themes). */
+@Composable
+fun AppIconTile(app: AppEntry, size: androidx.compose.ui.unit.Dp = Sun.Thumb, modifier: Modifier = Modifier) {
+  val tk = LocalSunlight.current
+  var bmp by remember(app.path) { mutableStateOf(AppIconCache.peek(app)) }
+  LaunchedEffect(app.path) {
+    if (bmp != null) return@LaunchedEffect
+    val loaded = AppIconCache.loadSuspend(app, sizePx = 128)
+    currentCoroutineContext().ensureActive()
+    bmp = loaded
+  }
+  val b = bmp
+  if (b != null) {
+    Box(modifier.size(size).clip(KIND_TILE_SHAPE), contentAlignment = Alignment.Center) {
+      Image(b, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+    }
+  } else {
+    Box(
+      modifier.size(size).clip(KIND_TILE_SHAPE).background(tk.paper2).border(Sun.Hairline, tk.line2, KIND_TILE_SHAPE),
+      contentAlignment = Alignment.Center,
+    ) {
+      Icon(Icons.Apps, contentDescription = null, tint = tk.ink2, modifier = Modifier.size(size * 0.48f))
+    }
+  }
+}
+
+/**
+ * Pure Main Desktop Window app-matching rules & off-UI-thread OS action dispatchers.
+ *
+ * - Empty query on `All` (Recent view): strictly files-only (never floods Recents with installed apps).
+ * - `Apps` chip active OR inline `type:app` / `type:apps`: returns all matching installed apps (full A–Z list when blank).
+ * - Active search on `All` (no date, Find Similar, subtype, or inline file filter): surfaces up to [MIXED_LIMIT] strong prefix app matches.
+ */
+object MainApps {
+  const val MIXED_LIMIT = 3
+  const val APPS_ONLY_LIMIT = 500
+  const val SEMANTIC_APPS_ONLY_LIMIT = 8
+
+  @Volatile internal var launchHandler: (AppEntry) -> Boolean = AppCatalog::launch
+  @Volatile internal var revealHandler: (AppEntry) -> Boolean = AppCatalog::reveal
+  @Volatile internal var copyPathHandler: (AppEntry) -> Boolean = { Clip.copyText(it.path) }
+
+  fun match(
+    catalog: AppCatalog,
+    rawQuery: String,
+    filter: KindFilter,
+    appsOnlyChip: Boolean,
+    hasDate: Boolean,
+    hasSimilar: Boolean,
+    hasSubType: Boolean,
+  ): List<AppEntry> {
+    if (hasSimilar) return emptyList()
+    val parsed = InlineQueryFilters.parse(rawQuery)
+    if (appsOnlyChip || parsed.appsOnly) {
+      return catalog.search(parsed.remainingQuery, limit = APPS_ONLY_LIMIT, includeAllOnBlank = true, minScore = 1)
+        .map { it.app }
+    }
+    if (filter != KindFilter.ALL || hasDate || hasSubType || parsed.hasInlineFilter) return emptyList()
+    val q = rawQuery.trim()
+    if (q.isEmpty()) return emptyList()
+    return catalog.searchMixed(q, limit = MIXED_LIMIT).map { it.app }
+  }
+
+  /**
+   * Stage-2 semantic app matching blended cleanly after Stage-1 lexical [match] hits without displacing exact/prefix
+   * app matches. Returns additional deduped [AppEntry]s (or empty when semantic index is not ready or query is filtered).
+   */
+  fun matchSemantic(
+    semanticIndex: trawl.desktop.apps.SemanticAppIndex,
+    queryVec: FloatArray?,
+    rawQuery: String,
+    filter: KindFilter,
+    appsOnlyChip: Boolean,
+    hasDate: Boolean,
+    hasSimilar: Boolean,
+    hasSubType: Boolean,
+    existing: List<AppEntry>,
+  ): List<AppEntry> {
+    if (hasSimilar || queryVec == null || !semanticIndex.ready) return emptyList()
+    val parsed = InlineQueryFilters.parse(rawQuery)
+    val appsOnly = appsOnlyChip || parsed.appsOnly
+    if (!appsOnly && (filter != KindFilter.ALL || hasDate || hasSubType || parsed.hasInlineFilter)) return emptyList()
+    val q = (if (appsOnly) parsed.remainingQuery else rawQuery).trim()
+    if (q.length < trawl.desktop.apps.SemanticAppIndex.MIN_QUERY_CHARS) return emptyList()
+    val limit = if (appsOnly) SEMANTIC_APPS_ONLY_LIMIT else (MIXED_LIMIT - existing.size).coerceAtLeast(0)
+    if (limit <= 0) return emptyList()
+    val excludeIds = existing.mapTo(HashSet()) { it.syntheticId }
+    return semanticIndex.searchSemantic(
+      queryVec = queryVec,
+      queryText = q,
+      limit = limit,
+      mixedMode = !appsOnly,
+      excludeIds = excludeIds,
+    ).map { it.app }
+  }
+
+  /** Strips inline `type:app` / `type:apps` / `kind:app` / `is:app` tokens when switching to a file filter chip. */
+  fun stripAppsToken(rawQuery: String): String {
+    val parsed = InlineQueryFilters.parse(rawQuery)
+    return if (parsed.appsOnly) parsed.remainingQuery else rawQuery
+  }
+
+  fun launch(scope: CoroutineScope, c: AppController, app: AppEntry) {
+    c.previewPlayer.stop()
+    scope.launch(Dispatchers.IO) {
+      if (!launchHandler(app)) c.say(t("open_failed", app.name))
+    }
+  }
+
+  fun reveal(scope: CoroutineScope, c: AppController, app: AppEntry) {
+    scope.launch(Dispatchers.IO) {
+      if (!revealHandler(app)) c.say(t("show_failed", app.name))
+    }
+  }
+
+  fun copyPath(c: AppController, app: AppEntry): Boolean {
+    val ok = copyPathHandler(app)
+    c.say(if (ok) t("path_copied") else t("path_copy_failed"), good = ok)
+    return ok
   }
 }

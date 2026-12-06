@@ -134,6 +134,12 @@ interface SearchEngine {
    */
   suspend fun folderCounts(): Map<String, Int> = emptyMap()
 
+  /**
+   * Live count of indexed files visible in each [KindFilter] bucket (respecting sensitive-file visibility),
+   * for the Rising 2x3 Bento filter sheet. Empty before the index has opened or on stub engines.
+   */
+  suspend fun kindCounts(): Map<KindFilter, Int> = emptyMap()
+
   fun startIndexing()
   fun pauseIndexing()
   fun resumeIndexing()

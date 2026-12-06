@@ -1,6 +1,8 @@
 package com.craneai.findr.ui.common
 
+import java.text.DateFormat
 import java.text.NumberFormat
+import java.util.Date
 import java.util.Locale
 import kotlin.math.max
 import kotlin.math.roundToLong
@@ -34,6 +36,10 @@ fun formatBytes(bytes: Long): String {
 }
 
 fun formatCount(n: Int): String = NumberFormat.getIntegerInstance().format(n)
+
+/** Medium localized calendar date (e.g. "Dec 4, 2026"), or empty when [ms] is non-positive. */
+fun formatShortDate(ms: Long): String =
+  if (ms <= 0L) "" else DateFormat.getDateInstance(DateFormat.MEDIUM, Locale.getDefault()).format(Date(ms))
 
 /** What the ETA says, as parts the UI turns into words in the right language. */
 sealed interface Eta {

@@ -1,5 +1,10 @@
 package com.craneai.findr.quick
 
+import com.craneai.findr.apps.AppBlendPolicy
+import com.craneai.findr.apps.AppSearchEntry
+import com.craneai.findr.apps.AppSearchService
+import com.craneai.findr.apps.QuickDisplayItem
+import com.craneai.findr.apps.SemanticAppIndex
 import com.craneai.findr.core.FindrLog as Log
 import com.craneai.findr.core.FindrLog.redact
 import androidx.lifecycle.ViewModel
@@ -9,23 +14,32 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.craneai.findr.core.IndexedFile
 import com.craneai.findr.core.KindFilter
+import com.craneai.findr.core.MatchReason
 import com.craneai.findr.core.SearchEngine
 import com.craneai.findr.core.SearchHit
+import com.craneai.findr.engine.FindrEngine
 import com.craneai.findr.ui.search.prioritizeSearchResults
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 data class QuickUiState(
   val query: String = "",
+  val filter: KindFilter = KindFilter.ALL,
   val hits: List<SearchHit> = emptyList(),
+  /** Blended launchable apps + ranked files in exact display order. */
+  val displayItems: List<QuickDisplayItem> = emptyList(),
   /** Meaning matches are still coming (the words-only answer is on screen). */
   val searching: Boolean = false,
   val nothingFound: Boolean = false,
@@ -41,18 +55,30 @@ data class QuickUiState(
   val showsSensitive: Boolean = false,
   /** Sensitive results are on screen because the person unlocked them for now (not because the setting is on). */
   val revealedForNow: Boolean = false,
-)
+) {
+  /** Unified list of items to render; falls back cleanly to [hits] when a preview/test populates only [hits]. */
+  val resolvedItems: List<QuickDisplayItem>
+    get() = if (displayItems.isNotEmpty()) displayItems else hits.map { QuickDisplayItem.File(it) }
+}
 
 /**
  * The panel's search. It adds no search logic: it feeds `SearchEngine.searchProgressive` and shows each step, exactly as the
  * main screen does, with a shorter pause before searching because the person is waiting on one answer, not browsing.
+ * Also supports Concept 2B kind filtering (pre-selected from widget chips or tapped inline).
  */
-class QuickSearchViewModel(private val engine: SearchEngine) : ViewModel() {
+class QuickSearchViewModel(
+  private val engine: SearchEngine,
+  initialFilter: KindFilter = KindFilter.ALL,
+  initialBlocked: Boolean = false,
+  private val appSearch: AppSearchService = (engine as? FindrEngine)?.appSearch ?: AppSearchService.NONE,
+  private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
+) : ViewModel() {
   private val query = MutableStateFlow("")
+  private val filter = MutableStateFlow(initialFilter)
   /** Bumped to run the same query again (sensitive results shown or hidden, a file marked). */
   private val rerun = MutableStateFlow(0)
-  @Volatile private var blocked = false
-  private val _state = MutableStateFlow(QuickUiState())
+  @Volatile private var blocked = initialBlocked
+  private val _state = MutableStateFlow(QuickUiState(filter = initialFilter))
   val state: StateFlow<QuickUiState> = _state
 
   // FindrPerf: keystroke to words on screen, then to meaning on screen (`adb logcat -s FindrPerf`). Same shape as the main screen's.
@@ -64,9 +90,9 @@ class QuickSearchViewModel(private val engine: SearchEngine) : ViewModel() {
     viewModelScope.launch {
       // Type-to-filter: no wait before the words answer (one FTS query, tens of ms); only the meaning step waits DEBOUNCE_MS
       // for a pause in typing (ProgressiveSearch), so the next keystroke cancels it before any embed starts.
-      combine(query, rerun) { q, _ -> q }.collectLatest { q ->
+      combine(query, filter, rerun) { q, f, _ -> q to f }.collectLatest { (q, activeFilter) ->
         try {
-          load(q.trim())
+          load(q.trim(), activeFilter)
         } catch (e: CancellationException) {
           throw e
         } catch (_: Exception) {
@@ -82,6 +108,14 @@ class QuickSearchViewModel(private val engine: SearchEngine) : ViewModel() {
       combine(engine.sensitiveRevealed, engine.settings.map { it.showSensitive }.distinctUntilChanged()) { a, b -> a to b }
         .distinctUntilChanged().collect { rerun.update { n -> n + 1 } }
     }
+    // Refresh an active query automatically when semantic app vectors finish warming up or syncing.
+    viewModelScope.launch {
+      appSearch.readyGeneration.drop(1).collect {
+        if (!blocked && query.value.isNotBlank() && filter.value == KindFilter.ALL) {
+          rerun.update { n -> n + 1 }
+        }
+      }
+    }
   }
 
   /**
@@ -93,7 +127,9 @@ class QuickSearchViewModel(private val engine: SearchEngine) : ViewModel() {
     blocked = value
     if (value) {
       query.value = ""
-      _state.value = QuickUiState()
+      _state.value = QuickUiState(filter = filter.value)
+    } else {
+      rerun.update { it + 1 }
     }
   }
 
@@ -103,6 +139,19 @@ class QuickSearchViewModel(private val engine: SearchEngine) : ViewModel() {
       engine.setSensitive(file, sensitive)
       rerun.update { it + 1 }
     }
+  }
+
+  fun setFilter(kind: KindFilter) {
+    if (blocked || kind == filter.value) return
+    _state.update { it.copy(filter = kind, searching = it.query.isNotBlank()) }
+    filter.value = kind
+  }
+
+  fun resetForReopen(initialFilter: KindFilter) {
+    query.value = ""
+    filter.value = initialFilter
+    _state.value = QuickUiState(filter = initialFilter)
+    rerun.update { it + 1 }
   }
 
   fun setQuery(text: String) {
@@ -128,22 +177,105 @@ class QuickSearchViewModel(private val engine: SearchEngine) : ViewModel() {
     Log.i(PERF, mark.replace("@draw", "${(System.nanoTime() - typedAtNs) / 1_000_000}"))
   }
 
-  private suspend fun load(q: String) {
-    if (q.isEmpty() || blocked) {
-      _state.update { it.copy(hits = emptyList(), searching = false, nothingFound = false, indexIncomplete = false, resultsQuery = "", hiddenCount = 0, showsSensitive = false) }
+  private suspend fun load(q: String, activeFilter: KindFilter) {
+    if (blocked) {
+      _state.update {
+        it.copy(
+          hits = emptyList(),
+          displayItems = emptyList(),
+          searching = false,
+          nothingFound = false,
+          indexIncomplete = false,
+          resultsQuery = "",
+          hiddenCount = 0,
+          showsSensitive = false,
+        )
+      }
       return
     }
-    engine.searchProgressive(q, KindFilter.ALL, LIMIT, meaningDelayMs = DEBOUNCE_MS).collect { results ->
+    if (q.isEmpty()) {
+      // When the user tapped a specific 1-tap kind chip (e.g. Photos, Docs, Voice), surface recent files of that kind immediately.
+      if (activeFilter != KindFilter.ALL) {
+        val recents = engine.recent(activeFilter, RECENT_KIND_LIMIT).map { file ->
+          SearchHit(file = file, score = 1.0, reason = MatchReason.WORDS)
+        }
+        if (blocked) return
+        _state.update {
+          it.copy(
+            filter = activeFilter,
+            hits = recents,
+            displayItems = recents.map { h -> QuickDisplayItem.File(h) },
+            searching = false,
+            nothingFound = false,
+            indexIncomplete = false,
+            resultsQuery = "",
+            notSetUp = recents.isEmpty() && engine.status.value.filesSearchable == 0,
+            hiddenCount = 0,
+            showsSensitive = recents.any { h -> h.file.sensitive },
+            revealedForNow = engine.sensitiveRevealed.value && !engine.settings.value.showSensitive,
+          )
+        }
+      } else {
+        _state.update {
+          it.copy(
+            filter = activeFilter,
+            hits = emptyList(),
+            displayItems = emptyList(),
+            searching = false,
+            nothingFound = false,
+            indexIncomplete = false,
+            resultsQuery = "",
+            notSetUp = false,
+            hiddenCount = 0,
+            showsSensitive = false,
+          )
+        }
+      }
+      return
+    }
+    // Stage-1 (< 1 ms) lexical app matches (run off-main so a cold PackageManager scan never touches the UI thread).
+    val lexicalApps: List<AppSearchEntry> = if (activeFilter == KindFilter.ALL && appSearch !== AppSearchService.NONE) {
+      withContext(ioDispatcher) { appSearch.searchLexicalMixed(q, AppSearchService.MIXED_APP_LIMIT) }
+    } else {
+      emptyList()
+    }
+    if (blocked) return
+    val lexicalPackages = lexicalApps.mapTo(HashSet()) { it.packageName }
+
+    engine.searchProgressive(q, activeFilter, LIMIT, meaningDelayMs = DEBOUNCE_MS).collect { results ->
       if (blocked) return@collect
-      val nothing = results.complete && results.hits.isEmpty()
+      val ordered = prioritizeSearchResults(results.hits, results.strongCount, query = q, filter = activeFilter)
+      // Stage-2 semantic app hits (zero extra JNI when file search cached the query vector; Go safe).
+      val semanticApps: List<AppSearchEntry> = if (
+        activeFilter == KindFilter.ALL &&
+        appSearch !== AppSearchService.NONE &&
+        results.complete &&
+        lexicalApps.size < AppSearchService.MIXED_APP_LIMIT &&
+        q.length >= SemanticAppIndex.MIN_QUERY_CHARS &&
+        appSearch.semanticReady
+      ) {
+        withContext(ioDispatcher) {
+          appSearch.searchSemanticMixed(
+            query = q,
+            limit = AppSearchService.MIXED_APP_LIMIT - lexicalApps.size,
+            excludePackageNames = lexicalPackages,
+          )
+        }
+      } else {
+        emptyList()
+      }
+      if (blocked) return@collect
+      val blended = AppBlendPolicy.blendQuickItems(lexicalApps, semanticApps, ordered, q)
+      val nothing = results.complete && blended.isEmpty()
       // A half-typed word that matches nothing keeps the last list for a moment instead of flashing "nothing found" between
       // keystrokes; the next keystroke cancels this wait.
       if (nothing) delay(DEBOUNCE_MS)
-      val ordered = prioritizeSearchResults(results.hits, results.strongCount, query = q, filter = KindFilter.ALL)
       mark(ordered.map { it.file.id }, results.complete, q)
       _state.update {
         it.copy(
+          filter = activeFilter,
           hits = ordered,
+          displayItems = blended,
           searching = !results.complete,
           nothingFound = nothing,
           indexIncomplete = results.indexIncomplete,
@@ -175,10 +307,15 @@ class QuickSearchViewModel(private val engine: SearchEngine) : ViewModel() {
 
     /** Quick search uses a virtualized LazyColumn, so scroll all matching results instead of truncating at 30. */
     const val LIMIT = 500
+    const val RECENT_KIND_LIMIT = 12
     private const val PERF = "FindrPerf"
 
-    fun factory(engine: SearchEngine): ViewModelProvider.Factory = viewModelFactory {
-      initializer { QuickSearchViewModel(engine) }
+    fun factory(
+      engine: SearchEngine,
+      initialFilter: KindFilter = KindFilter.ALL,
+      initialBlocked: Boolean = false,
+    ): ViewModelProvider.Factory = viewModelFactory {
+      initializer { QuickSearchViewModel(engine, initialFilter, initialBlocked) }
     }
   }
 }

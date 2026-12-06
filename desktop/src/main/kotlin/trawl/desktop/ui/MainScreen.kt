@@ -34,6 +34,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
 import trawl.desktop.ui.search.*
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -43,7 +44,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
@@ -74,13 +78,23 @@ import com.craneai.findr.ui.theme.LocalSunlight
 import trawl.desktop.AppController
 import trawl.desktop.Hold
 import trawl.desktop.IndexUi
+import trawl.desktop.InlineQueryFilters
 import trawl.desktop.LargeFolderAlert
 import trawl.desktop.Phase
 import trawl.desktop.ResultRow
 import trawl.desktop.ResultsUi
 import trawl.desktop.Screen
+import trawl.desktop.apps.AppCatalog
+import trawl.desktop.apps.AppEntry
 import trawl.desktop.t
 import trawl.desktop.tn
+
+/** Stacked-layers icon for the `All` filter chip so `Apps` owns the 3x3 launchpad grid icon cleanly. */
+private val AllFilesIcon by lazy {
+  ImageVector.Builder("layers", 24.dp, 24.dp, 24f, 24f)
+    .addPath(addPathNodes("M11.99 18.54l-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27-7.38 5.74zM12 16l7.36-5.73L21 9l-9-7-9 7 1.63 1.27L12 16z"), fill = SolidColor(Color.Black))
+    .build()
+}
 
 /** From this window width the status bar also has room for the "choose more" hint. */
 private const val WIDE_HINTS_DP = 1400
@@ -123,20 +137,51 @@ internal fun KeyEvent.toStroke(): Keystroke? {
   return Keystroke(k, printable, ctrl = isCtrlPressed, meta = isMetaPressed, shift = isShiftPressed, alt = isAltPressed)
 }
 
+/**
+ * Explicit user-intent key governing when [MainScreen] resets scroll position to index `0`.
+ * Changes ONLY on query change, filter-chip switch, subtype switch, sort-order change, date filter change,
+ * or Find Similar transitions — NEVER on item selection, opening a file, Quick Look toggle, infinite-scroll
+ * page appends, or background index refreshes.
+ */
+internal data class ScrollResetKey(
+  val query: String,
+  val filter: KindFilter,
+  val subType: trawl.desktop.FileSubType?,
+  val sort: com.craneai.findr.core.SortOrder,
+  val date: trawl.desktop.ActiveDate?,
+  val similarId: Long?,
+  val appsOnly: Boolean = false,
+) {
+  companion object {
+    fun of(r: ResultsUi, appsOnly: Boolean = false): ScrollResetKey = ScrollResetKey(
+      query = r.query.trim(),
+      filter = r.filter,
+      subType = r.subType,
+      sort = r.sort,
+      date = r.date,
+      similarId = r.similar?.id,
+      appsOnly = appsOnly,
+    )
+  }
+}
+
 @Composable
-fun MainScreen(c: AppController, ui: MainUi = remember { MainUi() }) {
+fun MainScreen(c: AppController, ui: MainUi = remember { MainUi() }, appCatalog: AppCatalog = AppCatalog.shared) {
   val shell = trawl.desktop.ui.quick.LocalShell.current   // null in tests and demos: Esc then never hides the window
   val query by c.query.collectAsState()
   val filter by c.filter.collectAsState()
+  val subType by c.subType.collectAsState()
   val settings by c.settings.collectAsState()
   val results by c.results.collectAsState()
-  val index by c.index.collectAsState()
+  val indexState by c.index.collectAsState()
+  val semanticAppsGen by c.semanticAppIndex.readyGeneration.collectAsState()
   val tk = LocalSunlight.current
+  val ioScope = trawl.desktop.rememberSafeCoroutineScope("main-screen", c.appLog::log)
 
   DisposableEffect(ui) { MainUi.current = ui; onDispose { if (MainUi.current === ui) MainUi.current = null } }
   // The shield for screenshots and screen sharing: on while sensitive files are listed (they are only listed once the person showed them).
   val sensitiveShown by c.privacy.revealed.collectAsState()
-  LaunchedEffect(results, sensitiveShown) { c.privacy.setSensitiveOnScreen("results", sensitiveShown && results.rows.any { it.file.sensitive }) }
+  LaunchedEffect(results.hasSensitive, sensitiveShown) { c.privacy.setSensitiveOnScreen("results", sensitiveShown && results.hasSensitive) }
   DisposableEffect(Unit) { onDispose { c.privacy.setSensitiveOnScreen("results", false) } }
   LaunchedEffect(Unit) { ui.focusSearch() }
 
@@ -152,21 +197,106 @@ fun MainScreen(c: AppController, ui: MainUi = remember { MainUi() }) {
 
     // ---- SEARCH PACKAGE (A): the list's shape follows the sort and date (flat when chosen), Recent is a feed, Find similar is flat ----
     val view by c.view.collectAsState()
-    val listMode = ui.viewMode == ResultViewMode.LIST
-    val style = remember(results.browse, results.sort, results.date, results.similar) { listStyleOf(results) }
-    val built = remember(results, ui.showWeak, cols, ui.recentAll, listMode) {
-      ResultsLayout.build(
-        results.rows, ui.showWeak, cols, style,
-        if (ui.recentAll) Int.MAX_VALUE else ResultsLayout.RECENT_DOC_ROWS,
-        forceList = listMode,
-        query = results.query,
+    val inlineParsed = remember(query) { InlineQueryFilters.parse(query) }
+    LaunchedEffect(inlineParsed) {
+      if (inlineParsed.hasInlineFilter && !inlineParsed.appsOnly) ui.appsOnlyChip = false
+    }
+    val appsOnlyMode = ui.appsOnlyChip || inlineParsed.appsOnly
+    var lexicalApps by remember(appCatalog) { mutableStateOf<List<AppEntry>>(emptyList()) }
+    var semanticApps by remember(appCatalog) { mutableStateOf<List<AppEntry>>(emptyList()) }
+    LaunchedEffect(appCatalog, query, filter, ui.appsOnlyChip, view.date != null, view.similar != null, subType != null, semanticAppsGen) {
+      semanticApps = emptyList()
+      val lexical = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        MainApps.match(
+          catalog = appCatalog,
+          rawQuery = query,
+          filter = filter,
+          appsOnlyChip = ui.appsOnlyChip,
+          hasDate = view.date != null,
+          hasSimilar = view.similar != null,
+          hasSubType = subType != null,
+        )
+      }
+      lexicalApps = lexical
+      // Stage-2 semantic app blending for Apps-only mode (mixed mode blends when results.complete lands below).
+      val parsed = InlineQueryFilters.parse(query)
+      val qSem = parsed.remainingQuery.trim()
+      if ((ui.appsOnlyChip || parsed.appsOnly) &&
+        qSem.length >= trawl.desktop.apps.SemanticAppIndex.MIN_QUERY_CHARS &&
+        c.semanticAppIndex.ready
+      ) {
+        val qv = c.searchApi.embedQuery(qSem, lane = "main-apps")
+        semanticApps = MainApps.matchSemantic(
+          semanticIndex = c.semanticAppIndex,
+          queryVec = qv,
+          rawQuery = query,
+          filter = filter,
+          appsOnlyChip = ui.appsOnlyChip,
+          hasDate = view.date != null,
+          hasSimilar = view.similar != null,
+          hasSubType = subType != null,
+          existing = lexical,
+        )
+      }
+    }
+    LaunchedEffect(results.complete, results.query, filter, ui.appsOnlyChip, view.date != null, view.similar != null, subType != null, indexState.modelReady, semanticAppsGen) {
+      if (!results.complete || results.browse || appsOnlyMode || !c.semanticAppIndex.ready) return@LaunchedEffect
+      val rq = results.query.trim()
+      if (rq.length < trawl.desktop.apps.SemanticAppIndex.MIN_QUERY_CHARS) return@LaunchedEffect
+      if (!rq.equals(query.trim(), ignoreCase = true)) return@LaunchedEffect
+      val qv = c.searchApi.embedQuery(rq, lane = "main")
+      semanticApps = MainApps.matchSemantic(
+        semanticIndex = c.semanticAppIndex,
+        queryVec = qv,
+        rawQuery = query,
+        filter = filter,
+        appsOnlyChip = ui.appsOnlyChip,
+        hasDate = view.date != null,
+        hasSimilar = view.similar != null,
+        hasSubType = subType != null,
+        existing = lexicalApps,
       )
     }
+    val matchedApps = remember(lexicalApps, semanticApps) {
+      if (semanticApps.isEmpty()) lexicalApps else lexicalApps + semanticApps
+    }
+    val effectiveApps = if (appsOnlyMode) {
+      matchedApps
+    } else if (!results.browse && results.query.trim().equals(query.trim(), ignoreCase = true)) {
+      matchedApps
+    } else {
+      emptyList()
+    }
+    val appById = remember(effectiveApps) { effectiveApps.associateBy { it.syntheticId } }
+    val listMode = ui.viewMode == ResultViewMode.LIST
+    val style = remember(results.browse, results.sort, results.date, results.similar) { listStyleOf(results) }
+    val layoutCache = remember { ResultsLayoutCache() }
+    val built = remember(
+      results.epoch, results.rows.size, results.appendedTail, results.complete,
+      ui.showWeak, cols, ui.recentAll, listMode, style, effectiveApps, appsOnlyMode,
+    ) {
+      if (appsOnlyMode) {
+        ResultsLayout.buildAppsOnly(effectiveApps, cols)
+      } else {
+        layoutCache.resolve(
+          results = results,
+          showWeak = ui.showWeak,
+          cols = cols,
+          style = style,
+          recentDocRows = if (ui.recentAll) Int.MAX_VALUE else ResultsLayout.RECENT_DOC_ROWS,
+          forceList = listMode,
+          apps = effectiveApps,
+        )
+      }
+    }
     ui.order = built.ids
-    val rowOf = remember(results) { results.rows.associateBy { it.file.id } }
-    val selectedRow: ResultRow? = ui.selected?.let(rowOf::get)
+    val selectedApp: AppEntry? = ui.selected?.let { appById[it] }
+    val selectedRow: ResultRow? = if (selectedApp != null) null else ui.selected?.let { id -> c.rowById(id) ?: results.rows.firstOrNull { it.file.id == id } }
     val listState = rememberLazyListState()
-    val seedKey = "${results.query}|${results.similar?.id}"
+    val seedKey = "${results.query}|${results.similar?.id}|$appsOnlyMode|${if (appsOnlyMode) inlineParsed.remainingQuery else ""}"
+    val scrollResetKey = remember(results.query, results.filter, results.subType, results.sort, results.date, results.similar, appsOnlyMode) {
+      ScrollResetKey.of(results, appsOnlyMode)
+    }
     var atTop by remember { mutableStateOf(true) }
     val pendingRestore by c.pendingSimilarRestore.collectAsState()
 
@@ -175,10 +305,10 @@ fun MainScreen(c: AppController, ui: MainUi = remember { MainUi() }) {
       onDispose { c.captureViewport = { Triple(null, 0, 0) } }
     }
 
-    LaunchedEffect(results, pendingRestore) {
+    LaunchedEffect(results, effectiveApps, appsOnlyMode, pendingRestore) {
       val restore = pendingRestore
       if (restore != null && results.similar == null && results.query.trim() == restore.query.trim()) {
-        val restoredId = restore.selectedId?.takeIf { it in built.ids } ?: built.ids.firstOrNull()
+        val restoredId = restore.selectedId?.takeIf { built.containsId(it) } ?: built.ids.firstOrNull()
         ui.userMoved = restoredId != null
         ui.selected = restoredId
         ui.picked = emptySet()
@@ -193,21 +323,29 @@ fun MainScreen(c: AppController, ui: MainUi = remember { MainUi() }) {
         if (results.complete) c.consumeSimilarRestore(restore)
         return@LaunchedEffect
       }
+      // Incremental browse page append: NEVER touch scroll position, selection, picked set, or recentAll!
+      if (!appsOnlyMode && results.appendedTail.isNotEmpty()) {
+        return@LaunchedEffect
+      }
       // A new question (or a new "Find similar" seed) starts at the best hit with nothing else chosen; the same question refreshed (meaning
       // landing on the words, the index growing) keeps the selection and the choice by id and leaves the scroll where it is.
       val fresh = seedKey.trim() != ui.lastQuery.trim()
       if (fresh) ui.userMoved = false
+      val liveAtTop = listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0
       // Someone who scrolled away from the top is browsing, so their place is kept as if they had chosen it.
-      ui.selected = ResultNav.reconcile(ui.selected, ui.lastQuery, seedKey, built.ids, userMoved = ui.userMoved || !atTop)
+      ui.selected = ResultNav.reconcile(ui.selected, ui.lastQuery, seedKey, built.ids, userMoved = ui.userMoved || !liveAtTop)
       if (fresh) { ui.picked = emptySet(); ui.anchor = ui.selected; ui.recentAll = false }
-      else ui.setPick(Picking.prune(ui.pickState(), built.ids))
+      else if (ui.picked.isNotEmpty()) {
+        val validIds = ui.picked.filterTo(LinkedHashSet()) { it in built.ids || c.rowById(it) != null }
+        ui.setPick(ui.pickState().copy(picked = validIds, anchor = ui.anchor?.takeIf { it in validIds || it in built.ids }))
+      }
       ui.lastQuery = seedKey
       ui.menu = null
-      // Meaning landing on the words reorders the rows. A lazy list keeps the row that was first on screen where it is, which would carry the
-      // viewport down the new order; someone still at the top of the list stays at the top.
-      if (!fresh && atTop) listState.scrollToItem(0)
+      // Meaning landing on the words reorders search results. Keep someone still untouched at index 0 at the top;
+      // NEVER snap back to 0 during browse pagination or when the user has scrolled even 1 px down.
+      if (!fresh && !results.browse && liveAtTop && !ui.userMoved) listState.scrollToItem(0)
     }
-    LaunchedEffect(seedKey) {
+    LaunchedEffect(scrollResetKey) {
       val restore = c.pendingSimilarRestore.value
       if (restore == null || results.similar != null || results.query.trim() != restore.query.trim()) {
         atTop = true
@@ -215,9 +353,9 @@ fun MainScreen(c: AppController, ui: MainUi = remember { MainUi() }) {
       }
     }
     LaunchedEffect(listState) {
-      snapshotFlow { listState.isScrollInProgress }.collect { moving ->
-        if (!moving) atTop = listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0
-      }
+      snapshotFlow { listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0 }
+        .distinctUntilChanged()
+        .collect { atTop = it }
     }
     // Ages are drawn from the computer's clock (moved up to its newest file if the clock is behind) and redrawn every half minute.
     var clock by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -227,21 +365,58 @@ fun MainScreen(c: AppController, ui: MainUi = remember { MainUi() }) {
       sort = results.sort,
       nowMs = clock + results.skewMs,
       stack = stackRows(fontScale, listW - 28),
-      listMode = listMode,
+      listMode = listMode && !appsOnlyMode,
       listWidthDp = listW,
     )
     val leave = trawl.desktop.ui.privacy.rememberLeave()
     val blur = trawl.desktop.privacy.LocalPreviewBlur.current
     val privacyUi = trawl.desktop.ui.privacy.LocalPrivacyUi.current
     fun leaveAll(ids: Collection<Long>, action: () -> Unit) { if (privacyUi == null) action() else privacyUi.leave(ids, action) }
-    val pickedNow = remember(ui.picked, built) { Picking.inOrder(built.ids, ui.picked).mapNotNull(rowOf::get).map { it.file } }
+    val pickedNow = remember(ui.picked, built) {
+      if (ui.picked.isEmpty()) emptyList()
+      else {
+        val ordered = Picking.inOrder(built.ids, ui.picked)
+        val extra = ui.picked.filter { it !in ordered }
+        (ordered + extra).mapNotNull { id -> c.rowById(id) }.map { it.file }
+      }
+    }
     val pickActions = PickActions(
       canShare = c.canShare,
       onCopy = { val ids = pickedNow.map { it.id }; leaveAll(ids) { c.copyFiles(pickedNow) } },
       onShow = { val ids = pickedNow.map { it.id }; leaveAll(ids) { c.showInFolders(pickedNow) } },
       onShare = { val ids = pickedNow.map { it.id }; leaveAll(ids) { c.share(pickedNow) } },
-      onAll = { ui.userMoved = true; ui.setPick(Picking.all(ui.pickState(), built.ids)) }, onClose = { ui.clearPicked() },
+      onAll = { ui.userMoved = true; ui.setPick(Picking.all(ui.pickState(), built.ids.filter { it > 0L })) }, onClose = { ui.clearPicked() },
       onRemoveFromIndex = { c.removeFromIndex(pickedNow); ui.clearPicked() },
+      onSelectSimilar = pickedNow.firstOrNull()?.takeIf { c.canFindSimilar(it) }?.let { seed -> { ui.selectSimilarSeed = seed } },
+      onCheckDuplicates = { c.checkDuplicatesInSelection(pickedNow) },
+      onOpenClean = c::openClean,
+      onOrganizeIntoFolders = { c.openOrganizeForFiles(pickedNow) },
+      onMoveToFolder = {
+        val ids = pickedNow.map { it.id }
+        leaveAll(ids) {
+          val pickedDir = Pickers.folder(title = t("multi_move_pick")) ?: return@leaveAll
+          c.moveFilesToFolder(pickedNow, pickedDir.toPath()) { result ->
+            if (result.movedIds.isNotEmpty()) {
+              val moved = result.movedIds.toHashSet()
+              val remaining = ui.picked.filterTo(LinkedHashSet()) { it !in moved }
+              if (remaining.size <= 1) ui.clearPicked() else ui.picked = remaining
+            }
+          }
+        }
+      },
+      onTrash = { permanent ->
+        val ids = pickedNow.map { it.id }
+        leaveAll(ids) {
+          c.trashFiles(pickedNow, permanent = permanent) { outcome ->
+            if (outcome.trashedIds.isNotEmpty()) {
+              val removed = outcome.trashedIds.toHashSet()
+              val remaining = ui.picked.filterTo(LinkedHashSet()) { it !in removed }
+              if (remaining.size <= 1) ui.clearPicked() else ui.picked = remaining
+            }
+          }
+        }
+      },
+      fileOf = c::fileOf,
     )
     LaunchedEffect(selectedRow == null) { if (selectedRow == null) { c.previewPlayer.stop(); ui.quickLook = false } }
     // Stop preview audio/video immediately whenever the selected file changes, multi-select opens, Quick Look closes, or MainScreen leaves.
@@ -255,27 +430,71 @@ fun MainScreen(c: AppController, ui: MainUi = remember { MainUi() }) {
       }
     }
 
+    fun selectFileFilter(target: KindFilter) {
+      ui.appsOnlyChip = false
+      val stripped = MainApps.stripAppsToken(c.query.value)
+      if (stripped != c.query.value) {
+        c.setQuery(stripped)
+        ui.tfv = TextFieldValue(stripped, TextRange(stripped.length))
+      }
+      c.setFilter(target)
+    }
+
+    fun selectAppsFilter() {
+      if (view.similar != null) c.clearSimilar()
+      val parsed = InlineQueryFilters.parse(c.query.value)
+      if (parsed.hasInlineFilter && !parsed.appsOnly) {
+        c.setQuery(parsed.remainingQuery)
+        ui.tfv = TextFieldValue(parsed.remainingQuery, TextRange(parsed.remainingQuery.length))
+      }
+      ui.appsOnlyChip = true
+      ui.clearPicked()
+      ui.menu = null
+      if (filter != KindFilter.ALL) c.setFilter(KindFilter.ALL)
+    }
+
     fun perform(a: KeyAction, k: Keystroke): Boolean {
       val sel = selectedRow
+      val selApp = selectedApp
       when (a) {
         KeyAction.FocusSearch -> { ui.focusSearch(); if (k.key == K.LETTER_K || k.key == K.LETTER_F) ui.selectAllSignal++ }
         // A plain move lets go of a multiple choice and starts the next range from where the cursor lands (SEARCH PACKAGE A).
-        is KeyAction.Move -> { ui.userMoved = true; ui.selected = ResultNav.move(built.sections, built.cols, ui.selected, a.dir); ui.clearPicked() }
-        KeyAction.Home -> { ui.userMoved = true; ui.selected = ResultNav.first(built.sections); ui.clearPicked() }
-        KeyAction.End -> { ui.userMoved = true; ui.selected = ResultNav.last(built.sections); ui.clearPicked() }
-        is KeyAction.Page -> { ui.userMoved = true; ui.selected = ResultNav.page(built.sections, built.cols, ui.selected, a.down, ui.pageRows); ui.clearPicked() }
-        is KeyAction.Step -> { ui.userMoved = true; ui.selected = ResultNav.step(built.ids, ui.selected, a.delta); ui.clearPicked() }
+        is KeyAction.Move -> { ui.userMoved = true; ui.selected = ResultNav.move(built.sections, built.cols, ui.selected, a.dir); ui.clearPicked(); ui.revealSelection() }
+        KeyAction.Home -> { ui.userMoved = true; ui.selected = ResultNav.first(built.sections); ui.clearPicked(); ui.revealSelection() }
+        KeyAction.End -> { ui.userMoved = true; ui.selected = ResultNav.last(built.sections); ui.clearPicked(); ui.revealSelection() }
+        is KeyAction.Page -> { ui.userMoved = true; ui.selected = ResultNav.page(built.sections, built.cols, ui.selected, a.down, ui.pageRows); ui.clearPicked(); ui.revealSelection() }
+        is KeyAction.Step -> { ui.userMoved = true; ui.selected = ResultNav.step(built.ids, ui.selected, a.delta); ui.clearPicked(); ui.revealSelection() }
         // Enter with several chosen does nothing: opening a dozen files by one key press is never what was meant.
         // Everything that hands a file to something outside Trawl asks the privacy "leave" question first when a sensitive file is among them.
-        KeyAction.Open -> if (!ui.multi) sel?.let { leave(it.file.id) { c.open(it.file) } }
-        KeyAction.ShowInFolder -> if (ui.multi) leaveAll(pickedNow.map { it.id }) { c.showInFolders(pickedNow) } else sel?.let { leave(it.file.id) { c.showInFolder(it.file) } }
-        KeyAction.CopyPath -> sel?.let { leave(it.file.id) { c.copyPath(it.file) } }
+        KeyAction.Open -> if (!ui.multi) {
+          if (selApp != null) MainApps.launch(ioScope, c, selApp)
+          else sel?.let { leave(it.file.id) { c.open(it.file) } }
+        }
+        KeyAction.ShowInFolder -> if (ui.multi) leaveAll(pickedNow.map { it.id }) { c.showInFolders(pickedNow) }
+          else if (selApp != null) MainApps.reveal(ioScope, c, selApp)
+          else sel?.let { leave(it.file.id) { c.showInFolder(it.file) } }
+        KeyAction.CopyPath -> if (selApp != null) { MainApps.copyPath(c, selApp) } else sel?.let { leave(it.file.id) { c.copyPath(it.file) } }
         // ---- SEARCH PACKAGE (A) ----
-        KeyAction.CopyFiles -> if (ui.multi) leaveAll(pickedNow.map { it.id }) { c.copyFiles(pickedNow) } else sel?.let { leave(it.file.id) { c.copyFiles(listOf(it.file)) } }
-        KeyAction.SelectAll -> { ui.userMoved = true; ui.setPick(Picking.all(ui.pickState(), built.ids)) }
-        is KeyAction.Extend -> { ui.userMoved = true; ui.setPick(Picking.extend(ui.pickState(), built.ids, ResultNav.move(built.sections, built.cols, ui.selected, a.dir))) }
+        KeyAction.CopyFiles -> if (ui.multi) leaveAll(pickedNow.map { it.id }) { c.copyFiles(pickedNow) }
+          else if (selApp != null) { MainApps.copyPath(c, selApp) }
+          else sel?.let { leave(it.file.id) { c.copyFiles(listOf(it.file)) } }
+        KeyAction.SelectAll -> if (!appsOnlyMode) {
+          val fileIds = built.ids.filter { it > 0L }
+          if (fileIds.isNotEmpty()) {
+            ui.userMoved = true
+            ui.setPick(Picking.all(ui.pickState(), fileIds))
+          }
+        }
+        is KeyAction.Extend -> if (!appsOnlyMode) {
+          val nextId = ResultNav.move(built.sections, built.cols, ui.selected, a.dir)
+          if (nextId != null && nextId > 0L) {
+            ui.userMoved = true
+            ui.setPick(Picking.extend(ui.pickState(), built.ids.filter { it > 0L }, nextId))
+            ui.revealSelection()
+          }
+        }
         KeyAction.ClearPicked -> ui.clearPicked()
-        KeyAction.ContextMenu -> sel?.let { ui.menu = MenuRequest(it.file.id, 56, 40) }
+        KeyAction.ContextMenu -> if (selApp != null) { ui.menu = MenuRequest(selApp.syntheticId, 56, 40) } else sel?.let { ui.menu = MenuRequest(it.file.id, 56, 40) }
         KeyAction.ToggleQuickLook -> if (sel != null) {
           if (ui.quickLook) c.previewPlayer.stop()
           ui.quickLook = !ui.quickLook
@@ -309,7 +528,9 @@ fun MainScreen(c: AppController, ui: MainUi = remember { MainUi() }) {
       return true
     }
 
+    val dataMapOpen by c.dataMapOpen.collectAsState()
     val onKey: (KeyEvent) -> Boolean = onKey@{ e ->
+      if (dataMapOpen) return@onKey false
       val k = e.toStroke() ?: return@onKey false
       val sel = ui.tfv.selection
       val ctx = KeyContext(
@@ -328,35 +549,30 @@ fun MainScreen(c: AppController, ui: MainUi = remember { MainUi() }) {
         // After a crash, once: offers a report to read (nothing is sent). Draws nothing otherwise.
         trawl.desktop.ui.report.CrashCard(c.reporter, openLogFolder = c::openLogFolder, modifier = Modifier.padding(horizontal = Sun.S20, vertical = Sun.S8))
         TopBar(c, ui, query)
-        // SEARCH PACKAGE (A): the kind chips, then the date and sort chips (and "Similar to ..."), in one wrapping row.
-        FilterBarRow(c, ui, view, Modifier.fillMaxWidth().padding(horizontal = Sun.S20).padding(bottom = Sun.S8)) {
-          FilterChip(t("filter_all"), Icons.Apps, filter == KindFilter.ALL, { c.setFilter(KindFilter.ALL) })
-          // A kind that is switched off in Settings has no chip: nothing of it is read or shown.
-          if (settings.indexPhotos) FilterChip(t("filter_photos"), Icons.Photo, filter == KindFilter.PHOTOS, { c.setFilter(KindFilter.PHOTOS) })
-          if (settings.indexScreenshots) FilterChip(t("filter_screenshots"), Icons.Phone, filter == KindFilter.SCREENSHOTS, { c.setFilter(KindFilter.SCREENSHOTS) })
-          if (settings.indexDocuments) FilterChip(t("filter_documents"), Icons.Document, filter == KindFilter.DOCUMENTS, { c.setFilter(KindFilter.DOCUMENTS) })
-          if (settings.indexVideos) FilterChip(t("filter_videos"), Icons.Video, filter == KindFilter.VIDEOS, { c.setFilter(KindFilter.VIDEOS) })
-          if (settings.indexAudio) FilterChip(t("filter_audio"), Icons.Mic, filter == KindFilter.AUDIO, { c.setFilter(KindFilter.AUDIO) })
-          // Privacy: how many pictures the blur holds back (press to show them all), and show or put away sensitive files. Neither is a filter.
-          // They close the kind chips; the date and sort chips follow in the same wrapping row (SEARCH PACKAGE A), so on a narrow window the row
-          // wraps instead of pushing them off the edge.
-          trawl.desktop.ui.privacy.LocalPrivacyUi.current?.let { pui ->
-            val files = remember(results) { results.rows.map { it.file } }
-            trawl.desktop.ui.privacy.HiddenChip(trawl.desktop.privacy.LocalPreviewBlur.current, files)
-            trawl.desktop.ui.privacy.SensitiveChip(pui)
+        // Single non-wrapping horizontal row: All | Photos | Videos | Documents | Audio | Apps, then date/sort/view controls.
+        FilterBarRow(c, ui, view, Modifier.fillMaxWidth().padding(horizontal = Sun.S20).padding(bottom = Sun.S8), appsOnly = appsOnlyMode) {
+          FilterChip(t("filter_all"), AllFilesIcon, !appsOnlyMode && filter == KindFilter.ALL, { selectFileFilter(KindFilter.ALL) })
+          // Clean 6-chip bar: All | Photos (includes Screenshots) | Videos | Documents | Audio | Apps (use inline `type:` / `ext:` for deeper filters).
+          if (settings.indexPhotos || settings.indexScreenshots) FilterChip(t("filter_photos"), Icons.Photo, !appsOnlyMode && filter == KindFilter.PHOTOS, { selectFileFilter(KindFilter.PHOTOS) })
+          if (settings.indexVideos) FilterChip(t("filter_videos"), Icons.Video, !appsOnlyMode && filter == KindFilter.VIDEOS, { selectFileFilter(KindFilter.VIDEOS) })
+          if (settings.indexDocuments) FilterChip(t("filter_documents"), Icons.Document, !appsOnlyMode && filter == KindFilter.DOCUMENTS, { selectFileFilter(KindFilter.DOCUMENTS) })
+          if (settings.indexAudio) FilterChip(t("filter_audio"), Icons.Mic, !appsOnlyMode && filter == KindFilter.AUDIO, { selectFileFilter(KindFilter.AUDIO) })
+          FilterChip(t("filter_apps"), Icons.Apps, appsOnlyMode, { selectAppsFilter() })
+          if (!appsOnlyMode) {
+            // Privacy: how many pictures the blur holds back (press to show them all), and show or put away sensitive files. Neither is a filter.
+            trawl.desktop.ui.privacy.LocalPrivacyUi.current?.let { pui ->
+              trawl.desktop.ui.privacy.HiddenChip(trawl.desktop.privacy.LocalPreviewBlur.current, results.privateCandidateFiles)
+              trawl.desktop.ui.privacy.SensitiveChip(pui)
+            }
           }
         }
         SunDivider()
-        val line = remember(index) { MeterText.of(index) }
-        // Package C's meter card (with its detail panel) takes the place of the old banner for every state that needs the person: a warning,
-        // a pause, or an index that would not open. Normal reading is the quiet status line at the bottom, which opens the same panel.
-        val needsYou = StatusParts.cardShown(line, index)
         val largeFolder by c.largeFolderAlert.collectAsState()
+        val hasAnyResults = if (appsOnlyMode) effectiveApps.isNotEmpty() else (results.rows.isNotEmpty() || effectiveApps.isNotEmpty())
         Row(Modifier.weight(1f).fillMaxWidth()) {
           Column(Modifier.then(if (split) Modifier.width(listW.dp) else Modifier.weight(1f)).fillMaxHeight()) {
-            // In the two-pane layout the card sits over the list only, so the preview keeps its full height.
-            if (needsYou) Box(Modifier.padding(horizontal = Sun.S20, vertical = Sun.S8)) { trawl.desktop.ui.index.IndexMeter(c) }
-            trawl.desktop.ui.search.RepairingNote(index.repairing)
+            // Isolated from MainScreen body so background indexing ticks never recompose ResultsList or FilterBarRow.
+            MainIndexHeader(c)
             largeFolder?.let { alert ->
               LargeFolderBanner(
                 alert = alert,
@@ -364,11 +580,29 @@ fun MainScreen(c: AppController, ui: MainUi = remember { MainUi() }) {
                 onKeep = { c.keepReadingLargeFolder(alert) },
               )
             }
-            ListHeader(results)
-            if (ui.multi) SelectionBar(pickedNow.size, pickActions)
-            if (listMode && results.rows.isNotEmpty()) ListColumnHeader(view.sort, listW, ui.multi, c::setSort)
-            if (results.rows.isEmpty()) EmptyResults(results, filter, c, ui, Modifier.weight(1f).fillMaxWidth().pointerInput(Unit) { detectTapGestures { ui.focusSearch() } })
-            else ResultsList(c, built, ui, listState, Modifier.weight(1f).fillMaxWidth())
+            ListHeader(results, appsOnly = appsOnlyMode, appCount = effectiveApps.size)
+            if (ui.multi && !appsOnlyMode && pickedNow.isNotEmpty()) SelectionBar(pickedNow.size, pickActions)
+            if (listMode && !appsOnlyMode && results.rows.isNotEmpty()) ListColumnHeader(view.sort, listW, ui.multi, c::setSort)
+            if (!hasAnyResults) {
+              val emptyResultsUi = if (appsOnlyMode) {
+                val appQ = inlineParsed.remainingQuery
+                results.copy(query = appQ, words = appQ, browse = appQ.isBlank(), date = null, similar = null, rows = emptyList())
+              } else {
+                results
+              }
+              EmptyResults(
+                emptyResultsUi, filter, c, ui,
+                Modifier.weight(1f).fillMaxWidth().pointerInput(Unit) { detectTapGestures { ui.focusSearch() } },
+                appsOnly = appsOnlyMode,
+                onClearAppsFilter = { selectFileFilter(KindFilter.ALL) },
+              )
+            } else {
+              ResultsList(
+                c, built, ui, listState, Modifier.weight(1f).fillMaxWidth(),
+                hasMore = !appsOnlyMode && results.browse && results.hasMoreBrowse,
+                onLoadMore = c::loadMoreBrowse,
+              )
+            }
           }
           if (split) {
             val density = LocalDensity.current.density
@@ -386,41 +620,155 @@ fun MainScreen(c: AppController, ui: MainUi = remember { MainUi() }) {
             ) {
               Box(Modifier.width(Sun.Hairline).fillMaxHeight().background(tk.line2))
             }
-            if (ui.multi) MultiPane(pickedNow, pickActions, Modifier.weight(1f).fillMaxHeight())
+            if (ui.multi && !appsOnlyMode && pickedNow.isNotEmpty()) MultiPane(pickedNow, pickActions, Modifier.weight(1f).fillMaxHeight())
             else if (ui.quickLook && selectedRow != null) Box(Modifier.weight(1f).fillMaxHeight().background(tk.paper2))
-            else PreviewPane(selectedRow, results.browsing, c, Modifier.weight(1f).fillMaxHeight())
+            else PreviewPane(selectedRow, results.browsing, c, Modifier.weight(1f).fillMaxHeight(), app = selectedApp, onSelectSimilar = { ui.selectSimilarSeed = it })
           }
         }
-        StatusBar(line, index, results, showKeys = Layout.showKeyHints(widthDp), wide = widthDp >= WIDE_HINTS_DP, onPause = { c.setPaused(true) }, onDetails = { ui.detailOpen = true }, cardShown = needsYou)
+        MainStatusBar(c, results, widthDp, onDetails = { ui.detailOpen = true })
       }
       if (ui.dateDialog) DateRangeDialog(c, ui)
-      if (ui.detailOpen) {
-        val actions = remember(c) {
-          trawl.desktop.ui.index.IndexActions(
-            onPause = { c.setPaused(true) }, onResume = { c.setPaused(false) }, onReadOnBattery = { c.readOnBattery() }, onRunAnyway = { h -> c.runAnyway(h) },
-            onRetryOpen = { c.service.retryOpen() }, onRetryUnreadable = { c.service.retryUnreadable() },
-          )
-        }
-        var detail by remember { mutableStateOf<trawl.desktop.IndexAdmin.Detail?>(null) }
-        LaunchedEffect(index) {
-          detail = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { c.service.detail() }.getOrNull() }
-        }
-        trawl.desktop.ui.index.IndexDetailDialog(index, detail, actions, trawl.desktop.Scope.enabledKinds(settings)) { ui.detailOpen = false }
+      if (ui.detailOpen) MainIndexDetailDialog(c, settings) { ui.detailOpen = false }
+      ui.selectSimilarSeed?.let { seed ->
+        trawl.desktop.ui.clean.SelectSimilarDialog(
+          seed = seed,
+          c = c,
+          onSelectMatches = { matched ->
+            c.cacheFilesForSelection(matched)
+            val ids = matched.mapTo(LinkedHashSet()) { it.id }
+            ui.userMoved = true
+            ui.selected = matched.firstOrNull()?.id
+            ui.picked = ids
+            ui.anchor = matched.firstOrNull()?.id
+            ui.selectSimilarSeed = null
+          },
+          onDismiss = { ui.selectSimilarSeed = null },
+        )
       }
       if (ui.quickLook && selectedRow != null) {
         val position = built.ids.indexOf(selectedRow.file.id) + 1
         QuickLook(selectedRow, position, built.ids.size, c) { c.previewPlayer.stop(); ui.quickLook = false }
+      }
+      if (dataMapOpen) {
+        val mapProj by c.dataMapProjection.collectAsState()
+        val mapLoading by c.dataMapLoading.collectAsState()
+        val mapError by c.dataMapError.collectAsState()
+        var mapPreviewTarget by remember {
+          mutableStateOf<Pair<com.craneai.findr.core.IndexedFile, List<com.craneai.findr.core.IndexedFile>>?>(null)
+        }
+        fun dismissMapPreview() {
+          c.previewPlayer.stop()
+          mapPreviewTarget = null
+        }
+        Box(
+          Modifier.fillMaxSize().onPreviewKeyEvent { e ->
+            if (mapPreviewTarget != null && e.type == KeyEventType.KeyDown && (e.key == Key.Escape || e.key == Key.Spacebar)) {
+              dismissMapPreview()
+              true
+            } else false
+          },
+        ) {
+          trawl.desktop.ui.clean.DataMapOverlayContent(
+            projection = mapProj,
+            loading = mapLoading,
+            error = mapError,
+            onClose = {
+              dismissMapPreview()
+              c.closeDataMap()
+            },
+            onPreviewFile = { file, siblings ->
+              c.previewPlayer.stop()
+              mapPreviewTarget = file to siblings
+            },
+            onOpenInTopics = { topicId ->
+              dismissMapPreview()
+              c.openTopicsForTopic(topicId)
+            },
+            onRetry = c::openDataMap,
+            previewOpen = mapPreviewTarget != null,
+            onDismissPreview = ::dismissMapPreview,
+          )
+          mapPreviewTarget?.let { (file, siblings) ->
+            val pos = (siblings.indexOfFirst { it.id == file.id }.takeIf { it >= 0 } ?: 0) + 1
+            val row = c.rowById(file.id) ?: ResultRow(file = file, snippet = null, reason = null, page = null, strong = true)
+            QuickLook(row = row, position = pos, total = siblings.size.coerceAtLeast(1), c = c) {
+              dismissMapPreview()
+            }
+          }
+        }
       }
     }
     }
   }
 }
 
+/** Isolated index-meter header so indexing progress ticks never trigger recomposition of [ResultsList]. */
+@Composable
+private fun MainIndexHeader(c: AppController) {
+  val index by c.index.collectAsState()
+  val line = remember(index) { MeterText.of(index) }
+  val needsYou = StatusParts.cardShown(line, index)
+  if (needsYou) Box(Modifier.padding(horizontal = Sun.S20, vertical = Sun.S8)) { trawl.desktop.ui.index.IndexMeter(c) }
+  trawl.desktop.ui.search.RepairingNote(index.repairing)
+}
+
+/** Isolated status bar collecting `c.index` so background indexing ticks never recompose the photo grid. */
+@Composable
+private fun MainStatusBar(c: AppController, results: ResultsUi, widthDp: Int, onDetails: () -> Unit) {
+  val index by c.index.collectAsState()
+  val line = remember(index) { MeterText.of(index) }
+  val needsYou = StatusParts.cardShown(line, index)
+  StatusBar(
+    line, index, results,
+    showKeys = Layout.showKeyHints(widthDp),
+    wide = widthDp >= WIDE_HINTS_DP,
+    onPause = { c.setPaused(true) },
+    onDetails = onDetails,
+    cardShown = needsYou,
+  )
+}
+
+@Composable
+private fun MainIndexDetailDialog(c: AppController, settings: trawl.desktop.Settings, onDismiss: () -> Unit) {
+  val index by c.index.collectAsState()
+  val actions = remember(c) {
+    trawl.desktop.ui.index.IndexActions(
+      onPause = { c.setPaused(true) }, onResume = { c.setPaused(false) }, onReadOnBattery = { c.readOnBattery() }, onRunAnyway = { h -> c.runAnyway(h) },
+      onRetryOpen = { c.service.retryOpen() }, onRetryUnreadable = { c.service.retryUnreadable() },
+    )
+  }
+  var detail by remember { mutableStateOf<trawl.desktop.IndexAdmin.Detail?>(null) }
+  LaunchedEffect(index) {
+    detail = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { trawl.desktop.runCatchingNonFatal { c.service.detail() }.getOrNull() }
+  }
+  trawl.desktop.ui.index.IndexDetailDialog(index, detail, actions, trawl.desktop.Scope.enabledKinds(settings), onDismiss)
+}
+
 @Composable
 private fun TopBar(c: AppController, ui: MainUi, query: String) {
   var addMenuOpen by remember { mutableStateOf(false) }
+  val logoTapTimes = remember { ArrayDeque<Long>() }
   Row(Modifier.fillMaxWidth().padding(horizontal = Sun.S20, vertical = Sun.S12), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Sun.S12)) {
-    Wordmark(markSize = 28.dp)
+    Box(
+      Modifier.pointerInput(c) {
+        detectTapGestures {
+          val now = System.currentTimeMillis()
+          while (logoTapTimes.isNotEmpty() && now - logoTapTimes.first() > 2_500L) {
+            logoTapTimes.removeFirst()
+          }
+          logoTapTimes.addLast(now)
+          val count = logoTapTimes.size
+          if (count >= 7) {
+            logoTapTimes.clear()
+            c.openDataMap()
+          } else if (count >= 4) {
+            c.whisperDataMapTaps(7 - count)
+          }
+        }
+      },
+    ) {
+      Wordmark(markSize = 28.dp)
+    }
     Spacer(Modifier.width(Sun.S8))
     SearchField(c, ui, query, Modifier.weight(1f).widthIn(max = 760.dp))
     Spacer(Modifier.weight(0.0001f))
@@ -447,6 +795,17 @@ private fun TopBar(c: AppController, ui: MainUi, query: String) {
           ),
           onDismiss = close,
         )
+      }
+    }
+    val cleanSnap by c.cleanSnapshot.collectAsState()
+    val cleanReclaimable = cleanSnap?.totalReclaimableExactBytes ?: 0L
+    SunOutlinedButton(onClick = c::openClean) {
+      Icon(Icons.Sparkles, contentDescription = null, modifier = Modifier.size(Sun.IconSmall))
+      Spacer(Modifier.width(6.dp))
+      Text(t("action_clean"), style = SunType.Label)
+      if (cleanReclaimable > 0L) {
+        Spacer(Modifier.width(6.dp))
+        Badge(formatBytes(cleanReclaimable), marker = true)
       }
     }
     SunOutlinedButton(onClick = c::openSettings) {
@@ -484,20 +843,25 @@ private fun SearchField(c: AppController, ui: MainUi, query: String, modifier: M
 }
 
 @Composable
-private fun ListHeader(results: ResultsUi) {
+private fun ListHeader(results: ResultsUi, appsOnly: Boolean = false, appCount: Int = 0) {
   val tk = LocalSunlight.current
   Row(Modifier.fillMaxWidth().padding(start = Sun.S20, end = Sun.S20, top = Sun.S12, bottom = Sun.S4), verticalAlignment = Alignment.Bottom) {
     val title = when {
+      appsOnly -> t("filter_apps")
       results.similar != null -> t("similar_chip", results.similar.name)
       results.browsing -> t("search_recent_title")
       else -> t("search_results_title")
     }
     Text(title, style = SunType.Heading, color = tk.ink, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).a11yHeading())
-    val n = results.rows.size
-    val count = tn("search_count", n, formatCount(n))
+    val count = if (appsOnly || (results.rows.isEmpty() && appCount > 0)) {
+      tn("quick_apps", appCount, appCount)
+    } else {
+      val n = results.rows.size + appCount
+      tn("search_count", n, formatCount(n))
+    }
     // A live region: a screen reader says the new count when the results change, without moving focus; the milliseconds are for the eyes only.
     Text(
-      if (results.browsing) count else t("results_summary", count, t("search_took", results.tookMs)), style = SunType.Caption, color = tk.ink2,
+      if (appsOnly || results.browsing) count else t("results_summary", count, t("search_took", results.tookMs)), style = SunType.Caption, color = tk.ink2,
       modifier = Modifier.semantics { contentDescription = "$title, $count"; liveRegion = LiveRegionMode.Polite },
     )
   }

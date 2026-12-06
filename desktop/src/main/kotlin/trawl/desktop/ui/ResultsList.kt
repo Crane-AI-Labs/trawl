@@ -14,6 +14,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusRequester
@@ -22,6 +25,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.craneai.findr.ui.theme.LocalSunlight
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import trawl.desktop.AppController
 import trawl.desktop.t
@@ -30,15 +34,45 @@ import trawl.desktop.ui.search.PeekHeading
 
 /**
  * The results, one lazy column of compact rows and photo-grid rows. The column is a single keyboard stop (Tab reaches it once; the arrow keys
- * move a selection inside it), so a long list never traps Tab. The selection scrolls into view as it moves.
+ * move a selection inside it), so a long list never traps Tab. Keyboard navigation scrolls the selection into view, while mouse scrolling,
+ * clicking/opening files, infinite-scroll page appends, and background refreshes never jump the viewport back to the top.
  */
 @Composable
-fun ResultsList(c: AppController, built: BuiltResults, ui: MainUi, state: LazyListState, modifier: Modifier = Modifier) {
+fun ResultsList(
+  c: AppController,
+  built: BuiltResults,
+  ui: MainUi,
+  state: LazyListState,
+  modifier: Modifier = Modifier,
+  hasMore: Boolean = false,
+  onLoadMore: () -> Unit = {},
+) {
   val tk = LocalSunlight.current
-  val scope = androidx.compose.runtime.rememberCoroutineScope()
-  LaunchedEffect(ui.selected, built) {
+  val scope = trawl.desktop.rememberSafeCoroutineScope("results-list")
+  val latestBuilt by rememberUpdatedState(built)
+  val latestOnLoadMore by rememberUpdatedState(onLoadMore)
+  // Infinite keyset pagination trigger: auto-load next 120-row page ~2 screens before reaching the bottom.
+  // Uses O(1) built.hasMoreRow and stays mounted across page appends without tearing down/restarting the collector.
+  val hasUnexpandedShelf = built.hasMoreRow
+  LaunchedEffect(state, hasMore, hasUnexpandedShelf) {
+    if (!hasMore || hasUnexpandedShelf) return@LaunchedEffect
+    snapshotFlow {
+      val info = state.layoutInfo
+      val total = info.totalItemsCount
+      val scrolled = state.firstVisibleItemIndex > 0 || state.firstVisibleItemScrollOffset > 0
+      val lastVisible = info.visibleItemsInfo.lastOrNull()?.index ?: -1
+      val nearBottom = scrolled && total > 0 && lastVisible >= total - 20
+      if (nearBottom) total else -1
+    }.distinctUntilChanged().collect { triggerTotal ->
+      if (triggerTotal > 0) latestOnLoadMore()
+    }
+  }
+  // Scroll the selected item into view ONLY when the user explicitly navigates via keyboard / Quick Look stepping
+  // (never when `built` grows from infinite-scroll pagination or background refreshes, which would yank scrolled users back to index 0!).
+  LaunchedEffect(ui.scrollToSelectionSignal) {
+    if (ui.scrollToSelectionSignal == 0) return@LaunchedEffect
     val id = ui.selected ?: return@LaunchedEffect
-    val index = built.entryIndexOf(id)
+    val index = latestBuilt.entryIndexOf(id)
     if (index < 0) return@LaunchedEffect
     val info = state.layoutInfo
     val item = info.visibleItemsInfo.firstOrNull { it.index == index }
@@ -59,6 +93,7 @@ fun ResultsList(c: AppController, built: BuiltResults, ui: MainUi, state: LazyLi
         items(built.entries, key = { it.key }, contentType = { it::class }) { entry ->
           when (entry) {
             is Entry.Header -> GroupHeader(entry.group, entry.count, entry.mix)
+            is Entry.App -> AppRow(entry.app, c, ui, ui.isPicked(entry.app.syntheticId), ui.listFocused)
             is Entry.Doc -> DocRow(entry.row, c, ui, ui.isPicked(entry.row.file.id), ui.listFocused)
             is Entry.Tiles -> TileRow(entry.rows, built.cols, c, ui, ui.listFocused)
             is Entry.Weak -> WeakToggle(entry.count, entry.expanded) { ui.showWeak = !ui.showWeak }

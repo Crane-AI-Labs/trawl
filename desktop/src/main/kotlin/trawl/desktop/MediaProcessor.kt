@@ -22,6 +22,8 @@ import javax.imageio.ImageIO
 interface Transcriber {
   fun available(): Boolean
   fun transcribe(decoder: MediaDecoder, file: File, startMs: Long, spanMs: Long, stop: () -> Boolean): AudioTranscript
+  fun transcribeWithLocal(decoder: MediaDecoder, file: File, startMs: Long, spanMs: Long, stop: () -> Boolean): DesktopTranscript =
+    DesktopTranscript(transcribe(decoder, file, startMs, spanMs, stop))
 }
 
 /** What the processor needs from the models: a picture's vector and a text's vector (DesktopEmbedder is both). */
@@ -53,6 +55,8 @@ class MediaProcessor(
   private val ocr: () -> Ocr?,
   private val tmpDir: File,
   private val stop: () -> Boolean = { false },
+  private val wholeNote: Boolean = DesktopLocalSpeech.WHOLE_NOTE,
+  private val wholeEnglish: Int = DesktopLocalSpeech.WHOLE_ENGLISH,
 ) {
   /** Reads [info] of [file]'s window [window] (null: the whole file in one step). [windows] is how many there are. */
   fun step(file: IndexedFile, path: File, info: MediaInfo, window: Int?, windows: Int): MediaStep {
@@ -199,13 +203,14 @@ class MediaProcessor(
     val engine = transcriber?.takeIf { it.available() }
     if (engine == null) return Track(emptyList(), IndexStore.SPEECH_MISSING)
     val ta = System.nanoTime()
-    val t = engine.transcribe(decoder, path, startMs, spanMs ?: SINGLE_STEP_MS, stopFn)
+    val dt = engine.transcribeWithLocal(decoder, path, startMs, spanMs ?: SINGLE_STEP_MS, stopFn)
+    val t = dt.transcript
     val asrNs = System.nanoTime() - ta
     if (soundFile && startMs == 0L && t.seconds <= 0.0) throw FormatNotReadable("no audio could be decoded")
     val tt = System.nanoTime()
-    // The English-only recogniser writes English-looking junk for other languages: keep the transcript only when it is English.
-    // Sung and spoken words are judged apart (SpeechLanguageGate.keep), each by the same rule.
-    val kept = gate.keep(t)
+    // The English-only recogniser writes English-looking junk for other languages: keep the transcript only when it is English,
+    // or use the active East African speech language pack's second-pass readings (DesktopLocalSpeech.keep).
+    val kept = DesktopLocalSpeech.keep(dt, gate, wholeNote, wholeEnglish)
     val verdict = kept.verdict
     val speech = kept.speech
     val sounds = TranscriptPieces.sounds(t)
@@ -216,7 +221,7 @@ class MediaProcessor(
     }
     sounds?.let { x -> segments += Segment(SegmentKind.SOUND, Modality.SOUND, x.startMs, x.endMs, x.text, embedder.document(x.text), late, x.marks) }
     // No audio encoder on a computer, so the "audio vector" half of the phone's note is never there.
-    val note = SpeechLanguageGate.note(verdict, speech.size, audioVectors = false) + (if (sounds != null) ", sounds" else "") +
+    val note = DesktopLocalSpeech.note(verdict, speech.size, kept.localKept, dt.packStamp) + (if (sounds != null) ", sounds" else "") +
       " (speech ${secs(asrNs)} text ${secs(System.nanoTime() - tt)})"
     return Track(segments, note)
   }

@@ -56,14 +56,41 @@ fun QuickPanelWindow(shell: Shell) {
   val raise by shell.panelRaise.collectAsState()
   val settings by shell.controller.settings.collectAsState()
   val status by shell.hotkey.status.collectAsState()
-  // The window is the panel plus a transparent margin for the shadow (SunPanel in ui/Theme.kt holds the numbers). Its size follows the screen it
-  // opens on and whether the preview is open (QuickPanelSizing): a list of results is Spotlight-wide, a preview widens it.
+  // When the desktop supports transparent windows (`seeThrough`), give the floating window ONE fixed maximum bounding canvas
+  // (`980 × 600` + shadow inset) so the native OS window NEVER resizes or flashes at the old Y on re-open; Compose animates the
+  // card smoothly (`180 ms`) inside that transparent frame (0 fps idle). Non-composited square windows keep dynamic bounds.
   val inset = if (seeThrough) SunPanel.ShadowInset else 0.dp
   val previewing by shell.panel.previewing.collectAsState()
+  val hits by shell.panel.hits.collectAsState()
+  val calc by shell.panel.calc.collectAsState()
+  val query by shell.panel.query.collectAsState()
+  val locked by shell.panel.locked.collectAsState()
+  val expanded by shell.panel.expanded.collectAsState()
+  val isCompact = trawl.desktop.shell.QuickPanelState.isCompact(query, locked, expanded)
+  val split = previewing && !locked && !isCompact && (hits.isNotEmpty() || calc != null)
   var screen by remember { mutableStateOf<java.awt.Rectangle?>(null) }
-  val fallback = remember { QuickPanelSizing.of(1440, 900, false) }
-  val size = screen?.let { QuickPanelSizing.of(it.width, it.height, previewing) } ?: fallback
-  val state = rememberWindowState(size = DpSize(size.width.dp + inset * 2, size.height.dp + inset * 2), position = WindowPosition.PlatformDefault)
+  var reduceMotion by remember { mutableStateOf(false) }
+  LaunchedEffect(shell.os) {
+    reduceMotion = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+      trawl.desktop.ui.ReduceMotion.detect(shell.os)
+    }
+  }
+  val fallback = remember {
+    val initScreen = activePointerScreenBounds()
+    if (seeThrough) QuickPanelSizing.boundingCanvas(initScreen.width, initScreen.height)
+    else QuickPanelSizing.of(initScreen.width, initScreen.height, preview = false, compact = true)
+  }
+  val size = screen?.let {
+    if (seeThrough) QuickPanelSizing.boundingCanvas(it.width, it.height)
+    else QuickPanelSizing.of(it.width, it.height, preview = split, compact = isCompact)
+  } ?: fallback
+  val state = rememberWindowState(
+    size = DpSize(size.width.dp + inset * 2, size.height.dp + inset * 2),
+    position = remember {
+      val b = initialOverlayBounds(activePointerScreenBounds(), fallback, inset.value.toInt())
+      WindowPosition(b.x.dp, b.y.dp)
+    },
+  )
   val privacySettings by shell.controller.privacy.settings.collectAsState()
   val secure by shell.controller.privacy.secureWindow.collectAsState()
   val states by shell.controller.addOns.states.collectAsState()
@@ -120,18 +147,35 @@ fun QuickPanelWindow(shell: Shell) {
         raiser.cancel()
         shell.controller.previewPlayer.stop()
         if (nativeMacOverlay) trawl.desktop.shell.MacNative.hideOverlay(window)
+        if (seeThrough) runCatching { window.opacity = 0f }
         return@LaunchedEffect
       }
       armed[0] = false
-      screen = runCatching { MouseInfo.getPointerInfo().device.defaultConfiguration.bounds }.getOrNull()
-        ?: GraphicsEnvironment.getLocalGraphicsEnvironment().defaultScreenDevice.defaultConfiguration.bounds
-      val nowSize = QuickPanelSizing.of(screen!!.width, screen!!.height, shell.panel.previewing.value)
-      if (nativeMacOverlay) {
-        placeWindowNow(window, screen!!, nowSize, inset)
+      val curScreen = activePointerScreenBounds()
+      screen = curScreen
+      val nowSize = if (seeThrough) {
+        QuickPanelSizing.boundingCanvas(curScreen.width, curScreen.height)
       } else {
-        placeNow(state, screen!!, nowSize, inset)
+        val nowHits = shell.panel.hits.value
+        val nowCalc = shell.panel.calc.value
+        val nowCompact = trawl.desktop.shell.QuickPanelState.isCompact(
+          shell.panel.query.value,
+          shell.panel.locked.value,
+          shell.panel.expanded.value,
+        )
+        val nowSplit = shell.panel.previewing.value && !shell.panel.locked.value && !nowCompact && (nowHits.isNotEmpty() || nowCalc != null)
+        QuickPanelSizing.of(curScreen.width, curScreen.height, preview = nowSplit, compact = nowCompact)
       }
+      if (nativeMacOverlay) {
+        placeWindowNow(window, curScreen, nowSize, inset)
+      } else {
+        placeNow(state, curScreen, nowSize, inset)
+      }
+      // Wait two Compose frames so remember(focusNonce) Animatables have laid out the centered State 1 pill and
+      // Skiko's Metal/OpenGL layer has presented the fresh pixels BEFORE revealing opacity -> 1f (zero stale-frame flash!).
       withFrameNanos { }
+      withFrameNanos { }
+      if (seeThrough) runCatching { window.opacity = 1f }
       if (!nativeMacOverlay) window.focusableWindowState = true
       if (shell.os == trawl.desktop.Os.MAC) {
         trawl.desktop.shell.MacNative.setJdkNonActivatingBit(window)
@@ -149,10 +193,12 @@ fun QuickPanelWindow(shell: Shell) {
         kick++
       }
     }
-    // The preview opening or closing changes the window's size: keep it centred and on screen.
-    LaunchedEffect(screen, previewing) {
-      screen?.let {
-        if (nativeMacOverlay) placeWindowNow(window, it, size, inset) else placeNow(state, it, size, inset)
+    // Keep non-transparent fallback windows sized to their active state; transparent overlays use ONE fixed bounding canvas.
+    LaunchedEffect(screen, split, isCompact) {
+      if (!seeThrough) {
+        screen?.let {
+          if (nativeMacOverlay) placeWindowNow(window, it, size, inset) else placeNow(state, it, size, inset)
+        }
       }
     }
     DisposableEffect(window) {
@@ -198,7 +244,20 @@ fun QuickPanelWindow(shell: Shell) {
             onDragStart = { shell.dragInProgress = true },
             onDragEnd = { shell.dragInProgress = false },
           ) {
-            Box { QuickPanel(shell.panel, shell.os, if (status is trawl.desktop.shell.HotkeyStatus.Active) label else null, focusNonce = raise, focusKick = kick, inset = inset, blurOn = blurOn, onDismiss = shell::hidePanel) }
+            Box {
+              QuickPanel(
+                shell.panel,
+                shell.os,
+                if (status is trawl.desktop.shell.HotkeyStatus.Active) label else null,
+                focusNonce = raise,
+                focusKick = kick,
+                inset = inset,
+                blurOn = blurOn,
+                onDismiss = shell::hidePanel,
+                animatedCanvas = seeThrough,
+                reduceMotion = reduceMotion || !visible,
+              )
+            }
           }
         }
       }
@@ -221,7 +280,11 @@ fun QuickPanelWindow(shell: Shell) {
           focusableWindowState = true
           defaultCloseOperation = javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE
           title = titleText
-          setSize(fallback.width + inset.value.toInt() * 2, fallback.height + inset.value.toInt() * 2)
+          // Born strictly centered on the active screen (NEVER at (0, 0) top-of-screen!) and masked until Frame 1 paints.
+          val initScreen = activePointerScreenBounds()
+          val initSize = if (seeThrough) QuickPanelSizing.boundingCanvas(initScreen.width, initScreen.height) else fallback
+          placeWindowNow(this, initScreen, initSize, inset)
+          if (seeThrough) runCatching { opacity = 0f }
           addWindowListener(object : WindowAdapter() {
             override fun windowClosing(e: WindowEvent?) { shell.hidePanel() }
           })
@@ -233,7 +296,16 @@ fun QuickPanelWindow(shell: Shell) {
         }
       },
       dispose = { it.dispose() },
-      update = { win -> win.title = titleText },
+      update = { win ->
+        win.title = titleText
+        // Synchronously place the window onto the pointer's current display BEFORE SwingWindow commits isVisible = true.
+        if (visible && !win.isVisible) {
+          val curScreen = activePointerScreenBounds()
+          val curSize = if (seeThrough) QuickPanelSizing.boundingCanvas(curScreen.width, curScreen.height) else size
+          if (seeThrough) runCatching { win.opacity = 0f }
+          placeWindowNow(win, curScreen, curSize, inset)
+        }
+      },
       content = panelBody,
     )
   } else {
@@ -257,13 +329,29 @@ private fun focusNonMacPanelCanvas(window: java.awt.Window) {
   }
 }
 
+/** Active screen bounds under the pointer (falling back safely to default display or 1440×900 in headless environments). */
+internal fun activePointerScreenBounds(): java.awt.Rectangle =
+  runCatching { MouseInfo.getPointerInfo().device.defaultConfiguration.bounds }.getOrNull()
+    ?: runCatching { GraphicsEnvironment.getLocalGraphicsEnvironment().defaultScreenDevice.defaultConfiguration.bounds }.getOrNull()
+    ?: java.awt.Rectangle(0, 0, 1440, 900)
+
+/** Pure centered bounding rectangle for the floating overlay window (never at `(0, 0)`). */
+internal fun initialOverlayBounds(
+  screen: java.awt.Rectangle,
+  size: QuickPanelSizing.Size,
+  insetPx: Int,
+): java.awt.Rectangle {
+  val w = size.width + insetPx * 2
+  val h = size.height + insetPx * 2
+  val x = QuickPanelSizing.left(screen.x, screen.width, w)
+  val y = QuickPanelSizing.top(screen.y, screen.height, size.height) - insetPx
+  return java.awt.Rectangle(x, y, w, h)
+}
+
 /** Places a custom macOS ComposeWindow directly (used by the NSPanel `Window(create = ...)` path). */
 private fun placeWindowNow(window: java.awt.Window, screen: java.awt.Rectangle, size: QuickPanelSizing.Size, inset: androidx.compose.ui.unit.Dp) {
-  val w = size.width + inset.value.toInt() * 2
-  val h = size.height + inset.value.toInt() * 2
-  val x = QuickPanelSizing.left(screen.x, screen.width, w)
-  val y = QuickPanelSizing.top(screen.y, screen.height, size.height) - inset.value.toInt()
-  window.setBounds(x, y, w, h)
+  val b = initialOverlayBounds(screen, size, inset.value.toInt())
+  window.setBounds(b.x, b.y, b.width, b.height)
 }
 
 /** Sets the window's size and puts it centred in the upper part of [screen], inside the transparent margin the shadow needs. */

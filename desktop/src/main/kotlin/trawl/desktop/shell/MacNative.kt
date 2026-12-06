@@ -5,6 +5,8 @@ import com.sun.jna.Library
 import com.sun.jna.Native
 import com.sun.jna.Pointer
 import com.sun.jna.StringArray
+import com.sun.jna.ptr.IntByReference
+import com.sun.jna.ptr.PointerByReference
 import java.awt.Window
 import java.io.File
 import trawl.desktop.Os
@@ -23,6 +25,7 @@ internal object MacNative {
   fun interface HotkeyCb : Callback { fun invoke() }
   fun interface DragEndCb : Callback { fun invoke(accepted: Int) }
   fun interface OutsideClickCb : Callback { fun invoke() }
+  fun interface FullScreenCb : Callback { fun invoke(entered: Int) }
 
   private interface Lib : Library {
     fun trawl_mac_is_secure_input_enabled(): Int
@@ -32,6 +35,7 @@ internal object MacNative {
     fun trawl_mac_hotkey_unregister()
     fun trawl_mac_system_hotkeys(buf: ByteArray, bufSize: Int): Int
     fun trawl_mac_configure_main(nsWindowPtr: Pointer)
+    fun trawl_mac_set_main_fullscreen_callback(nsWindowPtr: Pointer?, cb: FullScreenCb?)
     fun trawl_mac_configure_overlay(nsWindowPtr: Pointer)
     fun trawl_mac_raise_overlay(nsWindowPtr: Pointer, activateApp: Int)
     fun trawl_mac_hide_overlay(nsWindowPtr: Pointer)
@@ -49,6 +53,13 @@ internal object MacNative {
       pngLen: Int,
       onEnd: DragEndCb,
     ): Int
+    fun trawl_mac_app_icon_png(
+      path: String,
+      sizePx: Int,
+      outBytes: PointerByReference,
+      outLen: IntByReference,
+    ): Int
+    fun trawl_mac_free(ptr: Pointer?)
   }
 
   private val lib: Lib? by lazy {
@@ -100,6 +111,8 @@ internal object MacNative {
   private val permanentHotkeyCb = HotkeyCb { runCatching { hotkeyListener?.invoke() } }
   @Volatile private var outsideClickListener: (() -> Unit)? = null
   private val permanentOutsideClickCb = OutsideClickCb { runCatching { outsideClickListener?.invoke() } }
+  @Volatile private var mainFullScreenListener: ((Boolean) -> Unit)? = null
+  private val permanentMainFullScreenCb = FullScreenCb { entered -> runCatching { mainFullScreenListener?.invoke(entered != 0) } }
   private val activeDragCbs = java.util.Collections.synchronizedSet(mutableSetOf<DragEndCb>())
 
   /** Returns 0 = ok, 1 = taken, negative = OSStatus error, null = dylib unavailable. */
@@ -135,6 +148,57 @@ internal object MacNative {
     l.trawl_mac_configure_main(ns)
     return true
   }
+
+  /**
+   * Registers native macOS `NSWindowDidEnterFullScreenNotification` / `NSWindowDidExitFullScreenNotification`
+   * observers on the main window so OpenJDK can refresh its cached window insets even when outer frame bounds
+   * do not change (e.g., Maximized -> native Full Screen on notched MacBook Pros).
+   */
+  fun observeMainFullScreen(window: Window, onTransition: (entered: Boolean) -> Unit): Boolean {
+    val l = lib ?: return false
+    val ns = SecureWindow.nsWindowOf(window) ?: return false
+    mainFullScreenListener = onTransition
+    l.trawl_mac_set_main_fullscreen_callback(ns, permanentMainFullScreenCb)
+    return true
+  }
+
+  fun clearMainFullScreenObserver() {
+    val l = lib ?: return
+    mainFullScreenListener = null
+    l.trawl_mac_set_main_fullscreen_callback(null, null)
+  }
+
+  /**
+   * Forces OpenJDK 21's `LWWindowPeer` to re-query live `NSWindow` insets via `notifyReshape(x, y, w, h)`.
+   * Fixes the notched-MacBook Maximized <-> native Full-Screen bug where identical outer frames (`1512x949`)
+   * skip `windowDidResize:`, leaving `window.insets.top` stuck at `28` instead of `0` and shifting all clicks
+   * upward by 28 px (making `TopBar` and `FilterBarRow` appear unclickable in Full Screen).
+   */
+  fun syncAwtWindowInsets(window: Window): Boolean = runCatching {
+    if (!window.isDisplayable) return@runCatching false
+    val accessor = Class.forName("sun.awt.AWTAccessor").getMethod("getComponentAccessor").invoke(null)
+    val accessorType = Class.forName("sun.awt.AWTAccessor\$ComponentAccessor")
+    val peer = accessorType.getMethod("getPeer", java.awt.Component::class.java).invoke(accessor, window) ?: return@runCatching false
+    val bounds = runCatching {
+      peer.javaClass.getMethod("getBounds").apply { isAccessible = true }.invoke(peer) as? java.awt.Rectangle
+    }.getOrNull() ?: window.bounds
+    val notifyReshape = peer.javaClass.getMethod(
+      "notifyReshape",
+      Int::class.javaPrimitiveType,
+      Int::class.javaPrimitiveType,
+      Int::class.javaPrimitiveType,
+      Int::class.javaPrimitiveType,
+    ).apply { isAccessible = true }
+    notifyReshape.invoke(peer, bounds.x, bounds.y, bounds.width, bounds.height)
+    javax.swing.SwingUtilities.invokeLater {
+      if (window.isDisplayable) {
+        (window as? javax.swing.RootPaneContainer)?.rootPane?.revalidate()
+        window.validate()
+        window.repaint()
+      }
+    }
+    true
+  }.getOrDefault(false)
 
   fun configureOverlay(window: Window): Boolean {
     val l = lib ?: return false
@@ -311,5 +375,25 @@ internal object MacNative {
       return false
     }
     return true
+  }
+
+  /**
+   * Extracts the genuine macOS icon PNG for [path] via `NSWorkspace.sharedWorkspace.iconForFile:`
+   * (covers `Assets.car` system apps like Safari, Calculator, Notes, System Settings AND third-party `.app` bundles).
+   */
+  fun appIconPng(path: String, sizePx: Int = 96): ByteArray? {
+    val l = lib ?: return null
+    val outPtr = PointerByReference()
+    val outLen = IntByReference()
+    val ok = l.trawl_mac_app_icon_png(path, sizePx, outPtr, outLen)
+    val ptr = outPtr.value
+    try {
+      if (ok == 0 || ptr == null) return null
+      val len = outLen.value
+      if (len <= 0 || len > 8 * 1024 * 1024) return null
+      return ptr.getByteArray(0, len)
+    } finally {
+      if (ptr != null) l.trawl_mac_free(ptr)
+    }
   }
 }

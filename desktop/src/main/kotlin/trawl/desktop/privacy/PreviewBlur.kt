@@ -153,13 +153,22 @@ object PrivateThumbnails {
     if (!blurred) Thumbnails.peek(file, side, modifiedMillis)
     else synchronized(this) { cache["${file.absolutePath}|${modifiedMillis ?: file.lastModified()}"] }
 
+  /** Cancellable LIFO load for Compose UI grids: drops scrolled-past tiles immediately before touching disk. */
+  suspend fun loadSuspend(file: File, side: Int, blurred: Boolean, modifiedMillis: Long? = null): ImageBitmap? {
+    if (!blurred) return Thumbnails.loadSuspend(file, side, modifiedMillis)
+    peek(file, side, blurred = true, modifiedMillis = modifiedMillis)?.let { return it }
+    return trawl.desktop.ThumbDecodeQueue.submit { load(file, side, blurred = true, modifiedMillis = modifiedMillis) }
+  }
+
   /** Blocking: call it off the UI thread. */
   fun load(file: File, side: Int, blurred: Boolean, modifiedMillis: Long? = null): ImageBitmap? {
     if (!blurred) return Thumbnails.load(file, side, modifiedMillis)
     val key = "${file.absolutePath}|${modifiedMillis ?: file.lastModified()}"
     synchronized(this) { cache[key] }?.let { return it }
+    if (Thread.currentThread().isInterrupted) return null
     // Decode small: the blur keeps 12 px of it anyway.
     val img = Thumbnails.decode(file, Blurred.SHOWN) ?: return null
+    if (Thread.currentThread().isInterrupted) return null
     val bmp = Blurred.of(img).toComposeImageBitmap()
     synchronized(this) { cache[key] = bmp }
     return bmp

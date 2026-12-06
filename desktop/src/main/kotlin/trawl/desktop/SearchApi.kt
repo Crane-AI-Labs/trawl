@@ -113,8 +113,15 @@ data class SimilarTo(val id: Long, val name: String)
  */
 data class ActiveDate(val filter: DateFilter, val phrase: String? = null)
 
-/** What the Recent list asks the index for, and what came back. */
-class RecentList(val files: List<IndexedFile>, val hidden: Int)
+/** What the Recent list asks the index for, and what came back (supports infinite keyset pagination). */
+class RecentList(
+  val files: List<IndexedFile>,
+  val hidden: Int,
+  val nextCursor: IndexStore.RecentCursor? = null,
+  val hasMore: Boolean = false,
+  /** True for the initial balanced Recents shelf slice; continuation starts unified keyset pagination from cursor=null (deduped) so zero newer files are ever skipped. */
+  val balancedInitial: Boolean = false,
+)
 
 /**
  * The search the window and the quick panel both call. It owns nothing but the questions: the ranking, the sorts, the date ranges and the
@@ -130,11 +137,23 @@ class SearchApi(private val h: SearchHooks) {
   fun clearQueryCache() = queryCache.clear()
 
   /**
+   * Computes (or returns cached `< 0.01 ms`) query embedding for [query] using the shared [queryCache] so
+   * Stage-2 semantic app matching reuses the exact vector file search just computed with zero extra JNI calls.
+   */
+  suspend fun embedQuery(query: String, lane: String = "apps"): FloatArray? {
+    val q = query.trim()
+    if (q.isEmpty() || !h.modelReady()) return null
+    return queryCache.get(h.modelFingerprint(), q) { norm -> coalescerFor(lane).embed(norm, h.embed) }
+  }
+
+  /**
    * Words first (at once), then the fused answer (words and meaning together), as the phone's [ProgressiveSearch] does it. The first
    * emission has `complete = false` when a meaning answer is coming. [meaningDelayMs] holds the embed back while a word is still being
    * typed (the next keystroke cancels this flow first). [coalescerLane] isolates independent surfaces (e.g. main window vs quick panel)
    * so concurrent searches do not supersede each other's meaning embeds.
    */
+  fun enabledKinds(): Set<FileKind> = h.kinds()
+
   fun search(
     query: String,
     filter: KindFilter,
@@ -143,6 +162,13 @@ class SearchApi(private val h: SearchHooks) {
     meaningDelayMs: Long = 0,
     withSensitive: Boolean? = null,
     coalescerLane: String = "main",
+    allowedUriPrefixes: List<String>? = null,
+    excludePrivateBlurred: Boolean = false,
+    extensions: Set<String> = emptySet(),
+    kindsOverride: Set<FileKind>? = null,
+    allowedExactUris: Set<String> = emptySet(),
+    excludedUriPrefixes: List<String> = emptyList(),
+    excludedExactUris: Set<String> = emptySet(),
   ): Flow<SearchResults> = h.access.flow(SearchResults(query, emptyList(), 0, 0L, indexIncomplete = true)) {
     h.touch(query.trim(), filter)
     val st = h.searcher()
@@ -166,17 +192,181 @@ class SearchApi(private val h: SearchHooks) {
       wordsWeight = { q -> h.wordsWeight(q) },
       meaningWeight = { q, v -> h.meaningWeight(q, v) },
     )
-    emitAll(progressive.run(query, filter, ask, meaningDelayMs, view).map { onlyKinds(it, on, limit) })
+    emitAll(
+      progressive.run(
+        query, filter, ask, meaningDelayMs, view,
+        allowedUriPrefixes = allowedUriPrefixes,
+        excludePrivateBlurred = excludePrivateBlurred,
+        extensions = extensions,
+        kindsOverride = kindsOverride,
+        allowedExactUris = allowedExactUris,
+        excludedUriPrefixes = excludedUriPrefixes,
+        excludedExactUris = excludedExactUris,
+      ).map { onlyKinds(it, on, limit) },
+    )
   }.flowOn(Dispatchers.Default)
 
   /** The newest files (or the sort/date the view asks for), for the window before anything is typed. */
-  fun recent(filter: KindFilter, view: ResultView = ResultView.DEFAULT, limit: Int = RECENT_LIMIT, withSensitive: Boolean? = null): RecentList = h.access.read(RecentList(emptyList(), 0)) {
+  fun recent(
+    filter: KindFilter,
+    view: ResultView = ResultView.DEFAULT,
+    limit: Int = BROWSE_PAGE_SIZE,
+    withSensitive: Boolean? = null,
+    allowedUriPrefixes: List<String>? = null,
+    excludePrivateBlurred: Boolean = false,
+    extensions: Set<String> = emptySet(),
+    screenshotOnly: Boolean = false,
+    kindsOverride: Set<FileKind>? = null,
+    allowedExactUris: Set<String> = emptySet(),
+    excludedUriPrefixes: List<String> = emptyList(),
+    excludedExactUris: Set<String> = emptySet(),
+  ): RecentList = recentPage(
+    filter = filter,
+    view = view,
+    limit = limit,
+    cursor = null,
+    withSensitive = withSensitive,
+    allowedUriPrefixes = allowedUriPrefixes,
+    excludePrivateBlurred = excludePrivateBlurred,
+    extensions = extensions,
+    screenshotOnly = screenshotOnly,
+    kindsOverride = kindsOverride,
+    allowedExactUris = allowedExactUris,
+    excludedUriPrefixes = excludedUriPrefixes,
+    excludedExactUris = excludedExactUris,
+  )
+
+  /**
+   * Keyset-paginated browse slice (`WHERE (mtime, id) < (?, ?)` etc.) supporting infinite scrolling through 100k+ files
+   * with flat RAM. Requests `limit + 1` rows to compute exact [RecentList.hasMore] without a separate COUNT scan.
+   * For [screenshotOnly], advances across up to 8 bounded keyset windows so camera-photo bursts never stall infinite scroll.
+   */
+  fun recentPage(
+    filter: KindFilter,
+    view: ResultView = ResultView.DEFAULT,
+    limit: Int = BROWSE_PAGE_SIZE,
+    cursor: IndexStore.RecentCursor? = null,
+    withSensitive: Boolean? = null,
+    allowedUriPrefixes: List<String>? = null,
+    excludePrivateBlurred: Boolean = false,
+    extensions: Set<String> = emptySet(),
+    screenshotOnly: Boolean = false,
+    kindsOverride: Set<FileKind>? = null,
+    allowedExactUris: Set<String> = emptySet(),
+    excludedUriPrefixes: List<String> = emptyList(),
+    excludedExactUris: Set<String> = emptySet(),
+  ): RecentList = h.access.read(RecentList(emptyList(), 0)) {
     val st = h.store() ?: return@read RecentList(emptyList(), 0)
-    val kinds = filter.kinds.intersect(h.kinds())
+    val enabled = h.kinds()
+    val kinds = when {
+      kindsOverride != null -> kindsOverride.intersect(enabled)
+      screenshotOnly -> setOf(FileKind.SCREENSHOT, FileKind.IMAGE).intersect(enabled)
+      else -> filter.kinds.intersect(enabled)
+    }
+    if (kinds.isEmpty()) return@read RecentList(emptyList(), 0)
     val sensitive = withSensitive ?: h.includeSensitive()
-    val files = st.recent(kinds, limit, includeSensitive = sensitive, order = view.sort, dates = view.dates)
-    val hidden = if (sensitive) 0 else st.recentHiddenCount(kinds, view.dates)
-    RecentList(files, hidden)
+    val nowMs = System.currentTimeMillis()
+    if (!screenshotOnly) {
+      val fetched = st.recentPage(
+        kinds = kinds,
+        limit = limit + 1,
+        cursor = cursor,
+        includeSensitive = sensitive,
+        order = view.sort,
+        dates = view.dates,
+        nowMs = nowMs,
+        extensions = extensions,
+        allowedUriPrefixes = allowedUriPrefixes,
+        excludePrivateBlurred = excludePrivateBlurred,
+        allowedExactUris = allowedExactUris,
+        excludedUriPrefixes = excludedUriPrefixes,
+        excludedExactUris = excludedExactUris,
+      )
+      val moreRaw = fetched.size > limit
+      val window = if (moreRaw) fetched.take(limit) else fetched
+      val nextCursor = window.lastOrNull()?.let { IndexStore.RecentCursor.of(it, view.sort, nowMs) }
+      val hidden = if (cursor != null || sensitive) 0 else st.recentHiddenCount(kinds, view.dates)
+      return@read RecentList(files = window, hidden = hidden, nextCursor = nextCursor, hasMore = moreRaw)
+    }
+    // Bounded multi-window keyset scan for `type:screenshot` so bursts of non-screenshot camera photos never stall scrolling.
+    val matched = ArrayList<IndexedFile>(limit)
+    var cur = cursor
+    var moreRaw = false
+    val rawWindowSize = (limit * 4).coerceAtLeast(BROWSE_PAGE_SIZE)
+    for (attempt in 0 until SCREENSHOT_MAX_WINDOWS) {
+      val fetched = st.recentPage(
+        kinds = kinds,
+        limit = rawWindowSize + 1,
+        cursor = cur,
+        includeSensitive = sensitive,
+        order = view.sort,
+        dates = view.dates,
+        nowMs = nowMs,
+        extensions = extensions,
+        allowedUriPrefixes = allowedUriPrefixes,
+        excludePrivateBlurred = excludePrivateBlurred,
+        allowedExactUris = allowedExactUris,
+        excludedUriPrefixes = excludedUriPrefixes,
+        excludedExactUris = excludedExactUris,
+      )
+      moreRaw = fetched.size > rawWindowSize
+      val window = if (moreRaw) fetched.take(rawWindowSize) else fetched
+      for (f in window) {
+        if (InlineQueryFilters.isScreenshotFile(f)) matched += f
+      }
+      cur = window.lastOrNull()?.let { IndexStore.RecentCursor.of(it, view.sort, nowMs) }
+      if (matched.size >= limit || !moreRaw || cur == null) break
+    }
+    val hidden = if (cursor != null || sensitive) 0 else st.recentHiddenCount(kinds, view.dates)
+    RecentList(files = matched, hidden = hidden, nextCursor = cur, hasMore = moreRaw)
+  }
+
+  /**
+   * Balanced initial Recents feed across Photos/Screenshots, Videos, and Documents (plus Audio when enabled) so
+   * heavy document imports never crowd out photos or videos. Leaves [RecentList.nextCursor] null with
+   * [RecentList.balancedInitial] = true so infinite-scroll continuation starts cleanly from the top of the unified
+   * keyset timeline (deduplicated by file ID) without ever skipping newer files from any category.
+   */
+  fun recentBalanced(
+    view: ResultView = ResultView.DEFAULT,
+    perGroupLimit: Int = BALANCED_SHELF_LIMIT,
+    withSensitive: Boolean? = null,
+    extensions: Set<String> = emptySet(),
+  ): RecentList = h.access.read(RecentList(emptyList(), 0)) {
+    val st = h.store() ?: return@read RecentList(emptyList(), 0)
+    val enabled = h.kinds()
+    val sensitive = withSensitive ?: h.includeSensitive()
+    val nowMs = System.currentTimeMillis()
+    val photosKinds = setOf(FileKind.IMAGE, FileKind.SCREENSHOT).intersect(enabled)
+    val videoKinds = setOf(FileKind.VIDEO).intersect(enabled)
+    val docKinds = setOf(FileKind.DOCUMENT, FileKind.PDF).intersect(enabled)
+    val audioKinds = setOf(FileKind.AUDIO).intersect(enabled)
+
+    val combined = LinkedHashMap<Long, IndexedFile>()
+    var anyMore = false
+    fun fetchBucket(kinds: Set<FileKind>, cap: Int) {
+      if (kinds.isEmpty() || cap <= 0) return
+      val rows = st.recentPage(
+        kinds = kinds,
+        limit = cap + 1,
+        includeSensitive = sensitive,
+        order = view.sort,
+        dates = view.dates,
+        nowMs = nowMs,
+        extensions = extensions,
+      )
+      if (rows.size > cap) anyMore = true
+      rows.take(cap).forEach { combined.putIfAbsent(it.id, it) }
+    }
+    // Equal initial shelves across Photos, Videos, and Documents (+ smaller Audio slice).
+    fetchBucket(photosKinds, perGroupLimit)
+    fetchBucket(videoKinds, perGroupLimit)
+    fetchBucket(docKinds, perGroupLimit)
+    fetchBucket(audioKinds, (perGroupLimit / 2).coerceAtLeast(10))
+
+    val sorted = combined.values.sortedWith(compareByDescending<IndexedFile> { it.modifiedMillis }.thenByDescending { it.id })
+    val hidden = if (sensitive) 0 else st.recentHiddenCount(enabled, view.dates)
+    RecentList(files = sorted, hidden = hidden, nextCursor = null, hasMore = anyMore, balancedInitial = true)
   }
 
   /** The files whose pictures are closest to [file]'s own (the phone's "Find similar"). Empty for a file with no picture vector. */
@@ -213,8 +403,14 @@ class SearchApi(private val h: SearchHooks) {
     /** High ceiling matching Searcher's FTS5 cap (1000) so neither Main Window nor Quick Panel arbitrarily truncates matches. */
     const val LIMIT = 1000
     const val QUERY_CACHE_CAPACITY = 64
-    /** The Recent list is the library's newest files, not one screenful of them. */
-    const val RECENT_LIMIT = 600
+    /** Keyset page size for infinite browse scrolling (flat RAM over 100k+ files). */
+    const val BROWSE_PAGE_SIZE = 120
+    /** Max raw keyset windows scanned per page when filtering `type:screenshot` so camera bursts never stall scrolling. */
+    const val SCREENSHOT_MAX_WINDOWS = 8
+    /** Equal initial per-category shelf fetch for balanced Desktop Recents (Photos, Videos, Documents). */
+    const val BALANCED_SHELF_LIMIT = 40
+    /** Legacy alias kept for compatibility with callers referencing RECENT_LIMIT. */
+    const val RECENT_LIMIT = BROWSE_PAGE_SIZE
     const val SIMILAR_LIMIT = 60
     /** The preview's lead text: at most this many characters, from at most this many of the file's first chunks. */
     const val LEAD_CHARS = 1200
@@ -260,7 +456,13 @@ sealed interface ManualDate {
 }
 
 /** What a raw query, the chips and the sorts add up to: the words to search, the date, the order, and whether it is a search at all. */
-class Derived(val text: String, val date: ActiveDate?, val sort: SortOrder, val similar: Boolean = false) {
+class Derived(
+  val text: String,
+  val date: ActiveDate?,
+  val sort: SortOrder,
+  val similar: Boolean = false,
+  val inline: InlineQueryFilters.Parsed = InlineQueryFilters.Parsed(text),
+) {
   /** Browsing: no words and no "Find similar" (that is a result list of its own, with Best match). */
   val browse: Boolean get() = text.isEmpty() && !similar
   val view: ResultView get() = ResultView(sort, date?.filter?.range, date?.phrase)
@@ -312,15 +514,16 @@ class SearchSession(
   }
 
   fun derive(query: String): Derived = synchronized(lock) {
-    val parsed = DateParser.parse(query, now(), weekStart(), ignored)
+    val inline = InlineQueryFilters.parse(query)
+    val parsed = DateParser.parse(inline.remainingQuery, now(), weekStart(), ignored)
     val date = parsed.date?.let { ActiveDate(it.filter, it.phrase) } ?: when (val m = manualDate) {
       is ManualDate.Preset -> ActiveDate(DateParser.preset(m.preset, now(), weekStart()))
       is ManualDate.Picked -> ActiveDate(m.filter)
       null -> null
     }
     val text = parsed.text.trim()
-    val similar = similarTo != null && text.isEmpty()
-    Derived(text, date, if (text.isEmpty() && !similar) browseSort else resultsSort, similar)
+    val similar = similarTo != null && text.isEmpty() && !inline.hasInlineFilter
+    Derived(text, date, if (text.isEmpty() && !similar) browseSort else resultsSort, similar, inline)
   }
 
   /** A dismissed date phrase stays dismissed only while it is still in the box. Call on each new query text. */
@@ -358,7 +561,15 @@ class SearchSession(
    * empty; the similar list when "Find similar" is on. [meaningDelayMs] holds the embed back while a word is being typed. Cancel it with the
    * coroutine. With [quiet] a words-only interim answer is not reported (a refresh of a list the person is already reading must not flash).
    */
-  suspend fun load(query: String, filter: KindFilter, meaningDelayMs: Long, quiet: Boolean, report: (SessionAnswer) -> Unit) {
+  suspend fun load(
+    query: String,
+    filter: KindFilter,
+    meaningDelayMs: Long,
+    quiet: Boolean,
+    extraExtensions: Set<String> = emptySet(),
+    photosIncludesScreenshots: Boolean = true,
+    report: (SessionAnswer) -> Unit,
+  ) {
     withContext(Dispatchers.Default) { senseClock() }
     val d = derive(query)
     val skew = skewMs()
@@ -369,13 +580,50 @@ class SearchSession(
       report(SessionAnswer(d, "", r, null, similar, skew))
       return
     }
+    val enabledKinds = api.enabledKinds()
+    val effectiveKinds = d.inline.effectiveKinds(filter, enabledKinds, photosIncludesScreenshots = photosIncludesScreenshots)
+    val combinedExts = d.inline.extensions + extraExtensions
     if (d.text.isEmpty()) {
-      val recent = withContext(Dispatchers.Default) { api.recent(filter, d.view) }
+      if (effectiveKinds.isEmpty()) {
+        report(SessionAnswer(d, "", null, RecentList(emptyList(), 0), null, skew))
+        return
+      }
+      val recent = withContext(Dispatchers.Default) {
+        if (filter == KindFilter.ALL && !d.inline.hasInlineFilter && combinedExts.isEmpty() && d.view.sort == SortOrder.NEWEST && d.view.dates == null) {
+          api.recentBalanced(d.view)
+        } else {
+          api.recentPage(
+            filter = filter,
+            view = d.view,
+            limit = SearchApi.BROWSE_PAGE_SIZE,
+            cursor = null,
+            extensions = combinedExts,
+            screenshotOnly = d.inline.screenshotOnly,
+            kindsOverride = effectiveKinds,
+          )
+        }
+      }
       report(SessionAnswer(d, "", null, recent, null, skew))
       return
     }
+    if (effectiveKinds.isEmpty()) {
+      report(SessionAnswer(d, d.text, SearchResults(d.text, emptyList(), 0, 0L, indexIncomplete = false), null, null, skew))
+      return
+    }
     var phraseWasContent = false
-    api.search(d.text, filter, d.view, meaningDelayMs = meaningDelayMs).collect { results ->
+    api.search(
+      d.text,
+      filter,
+      d.view,
+      meaningDelayMs = meaningDelayMs,
+      extensions = combinedExts,
+      kindsOverride = effectiveKinds,
+    ).collect { rawResults ->
+      val results = if (!d.inline.screenshotOnly) rawResults else {
+        val kept = rawResults.hits.withIndex().filter { InlineQueryFilters.isScreenshotFile(it.value.file) }
+        val strong = kept.count { it.index < rawResults.strongCount }
+        rawResults.copy(hits = kept.map { it.value }, strongCount = strong)
+      }
       val phrase = d.date?.phrase
       if (results.complete && results.hits.isEmpty() && phrase != null && !phraseWasContent && phraseIsContent(query, filter, phrase)) {
         phraseWasContent = true
@@ -384,7 +632,7 @@ class SearchSession(
       if (quiet && !results.complete) return@collect
       report(SessionAnswer(d, d.text, results, null, null, skew))
     }
-    if (phraseWasContent) load(query, filter, 0L, quiet, report)   // the phrase is in `ignored` now: the same query, without the date chip
+    if (phraseWasContent) load(query, filter, 0L, quiet, extraExtensions, photosIncludesScreenshots, report)   // the phrase is in `ignored` now: the same query, without the date chip
   }
 
   /** Asks the query again with [phrase] read as words. If that proves the phrase was content, it stays in [ignored] and this returns true. */

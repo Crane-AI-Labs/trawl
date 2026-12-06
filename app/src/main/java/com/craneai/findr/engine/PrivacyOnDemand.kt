@@ -6,6 +6,7 @@ import com.craneai.findr.core.FindrLog as Log
 import com.craneai.findr.core.IndexedFile
 import com.craneai.findr.core.PrivacyCheck
 import com.craneai.findr.core.PrivateLook
+import com.craneai.findr.core.trawlExceptionHandler
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -32,7 +33,7 @@ class PrivacyOnDemand(private val context: Context, private val engine: FindrEng
     override fun hashCode() = id.hashCode()
   }
 
-  private val scope = CoroutineScope(SupervisorJob() + PrivacyPass.dispatcher)
+  private val scope = CoroutineScope(SupervisorJob() + PrivacyPass.dispatcher + trawlExceptionHandler(TAG))
   private val fresh = ConcurrentHashMap<Long, Float>()
   // Waits for a scroll to stop, not for the search box's focus hold (userInteracting): the results being looked at must unblur.
   private val queue = OnDemandQueue<Ask, Float?>(scope, hold = { while (engine.userScrolling) delay(HOLD_POLL_MS) }) { scoreNow(it) }

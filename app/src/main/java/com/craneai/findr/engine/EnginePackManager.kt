@@ -8,6 +8,7 @@ import com.craneai.findr.core.PackDef
 import com.craneai.findr.core.PackManager
 import com.craneai.findr.core.PackProblem
 import com.craneai.findr.core.PackState
+import com.craneai.findr.core.rethrowIfCancellationOrFatal
 import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -132,6 +133,7 @@ class EnginePackManager(
             is AsrModelInstaller.Outcome.Incomplete -> problems += r.problems
           }
         } catch (t: Throwable) {
+          t.rethrowIfCancellationOrFatal()
           problems += "${candidate.label}: $t"
         }
       }

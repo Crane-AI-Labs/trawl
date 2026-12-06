@@ -46,6 +46,12 @@ data class AddOnDef(
   val supported: () -> Boolean = { true },
   /** Comes with the models file instead of being added on its own (Speech): the card says whether it is there, and offers nothing to add. */
   val bundled: Boolean = false,
+  /** True for the 5 optional East African speech language packs (`speech-lg`, `speech-sw`, `speech-nyn`, `speech-ach`, `speech-xog`). */
+  val isSpeechLanguagePack: Boolean = false,
+  /** ISO-639 language code for speech language packs (e.g. `"lg"`, `"sw"`), null otherwise. */
+  val languageCode: String? = null,
+  /** True for preview/beta language packs (e.g. Lusoga). */
+  val beta: Boolean = false,
 ) {
   val available: Boolean get() = files != null
   val sizeMb: Long get() = sizeBytes / 1_000_000
@@ -94,18 +100,49 @@ object AddOnCatalog {
     bundled = true,
   )
 
-  val all: List<AddOnDef> = listOf(privacy, speech)
+  private fun speechPackDef(entry: DesktopSpeechPacks.Entry): AddOnDef = AddOnDef(
+    id = entry.id,
+    nameKey = entry.nameKey,
+    benefitKey = entry.benefitKey,
+    costKey = "addon_speech_pack_cost",
+    sizeBytes = entry.sizeBytes,
+    files = AddOnFiles(
+      dir = entry.dir,
+      manifest = entry.files,
+      folderName = entry.folderName,
+      archive = entry.archive,
+    ),
+    supported = DesktopAsr::nativeAvailable,
+    isSpeechLanguagePack = true,
+    languageCode = entry.language,
+    beta = entry.beta,
+  )
+
+  val speechLg: AddOnDef = speechPackDef(DesktopSpeechPacks.lg)
+  val speechSw: AddOnDef = speechPackDef(DesktopSpeechPacks.sw)
+  val speechNyn: AddOnDef = speechPackDef(DesktopSpeechPacks.nyn)
+  val speechAch: AddOnDef = speechPackDef(DesktopSpeechPacks.ach)
+  val speechXog: AddOnDef = speechPackDef(DesktopSpeechPacks.xog)
+
+  /** Core desktop add-ons (Privacy pack + bundled English Speech). */
+  val core: List<AddOnDef> = listOf(privacy, speech)
+
+  /** All 5 optional East African speech language packs (Luganda, Swahili, Runyankore, Acholi, Lusoga). */
+  val speechLanguagePacks: List<AddOnDef> = listOf(speechLg, speechSw, speechNyn, speechAch, speechXog)
+
+  val all: List<AddOnDef> = core + speechLanguagePacks
   fun byId(id: String): AddOnDef? = all.firstOrNull { it.id == id }
 }
 
 /**
  * F4: which add-ons the first-run page offers. Only what can be added on this computer today (Speech has no signed bundle yet, the
- * Privacy pack needs an engine that runs here) and is not already added. Taken once when the page opens, so a card the person just acted
- * on stays to show "Added" instead of vanishing under their finger. Empty means no extras section at all.
+ * Privacy pack needs an engine that runs here) and is not already added. Optional regional speech language packs stay in Settings so
+ * first-run stays focused. Taken once when the page opens, so a card the person just acted on stays to show "Added" instead of
+ * vanishing under their finger. Empty means no extras section at all.
  */
 object AddOnOffer {
   fun idsAtFirstRun(defs: List<AddOnDef>, states: Map<String, AddOnState>): List<String> =
-    defs.filter { it.available && it.supported() && states[it.id] !is AddOnState.Installed }.map { it.id }
+    defs.filter { it.available && !it.isSpeechLanguagePack && it.supported() && states[it.id] !is AddOnState.Installed }.map { it.id }
 }
 
 /** Why an add-on could not be added: the words come from `addon_problem_<name>`. */

@@ -32,7 +32,7 @@ object Strings {
   /** The text for [key] with [args] filled in. A key nobody wrote shows as itself, in brackets, so it is seen and not silent. */
   fun get(key: String, vararg args: Any?): String {
     val raw = local?.getProperty(key) ?: english.getProperty(key) ?: return "[$key]"
-    return if (args.isEmpty()) raw else String.format(Locale.ROOT, raw, *args)
+    return if (args.isEmpty()) raw.replace("%%", "%") else String.format(Locale.ROOT, raw, *args)
   }
 
   /**

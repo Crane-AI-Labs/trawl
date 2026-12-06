@@ -128,7 +128,7 @@ class IndexService(
   /** The decoder for videos and sound; null when this computer has none. Asked again every half minute while it is null (ffmpeg may get installed). */
   private val decoderChoice: () -> MediaDecoder? = { MediaDecoders.choose(dataDir) },
   /** Opens the index (blocking). Tests pass one that fails first. It calls its argument at each transient failure so the window can say so at once. */
-  private val openStore: (onTransient: (Throwable) -> Unit) -> IndexStore = { onRetry -> IndexStore.open(File(dataDir, "index"), readers = DESKTOP_READERS, log = log, onRetry = onRetry, fastOpen = true) },
+  private val openStore: ((onTransient: (Throwable) -> Unit) -> IndexStore)? = null,
   /** The wait before an index that would not open is tried again, doubling up to a minute. [retryOpen] skips the wait. */
   private val openBackoffMs: Long = StoreOpener.FIRST_BACKOFF_MS,
   /** Free bytes on the drive that holds the index; tests pass numbers. */
@@ -147,15 +147,17 @@ class IndexService(
   private val includeSensitive: () -> Boolean = { false },
   internal val access: IndexAccess = IndexAccess(),
   private val shredFile: (File) -> Long = VectorFile::shred,
+  initialCompactVectors: Boolean = false,
 ) : AutoCloseable {
+  @Volatile private var compactVectors: Boolean = initialCompactVectors
   /**
    * The index opens in the background and is tried again until it opens ([StoreOpener], the phone's own state machine). A busy or
    * unreadable file used to end the app at start; now the window shows a calm card ([IndexUi.openProblem]) and the worker waits.
    */
-  private val openScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+  private val openScope = CoroutineScope(SupervisorJob() + Dispatchers.IO + trawlExceptionHandler("index-open", log))
   private val opener = StoreOpener<IndexStore>(
     scope = openScope, ioDispatcher = Dispatchers.IO,
-    open = openStore,
+    open = openStore ?: ::openDefaultStore,
     classify = IndexOpenProblems::classify,
     prepare = ::prepareStore,
     onFailed = { problem, n -> log("the index is not open ($problem, failed opens: $n); trying again") },
@@ -227,10 +229,14 @@ class IndexService(
   // ---- videos and recordings (worker thread; the @Volatile flags are read by [publish] from other threads) ----
   @Volatile private var decoder: MediaDecoder? = null
   @Volatile private var decoderCheckedAt = 0L
+  @Volatile private var activeSpeechPackDir: File? = null
+  @Volatile private var activeSpeechPackStamp: String? = null
   private val asr = DesktopAsr(
     File(File(dataDir, "models"), ModelSetup.ASR_DIR),
     threads = { asrThreads(speed) },
     onReleased = { log("asr: released idle speech models") },
+    packDir = { activeSpeechPackDir },
+    reading = { if (activeSpeechPackDir != null) DesktopLocalSpeech.Router(speechGate) else null },
   )
   private var speechWas: Boolean? = null
   @Volatile private var speechInstalled = false
@@ -252,6 +258,7 @@ class IndexService(
   private class Skip(val skipped: List<Path>, val skippedFiles: Set<Path>) : Job
   private class RemoveFiles(val ids: List<Long>) : Job
   private class Speed(val speed: LearningSpeed) : Job
+  private class SetSpeechPack(val packDir: File?, val stamp: String?) : Job
   private data object Wake : Job
 
   private val queue = LinkedBlockingQueue<Job>()
@@ -267,7 +274,7 @@ class IndexService(
   private var generation = 0
   private val lifecycleLock = Any()
   private var disposed = false
-  private var pendingForgot: Forgot? = null
+  @Volatile private var pendingForgot: Forgot? = null
   private var worker = newWorker()
 
   private fun newWorker() = Thread(::loop, "trawl-index").apply { isDaemon = true }
@@ -301,7 +308,10 @@ class IndexService(
   }
 
   /** Try opening the index again now rather than at the end of the wait (the calm card's Retry button). */
-  fun retryOpen() = access.read(Unit) { opener.retryNow() }
+  fun retryOpen() {
+    if (pendingForgot != null) return
+    access.read(Unit) { opener.retryNow() }
+  }
 
   // ---- what the window asks ------------------------------------------------------------------------------------
 
@@ -333,6 +343,18 @@ class IndexService(
   }
   fun rescan() { decoderCheckedAt = 0L; queue.add(Rescan) }
   fun attachModel(file: File) { queue.add(Attach(file)) }
+
+  /** Activates (or clears) the optional East African speech language pack and queues non-English media for catch-up transcription. */
+  fun setSpeechPack(packDir: File?, stamp: String?) {
+    queue.add(SetSpeechPack(packDir, stamp))
+  }
+
+  /** Releases the native sherpa-onnx handle for the active speech language pack immediately (before removing its files). */
+  fun releaseLocalSpeech() {
+    activeSpeechPackDir = null
+    activeSpeechPackStamp = null
+    asr.releaseLocal()
+  }
 
   /**
    * What the person chose in Settings. The kinds and the pause apply at once (the next file, the next query); a change to the skipped
@@ -413,9 +435,214 @@ class IndexService(
   }
   // ---- end SEARCH PACKAGE (A) ------------------------------------------------------------------------------------------------------
 
+  /** Embeds an installed app's OS-native semantic profile using the already-loaded on-device EmbeddingGemma model. */
+  fun embedDocumentForApp(title: String, text: String): FloatArray? = embedder?.document(text, title)
+
+  /** Stable fingerprint of the active text embedding model for [trawl.desktop.apps.SemanticAppIndex] cache validation. */
+  fun embedderFingerprint(): String = "${modelName ?: ""}:$modelBytes"
+
   /** Newest files, for the window before anything is typed. */
   fun recent(filter: KindFilter, limit: Int = 60, withSensitive: Boolean = includeSensitive()): List<IndexedFile> =
     access.read(emptyList()) { opener.current?.recent(filter.kinds.intersect(kinds), limit, includeSensitive = withSensitive) ?: emptyList() }
+
+  /** Clean & Space Saver snapshot across exact duplicates, visual near-duplicates, old screenshots, and large files. */
+  fun scanCleanSnapshot(
+    withSensitive: Boolean = includeSensitive(),
+    oldScreenshotDays: Int = trawl.desktop.clean.DuplicateScanner.DEFAULT_OLD_SCREENSHOT_DAYS,
+    largeFileMinBytes: Long = trawl.desktop.clean.DuplicateScanner.DEFAULT_LARGE_FILE_MIN_BYTES,
+    similarPhotoThreshold: Float = trawl.desktop.clean.SimilarPhotoScanner.DEFAULT_THRESHOLD,
+    protectedFolders: Set<java.nio.file.Path> = emptySet(),
+  ): trawl.desktop.clean.CleanSnapshot? = access.read(null) {
+    val st = opener.current ?: return@read null
+    trawl.desktop.clean.DuplicateScanner(st, log).scanSnapshot(
+      includeSensitive = withSensitive,
+      oldScreenshotDays = oldScreenshotDays,
+      largeFileMinBytes = largeFileMinBytes,
+      similarPhotoThreshold = similarPhotoThreshold,
+      protectedFolders = protectedFolders,
+    )
+  }
+
+  /** Recomputes ONLY visual near-duplicate photo groups at [threshold] without re-hashing exact duplicates. */
+  fun scanSimilarPhotoGroups(
+    threshold: Float,
+    excludeFileIds: Set<Long> = emptySet(),
+    protectedFolders: Set<java.nio.file.Path> = emptySet(),
+    withSensitive: Boolean = includeSensitive(),
+  ): List<trawl.desktop.clean.DuplicateGroup>? = access.read(null) {
+    val st = opener.current ?: return@read null
+    trawl.desktop.clean.SimilarPhotoScanner(st).findSimilarPhotoGroups(
+      threshold = threshold,
+      includeSensitive = withSensitive,
+      excludeFileIds = excludeFileIds,
+      protectedFolders = protectedFolders,
+    )
+  }
+
+  /** Runs the 3-stage duplicate scanner strictly among [files] (used by Multi-Select Inspector's `Check duplicates`). */
+  fun checkDuplicatesAmong(files: List<IndexedFile>): trawl.desktop.clean.DuplicateScanner.ScanResult? = access.read(null) {
+    val st = opener.current ?: return@read null
+    trawl.desktop.clean.DuplicateScanner(st, log).checkDuplicatesAmong(files)
+  }
+
+  /** Finds semantically/visually similar files to [seed] at cosine similarity >= [minSimilarity]. */
+  fun selectSimilarMatches(
+    seed: IndexedFile,
+    minSimilarity: Float,
+    sameKindOnly: Boolean,
+    limit: Int = 100,
+    withSensitive: Boolean = includeSensitive(),
+  ): List<trawl.desktop.clean.SimilarMatch> = access.read(emptyList()) {
+    val st = opener.current ?: return@read emptyList()
+    trawl.desktop.clean.SimilarPhotoScanner(st).selectSimilar(
+      seed = seed,
+      minSimilarity = minSimilarity,
+      sameKindOnly = sameKindOnly,
+      limit = limit,
+      includeSensitive = withSensitive,
+    )
+  }
+
+  /** Reads indexed screenshots older than [cutoffMs] (pass `Long.MAX_VALUE` for all indexed screenshots). */
+  fun screenshotsOlderThan(
+    cutoffMs: Long,
+    withSensitive: Boolean = includeSensitive(),
+    protectedFolders: Set<java.nio.file.Path> = emptySet(),
+    limit: Int = 500,
+  ): List<IndexedFile> =
+    access.read(emptyList()) {
+      val norm = trawl.desktop.clean.SmartKeepRanker.normalizeFolders(protectedFolders)
+      opener.current?.screenshotsOlderThan(cutoffMs, includeSensitive = withSensitive, limit = limit)
+        ?.filterNot { trawl.desktop.clean.SmartKeepRanker.isUnderAnyNormalizedFolder(it, norm) }
+        ?: emptyList()
+    }
+
+  /** Reads persisted Clean "remember kept files" preferences (`clean_keep_prefs`). */
+  fun readCleanKeepPrefs(): Set<Long> = access.read(emptySet()) {
+    opener.current?.readCleanKeepPrefs() ?: emptySet()
+  }
+
+  /** Saves [keepIds] and unprotects [removeIds] in `clean_keep_prefs`. */
+  fun saveCleanKeepPrefs(keepIds: Collection<Long>, removeIds: Collection<Long> = emptyList()) {
+    access.read(Unit) {
+      opener.current?.saveCleanKeepPrefs(keepIds, removeIds)
+    }
+  }
+
+  /** Clears all persisted Clean keep preferences (`clean_keep_prefs`). */
+  fun clearCleanKeepPrefs() {
+    access.read(Unit) {
+      opener.current?.clearCleanKeepPrefs()
+    }
+  }
+
+  /** Builds a read-only dry-run [trawl.desktop.clean.OrganizationPlan] for all direct indexed files inside [folderPath]. */
+  fun planOrganizeFolder(
+    folderPath: String,
+    destinationRoot: String,
+    strategy: trawl.desktop.clean.OrganizeStrategy,
+    protectedFolders: List<String> = emptyList(),
+    withSensitive: Boolean = includeSensitive(),
+  ): trawl.desktop.clean.OrganizationPlan? = access.read(null) {
+    val st = opener.current ?: return@read null
+    val files = st.indexedFilesInFolder(folderPath, directChildrenOnly = true, includeSensitive = withSensitive, limit = 10_000)
+    val label = File(folderPath).name.ifBlank { folderPath }
+    trawl.desktop.clean.OrganizeEngine(st, log = log).plan(
+      files = files,
+      sourceLabel = label,
+      destinationRoot = destinationRoot,
+      strategy = strategy,
+      protectedFolders = protectedFolders,
+      includeSensitive = withSensitive,
+      sourceFolderPath = folderPath,
+    )
+  }
+
+  /** Builds a read-only dry-run [trawl.desktop.clean.OrganizationPlan] for an explicit list of selected [files]. */
+  fun planOrganizeFiles(
+    files: List<IndexedFile>,
+    sourceLabel: String,
+    destinationRoot: String,
+    strategy: trawl.desktop.clean.OrganizeStrategy,
+    protectedFolders: List<String> = emptyList(),
+    withSensitive: Boolean = includeSensitive(),
+  ): trawl.desktop.clean.OrganizationPlan? = access.read(null) {
+    val st = opener.current ?: return@read null
+    trawl.desktop.clean.OrganizeEngine(st, log = log).plan(
+      files = files,
+      sourceLabel = sourceLabel,
+      destinationRoot = destinationRoot,
+      strategy = strategy,
+      protectedFolders = protectedFolders,
+      includeSensitive = withSensitive,
+    )
+  }
+
+  /** Atomically executes [plan], updating SQLite locations in-place and recording an undo batch. */
+  fun applyOrganizationPlan(
+    plan: trawl.desktop.clean.OrganizationPlan,
+    excludedFileIds: Set<Long> = emptySet(),
+    folderRenames: Map<String, String> = emptyMap(),
+  ): trawl.desktop.clean.OrganizationApplyResult? = access.read(null) {
+    val st = opener.current ?: return@read null
+    trawl.desktop.clean.OrganizeEngine(st, log = log).apply(
+      plan = plan,
+      excludedFileIds = excludedFileIds,
+      folderRenames = folderRenames,
+    )
+  }
+
+  /** Atomically moves [files] directly into [targetDir] with collision safety and SQLite undo journal. */
+  fun moveFilesToFolder(
+    files: List<IndexedFile>,
+    targetDir: String,
+  ): trawl.desktop.clean.OrganizationApplyResult? = access.read(null) {
+    val st = opener.current ?: return@read null
+    trawl.desktop.clean.OrganizeEngine(st, log = log).moveFilesToFolder(files, targetDir)
+  }
+
+  /** Reverts a recorded organization batch in reverse order and restores SQLite locations in-place. */
+  fun undoOrganizationBatch(batchId: String): trawl.desktop.clean.OrganizationUndoResult? = access.read(null) {
+    val st = opener.current ?: return@read null
+    trawl.desktop.clean.OrganizeEngine(st, log = log).undo(batchId)
+  }
+
+  /** Lists recent organization batches (newest first) for the Undo History tab. */
+  fun listOrganizationBatches(limit: Int = 30): List<IndexStore.StoredOrgBatch> = access.read(emptyList()) {
+    opener.current?.listOrganizationBatches(limit) ?: emptyList()
+  }
+
+  /** Discovers read-only cross-folder Virtual Smart Collections ("Topics") with zero disk mutations. */
+  fun discoverTopics(
+    protectedFolders: List<String> = emptyList(),
+    withSensitive: Boolean = includeSensitive(),
+  ): trawl.desktop.clean.TopicsSnapshot? = access.read(null) {
+    val st = opener.current ?: return@read null
+    trawl.desktop.clean.TopicsEngine(st, log = log).discover(
+      protectedFolders = protectedFolders,
+      includeSensitive = withSensitive,
+    )
+  }
+
+  /** Lazily discovers topics and computes the Whole-Disk 3D Data Map Milky Way projection (`<= 30,000` stars) in bounded heap. */
+  fun buildDataMapProjection(
+    protectedFolders: List<String> = emptyList(),
+    withSensitive: Boolean = includeSensitive(),
+  ): Pair<trawl.desktop.clean.TopicsSnapshot, trawl.desktop.clean.DataMapProjection>? = access.read(null) {
+    val st = opener.current ?: return@read null
+    val (snap, topicVecs) = trawl.desktop.clean.TopicsEngine(st, log = log).discoverWithVectors(
+      protectedFolders = protectedFolders,
+      includeSensitive = withSensitive,
+    )
+    val projection = trawl.desktop.clean.DataMapProjector.projectWholeDisk(
+      snapshot = snap,
+      topicVectorsByFileId = topicVecs,
+      store = st,
+      protectedFolders = protectedFolders,
+      includeSensitive = withSensitive,
+    )
+    snap to projection
+  }
 
   /** How many files a folder holds in the index, for Settings. */
   fun countUnder(folder: File): Int = access.read(0) {
@@ -443,6 +670,37 @@ class IndexService(
   }
 
   fun indexBytes(): Long = access.read(0L) { opener.current?.bytesOnDisk() ?: 0L }
+
+  private fun openDefaultStore(onRetry: (Throwable) -> Unit): IndexStore =
+    IndexStore.open(
+      File(dataDir, "index"),
+      readers = DESKTOP_READERS,
+      log = log,
+      onRetry = onRetry,
+      fastOpen = true,
+      storage = com.craneai.findr.index.StorageConfig(compactVectors = compactVectors),
+    )
+
+  /** Applies opt-in Compact Index (SQ8-only) mode safely under [IndexStore]'s write lock:
+   *  - Turning ON closes and nulls any live `fp16Sidecar` BEFORE shredding/deleting `vectors_fp16.bin`, and skips FP16 on new writes.
+   *  - Turning OFF re-enables FP16 writes and queues understood files missing FP16 blobs for background rebuild. */
+  fun setCompactVectors(on: Boolean) {
+    compactVectors = on
+    val requeued = access.read(-1) {
+      val st = opener.current ?: return@read -1
+      st.setCompactVectors(on)
+    }
+    if (requeued > 0) {
+      bump()
+      queue.add(Wake)
+    } else if (requeued < 0 && on) {
+      val sidecar = File(File(dataDir, "index"), com.craneai.findr.search.Fp16Sidecar.FILE_NAME)
+      if (sidecar.isFile) {
+        com.craneai.findr.search.Fp16Sidecar.shredAndDelete(sidecar)
+        log("compact index enabled before open: removed ${com.craneai.findr.search.Fp16Sidecar.FILE_NAME}")
+      }
+    }
+  }
 
   /** The detail panel's numbers (counts per kind, what waits, what failed and why, sizes), or null while the index is not open. Cheap enough to ask when the panel opens and when [IndexUi.generation] moves. */
   fun detail(): IndexAdmin.Detail? =
@@ -473,54 +731,48 @@ class IndexService(
       old?.bytesOnDisk() ?: 0L,
     )
     pendingForgot = before
-    var restarted = false
-    try {
-      old?.close()
-      searcher = null
-      wordsReader = null
-      indexer = null
-      mediaIndexer = null
-      vectors.shred()
-      val directory = File(dataDir, "index").toPath()
-      check(!Files.isSymbolicLink(directory)) { "the index directory is a symbolic link" }
-      if (Files.exists(directory)) Files.walk(directory).use { paths ->
-        paths.sorted(Comparator.reverseOrder()).forEach { path ->
-          if (path != directory) {
-            if (Files.isRegularFile(path) && !Files.isSymbolicLink(path)) runCatching { shredFile(path.toFile()) }
-            try {
-              Files.deleteIfExists(path)
-            } catch (_: java.io.IOException) {
-              // Windows may hold an un-GC'd mmap section on a freshly shredded vectors.bin; mark for deleteOnExit so recovery never wedges.
-              path.toFile().deleteOnExit()
-            }
+    old?.close()
+    searcher = null
+    wordsReader = null
+    indexer = null
+    mediaIndexer = null
+    vectors.shred()
+    val directory = File(dataDir, "index").toPath()
+    check(!Files.isSymbolicLink(directory)) { "the index directory is a symbolic link" }
+    if (Files.exists(directory)) Files.walk(directory).use { paths ->
+      paths.sorted(Comparator.reverseOrder()).forEach { path ->
+        if (path != directory) {
+          if (Files.isRegularFile(path) && !Files.isSymbolicLink(path)) shredFile(path.toFile())
+          try {
+            Files.deleteIfExists(path)
+          } catch (_: java.io.IOException) {
+            // Windows may hold an un-GC'd mmap section on a freshly shredded vectors.bin; mark for deleteOnExit so recovery never wedges.
+            path.toFile().deleteOnExit()
           }
         }
       }
-      scans.clear()
-      scanning = false
-      sessionDone = 0
-      wordsSessionDone = 0
-      mediaDone = 0
-      generation++
-      _ui.value = IndexUi(generation = generation)
-      opener.start()
-      runBlocking { opener.await() } ?: error("the fresh index could not open")
-      OwnerOnlyPermissions.hardenDataDir(dataDir)
-      embedder?.let { engine ->
-        store.ensureModelFingerprint("desktop:${modelName}:${modelBytes}")
-        indexer = Indexer(store, vectors, engine, ocr)
-        buildMedia()
-      }
-      rescan()
-      pendingForgot = null
-      restarted = true
-      before
-    } finally {
-      if (!restarted) runCatching { opener.start() }
-      closed = false
-      access.resume()
-      if (!worker.isAlive) worker = newWorker().also { it.start() }
     }
+    scans.clear()
+    scanning = false
+    sessionDone = 0
+    wordsSessionDone = 0
+    mediaDone = 0
+    generation++
+    _ui.value = IndexUi(generation = generation)
+    opener.start()
+    runBlocking { opener.await() } ?: error("the fresh index could not open")
+    OwnerOnlyPermissions.hardenDataDir(dataDir)
+    embedder?.let { engine ->
+      store.ensureModelFingerprint("desktop:${modelName}:${modelBytes}")
+      indexer = Indexer(store, vectors, engine, ocr)
+      buildMedia()
+    }
+    rescan()
+    pendingForgot = null
+    closed = false
+    access.resume()
+    if (!worker.isAlive) worker = newWorker().also { it.start() }
+    before
   }
 
   override fun close(): Unit = synchronized(lifecycleLock) {
@@ -575,8 +827,9 @@ class IndexService(
       } catch (_: InterruptedException) {
         return
       } catch (t: Throwable) {
-        log("index worker: ${t.javaClass.simpleName} ${t.message}")
-        _ui.update { it.copy(phase = Phase.ERROR, error = t.message ?: t.javaClass.simpleName) }
+        t.rethrowIfCancellationOrFatal()
+        log("index worker: ${t.javaClass.simpleName}")
+        _ui.update { it.copy(phase = Phase.ERROR, error = UserErrorMapper.toUserMessage(t, "open_problem_other")) }
         try { Thread.sleep(2000) } catch (_: InterruptedException) { return }
       }
     }
@@ -598,6 +851,19 @@ class IndexService(
         if (drop(job.ids) > 0) bump()
       }
       is Speed -> applySpeed(job.speed)
+      is SetSpeechPack -> {
+        val changed = activeSpeechPackStamp != job.stamp || activeSpeechPackDir != job.packDir
+        activeSpeechPackDir = job.packDir
+        activeSpeechPackStamp = job.stamp
+        if (changed) asr.releaseLocal()
+        if (job.packDir != null && job.stamp != null) {
+          val n = DesktopSpeechCatchUp.requeue(store, job.stamp)
+          if (n > 0) {
+            log("speech pack ${job.stamp}: queued $n non-English files for re-transcription")
+            bump()
+          }
+        }
+      }
       is Reconcile -> {
         if (paused) {   // on hold: the folders stay noted in dirtyPending and are walked once, when the person resumes
           reconcileDeferred = false; reconcileQueued.set(false)
@@ -739,8 +1005,9 @@ class IndexService(
         clearCache = { EngineGuard.clearCache(cache, file.name) }, log = { log(it) },
       )
     } catch (t: Throwable) {
-      log("model ${file.name}: ${t.javaClass.simpleName} ${t.message}")
-      _ui.update { it.copy(modelLoading = false, error = "model: ${t.message ?: t.javaClass.simpleName}") }
+      t.rethrowIfCancellationOrFatal()
+      log("model ${file.name}: ${t.javaClass.simpleName}")
+      _ui.update { it.copy(modelLoading = false, error = UserErrorMapper.toUserMessage(t, "open_problem_other")) }
       return
     }
     val e = when (loaded) {
@@ -1482,10 +1749,17 @@ class IndexService(
     /** The vectors' own file, next to the database (the phone's name for it). */
     const val VECTORS_FILE = "vectors.bin"
 
-    /** Failed opens in a row with one reason before the quick retries stop: out of memory will not mend by waiting, the rest might. */
-    fun openSettleAfter(p: IndexOpenProblem): Int = if (p == IndexOpenProblem.MEMORY) 3 else 8
-    /** After that: no timer for out of memory (Try again, or restart), one try every 15 minutes for the rest. */
-    fun openSettledWaitMs(p: IndexOpenProblem): Long? = if (p == IndexOpenProblem.MEMORY) null else 15 * 60_000L
+    /** Failed opens in a row with one reason before the quick retries stop: a newer-schema index settles immediately, out of memory after 3, the rest 8. */
+    fun openSettleAfter(p: IndexOpenProblem): Int = when (p) {
+      IndexOpenProblem.TOO_NEW -> 1
+      IndexOpenProblem.MEMORY -> 3
+      else -> 8
+    }
+    /** After that: no timer for a newer-schema index or out of memory (waits for update / Rebuild / Try again), one try every 15 minutes for the rest. */
+    fun openSettledWaitMs(p: IndexOpenProblem): Long? = when (p) {
+      IndexOpenProblem.TOO_NEW, IndexOpenProblem.MEMORY -> null
+      else -> 15 * 60_000L
+    }
 
     const val DISK_CHECK_MS = 10_000L
     /** Concurrent SQLite reader connections on desktop so interactive typing never queues behind background status/folder counts. */

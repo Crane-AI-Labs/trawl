@@ -77,6 +77,10 @@ internal object IndexRecovery {
       if (rows.firstOrNull() != "ok") throw Damaged("table $table failed its check: ${rows.firstOrNull() ?: "no answer"}")
     }
     val problem = ftsFailure(db) ?: return false
+    val hasFtsContent = (db.long("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'fts_content'") ?: 0L) > 0L
+    if (!hasFtsContent) {
+      throw Damaged("contentless full-text index is inconsistent (${FindrLog.brief(problem)})", problem)
+    }
     log("full-text index is inconsistent (${FindrLog.brief(problem)}); rebuilding it from the stored words, files and vectors are kept")
     try {
       db.transaction { db.run("INSERT INTO fts(fts) VALUES('rebuild')") }
@@ -134,9 +138,21 @@ internal object IndexRecovery {
       val segments = copyRanges(db, "SELECT MIN(id), MAX(id) FROM old.segments", columnsOf(db, "segments")?.let { cols ->
         "INSERT OR IGNORE INTO main.segments($cols) SELECT $cols FROM old.segments WHERE id BETWEEN ? AND ? AND file IN (SELECT id FROM main.files)"
       })
-      // The words: the text lives only in fts_content (name and body as c0 and c1), so a word row that cannot be read is a segment without words.
+      // The words: copy fts_content when present, plus compression_dicts and segment_text tables when present.
       val words = copyRanges(db, "SELECT MIN(id), MAX(id) FROM old.fts_content",
         "INSERT OR IGNORE INTO main.fts(rowid, name, body) SELECT id, c0, c1 FROM old.fts_content WHERE id BETWEEN ? AND ? AND id IN (SELECT id FROM main.segments)")
+      runCatching {
+        if ((db.long("SELECT COUNT(*) FROM old.sqlite_master WHERE type = 'table' AND name = 'compression_dicts'") ?: 0L) > 0L) {
+          db.exec("INSERT OR IGNORE INTO main.compression_dicts(dict_id, created_at, sample_count, bytes) SELECT dict_id, created_at, sample_count, bytes FROM old.compression_dicts")
+        }
+        if ((db.long("SELECT COUNT(*) FROM old.sqlite_master WHERE type = 'table' AND name = 'segment_text'") ?: 0L) > 0L) {
+          copyRanges(
+            db,
+            "SELECT MIN(segment_id), MAX(segment_id) FROM old.segment_text",
+            "INSERT OR IGNORE INTO main.segment_text(segment_id, body_zstd) SELECT segment_id, body_zstd FROM old.segment_text WHERE segment_id BETWEEN ? AND ? AND segment_id IN (SELECT id FROM main.segments)",
+          )
+        }
+      }
       runCatching {
         db.exec(
           "INSERT OR REPLACE INTO meta(key, value) SELECT key, value FROM old.meta WHERE key NOT IN " +

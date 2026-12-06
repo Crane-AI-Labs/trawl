@@ -24,7 +24,6 @@
 
 #define STACK_DIM_MAX 2048
 #define BLOCK_ROWS 1024
-#define HEAP_BLOCK_BYTES (64 * 1024)
 
 static inline float read_f32(const uint8_t *ptr) {
   float v;
@@ -40,7 +39,7 @@ static inline float dot_sq8_2term(
     float v_scale,
     float q_hi_scale,
     float q_lo_scale) {
-  if (!isfinite(v_scale) || v_scale == 0.0f || !isfinite(q_hi_scale) || !isfinite(q_lo_scale)) {
+  if (v_scale == 0.0f) {
     return 0.0f;
   }
   int32_t sum_hi = 0;
@@ -79,8 +78,7 @@ static inline float dot_sq8_2term(
     sum_hi += vi * (int32_t)q_hi[i];
     sum_lo += vi * (int32_t)q_lo[i];
   }
-  double prod = ((double)sum_hi * (double)q_hi_scale + (double)sum_lo * (double)q_lo_scale) * (double)v_scale;
-  return isfinite(prod) ? (float)prod : 0.0f;
+  return (float)(((double)sum_hi * (double)q_hi_scale + (double)sum_lo * (double)q_lo_scale) * (double)v_scale);
 }
 
 static int load_query(
@@ -93,10 +91,7 @@ static int load_query(
     int8_t **out_hi,
     int8_t **out_lo,
     int *heap_alloc) {
-  if (dim <= 0 || !j_qhi || !j_qlo) return 0;
-  jsize hi_len = (*env)->GetArrayLength(env, j_qhi);
-  jsize lo_len = (*env)->GetArrayLength(env, j_qlo);
-  if (hi_len < dim || lo_len < dim) return 0;
+  if (dim <= 0) return 0;
   if (dim <= STACK_DIM_MAX) {
     *out_hi = stack_hi;
     *out_lo = stack_lo;
@@ -107,22 +102,12 @@ static int load_query(
     if (!*out_hi || !*out_lo) {
       free(*out_hi);
       free(*out_lo);
-      *out_hi = NULL;
-      *out_lo = NULL;
       return 0;
     }
     *heap_alloc = 1;
   }
   (*env)->GetByteArrayRegion(env, j_qhi, 0, (jsize)dim, (jbyte *)*out_hi);
-  if ((*env)->ExceptionCheck(env)) {
-    if (*heap_alloc) { free(*out_hi); free(*out_lo); *heap_alloc = 0; }
-    return 0;
-  }
   (*env)->GetByteArrayRegion(env, j_qlo, 0, (jsize)dim, (jbyte *)*out_lo);
-  if ((*env)->ExceptionCheck(env)) {
-    if (*heap_alloc) { free(*out_hi); free(*out_lo); *heap_alloc = 0; }
-    return 0;
-  }
   return 1;
 }
 
@@ -152,9 +137,7 @@ JNIEXPORT void JNICALL Java_com_craneai_findr_search_Sq8Native_scoreChunkDirect(
     jfloatArray out,
     jint outOffset) {
   (void)cls;
-  if (!chunk || !out || rowTo <= rowFrom || dim <= 0 || rowFrom < 0 || outOffset < 0) return;
-  jlong out_len = (jlong)(*env)->GetArrayLength(env, out);
-  if ((jlong)outOffset + (jlong)(rowTo - rowFrom) > out_len) return;
+  if (rowTo <= rowFrom || dim <= 0) return;
 
   const uint8_t *base = (const uint8_t *)(*env)->GetDirectBufferAddress(env, chunk);
   jlong cap = (*env)->GetDirectBufferCapacity(env, chunk);
@@ -162,7 +145,7 @@ JNIEXPORT void JNICALL Java_com_craneai_findr_search_Sq8Native_scoreChunkDirect(
 
   jlong vec_end = (jlong)vecsOffset + (jlong)rowTo * (jlong)dim;
   jlong scale_end = (jlong)scalesOffset + (jlong)rowTo * 4LL;
-  if (vecsOffset < 0 || scalesOffset < 0 || vec_end > cap || scale_end > cap) return;
+  if (vecsOffset < 0 || scalesOffset < 0 || rowFrom < 0 || vec_end > cap || scale_end > cap) return;
 
   int8_t stack_hi[STACK_DIM_MAX];
   int8_t stack_lo[STACK_DIM_MAX];
@@ -187,7 +170,6 @@ JNIEXPORT void JNICALL Java_com_craneai_findr_search_Sq8Native_scoreChunkDirect(
       scores_buf[k] = dot_sq8_2term(vecs_base + (size_t)r * (size_t)dim, q_hi, q_lo, (int)dim, sc, qHiScale, qLoScale);
     }
     (*env)->SetFloatArrayRegion(env, out, (jsize)dst, (jsize)n, scores_buf);
-    if ((*env)->ExceptionCheck(env)) break;
     row += n;
     dst += n;
   }
@@ -217,10 +199,7 @@ JNIEXPORT void JNICALL Java_com_craneai_findr_search_Sq8Native_scoreChunkDirectF
     jfloatArray out,
     jint outOffset) {
   (void)cls;
-  if (!chunk || !j_kinds || !j_allowed || !out || rowTo <= rowFrom || dim <= 0 || rowFrom < 0 || kindsOffset < 0 || outOffset < 0) return;
-  jlong count = (jlong)rowTo - (jlong)rowFrom;
-  if ((jlong)kindsOffset + count > (jlong)(*env)->GetArrayLength(env, j_kinds)) return;
-  if ((jlong)outOffset + count > (jlong)(*env)->GetArrayLength(env, out)) return;
+  if (rowTo <= rowFrom || dim <= 0) return;
 
   const uint8_t *base = (const uint8_t *)(*env)->GetDirectBufferAddress(env, chunk);
   jlong cap = (*env)->GetDirectBufferCapacity(env, chunk);
@@ -228,13 +207,12 @@ JNIEXPORT void JNICALL Java_com_craneai_findr_search_Sq8Native_scoreChunkDirectF
 
   jlong vec_end = (jlong)vecsOffset + (jlong)rowTo * (jlong)dim;
   jlong scale_end = (jlong)scalesOffset + (jlong)rowTo * 4LL;
-  if (vecsOffset < 0 || scalesOffset < 0 || vec_end > cap || scale_end > cap) return;
+  if (vecsOffset < 0 || scalesOffset < 0 || rowFrom < 0 || vec_end > cap || scale_end > cap) return;
 
   jsize allowed_len = (*env)->GetArrayLength(env, j_allowed);
   if (allowed_len <= 0 || allowed_len > 64) return;
   jboolean allowed[64];
   (*env)->GetBooleanArrayRegion(env, j_allowed, 0, allowed_len, allowed);
-  if ((*env)->ExceptionCheck(env)) return;
 
   int8_t stack_hi[STACK_DIM_MAX];
   int8_t stack_lo[STACK_DIM_MAX];
@@ -256,7 +234,6 @@ JNIEXPORT void JNICALL Java_com_craneai_findr_search_Sq8Native_scoreChunkDirectF
     int n = end - row;
     if (n > BLOCK_ROWS) n = BLOCK_ROWS;
     (*env)->GetByteArrayRegion(env, j_kinds, (jsize)k_off, (jsize)n, kinds_buf);
-    if ((*env)->ExceptionCheck(env)) break;
     for (int k = 0; k < n; k++) {
       int kind = (int)(uint8_t)kinds_buf[k];
       if (kind >= (int)allowed_len || !allowed[kind]) {
@@ -268,7 +245,6 @@ JNIEXPORT void JNICALL Java_com_craneai_findr_search_Sq8Native_scoreChunkDirectF
       scores_buf[k] = dot_sq8_2term(vecs_base + (size_t)r * (size_t)dim, q_hi, q_lo, (int)dim, sc, qHiScale, qLoScale);
     }
     (*env)->SetFloatArrayRegion(env, out, (jsize)dst, (jsize)n, scores_buf);
-    if ((*env)->ExceptionCheck(env)) break;
     row += n;
     k_off += n;
     dst += n;
@@ -297,9 +273,7 @@ JNIEXPORT void JNICALL Java_com_craneai_findr_search_Sq8Native_scoreRowsDirect(
     jfloatArray out,
     jint outOffset) {
   (void)cls;
-  if (!chunk || !j_rows || !out || rowsTo <= rowsFrom || dim <= 0 || rowsFrom < 0 || outOffset < 0) return;
-  if ((jlong)rowsTo > (jlong)(*env)->GetArrayLength(env, j_rows)) return;
-  if ((jlong)outOffset + ((jlong)rowsTo - (jlong)rowsFrom) > (jlong)(*env)->GetArrayLength(env, out)) return;
+  if (rowsTo <= rowsFrom || dim <= 0) return;
 
   const uint8_t *base = (const uint8_t *)(*env)->GetDirectBufferAddress(env, chunk);
   jlong cap = (*env)->GetDirectBufferCapacity(env, chunk);
@@ -324,17 +298,11 @@ JNIEXPORT void JNICALL Java_com_craneai_findr_search_Sq8Native_scoreRowsDirect(
     int n = end - pos;
     if (n > BLOCK_ROWS) n = BLOCK_ROWS;
     (*env)->GetIntArrayRegion(env, j_rows, (jsize)pos, (jsize)n, rows_buf);
-    if ((*env)->ExceptionCheck(env)) break;
     for (int k = 0; k < n; k++) {
       int r = (int)rows_buf[k];
-      if (r < 0) {
-        scores_buf[k] = 0.0f;
-        continue;
-      }
-      jlong next_row = (jlong)r + 1LL;
-      jlong vec_end = (jlong)vecsOffset + next_row * (jlong)dim;
-      jlong scale_end = (jlong)scalesOffset + next_row * 4LL;
-      if (vec_end > cap || scale_end > cap) {
+      jlong vec_end = (jlong)vecsOffset + (jlong)(r + 1) * (jlong)dim;
+      jlong scale_end = (jlong)scalesOffset + (jlong)(r + 1) * 4LL;
+      if (r < 0 || vec_end > cap || scale_end > cap) {
         scores_buf[k] = 0.0f;
         continue;
       }
@@ -342,7 +310,6 @@ JNIEXPORT void JNICALL Java_com_craneai_findr_search_Sq8Native_scoreRowsDirect(
       scores_buf[k] = dot_sq8_2term(vecs_base + (size_t)r * (size_t)dim, q_hi, q_lo, (int)dim, sc, qHiScale, qLoScale);
     }
     (*env)->SetFloatArrayRegion(env, out, (jsize)dst, (jsize)n, scores_buf);
-    if ((*env)->ExceptionCheck(env)) break;
     pos += n;
     dst += n;
   }
@@ -368,13 +335,7 @@ JNIEXPORT void JNICALL Java_com_craneai_findr_search_Sq8Native_scoreHeap(
     jfloatArray out,
     jint outOffset) {
   (void)cls;
-  if (!j_vecs || !j_scales || !out || rowTo <= rowFrom || dim <= 0 || rowFrom < 0 || outOffset < 0) return;
-  jlong vecs_len = (jlong)(*env)->GetArrayLength(env, j_vecs);
-  jlong scales_len = (jlong)(*env)->GetArrayLength(env, j_scales);
-  jlong out_len = (jlong)(*env)->GetArrayLength(env, out);
-  if ((jlong)rowTo * (jlong)dim > vecs_len) return;
-  if ((jlong)rowTo > scales_len) return;
-  if ((jlong)outOffset + ((jlong)rowTo - (jlong)rowFrom) > out_len) return;
+  if (rowTo <= rowFrom || dim <= 0 || rowFrom < 0) return;
 
   int8_t stack_hi[STACK_DIM_MAX];
   int8_t stack_lo[STACK_DIM_MAX];
@@ -384,9 +345,7 @@ JNIEXPORT void JNICALL Java_com_craneai_findr_search_Sq8Native_scoreHeap(
   if (!load_query(env, j_qhi, j_qlo, (int)dim, stack_hi, stack_lo, &q_hi, &q_lo, &heap_alloc)) return;
 
   int total_rows = (int)(rowTo - rowFrom);
-  int block_rows = HEAP_BLOCK_BYTES / (int)dim;
-  if (block_rows > 64) block_rows = 64;
-  if (block_rows < 1) block_rows = 1;
+  int block_rows = 64;
   int8_t *vec_buf = (int8_t *)malloc((size_t)block_rows * (size_t)dim);
   float scale_buf[64];
   float score_buf[64];
@@ -400,15 +359,12 @@ JNIEXPORT void JNICALL Java_com_craneai_findr_search_Sq8Native_scoreHeap(
   int left = total_rows;
   while (left > 0) {
     int n = left < block_rows ? left : block_rows;
-    (*env)->GetByteArrayRegion(env, j_vecs, (jsize)((jlong)row * (jlong)dim), (jsize)((jlong)n * (jlong)dim), (jbyte *)vec_buf);
-    if ((*env)->ExceptionCheck(env)) break;
+    (*env)->GetByteArrayRegion(env, j_vecs, (jsize)((size_t)row * (size_t)dim), (jsize)((size_t)n * (size_t)dim), (jbyte *)vec_buf);
     (*env)->GetFloatArrayRegion(env, j_scales, (jsize)row, (jsize)n, scale_buf);
-    if ((*env)->ExceptionCheck(env)) break;
     for (int k = 0; k < n; k++) {
       score_buf[k] = dot_sq8_2term(vec_buf + (size_t)k * (size_t)dim, q_hi, q_lo, (int)dim, scale_buf[k], qHiScale, qLoScale);
     }
     (*env)->SetFloatArrayRegion(env, out, (jsize)dst, (jsize)n, score_buf);
-    if ((*env)->ExceptionCheck(env)) break;
     row += n;
     dst += n;
     left -= n;

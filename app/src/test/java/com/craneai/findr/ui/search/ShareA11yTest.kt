@@ -115,10 +115,11 @@ class ShareA11yTest {
     search("school", fontScale)
     val rows = nodes().filter { it.config.contains(SemanticsActions.OnClick) && desc(it).contains(", ") && desc(it).contains("school", ignoreCase = true) && !desc(it).startsWith("Share") && !desc(it).startsWith("Copy") }
     assertTrue("no document row found in ${nodes().map { desc(it) }.filter { it.isNotEmpty() }}", rows.isNotEmpty())
-    // The age the row shows in its subtitle ("PDF  ·  folder  ·  2 hours ago", merged into the row's node) is the one it has to announce.
+    // The age the row shows in its subtitle ("PDF  ·  folder  ·  2 hours ago" or "... · 6 pages") is the one it has to announce.
     for (r in rows) {
       val texts = r.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text }
-      val age = texts.firstOrNull { "  ·  " in it }?.substringAfterLast("  ·  ")
+      val parts = texts.firstOrNull { "  ·  " in it }?.split("  ·  ").orEmpty()
+      val age = parts.getOrNull(2) ?: parts.lastOrNull()
       assertTrue("no subtitle with an age in $texts", age != null)
       assertTrue("row announcement '${desc(r)}' lacks its age '$age'", desc(r).contains(age!!))
     }

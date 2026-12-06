@@ -199,12 +199,12 @@ class IndexWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
     // The system's stop reaches this guard the moment it cancels the worker, not when the (possibly mid-file) run unwinds. That
     // matters on phones that freeze a background app a second after its service ends (Transsion Hiber): the resume request has to
     // be queued before that, or nothing ever runs again (the research notes).
-    val guard = CoroutineScope(currentCoroutineContext()).launch(Dispatchers.IO) {
+    val guard = CoroutineScope(currentCoroutineContext() + com.craneai.findr.core.trawlExceptionHandler(TAG)).launch(Dispatchers.IO) {
       try { awaitCancellation() } finally { if (isStopped) afterSystemStop(engine) }
     }
     // Does this phone let us work with the screen off? A one-second tick, kept while the run lives; a late tick is a freeze.
     val meter = ScreenOffMeter()
-    val screenOffTicker = CoroutineScope(currentCoroutineContext()).launch(Dispatchers.IO) {
+    val screenOffTicker = CoroutineScope(currentCoroutineContext() + com.craneai.findr.core.trawlExceptionHandler(TAG)).launch(Dispatchers.IO) {
       var ticks = 0
       try {
         while (true) {
@@ -301,7 +301,7 @@ class IndexWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
     startForeground(R.string.notif_getting_ready)
     if (mustStop() && unprotectedStop) { endUnprotected(engine); return Result.success() }
     engine.workerState = engine.workerState.copy(running = true, pauseReason = null, lastError = null)
-    val quickScope = CoroutineScope(currentCoroutineContext() + SupervisorJob(currentCoroutineContext()[Job]))
+    val quickScope = CoroutineScope(currentCoroutineContext() + SupervisorJob(currentCoroutineContext()[Job]) + com.craneai.findr.core.trawlExceptionHandler(TAG))
     var quickJob: Job? = null
     try {
       engine.crawl(forceFull = false)
@@ -458,7 +458,7 @@ class IndexWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
     if (mustStop() && unprotectedStop) { endUnprotected(engine); return Result.success() }
     engine.workerState = engine.workerState.copy(running = true, pauseReason = null, lastError = null)
     // The quick-look pass (D2) runs beside the words pass and the embedding loop, on its own thread (QuickLookPass).
-    val quickScope = CoroutineScope(currentCoroutineContext() + SupervisorJob(currentCoroutineContext()[Job]))
+    val quickScope = CoroutineScope(currentCoroutineContext() + SupervisorJob(currentCoroutineContext()[Job]) + com.craneai.findr.core.trawlExceptionHandler(TAG))
     var quickJob: Job? = null
     var quickEndedAt = 0L
     fun startQuickLook() {

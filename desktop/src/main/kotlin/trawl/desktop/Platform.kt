@@ -57,6 +57,25 @@ object Platform {
     return "$path --quick"
   }
 
+  /**
+   * Executable path used in local MCP client configs (`Trawl --mcp`), preferring jpackage's launcher, then the running Trawl binary,
+   * then the standard per-OS installed location.
+   */
+  fun mcpExecutablePath(
+    os: Os = this.os,
+    appPath: String? = System.getProperty("jpackage.app-path"),
+    running: String? = runCatching { ProcessHandle.current().info().command().orElse(null) }.getOrNull(),
+    env: Map<String, String> = System.getenv(),
+  ): String {
+    appPath?.takeIf { it.isNotBlank() }?.let { return it }
+    running?.takeIf { File(it).name.removeSuffix(".exe").equals("Trawl", ignoreCase = true) }?.let { return it }
+    return when (os) {
+      Os.MAC -> "/Applications/Trawl.app/Contents/MacOS/Trawl"
+      Os.WINDOWS -> env["LOCALAPPDATA"]?.takeIf { it.isNotBlank() }?.let { "$it\\Programs\\Trawl\\Trawl.exe" } ?: "Trawl.exe"
+      Os.LINUX -> "/opt/trawl/bin/Trawl"
+    }
+  }
+
   private fun readUserDirs(home: File): String? = runCatching { File(home, ".config/user-dirs.dirs").takeIf { it.isFile }?.readText() }.getOrNull()
 
   /** [videos] and [music] are where the first-run list finds the videos and recordings the Video and Audio boxes read (Movies on a Mac). */

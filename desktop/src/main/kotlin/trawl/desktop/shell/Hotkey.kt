@@ -13,14 +13,20 @@ enum class Mod(val token: String) { CTRL("ctrl"), ALT("alt"), SHIFT("shift"), ME
 data class Hotkey(val mods: Set<Mod>, val key: String) {
   val spec: String get() = (Mod.entries.filter { it in mods }.map { it.token } + key.lowercase()).joinToString("+")
 
+  /** Individual human-readable key names in OS order (e.g., `["Command", "Space"]`, `["Control", "Shift", "Space"]`). */
+  fun parts(os: Os): List<String> = Mod.entries.filter { it in mods }.map { modName(it, os) } + keyName(key)
+
   /** What the person sees, in their OS's words. */
-  fun label(os: Os): String = (Mod.entries.filter { it in mods }.map { modName(it, os) } + keyName(key)).joinToString("+")
+  fun label(os: Os): String = parts(os).joinToString("+")
 
   /**
    * A shortcut that would steal ordinary typing is refused: it needs Ctrl, Alt or Meta (Shift alone is just a capital letter), and a
    * bare F-key is what every app already uses.
    */
   val usable: Boolean get() = key in KEYS && mods.any { it == Mod.CTRL || it == Mod.ALT || it == Mod.META }
+
+  /** One-click shortcut preset shown in Settings -> General. */
+  data class Preset(val hotkey: Hotkey, val replaceSpotlight: Boolean = false)
 
   companion object {
     val KEYS: List<String> = ('A'..'Z').map { it.toString() } + ('0'..'9').map { it.toString() } + (1..12).map { "F$it" } + "SPACE"
@@ -43,6 +49,23 @@ data class Hotkey(val mods: Set<Mod>, val key: String) {
     }
 
     private fun hk(vararg m: Mod) = Hotkey(m.toSet(), "SPACE")
+
+    /** macOS Spotlight's default `Command + Space` shortcut, supported via the guided Spotlight override flow. */
+    val MAC_SPOTLIGHT: Hotkey = hk(Mod.META)
+
+    /** One-click shortcut presets per OS (macOS offers guided `Command + Space` Spotlight replacement first). */
+    fun presets(os: Os): List<Preset> = when (os) {
+      Os.MAC -> listOf(
+        Preset(MAC_SPOTLIGHT, replaceSpotlight = true),
+        Preset(hk(Mod.ALT)),
+        Preset(hk(Mod.CTRL, Mod.SHIFT)),
+      )
+      Os.WINDOWS, Os.LINUX -> listOf(
+        Preset(hk(Mod.ALT)),
+        Preset(hk(Mod.CTRL, Mod.ALT)),
+        Preset(hk(Mod.CTRL, Mod.SHIFT)),
+      )
+    }
 
     /**
      * The default, per OS. Chosen from the shortcuts each OS and the common launchers already own (table in internal/research/desktop-shell.md):

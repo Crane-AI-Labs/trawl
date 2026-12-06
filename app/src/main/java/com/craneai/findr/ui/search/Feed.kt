@@ -2,6 +2,8 @@ package com.craneai.findr.ui.search
 
 import androidx.annotation.StringRes
 import com.craneai.findr.R
+import com.craneai.findr.apps.AppBlendPolicy
+import com.craneai.findr.apps.AppSearchEntry
 import com.craneai.findr.core.FileKind
 import com.craneai.findr.core.IndexedFile
 import com.craneai.findr.core.KindFilter
@@ -17,8 +19,8 @@ enum class ResultViewMode { GRID, LIST }
 sealed interface FeedItem {
   val key: String
 
-  data class Header(@param:StringRes val title: Int) : FeedItem {
-    override val key get() = "header-$title"
+  data class Header(@param:StringRes val title: Int, val keySuffix: String = "") : FeedItem {
+    override val key get() = if (keySuffix.isEmpty()) "header-$title" else "header-$title-$keySuffix"
   }
 
   /** A thumbnail in the grid (photos, screenshots, videos with no text to show). */
@@ -37,6 +39,11 @@ sealed interface FeedItem {
    */
   data class PhotosPeek(val count: Int, val more: Boolean) : FeedItem {
     override val key get() = "photos-peek"
+  }
+
+  /** A full-width launchable Android app row (Stage-1 lexical or Stage-2 semantic app match). */
+  data class AppRow(val app: AppSearchEntry) : FeedItem {
+    override val key get() = "app-${app.packageName}"
   }
 
   /** The fold: "Weaker matches (n)". */
@@ -174,6 +181,39 @@ fun buildResultFeed(
     if (weakExpanded) out += layoutTier(weak, headers = false, sorted, listMode, prioritizeImagesAndDocs)
   }
   return out
+}
+
+/**
+ * Blends Stage-1 lexical and Stage-2 semantic app hits into Main Search's [fileFeed]:
+ * - Stage-1 exact/prefix lexical apps ALWAYS lead at the top.
+ * - Stage-2 semantic-only apps sit with apps at the top unless [fileHits] already contain a literal exact-filename
+ *   match for every content word of [query] (in which case exact-filename files lead so file search is never hijacked).
+ */
+fun blendMainFeedWithApps(
+  lexicalApps: List<AppSearchEntry>,
+  semanticApps: List<AppSearchEntry>,
+  fileHits: List<SearchHit>,
+  fileFeed: List<FeedItem>,
+  query: String,
+): List<FeedItem> {
+  if (lexicalApps.isEmpty() && semanticApps.isEmpty()) return fileFeed
+  val lexRows = lexicalApps.map { FeedItem.AppRow(it) }
+  val semRows = semanticApps.map { FeedItem.AppRow(it) }
+  val showAppsHeader = fileFeed.isNotEmpty()
+  fun headerOrEmpty(rows: List<FeedItem>, suffix: String = ""): List<FeedItem> =
+    if (rows.isEmpty()) emptyList()
+    else if (showAppsHeader) listOf(FeedItem.Header(R.string.section_apps, keySuffix = suffix)) + rows
+    else rows
+
+  if (semRows.isEmpty()) {
+    return headerOrEmpty(lexRows) + fileFeed
+  }
+  val exactFileExists = AppBlendPolicy.hasExactFilenameMatch(fileHits, query)
+  return if (!exactFileExists) {
+    headerOrEmpty(lexRows + semRows) + fileFeed
+  } else {
+    headerOrEmpty(lexRows) + fileFeed + headerOrEmpty(semRows, suffix = "related")
+  }
 }
 
 /** Browsing with a sort or a date chosen: the files in the order the index returned them, as one list with no headings. */

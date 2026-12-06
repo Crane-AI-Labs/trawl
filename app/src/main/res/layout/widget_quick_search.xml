@@ -1,30 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A search bar with no logic: tapping anywhere opens the quick search panel (QuickSearchWidget sets the click). -->
+<!-- 4x1 Compact Pill Widget: Trawl mark + search hint + 3 one-tap kind buttons (Photos, Docs, Voice). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
   android:id="@+id/widget_root"
   android:layout_width="match_parent"
   android:layout_height="match_parent"
-  android:background="@drawable/widget_bar_bg"
+  android:background="@drawable/widget_pill_bg"
   android:gravity="center_vertical"
   android:orientation="horizontal"
-  android:paddingStart="18dp"
-  android:paddingEnd="18dp">
+  android:paddingStart="10dp"
+  android:paddingTop="6dp"
+  android:paddingEnd="10dp"
+  android:paddingBottom="6dp">
+
+  <LinearLayout
+    android:id="@+id/widget_search_area"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <ImageView
+      android:layout_width="32dp"
+      android:layout_height="32dp"
+      android:importantForAccessibility="no"
+      android:src="@drawable/ic_brand_mark_widget" />
+
+    <TextView
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_marginStart="10dp"
+      android:layout_marginEnd="6dp"
+      android:layout_weight="1"
+      android:ellipsize="end"
+      android:maxLines="1"
+      android:text="@string/quick_widget_hint"
+      android:textColor="@color/widget_ink2"
+      android:textSize="14.5sp" />
+  </LinearLayout>
 
   <ImageView
-    android:layout_width="22dp"
-    android:layout_height="22dp"
-    android:importantForAccessibility="no"
-    android:src="@drawable/ic_quick_search"
-    android:tint="@color/sun_ink" />
+    android:id="@+id/widget_btn_photos"
+    android:layout_width="34dp"
+    android:layout_height="34dp"
+    android:layout_marginEnd="5dp"
+    android:background="@drawable/widget_circle_btn_bg"
+    android:contentDescription="@string/filter_photos"
+    android:padding="8dp"
+    android:scaleType="centerInside"
+    android:src="@drawable/ic_widget_photo" />
 
-  <TextView
-    android:layout_width="0dp"
-    android:layout_height="wrap_content"
-    android:layout_marginStart="12dp"
-    android:layout_weight="1"
-    android:ellipsize="end"
-    android:maxLines="1"
-    android:text="@string/quick_widget_hint"
-    android:textColor="@color/sun_ink2"
-    android:textSize="16sp" />
+  <ImageView
+    android:id="@+id/widget_btn_docs"
+    android:layout_width="34dp"
+    android:layout_height="34dp"
+    android:layout_marginEnd="5dp"
+    android:background="@drawable/widget_circle_btn_bg"
+    android:contentDescription="@string/filter_documents"
+    android:padding="8dp"
+    android:scaleType="centerInside"
+    android:src="@drawable/ic_widget_doc" />
+
+  <ImageView
+    android:id="@+id/widget_btn_voice"
+    android:layout_width="34dp"
+    android:layout_height="34dp"
+    android:background="@drawable/widget_circle_btn_bg"
+    android:contentDescription="@string/filter_audio"
+    android:padding="8dp"
+    android:scaleType="centerInside"
+    android:src="@drawable/ic_widget_voice" />
 </LinearLayout>

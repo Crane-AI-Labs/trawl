@@ -52,7 +52,11 @@ internal interface AsrRuntime {
   fun installed(): Boolean
   fun available(): Boolean
   fun transcribe(numThreads: Int, decoder: MediaDecoder, file: File, startMs: Long, spanMs: Long, stop: () -> Boolean): AudioTranscript
+  fun transcribeWithLocal(numThreads: Int, decoder: MediaDecoder, file: File, startMs: Long, spanMs: Long, stop: () -> Boolean): DesktopTranscript =
+    DesktopTranscript(transcribe(numThreads, decoder, file, startMs, spanMs, stop))
   fun isLoaded(): Boolean
+  /** Releases only the optional second-pass speech language pack recogniser (e.g. before removing/switching a pack). */
+  fun releaseLocal(): Boolean = false
   /** Releases any loaded native handles; returns true when at least one handle was loaded and freed. */
   fun release(): Boolean
 }
@@ -60,8 +64,9 @@ internal interface AsrRuntime {
 /**
  * Speech to words on the desktop with sherpa-onnx, the phone's engine (SherpaAsrEngine) and its settings: the Silero VAD cuts the sound
  * into speech (at 0.5, no segment over 15 s, and [SpeechSplit] cuts any that still are), Parakeet-TDT-CTC 110M int8 reads each piece,
- * and CED-mini puts AudioSet labels on every 10 s so sounds without words (a dog, a siren, applause) are findable. The models are the
- * `asr` pack of trawl-models.zip, installed under models/asr/.
+ * and CED-mini puts AudioSet labels on every 10 s so sounds without words (a dog, a siren, applause) are findable. When an optional
+ * East African speech language pack ([DesktopSpeechPacks]) is installed and active, non-English spoken windows are read a second time
+ * through its FastConformer CTC ONNX model ([OfflineNemoEncDecCtcModelConfig]).
  *
  * Everything loads lazily on first use and is released automatically after [idleReleaseMs] of inactivity (or immediately via [release])
  * so 300-750 MB of native ONNX/sherpa arenas do not stay pinned while idle. The next [transcribe] reloads seamlessly under the lock.
@@ -82,7 +87,10 @@ class DesktopAsr internal constructor(
     threads: () -> Int = { 2 },
     idleReleaseMs: Long = DEFAULT_IDLE_RELEASE_MS,
     onReleased: () -> Unit = {},
-  ) : this(SherpaAsrRuntime(dir), threads, idleReleaseMs, System::nanoTime, onReleased)
+    packDir: () -> File? = { null },
+    reading: () -> DesktopLocalSpeech.Reading? = { null },
+    wholeWindowMaxS: Int = if (DesktopLocalSpeech.WHOLE_NOTE) DesktopLocalSpeech.WHOLE_WINDOW_MAX_S else 0,
+  ) : this(SherpaAsrRuntime(dir, packDir, reading, wholeWindowMaxS), threads, idleReleaseMs, System::nanoTime, onReleased)
 
   private val lock = Any()
   private var closed = false
@@ -109,18 +117,24 @@ class DesktopAsr internal constructor(
    * Reads [startMs] to [startMs] + [spanMs] of [file]. Times in the result are the file's own (the window's offset is added).
    * [stop] is asked between pieces of sound; a true answer ends the work with a [java.util.concurrent.CancellationException].
    */
-  override fun transcribe(decoder: MediaDecoder, file: File, startMs: Long, spanMs: Long, stop: () -> Boolean): AudioTranscript {
+  override fun transcribe(decoder: MediaDecoder, file: File, startMs: Long, spanMs: Long, stop: () -> Boolean): AudioTranscript =
+    transcribeWithLocal(decoder, file, startMs, spanMs, stop).transcript
+
+  override fun transcribeWithLocal(decoder: MediaDecoder, file: File, startMs: Long, spanMs: Long, stop: () -> Boolean): DesktopTranscript {
     synchronized(lock) {
       if (closed) throw java.util.concurrent.CancellationException("asr closed")
       cancelIdleLocked()
       try {
-        return runtime.transcribe(threads().coerceIn(1, 8), decoder, file, startMs, spanMs, stop)
+        return runtime.transcribeWithLocal(threads().coerceIn(1, 8), decoder, file, startMs, spanMs, stop)
       } finally {
         lastUsedNs = clockNs()
         if (!closed && runtime.isLoaded() && idleReleaseMs > 0L) scheduleIdleLocked(idleReleaseMs)
       }
     }
   }
+
+  /** Releases only the loaded speech language pack recogniser (e.g. before removing or switching the active pack). */
+  fun releaseLocal(): Boolean = synchronized(lock) { runtime.releaseLocal() }
 
   /** Gives the memory back immediately (the models take about 0.3 to 0.8 GB while loaded). Thread-safe; next [transcribe] reloads lazily. */
   fun release(): Boolean {
@@ -191,6 +205,14 @@ class DesktopAsr internal constructor(
     internal const val TAG_MIN_PROB = 0.15f
     internal const val QUEUE_SLOTS = 8
 
+    /** True when sherpa-onnx's native library loads on this computer (required for English ASR and speech language packs). */
+    fun nativeAvailable(): Boolean = try {
+      Class.forName("com.k2fsa.sherpa.onnx.OfflineRecognizer")
+      true
+    } catch (_: Throwable) {
+      false
+    }
+
     /**
      * Small decoders sometimes loop on noise ("the the the the..."). Drops text that is faster than anyone speaks (more than 7 words
      * a second) and cuts a word repeated more than 4 times in a row to 4.
@@ -199,9 +221,16 @@ class DesktopAsr internal constructor(
   }
 }
 
-/** Real sherpa-onnx native runtime holding Parakeet, Silero VAD, and optional CED-mini handles (caller holds [DesktopAsr]'s lock). */
-private class SherpaAsrRuntime(private val dir: File) : AsrRuntime {
+/** Real sherpa-onnx native runtime holding Parakeet, Silero VAD, optional CED-mini, and optional local speech pack handles (caller holds [DesktopAsr]'s lock). */
+private class SherpaAsrRuntime(
+  private val dir: File,
+  private val packDir: () -> File? = { null },
+  private val reading: () -> DesktopLocalSpeech.Reading? = { null },
+  private val wholeWindowMaxS: Int = if (DesktopLocalSpeech.WHOLE_NOTE) DesktopLocalSpeech.WHOLE_WINDOW_MAX_S else 0,
+) : AsrRuntime {
   private var recognizer: OfflineRecognizer? = null
+  private var local: Pair<String, OfflineRecognizer>? = null   // pack stamp -> loaded OfflineRecognizer
+  private var localThreads = 0
   private var vad: Vad? = null
   private var tagger: AudioTagging? = null
   private var loadedThreads = 0
@@ -217,20 +246,22 @@ private class SherpaAsrRuntime(private val dir: File) : AsrRuntime {
   override fun available(): Boolean {
     if (!installed()) return false
     nativeOk?.let { return it }
-    return try {
-      Class.forName("com.k2fsa.sherpa.onnx.OfflineRecognizer")   // its static initialiser loads the native library
-      true
-    } catch (t: Throwable) { false }.also { nativeOk = it }
+    return DesktopAsr.nativeAvailable().also { nativeOk = it }
   }
 
-  override fun isLoaded(): Boolean = recognizer != null || vad != null || tagger != null
+  override fun isLoaded(): Boolean = recognizer != null || local != null || vad != null || tagger != null
 
-  override fun transcribe(numThreads: Int, decoder: MediaDecoder, file: File, startMs: Long, spanMs: Long, stop: () -> Boolean): AudioTranscript {
+  override fun transcribe(numThreads: Int, decoder: MediaDecoder, file: File, startMs: Long, spanMs: Long, stop: () -> Boolean): AudioTranscript =
+    transcribeWithLocal(numThreads, decoder, file, startMs, spanMs, stop).transcript
+
+  override fun transcribeWithLocal(numThreads: Int, decoder: MediaDecoder, file: File, startMs: Long, spanMs: Long, stop: () -> Boolean): DesktopTranscript {
     check(available()) { "speech models are not installed in $dir" }
     val rec = recognizerNow(numThreads)
     val detector = vad ?: buildVad().also { vad = it }
     val tags = if (File(ced, "model.int8.onnx").isFile) tagger ?: buildTagger()?.also { tagger = it } else null
     detector.reset()
+    val second = reading()?.let { r -> packDir()?.let { d -> DesktopSpeechPack.read(d)?.let { p -> Triple(r, d, p) } } }
+    val heardAudio = java.util.IdentityHashMap<Spoken, FloatArray>()
 
     val speech = ArrayList<Spoken>()
     val sounds = ArrayList<SoundTags>()
@@ -258,7 +289,11 @@ private class SherpaAsrRuntime(private val dir: File) : AsrRuntime {
           val piece = if (r.first == 0 && r.last + 1 == samples.size) samples else samples.copyOfRange(r.first, r.last + 1)
           val at = startMs + (seg.start + r.first) * 1000L / rate
           val heard = read(rec, piece, at)
-          if (heard.text.isNotBlank()) speech += Spoken(at, at + piece.size * 1000L / rate, heard.text, heard.words)
+          if (heard.text.isNotBlank() || second != null) {
+            val s = Spoken(at, at + piece.size * 1000L / rate, heard.text, heard.words)
+            speech += s
+            if (second != null) heardAudio[s] = piece
+          }
         }
       }
     }
@@ -279,7 +314,10 @@ private class SherpaAsrRuntime(private val dir: File) : AsrRuntime {
     // re-cut into the same blocks every time (FixedBlocks); the labels and the detector see each block together, so which windows are
     // labelled singing when a piece of speech comes out is repeatable too.
     val feed = FixedBlocks(DesktopAsr.VAD_FEED)
+    val keepWholeWindow = second != null && wholeWindowMaxS > 0
+    val windowSamples = ArrayList<FloatArray>()
     fun feedBlock(b: FloatArray) {
+      if (keepWholeWindow) windowSamples += b
       if (tags != null) { tagBuffer += b; tag() }   // labels first, so the VAD pieces of a sung stretch are not read twice
       detector.acceptWaveform(b)
       drain()
@@ -340,7 +378,71 @@ private class SherpaAsrRuntime(private val dir: File) : AsrRuntime {
     sung.finish()
     detector.flush()
     drain()
-    return AudioTranscript(SungReader.merge(speech, sung, startMs, rate), sounds.filter { it.labels.isNotEmpty() }, fed.toDouble() / rate)
+    val first = SungReader.merge(speech, sung, startMs, rate)
+    val localSegments = when {
+      second == null -> first.filter { it.text.isNotBlank() }.map { LocalSpeechSegment(it) }
+      keepWholeWindow -> readWholeWindow(numThreads, second.first, second.second, second.third, first, windowSamples, startMs, stop)
+      else -> readAgain(numThreads, second.first, second.second, second.third, first, heardAudio, stop)
+    }
+    val transcript = AudioTranscript(localSegments.map { it.base }, sounds.filter { it.labels.isNotEmpty() }, fed.toDouble() / rate)
+    return DesktopTranscript(transcript, localSegments, packStamp = second?.third?.stamp)
+  }
+
+  private fun readAgain(
+    numThreads: Int,
+    reading: DesktopLocalSpeech.Reading,
+    packDir: File,
+    pack: DesktopSpeechPack,
+    speech: List<Spoken>,
+    audio: Map<Spoken, FloatArray>,
+    stop: () -> Boolean,
+  ): List<LocalSpeechSegment> = kotlinx.coroutines.runBlocking {
+    DesktopLocalSpeech.readAgain(speech, reading) read@{ _, s ->
+      if (stop()) throw java.util.concurrent.CancellationException("transcription stopped")
+      val samples = audio[s] ?: return@read null
+      val rec = localNow(numThreads, packDir, pack)
+      read(rec, samples, s.startMs, pack.frameMs, pack.lateBiasMs).let { heard -> Spoken(s.startMs, s.endMs, heard.text, heard.words) }
+    }
+  }
+
+  private fun readWholeWindow(
+    numThreads: Int,
+    reading: DesktopLocalSpeech.Reading,
+    packDir: File,
+    pack: DesktopSpeechPack,
+    first: List<Spoken>,
+    blocks: List<FloatArray>,
+    startMs: Long,
+    stop: () -> Boolean,
+  ): List<LocalSpeechSegment> {
+    if (reading.route(first).isEmpty()) return first.filter { it.text.isNotBlank() }.map { LocalSpeechSegment(it) }
+    val all = FloatArray(blocks.sumOf { it.size }).also { a -> var o = 0; for (b in blocks) { b.copyInto(a, o); o += b.size } }
+    val rate = DesktopAsr.RATE
+    val out = ArrayList<LocalSpeechSegment>(first.filter { it.text.isNotBlank() }.map { LocalSpeechSegment(it) })
+    val rec = localNow(numThreads, packDir, pack)
+    for (r in SpeechSplit.ranges(all, all.size, wholeWindowMaxS * rate, rate)) {
+      if (stop()) throw java.util.concurrent.CancellationException("transcription stopped")
+      if (r.last + 1 - r.first < DesktopAsr.MIN_SPEECH_SAMPLES) continue
+      val at = startMs + r.first * 1000L / rate
+      val end = startMs + (r.last + 1) * 1000L / rate
+      val heard = read(rec, all.copyOfRange(r.first, r.last + 1), at, pack.frameMs, pack.lateBiasMs)
+      if (heard.text.isNotBlank()) {
+        out += LocalSpeechSegment(Spoken(at, end, ""), local = Spoken(at, end, heard.text, heard.words))
+      }
+    }
+    return out.sortedBy { it.base.startMs }
+  }
+
+  private fun localNow(numThreads: Int, packDir: File, pack: DesktopSpeechPack): OfflineRecognizer {
+    local?.takeIf { it.first == pack.stamp && localThreads == numThreads }?.let { return it.second }
+    local?.second?.release(); local = null
+    val model = OfflineModelConfig.builder()
+      .setNemo(OfflineNemoEncDecCtcModelConfig.builder().setModel(File(packDir, pack.model).absolutePath).build())
+      .setTokens(File(packDir, pack.tokens).absolutePath).setNumThreads(numThreads).setDebug(false).build()
+    return OfflineRecognizer(OfflineRecognizerConfig.builder().setOfflineModelConfig(model).build()).also {
+      local = pack.stamp to it
+      localThreads = numThreads
+    }
   }
 
   private fun recognizerNow(want: Int): OfflineRecognizer {
@@ -351,7 +453,13 @@ private class SherpaAsrRuntime(private val dir: File) : AsrRuntime {
   /** What the recogniser heard in one stretch: the cleaned text, and (when the model gave times) its words, [baseMs] being where the stretch begins in the file. */
   private class Heard(val text: String, val words: List<SpokenWord>)
 
-  private fun read(rec: OfflineRecognizer, samples: FloatArray, baseMs: Long): Heard {
+  private fun read(
+    rec: OfflineRecognizer,
+    samples: FloatArray,
+    baseMs: Long,
+    frameMs: Long = WordTimes.FRAME_MS,
+    lateBiasMs: Long = WordTimes.LATE_BIAS_MS,
+  ): Heard {
     val stream = rec.createStream()
     try {
       stream.acceptWaveform(samples, DesktopAsr.RATE)
@@ -359,7 +467,7 @@ private class SherpaAsrRuntime(private val dir: File) : AsrRuntime {
       val r = rec.getResult(stream)
       val seconds = samples.size.toDouble() / DesktopAsr.RATE
       val text = DesktopAsr.clean(r.text, seconds)
-      return Heard(text, WordTimes.forText(text, r.tokens.asList(), r.timestamps, seconds, baseMs))
+      return Heard(text, DesktopWordTimes.forText(text, r.tokens.asList(), r.timestamps, seconds, baseMs, frameMs, lateBiasMs))
     } finally { stream.release() }
   }
 
@@ -396,8 +504,17 @@ private class SherpaAsrRuntime(private val dir: File) : AsrRuntime {
     )
   } catch (t: Throwable) { null }   // sound labels are an extra: without them the words still work
 
+  override fun releaseLocal(): Boolean {
+    val had = local != null
+    local?.second?.release(); local = null
+    localThreads = 0
+    return had
+  }
+
   override fun release(): Boolean {
     val had = isLoaded()
+    local?.second?.release(); local = null
+    localThreads = 0
     recognizer?.release(); recognizer = null
     vad?.release(); vad = null
     tagger?.release(); tagger = null

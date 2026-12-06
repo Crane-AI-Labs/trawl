@@ -21,7 +21,7 @@ class TextClassTest {
 
   @Test fun aReadmeFullOfCommandsAndLinksIsHuman() {
     val readme = big("## Install\nRun the build with the wrapper, then open the app. See https://example.org/docs/getting-started/install-on-a-new-computer for details.\n" +
-      "`./gradlew :desktop:run` starts it; the index lives in `/home/someone/.local/share/trawl/index/findr-index.db`.\nIt reads | tables | too |")
+      "`./gradlew :desktop:run` starts it; the index lives in `~/.local/share/trawl/index/findr-index.db`.\nIt reads | tables | too |")
     assertEquals(HUMAN, kind(readme))
   }
 

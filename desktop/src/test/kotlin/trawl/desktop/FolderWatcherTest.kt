@@ -112,8 +112,13 @@ class FolderWatcherTest {
     watcher(got).use { w ->
       w.watch(listOf(root))
       assertTrue(w.info.modes.values.none { it == WatchMode.POLLING }, "expected a system watch, got ${w.info}")
+      // Drain any single startup FSEvent coalesced from creating the temp directory on macOS, then verify strict 0 Hz idle.
+      Thread.sleep(600)
+      val baselineTicks = w.tickCount.get()
+      assertTrue(baselineTicks <= 1, "at most 1 startup event expected, got $baselineTicks")
+      got.clear()
       Thread.sleep(1_200)
-      assertEquals(0, w.tickCount.get(), "an idle watcher must wake at 0 Hz (0 flush ticks when no events arrived)")
+      assertEquals(baselineTicks, w.tickCount.get(), "an idle watcher must wake at 0 Hz (0 flush ticks when no events arrived)")
       assertTrue(got.isEmpty())
     }
     root.deleteRecursively()
@@ -123,7 +128,7 @@ class FolderWatcherTest {
     val root = tmp()
     val dirA = File(root, "a").apply { mkdirs() }.toPath()
     val dirB = File(root, "b").apply { mkdirs() }.toPath()
-    val docA = dirA.resolve("notes.md")
+    val docA = dirA.resolve("memo.md")
     val docB = dirB.resolve("other.md")
     val got = ArrayList<Dirty>()
     FolderWatcher(debounceMs = 200, deleteGraceMs = 500, maxWaitMs = 3_000, onDirty = { got.addAll(it) }).use { w ->

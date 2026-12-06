@@ -50,7 +50,7 @@ class IndexerCapTest {
       assertEquals(Indexer.MACHINE_DATA_MAX_CHUNKS, Indexer.meaningChunkCap("data.$ext"), ext)
       assertEquals(Indexer.MACHINE_DATA_MAX_CHUNKS, Indexer.meaningChunkCap("DATA.${ext.uppercase()}"), ext.uppercase())
     }
-    for (name in listOf("report.txt", "notes.md", "contract.pdf", "paper.docx", "slides.pptx", "README", "saved_posts.json", "notes.csv", "archive.tar.md")) {
+    for (name in listOf("report.txt", "memo.md", "contract.pdf", "paper.docx", "slides.pptx", "README", "saved_posts.json", "notes.csv", "archive.tar.md")) {
       assertEquals(Indexer.DOC_MAX_CHUNKS, Indexer.meaningChunkCap(name), name)
     }
   }

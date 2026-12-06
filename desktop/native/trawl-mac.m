@@ -30,6 +30,7 @@
 typedef void (*TrawlHotkeyCallback)(void);
 typedef void (*TrawlDragEndCallback)(int accepted);
 typedef void (*TrawlOutsideClickCallback)(void);
+typedef void (*TrawlFullScreenCallback)(int entered);
 
 static const OSType kTrawlHotKeySig = 0x54524C57; // 'TRLW'
 static EventHandlerRef gHotKeyHandlerRef = NULL;
@@ -55,6 +56,10 @@ static char gOverlayDiagBuf[512] = "";
 static __weak NSWindow *gObservedOverlayWin = nil;
 static id gBecomeKeyObserver = nil;
 static id gResignKeyObserver = nil;
+static __weak NSWindow *gObservedMainWin = nil;
+static id gMainEnterFullScreenObserver = nil;
+static id gMainExitFullScreenObserver = nil;
+static TrawlFullScreenCallback gMainFullScreenCallback = NULL;
 
 // ARC-managed completion state for bounded off-main hotkey registration so a semaphore timeout
 // can never leave a dangling stack pointer for the queued main-queue block.
@@ -228,37 +233,53 @@ void trawl_mac_hotkey_unregister(void) {
 }
 
 // Writes enabled macOS symbolic hotkeys as "<code> <carbonMods>\n" lines into buf.
+// Synchronizes CFPreferences so cross-process System Settings edits (e.g. unchecking Spotlight)
+// are observed immediately on retry, and emits untouched default-enabled Spotlight keys
+// (64: Command+Space, 65: Command+Option+Space) whenever macOS omits them from AppleSymbolicHotKeys.
 int trawl_mac_system_hotkeys(char *buf, int bufSize) {
     if (!buf || bufSize <= 1) return 0;
     @autoreleasepool {
-        NSDictionary *all = [[[NSUserDefaults alloc] initWithSuiteName:@"com.apple.symbolichotkeys"]
-                             dictionaryForKey:@"AppleSymbolicHotKeys"];
-        if (!all) {
-            buf[0] = '\0';
-            return 0;
+        CFStringRef suite = CFSTR("com.apple.symbolichotkeys");
+        CFPreferencesAppSynchronize(suite);
+        CFPropertyListRef raw = CFPreferencesCopyAppValue(CFSTR("AppleSymbolicHotKeys"), suite);
+        NSDictionary *all = nil;
+        if (raw != NULL) {
+            if (CFGetTypeID(raw) == CFDictionaryGetTypeID()) {
+                all = CFBridgingRelease(raw);
+            } else {
+                CFRelease(raw);
+            }
         }
         NSMutableString *out = [NSMutableString string];
-        for (id key in all) {
-            NSDictionary *d = all[key];
-            if (![d isKindOfClass:[NSDictionary class]]) continue;
-            NSNumber *enabled = d[@"enabled"];
-            if (![enabled isKindOfClass:[NSNumber class]] || ![enabled boolValue]) continue;
-            NSDictionary *value = d[@"value"];
-            if (![value isKindOfClass:[NSDictionary class]]) continue;
-            NSArray *params = value[@"parameters"];
-            if (![params isKindOfClass:[NSArray class]] || params.count < 3) continue;
-            NSNumber *codeNum = params[1];
-            NSNumber *flagsNum = params[2];
-            if (![codeNum isKindOfClass:[NSNumber class]] || ![flagsNum isKindOfClass:[NSNumber class]]) continue;
-            int code = [codeNum intValue];
-            int flags = [flagsNum intValue];
-            if (code < 0 || code >= 128) continue;
-            int m = 0;
-            if (flags & (1 << 20)) m |= cmdKey;
-            if (flags & (1 << 17)) m |= shiftKey;
-            if (flags & (1 << 19)) m |= optionKey;
-            if (flags & (1 << 18)) m |= controlKey;
-            [out appendFormat:@"%d %d\n", code, m];
+        if (!all || all[@"64"] == nil) {
+            [out appendFormat:@"%d %d\n", 49, (int)cmdKey];
+        }
+        if (!all || all[@"65"] == nil) {
+            [out appendFormat:@"%d %d\n", 49, (int)(cmdKey | optionKey)];
+        }
+        if (all) {
+            for (id key in all) {
+                NSDictionary *d = all[key];
+                if (![d isKindOfClass:[NSDictionary class]]) continue;
+                NSNumber *enabled = d[@"enabled"];
+                if (![enabled isKindOfClass:[NSNumber class]] || ![enabled boolValue]) continue;
+                NSDictionary *value = d[@"value"];
+                if (![value isKindOfClass:[NSDictionary class]]) continue;
+                NSArray *params = value[@"parameters"];
+                if (![params isKindOfClass:[NSArray class]] || params.count < 3) continue;
+                NSNumber *codeNum = params[1];
+                NSNumber *flagsNum = params[2];
+                if (![codeNum isKindOfClass:[NSNumber class]] || ![flagsNum isKindOfClass:[NSNumber class]]) continue;
+                int code = [codeNum intValue];
+                int flags = [flagsNum intValue];
+                if (code < 0 || code >= 128) continue;
+                int m = 0;
+                if (flags & (1 << 20)) m |= cmdKey;
+                if (flags & (1 << 17)) m |= shiftKey;
+                if (flags & (1 << 19)) m |= optionKey;
+                if (flags & (1 << 18)) m |= controlKey;
+                [out appendFormat:@"%d %d\n", code, m];
+            }
         }
         const char *utf8 = [out UTF8String];
         if (!utf8) {
@@ -326,7 +347,10 @@ static void applyOverlayWindowPropsOnMain(NSWindow *win) {
 static void ensureMainWindowControlsOnMain(NSWindow *win) {
     if (!win) return;
     NSWindowStyleMask cur = [win styleMask];
-    BOOL fullScreen = (cur & NSWindowStyleMaskFullScreen) != 0;
+    if ((cur & NSWindowStyleMaskFullScreen) != 0) {
+        // Never mutate styleMask or unhide standard window buttons while macOS owns the Full-Screen titlebar.
+        return;
+    }
     NSWindowStyleMask want = cur | NSWindowStyleMaskTitled | NSWindowStyleMaskClosable |
                              NSWindowStyleMaskMiniaturizable | NSWindowStyleMaskResizable;
     if (cur != want) {
@@ -335,9 +359,84 @@ static void ensureMainWindowControlsOnMain(NSWindow *win) {
     NSButton *minBtn = [win standardWindowButton:NSWindowMiniaturizeButton];
     if (minBtn) {
         [minBtn setHidden:NO];
-        if (!fullScreen) {
-            [minBtn setEnabled:YES];
-        }
+        [minBtn setEnabled:YES];
+    }
+}
+
+static void removeMainFullScreenObserversOnMain(void) {
+    NSNotificationCenter *nc = [NSNotificationCenter defaultCenter];
+    if (gMainEnterFullScreenObserver) {
+        [nc removeObserver:gMainEnterFullScreenObserver];
+        gMainEnterFullScreenObserver = nil;
+    }
+    if (gMainExitFullScreenObserver) {
+        [nc removeObserver:gMainExitFullScreenObserver];
+        gMainExitFullScreenObserver = nil;
+    }
+    gObservedMainWin = nil;
+}
+
+static void dispatchMainFullScreenAsync(TrawlFullScreenCallback cb, int entered) {
+    if (cb == NULL) return;
+    // Dispatch off the AppKit main thread so AWT peer inset sync can never deadlock with AppKit.
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INTERACTIVE, 0), ^{
+        cb(entered);
+    });
+}
+
+// Observes NSWindowDidEnterFullScreenNotification / NSWindowDidExitFullScreenNotification on the Main Window
+// so OpenJDK AWT can refresh stale top insets when outer window bounds do not change (e.g., Maximized -> Full Screen
+// on notched MacBook Pros where both states have identical 1512x949 outer frame below the notch).
+void trawl_mac_set_main_fullscreen_callback(void *nsWindowPtr, TrawlFullScreenCallback cb) {
+    @autoreleasepool {
+        NSWindow *win = nsWindowPtr ? (__bridge NSWindow *)nsWindowPtr : nil;
+        dispatch_async(dispatch_get_main_queue(), ^{
+            @autoreleasepool {
+                removeMainFullScreenObserversOnMain();
+                gMainFullScreenCallback = cb;
+                if (!win || cb == NULL) return;
+                gObservedMainWin = win;
+                NSNotificationCenter *nc = [NSNotificationCenter defaultCenter];
+                __weak NSWindow *weakWin = win;
+                gMainEnterFullScreenObserver = [nc addObserverForName:NSWindowDidEnterFullScreenNotification
+                                                               object:win
+                                                                queue:[NSOperationQueue mainQueue]
+                                                           usingBlock:^(NSNotification *note) {
+                    (void)note;
+                    TrawlFullScreenCallback curCb = gMainFullScreenCallback;
+                    dispatchMainFullScreenAsync(curCb, 1);
+                    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 80LL * NSEC_PER_MSEC), dispatch_get_main_queue(), ^{
+                        @autoreleasepool {
+                            NSWindow *w = weakWin;
+                            if (w && ([w styleMask] & NSWindowStyleMaskFullScreen) != 0) {
+                                dispatchMainFullScreenAsync(gMainFullScreenCallback, 1);
+                            }
+                        }
+                    });
+                }];
+                gMainExitFullScreenObserver = [nc addObserverForName:NSWindowDidExitFullScreenNotification
+                                                              object:win
+                                                               queue:[NSOperationQueue mainQueue]
+                                                          usingBlock:^(NSNotification *note) {
+                    (void)note;
+                    NSWindow *w = weakWin;
+                    if (w) ensureMainWindowControlsOnMain(w);
+                    TrawlFullScreenCallback curCb = gMainFullScreenCallback;
+                    dispatchMainFullScreenAsync(curCb, 0);
+                    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 80LL * NSEC_PER_MSEC), dispatch_get_main_queue(), ^{
+                        @autoreleasepool {
+                            NSWindow *w2 = weakWin;
+                            if (w2 && ([w2 styleMask] & NSWindowStyleMaskFullScreen) == 0) {
+                                dispatchMainFullScreenAsync(gMainFullScreenCallback, 0);
+                            }
+                        }
+                    });
+                }];
+                if (([win styleMask] & NSWindowStyleMaskFullScreen) != 0) {
+                    dispatchMainFullScreenAsync(cb, 1);
+                }
+            }
+        });
     }
 }
 
@@ -878,4 +977,64 @@ int trawl_mac_start_file_drag(
         });
         return 1;
     }
+}
+
+// Renders the real native macOS icon for `path` via NSWorkspace (works for Assets.car system apps like
+// Safari, Calculator, Notes, System Settings AND third-party .app bundles) into a crisp RGBA PNG buffer.
+// Safe to call from any background thread (zero main-queue sync). Caller must free `*outBytes` via `trawl_mac_free`.
+int trawl_mac_app_icon_png(const char *path, int sizePx, unsigned char **outBytes, int *outLen) {
+    if (!path || !outBytes || !outLen || sizePx <= 0) return 0;
+    *outBytes = NULL;
+    *outLen = 0;
+    int px = sizePx < 16 ? 16 : (sizePx > 512 ? 512 : sizePx);
+    @autoreleasepool {
+        NSFileManager *fm = [NSFileManager defaultManager];
+        NSString *nsPath = [fm stringWithFileSystemRepresentation:path length:strlen(path)];
+        if (nsPath.length == 0) nsPath = [NSString stringWithUTF8String:path];
+        if (nsPath.length == 0 || ![fm fileExistsAtPath:nsPath]) return 0;
+        // Resolve cryptex/symlink bundles (e.g. /Applications/Safari.app) so NSWorkspace renders the clean app icon without an alias arrow.
+        NSString *resolved = [[NSURL fileURLWithPath:nsPath] URLByResolvingSymlinksInPath].path;
+        NSString *iconTarget = (resolved.length > 0 && [fm fileExistsAtPath:resolved]) ? resolved : nsPath;
+
+        NSImage *img = [[NSWorkspace sharedWorkspace] iconForFile:iconTarget];
+        if (!img) return 0;
+
+        NSRect rect = NSMakeRect(0, 0, (CGFloat)px, (CGFloat)px);
+        CGImageRef cgImg = [img CGImageForProposedRect:&rect context:nil hints:nil];
+        if (!cgImg) return 0;
+
+        NSBitmapImageRep *rep = [[NSBitmapImageRep alloc]
+            initWithBitmapDataPlanes:NULL
+                          pixelsWide:px
+                          pixelsHigh:px
+                       bitsPerSample:8
+                     samplesPerPixel:4
+                            hasAlpha:YES
+                            isPlanar:NO
+                      colorSpaceName:NSCalibratedRGBColorSpace
+                         bytesPerRow:0
+                        bitsPerPixel:0];
+        if (!rep) return 0;
+
+        NSGraphicsContext *nsCtx = [NSGraphicsContext graphicsContextWithBitmapImageRep:rep];
+        CGContextRef cgCtx = nsCtx ? nsCtx.CGContext : NULL;
+        if (!cgCtx) return 0;
+        CGContextSetInterpolationQuality(cgCtx, kCGInterpolationHigh);
+        CGContextClearRect(cgCtx, CGRectMake(0, 0, (CGFloat)px, (CGFloat)px));
+        CGContextDrawImage(cgCtx, CGRectMake(0, 0, (CGFloat)px, (CGFloat)px), cgImg);
+
+        NSData *png = [rep representationUsingType:NSBitmapImageFileTypePNG properties:@{}];
+        if (!png || png.length == 0 || png.length > (NSUInteger)(8 * 1024 * 1024)) return 0;
+
+        unsigned char *buf = (unsigned char *)malloc(png.length);
+        if (!buf) return 0;
+        memcpy(buf, png.bytes, png.length);
+        *outBytes = buf;
+        *outLen = (int)png.length;
+        return 1;
+    }
+}
+
+void trawl_mac_free(void *ptr) {
+    if (ptr) free(ptr);
 }

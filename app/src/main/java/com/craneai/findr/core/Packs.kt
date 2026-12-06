@@ -41,7 +41,7 @@ object PackCatalog {
     /**
      * Speech packs (D48): share of held-out voice notes whose 2-word query found the right one first through the app's own index and
      * search, with the pack (whole-note reading, LocalSpeech.WHOLE_NOTE, arm G) and without it: the desktop SpeechPackE2e harness through
-     * MediaIndexer -> LocalSpeech.keep -> Searcher, 23 Nov 2026: Luganda WAXAL-H502 76.5 vs
+     * MediaIndexer -> LocalSpeech.keep -> Searcher, 23 Nov 2026 (measured on held-out voice-note validation sets): Luganda WAXAL-H502 76.5 vs
      * 0.4; Runyankole WAXAL H300 57.0 vs 0.0; Acholi 41.2 vs 0.7; Swahili FLEURS (312) 59.0 vs 0.3; Lusoga 47.3 vs 0.0 (a beta).
      * Rounded down to whole percents.
      */

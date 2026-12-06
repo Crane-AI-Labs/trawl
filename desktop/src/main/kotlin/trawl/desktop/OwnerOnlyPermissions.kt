@@ -40,7 +40,7 @@ object OwnerOnlyPermissions {
       val d = File(dataDir, sub)
       if (d.isDirectory) hardenDir(d)
     }
-    for (name in listOf("settings.json", "privacy.json", "privacy.json.bak", "shell.json", "vectors.bin")) {
+    for (name in listOf("settings.json", "privacy.json", "privacy.json.bak", "shell.json", "vectors.bin", "mcp-token")) {
       hardenFile(File(dataDir, name))
     }
     val indexDir = File(dataDir, "index")

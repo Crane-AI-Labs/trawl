@@ -170,6 +170,7 @@ object MeterTexts {
       IndexOpenProblem.STORAGE_FULL -> if (stopped) "open_problem_storage_full_stopped" else "open_problem_storage_full"
       IndexOpenProblem.IO -> if (stopped) "open_problem_io_stopped" else "open_problem_io"
       IndexOpenProblem.MEMORY -> if (stopped) "open_problem_memory_stopped" else "open_problem_memory"
+      IndexOpenProblem.TOO_NEW -> "open_problem_too_new"
       IndexOpenProblem.OTHER -> if (stopped) "open_problem_other_stopped" else "open_problem_other"
     },
   )
@@ -177,6 +178,7 @@ object MeterTexts {
   /** The line under the reason: that nothing was lost and what Trawl does next (it keeps trying, tries every 15 minutes, or waits to be asked). */
   fun problemDetail(p: IndexOpenProblem, stopped: Boolean): String = t(
     when {
+      p == IndexOpenProblem.TOO_NEW -> "open_problem_too_new_detail"
       !stopped -> "open_problem_detail"
       p == IndexOpenProblem.MEMORY -> "open_problem_stopped_detail_asked"
       else -> "open_problem_stopped_detail"
@@ -302,7 +304,7 @@ fun IndexMeter(ix: IndexUi, detail: () -> trawl.desktop.IndexAdmin.Detail?, acti
   if (open) {
     var detailData by remember { mutableStateOf<trawl.desktop.IndexAdmin.Detail?>(null) }
     androidx.compose.runtime.LaunchedEffect(ix, open) {
-      detailData = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { detail() }.getOrNull() }
+      detailData = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { trawl.desktop.runCatchingNonFatal { detail() }.getOrNull() }
     }
     IndexDetailDialog(ix, detailData, actions, kindsOn) { open = false }
   }

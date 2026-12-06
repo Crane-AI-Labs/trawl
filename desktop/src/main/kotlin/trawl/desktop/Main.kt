@@ -58,13 +58,50 @@ class Engine(val indexDir: File, ocrKind: String) : AutoCloseable {
 }
 
 /**
- * The app's one entry point. With no arguments (or an unknown one) the window opens; `index`, `search` and `eval` run the same
- * engine from the command line, which is how the speed and quality numbers of the spike are still measured.
+ * Top-level argument classifier for Trawl Desktop's opt-in MCP server and thin read-only CLI.
+ * Supports both flag form (`Trawl --mcp`, `Trawl --cli search ...`) and ergonomic direct subcommands
+ * (`Trawl mcp`, `Trawl status`, `Trawl search`, `Trawl similar`, `Trawl excerpt`, `Trawl folder`, `Trawl duplicates`, `Trawl organize`) for shell/symlink use.
+ */
+internal object MainDispatch {
+  val DIRECT_CLI_SUBCOMMANDS = setOf("search", "similar", "excerpt", "folder", "duplicates", "organize", "status", "help", "version")
+  val CLI_INFO_FLAGS = setOf("--help", "-h", "--version", "-v")
+
+  /** Returns the first non-flag positional token after skipping leading global CLI flags (`--data-dir <v>`, `--json`, `--no-embed`, `--cli`). */
+  fun firstCommand(args: Array<String>): String? {
+    var i = 0
+    while (i < args.size) {
+      when (args[i]) {
+        "--data-dir" -> i += 2
+        "--json", "--no-embed", "--cli" -> i++
+        else -> return args[i]
+      }
+    }
+    return null
+  }
+
+  fun isMcpStdio(args: Array<String>): Boolean =
+    "--mcp" in args || firstCommand(args) == "mcp"
+
+  fun isDirectCli(args: Array<String>): Boolean {
+    if ("--cli" in args) return true
+    if (args.any { it in CLI_INFO_FLAGS }) return true
+    val first = firstCommand(args) ?: return false
+    // Preserve legacy benchmark spike `search ... --index <dir>` only when `--index` is explicitly passed.
+    if (first == "search" && "--index" in args) return false
+    return first in DIRECT_CLI_SUBCOMMANDS
+  }
+}
+
+/**
+ * The app's one entry point. With no arguments (or an unknown one) the window opens; `mcp`, `--mcp`,
+ * `status`/`search`/`similar`/`excerpt`, and `--cli` run the strictly read-only, opt-in local agent interface.
  */
 fun main(args: Array<String>) {
   // Before any native library loads: no ONNX Runtime in this process (the privacy pack's, or sherpa-onnx's own copy) may phone home.
   trawl.desktop.privacy.NoTelemetry.apply()
   when {
+    MainDispatch.isMcpStdio(args) -> trawl.desktop.mcp.McpStdioMain.run(args)
+    MainDispatch.isDirectCli(args) -> trawl.desktop.mcp.McpCliMain.run(args)
     args.firstOrNull() == GpuProbe.FLAG && args.size >= 2 -> GpuProbe.main(args.drop(1).toTypedArray())   // the GPU probe's child, started by the app's own launcher
     args.firstOrNull() in setOf("index", "search", "eval", "speed", "media") -> cliMain(args)
     else -> trawl.desktop.ui.runWindow(args.toList())   // shell (Package D): args carry --quick

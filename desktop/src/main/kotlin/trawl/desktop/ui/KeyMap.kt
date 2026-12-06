@@ -100,7 +100,7 @@ object KeyMap {
     }
 
     if (ctx.screen != Screen.MAIN) {
-      return if (k.key == K.ESCAPE && !mod && (ctx.screen == Screen.SETTINGS || ctx.screen == Screen.LICENCES)) KeyAction.Back else null
+      return if (k.key == K.ESCAPE && !mod && (ctx.screen == Screen.SETTINGS || ctx.screen == Screen.LICENCES || ctx.screen == Screen.CLEAN)) KeyAction.Back else null
     }
 
     if (mod) {

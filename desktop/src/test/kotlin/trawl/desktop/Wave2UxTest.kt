@@ -82,11 +82,16 @@ class Wave2UxTest {
       assertEquals(listOf(tmp), taken)
       assertNull(host.takeArmed(), "taking armed files consumes the arming")
 
-      val xfer = FileListTransferable(listOf(tmp))
-      assertTrue(xfer.isDataFlavorSupported(DataFlavor.javaFileListFlavor))
-      assertTrue(xfer.isDataFlavorSupported(DataFlavor.stringFlavor))
-      assertEquals(listOf(tmp), xfer.getTransferData(DataFlavor.javaFileListFlavor))
-      assertEquals(tmp.absolutePath, xfer.getTransferData(DataFlavor.stringFlavor))
+      val xferMac = FileListTransferable(listOf(tmp), Os.MAC)
+      assertTrue(xferMac.isDataFlavorSupported(DataFlavor.javaFileListFlavor))
+      assertFalse(xferMac.isDataFlavorSupported(DataFlavor.stringFlavor), "macOS/Windows omits stringFlavor so chat apps attach the real file")
+      assertEquals(listOf(tmp), xferMac.getTransferData(DataFlavor.javaFileListFlavor))
+
+      val xferLinux = FileListTransferable(listOf(tmp), Os.LINUX)
+      assertTrue(xferLinux.isDataFlavorSupported(DataFlavor.javaFileListFlavor))
+      assertTrue(xferLinux.isDataFlavorSupported(DataFlavor.stringFlavor))
+      assertEquals(listOf(tmp), xferLinux.getTransferData(DataFlavor.javaFileListFlavor))
+      assertEquals(tmp.absolutePath, xferLinux.getTransferData(DataFlavor.stringFlavor))
 
       val singleGhost = trawl.desktop.ui.renderDragGhost(listOf(tmp))
       assertTrue(singleGhost.width > 0 && singleGhost.height > 0)

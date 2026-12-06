@@ -149,18 +149,60 @@ class VectorFile private constructor(
     val keep = (rows + rowsPerChunk - 1) / rowsPerChunk
     if (keep >= chunks.size) return 0L
     val before = fileBytes
-    try { raf.setLength(HEADER + keep * chunkBytes) } catch (e: IOException) { return 0L }
-    while (chunks.size > keep) {
-      val last = chunks.size - 1
-      chunks.removeAt(last)
-      writeViews.removeAt(last)
-      writeStageViews.removeAt(last)
-      writeByteViews.removeAt(last)
-      writeStageByteViews.removeAt(last)
+    val newLen = HEADER + keep * chunkBytes
+    val truncatedDirectly = try {
+      raf.setLength(newLen)
+      true
+    } catch (_: IOException) {
+      false
     }
-    dirty.clear(keep, dirty.length().coerceAtLeast(keep))
-    writeHeader()
-    return before - fileBytes
+    if (truncatedDirectly) {
+      while (chunks.size > keep) {
+        val last = chunks.size - 1
+        unmap(chunks.removeAt(last))
+        writeViews.removeAt(last)
+        writeStageViews.removeAt(last)
+        writeByteViews.removeAt(last)
+        writeStageByteViews.removeAt(last)
+      }
+      dirty.clear(keep, dirty.length().coerceAtLeast(keep))
+      writeHeader()
+      return before - fileBytes
+    }
+    // Windows cannot truncate a file while ANY MappedByteBuffer section is mapped: unmap all, truncate, then remap 0..<keep.
+    for (c in 0 until keep) if (dirty.get(c)) runCatching { chunks[c].force() }
+    val prevHeader = header
+    header = null
+    unmap(prevHeader)
+    val prevChunks = ArrayList(chunks)
+    chunks.clear()
+    writeViews.clear(); writeStageViews.clear()
+    writeByteViews.clear(); writeStageByteViews.clear()
+    for (b in prevChunks) unmap(b)
+    try {
+      raf.setLength(newLen)
+      header = channel.map(FileChannel.MapMode.READ_WRITE, 0, HEADER.toLong()).also { it.order(ByteOrder.LITTLE_ENDIAN) }
+      for (c in 0 until keep) {
+        chunks += channel.map(FileChannel.MapMode.READ_WRITE, HEADER + c * chunkBytes, chunkBytes).also { it.order(ByteOrder.LITTLE_ENDIAN) }
+        writeViews += null
+        writeStageViews += null
+        writeByteViews += null
+        writeStageByteViews += null
+      }
+      dirty.clear(keep, dirty.length().coerceAtLeast(keep))
+      writeHeader()
+      return before - fileBytes
+    } catch (_: IOException) {
+      runCatching {
+        header = channel.map(FileChannel.MapMode.READ_WRITE, 0, HEADER.toLong()).also { it.order(ByteOrder.LITTLE_ENDIAN) }
+        val existingChunks = ((raf.length() - HEADER) / chunkBytes).toInt().coerceAtLeast(0)
+        for (c in 0 until existingChunks) {
+          chunks += channel.map(FileChannel.MapMode.READ_WRITE, HEADER + c * chunkBytes, chunkBytes).also { it.order(ByteOrder.LITTLE_ENDIAN) }
+          writeViews += null; writeStageViews += null; writeByteViews += null; writeStageByteViews += null
+        }
+      }
+      return 0L
+    }
   }
 
   /** Marks the file open for change. The first call after a settle forces the header to disk before anything else is touched. */
@@ -424,17 +466,63 @@ class VectorFile private constructor(
   // ---- settling --------------------------------------------------------------------------------------------------
 
   /**
-   * Forces every changed chunk to disk, then marks the file settled at database generation [gen]. The order is the point: a
-   * "settled" header on disk means the data it describes got there first. Safe to call under the owner's read lock (changes
-   * wait for it; scoring does not).
+   * Forces every changed chunk to disk, records per-chunk CRC32 checksums in the unused tail of the 4 KB header
+   * (100% backward-compatible with older readers), then marks the file settled at database generation [gen].
+   * Safe to call under the owner's read lock (changes wait for it; scoring does not).
    */
   fun settle(gen: Long) {
     for (c in 0 until chunks.size) if (dirty.get(c)) chunks[c].force()
+    writeChunkCrcs()
     dirty.clear()
     open = false
     generation = gen
     writeHeader()
     header?.force()
+  }
+
+  /**
+   * Verifies every chunk's live contents against its stored CRC32 checksum in the 4 KB header.
+   * Returns the list of corrupted chunk indices (empty when healthy or when no chunk CRCs were recorded yet).
+   */
+  fun verifyChunkCrcs(): List<Int> {
+    val h = header ?: return emptyList()
+    if (h.getInt(CHUNK_CRC_MAGIC_OFFSET) != CHUNK_CRC_MAGIC) return emptyList()
+    val storedCount = h.getInt(CHUNK_CRC_COUNT_OFFSET)
+    val limit = minOf(chunks.size, storedCount, MAX_HEADER_CHUNK_CRCS)
+    val bad = ArrayList<Int>()
+    for (c in 0 until limit) {
+      val expected = h.getInt(CHUNK_CRC_TABLE_OFFSET + c * 4)
+      val actual = chunkCrc(chunks[c])
+      if (actual != expected) bad += c
+    }
+    return bad
+  }
+
+  private fun writeChunkCrcs() {
+    val h = header ?: return
+    val hasExisting = h.getInt(CHUNK_CRC_MAGIC_OFFSET) == CHUNK_CRC_MAGIC
+    val prevCount = if (hasExisting) h.getInt(CHUNK_CRC_COUNT_OFFSET) else 0
+    val limit = minOf(chunks.size, MAX_HEADER_CHUNK_CRCS)
+    for (c in 0 until limit) {
+      if (!hasExisting || c >= prevCount || dirty.get(c)) {
+        h.putInt(CHUNK_CRC_TABLE_OFFSET + c * 4, chunkCrc(chunks[c]))
+      }
+    }
+    h.putInt(CHUNK_CRC_MAGIC_OFFSET, CHUNK_CRC_MAGIC)
+    h.putInt(CHUNK_CRC_COUNT_OFFSET, limit)
+  }
+
+  private fun chunkCrc(buf: MappedByteBuffer): Int {
+    val dup = buf.duplicate()
+    dup.position(0)
+    val crc = CRC32()
+    val tmp = ByteArray(65_536)
+    while (dup.hasRemaining()) {
+      val n = minOf(tmp.size, dup.remaining())
+      dup.get(tmp, 0, n)
+      crc.update(tmp, 0, n)
+    }
+    return crc.value.toInt()
   }
 
   private fun writeHeader() {
@@ -451,17 +539,37 @@ class VectorFile private constructor(
 
   // ---- ending ----------------------------------------------------------------------------------------------------
 
-  /** Releases the file. The mappings stay valid until the garbage collector drops them; the data is in the page cache either way. */
+  /** Releases the file and explicitly unmaps every [MappedByteBuffer] so Windows can immediately delete/truncate/shred it. */
   fun close() {
-    runCatching { channel.close() }
-    runCatching { raf.close() }
+    val h = header
+    header = null
+    val mapped = ArrayList(chunks)
     chunks.clear()
     writeViews.clear(); writeStageViews.clear()
     writeByteViews.clear(); writeStageByteViews.clear()
-    header = null
+    unmap(h)
+    for (b in mapped) unmap(b)
+    runCatching { channel.close() }
+    runCatching { raf.close() }
   }
 
   companion object {
+    private val invokeCleanerPair: Pair<Any, java.lang.reflect.Method>? by lazy {
+      runCatching {
+        val unsafeClass = Class.forName("sun.misc.Unsafe")
+        val f = unsafeClass.getDeclaredField("theUnsafe").apply { isAccessible = true }
+        val unsafe = f.get(null) ?: return@runCatching null
+        val m = unsafeClass.getMethod("invokeCleaner", ByteBuffer::class.java)
+        unsafe to m
+      }.getOrNull()
+    }
+
+    /** Deterministically releases a direct/mapped buffer on JDK 9+ (Windows requires this before delete/truncate/shred); safe no-op on Android ART. */
+    private fun unmap(buf: MappedByteBuffer?) {
+      if (buf == null) return
+      val (unsafe, method) = invokeCleanerPair ?: return
+      runCatching { method.invoke(unsafe, buf) }
+    }
     const val HEADER = 4096
     const val META_ROW = 24
     const val ROWS_PER_CHUNK = 4096
@@ -473,6 +581,12 @@ class VectorFile private constructor(
     const val VERSION_SQ8 = 3
     private const val ZERO_BLOCK = 1 shl 20
     private val MAGIC = "FNDRVEC1".toByteArray(Charsets.US_ASCII)
+    /** Backward-compatible per-chunk CRC32 table stored in unused header bytes [64..4095] (up to 1,006 chunks = 4.12M rows). */
+    private const val CHUNK_CRC_MAGIC_OFFSET = 64
+    private const val CHUNK_CRC_COUNT_OFFSET = 68
+    private const val CHUNK_CRC_TABLE_OFFSET = 72
+    private const val CHUNK_CRC_MAGIC = 0x31435243 // "CRC1" little-endian
+    private const val MAX_HEADER_CHUNK_CRCS = (HEADER - CHUNK_CRC_TABLE_OFFSET) / 4
 
     private fun align4(offset: Int): Int = (offset + 3) and 3.inv()
 
@@ -610,8 +724,8 @@ class VectorFile private constructor(
 
 /** fp16 helpers shared by the index and its file. */
 object Halves {
-  /** Every fp16 bit pattern as a float: lazy so Trawl Go (0 vectors) never allocates the 256 KB table. */
-  val TO_FLOAT: FloatArray by lazy { FloatArray(65536) { com.craneai.findr.index.Fp16.toFloat(it.toShort()) } }
+  /** Every fp16 bit pattern as a float: the JVM and ART have no half-float intrinsics, and a 256 KB table beat bit-twiddling. */
+  val TO_FLOAT = FloatArray(65536) { com.craneai.findr.index.Fp16.toFloat(it.toShort()) }
 
   /**
    * The stage-1 vector of [full]: its first [stageDim] dims (EmbeddingGemma is trained Matryoshka-style, so the leading dims are

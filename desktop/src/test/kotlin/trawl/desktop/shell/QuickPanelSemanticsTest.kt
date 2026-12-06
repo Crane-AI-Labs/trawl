@@ -21,6 +21,7 @@ import java.util.Locale
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -83,7 +84,7 @@ class QuickPanelSemanticsTest {
       for (node in rows) {
         val label = node.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString()
         assertTrue(label != null && label.startsWith("invoice-"), "a row reads its file name: $label")
-        assertTrue(label!!.contains("/tmp"), "a row says the real folder the file is in: $label")
+        assertTrue(label.contains("/tmp"), "a row says the real folder the file is in: $label")
       }
     } finally { r.scope.cancel() }
   }
@@ -122,11 +123,59 @@ class QuickPanelSemanticsTest {
     } finally { r.scope.cancel() }
   }
 
+  @Test fun compactSummonHidesRowsUntilDownExpandsIntoRecent() = runComposeUiTest {
+    val r = rig(files)
+    try {
+      setContent { Panel(r, Os.MAC, shortcut = "Command+Space") }
+      waitUntil(timeoutMillis = 3000) { r.state.hits.value.size == 3 && r.state.answered.value == "" }
+      waitForIdle()
+      // Even with 3 recent files loaded, State 1 compact pill renders ZERO result rows until expanded!
+      assertTrue(r.state.isCompactNow)
+      assertEquals(0, onAllRows().size, "State 1 compact summon pill must not render rows before Down or typing")
+
+      val box = onNodeWithContentDescription(field)
+      box.requestFocus()
+      box.performKeyInput { pressKey(Key.DirectionDown) }
+      waitForIdle()
+      assertFalse(r.state.isCompactNow)
+      assertEquals(0, r.state.selected.value)
+      assertEquals(2, onAllRows().size, "Pressing Down expands into Recent files")
+    } finally { r.scope.cancel() }
+  }
+
+  @Test fun hiddenPrivateRowNeverExposesFolderPathInTextOrSemantics() = runComposeUiTest {
+    val secretFile = fakeFile(99, "private-scan.jpg", FileKind.IMAGE).copy(
+      uri = "file:///var/tmp/trawl-demo/SecretMedicalFolder/private-scan.jpg",
+      relativePath = "SecretMedicalFolder/private-scan.jpg",
+      looksPrivate = 0.99f,
+    )
+    val r = rig(listOf(secretFile))
+    try {
+      setContent { SunlightTheme { QuickPanel(r.state, Os.MAC, "Command+Space", blurOn = true) } }
+      r.state.setQuery("private")
+      waitUntil(timeoutMillis = 3000) { r.state.hits.value.size == 1 && r.state.answered.value == "private" }
+      waitForIdle()
+      // Folder name MUST NOT appear anywhere in visible text or accessibility ContentDescription!
+      assertEquals(
+        0,
+        onAllNodes(androidx.compose.ui.test.hasText("SecretMedicalFolder", substring = true, ignoreCase = true)).fetchSemanticsNodes().size,
+        "Hidden row must never render folder path text",
+      )
+      assertEquals(
+        0,
+        onAllNodes(hasContentDescription("SecretMedicalFolder", substring = true, ignoreCase = true)).fetchSemanticsNodes().size,
+        "Hidden row must never expose folder path in accessibility ContentDescription",
+      )
+    } finally { r.scope.cancel() }
+  }
+
   @Test fun downThenEnterOpensTheSecondFile() = runComposeUiTest {
     val r = rig(files)
     try {
       setContent { Panel(r, Os.WINDOWS) }
       waitUntil(timeoutMillis = 3000) { r.state.hits.value.size == 3 }
+      r.state.expand()
+      waitForIdle()
       val box = onNodeWithContentDescription(field)
       box.requestFocus()
       box.performKeyInput { pressKey(Key.DirectionDown) }
@@ -143,32 +192,42 @@ class QuickPanelSemanticsTest {
     try {
       setContent { Panel(r, Os.WINDOWS) }
       waitUntil(timeoutMillis = 3000) { r.state.hits.value.size == 3 }
+      r.state.expand()
       waitForIdle()
       onNode(androidx.compose.ui.test.SemanticsMatcher("the row for invoice-march.pdf") { it.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString().orEmpty().startsWith("invoice-march.pdf") }).assertIsSelected()
     } finally { r.scope.cancel() }
   }
 
-  @Test fun ctrlEnterShowsInFolderOnWindows() = runComposeUiTest {
-    val r = rig(files)
+  @Test fun ctrlRShowsInFolderOnWindowsAndCtrlEnterOpensFullSearch() = runComposeUiTest {
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    val api = FakeSearch(files)
+    val fullQueries = mutableListOf<String>()
+    val state = QuickPanelState(api, scope, onClose = {}, debounceMs = 30, onOpenFullSearch = { fullQueries += it })
     try {
-      setContent { Panel(r, Os.WINDOWS) }
-      waitUntil(timeoutMillis = 3000) { r.state.hits.value.size == 3 }
+      setContent { SunlightTheme { QuickPanel(state, Os.WINDOWS, "Alt+Space") } }
+      waitUntil(timeoutMillis = 3000) { state.hits.value.size == 3 }
+      state.expand()
+      waitForIdle()
       val box = onNodeWithContentDescription(field)
       box.requestFocus()
+      box.performKeyInput { keyDown(Key.CtrlLeft); pressKey(Key.R); keyUp(Key.CtrlLeft) }
+      assertEquals(listOf(files[0]), api.shown)
+      assertTrue(api.opened.isEmpty())
       box.performKeyInput { keyDown(Key.CtrlLeft); pressKey(Key.Enter); keyUp(Key.CtrlLeft) }
-      assertEquals(listOf(files[0]), r.api.shown)
-      assertTrue(r.api.opened.isEmpty())
-    } finally { r.scope.cancel() }
+      assertEquals(listOf(""), fullQueries)
+    } finally { scope.cancel() }
   }
 
-  @Test fun commandEnterShowsInFolderOnAMac() = runComposeUiTest {
+  @Test fun commandRShowsInFolderOnAMac() = runComposeUiTest {
     val r = rig(files)
     try {
       setContent { Panel(r, Os.MAC, shortcut = "Command+Shift+Space") }
       waitUntil(timeoutMillis = 3000) { r.state.hits.value.size == 3 }
+      r.state.expand()
+      waitForIdle()
       val box = onNodeWithContentDescription(field)
       box.requestFocus()
-      box.performKeyInput { keyDown(Key.MetaLeft); pressKey(Key.Enter); keyUp(Key.MetaLeft) }
+      box.performKeyInput { keyDown(Key.MetaLeft); pressKey(Key.R); keyUp(Key.MetaLeft) }
       assertEquals(listOf(files[0]), r.api.shown)
     } finally { r.scope.cancel() }
   }
@@ -185,11 +244,18 @@ class QuickPanelSemanticsTest {
     } finally { r.scope.cancel() }
   }
 
-  @Test fun theFooterShowsTheCurrentShortcut() = runComposeUiTest {
+  @Test fun theFooterShowsActionBarWithoutOfflineLabel() = runComposeUiTest {
     val r = rig(files)
     try {
-      setContent { Panel(r, Os.WINDOWS, shortcut = "Ctrl+Alt+Space") }
-      onNode(androidx.compose.ui.test.hasText("Ctrl+Alt+Space", substring = true)).assertExists()
+      setContent { Panel(r, Os.WINDOWS, shortcut = "Alt+Space") }
+      waitUntil(timeoutMillis = 3000) { r.state.hits.value.size == 3 }
+      r.state.expand()
+      waitForIdle()
+      onNode(androidx.compose.ui.test.hasText("Alt+Space", substring = true)).assertExists()
+      onNode(androidx.compose.ui.test.hasText("Open", substring = true)).assertExists()
+      onNode(androidx.compose.ui.test.hasText("Reveal", substring = true)).assertExists()
+      // Design invariant: never show the word "Offline" in the bottom-left footer!
+      assertEquals(0, onAllNodes(androidx.compose.ui.test.hasText("Offline", substring = true, ignoreCase = true)).fetchSemanticsNodes().size)
     } finally { r.scope.cancel() }
   }
 
@@ -197,8 +263,11 @@ class QuickPanelSemanticsTest {
     val r = rig(files)
     try {
       setContent { Panel(r, Os.WINDOWS, shortcut = null) }
-      onNode(androidx.compose.ui.test.hasText("opens this panel", substring = true)).assertDoesNotExist()
-      onNode(androidx.compose.ui.test.hasText("Esc closes", substring = true)).assertExists()
+      waitUntil(timeoutMillis = 3000) { r.state.hits.value.size == 3 }
+      r.state.expand()
+      waitForIdle()
+      onNode(androidx.compose.ui.test.hasText("Ctrl+Alt+Space", substring = true)).assertDoesNotExist()
+      onNode(androidx.compose.ui.test.hasText("Open", substring = true)).assertExists()
     } finally { r.scope.cancel() }
   }
 
@@ -211,5 +280,143 @@ class QuickPanelSemanticsTest {
     b.performKeyInput { pressKey(Key.Enter) }
     b.performKeyInput { pressKey(Key.Spacebar) }
     assertEquals(2, clicks)
+  }
+
+  @Test fun quickPanelShowsInlineFilterPillAndDownWalksExactVisualOrderAfterStage2() = runComposeUiTest {
+    val docA = fakeFile(10, "doc-a.pdf", FileKind.PDF)
+    val docB = fakeFile(11, "doc-b.txt", FileKind.DOCUMENT)
+    val photo1 = fakeFile(20, "photo-1.jpg", FileKind.IMAGE)
+    val photo2 = fakeFile(21, "photo-2.jpg", FileKind.IMAGE)
+    val gate = kotlinx.coroutines.CompletableDeferred<Unit>()
+    val api = object : QuickSearchApi {
+      override fun search(query: String): kotlinx.coroutines.flow.Flow<List<QuickHit>> = kotlinx.coroutines.flow.flow {
+        if (query.contains("type:photo")) {
+          emit(listOf(QuickHit(photo1, null), QuickHit(photo2, null)))
+        } else if (query.isNotBlank()) {
+          emit(listOf(QuickHit(docA, null), QuickHit(docB, null)))
+          gate.await()
+          emit(listOf(QuickHit(photo1, null), QuickHit(photo2, null), QuickHit(docA, null), QuickHit(docB, null)))
+        } else {
+          emit(emptyList())
+        }
+      }
+      override fun open(file: com.craneai.findr.core.IndexedFile) {}
+      override fun showInFolder(file: com.craneai.findr.core.IndexedFile) {}
+    }
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    val st = QuickPanelState(api, scope, onClose = {}, debounceMs = 10, onOpenFullSearch = {})
+    try {
+      setContent { SunlightTheme { QuickPanel(st, Os.MAC, "Option+Space") } }
+      val box = onNodeWithContentDescription(field)
+      box.requestFocus()
+
+      // 1. Inline filter chip/pill renders visibly when typing `type:photo`
+      box.performTextInput("type:photo")
+      waitUntil(timeoutMillis = 3000) { st.hits.value.size == 2 }
+      waitForIdle()
+      assertTrue(onAllNodes(androidx.compose.ui.test.hasText("Photos")).fetchSemanticsNodes().isNotEmpty())
+
+      // 2. Stage 1 -> Stage 2 upgrade while unselected keeps visual index 0 at photo-1, and Down walks 0 -> 1 -> 2 -> 3 cleanly
+      st.setQuery("beach")
+      waitUntil(timeoutMillis = 3000) { st.answered.value == "beach" && st.hits.value.size == 2 }
+      waitForIdle()
+      // Unselected typing shows dynamic "Search all in Trawl" footer action + calm "Refining…" indicator during Stage 1!
+      onNode(androidx.compose.ui.test.hasText("Search all in Trawl", substring = true)).assertExists()
+      onNode(androidx.compose.ui.test.hasTestTag("quick_refining_indicator")).assertExists()
+
+      gate.complete(Unit)
+      waitUntil(timeoutMillis = 3000) { st.hits.value.size == 4 && !st.refining.value }
+      waitForIdle()
+      assertEquals(0, onAllNodes(androidx.compose.ui.test.hasTestTag("quick_refining_indicator")).fetchSemanticsNodes().size)
+
+      // 1st Down highlights row 0 (photo-1.jpg) and switches bottom action bar to Open / Preview / Reveal
+      box.performKeyInput { pressKey(Key.DirectionDown) }
+      waitForIdle()
+      assertEquals(0, st.selected.value)
+      assertEquals("photo-1.jpg", st.current?.file?.name)
+      onNodeWithContentDescription("Open (↵)").assertExists()
+
+      box.performKeyInput { pressKey(Key.DirectionDown) }
+      waitForIdle()
+      assertEquals(1, st.selected.value)
+      assertEquals("photo-2.jpg", st.current?.file?.name)
+
+      box.performKeyInput { pressKey(Key.DirectionDown) }
+      waitForIdle()
+      assertEquals(2, st.selected.value)
+      assertEquals("doc-a.pdf", st.current?.file?.name)
+
+      box.performKeyInput { pressKey(Key.DirectionDown) }
+      waitForIdle()
+      assertEquals(3, st.selected.value)
+      assertEquals("doc-b.txt", st.current?.file?.name)
+    } finally {
+      scope.cancel()
+    }
+  }
+
+  @Test fun stage2PrependingItemsNeverDriftsLazyColumnKeyAnchorOrTeleportsOnDown() = runComposeUiTest {
+    // Regression test for mixed type-filter queries (`card type:photo`):
+    // Stage 1 emits [Compute Card.jpeg, card_9.jpeg]; Stage 2 prepends 12 items [Scan 1.jpeg .. Scan 12.jpeg] ahead of them.
+    // LazyColumn's `key = h.file.id` must NEVER silently drift the viewport down to Compute Card.jpeg leaving index 0 off-screen!
+    val computeCard = fakeFile(100, "Compute Card.jpeg", FileKind.IMAGE)
+    val card9 = fakeFile(101, "card_9_large1a5a.jpeg", FileKind.IMAGE)
+    val scans = (1..12).map { i -> fakeFile(200L + i, "Scan $i.jpeg", FileKind.IMAGE) }
+    val gate = kotlinx.coroutines.CompletableDeferred<Unit>()
+    val api = object : QuickSearchApi {
+      override fun search(query: String): kotlinx.coroutines.flow.Flow<List<QuickHit>> = kotlinx.coroutines.flow.flow {
+        if (query.isBlank()) { emit(emptyList()); return@flow }
+        emit(listOf(QuickHit(computeCard, null), QuickHit(card9, null)))
+        gate.await()
+        emit(scans.map { QuickHit(it, null) } + listOf(QuickHit(computeCard, null), QuickHit(card9, null)))
+      }
+      override fun open(file: com.craneai.findr.core.IndexedFile) {}
+      override fun showInFolder(file: com.craneai.findr.core.IndexedFile) {}
+    }
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    val st = QuickPanelState(api, scope, onClose = {}, debounceMs = 10, onOpenFullSearch = {})
+    try {
+      setContent { SunlightTheme { QuickPanel(st, Os.MAC, "Option+Space") } }
+      val box = onNodeWithContentDescription(field)
+      box.requestFocus()
+      st.setQuery("card type:photo")
+      waitUntil(timeoutMillis = 3000) { st.answered.value == "card type:photo" && st.hits.value.size == 2 }
+      waitForIdle()
+
+      // Stage 2 prepends 12 Scan items ahead of Compute Card.jpeg
+      gate.complete(Unit)
+      waitUntil(timeoutMillis = 3000) { st.hits.value.size == 14 }
+      waitForIdle()
+
+      // 1. Viewport MUST stay at index 0 (`Scan 1.jpeg` visibly rendered on screen — zero LazyColumn key-anchor drift!)
+      assertEquals(0, st.viewportState().second, "Viewport must snap to index 0 after Stage-2 prepend (zero key-anchor drift)")
+      assertTrue(onAllNodes(androidx.compose.ui.test.hasText("Scan 1.jpeg")).fetchSemanticsNodes().isNotEmpty())
+
+      // 2. Row 0 is unselected until arrowed -> pressing Down highlights 0 (`Scan 1.jpeg`) -> 1 (`Scan 2.jpeg`) -> 2 (`Scan 3.jpeg`)
+      box.performKeyInput { pressKey(Key.DirectionDown) }
+      waitForIdle()
+      assertEquals(0, st.selected.value)
+      assertEquals("Scan 1.jpeg", st.current?.file?.name)
+
+      box.performKeyInput { pressKey(Key.DirectionDown) }
+      waitForIdle()
+      assertEquals(1, st.selected.value)
+      assertEquals("Scan 2.jpeg", st.current?.file?.name)
+
+      box.performKeyInput { pressKey(Key.DirectionDown) }
+      waitForIdle()
+      assertEquals(2, st.selected.value)
+      assertEquals("Scan 3.jpeg", st.current?.file?.name)
+
+      // 3. If the user manually scrolled down to row 6 before pressing Down, pressing Down anchors at row 6 (NEVER teleports to 0!)
+      st.setQuery("card type:photo ")
+      waitUntil(timeoutMillis = 3000) { st.answered.value == "card type:photo " && st.hits.value.size == 14 }
+      st.viewportState = { true to 6 }
+      st.onKey(QuickKey.DOWN)
+      assertEquals(6, st.selected.value, "First Down after manual scroll must anchor at firstVisibleItemIndex (6), never teleport to 0")
+      assertEquals("Scan 7.jpeg", st.current?.file?.name)
+    } finally {
+      scope.cancel()
+    }
   }
 }

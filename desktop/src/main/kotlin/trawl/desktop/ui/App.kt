@@ -71,6 +71,7 @@ fun App(c: AppController) {
 private fun AppContent(c: AppController) {
   val settings by c.settings.collectAsState()
   val screen by c.screen.collectAsState()
+  val tourOpen by c.tourOpen.collectAsState()
   val notice by c.notice.collectAsState()
   val good by c.noticeGood.collectAsState()
   // Privacy (package B): the lock, the blur and the dialogs. One PrivacyUi for the window, shared by every screen through LocalPrivacyUi.
@@ -98,10 +99,14 @@ private fun AppContent(c: AppController) {
           val action = KeyMap.map(k, ctx)
           // Text size (Cmd/Ctrl + Plus, Minus, 0) works on every screen once focused children (e.g., ShortcutRecorderBox) decline it.
           if (action is KeyAction.Zoom) { c.zoom(action.step); return@onKeyEvent true }
-          // Never mutate underlying navigation behind LockScreen; let MainScreen handle its own Esc.
-          if (locked || screen == Screen.MAIN) return@onKeyEvent false
+          // Never mutate underlying navigation behind LockScreen or QuickTourDialog; let MainScreen handle its own Esc.
+          if (locked || tourOpen || screen == Screen.MAIN) return@onKeyEvent false
           if (action != KeyAction.Back) return@onKeyEvent false
-          if (screen == Screen.LICENCES) c.closeLicences() else if (screen == Screen.SETTINGS) c.closeSettings()
+          if (screen == Screen.LICENCES) c.closeLicences()
+          else if (screen == Screen.SETTINGS) c.closeSettings()
+          else if (screen == Screen.CLEAN) {
+            if (c.dismissCleanOverlay?.invoke() != true) c.closeClean()
+          }
           true
         },
       ) {
@@ -114,8 +119,18 @@ private fun AppContent(c: AppController) {
             Screen.MAIN -> MainScreen(c)
             Screen.SETTINGS -> SettingsScreen(c, settingsScroll)
             Screen.LICENCES -> LicencesScreen(c)
+            Screen.CLEAN -> trawl.desktop.ui.clean.CleanScreen(c)
           }
           privacyUi.Dialogs()
+          if (!locked && tourOpen) {
+            QuickTourDialog(
+              onDismiss = c::closeQuickTour,
+              onChangeShortcut = { dontShow ->
+                c.closeQuickTour(dontShow)
+                c.openGeneralSettings()
+              },
+            )
+          }
         }
         notice?.takeIf { !locked }?.let { message ->
           // Over the bottom of the window; on the main screen it clears the status bar.
@@ -171,7 +186,10 @@ fun runWindow(args: List<String> = emptyList()) {
     // --- shell (Package D): the hotkey, tray and quick panel live in one Shell, which the window, the tray and the panel all draw from. ---
     val shell = remember {
       trawl.desktop.shell.Shell(
-        controller, dataDir, kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + Dispatchers.Default),
+        controller, dataDir,
+        kotlinx.coroutines.CoroutineScope(
+          kotlinx.coroutines.SupervisorJob() + Dispatchers.Default + trawl.desktop.trawlExceptionHandler("shell", controller.appLog::log),
+        ),
         trayAvailable = isTraySupported, instance = instance, startWithMain = !quickLaunch,
       ).also { it.onQuit = ::exitApplication }
     }
@@ -204,7 +222,7 @@ fun runWindow(args: List<String> = emptyList()) {
     // The first-screen demo does no work while the window is minimised; stop any active preview audio too.
     LaunchedEffect(state) { snapshotFlow { state.isMinimized }.collect { WindowActivity.minimized = it; if (it) controller.previewPlayer.stop() } }
     // The index works behind the person's programs while no window shows (hidden to the tray, or minimised); see BackgroundMode.
-    LaunchedEffect(state, mainVisible) { snapshotFlow { mainVisible && !state.isMinimized }.collect { shown -> if (!shown) controller.previewPlayer.stop(); runCatching { controller.windowShown(shown) } } }
+    LaunchedEffect(state, mainVisible) { snapshotFlow { mainVisible && !state.isMinimized }.collect { shown -> if (!shown) controller.previewPlayer.stop(); trawl.desktop.runCatchingNonFatal { controller.windowShown(shown) } } }
     // On macOS, switching to NSApplicationActivationPolicyAccessory while the Main Window is hidden to the menu bar
     // gives Quick Search 100% Spotlight/Raycast parity over native Full-Screen Spaces (zero Space swooshing).
     LaunchedEffect(mainVisible) {
@@ -281,6 +299,13 @@ fun runWindow(args: List<String> = emptyList()) {
           }
         }
         window.addWindowFocusListener(focus)
+        // On macOS (notched MacBooks), Maximized -> native Full Screen keeps identical outer frame bounds (e.g. 1512x949),
+        // skipping windowDidResize: and leaving OpenJDK's cached insets.top stuck at 28 px; sync insets on Full-Screen transitions.
+        if (shell.os == trawl.desktop.Os.MAC) {
+          trawl.desktop.shell.MacNative.observeMainFullScreen(window) {
+            trawl.desktop.shell.MacNative.syncAwtWindowInsets(window)
+          }
+        }
         // Trawl's own dialogs (the folder chooser, file dialogs) take the keyboard from this window: that is not leaving.
         val stopOwnFocus = trawl.desktop.privacy.OwnWindowFocus.install(controller.privacy)
         runCatching {
@@ -288,7 +313,12 @@ fun runWindow(args: List<String> = emptyList()) {
           if (d.isSupported(java.awt.Desktop.Action.APP_QUIT_HANDLER)) d.setQuitHandler { _, r -> r.cancelQuit(); shell.quit() }
           if (d.isSupported(java.awt.Desktop.Action.APP_EVENT_REOPENED)) d.addAppEventListener(java.awt.desktop.AppReopenedListener { shell.showMain() })
         }
-        onDispose { controller.previewPlayer.stop(); window.removeWindowFocusListener(focus); stopOwnFocus() }
+        onDispose {
+          if (shell.os == trawl.desktop.Os.MAC) trawl.desktop.shell.MacNative.clearMainFullScreenObserver()
+          controller.previewPlayer.stop()
+          window.removeWindowFocusListener(focus)
+          stopOwnFocus()
+        }
       }
       // --- end shell ---
       // Privacy: keep the window out of screenshots and screen sharing while hidden or sensitive things show (or when the person asked). A request

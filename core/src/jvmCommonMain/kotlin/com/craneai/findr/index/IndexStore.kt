@@ -6,9 +6,11 @@ import com.craneai.findr.core.ClockSense
 import com.craneai.findr.core.DateRange
 import com.craneai.findr.core.FileKind
 import com.craneai.findr.core.IndexedFile
+import com.craneai.findr.core.KindFilter
 import com.craneai.findr.core.SortOrder
 import com.craneai.findr.core.StorageEstimate
 import com.craneai.findr.engine.QuickMix
+import com.craneai.findr.search.Fp16Sidecar
 import java.io.File
 import java.util.concurrent.ArrayBlockingQueue
 import java.util.concurrent.locks.ReentrantLock
@@ -32,8 +34,84 @@ class IndexStore private constructor(
   /** Dimension of [Modality.CLIP] vectors (the quick-look pass); every other modality is [dim]. */
   private val quickDim: Int = QUICK_DIM,
   cleanClose: Boolean = false,
+  private val readOnly: Boolean = false,
+  initialStorage: StorageConfig = StorageConfig.DEFAULT,
 ) {
+  @Volatile var storage: StorageConfig = initialStorage
+    private set
+
+  @Volatile var speechPackStamp: String? = null
+    set(v) { field = v?.takeIf { s -> s.isNotEmpty() && s.all { it.isLetterOrDigit() || it == '-' || it == '@' || it == '.' } } }
+  @Volatile private var inflightActive = false
+
   private fun dimOf(modality: Modality) = if (modality == Modality.CLIP) quickDim else dim
+
+  /** True when the database has the v8 `segment_text` & `compression_dicts` tables (always true on v8+, false on read-only v7 opens). */
+  val hasSegmentTextTable: Boolean = (writer.long("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'segment_text'") ?: 0L) > 0L
+
+  /** True when this store was opened strictly read-only (`openReadOnly`). */
+  val isReadOnly: Boolean get() = readOnly
+
+  /** True when the additive downgrade-safe `file_hashes` table exists in this database. */
+  @Volatile var hasFileHashesTable: Boolean =
+    (writer.long("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'file_hashes'") ?: 0L) > 0L
+    private set
+
+  /** True when the additive downgrade-safe `clean_keep_prefs` table exists in this database. */
+  @Volatile var hasCleanKeepPrefsTable: Boolean =
+    (writer.long("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'clean_keep_prefs'") ?: 0L) > 0L
+    private set
+
+  /** True when the additive downgrade-safe `organization_batches` / `organization_moves` undo journal tables exist. */
+  @Volatile var hasOrganizationTables: Boolean =
+    (writer.long("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'organization_batches'") ?: 0L) > 0L &&
+      (writer.long("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'organization_moves'") ?: 0L) > 0L
+    private set
+
+  private val textCompressor: TextCompressor = TextCompressor { dictId -> loadDictBytesFromDb(dictId) }
+  private val sidecarFile: File = File(file.parentFile, Fp16Sidecar.FILE_NAME)
+  @Volatile private var fp16Sidecar: Fp16Sidecar? = openSidecarOnStart()
+
+  private fun openSidecarOnStart(): Fp16Sidecar? {
+    if (storage.compactVectors) {
+      if (!readOnly && sidecarFile.isFile) {
+        Fp16Sidecar.shredAndDelete(sidecarFile)
+        log("compact vectors enabled: removed ${Fp16Sidecar.FILE_NAME}")
+      }
+      return null
+    }
+    return try {
+      if (sidecarFile.isFile) {
+        Fp16Sidecar.openExisting(sidecarFile, dim, quickDim, readOnly = readOnly)
+      } else if (storage.offloadFp16Sidecar && !readOnly) {
+        Fp16Sidecar.openOrCreate(sidecarFile, dim, quickDim)
+      } else {
+        null
+      }
+    } catch (t: Throwable) {
+      log("fp16 sidecar could not be opened (${t.javaClass.simpleName}): ${t.message}")
+      null
+    }
+  }
+
+  private fun loadDictBytesFromDb(dictId: Int): ByteArray? {
+    if (!hasSegmentTextTable) return if (dictId == TextCompressor.STATIC_DICT_ID) TextCompressor.staticGenericDict() else null
+    var bytes: ByteArray? = null
+    read { db ->
+      db.query("SELECT bytes FROM compression_dicts WHERE dict_id = ?", dictId) {
+        if (!it.isNull(0)) bytes = it.getBlob(0)
+      }
+    }
+    if (bytes == null && dictId == TextCompressor.STATIC_DICT_ID) return TextCompressor.staticGenericDict()
+    return bytes
+  }
+
+  /** Decodes a segment's body from `segment_text.body_zstd` when present, falling back transparently to `fts.body`. */
+  fun decodeSegmentText(bodyZstd: ByteArray?, ftsBody: String?): String? =
+    if (bodyZstd != null) textCompressor.decompress(bodyZstd) else ftsBody
+
+  /** True when the flat packed `vectors_fp16.bin` sidecar is currently open and active. */
+  fun hasFp16Sidecar(): Boolean = fp16Sidecar != null
 
   /** The time that decides which files are recent ([Schema.priority]); tests set it. */
   @Volatile var clock: () -> Long = System::currentTimeMillis
@@ -42,13 +120,6 @@ class IndexStore private constructor(
   @Volatile private var cleanCloseMarked = cleanClose
   /** What the person has marked private; stamped onto rows as the crawler writes them. Persisted by the engine, not here. */
   @Volatile var rules: PrivacyRules = PrivacyRules.NONE
-  /**
-   * The speech pack in use, as its stamp `<pack_id>@<pack_version>` (engine/SpeechPack.kt), or null when none is: while set, the
-   * soundtrack catch-up also queues the not-English voice notes and videos that were not read with it ([SoundtrackCatchUp.PACK_KEY]),
-   * and its saves stamp them. Set by the engine before each run; validated as one token.
-   */
-  @Volatile var speechPackStamp: String? = null
-    set(v) { field = v?.takeIf { s -> s.isNotEmpty() && s.all { it.isLetterOrDigit() || it == '-' || it == '@' || it == '.' } } }
   @Volatile private var rulesDirty = false
     private set
   @Volatile private var modelFingerprint: String = writer.text("SELECT value FROM meta WHERE key = ?", Schema.Meta.MODEL_FINGERPRINT) ?: ""
@@ -64,6 +135,7 @@ class IndexStore private constructor(
   }
 
   fun <T> write(block: (Db) -> T): T = writeLock.withLock {
+    check(!readOnly) { "IndexStore is read-only" }
     markDirty()
     try { block(writer) } finally { changes.incrementAndGet() }
   }
@@ -130,7 +202,7 @@ class IndexStore private constructor(
    * keeps concurrent read searches completely unblocked. Returns true when a merge slice executed cleanly.
    */
   fun mergeFts(pages: Int = 64): Boolean {
-    if (pages <= 0 || closed) return false
+    if (readOnly || pages <= 0 || closed) return false
     if (!writeLock.tryLock()) return false
     return try {
       if (closed) return false
@@ -144,17 +216,22 @@ class IndexStore private constructor(
   fun close() {
     closed = true
     writeLock.withLock {
-      // Bounded planner statistics refresh (400 rows/index) so sqlite_stat1 stays accurate for multi-join query plans.
-      runCatching {
-        writer.exec("PRAGMA analysis_limit = 400")
-        writer.exec("PRAGMA optimize")
-      }
-      if (!cleanCloseMarked) {
-        if (runCatching { setMetaIn(writer, Schema.Meta.CLEAN_CLOSE, "1") }.isSuccess) {
-          cleanCloseMarked = true
+      if (!readOnly) {
+        // Bounded planner statistics refresh (400 rows/index) so sqlite_stat1 stays accurate for multi-join query plans.
+        runCatching {
+          writer.exec("PRAGMA analysis_limit = 400")
+          writer.exec("PRAGMA optimize")
         }
+        if (!cleanCloseMarked) {
+          if (runCatching { setMetaIn(writer, Schema.Meta.CLEAN_CLOSE, "1") }.isSuccess) {
+            cleanCloseMarked = true
+          }
+        }
+        runCatching { writer.query("PRAGMA wal_checkpoint(TRUNCATE)") { } }
       }
-      runCatching { writer.query("PRAGMA wal_checkpoint(TRUNCATE)") { } }
+      runCatching { fp16Sidecar?.close() }
+      fp16Sidecar = null
+      runCatching { textCompressor.close() }
       runCatching { writer.close() }
     }
     while (true) runCatching { (readers.poll() ?: return).close() }
@@ -192,7 +269,6 @@ class IndexStore private constructor(
     db.transaction {
       if (old != null) {
         if (keepStale) {
-          db.run("DELETE FROM segments WHERE kind = 'sees'")
           db.run("UPDATE segments SET late = ${Schema.Late.STALE} WHERE vec IS NOT NULL AND modality IN ('${Modality.IMAGE.db}', '${Modality.AUDIO.db}')")
           db.run(
             "UPDATE files SET state = 'searchable', detail = ?, info = NULL, indexed_at = NULL WHERE state IN ('understood', 'partial') AND $HAS_STALE",
@@ -263,18 +339,45 @@ class IndexStore private constructor(
     val range = db.text("SELECT value FROM meta WHERE key = ?", Schema.Meta.TEXT_REDO) ?: return@read emptyList()
     val (after, until) = range.split(':').map { it.toLong() }
     val out = ArrayList<TextToRedo>()
-    db.query(
-      "SELECT s.id, s.file, x.body $REDO_FROM ORDER BY s.id LIMIT ?", after, until, limit,
-    ) { out += TextToRedo(it.getLong(0), it.getLong(1), if (it.isNull(2)) "" else it.getText(2)) }
+    if (hasSegmentTextTable) {
+      db.query(
+        "SELECT s.id, s.file, st.body_zstd, x.body FROM segments s JOIN files f ON f.id = s.file " +
+          "LEFT JOIN segment_text st ON st.segment_id = s.id LEFT JOIN fts x ON x.rowid = s.id " +
+          "WHERE s.id > ? AND s.id <= ? AND s.vec IS NOT NULL AND s.modality IN ('text', 'sound') AND f.kind IN ('VIDEO', 'AUDIO') " +
+          "ORDER BY s.id LIMIT ?",
+        after, until, limit,
+      ) {
+        val zstd = if (it.isNull(2)) null else it.getBlob(2)
+        val ftsBody = if (it.isNull(3)) null else it.getText(3)
+        out += TextToRedo(it.getLong(0), it.getLong(1), decodeSegmentText(zstd, ftsBody) ?: "")
+      }
+    } else {
+      db.query(
+        "SELECT s.id, s.file, x.body $REDO_FROM ORDER BY s.id LIMIT ?", after, until, limit,
+      ) { out += TextToRedo(it.getLong(0), it.getLong(1), if (it.isNull(2)) "" else it.getText(2)) }
+    }
     out
   }
 
   /** Stores re-embedded text vectors and moves the redo past `through`; the redo ends when nothing is left. */
   fun replaceTextVectors(vectors: List<Pair<Long, FloatArray>>, through: Long) = write { db ->
+    val sidecarUpdates = ArrayList<Pair<Long, ByteArray>>()
     db.transaction {
       for ((id, v) in vectors) {
         require(v.size == dim) { "vector has ${v.size} dimensions, index uses $dim" }
-        db.run("UPDATE segments SET vec = ? WHERE id = ?", Fp16.toBlob(v), id)
+        val blob = Fp16.toBlob(v)
+        when {
+          storage.compactVectors -> {
+            db.run("UPDATE segments SET vec = NULL WHERE id = ?", id)
+            bumpVecGen(db, quick = false)
+          }
+          storage.offloadFp16Sidecar -> {
+            db.run("UPDATE segments SET vec = NULL WHERE id = ?", id)
+            sidecarUpdates += id to blob
+            bumpVecGen(db, quick = false)
+          }
+          else -> db.run("UPDATE segments SET vec = ? WHERE id = ?", blob, id)
+        }
       }
       val range = db.text("SELECT value FROM meta WHERE key = ?", Schema.Meta.TEXT_REDO)
       if (range != null) {
@@ -284,6 +387,7 @@ class IndexStore private constructor(
         else setMetaIn(db, Schema.Meta.TEXT_REDO, "$through:$until")
       }
     }
+    if (sidecarUpdates.isNotEmpty()) ensureSidecarForWrite().putAll(sidecarUpdates)
   }
 
   // ---- crawl ---------------------------------------------------------------------------------------------------
@@ -464,12 +568,22 @@ class IndexStore private constructor(
    */
   fun markDeleted(fileIds: Collection<Long>, checkpoint: Boolean = true): Int = write { db ->
     var n = 0
+    val sidecar = fp16Sidecar
+    val deletedSegIds = if (sidecar != null) ArrayList<Long>() else null
     db.transaction {
       for (id in fileIds) {
+        if (deletedSegIds != null) {
+          db.query("SELECT id FROM segments WHERE file = ? AND modality != 'none'", id) { deletedSegIds += it.getLong(0) }
+        }
         db.run("DELETE FROM files WHERE id = ?", id)
         n += (db.long("SELECT changes()") ?: 0L).toInt()   // the file row only: the cascade's rows are not counted
       }
+      if (deletedSegIds != null && deletedSegIds.isNotEmpty()) {
+        bumpVecGen(db, quick = false)
+        bumpVecGen(db, quick = true)
+      }
     }
+    if (deletedSegIds != null && deletedSegIds.isNotEmpty()) sidecar?.removeAll(deletedSegIds)
     if (n > 0 && checkpoint) truncateWal(db)
     n
   }
@@ -684,13 +798,11 @@ class IndexStore private constructor(
   // by the restarted worker, forever. The worker marks the step it is reading (the file, and which step of it: a long video
   // is read a window at a time) and clears the mark when the step is over, however it went. A mark still there at the next
   // start means the process died inside that step. The mark carries the count of deaths, so the second death in the same step
-  // ends it. Only deaths with memory pressure recorded during that attempt can label the file too large or skip a window.
-  // Other repeated interruptions fail neutrally and wait for an app update, without discarding any windows.
+  // ends it: the whole file is failed ("too large for this phone's memory"), or, for a windowed video or recording, only that
+  // window is skipped and the rest is read. A second skipped window fails the file: it is the file, not one window.
 
   /** What [recoverInflight] did: [skippedWindow] true: only [step] was left out and the file goes on; false: the file was failed. */
   data class Recovery(val fileId: Long, val step: Int, val skippedWindow: Boolean, val detail: String? = null)
-
-  @Volatile private var inflightActive = false
 
   /** Marks step [step] of [fileId] as the one being read. The death count survives only while it is the same step of the same file. */
   fun markInflight(fileId: Long, step: Int = 0, windowed: Boolean = false) = write { db ->
@@ -752,8 +864,14 @@ class IndexStore private constructor(
   private fun inflight(db: Db): Inflight? {
     val parts = db.text("SELECT value FROM meta WHERE key = ?", INFLIGHT_KEY)?.split(':') ?: return null
     val id = parts.getOrNull(0)?.toLongOrNull() ?: return null
-    return Inflight(id, parts.getOrNull(1)?.toIntOrNull() ?: 0, parts.getOrNull(2)?.toIntOrNull() ?: 0,
-      parts.getOrNull(3) == "w", parts.getOrNull(4) == "p", parts.getOrNull(5)?.toIntOrNull() ?: 0)
+    return Inflight(
+      id,
+      parts.getOrNull(1)?.toIntOrNull() ?: 0,
+      parts.getOrNull(2)?.toIntOrNull() ?: 0,
+      parts.getOrNull(3) == "w",
+      parts.getOrNull(4) == "p",
+      parts.getOrNull(5)?.toIntOrNull() ?: 0,
+    )
   }
 
   /**
@@ -896,34 +1014,66 @@ class IndexStore private constructor(
     keepQuick: Boolean = false,
   ): LongArray = write { db ->
     val ids = LongArray(segments.size)
+    val sidecarWrites = ArrayList<Pair<Long, ByteArray>>()
+    val sidecarDeletes = ArrayList<Long>()
+    val useSidecar = storage.offloadFp16Sidecar && !storage.compactVectors
     db.transaction {
       // Turned off while this file was being read: save nothing (see setState).
       if (FileState.of(db.text("SELECT state FROM files WHERE id = ?", fileId)) == FileState.SKIPPED) return@transaction
-      if (replace) db.run("DELETE FROM segments WHERE file = ? AND kind != 'name'" + if (keepQuick) " AND modality != 'clip'" else "", fileId)
-      segments.forEachIndexed { i, s -> ids[i] = insertSegment(db, fileId, s) }
+      if (replace) {
+        val whereDel = "file = ? AND kind != 'name'" + if (keepQuick) " AND modality != 'clip'" else ""
+        if (fp16Sidecar != null) {
+          db.query("SELECT id FROM segments WHERE $whereDel AND modality != 'none'", fileId) { sidecarDeletes += it.getLong(0) }
+        }
+        db.run("DELETE FROM segments WHERE $whereDel", fileId)
+        if (sidecarDeletes.isNotEmpty()) bumpVecGen(db, quick = false)
+      }
+      segments.forEachIndexed { i, s -> ids[i] = insertSegment(db, fileId, s, sidecarWrites, useSidecar) }
       db.run(
         "UPDATE files SET state = ?, detail = ?, indexed_at = ?, info = COALESCE(?, info), pages = COALESCE(?, pages) WHERE id = ?",
         newState.db, detail, System.currentTimeMillis(), info, pageCount, fileId,
       )
     }
+    if (sidecarDeletes.isNotEmpty()) fp16Sidecar?.removeAll(sidecarDeletes)
+    if (sidecarWrites.isNotEmpty()) ensureSidecarForWrite().putAll(sidecarWrites)
     ids
   }
 
-  /** One segment row and its keyword row, inside the caller's transaction. Returns the segment id. */
-  private fun insertSegment(db: Db, fileId: Long, s: Segment): Long {
+  /** One segment row and its keyword/compressed-text row, inside the caller's transaction. Returns the segment id. */
+  private fun insertSegment(
+    db: Db,
+    fileId: Long,
+    s: Segment,
+    sidecarWrites: MutableList<Pair<Long, ByteArray>>? = null,
+    useSidecar: Boolean = storage.offloadFp16Sidecar && !storage.compactVectors,
+  ): Long {
     val vector = s.vector
-    require(s.kind != SegmentKind.SEES || (vector == null && s.modality == Modality.NONE && s.locStart == null && s.locEnd == null && s.marks == null))
     val modality = if (vector == null) Modality.NONE else s.modality.takeIf { it != Modality.NONE } ?: Modality.TEXT
     require(vector == null || vector.size == dimOf(modality)) { "vector has ${vector?.size} dimensions, $modality uses ${dimOf(modality)}" }
+    val blob = vector?.let(Fp16::toBlob)
+    val dbBlob = if (blob != null && !useSidecar && !storage.compactVectors) blob else null
     db.run(
       "INSERT INTO segments(file, kind, modality, loc_start, loc_end, late, vec, marks) VALUES(?, ?, ?, ?, ?, ?, ?, ?)",
-      fileId, s.kind.db, modality.db, s.locStart, s.locEnd, s.late, vector?.let(Fp16::toBlob), s.marks,
+      fileId, s.kind.db, modality.db, s.locStart, s.locEnd, s.late, dbBlob, s.marks,
     )
     val id = db.lastInsertId()
+    if (blob != null && dbBlob == null) {
+      if (useSidecar) sidecarWrites?.add(id to blob)
+      bumpVecGen(db, quick = modality == Modality.CLIP)
+    }
     if (!s.text.isNullOrBlank()) {
-      if (s.kind == SegmentKind.SEES) db.run("INSERT INTO sees_fts(rowid, body) VALUES(?, ?)", id, s.text)
-      else if (s.kind == SegmentKind.NAME) db.run("INSERT INTO fts(rowid, name, body) VALUES(?, ?, '')", id, s.text)
-      else db.run("INSERT INTO fts(rowid, name, body) VALUES(?, '', ?)", id, s.text)
+      if (s.kind == SegmentKind.SEES) {
+        db.run("INSERT INTO sees_fts(rowid, body) VALUES(?, ?)", id, s.text)
+      } else if (s.kind == SegmentKind.NAME) {
+        db.run("INSERT INTO fts(rowid, name, body) VALUES(?, ?, '')", id, s.text)
+      } else {
+        db.run("INSERT INTO fts(rowid, name, body) VALUES(?, '', ?)", id, s.text)
+        if (storage.writeCompressedText && hasSegmentTextTable) {
+          val dictId = ensureActiveDictInTx(db)
+          val compressed = textCompressor.compress(s.text, dictId)
+          db.run("INSERT OR REPLACE INTO segment_text(segment_id, body_zstd) VALUES(?, ?)", id, compressed)
+        }
+      }
     }
     return id
   }
@@ -990,9 +1140,23 @@ class IndexStore private constructor(
     }
     val lines = ArrayList<String>()
     var vectors = false
-    db.query("SELECT x.body, s.vec IS NOT NULL FROM segments s LEFT JOIN fts x ON x.rowid = s.id WHERE s.file = ? AND s.kind = 'ocr' ORDER BY s.id", fileId) {
-      it.textOrNull(0)?.let { body -> lines += body.lines() }
-      if (it.getLong(1) != 0L) vectors = true
+    if (hasSegmentTextTable) {
+      db.query(
+        "SELECT st.body_zstd, x.body, s.vec IS NOT NULL, s.id FROM segments s " +
+          "LEFT JOIN segment_text st ON st.segment_id = s.id LEFT JOIN fts x ON x.rowid = s.id " +
+          "WHERE s.file = ? AND s.kind = 'ocr' ORDER BY s.id",
+        fileId,
+      ) {
+        val zstd = if (it.isNull(0)) null else it.getBlob(0)
+        val ftsBody = it.textOrNull(1)
+        decodeSegmentText(zstd, ftsBody)?.let { body -> lines += body.lines() }
+        if (it.getLong(2) != 0L || fp16Sidecar?.contains(it.getLong(3)) == true) vectors = true
+      }
+    } else {
+      db.query("SELECT x.body, s.vec IS NOT NULL FROM segments s LEFT JOIN fts x ON x.rowid = s.id WHERE s.file = ? AND s.kind = 'ocr' ORDER BY s.id", fileId) {
+        it.textOrNull(0)?.let { body -> lines += body.lines() }
+        if (it.getLong(1) != 0L) vectors = true
+      }
     }
     VideoCatchUp.OldRows(frames, lines, vectors)
   }
@@ -1024,10 +1188,6 @@ class IndexStore private constructor(
    */
   fun beginVideoCatchUp(fileId: Long, maxDeaths: Int = 2): Boolean = beginCatchUp(CATCHUP_INFLIGHT, fileId, maxDeaths) { stampVideo(fileId) }
 
-  /** The video's catch-up is over, however it went: no process death happened inside it. */
-  fun endVideoCatchUp() = setMeta(CATCHUP_INFLIGHT, null)
-
-  /** The in-flight guard every catch-up shares: [giveUp] runs (stamping the file as it is) when the process already died inside this file [maxDeaths] times. */
   private fun beginCatchUp(key: String, fileId: Long, maxDeaths: Int, giveUp: () -> Unit): Boolean {
     val was = meta(key)?.split(':')
     val deaths = if (was?.getOrNull(0)?.toLongOrNull() == fileId) (was.getOrNull(1)?.toIntOrNull() ?: 0) + 1 else 0
@@ -1040,25 +1200,17 @@ class IndexStore private constructor(
     return true
   }
 
-  /** Sets [key]'s stamp on one file, keeping its other stamps. */
   private fun stampIn(db: Db, fileId: Long, key: String, version: Int) {
     val now = db.text("SELECT info FROM files WHERE id = ?", fileId)
     db.run("UPDATE files SET info = ? WHERE id = ?", ReadingStamps.put(now, key, version), fileId)
   }
 
-  // ---- older soundtracks (SoundtrackCatchUp) ------------------------------------------------------------------
-
-  /**
-   * The catch-up's queue: understood videos and recordings whose speech an earlier build read ([SoundtrackCatchUp]: no stamp) and,
-   * while a speech pack is in use ([speechPackStamp]), those judged not English that were not read with it.
-   */
   private fun oldSoundtrack(): String {
     val pack = speechPackStamp ?: return OLD_SOUNDTRACK
     return "$SOUNDTRACK_JUDGED AND (NOT (${ReadingStamps.sqlHas(SoundtrackCatchUp.KEY, SoundtrackCatchUp.VERSION)}) OR " +
       "(detail LIKE '%${com.craneai.findr.engine.SpeechLanguageGate.NOTE_NOT_ENGLISH}%' AND NOT (${ReadingStamps.sqlHas(SoundtrackCatchUp.PACK_KEY, pack)})))"
   }
 
-  /** Sets the soundtrack stamps of one file: today's reading, and the speech pack in use when there is one. */
   private fun stampSoundtrackIn(db: Db, fileId: Long) {
     stampIn(db, fileId, SoundtrackCatchUp.KEY, SoundtrackCatchUp.VERSION)
     speechPackStamp?.let { pack ->
@@ -1067,7 +1219,6 @@ class IndexStore private constructor(
     }
   }
 
-  /** Understood videos and recordings the soundtrack catch-up has to read ([oldSoundtrack]), newest first, of [kinds]: its queue. */
   fun nextOldSoundtracks(limit: Int, kinds: Set<FileKind>): List<PendingFile> = read { db ->
     if (kinds.isEmpty()) return@read emptyList()
     val out = ArrayList<PendingFile>()
@@ -1078,18 +1229,12 @@ class IndexStore private constructor(
     out
   }
 
-  /** How many files the soundtrack catch-up has left, and their length in ms. */
   fun oldSoundtracksLeft(): Pair<Int, Long> = read { db ->
     var n = 0; var ms = 0L
     db.query("SELECT COUNT(*), COALESCE(SUM(duration_ms), 0) FROM files WHERE ${oldSoundtrack()}") { n = it.getLong(0).toInt(); ms = it.getLong(1) }
     n to ms
   }
 
-  /**
-   * Stamps, without opening them, the queue's files the current change cannot alter ([SoundtrackCatchUp.needsRead] false: a complete
-   * "Sounds:" line that names no singing). Returns how many. Files with no sounds line, a full line, or singing stay queued. Only v1's
-   * stamp is written: a not-English file still waits for the speech pack in use, if any.
-   */
   fun stampUnaffectedSoundtracks(): Int = write { db ->
     val ids = ArrayList<Long>()
     db.query("SELECT s.file, x.body FROM segments s JOIN fts x ON x.rowid = s.id WHERE s.kind = '${SegmentKind.SOUND.db}' AND s.file IN (SELECT id FROM files WHERE $OLD_SOUNDTRACK)") {
@@ -1099,13 +1244,6 @@ class IndexStore private constructor(
     ids.distinct().size
   }
 
-  /**
-   * Saves one file's soundtrack catch-up in one transaction: its transcript pieces ([transcript], words and text vectors) in place of the
-   * old ones, the "Sounds:" lines too when [sounds] holds any (one per window of a long file, [SoundtrackCatchUp.REFRESH_SOUNDS]; a
-   * reading with none keeps the old lines), and the stamp. Nothing else of the file
-   * is touched: not its pictures, their vectors or words, its audio vectors or name, nor its state, detail or dates. False, with nothing
-   * written, when the file was changed, switched off or read again since it was picked (that new read is today's already).
-   */
   fun saveSoundtrackCatchUp(fileId: Long, transcript: List<Segment>, sounds: List<Segment> = emptyList()): Boolean = write { db ->
     require(transcript.all { it.kind == SegmentKind.TRANSCRIPT }) { "a soundtrack catch-up writes transcript pieces only" }
     require(sounds.all { it.kind == SegmentKind.SOUND })
@@ -1120,13 +1258,14 @@ class IndexStore private constructor(
     }
   }
 
-  /** The catch-up gives up on a file (it could not be read again, or took too long): it keeps the reading it has and leaves the queue. */
   fun stampSoundtrack(fileId: Long) = write { db -> if ((db.long("SELECT COUNT(*) FROM files WHERE id = ? AND ${oldSoundtrack()}", fileId) ?: 0L) > 0L) stampSoundtrackIn(db, fileId) }
 
-  /** Before a soundtrack catch-up: false (the file stamped as it is) when the process already died twice inside this file's. */
   fun beginSoundtrackCatchUp(fileId: Long, maxDeaths: Int = 2): Boolean = beginCatchUp(SoundtrackCatchUp.INFLIGHT, fileId, maxDeaths) { stampSoundtrack(fileId) }
 
   fun endSoundtrackCatchUp() = setMeta(SoundtrackCatchUp.INFLIGHT, null)
+
+  /** The video's catch-up is over, however it went: no process death happened inside it. */
+  fun endVideoCatchUp() = setMeta(CATCHUP_INFLIGHT, null)
 
   // ---- looks private (blur a preview; never rank or hide) -----------------------------------------------------
 
@@ -1214,21 +1353,39 @@ class IndexStore private constructor(
    */
   fun saveQuick(fileId: Long, kind: SegmentKind, vector: FloatArray?, locStart: Long? = null, locEnd: Long? = null): Long = write { db ->
     require(vector == null || vector.size == quickDim) { "quick-look vector has ${vector?.size} dimensions, expected $quickDim" }
-    db.transaction {
+    val useSidecar = storage.offloadFp16Sidecar && !storage.compactVectors
+    val sidecarDeletes = ArrayList<Long>()
+    val blob = vector?.let(Fp16::toBlob)
+    val dbBlob = if (blob != null && !useSidecar && !storage.compactVectors) blob else null
+    val id = db.transaction {
       val state = FileState.of(db.text("SELECT state FROM files WHERE id = ?", fileId))
       if (state !in QUICK_STATES) return@transaction -1L
+      if (fp16Sidecar != null) {
+        db.query("SELECT id FROM segments WHERE file = ? AND modality = 'clip'", fileId) { sidecarDeletes += it.getLong(0) }
+      }
       db.run("DELETE FROM segments WHERE file = ? AND modality = 'clip'", fileId)
       db.run(
         "INSERT INTO segments(file, kind, modality, loc_start, loc_end, late, vec) VALUES(?, ?, 'clip', ?, ?, 0, ?)",
-        fileId, kind.db, locStart, locEnd, vector?.let(Fp16::toBlob),
+        fileId, kind.db, locStart, locEnd, dbBlob,
       )
-      db.lastInsertId()
+      val newId = db.lastInsertId()
+      if ((blob != null && dbBlob == null) || sidecarDeletes.isNotEmpty()) bumpVecGen(db, quick = true)
+      newId
     }
+    if (sidecarDeletes.isNotEmpty()) fp16Sidecar?.removeAll(sidecarDeletes)
+    if (id > 0L && blob != null && useSidecar) ensureSidecarForWrite().put(id, blob)
+    id
   }
 
   /** The file has a quick-look picture vector (not just the "tried, unreadable" mark). */
   fun hasQuickVector(fileId: Long): Boolean = read { db ->
-    (db.long("SELECT COUNT(*) FROM segments WHERE file = ? AND modality = 'clip' AND vec IS NOT NULL", fileId) ?: 0) > 0
+    if ((db.long("SELECT COUNT(*) FROM segments WHERE file = ? AND modality = 'clip' AND vec IS NOT NULL", fileId) ?: 0) > 0) return@read true
+    val sidecar = fp16Sidecar ?: return@read false
+    var found = false
+    db.query("SELECT id FROM segments WHERE file = ? AND modality = 'clip'", fileId) {
+      if (!found && sidecar.contains(it.getLong(0))) found = true
+    }
+    found
   }
 
   /**
@@ -1253,11 +1410,26 @@ class IndexStore private constructor(
    */
   fun storedChunks(fileId: Long, from: Int, limit: Int): List<Pair<Long?, String>> = read { db ->
     val out = ArrayList<Pair<Long?, String>>()
-    db.query(
-      "SELECT s.loc_start, f.body FROM segments s JOIN fts f ON f.rowid = s.id " +
-        "WHERE s.file = ? AND s.kind = 'chunk' AND s.late = 0 ORDER BY s.id LIMIT ? OFFSET ?",
-      fileId, limit, from,
-    ) { out += (if (it.isNull(0)) null else it.getLong(0)) to it.getText(1) }
+    if (hasSegmentTextTable) {
+      db.query(
+        "SELECT s.loc_start, st.body_zstd, f.body FROM segments s " +
+          "LEFT JOIN segment_text st ON st.segment_id = s.id LEFT JOIN fts f ON f.rowid = s.id " +
+          "WHERE s.file = ? AND s.kind = 'chunk' AND s.late = 0 AND (st.body_zstd IS NOT NULL OR f.body IS NOT NULL) " +
+          "ORDER BY s.id LIMIT ? OFFSET ?",
+        fileId, limit, from,
+      ) {
+        val loc = if (it.isNull(0)) null else it.getLong(0)
+        val zstd = if (it.isNull(1)) null else it.getBlob(1)
+        val ftsBody = it.textOrNull(2)
+        decodeSegmentText(zstd, ftsBody)?.let { text -> out += loc to text }
+      }
+    } else {
+      db.query(
+        "SELECT s.loc_start, f.body FROM segments s JOIN fts f ON f.rowid = s.id " +
+          "WHERE s.file = ? AND s.kind = 'chunk' AND s.late = 0 ORDER BY s.id LIMIT ? OFFSET ?",
+        fileId, limit, from,
+      ) { out += (if (it.isNull(0)) null else it.getLong(0)) to it.getText(1) }
+    }
     out
   }
 
@@ -1294,6 +1466,28 @@ class IndexStore private constructor(
     out
   }
 
+  /** Keyset pagination cursor for O(log N) infinite scrolling over [recentPage]. */
+  data class RecentCursor(
+    val primaryLong: Long = 0L,
+    val primaryText: String? = null,
+    val id: Long = 0L,
+    val isFuture: Boolean = false,
+  ) {
+    companion object {
+      fun of(file: IndexedFile, order: SortOrder, nowMs: Long = System.currentTimeMillis()): RecentCursor {
+        val ceiling = ClockSense.ceiling(nowMs)
+        return when (order) {
+          SortOrder.BEST, SortOrder.NEWEST -> RecentCursor(primaryLong = file.modifiedMillis, id = file.id, isFuture = file.modifiedMillis > ceiling)
+          SortOrder.OLDEST -> RecentCursor(primaryLong = file.modifiedMillis, id = file.id)
+          SortOrder.CREATED_NEWEST -> RecentCursor(primaryLong = file.dateMillis, id = file.id, isFuture = file.dateMillis > ceiling)
+          SortOrder.CREATED_OLDEST -> RecentCursor(primaryLong = file.dateMillis, id = file.id)
+          SortOrder.LARGEST, SortOrder.SMALLEST -> RecentCursor(primaryLong = file.sizeBytes, id = file.id)
+          SortOrder.NAME -> RecentCursor(primaryText = file.name, id = file.id)
+        }
+      }
+    }
+  }
+
   /**
    * The files of the given kinds, newest first by default (what the home screen shows before anything is typed). [order] reorders
    * them in SQL ([SortOrder.BEST] means newest; a junk far-future date sorts after the real ones, see [ClockSense.isJunkFuture]) and [dates] keeps only files whose `date_ms` falls in the range, so a few tens of
@@ -1302,25 +1496,159 @@ class IndexStore private constructor(
   fun recent(
     kinds: Set<FileKind>, limit: Int, includeSensitive: Boolean = false,
     order: SortOrder = SortOrder.NEWEST, dates: DateRange? = null, nowMs: Long = System.currentTimeMillis(),
+  ): List<IndexedFile> = recentPage(
+    kinds = kinds,
+    limit = limit,
+    cursor = null,
+    includeSensitive = includeSensitive,
+    order = order,
+    dates = dates,
+    nowMs = nowMs,
+  )
+
+  /**
+   * Keyset-paginated slice of files (`WHERE (mtime, id) < (?, ?)` etc.) so browse/recents can scroll through 100k+ files
+   * with flat RAM and zero SQLite `OFFSET` table scans. Optional [extensions] (lowercase, without leading dot) filters in SQL.
+   */
+  fun recentPage(
+    kinds: Set<FileKind>,
+    limit: Int,
+    cursor: RecentCursor? = null,
+    includeSensitive: Boolean = false,
+    order: SortOrder = SortOrder.NEWEST,
+    dates: DateRange? = null,
+    nowMs: Long = System.currentTimeMillis(),
+    extensions: Set<String> = emptySet(),
+    allowedUriPrefixes: List<String>? = null,
+    excludePrivateBlurred: Boolean = false,
+    allowedExactUris: Set<String> = emptySet(),
+    excludedUriPrefixes: List<String> = emptyList(),
+    excludedExactUris: Set<String> = emptySet(),
   ): List<IndexedFile> = read { db ->
-    val kinds = kinds - FileKind.OTHER   // browsing lists show real kinds only: APKs, zips and the like stay name-searchable but are never featured
-    if (kinds.isEmpty()) return@read emptyList()
-    val out = ArrayList<IndexedFile>()
-    val visible = if (includeSensitive) "" else "AND sensitive = 0 "
+    val cleanKinds = kinds - FileKind.OTHER   // browsing lists show real kinds only: APKs, zips and the like stay name-searchable but are never featured
+    if (cleanKinds.isEmpty() || limit <= 0) return@read emptyList()
+    val ceiling = ClockSense.ceiling(nowMs)
+    val args = ArrayList<Any?>()
+    val clauses = StringBuilder("state != 'skipped' AND kind IN (${kindList(cleanKinds)}) ")
+    clauses.append(dateClause(dates))
+    if (!includeSensitive) clauses.append("AND sensitive = 0 ")
+    if (excludePrivateBlurred) {
+      clauses.append("AND (looks_private IS NULL OR looks_private < ?) ")
+      args += com.craneai.findr.core.PrivateLook.THRESHOLD.toDouble()
+    }
+    if (!appendUriScopeSql(clauses, args, "uri", allowedUriPrefixes, allowedExactUris, excludedUriPrefixes, excludedExactUris)) {
+      return@read emptyList()
+    }
+    clauses.append(" ")
+    val cleanExts = extensions.mapNotNull { it.trim().trimStart('.').lowercase().takeIf(String::isNotEmpty) }.distinct()
+    if (cleanExts.isNotEmpty()) {
+      clauses.append("AND (")
+      cleanExts.forEachIndexed { idx, ext ->
+        if (idx > 0) clauses.append(" OR ")
+        clauses.append("lower(name) LIKE ?")
+        args += "%.$ext"
+      }
+      clauses.append(") ")
+    }
+    if (cursor != null) {
+      when (order) {
+        SortOrder.BEST, SortOrder.NEWEST -> {
+          if (!cursor.isFuture) {
+            clauses.append("AND ((mtime <= ? AND (mtime, id) < (?, ?)) OR mtime > ?) ")
+            args += ceiling; args += cursor.primaryLong; args += cursor.id; args += ceiling
+          } else {
+            clauses.append("AND (mtime > ? AND (mtime, id) < (?, ?)) ")
+            args += ceiling; args += cursor.primaryLong; args += cursor.id
+          }
+        }
+        SortOrder.OLDEST -> {
+          clauses.append("AND (mtime, id) > (?, ?) ")
+          args += cursor.primaryLong; args += cursor.id
+        }
+        SortOrder.CREATED_NEWEST -> {
+          if (!cursor.isFuture) {
+            clauses.append("AND ((date_ms <= ? AND (date_ms, id) < (?, ?)) OR date_ms > ?) ")
+            args += ceiling; args += cursor.primaryLong; args += cursor.id; args += ceiling
+          } else {
+            clauses.append("AND (date_ms > ? AND (date_ms, id) < (?, ?)) ")
+            args += ceiling; args += cursor.primaryLong; args += cursor.id
+          }
+        }
+        SortOrder.CREATED_OLDEST -> {
+          clauses.append("AND (date_ms, id) > (?, ?) ")
+          args += cursor.primaryLong; args += cursor.id
+        }
+        SortOrder.LARGEST -> {
+          clauses.append("AND (size, id) < (?, ?) ")
+          args += cursor.primaryLong; args += cursor.id
+        }
+        SortOrder.SMALLEST -> {
+          clauses.append("AND (size, id) > (?, ?) ")
+          args += cursor.primaryLong; args += cursor.id
+        }
+        SortOrder.NAME -> {
+          val nm = cursor.primaryText.orEmpty()
+          clauses.append("AND (name COLLATE NOCASE > ? OR (name COLLATE NOCASE = ? AND id > ?)) ")
+          args += nm; args += nm; args += cursor.id
+        }
+      }
+    }
     val by = when (order) {
-      // A date past the clock's ceiling is junk (2099): after every real date, not before them (ClockSense.isJunkFuture). Longs only.
-      SortOrder.BEST, SortOrder.NEWEST -> "(mtime > ${ClockSense.ceiling(nowMs)}), mtime DESC, id DESC"
+      SortOrder.BEST, SortOrder.NEWEST -> "(mtime > $ceiling), mtime DESC, id DESC"
       SortOrder.OLDEST -> "mtime, id"
-      SortOrder.CREATED_NEWEST -> "(date_ms > ${ClockSense.ceiling(nowMs)}), date_ms DESC, id DESC"
+      SortOrder.CREATED_NEWEST -> "(date_ms > $ceiling), date_ms DESC, id DESC"
       SortOrder.CREATED_OLDEST -> "date_ms, id"
       SortOrder.LARGEST -> "size DESC, id DESC"
       SortOrder.SMALLEST -> "size, id"
       SortOrder.NAME -> "name COLLATE NOCASE, id"
     }
+    args += limit
+    val out = ArrayList<IndexedFile>(minOf(limit, 256))
     db.query(
-      "SELECT $FILE_COLUMNS, sensitive, looks_private, date_ms FROM files WHERE state != 'skipped' AND kind IN (${kindList(kinds)}) ${dateClause(dates)}${visible}ORDER BY $by LIMIT ?",
-      limit,
+      "SELECT $FILE_COLUMNS, sensitive, looks_private, date_ms FROM files WHERE ${clauses}ORDER BY $by LIMIT ?",
+      *args.toTypedArray(),
     ) { out += fileOf(it, sensitiveAt = 12, scoredAt = 13, dateAt = 14) }
+    out
+  }
+
+  /**
+   * File IDs (not skipped) whose `uri` falls under at least one of [uriPrefixes], optionally excluding sensitive and
+   * private-blurred files. Used for pre-scoring MCP per-folder scope isolation BEFORE vector dot-product scoring.
+   */
+  fun fileIdsUnderUriPrefixes(
+    uriPrefixes: List<String>,
+    includeSensitive: Boolean = false,
+    excludePrivateBlurred: Boolean = false,
+  ): Set<Long> = fileIdsInUriScope(
+    allowedUriPrefixes = uriPrefixes,
+    includeSensitive = includeSensitive,
+    excludePrivateBlurred = excludePrivateBlurred,
+  )
+
+  /**
+   * File IDs (not skipped) matching granular URI allow/exclude scope (folder prefixes + exact file URIs, with
+   * exclusions always overriding allow rules), optionally excluding sensitive and private-blurred files.
+   */
+  fun fileIdsInUriScope(
+    allowedUriPrefixes: List<String>? = null,
+    allowedExactUris: Set<String> = emptySet(),
+    excludedUriPrefixes: List<String> = emptyList(),
+    excludedExactUris: Set<String> = emptySet(),
+    includeSensitive: Boolean = false,
+    excludePrivateBlurred: Boolean = false,
+  ): Set<Long> = read { db ->
+    val args = ArrayList<Any?>()
+    val sb = StringBuilder("SELECT id FROM files WHERE state != 'skipped'")
+    if (!includeSensitive) sb.append(" AND sensitive = 0")
+    if (excludePrivateBlurred) {
+      sb.append(" AND (looks_private IS NULL OR looks_private < ?)")
+      args += com.craneai.findr.core.PrivateLook.THRESHOLD.toDouble()
+    }
+    if (!appendUriScopeSql(sb, args, "uri", allowedUriPrefixes, allowedExactUris, excludedUriPrefixes, excludedExactUris)) {
+      return@read emptySet()
+    }
+    val out = HashSet<Long>()
+    db.query(sb.toString(), *args.toTypedArray()) { out += it.getLong(0) }
     out
   }
 
@@ -1348,8 +1676,56 @@ class IndexStore private constructor(
     out
   }
 
-  /** The text of a segment as stored for keyword search (page text, chunk, OCR). */
-  fun textOf(segmentId: Long): String? = read { it.text("SELECT body FROM fts WHERE rowid = ?", segmentId) }
+  /** The text of a segment as stored in `segment_text` (compressed) or `fts` (page text, chunk, OCR). */
+  fun textOf(segmentId: Long): String? = read { db ->
+    if (hasSegmentTextTable) {
+      var out: String? = null
+      db.query(
+        "SELECT st.body_zstd, f.body FROM segments s LEFT JOIN segment_text st ON st.segment_id = s.id LEFT JOIN fts f ON f.rowid = s.id WHERE s.id = ?",
+        segmentId,
+      ) {
+        val zstd = if (it.isNull(0)) null else it.getBlob(0)
+        val ftsBody = it.textOrNull(1)
+        out = decodeSegmentText(zstd, ftsBody)
+      }
+      out
+    } else {
+      db.text("SELECT body FROM fts WHERE rowid = ?", segmentId)
+    }
+  }
+
+  /**
+   * Returns all non-empty segment texts of [fileId] matching [kinds] in segment-id order,
+   * transparently dual-reading from `segment_text.body_zstd` and `fts.body`.
+   */
+  fun segmentTextsOfFile(fileId: Long, kinds: Collection<SegmentKind>): List<String> = read { db ->
+    if (kinds.isEmpty()) return@read emptyList()
+    val inKinds = kinds.joinToString(",") { "'${it.db}'" }
+    val out = ArrayList<String>()
+    if (hasSegmentTextTable) {
+      db.query(
+        "SELECT st.body_zstd, f.body FROM segments s " +
+          "LEFT JOIN segment_text st ON st.segment_id = s.id LEFT JOIN fts f ON f.rowid = s.id " +
+          "WHERE s.file = ? AND s.kind IN ($inKinds) ORDER BY s.id",
+        fileId,
+      ) {
+        val zstd = if (it.isNull(0)) null else it.getBlob(0)
+        val ftsBody = it.textOrNull(1)
+        val text = decodeSegmentText(zstd, ftsBody)?.trim()
+        if (!text.isNullOrEmpty()) out += text
+      }
+    } else {
+      db.query(
+        "SELECT f.body FROM segments s JOIN fts f ON f.rowid = s.id " +
+          "WHERE s.file = ? AND s.kind IN ($inKinds) ORDER BY s.id",
+        fileId,
+      ) {
+        val text = it.textOrNull(0)?.trim()
+        if (!text.isNullOrEmpty()) out += text
+      }
+    }
+    out
+  }
 
   /** The `info` string the engine stored with a file (where a long file's reading got to, for instance). */
   fun infoOf(fileId: Long): String? = read { it.text("SELECT info FROM files WHERE id = ?", fileId) }
@@ -1378,6 +1754,26 @@ class IndexStore private constructor(
    * search on every keystroke) costs nothing while the index is quiet.
    */
   fun fileStats(): IndexStats = cachedFileCounts().copy(bytesOnDisk = bytesOnDisk())
+
+  /** Live visible file counts grouped into each [KindFilter] bucket (excluding `skipped` and [FileKind.OTHER]). */
+  fun visibleKindCounts(includeSensitive: Boolean): Map<KindFilter, Int> = cached("visibleKindCounts:$includeSensitive") { db ->
+    val raw = HashMap<FileKind, Int>()
+    val sql = if (includeSensitive) {
+      "SELECT kind, COUNT(*) FROM files WHERE state != 'skipped' AND kind != 'OTHER' GROUP BY kind"
+    } else {
+      "SELECT kind, COUNT(*) FROM files WHERE state != 'skipped' AND kind != 'OTHER' AND sensitive = 0 GROUP BY kind"
+    }
+    db.query(sql) {
+      val kind = runCatching { FileKind.valueOf(it.getText(0)) }.getOrNull() ?: return@query
+      raw[kind] = it.getLong(1).toInt()
+    }
+    buildMap {
+      for (filter in KindFilter.entries) {
+        val count = if (filter == KindFilter.ALL) raw.values.sum() else filter.kinds.sumOf { raw[it] ?: 0 }
+        put(filter, count)
+      }
+    }
+  }
 
   /** [stats]: the files' counts, with the size on disk as it is now. The heavy counts over every segment are kept until the next write. */
   fun stats(): IndexStats {
@@ -1440,44 +1836,79 @@ class IndexStore private constructor(
     return freed
   }
 
-  fun bytesOnDisk(): Long = listOf("", "-wal", "-shm").sumOf { File(file.path + it).let { f -> if (f.exists()) f.length() else 0L } }
+  fun bytesOnDisk(): Long =
+    listOf("", "-wal", "-shm").sumOf { File(file.path + it).let { f -> if (f.exists()) f.length() else 0L } } +
+      (if (sidecarFile.isFile) sidecarFile.length() else 0L)
 
   /**
    * Streams every stored vector (id order) to [sink], for building the in-memory matrix. The blob is fp16, little
-   * endian. Rows come from a read connection, so indexing can carry on meanwhile.
+   * endian. Transparently reads from both SQLite `segments.vec` and the flat packed `vectors_fp16.bin` sidecar.
+   * Rows come from a read connection, so indexing can carry on meanwhile.
    */
   fun forEachVector(sink: (segmentId: Long, fileId: Long, fileKind: FileKind, modality: Modality, late: Int, blob: ByteArray) -> Unit) = read { db ->
-    forEachVectorOn(db, "WHERE s.vec IS NOT NULL AND f.state != 'skipped'", emptyArray(), sink)
+    val sidecar = fp16Sidecar
+    if (sidecar != null && sidecar.size > 0) {
+      forEachVectorWithSidecar(db, "WHERE (s.vec IS NOT NULL OR s.modality != 'none') AND f.state != 'skipped'", emptyArray(), sidecar, sink)
+    } else {
+      forEachVectorOn(db, "WHERE s.vec IS NOT NULL AND f.state != 'skipped'", emptyArray(), sink)
+    }
   }
 
   /** The vectors of one file, for refreshing the in-memory matrix after it was saved. */
   fun forEachVectorOfFile(fileId: Long, sink: (segmentId: Long, fileId: Long, fileKind: FileKind, modality: Modality, late: Int, blob: ByteArray) -> Unit) = read { db ->
-    forEachVectorOn(db, "WHERE s.vec IS NOT NULL AND s.file = ? AND f.state != 'skipped'", arrayOf(fileId), sink)
+    val sidecar = fp16Sidecar
+    if (sidecar != null && sidecar.size > 0) {
+      forEachVectorWithSidecar(db, "WHERE (s.vec IS NOT NULL OR s.modality != 'none') AND s.file = ? AND f.state != 'skipped'", arrayOf(fileId), sidecar, sink)
+    } else {
+      forEachVectorOn(db, "WHERE s.vec IS NOT NULL AND s.file = ? AND f.state != 'skipped'", arrayOf(fileId), sink)
+    }
   }
 
   /**
    * Fetches exact fp16 vector BLOBs for a bounded set of segment primary keys (e.g. Top-100 SQ8 rescore).
+   * Reads from SQLite `segments.vec` and seamlessly falls back to `vectors_fp16.bin` sidecar for offloaded rows.
    * One primary-key lookup per 400-id batch (< 1 ms). Missing or null-vec ids are omitted.
    */
   fun vectorsBySegmentIds(ids: Collection<Long>): Map<Long, ByteArray> = read { db ->
     if (ids.isEmpty()) return@read emptyMap()
-    val out = HashMap<Long, ByteArray>(ids.size * 2)
-    ids.distinct().chunked(400).forEach { chunk ->
+    val distinct = ids.distinct()
+    val out = HashMap<Long, ByteArray>(distinct.size * 2)
+    distinct.chunked(400).forEach { chunk ->
       db.query("SELECT id, vec FROM segments WHERE id IN (${chunk.joinToString(",")}) AND vec IS NOT NULL") {
         out[it.getLong(0)] = it.getBlob(1)
       }
     }
+    val sidecar = fp16Sidecar
+    if (sidecar != null && out.size < distinct.size) {
+      val missing = distinct.filter { it !in out }
+      if (missing.isNotEmpty()) out.putAll(sidecar.getAll(missing))
+    }
     out
   }
 
-  /** True when at least one searchable vector is stored. One indexed probe: no scan, and no need to load the matrix first. */
+  /** True when at least one searchable vector is stored (in SQLite `segments.vec` or `vectors_fp16.bin`). */
   fun hasVectors(): Boolean = read { db ->
     var found = false
     db.query("SELECT 1 FROM segments s JOIN files f ON f.id = s.file WHERE s.vec IS NOT NULL AND f.state != 'skipped' LIMIT 1") { found = true }
+    if (found) return@read true
+    val sidecar = fp16Sidecar ?: return@read false
+    if (sidecar.size == 0) return@read false
+    db.query("SELECT s.id FROM segments s JOIN files f ON f.id = s.file WHERE s.modality != 'none' AND f.state != 'skipped'") {
+      if (!found && sidecar.contains(it.getLong(0))) found = true
+    }
     found
   }
 
-  fun vectorCount(): Int = read { (it.long("SELECT COUNT(*) FROM segments s JOIN files f ON f.id = s.file WHERE s.vec IS NOT NULL AND f.state != 'skipped'") ?: 0).toInt() }
+  fun vectorCount(): Int = read { db ->
+    val dbCount = (db.long("SELECT COUNT(*) FROM segments s JOIN files f ON f.id = s.file WHERE s.vec IS NOT NULL AND f.state != 'skipped'") ?: 0).toInt()
+    val sidecar = fp16Sidecar
+    if (sidecar == null || sidecar.size == 0) return@read dbCount
+    var extra = 0
+    db.query("SELECT s.id FROM segments s JOIN files f ON f.id = s.file WHERE s.vec IS NULL AND s.modality != 'none' AND f.state != 'skipped'") {
+      if (sidecar.contains(it.getLong(0))) extra++
+    }
+    dbCount + extra
+  }
 
   /**
    * The vector generation: how many changes to the searchable vectors this index has seen (counted by triggers, see
@@ -1494,6 +1925,1754 @@ class IndexStore private constructor(
       val kind = runCatching { FileKind.valueOf(it.getText(2)) }.getOrDefault(FileKind.OTHER)
       sink(it.getLong(0), it.getLong(1), kind, Modality.of(it.getText(3)), it.getLong(4).toInt(), it.getBlob(5))
     }
+  }
+
+  private fun forEachVectorWithSidecar(
+    db: Db, where: String, args: Array<Any?>, sidecar: Fp16Sidecar,
+    sink: (Long, Long, FileKind, Modality, Int, ByteArray) -> Unit,
+  ) {
+    db.query("SELECT s.id, s.file, f.kind, s.modality, s.late, s.vec FROM segments s JOIN files f ON f.id = s.file $where ORDER BY s.id", *args) {
+      val segId = it.getLong(0)
+      val blob = if (!it.isNull(5)) it.getBlob(5) else sidecar.get(segId)
+      if (blob != null) {
+        val kind = runCatching { FileKind.valueOf(it.getText(2)) }.getOrDefault(FileKind.OTHER)
+        sink(segId, it.getLong(1), kind, Modality.of(it.getText(3)), it.getLong(4).toInt(), blob)
+      }
+    }
+  }
+
+  // ---- Clean & Organize: additive file_hashes cache & candidate queries ----------------------------------------
+
+  data class CachedFileHash(
+    val fileId: Long,
+    val size: Long,
+    val mtime: Long,
+    val prehash: ByteArray?,
+    val fullHash: ByteArray?,
+  ) {
+    override fun equals(other: Any?): Boolean {
+      if (this === other) return true
+      if (other !is CachedFileHash) return false
+      return fileId == other.fileId && size == other.size && mtime == other.mtime &&
+        prehash.contentEquals(other.prehash) && fullHash.contentEquals(other.fullHash)
+    }
+
+    override fun hashCode(): Int {
+      var r = fileId.hashCode()
+      r = 31 * r + size.hashCode()
+      r = 31 * r + mtime.hashCode()
+      r = 31 * r + (prehash?.contentHashCode() ?: 0)
+      r = 31 * r + (fullHash?.contentHashCode() ?: 0)
+      return r
+    }
+  }
+
+  /**
+   * Stage-1 exact-duplicate candidates: returns indexed file groups sharing an identical `size > 0` (`COUNT(*) > 1`),
+   * ordered largest size first. Respects `sensitive`, optional private-blur, and optional MCP URI scope gates.
+   */
+  fun sameSizeCandidateGroups(
+    includeSensitive: Boolean = false,
+    allowedUriPrefixes: List<String>? = null,
+    allowedExactUris: Set<String> = emptySet(),
+    excludedUriPrefixes: List<String> = emptyList(),
+    excludedExactUris: Set<String> = emptySet(),
+    excludePrivateBlurred: Boolean = false,
+  ): List<List<IndexedFile>> = read { db ->
+    fun buildFilter(args: MutableList<Any?>): String? {
+      val sb = StringBuilder("state != 'skipped' AND size > 0")
+      if (!includeSensitive) sb.append(" AND sensitive = 0")
+      if (excludePrivateBlurred) {
+        sb.append(" AND (looks_private IS NULL OR looks_private < ?)")
+        args += com.craneai.findr.core.PrivateLook.THRESHOLD.toDouble()
+      }
+      if (!appendUriScopeSql(sb, args, "uri", allowedUriPrefixes, allowedExactUris, excludedUriPrefixes, excludedExactUris)) {
+        return null
+      }
+      return sb.toString()
+    }
+    val outerArgs = ArrayList<Any?>()
+    val outerFilter = buildFilter(outerArgs) ?: return@read emptyList()
+    val innerArgs = ArrayList<Any?>()
+    val innerFilter = buildFilter(innerArgs) ?: return@read emptyList()
+    val allArgs = ArrayList<Any?>(outerArgs.size + innerArgs.size).apply {
+      addAll(outerArgs)
+      addAll(innerArgs)
+    }
+    val bySize = LinkedHashMap<Long, MutableList<IndexedFile>>()
+    db.query(
+      "SELECT $FILE_COLUMNS, sensitive, looks_private, date_ms FROM files " +
+        "WHERE $outerFilter AND size IN (SELECT size FROM files WHERE $innerFilter GROUP BY size HAVING COUNT(*) > 1) " +
+        "ORDER BY size DESC, id ASC",
+      *allArgs.toTypedArray(),
+    ) { s ->
+      val f = readIndexedFileRow(s, 0)
+      bySize.getOrPut(f.sizeBytes) { ArrayList() }.add(f)
+    }
+    bySize.values.filter { it.size > 1 }
+  }
+
+  /** Reads cached prehash/full_hash for [fileId] ONLY if `(size, mtime)` still match the file on disk. */
+  fun readFileHash(fileId: Long, expectedSize: Long, expectedMtime: Long): CachedFileHash? {
+    if (!hasFileHashesTable) return null
+    return read { db ->
+      var out: CachedFileHash? = null
+      db.query("SELECT size, mtime, prehash, full_hash FROM file_hashes WHERE file_id = ?", fileId) { s ->
+        val sz = s.getLong(0)
+        val mt = s.getLong(1)
+        if (sz == expectedSize && mt == expectedMtime) {
+          val pre = if (s.isNull(2)) null else s.getBlob(2)
+          val full = if (s.isNull(3)) null else s.getBlob(3)
+          out = CachedFileHash(fileId, sz, mt, pre, full)
+        }
+      }
+      out
+    }
+  }
+
+  /** Persists computed prehash and/or full SHA-256 hash into the additive `file_hashes` cache. Safe no-op on read-only stores. */
+  fun upsertFileHash(fileId: Long, size: Long, mtime: Long, prehash: ByteArray?, fullHash: ByteArray?) {
+    if (readOnly) return
+    write { db ->
+      if (!hasFileHashesTable) {
+        db.exec(CREATE_FILE_HASHES_SQL)
+        hasFileHashesTable = true
+      }
+      db.run(
+        "INSERT INTO file_hashes(file_id, size, mtime, prehash, full_hash) VALUES(?, ?, ?, ?, ?) " +
+          "ON CONFLICT(file_id) DO UPDATE SET " +
+          "size = excluded.size, " +
+          "mtime = excluded.mtime, " +
+          "prehash = COALESCE(excluded.prehash, CASE WHEN file_hashes.size = excluded.size AND file_hashes.mtime = excluded.mtime THEN file_hashes.prehash ELSE NULL END), " +
+          "full_hash = COALESCE(excluded.full_hash, CASE WHEN file_hashes.size = excluded.size AND file_hashes.mtime = excluded.mtime THEN file_hashes.full_hash ELSE NULL END)",
+        fileId, size, mtime, prehash, fullHash,
+      )
+    }
+  }
+
+  /** Reads all file IDs the user explicitly saved as "keep / never pre-select for Trash" in Clean. */
+  fun readCleanKeepPrefs(): Set<Long> {
+    if (!hasCleanKeepPrefsTable) return emptySet()
+    return read { db ->
+      val out = LinkedHashSet<Long>()
+      db.query("SELECT file_id FROM clean_keep_prefs") { out.add(it.getLong(0)) }
+      out
+    }
+  }
+
+  /** Persists [keepIds] and removes [removeIds] in `clean_keep_prefs`. Safe no-op on read-only stores. */
+  fun saveCleanKeepPrefs(
+    keepIds: Collection<Long>,
+    removeIds: Collection<Long> = emptyList(),
+    nowMs: Long = System.currentTimeMillis(),
+  ) {
+    if (readOnly || (keepIds.isEmpty() && removeIds.isEmpty())) return
+    write { db ->
+      if (!hasCleanKeepPrefsTable) {
+        db.exec(CREATE_CLEAN_KEEP_PREFS_SQL)
+        hasCleanKeepPrefsTable = true
+      }
+      db.transaction {
+        for (id in removeIds) {
+          db.run("DELETE FROM clean_keep_prefs WHERE file_id = ?", id)
+        }
+        for (id in keepIds) {
+          db.run(
+            "INSERT INTO clean_keep_prefs(file_id, saved_at) VALUES(?, ?) " +
+              "ON CONFLICT(file_id) DO UPDATE SET saved_at = excluded.saved_at",
+            id, nowMs,
+          )
+        }
+      }
+    }
+  }
+
+  /** Clears all saved Clean keep preferences. Safe no-op on read-only stores. */
+  fun clearCleanKeepPrefs() {
+    if (readOnly || !hasCleanKeepPrefsTable) return
+    write { db ->
+      db.run("DELETE FROM clean_keep_prefs")
+    }
+  }
+
+  /** Indexed screenshots older than [cutoffMs] (using authentic `date_ms` when present, else `mtime`), oldest first. */
+  fun screenshotsOlderThan(cutoffMs: Long, includeSensitive: Boolean = false, limit: Int = 500): List<IndexedFile> = read { db ->
+    if (limit <= 0) return@read emptyList()
+    val sens = if (includeSensitive) "" else " AND sensitive = 0"
+    val out = ArrayList<IndexedFile>()
+    db.query(
+      "SELECT $FILE_COLUMNS, sensitive, looks_private, date_ms FROM files " +
+        "WHERE state != 'skipped' AND kind = 'SCREENSHOT'$sens " +
+        "AND (CASE WHEN date_ms > 0 THEN date_ms ELSE mtime END) < ? " +
+        "ORDER BY (CASE WHEN date_ms > 0 THEN date_ms ELSE mtime END) ASC, id ASC LIMIT ?",
+      cutoffMs, limit,
+    ) { s -> out += readIndexedFileRow(s, 0) }
+    out
+  }
+
+  /** Indexed files with `size >= minBytes`, largest first. */
+  fun largeFilesAtLeast(minBytes: Long, includeSensitive: Boolean = false, limit: Int = 200): List<IndexedFile> = read { db ->
+    if (limit <= 0 || minBytes <= 0L) return@read emptyList()
+    val sens = if (includeSensitive) "" else " AND sensitive = 0"
+    val out = ArrayList<IndexedFile>()
+    db.query(
+      "SELECT $FILE_COLUMNS, sensitive, looks_private, date_ms FROM files " +
+        "WHERE state != 'skipped' AND size >= ?$sens " +
+        "ORDER BY size DESC, id ASC LIMIT ?",
+      minBytes, limit,
+    ) { s -> out += readIndexedFileRow(s, 0) }
+    out
+  }
+
+  /** Visual embedding tagged with its exact [modality] (`"image"` vs `"clip"`), also destructuring cleanly as `(file, vector)`. */
+  class CleanImageVector(
+    val file: IndexedFile,
+    val modality: String,
+    val vector: FloatArray,
+  ) {
+    val first: IndexedFile get() = file
+    val second: FloatArray get() = vector
+    operator fun component1(): IndexedFile = file
+    operator fun component2(): FloatArray = vector
+  }
+
+  /** Fast aggregate fingerprint of the visible file + vector corpus for CleanSnapshotCache invalidation (`< 2 ms`). */
+  fun cleanFingerprint(includeSensitive: Boolean = false): String = read { db ->
+    val sens = if (includeSensitive) "" else " AND sensitive = 0"
+    var count = 0L
+    var sumSize = 0L
+    var maxMtime = 0L
+    var maxId = 0L
+    db.query(
+      "SELECT COUNT(*), COALESCE(SUM(size), 0), COALESCE(MAX(mtime), 0), COALESCE(MAX(id), 0) " +
+        "FROM files WHERE state != 'skipped'$sens",
+    ) { s ->
+      count = s.getLong(0)
+      sumSize = s.getLong(1)
+      maxMtime = s.getLong(2)
+      maxId = s.getLong(3)
+    }
+    val vGen = db.long("SELECT CAST(value AS INTEGER) FROM meta WHERE key = ?", Schema.Meta.VEC_GEN) ?: 0L
+    val qGen = db.long("SELECT CAST(value AS INTEGER) FROM meta WHERE key = ?", Schema.Meta.VEC_GEN_QUICK) ?: 0L
+    "$count:$sumSize:$maxMtime:$maxId:$vGen:$qGen:${if (includeSensitive) 1 else 0}"
+  }
+
+  /**
+   * Reads unit-normalized `IMAGE`/`SCREENSHOT` vectors directly from existing `segments.vec` / `Fp16Sidecar`
+   * without re-embedding, preferring `image` and falling back to `clip` when full embeddings are not yet present.
+   */
+  fun imageVectorsForClean(includeSensitive: Boolean = false, limit: Int = 8000): List<CleanImageVector> = read { db ->
+    if (limit <= 0) return@read emptyList()
+    val sidecar = fp16Sidecar
+    val hasSidecar = sidecar != null && sidecar.size > 0
+    val sens = if (includeSensitive) "" else " AND sensitive = 0"
+    val candidates = ArrayList<IndexedFile>(minOf(limit, 1024))
+    db.query(
+      "SELECT $FILE_COLUMNS, sensitive, looks_private, date_ms FROM files " +
+        "WHERE state != 'skipped' AND kind IN ('IMAGE', 'SCREENSHOT')$sens " +
+        "ORDER BY date_ms DESC, id ASC LIMIT ?",
+      limit,
+    ) { s -> candidates += readIndexedFileRow(s, 0) }
+    if (candidates.isEmpty()) return@read emptyList()
+
+    val imgByFile = HashMap<Long, ByteArray>(candidates.size)
+    val clipByFile = HashMap<Long, ByteArray>(candidates.size)
+    val vecClause = if (hasSidecar) "" else " AND vec IS NOT NULL"
+    candidates.chunked(400).forEach { chunk ->
+      val inClause = chunk.joinToString(",") { it.id.toString() }
+      db.query(
+        "SELECT id, file, modality, vec FROM segments " +
+          "WHERE file IN ($inClause) AND modality IN ('image', 'clip')$vecClause " +
+          "ORDER BY id ASC",
+      ) { s ->
+        val segId = s.getLong(0)
+        val fid = s.getLong(1)
+        val mod = s.getText(2)
+        val blob = if (!s.isNull(3)) s.getBlob(3) else sidecar?.get(segId)
+        if (blob == null) return@query
+        if (mod == "image") {
+          if (fid !in imgByFile) imgByFile[fid] = blob
+        } else if (mod == "clip") {
+          if (fid !in clipByFile) clipByFile[fid] = blob
+        }
+      }
+    }
+
+    val out = ArrayList<CleanImageVector>(candidates.size)
+    for (file in candidates) {
+      val img = imgByFile[file.id]
+      val clip = clipByFile[file.id]
+      val (chosenMod, bytes) = when {
+        img != null -> "image" to img
+        clip != null -> "clip" to clip
+        else -> continue
+      }
+      if (bytes.size < 4) continue
+      val unit = normalizeUnit(Fp16.blobToFloats(bytes)) ?: continue
+      out += CleanImageVector(file = file, modality = chosenMod, vector = unit)
+    }
+    out
+  }
+
+  /**
+   * Streams unit-normalized EmbeddingGemma vectors (excluding CLIP) one file at a time in constant memory (`< 1 MB`),
+   * ordered newest first (`date_ms`/`mtime DESC`). Uses a 2-step indexed lookup (`files` in 500-row pages, then
+   * `segments_file` index capped at [maxSegmentsPerFile] via `LIMIT`) so multi-million-segment indexes never materialize
+   * a full corpus map or trigger blob sorts on Java heap.
+   */
+  fun streamFileEmbeddings(
+    kinds: Set<FileKind>? = null,
+    includeSensitive: Boolean = false,
+    maxFiles: Int = 16_000,
+    maxSegmentsPerFile: Int = 6,
+    excludeFileId: Long? = null,
+    onFileVectors: (IndexedFile, List<FloatArray>) -> Unit,
+  ) {
+    if (maxFiles <= 0 || maxSegmentsPerFile <= 0) return
+    if (kinds != null && kinds.isEmpty()) return
+    read { db ->
+      val sidecar = fp16Sidecar
+      val hasSidecar = sidecar != null && sidecar.size > 0
+      val sens = if (includeSensitive) "" else " AND sensitive = 0"
+      val kindClause = if (kinds == null) "" else " AND kind IN (${kindList(kinds)})"
+      val exclClause = if (excludeFileId == null) "" else " AND id != $excludeFileId"
+      val vecClause = if (hasSidecar) "(s.vec IS NOT NULL OR s.modality != 'none')" else "s.vec IS NOT NULL"
+      val pageSize = 500
+      val pageFiles = ArrayList<IndexedFile>(pageSize)
+      val fileVecs = ArrayList<FloatArray>(maxSegmentsPerFile)
+      var lastDateMs: Long? = null
+      var lastId: Long = 0L
+      var emitted = 0
+
+      while (emitted < maxFiles) {
+        pageFiles.clear()
+        val cursorClause = if (lastDateMs == null) "" else " AND (date_ms < ? OR (date_ms = ? AND id > ?))"
+        val queryArgs = if (lastDateMs == null) {
+          arrayOf<Any?>(pageSize)
+        } else {
+          arrayOf<Any?>(lastDateMs, lastDateMs, lastId, pageSize)
+        }
+        var pageLastRawDateMs = 0L
+        db.query(
+          "SELECT $FILE_COLUMNS, sensitive, looks_private, date_ms FROM files " +
+            "WHERE state != 'skipped'$sens$kindClause$exclClause$cursorClause " +
+            "ORDER BY date_ms DESC, id ASC LIMIT ?",
+          *queryArgs,
+        ) { s ->
+          pageFiles += readIndexedFileRow(s, 0)
+          pageLastRawDateMs = s.getLong(14)
+        }
+        if (pageFiles.isEmpty()) break
+        lastDateMs = pageLastRawDateMs
+        lastId = pageFiles.last().id
+
+        for (file in pageFiles) {
+          if (emitted >= maxFiles) break
+          fileVecs.clear()
+          db.query(
+            "SELECT s.id, s.vec FROM segments s " +
+              "WHERE s.file = ? AND s.modality != 'none' AND s.modality != 'clip' AND $vecClause " +
+              "ORDER BY s.id ASC LIMIT ?",
+            file.id,
+            maxSegmentsPerFile,
+          ) { s ->
+            val segId = s.getLong(0)
+            val blob = if (!s.isNull(1)) s.getBlob(1) else sidecar?.get(segId)
+            if (blob != null && blob.size >= 4) {
+              normalizeUnitInPlace(Fp16.blobToFloats(blob))?.let { fileVecs += it }
+            }
+          }
+          if (fileVecs.isNotEmpty()) {
+            emitted++
+            onFileVectors(file, fileVecs)
+          }
+        }
+        if (pageFiles.size < pageSize) break
+      }
+    }
+  }
+
+  /**
+   * Reads bounded unit-normalized EmbeddingGemma vectors (excluding CLIP) grouped by file from `segments.vec` /
+   * `Fp16Sidecar`. Capped at [maxSegmentsPerFile] per file to prevent heap blowups; prefer [streamFileEmbeddings]
+   * for large corpus scans.
+   */
+  fun embeddingVectorsForClean(
+    kinds: Set<FileKind>? = null,
+    includeSensitive: Boolean = false,
+    limit: Int = 16_000,
+    maxSegmentsPerFile: Int = 4,
+  ): List<Pair<IndexedFile, List<FloatArray>>> {
+    if (limit <= 0 || maxSegmentsPerFile <= 0) return emptyList()
+    val out = ArrayList<Pair<IndexedFile, List<FloatArray>>>()
+    streamFileEmbeddings(
+      kinds = kinds,
+      includeSensitive = includeSensitive,
+      maxFiles = limit,
+      maxSegmentsPerFile = maxSegmentsPerFile,
+    ) { file, vecs ->
+      out += file to ArrayList(vecs)
+    }
+    return out
+  }
+
+  /**
+   * Reads up to [maxSegments] unit-normalized EmbeddingGemma vectors (excluding CLIP) for a single indexed [fileId],
+   * regardless of file age or corpus size limit, so `Select similar…` works on 30k+ file indexes in bounded memory.
+   */
+  fun embeddingVectorsOfFile(fileId: Long, maxSegments: Int = 24): List<FloatArray> = read { db ->
+    if (maxSegments <= 0) return@read emptyList()
+    val sidecar = fp16Sidecar
+    val hasSidecar = sidecar != null && sidecar.size > 0
+    val vecClause = if (hasSidecar) "(s.vec IS NOT NULL OR s.modality != 'none')" else "s.vec IS NOT NULL"
+    val out = ArrayList<FloatArray>()
+    db.query(
+      "SELECT s.id, s.vec FROM segments s " +
+        "WHERE s.file = ? AND s.modality != 'none' AND s.modality != 'clip' AND $vecClause " +
+        "ORDER BY s.id ASC LIMIT ?",
+      fileId,
+      maxSegments,
+    ) { s ->
+      val segId = s.getLong(0)
+      val blob = if (!s.isNull(1)) s.getBlob(1) else sidecar?.get(segId)
+      if (blob != null && blob.size >= 4) {
+        normalizeUnit(Fp16.blobToFloats(blob))?.let { out.add(it) }
+      }
+    }
+    out
+  }
+
+  // ---- Organize: Folder Magnet, in-place location updates, and persistent SQLite undo journal ------------------
+
+  data class FolderCentroid(
+    val folderPath: String,
+    val folderName: String,
+    val fileCount: Int,
+    val vector: FloatArray,
+  ) {
+    override fun equals(other: Any?): Boolean {
+      if (this === other) return true
+      if (other !is FolderCentroid) return false
+      return folderPath == other.folderPath && folderName == other.folderName &&
+        fileCount == other.fileCount && vector.contentEquals(other.vector)
+    }
+
+    override fun hashCode(): Int {
+      var r = folderPath.hashCode()
+      r = 31 * r + folderName.hashCode()
+      r = 31 * r + fileCount
+      r = 31 * r + vector.contentHashCode()
+      return r
+    }
+  }
+
+  /** Normalized per-file embedding tagged with its isolated modality space (`"text_vision"` vs `"sound"`). */
+  data class FileSpaceEmbedding(
+    val space: String,
+    val vector: FloatArray,
+  ) {
+    override fun equals(other: Any?): Boolean {
+      if (this === other) return true
+      if (other !is FileSpaceEmbedding) return false
+      return space == other.space && vector.contentEquals(other.vector)
+    }
+
+    override fun hashCode(): Int = 31 * space.hashCode() + vector.contentHashCode()
+  }
+
+  /** Rich per-folder profile powering anisotropy-corrected hybrid Folder Magnet matching. */
+  data class FolderProfile(
+    val folderPath: String,
+    val folderName: String,
+    val fileCount: Int,
+    val centroid: FloatArray,
+    val exemplars: List<FloatArray>,
+    val cohesion: Float,
+    val p25Internal: Float,
+    val dominantCoarseKinds: Set<String>,
+    val centered: Boolean,
+  ) {
+    override fun equals(other: Any?): Boolean {
+      if (this === other) return true
+      if (other !is FolderProfile) return false
+      if (folderPath != other.folderPath || folderName != other.folderName || fileCount != other.fileCount) return false
+      if (!centroid.contentEquals(other.centroid) || cohesion != other.cohesion || p25Internal != other.p25Internal) return false
+      if (dominantCoarseKinds != other.dominantCoarseKinds || centered != other.centered) return false
+      if (exemplars.size != other.exemplars.size) return false
+      return exemplars.indices.all { exemplars[it].contentEquals(other.exemplars[it]) }
+    }
+
+    override fun hashCode(): Int {
+      var r = folderPath.hashCode()
+      r = 31 * r + folderName.hashCode()
+      r = 31 * r + fileCount
+      r = 31 * r + centroid.contentHashCode()
+      r = 31 * r + exemplars.size
+      r = 31 * r + cohesion.hashCode()
+      r = 31 * r + p25Internal.hashCode()
+      r = 31 * r + dominantCoarseKinds.hashCode()
+      r = 31 * r + centered.hashCode()
+      return r
+    }
+  }
+
+  data class FolderProfilesResult(
+    val corpusMean: FloatArray?,
+    val profiles: List<FolderProfile>,
+  ) {
+    override fun equals(other: Any?): Boolean {
+      if (this === other) return true
+      if (other !is FolderProfilesResult) return false
+      val meanEq = if (corpusMean == null && other.corpusMean == null) true
+      else if (corpusMean != null && other.corpusMean != null) corpusMean.contentEquals(other.corpusMean)
+      else false
+      return meanEq && profiles == other.profiles
+    }
+
+    override fun hashCode(): Int =
+      31 * (corpusMean?.contentHashCode() ?: 0) + profiles.hashCode()
+  }
+
+  data class StoredOrgBatch(
+    val id: String,
+    val createdAtMs: Long,
+    val sourceLabel: String,
+    val strategy: String,
+    val fileCount: Int,
+    val folderCount: Int,
+    val undoneAtMs: Long? = null,
+  )
+
+  data class StoredOrgMove(
+    val id: Long = 0L,
+    val batchId: String,
+    val fileId: Long,
+    val originalPath: String,
+    val destPath: String,
+    val createdDir: String? = null,
+  )
+
+  /**
+   * Updates an indexed file's location (`uri`, `rel_path`, `name`, and optional `mediastore_id`) and refreshes its
+   * FTS `'name'` segment in-place so all existing embeddings, OCR, and text chunks stay warm with ZERO re-indexing.
+   */
+  fun updateFileLocation(
+    fileId: Long,
+    newUri: String,
+    newRelPath: String,
+    newName: String,
+    newMediaStoreId: Long? = null,
+  ): Boolean {
+    if (readOnly) return false
+    return write { db ->
+      db.transaction {
+        var existingVolume: String? = null
+        var existingState: String? = null
+        db.query("SELECT volume, state FROM files WHERE id = ?", fileId) { s ->
+          existingVolume = s.getText(0)
+          existingState = s.getText(1)
+        }
+        val vol = existingVolume ?: return@transaction false
+        val canUpdateMsId = newMediaStoreId != null &&
+          (db.long("SELECT id FROM files WHERE volume = ? AND mediastore_id = ? AND id != ?", vol, newMediaStoreId, fileId) == null)
+        if (canUpdateMsId) {
+          db.run(
+            "UPDATE files SET uri = ?, rel_path = ?, name = ?, mediastore_id = ? WHERE id = ?",
+            newUri, newRelPath, newName, newMediaStoreId, fileId,
+          )
+        } else {
+          db.run(
+            "UPDATE files SET uri = ?, rel_path = ?, name = ? WHERE id = ?",
+            newUri, newRelPath, newName, fileId,
+          )
+        }
+        if (existingState != FileState.SKIPPED.db) {
+          db.run("DELETE FROM segments WHERE file = ? AND kind = 'name'", fileId)
+          db.run("INSERT INTO segments(file, kind, modality) VALUES(?, 'name', 'none')", fileId)
+          val segId = db.lastInsertId()
+          db.run("INSERT INTO fts(rowid, name, body) VALUES(?, ?, ?)", segId, newName, newRelPath.trim('/').replace('/', ' '))
+        }
+        true
+      }
+    }
+  }
+
+  /**
+   * Returns indexed files located inside [folderPath] (either immediate direct children when [directChildrenOnly] is
+   * true, or recursively when false), ordered newest first. Handles both lexical and symlink-resolved canonical URIs.
+   */
+  fun indexedFilesInFolder(
+    folderPath: String,
+    directChildrenOnly: Boolean = true,
+    includeSensitive: Boolean = false,
+    excludePrivateBlurred: Boolean = false,
+    limit: Int = 10_000,
+  ): List<IndexedFile> = read { db ->
+    if (limit <= 0 || folderPath.isBlank()) return@read emptyList()
+    val prefixes = LinkedHashSet<String>()
+    fun addPrefix(raw: String) {
+      val uri = runCatching { File(raw).toPath().toAbsolutePath().normalize().toUri().toString() }.getOrNull() ?: return
+      prefixes += if (uri.endsWith("/")) uri else "$uri/"
+    }
+    addPrefix(folderPath)
+    runCatching { File(folderPath).canonicalPath }.getOrNull()?.let { addPrefix(it) }
+    if (prefixes.isEmpty()) return@read emptyList()
+
+    val args = ArrayList<Any?>()
+    val sb = StringBuilder("SELECT $FILE_COLUMNS, sensitive, looks_private, date_ms FROM files WHERE state != 'skipped'")
+    if (!includeSensitive) sb.append(" AND sensitive = 0")
+    if (excludePrivateBlurred) {
+      sb.append(" AND (looks_private IS NULL OR looks_private < ?)")
+      args += com.craneai.findr.core.PrivateLook.THRESHOLD.toDouble()
+    }
+    sb.append(" AND (")
+    prefixes.forEachIndexed { idx, p ->
+      if (idx > 0) sb.append(" OR ")
+      val (lo, hi) = uriPrefixBounds(p)
+      sb.append("(uri >= ? AND uri < ?)")
+      args += lo
+      args += hi
+    }
+    sb.append(") ORDER BY (CASE WHEN date_ms > 0 THEN date_ms ELSE mtime END) DESC, id ASC")
+    val out = ArrayList<IndexedFile>()
+    db.query(sb.toString(), *args.toTypedArray()) { s ->
+      if (out.size >= limit) return@query
+      val f = readIndexedFileRow(s, 0)
+      if (directChildrenOnly) {
+        val matched = prefixes.firstOrNull { f.uri.startsWith(it) } ?: return@query
+        val rest = f.uri.substring(matched.length)
+        if ('/' in rest) return@query
+      }
+      out += f
+    }
+    out
+  }
+
+  /**
+   * Computes L2-normalized mean embedding vectors per existing parent directory (grouped from `files.uri`) in
+   * constant memory (`< 4 MB` heap even on 1.6M+ segment indexes) using a 2-step streaming scan:
+   *  1. Pure metadata scan over `files` (`id, uri`), selecting top [maxFolders] folders with `>= minFiles` and
+   *     keeping at most [maxFilesPerFolder] newest representative file IDs per folder.
+   *  2. Bounded indexed lookup (`segments_file` + `LIMIT maxSegmentsPerFile`) accumulating directly into per-file
+   *     and per-folder `DoubleArray` buffers without ever retaining vector lists across files.
+   */
+  fun folderCentroids(
+    excludePrefix: String? = null,
+    minFiles: Int = 3,
+    includeSensitive: Boolean = false,
+    maxFolders: Int = 200,
+    maxFilesPerFolder: Int = 25,
+    maxSegmentsPerFile: Int = 4,
+  ): List<FolderCentroid> {
+    if (maxFolders <= 0 || minFiles <= 0 || maxFilesPerFolder <= 0 || maxSegmentsPerFile <= 0) return emptyList()
+    val excludedDirs = HashSet<String>()
+    if (!excludePrefix.isNullOrBlank()) {
+      runCatching { File(excludePrefix).toPath().toAbsolutePath().normalize().toString() }.getOrNull()?.let { excludedDirs += it }
+      runCatching { File(excludePrefix).canonicalPath }.getOrNull()?.let { excludedDirs += it }
+    }
+    fun isExcludedDir(dirPath: String): Boolean {
+      if (excludedDirs.isEmpty()) return false
+      val norm = runCatching { File(dirPath).canonicalPath }.getOrDefault(dirPath)
+      return excludedDirs.any { ex ->
+        norm == ex || norm.startsWith("$ex${File.separator}") || dirPath == ex || dirPath.startsWith("$ex${File.separator}")
+      }
+    }
+
+    // Step 1: Pure metadata scan (ZERO segment blobs, ZERO per-file syscalls).
+    val repCap = (maxFilesPerFolder + 8).coerceAtLeast(minFiles)
+    class FolderBucket(var totalCount: Int = 0, val repFileIds: ArrayList<Long> = ArrayList(minOf(repCap, 32)))
+    val rawBuckets = HashMap<String, FolderBucket>()
+    val sens = if (includeSensitive) "" else " AND sensitive = 0"
+
+    read { db ->
+      db.query(
+        "SELECT id, uri FROM files WHERE state != 'skipped'$sens " +
+          "ORDER BY date_ms DESC, id ASC",
+      ) { s ->
+        val id = s.getLong(0)
+        val uri = s.getText(1)
+        val slash = uri.lastIndexOf('/')
+        if (slash <= 7) return@query
+        val parentUri = uri.substring(0, slash)
+        val b = rawBuckets.getOrPut(parentUri) { FolderBucket() }
+        b.totalCount++
+        if (b.repFileIds.size < repCap) b.repFileIds += id
+      }
+    }
+    if (rawBuckets.isEmpty()) return emptyList()
+
+    // Resolve canonical folder path ONCE per unique parent URI, merge aliases, filter excluded & < minFiles.
+    val canonicalBuckets = HashMap<String, FolderBucket>()
+    for ((parentUri, b) in rawBuckets) {
+      val dirPath = runCatching {
+        java.nio.file.Paths.get(java.net.URI(parentUri)).toFile().canonicalPath
+      }.getOrNull() ?: continue
+      if (dirPath.isBlank() || isExcludedDir(dirPath)) continue
+      val merged = canonicalBuckets.getOrPut(dirPath) { FolderBucket() }
+      merged.totalCount += b.totalCount
+      for (id in b.repFileIds) {
+        if (merged.repFileIds.size >= repCap) break
+        merged.repFileIds += id
+      }
+    }
+
+    val candidates = canonicalBuckets.entries
+      .filter { it.value.totalCount >= minFiles }
+      .sortedWith(compareByDescending<Map.Entry<String, FolderBucket>> { it.value.totalCount }.thenBy { it.key })
+      .take(maxFolders)
+    if (candidates.isEmpty()) return emptyList()
+
+    // Step 2: Bounded streaming vector read via `segments_file` index + `LIMIT maxSegmentsPerFile`.
+    return read { db ->
+      val sidecar = fp16Sidecar
+      val hasSidecar = sidecar != null && sidecar.size > 0
+      val vecClause = if (hasSidecar) "(s.vec IS NOT NULL OR s.modality != 'none')" else "s.vec IS NOT NULL"
+      val out = ArrayList<FolderCentroid>(candidates.size)
+
+      for ((dirPath, bucket) in candidates) {
+        var folderSum: DoubleArray? = null
+        var embeddedFiles = 0
+
+        for (fileId in bucket.repFileIds) {
+          if (embeddedFiles >= maxFilesPerFolder) break
+          var fileMean: DoubleArray? = null
+          var validSegs = 0
+          db.query(
+            "SELECT s.id, s.vec FROM segments s " +
+              "WHERE s.file = ? AND s.modality != 'none' AND s.modality != 'clip' AND $vecClause " +
+              "ORDER BY s.id ASC LIMIT ?",
+            fileId,
+            maxSegmentsPerFile,
+          ) { s ->
+            val segId = s.getLong(0)
+            val blob = if (!s.isNull(1)) s.getBlob(1) else sidecar?.get(segId)
+            if (blob != null && blob.size >= 4) {
+              val unit = normalizeUnitInPlace(Fp16.blobToFloats(blob)) ?: return@query
+              val acc = fileMean ?: DoubleArray(unit.size).also { fileMean = it }
+              if (acc.size == unit.size) {
+                for (i in unit.indices) acc[i] += unit[i].toDouble()
+                validSegs++
+              }
+            }
+          }
+          val fm = fileMean
+          if (fm == null || validSegs == 0) continue
+          val fileUnit = normalizeUnit(FloatArray(fm.size) { (fm[it] / validSegs).toFloat() }) ?: continue
+          val fSum = folderSum ?: DoubleArray(fileUnit.size).also { folderSum = it }
+          if (fSum.size != fileUnit.size) continue
+          for (i in fileUnit.indices) fSum[i] += fileUnit[i].toDouble()
+          embeddedFiles++
+        }
+
+        val fSum = folderSum
+        if (fSum != null && embeddedFiles >= minFiles) {
+          val unit = normalizeUnit(FloatArray(fSum.size) { (fSum[it] / embeddedFiles).toFloat() }) ?: continue
+          val name = File(dirPath).name.ifBlank { dirPath }
+          out += FolderCentroid(folderPath = dirPath, folderName = name, fileCount = bucket.totalCount, vector = unit)
+        }
+      }
+
+      out.sortWith(compareByDescending<FolderCentroid> { it.fileCount }.thenBy { it.folderPath })
+      out
+    }
+  }
+
+  /**
+   * Reads bounded per-file unit-normalized embeddings partitioned by modality space (`"text_vision"` vs `"sound"`,
+   * excluding `'none'` and `'clip'`) using indexed `segments_file` lookups capped at [maxSegmentsPerFile].
+   */
+  fun fileSpaceEmbeddings(
+    fileIds: Collection<Long>,
+    maxSegmentsPerFile: Int = 8,
+  ): Map<Long, FileSpaceEmbedding> = read { db ->
+    if (fileIds.isEmpty() || maxSegmentsPerFile <= 0) return@read emptyMap()
+    val sidecar = fp16Sidecar
+    val hasSidecar = sidecar != null && sidecar.size > 0
+    val vecClause = if (hasSidecar) "(s.vec IS NOT NULL OR s.modality != 'none')" else "s.vec IS NOT NULL"
+    val out = HashMap<Long, FileSpaceEmbedding>(fileIds.size)
+
+    for (fileId in fileIds.distinct()) {
+      var tvSum: DoubleArray? = null
+      var tvWeight = 0.0
+      var tvSegWeight = 1.0
+      var soundSum: DoubleArray? = null
+      var soundWeight = 0.0
+      var soundSegWeight = 1.0
+      db.query(
+        "SELECT s.id, s.modality, s.vec FROM segments s " +
+          "WHERE s.file = ? AND s.modality != 'none' AND s.modality != 'clip' AND $vecClause " +
+          "ORDER BY s.id ASC LIMIT ?",
+        fileId,
+        maxSegmentsPerFile,
+      ) { s ->
+        val segId = s.getLong(0)
+        val modality = s.getText(1)
+        val blob = if (!s.isNull(2)) s.getBlob(2) else sidecar?.get(segId)
+        if (blob != null && blob.size >= 4) {
+          val unit = normalizeUnitInPlace(Fp16.blobToFloats(blob)) ?: return@query
+          if (modality == "sound") {
+            val acc = soundSum ?: DoubleArray(unit.size).also { soundSum = it }
+            if (acc.size == unit.size) {
+              val w = soundSegWeight
+              for (i in unit.indices) acc[i] += unit[i].toDouble() * w
+              soundWeight += w
+              soundSegWeight *= 0.5
+            }
+          } else {
+            val acc = tvSum ?: DoubleArray(unit.size).also { tvSum = it }
+            if (acc.size == unit.size) {
+              val w = tvSegWeight
+              for (i in unit.indices) acc[i] += unit[i].toDouble() * w
+              tvWeight += w
+              tvSegWeight *= 0.5
+            }
+          }
+        }
+      }
+      val chosenTv = tvSum
+      val chosenSound = soundSum
+      if (chosenTv != null && tvWeight > 0.0) {
+        val unit = normalizeUnit(FloatArray(chosenTv.size) { (chosenTv[it] / tvWeight).toFloat() })
+        if (unit != null) out[fileId] = FileSpaceEmbedding(SPACE_TEXT_VISION, unit)
+      } else if (chosenSound != null && soundWeight > 0.0) {
+        val unit = normalizeUnit(FloatArray(chosenSound.size) { (chosenSound[it] / soundWeight).toFloat() })
+        if (unit != null) out[fileId] = FileSpaceEmbedding(SPACE_SOUND, unit)
+      }
+    }
+    out
+  }
+
+  /** Recent non-skipped indexed files ordered newest first for read-only Virtual Smart Collections (`TopicsEngine`). */
+  fun recentFilesForTopics(
+    limit: Int = 1000,
+    includeSensitive: Boolean = false,
+  ): List<IndexedFile> = read { db ->
+    if (limit <= 0) return@read emptyList()
+    val sens = if (includeSensitive) "" else " AND sensitive = 0"
+    val out = ArrayList<IndexedFile>(minOf(limit, 2000))
+    db.query(
+      "SELECT $FILE_COLUMNS, sensitive, looks_private, date_ms FROM files " +
+        "WHERE state != 'skipped'$sens " +
+        "ORDER BY date_ms DESC, id ASC LIMIT ?",
+      limit,
+    ) { s -> out += readIndexedFileRow(s, 0) }
+    out
+  }
+
+  /**
+   * Streams primary unit-normalized embeddings for up to [limit] eligible non-skipped files (ordered newest first)
+   * without retaining a giant `Map<Long, FloatArray>` in memory — enabling Whole-Disk Milky Way Data Map projections
+   * of `30,000+` files in `< 32 MB` peak heap.
+   */
+  fun streamPrimaryVectorsForDataMap(
+    includeSensitive: Boolean = false,
+    limit: Int = 30_000,
+    fileFilter: (IndexedFile) -> Boolean = { true },
+    onFile: (IndexedFile, FloatArray) -> Unit,
+  ): Int = read { db ->
+    if (limit <= 0) return@read 0
+    val sidecar = fp16Sidecar
+    val hasSidecar = sidecar != null && sidecar.size > 0
+    val sens = if (includeSensitive) "" else " AND sensitive = 0"
+
+    // When FP16 sidecar is active, fetch (file -> first primary segment id) in ONE index pass so we never
+    // run 30,000 individual SQL queries or read SQLite blobs!
+    val primarySegByFile: HashMap<Long, Long>? = if (hasSidecar) {
+      val map = HashMap<Long, Long>(minOf(limit * 2, 65_536))
+      db.query(
+        "SELECT file, MIN(id) FROM segments WHERE modality != 'none' AND modality != 'clip' AND modality != 'sound' GROUP BY file",
+      ) { s ->
+        map[s.getLong(0)] = s.getLong(1)
+      }
+      map
+    } else null
+
+    var emitted = 0
+    val scanFiles = ArrayList<IndexedFile>(minOf(limit, 4096))
+    db.query(
+      "SELECT $FILE_COLUMNS, sensitive, looks_private, date_ms FROM files " +
+        "WHERE state != 'skipped'$sens " +
+        "ORDER BY date_ms DESC, id ASC",
+    ) { s ->
+      if (emitted >= limit) return@query
+      val file = readIndexedFileRow(s, 0)
+      if (!fileFilter(file)) return@query
+      if (primarySegByFile != null) {
+        val segId = primarySegByFile[file.id] ?: return@query
+        val blob = sidecar?.get(segId)
+        if (blob != null && blob.size >= 4) {
+          val unit = normalizeUnitInPlace(Fp16.blobToFloats(blob)) ?: return@query
+          onFile(file, unit)
+          emitted++
+        } else {
+          scanFiles += file
+        }
+      } else {
+        scanFiles += file
+      }
+    }
+
+    if (emitted < limit && scanFiles.isNotEmpty()) {
+      for (file in scanFiles) {
+        if (emitted >= limit) break
+        var blob: ByteArray? = null
+        db.query(
+          "SELECT vec FROM segments WHERE file = ? AND modality != 'none' AND modality != 'clip' AND modality != 'sound' AND vec IS NOT NULL ORDER BY id ASC LIMIT 1",
+          file.id,
+        ) { s ->
+          if (blob == null && !s.isNull(0)) blob = s.getBlob(0)
+        }
+        val bytes = blob ?: continue
+        if (bytes.size < 4) continue
+        val unit = normalizeUnitInPlace(Fp16.blobToFloats(bytes)) ?: continue
+        onFile(file, unit)
+        emitted++
+      }
+    }
+    emitted
+  }
+
+  /**
+   * Builds bounded-memory (`< 32 MB` peak on multi-GB indexes) [FolderProfile]s for Folder Magnet matching:
+   *  1. Pure `files` metadata scan (`id, uri, kind`), rejecting hidden/internal/build/transient folders BEFORE
+   *     taking top [maxFolders] with `>= minFiles`.
+   *  2. Bounded indexed segment scan (`modality NOT IN ('none','clip','sound')`, `LIMIT maxSegmentsPerFile`),
+   *     keeping up to 16 unit file vectors per folder.
+   *  3. Anisotropy mean-centering (`normalize(v - corpusMean)`) when `profiles >= 4 && ||corpusMean|| in 0.20..0.96`,
+   *     computing per-folder centroid, internal cohesion, p25 internal similarity, and dominant coarse kinds.
+   */
+  /** Lists user-facing top folders (`rel_path`) sorted by file count descending for Android Organize folder picker. */
+  fun distinctOrganizableFolders(
+    includeSensitive: Boolean = false,
+    limit: Int = 24,
+  ): List<Pair<String, Int>> = read { db ->
+    if (limit <= 0) return@read emptyList()
+    val sens = if (includeSensitive) "" else " AND sensitive = 0"
+    val out = ArrayList<Pair<String, Int>>()
+    db.query(
+      "SELECT rel_path, COUNT(*) AS cnt FROM files " +
+        "WHERE state != 'skipped'$sens AND rel_path != '' " +
+        "GROUP BY rel_path ORDER BY cnt DESC, rel_path ASC LIMIT ?",
+      limit * 2,
+    ) { s ->
+      val rel = normalizeRelFolder(s.getText(0))
+      val cnt = s.getLong(1).toInt()
+      if (rel.isNotEmpty() && cnt >= 2 && !isSystemOrHiddenRelPath(rel)) {
+        out += rel to cnt
+      }
+    }
+    out.take(limit)
+  }
+
+  /** Returns all non-skipped files directly inside [relFolder] (exact `rel_path` match, normalized with trailing `/`). */
+  fun filesInRelativeFolder(
+    relFolder: String,
+    includeSensitive: Boolean = false,
+    limit: Int = 2000,
+  ): List<IndexedFile> = read { db ->
+    val norm = normalizeRelFolder(relFolder)
+    if (norm.isEmpty() || limit <= 0) return@read emptyList()
+    val sens = if (includeSensitive) "" else " AND sensitive = 0"
+    val out = ArrayList<IndexedFile>()
+    db.query(
+      "SELECT $FILE_COLUMNS, sensitive, looks_private, date_ms FROM files " +
+        "WHERE state != 'skipped'$sens AND (rel_path = ? OR rel_path = ?) " +
+        "ORDER BY date_ms DESC, id ASC LIMIT ?",
+      norm,
+      norm.trimEnd('/'),
+      limit,
+    ) { s -> out += fileOf(s, sensitiveAt = 12, scoredAt = 13, dateAt = 14) }
+    out
+  }
+
+  private fun folderProfilesByRel(
+    excludeRelFolder: String?,
+    minFiles: Int,
+    includeSensitive: Boolean,
+    maxFolders: Int,
+    maxFilesPerFolder: Int,
+    maxSegmentsPerFile: Int,
+    excludeExactOnly: Boolean,
+  ): FolderProfilesResult {
+    val exNorm = excludeRelFolder?.let(::normalizeRelFolder)?.takeIf { it.isNotEmpty() }
+    fun isExcluded(rel: String): Boolean {
+      if (exNorm == null) return false
+      return if (excludeExactOnly) rel.equals(exNorm, ignoreCase = true)
+      else rel.equals(exNorm, ignoreCase = true) || rel.startsWith(exNorm, ignoreCase = true)
+    }
+    val repCap = (maxFilesPerFolder + 6).coerceAtLeast(minFiles)
+    class RelBucket(
+      var totalCount: Int = 0,
+      val repFileIds: ArrayList<Long> = ArrayList(minOf(repCap, 24)),
+      val kindCounts: HashMap<String, Int> = HashMap(6),
+    )
+    val buckets = HashMap<String, RelBucket>()
+    val sens = if (includeSensitive) "" else " AND sensitive = 0"
+    read { db ->
+      db.query("SELECT id, rel_path, kind FROM files WHERE state != 'skipped'$sens AND rel_path != '' ORDER BY date_ms DESC, id ASC") { s ->
+        val id = s.getLong(0)
+        val rel = normalizeRelFolder(s.getText(1))
+        if (rel.isEmpty() || isExcluded(rel) || isJunkFolderForMagnet(rel)) return@query
+        val kindStr = s.getText(2)
+        val b = buckets.getOrPut(rel) { RelBucket() }
+        b.totalCount++
+        val coarse = coarseKindOf(runCatching { FileKind.valueOf(kindStr) }.getOrDefault(FileKind.OTHER))
+        b.kindCounts[coarse] = (b.kindCounts[coarse] ?: 0) + 1
+        if (b.repFileIds.size < repCap) b.repFileIds += id
+      }
+    }
+    if (buckets.isEmpty()) return FolderProfilesResult(null, emptyList())
+    val qualified = buckets.entries
+      .filter { it.value.totalCount >= minFiles }
+      .sortedWith(compareByDescending<Map.Entry<String, RelBucket>> { it.value.totalCount }.thenBy { it.key })
+      .take(maxFolders)
+    if (qualified.isEmpty()) return FolderProfilesResult(null, emptyList())
+    val neededIds = ArrayList<Long>(qualified.size * maxFilesPerFolder)
+    for ((_, b) in qualified) for (i in 0 until minOf(b.repFileIds.size, maxFilesPerFolder)) neededIds += b.repFileIds[i]
+    val embs = fileSpaceEmbeddings(neededIds, maxSegmentsPerFile = maxSegmentsPerFile)
+    class RawRel(val relPath: String, val folderName: String, val fileCount: Int, val vecs: List<FloatArray>, val dominantKinds: Set<String>)
+    val rawFolders = ArrayList<RawRel>(qualified.size)
+    var dim = 0
+    for ((rel, b) in qualified) {
+      val vecs = ArrayList<FloatArray>(maxFilesPerFolder)
+      for (fid in b.repFileIds) {
+        if (vecs.size >= maxFilesPerFolder) break
+        val e = embs[fid] ?: continue
+        if (e.space != SPACE_TEXT_VISION) continue
+        if (dim == 0) dim = e.vector.size
+        if (e.vector.size == dim) vecs += e.vector
+      }
+      if (vecs.size < minFiles) continue
+      val threshold = b.totalCount * 0.25f
+      val domKinds = b.kindCounts.entries.filter { it.value.toFloat() >= threshold }.map { it.key }.toSet()
+        .ifEmpty { setOf(b.kindCounts.maxByOrNull { it.value }?.key ?: "other") }
+      val leaf = rel.trimEnd('/').substringAfterLast('/')
+      rawFolders += RawRel(rel, leaf.ifEmpty { rel }, b.totalCount, vecs, domKinds)
+    }
+    if (rawFolders.isEmpty() || dim <= 0) return FolderProfilesResult(null, emptyList())
+    val rawMeans = rawFolders.map { rf ->
+      val sum = DoubleArray(dim)
+      for (v in rf.vecs) for (d in 0 until dim) sum[d] += v[d].toDouble()
+      normalizeUnitInPlace(FloatArray(dim) { (sum[it] / rf.vecs.size).toFloat() }) ?: rf.vecs[0]
+    }
+    val corpusAcc = DoubleArray(dim)
+    for (c in rawMeans) for (d in 0 until dim) corpusAcc[d] += c[d].toDouble()
+    val corpusMeanRaw = FloatArray(dim) { (corpusAcc[it] / rawMeans.size).toFloat() }
+    var meanSq = 0.0
+    for (x in corpusMeanRaw) meanSq += x.toDouble() * x
+    val meanNorm = Math.sqrt(meanSq).toFloat()
+    val corpusMean = if (rawFolders.size >= 4 && meanNorm in 0.20f..0.96f) corpusMeanRaw else null
+    val profiles = ArrayList<FolderProfile>(rawFolders.size)
+    for (rf in rawFolders) {
+      val workVecs = if (corpusMean != null) {
+        rf.vecs.mapNotNull { v -> normalizeUnitInPlace(FloatArray(dim) { d -> v[d] - corpusMean[d] }) }
+      } else rf.vecs
+      if (workVecs.size < minFiles) continue
+      val sum = DoubleArray(dim)
+      for (v in workVecs) for (d in 0 until dim) sum[d] += v[d].toDouble()
+      val centroid = normalizeUnitInPlace(FloatArray(dim) { (sum[it] / workVecs.size).toFloat() }) ?: continue
+      val sims = FloatArray(workVecs.size) { idx ->
+        var d = 0f; val v = workVecs[idx]
+        for (j in 0 until dim) d += v[j] * centroid[j]
+        d
+      }
+      sims.sort()
+      profiles += FolderProfile(
+        folderPath = rf.relPath, folderName = rf.folderName, fileCount = rf.fileCount,
+        centroid = centroid, exemplars = workVecs, cohesion = sims.average().toFloat(),
+        p25Internal = sims[(sims.size - 1) / 4], centered = corpusMean != null, dominantCoarseKinds = rf.dominantKinds,
+      )
+    }
+    return FolderProfilesResult(corpusMean, profiles)
+  }
+
+  fun folderProfiles(
+    excludePrefix: String? = null,
+    minFiles: Int = 4,
+    includeSensitive: Boolean = false,
+    maxFolders: Int = 200,
+    maxFilesPerFolder: Int = 20,
+    maxSegmentsPerFile: Int = 4,
+    excludeExactOnly: Boolean = false,
+    excludeRelFolder: String? = null,
+  ): FolderProfilesResult {
+    if (maxFolders <= 0 || minFiles <= 0 || maxFilesPerFolder <= 0 || maxSegmentsPerFile <= 0) {
+      return FolderProfilesResult(null, emptyList())
+    }
+    if (excludeRelFolder != null) {
+      return folderProfilesByRel(excludeRelFolder, minFiles, includeSensitive, maxFolders, maxFilesPerFolder, maxSegmentsPerFile, excludeExactOnly)
+    }
+    val excludedDirs = HashSet<String>()
+    if (!excludePrefix.isNullOrBlank()) {
+      runCatching { File(excludePrefix).toPath().toAbsolutePath().normalize().toString() }.getOrNull()?.let { excludedDirs += it }
+      runCatching { File(excludePrefix).canonicalPath }.getOrNull()?.let { excludedDirs += it }
+    }
+    fun isExcludedDir(dirPath: String): Boolean {
+      if (excludedDirs.isEmpty()) return false
+      val norm = runCatching { File(dirPath).canonicalPath }.getOrDefault(dirPath)
+      return if (excludeExactOnly) {
+        excludedDirs.any { ex -> norm == ex || dirPath == ex }
+      } else {
+        excludedDirs.any { ex ->
+          norm == ex || norm.startsWith("$ex${File.separator}") || dirPath == ex || dirPath.startsWith("$ex${File.separator}")
+        }
+      }
+    }
+
+    // Step 1: Pure metadata scan (ZERO blobs, ZERO per-file syscalls).
+    val repCap = (maxFilesPerFolder + 8).coerceAtLeast(minFiles)
+    class ProfileBucket(
+      var totalCount: Int = 0,
+      val repFileIds: ArrayList<Long> = ArrayList(minOf(repCap, 32)),
+      val kindCounts: HashMap<String, Int> = HashMap(6),
+    )
+    val rawBuckets = HashMap<String, ProfileBucket>()
+    val sens = if (includeSensitive) "" else " AND sensitive = 0"
+
+    read { db ->
+      db.query(
+        "SELECT id, uri, kind FROM files WHERE state != 'skipped'$sens " +
+          "ORDER BY date_ms DESC, id ASC",
+      ) { s ->
+        val id = s.getLong(0)
+        val uri = s.getText(1)
+        val kindStr = s.getText(2)
+        val slash = uri.lastIndexOf('/')
+        if (slash <= 7) return@query
+        val parentUri = uri.substring(0, slash)
+        val b = rawBuckets.getOrPut(parentUri) { ProfileBucket() }
+        b.totalCount++
+        val coarse = coarseKindOf(runCatching { FileKind.valueOf(kindStr) }.getOrDefault(FileKind.OTHER))
+        b.kindCounts[coarse] = (b.kindCounts[coarse] ?: 0) + 1
+        if (b.repFileIds.size < repCap) b.repFileIds += id
+      }
+    }
+    if (rawBuckets.isEmpty()) return FolderProfilesResult(null, emptyList())
+
+    // Resolve canonical folder path ONCE per unique parent URI, reject junk/transient/excluded BEFORE .take(maxFolders).
+    val canonicalBuckets = HashMap<String, ProfileBucket>()
+    for ((parentUri, b) in rawBuckets) {
+      val dirPath = runCatching {
+        java.nio.file.Paths.get(java.net.URI(parentUri)).toFile().canonicalPath
+      }.getOrNull() ?: continue
+      if (dirPath.isBlank() || isExcludedDir(dirPath) || isJunkFolderForMagnet(dirPath)) continue
+      val merged = canonicalBuckets.getOrPut(dirPath) { ProfileBucket() }
+      merged.totalCount += b.totalCount
+      for ((k, c) in b.kindCounts) merged.kindCounts[k] = (merged.kindCounts[k] ?: 0) + c
+      for (id in b.repFileIds) {
+        if (merged.repFileIds.size >= repCap) break
+        merged.repFileIds += id
+      }
+    }
+
+    val candidates = canonicalBuckets.entries
+      .filter { it.value.totalCount >= minFiles }
+      .sortedWith(compareByDescending<Map.Entry<String, ProfileBucket>> { it.value.totalCount }.thenBy { it.key })
+      .take(maxFolders)
+    if (candidates.isEmpty()) return FolderProfilesResult(null, emptyList())
+
+    // Step 2: Bounded streaming vector read (`modality NOT IN ('none','clip','sound')`), up to 16 exemplars per folder.
+    val exemplarCap = minOf(16, maxFilesPerFolder)
+    data class RawFolderVecs(
+      val dirPath: String,
+      val totalCount: Int,
+      val kindCounts: Map<String, Int>,
+      val vecs: List<FloatArray>,
+    )
+    val rawFolders = ArrayList<RawFolderVecs>(candidates.size)
+    var corpusSum: DoubleArray? = null
+    var corpusVecCount = 0
+
+    read { db ->
+      val sidecar = fp16Sidecar
+      val hasSidecar = sidecar != null && sidecar.size > 0
+      val vecClause = if (hasSidecar) "(s.vec IS NOT NULL OR s.modality != 'none')" else "s.vec IS NOT NULL"
+
+      for ((dirPath, bucket) in candidates) {
+        val folderVecs = ArrayList<FloatArray>(exemplarCap)
+        for (fileId in bucket.repFileIds) {
+          if (folderVecs.size >= exemplarCap) break
+          var fileMean: DoubleArray? = null
+          var validSegs = 0
+          db.query(
+            "SELECT s.id, s.vec FROM segments s " +
+              "WHERE s.file = ? AND s.modality NOT IN ('none', 'clip', 'sound') AND $vecClause " +
+              "ORDER BY s.id ASC LIMIT ?",
+            fileId,
+            maxSegmentsPerFile,
+          ) { s ->
+            val segId = s.getLong(0)
+            val blob = if (!s.isNull(1)) s.getBlob(1) else sidecar?.get(segId)
+            if (blob != null && blob.size >= 4) {
+              val unit = normalizeUnitInPlace(Fp16.blobToFloats(blob)) ?: return@query
+              val acc = fileMean ?: DoubleArray(unit.size).also { fileMean = it }
+              if (acc.size == unit.size) {
+                for (i in unit.indices) acc[i] += unit[i].toDouble()
+                validSegs++
+              }
+            }
+          }
+          val fm = fileMean
+          if (fm == null || validSegs == 0) continue
+          val fileUnit = normalizeUnit(FloatArray(fm.size) { (fm[it] / validSegs).toFloat() }) ?: continue
+          folderVecs += fileUnit
+        }
+        if (folderVecs.size >= minFiles) {
+          rawFolders += RawFolderVecs(dirPath, bucket.totalCount, bucket.kindCounts, folderVecs)
+          for (v in folderVecs) {
+            val cSum = corpusSum ?: DoubleArray(v.size).also { corpusSum = it }
+            if (cSum.size == v.size) {
+              for (i in v.indices) cSum[i] += v[i].toDouble()
+              corpusVecCount++
+            }
+          }
+        }
+      }
+    }
+    if (rawFolders.isEmpty()) return FolderProfilesResult(null, emptyList())
+
+    // Step 3: Anisotropy mean-centering check (`profiles >= 4 && ||corpusMean|| in 0.20f..0.96f`).
+    val cSum = corpusSum
+    val rawMean = if (cSum != null && corpusVecCount > 0) {
+      FloatArray(cSum.size) { (cSum[it] / corpusVecCount).toFloat() }
+    } else null
+    val meanNorm = rawMean?.let { l2Norm(it) } ?: 0f
+    val shouldCenter = rawFolders.size >= 4 && rawMean != null && meanNorm in 0.20f..0.96f
+    val corpusMean = if (shouldCenter) rawMean else null
+
+    val profiles = ArrayList<FolderProfile>(rawFolders.size)
+    for (rf in rawFolders) {
+      val working = if (corpusMean != null) {
+        rf.vecs.mapNotNull { v -> subtractAndNormalize(v, corpusMean) }
+      } else {
+        rf.vecs
+      }
+      if (working.size < minFiles) continue
+      val dimSize = working[0].size
+      val sum = DoubleArray(dimSize)
+      for (v in working) {
+        if (v.size != dimSize) continue
+        for (i in 0 until dimSize) sum[i] += v[i].toDouble()
+      }
+      val centroid = normalizeUnit(FloatArray(dimSize) { (sum[it] / working.size).toFloat() }) ?: continue
+      val sims = DoubleArray(working.size) { i -> dotProduct(working[i], centroid).toDouble() }
+      sims.sort()
+      val cohesion = sims.average().toFloat()
+      val p25 = percentileSorted(sims, 0.25).toFloat()
+
+      val totalKindCount = rf.kindCounts.values.sum().coerceAtLeast(1)
+      val domKinds = rf.kindCounts.entries
+        .filter { (_, c) -> c.toFloat() / totalKindCount.toFloat() >= 0.20f }
+        .mapTo(LinkedHashSet()) { it.key }
+      if (domKinds.isEmpty()) {
+        rf.kindCounts.maxByOrNull { it.value }?.key?.let { domKinds += it }
+      }
+
+      val name = File(rf.dirPath).name.ifBlank { rf.dirPath }
+      profiles += FolderProfile(
+        folderPath = rf.dirPath,
+        folderName = name,
+        fileCount = rf.totalCount,
+        centroid = centroid,
+        exemplars = working,
+        cohesion = cohesion,
+        p25Internal = p25,
+        dominantCoarseKinds = domKinds,
+        centered = shouldCenter,
+      )
+    }
+
+    profiles.sortWith(compareByDescending<FolderProfile> { it.fileCount }.thenBy { it.folderPath })
+    return FolderProfilesResult(corpusMean = corpusMean, profiles = profiles)
+  }
+
+  /** Reads compact text snippets (up to [maxCharsPerFile] chars per file) from `segment_text` / `fts` for c-TF-IDF naming. */
+  fun indexedTextSnippetsForFiles(fileIds: Collection<Long>, maxCharsPerFile: Int = 600): Map<Long, String> = read { db ->
+    if (fileIds.isEmpty() || maxCharsPerFile <= 0) return@read emptyMap()
+    val out = HashMap<Long, StringBuilder>()
+    val distinct = fileIds.distinct()
+    val inKinds = "'chunk','page','ocr','transcript','sound'"
+    distinct.chunked(200).forEach { chunk ->
+      val inIds = chunk.joinToString(",")
+      if (hasSegmentTextTable) {
+        db.query(
+          "SELECT s.file, st.body_zstd, f.body FROM segments s " +
+            "LEFT JOIN segment_text st ON st.segment_id = s.id LEFT JOIN fts f ON f.rowid = s.id " +
+            "WHERE s.file IN ($inIds) AND s.kind IN ($inKinds) ORDER BY s.file, s.id",
+        ) { s ->
+          val fid = s.getLong(0)
+          val sb = out.getOrPut(fid) { StringBuilder() }
+          if (sb.length >= maxCharsPerFile) return@query
+          val zstd = if (s.isNull(1)) null else s.getBlob(1)
+          val ftsBody = s.textOrNull(2)
+          val text = decodeSegmentText(zstd, ftsBody)?.trim() ?: return@query
+          if (text.isEmpty()) return@query
+          if (sb.isNotEmpty()) sb.append(' ')
+          val rem = maxCharsPerFile - sb.length
+          if (rem > 0) sb.append(if (text.length <= rem) text else text.substring(0, rem))
+        }
+      } else {
+        db.query(
+          "SELECT s.file, f.body FROM segments s JOIN fts f ON f.rowid = s.id " +
+            "WHERE s.file IN ($inIds) AND s.kind IN ($inKinds) ORDER BY s.file, s.id",
+        ) { s ->
+          val fid = s.getLong(0)
+          val sb = out.getOrPut(fid) { StringBuilder() }
+          if (sb.length >= maxCharsPerFile) return@query
+          val text = s.textOrNull(1)?.trim() ?: return@query
+          if (text.isEmpty()) return@query
+          if (sb.isNotEmpty()) sb.append(' ')
+          val rem = maxCharsPerFile - sb.length
+          if (rem > 0) sb.append(if (text.length <= rem) text else text.substring(0, rem))
+        }
+      }
+    }
+    out.mapValues { it.value.toString().trim() }.filterValues { it.isNotEmpty() }
+  }
+
+  /** Persists a completed organization batch and all its atomic moves in one transaction. Safe no-op on read-only stores. */
+  fun saveOrganizationBatch(batch: StoredOrgBatch, moves: List<StoredOrgMove>) {
+    if (readOnly) return
+    write { db ->
+      db.transaction {
+        if (!hasOrganizationTables) {
+          db.exec(CREATE_ORG_BATCHES_SQL)
+          db.exec(CREATE_ORG_MOVES_SQL)
+          hasOrganizationTables = true
+        }
+        db.run(
+          "INSERT OR REPLACE INTO organization_batches(id, created_at, source_label, strategy, file_count, folder_count, undone_at) " +
+            "VALUES(?, ?, ?, ?, ?, ?, ?)",
+          batch.id, batch.createdAtMs, batch.sourceLabel, batch.strategy, batch.fileCount, batch.folderCount, batch.undoneAtMs,
+        )
+        for (m in moves) {
+          db.run(
+            "INSERT INTO organization_moves(batch_id, file_id, original_path, dest_path, created_dir) VALUES(?, ?, ?, ?, ?)",
+            batch.id, m.fileId, m.originalPath, m.destPath, m.createdDir,
+          )
+        }
+      }
+    }
+  }
+
+  /** Reads a single organization batch header by [batchId], or null if missing. */
+  fun readOrganizationBatch(batchId: String): StoredOrgBatch? {
+    if (!hasOrganizationTables || batchId.isBlank()) return null
+    return read { db ->
+      var found: StoredOrgBatch? = null
+      db.query(
+        "SELECT id, created_at, source_label, strategy, file_count, folder_count, undone_at " +
+          "FROM organization_batches WHERE id = ? LIMIT 1",
+        batchId,
+      ) { s ->
+        found = StoredOrgBatch(
+          id = s.getText(0),
+          createdAtMs = s.getLong(1),
+          sourceLabel = s.getText(2),
+          strategy = s.getText(3),
+          fileCount = s.getLong(4).toInt(),
+          folderCount = s.getLong(5).toInt(),
+          undoneAtMs = s.longOrNull(6),
+        )
+      }
+      found
+    }
+  }
+
+  /** Lists recent organization batches (newest first). */
+  fun listOrganizationBatches(limit: Int = 30): List<StoredOrgBatch> {
+    if (!hasOrganizationTables || limit <= 0) return emptyList()
+    return read { db ->
+      val out = ArrayList<StoredOrgBatch>()
+      db.query(
+        "SELECT id, created_at, source_label, strategy, file_count, folder_count, undone_at " +
+          "FROM organization_batches ORDER BY created_at DESC LIMIT ?",
+        limit,
+      ) { s ->
+        out += StoredOrgBatch(
+          id = s.getText(0),
+          createdAtMs = s.getLong(1),
+          sourceLabel = s.getText(2),
+          strategy = s.getText(3),
+          fileCount = s.getLong(4).toInt(),
+          folderCount = s.getLong(5).toInt(),
+          undoneAtMs = s.longOrNull(6),
+        )
+      }
+      out
+    }
+  }
+
+  /** Reads all moves recorded for [batchId] in original application order (`id ASC`). */
+  fun readOrganizationMoves(batchId: String): List<StoredOrgMove> {
+    if (!hasOrganizationTables || batchId.isBlank()) return emptyList()
+    return read { db ->
+      val out = ArrayList<StoredOrgMove>()
+      db.query(
+        "SELECT id, batch_id, file_id, original_path, dest_path, created_dir " +
+          "FROM organization_moves WHERE batch_id = ? ORDER BY id ASC",
+        batchId,
+      ) { s ->
+        out += StoredOrgMove(
+          id = s.getLong(0),
+          batchId = s.getText(1),
+          fileId = s.getLong(2),
+          originalPath = s.getText(3),
+          destPath = s.getText(4),
+          createdDir = s.textOrNull(5),
+        )
+      }
+      out
+    }
+  }
+
+  /** Marks [batchId] as undone at [undoneAtMs]. Safe no-op on read-only stores. */
+  fun markOrganizationBatchUndone(batchId: String, undoneAtMs: Long) {
+    if (readOnly || !hasOrganizationTables) return
+    write { db ->
+      db.run("UPDATE organization_batches SET undone_at = ? WHERE id = ?", undoneAtMs, batchId)
+    }
+  }
+
+  private fun readIndexedFileRow(s: androidx.sqlite.SQLiteStatement, offset: Int): IndexedFile = IndexedFile(
+    id = s.getLong(offset),
+    uri = s.getText(offset + 1),
+    relativePath = s.getText(offset + 2),
+    name = s.getText(offset + 3),
+    kind = runCatching { FileKind.valueOf(s.getText(offset + 4)) }.getOrDefault(FileKind.OTHER),
+    mimeType = s.textOrNull(offset + 5),
+    sizeBytes = s.getLong(offset + 6),
+    modifiedMillis = s.getLong(offset + 7),
+    width = s.intOrNull(offset + 8),
+    height = s.intOrNull(offset + 9),
+    durationMs = s.longOrNull(offset + 10),
+    pageCount = s.intOrNull(offset + 11),
+    sensitiveFlags = s.getLong(offset + 12).toInt(),
+    looksPrivate = if (!s.isNull(offset + 13)) s.getDouble(offset + 13).toFloat().takeIf { it >= 0f } else null,
+    dateMillis = s.getLong(offset + 14).takeIf { it > 0L } ?: s.getLong(offset + 7),
+  )
+
+  private fun normalizeUnit(vec: FloatArray): FloatArray? {
+    var sumSq = 0.0
+    for (v in vec) sumSq += v.toDouble() * v.toDouble()
+    if (sumSq <= 1e-12) return null
+    val inv = (1.0 / kotlin.math.sqrt(sumSq)).toFloat()
+    return FloatArray(vec.size) { vec[it] * inv }
+  }
+
+  private fun normalizeUnitInPlace(vec: FloatArray): FloatArray? {
+    var sumSq = 0.0
+    for (v in vec) sumSq += v.toDouble() * v.toDouble()
+    if (sumSq <= 1e-12) return null
+    val inv = (1.0 / kotlin.math.sqrt(sumSq)).toFloat()
+    for (i in vec.indices) vec[i] *= inv
+    return vec
+  }
+
+  private fun l2Norm(vec: FloatArray): Float {
+    var sumSq = 0.0
+    for (v in vec) sumSq += v.toDouble() * v.toDouble()
+    return kotlin.math.sqrt(sumSq).toFloat()
+  }
+
+  private fun subtractAndNormalize(vec: FloatArray, mean: FloatArray): FloatArray? {
+    if (vec.size != mean.size) return null
+    val shifted = FloatArray(vec.size) { vec[it] - mean[it] }
+    return normalizeUnitInPlace(shifted)
+  }
+
+  private fun dotProduct(a: FloatArray, b: FloatArray): Float {
+    var s = 0f
+    for (i in a.indices) s += a[i] * b[i]
+    return s
+  }
+
+  private fun percentileSorted(sorted: DoubleArray, q: Double): Double {
+    if (sorted.isEmpty()) return 0.0
+    if (sorted.size == 1) return sorted[0]
+    val pos = q.coerceIn(0.0, 1.0) * (sorted.size - 1)
+    val lo = pos.toInt()
+    val hi = (lo + 1).coerceAtMost(sorted.size - 1)
+    val frac = pos - lo
+    return sorted[lo] * (1.0 - frac) + sorted[hi] * frac
+  }
+
+  // ---- v8 compression dictionaries, segment_text, FP16 sidecar & targeted re-embed -----------------------------
+
+  private fun ensureSidecarForWrite(): Fp16Sidecar {
+    fp16Sidecar?.let { return it }
+    val created = Fp16Sidecar.openOrCreate(sidecarFile, dim, quickDim)
+    fp16Sidecar = created
+    return created
+  }
+
+  private fun bumpVecGen(db: Db, quick: Boolean) {
+    val key = if (quick) Schema.Meta.VEC_GEN_QUICK else Schema.Meta.VEC_GEN
+    db.run("INSERT INTO meta(key, value) VALUES(?, '1') ON CONFLICT(key) DO UPDATE SET value = CAST(value AS INTEGER) + 1", key)
+  }
+
+  private fun ensureActiveDictInTx(db: Db): Int {
+    val active = db.text("SELECT value FROM meta WHERE key = ?", Schema.Meta.ACTIVE_DICT_ID)?.toIntOrNull()
+    if (active != null && active > 0) return active
+    val staticBytes = TextCompressor.staticGenericDict()
+    db.run(
+      "INSERT OR IGNORE INTO compression_dicts(dict_id, created_at, sample_count, bytes) VALUES(?, ?, 0, ?)",
+      TextCompressor.STATIC_DICT_ID, clock(), staticBytes,
+    )
+    setMetaIn(db, Schema.Meta.ACTIVE_DICT_ID, TextCompressor.STATIC_DICT_ID.toString())
+    textCompressor.registerDict(TextCompressor.STATIC_DICT_ID, staticBytes)
+    return TextCompressor.STATIC_DICT_ID
+  }
+
+  /** Ensures the bundled Day-1 static generic 64 KB dictionary (`dict_id = 1`) exists in `compression_dicts`. */
+  fun ensureStaticDict(): Int = write { db ->
+    db.transaction { ensureActiveDictInTx(db) }
+  }
+
+  /** Returns the active `dict_id` used for new `segment_text` writes (defaults to 1). */
+  fun activeDictId(): Int = read { db ->
+    db.text("SELECT value FROM meta WHERE key = ?", Schema.Meta.ACTIVE_DICT_ID)?.toIntOrNull() ?: TextCompressor.STATIC_DICT_ID
+  }
+
+  /** All dictionary IDs currently stored in `compression_dicts`, ascending. */
+  fun compressionDictIds(): List<Int> = read { db ->
+    if (!hasSegmentTextTable) return@read emptyList()
+    val out = ArrayList<Int>()
+    db.query("SELECT dict_id FROM compression_dicts ORDER BY dict_id") { out += it.getLong(0).toInt() }
+    out
+  }
+
+  /**
+   * Trains a new append-only on-device 64 KB personal zstd dictionary (`dict_id = 2+`) from the user's own
+   * indexed text chunks once at least [minChunks] chunks exist. Old dictionaries remain immutable until
+   * zero `segment_text` rows reference them. Returns the new `dict_id`, or null if fewer than [minChunks] exist.
+   */
+  fun maybeTrainPersonalDict(
+    minChunks: Int = TextCompressor.MIN_PERSONAL_DICT_CHUNKS,
+    dictSize: Int = TextCompressor.DICT_SIZE_BYTES,
+  ): Int? {
+    if (!hasSegmentTextTable) return null
+    val samples = ArrayList<ByteArray>()
+    var totalChunks = 0
+    read { db ->
+      db.query(
+        "SELECT st.body_zstd, f.body FROM segments s " +
+          "LEFT JOIN segment_text st ON st.segment_id = s.id LEFT JOIN fts f ON f.rowid = s.id " +
+          "WHERE s.kind != 'name' AND (st.body_zstd IS NOT NULL OR f.body IS NOT NULL) ORDER BY s.id",
+      ) {
+        val zstd = if (it.isNull(0)) null else it.getBlob(0)
+        val ftsBody = it.textOrNull(1)
+        val text = decodeSegmentText(zstd, ftsBody)
+        if (!text.isNullOrBlank()) {
+          totalChunks++
+          samples += text.toByteArray(Charsets.UTF_8)
+        }
+      }
+    }
+    if (totalChunks < minChunks) return null
+    val dictBytes = TextCompressor.trainPersonalDict(samples, dictSize = dictSize)
+    return write { db ->
+      db.transaction {
+        ensureActiveDictInTx(db)
+        val maxId = (db.long("SELECT COALESCE(MAX(dict_id), 1) FROM compression_dicts") ?: 1L).toInt()
+        val nextId = maxOf(2, maxId + 1)
+        db.run(
+          "INSERT INTO compression_dicts(dict_id, created_at, sample_count, bytes) VALUES(?, ?, ?, ?)",
+          nextId, clock(), totalChunks, dictBytes,
+        )
+        setMetaIn(db, Schema.Meta.ACTIVE_DICT_ID, nextId.toString())
+        textCompressor.registerDict(nextId, dictBytes)
+        nextId
+      }
+    }
+  }
+
+  /**
+   * Backfills `segment_text` by compressing all existing non-name `fts.body` rows with the active dictionary.
+   * Returns the number of rows compressed.
+   */
+  fun compressExistingText(recompressAll: Boolean = false): Int = write { db ->
+    if (!hasSegmentTextTable) return@write 0
+    var written = 0
+    db.transaction {
+      val dictId = ensureActiveDictInTx(db)
+      val rows = ArrayList<Pair<Long, String>>()
+      val sql = if (recompressAll) {
+        "SELECT s.id, st.body_zstd, f.body FROM segments s LEFT JOIN segment_text st ON st.segment_id = s.id LEFT JOIN fts f ON f.rowid = s.id WHERE s.kind != 'name' AND (st.body_zstd IS NOT NULL OR f.body IS NOT NULL)"
+      } else {
+        "SELECT s.id, NULL, f.body FROM segments s JOIN fts f ON f.rowid = s.id LEFT JOIN segment_text st ON st.segment_id = s.id WHERE s.kind != 'name' AND st.segment_id IS NULL AND f.body IS NOT NULL AND f.body != ''"
+      }
+      db.query(sql) {
+        val id = it.getLong(0)
+        val zstd = if (it.isNull(1)) null else it.getBlob(1)
+        val ftsBody = it.textOrNull(2)
+        decodeSegmentText(zstd, ftsBody)?.takeIf { t -> t.isNotBlank() }?.let { t -> rows += id to t }
+      }
+      for ((id, text) in rows) {
+        val compressed = textCompressor.compress(text, dictId)
+        db.run("INSERT OR REPLACE INTO segment_text(segment_id, body_zstd) VALUES(?, ?)", id, compressed)
+        written++
+      }
+    }
+    written
+  }
+
+  /**
+   * Removes dictionaries from `compression_dicts` that are neither the active dictionary nor referenced by
+   * any row in `segment_text`. Old dictionaries stay strictly immutable while even one row references them.
+   * Returns the number of pruned dictionaries.
+   */
+  fun pruneUnusedDicts(): Int = write { db ->
+    if (!hasSegmentTextTable) return@write 0
+    val active = db.text("SELECT value FROM meta WHERE key = ?", Schema.Meta.ACTIVE_DICT_ID)?.toIntOrNull()
+      ?: TextCompressor.STATIC_DICT_ID
+    val referenced = HashSet<Int>()
+    referenced += active
+    db.query("SELECT body_zstd FROM segment_text") {
+      if (!it.isNull(0)) TextCompressor.dictIdOf(it.getBlob(0))?.let { id -> referenced += id }
+    }
+    val toDelete = ArrayList<Int>()
+    db.query("SELECT dict_id FROM compression_dicts") {
+      val id = it.getLong(0).toInt()
+      if (id !in referenced) toDelete += id
+    }
+    if (toDelete.isEmpty()) return@write 0
+    db.transaction {
+      for (id in toDelete) db.run("DELETE FROM compression_dicts WHERE dict_id = ?", id)
+    }
+    for (id in toDelete) textCompressor.evictDict(id)
+    toDelete.size
+  }
+
+  /**
+   * Explicit opt-in migration of `fts` to contentless FTS5 (`content='', contentless_delete=1`), eliminating
+   * uncompressed duplicate text in `fts_content` while keeping full FTS5 keyword search + `segment_text` dual-read.
+   * Only runs when explicitly called; never invoked automatically in Step 1.
+   */
+  fun migrateToContentlessFts(): Boolean = write { db ->
+    if (!hasSegmentTextTable) return@write false
+    if (db.text("SELECT value FROM meta WHERE key = ?", Schema.Meta.CONTENTLESS_FTS) == "1") return@write false
+    compressExistingText(recompressAll = false)
+    val names = ArrayList<Triple<Long, String, String>>()
+    val bodies = ArrayList<Pair<Long, String>>()
+    db.query("SELECT s.id, f.name, REPLACE(TRIM(f.rel_path, '/'), '/', ' ') FROM segments s JOIN files f ON f.id = s.file WHERE s.kind = 'name'") {
+      names += Triple(it.getLong(0), it.getText(1), it.getText(2))
+    }
+    db.query("SELECT segment_id, body_zstd FROM segment_text") {
+      bodies += it.getLong(0) to textCompressor.decompress(it.getBlob(1))
+    }
+    db.transaction {
+      db.exec("DROP TRIGGER IF EXISTS segments_gone")
+      db.exec("DROP TABLE fts")
+      db.exec("CREATE VIRTUAL TABLE fts USING fts5(name, body, content='', contentless_delete=1, tokenize = '${Schema.FTS_TOKENIZER}')")
+      db.exec("INSERT INTO fts(fts, rank) VALUES('secure-delete', 1)")
+      db.exec("CREATE TRIGGER segments_gone AFTER DELETE ON segments BEGIN DELETE FROM fts WHERE rowid = old.id; END")
+      for ((id, name, rel) in names) db.run("INSERT INTO fts(rowid, name, body) VALUES(?, ?, ?)", id, name, rel)
+      for ((id, body) in bodies) db.run("INSERT INTO fts(rowid, name, body) VALUES(?, '', ?)", id, body)
+      setMetaIn(db, Schema.Meta.CONTENTLESS_FTS, "1")
+    }
+    true
+  }
+
+  /**
+   * Migrates existing SQLite `segments.vec` FP16 blobs into the flat packed CRC32-checked `vectors_fp16.bin`
+   * sidecar, verifies every written record's CRC32, and clears `segments.vec = NULL` in SQLite.
+   * Returns the number of vectors offloaded. No-op when `compactVectors` is true.
+   */
+  fun offloadFp16ToSidecar(): Int = write { db ->
+    if (storage.compactVectors) return@write 0
+    val rows = ArrayList<Pair<Long, ByteArray>>()
+    db.query("SELECT id, vec FROM segments WHERE vec IS NOT NULL ORDER BY id") {
+      rows += it.getLong(0) to it.getBlob(1)
+    }
+    if (rows.isEmpty()) return@write 0
+    val sidecar = ensureSidecarForWrite()
+    sidecar.putAll(rows)
+    sidecar.flush()
+    val check = sidecar.verifyAll()
+    check(check.ok) { "FP16 sidecar verification failed during offload: ${check.corruptSegmentIds.size} corrupt records" }
+    db.transaction {
+      db.exec("UPDATE segments SET vec = NULL WHERE vec IS NOT NULL")
+    }
+    rows.size
+  }
+
+  /** Verifies CRC32 integrity of every live record in `vectors_fp16.bin`, or null if no sidecar is open. */
+  fun verifyFp16Sidecar(): Fp16Sidecar.VerifyResult? = fp16Sidecar?.verifyAll()
+
+  /**
+   * Dynamically toggles opt-in Compact Index (SQ8-only) mode on a live open store under [writeLock]:
+   *  - Turning ON closes and nulls the live [fp16Sidecar] BEFORE shredding/deleting `vectors_fp16.bin` (safe on
+   *    macOS, Linux, and Windows; zero stale open-handle corruption) and omits FP16 blobs on subsequent writes.
+   *  - Turning OFF re-enables FP16 storage (re-opening the sidecar if `offloadFp16Sidecar` is active) and queues
+   *    any understood/partial files whose vector segments lack FP16 blobs back to `searchable` so Trawl rebuilds
+   *    full-precision detail in the background. Returns the number of files queued for rebuild.
+   */
+  fun setCompactVectors(on: Boolean): Int = writeLock.withLock {
+    check(!readOnly) { "IndexStore is read-only" }
+    storage = storage.copy(compactVectors = on)
+    if (on) {
+      val active = fp16Sidecar
+      fp16Sidecar = null
+      runCatching { active?.close() }
+      if (sidecarFile.isFile) {
+        Fp16Sidecar.shredAndDelete(sidecarFile)
+        log("compact vectors enabled: closed and removed ${Fp16Sidecar.FILE_NAME}")
+      }
+      return@withLock 0
+    }
+    // Re-enable FP16 storage and queue understood/partial files missing FP16 blobs for background rebuild.
+    if (storage.offloadFp16Sidecar && fp16Sidecar == null) {
+      fp16Sidecar = Fp16Sidecar.openOrCreate(sidecarFile, dim, quickDim)
+    }
+    val sidecar = fp16Sidecar
+    val missingFileIds = HashSet<Long>()
+    writer.query(
+      "SELECT DISTINCT s.file, s.id FROM segments s JOIN files f ON f.id = s.file " +
+        "WHERE f.state IN ('understood', 'partial') AND s.modality != 'none' AND s.vec IS NULL",
+    ) {
+      val fid = it.getLong(0)
+      val segId = it.getLong(1)
+      if (sidecar == null || !sidecar.contains(segId)) missingFileIds += fid
+    }
+    if (missingFileIds.isEmpty()) return@withLock 0
+    markDirty()
+    var requeued = 0
+    try {
+      writer.transaction {
+        missingFileIds.chunked(400).forEach { chunk ->
+          val list = chunk.joinToString(",")
+          writer.run(
+            "UPDATE files SET state = 'searchable', detail = NULL, indexed_at = NULL WHERE id IN ($list) AND state IN ('understood', 'partial')",
+          )
+          requeued += (writer.long("SELECT changes()") ?: 0L).toInt()
+        }
+      }
+    } finally {
+      changes.incrementAndGet()
+    }
+    if (requeued > 0) log("compact vectors disabled: queued $requeued files for background FP16 detail rebuild")
+    requeued
+  }
+
+  /**
+   * Targeted background re-embed queue: resets ONLY the specified [fileIds] (e.g. files belonging to a
+   * CRC32-corrupted chunk in `vectors.bin` under Compact mode) back to `searchable` while leaving all other
+   * indexed files untouched. Returns the number of files requeued.
+   */
+  fun requeueFilesForReembed(fileIds: Collection<Long>): Int = write { db ->
+    if (fileIds.isEmpty()) return@write 0
+    var requeued = 0
+    db.transaction {
+      fileIds.distinct().chunked(400).forEach { chunk ->
+        val list = chunk.joinToString(",")
+        db.run(
+          "UPDATE files SET state = 'searchable', detail = NULL, indexed_at = NULL WHERE id IN ($list) AND state IN ('understood', 'partial')",
+        )
+        requeued += (db.long("SELECT changes()") ?: 0L).toInt()
+      }
+    }
+    requeued
   }
 
   // ---- helpers -------------------------------------------------------------------------------------------------
@@ -1517,7 +3696,6 @@ class IndexStore private constructor(
     const val WAL_TRUNCATE_HIGH_WATER_BYTES = 16L * 1024 * 1024
     /** A file with at least one vector from the previous model (see [Schema.Late.STALE]). */
     private const val HAS_STALE = "EXISTS (SELECT 1 FROM segments s WHERE s.file = files.id AND s.late = ${Schema.Late.STALE})"
-    private val OLD_SEES = "kind = 'VIDEO' AND state = 'understood' AND NOT (${ReadingStamps.sqlHas(SeesCatchUp.KEY, SeesCatchUp.VERSION)}) AND NOT ($HAS_STALE)"
     private const val BACKLOG_MARK = "backlog_mark_file_id"
 
     /** id, uri, rel_path, name, kind, mime, size, mtime, width, height, duration_ms, pages (state, detail follow when asked). */
@@ -1542,26 +3720,71 @@ class IndexStore private constructor(
     /** Kinds the quick-look pass covers: pictures, and a video's first frame. */
     val QUICK_KINDS = setOf(FileKind.IMAGE, FileKind.SCREENSHOT, FileKind.VIDEO)
     /** Files a quick-look vector may be saved for: not yet understood by EmbeddingGemma (a failed one too: it may never be). */
-    /** Repeated deaths with memory pressure recorded during each reading attempt. */
+    /** The reason stored on a file that took the process down twice in a row (shown as "too large for this phone's memory"). */
     const val TOO_LARGE_DETAIL = "too large for this phone's memory"
     const val INTERRUPTED_DETAIL = "reading interrupted repeatedly; will retry after an app update"
     private const val INFLIGHT_KEY = "inflight_file"
     private const val RETRY_KEY = "retried_failures_for_build"
     /** "fileId:deaths": the video whose catch-up is running ([beginVideoCatchUp]). */
     private const val CATCHUP_INFLIGHT = "video_catchup_inflight"
+    private val OLD_SEES = "kind = 'VIDEO' AND state = 'understood' AND NOT (${ReadingStamps.sqlHas(SeesCatchUp.KEY, SeesCatchUp.VERSION)}) AND NOT ($HAS_STALE)"
     /** An understood video an earlier build read: the catch-up's queue ([VideoCatchUp]). */
     private val OLD_VIDEO = "kind = 'VIDEO' AND state = 'understood' AND NOT (${ReadingStamps.sqlHas(VideoCatchUp.KEY, VideoCatchUp.VERSION)})"
-    /** Understood videos and recordings whose speech was judged (FileProcessor writes the verdict in the detail) by a build without the soundtrack stamp. */
     private val SOUNDTRACK_JUDGED = "kind IN ('VIDEO', 'AUDIO') AND state = 'understood' AND " +
       "(detail LIKE '%${com.craneai.findr.engine.SpeechLanguageGate.NOTE_ENGLISH}%' OR detail LIKE '%${com.craneai.findr.engine.SpeechLanguageGate.NOTE_NOT_ENGLISH}%')"
     private val OLD_SOUNDTRACK = "$SOUNDTRACK_JUDGED AND NOT (${ReadingStamps.sqlHas(SoundtrackCatchUp.KEY, SoundtrackCatchUp.VERSION)})"
     private val SKIPPED = Regex("skipped=(\\d+)")
+
+    fun normalizeRelFolder(raw: String): String {
+      val clean = raw.replace('\\', '/').trim().trimStart('/')
+      if (clean.isEmpty()) return ""
+      return if (clean.endsWith("/")) clean else "$clean/"
+    }
+
+    private fun isSystemOrHiddenRelPath(relPath: String): Boolean {
+      val norm = relPath.replace('\\', '/').trim('/')
+      if (norm.isEmpty()) return true
+      val segs = norm.lowercase().split('/')
+      return segs.any { it.startsWith(".") || it in setOf("node_modules", ".git", ".gradle", "build", "dist", "target", "__pycache__", ".venv", "venv", ".cache", "cache", "android", "obb", ".thumbnails", ".trashed", "lost.dir") }
+    }
 
     private val QUICK_STATES = setOf(FileState.NEW, FileState.SEARCHABLE, FileState.FAILED)
     private const val QUICK_FINGERPRINT = "quick_model_fingerprint"
     /** In `files.looks_private` for a picture that could not be read. */
     const val UNREADABLE_SCORE = -1f
     const val FILE_COLUMNS = "id, uri, rel_path, name, kind, mime, size, mtime, width, height, duration_ms, pages"
+
+    const val CREATE_FILE_HASHES_SQL =
+      "CREATE TABLE IF NOT EXISTS file_hashes(" +
+        "file_id INTEGER PRIMARY KEY REFERENCES files(id) ON DELETE CASCADE, " +
+        "size INTEGER NOT NULL, " +
+        "mtime INTEGER NOT NULL, " +
+        "prehash BLOB, " +
+        "full_hash BLOB)"
+
+    const val CREATE_CLEAN_KEEP_PREFS_SQL =
+      "CREATE TABLE IF NOT EXISTS clean_keep_prefs(" +
+        "file_id INTEGER PRIMARY KEY REFERENCES files(id) ON DELETE CASCADE, " +
+        "saved_at INTEGER NOT NULL)"
+
+    const val CREATE_ORG_BATCHES_SQL =
+      "CREATE TABLE IF NOT EXISTS organization_batches(" +
+        "id TEXT PRIMARY KEY, " +
+        "created_at INTEGER NOT NULL, " +
+        "source_label TEXT NOT NULL, " +
+        "strategy TEXT NOT NULL, " +
+        "file_count INTEGER NOT NULL, " +
+        "folder_count INTEGER NOT NULL, " +
+        "undone_at INTEGER)"
+
+    const val CREATE_ORG_MOVES_SQL =
+      "CREATE TABLE IF NOT EXISTS organization_moves(" +
+        "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+        "batch_id TEXT NOT NULL REFERENCES organization_batches(id) ON DELETE CASCADE, " +
+        "file_id INTEGER NOT NULL, " +
+        "original_path TEXT NOT NULL, " +
+        "dest_path TEXT NOT NULL, " +
+        "created_dir TEXT)"
 
     /**
      * [sensitiveAt] / [scoredAt]: the column the query selected `sensitive` / `looks_private` as (the lists the UI shows; the
@@ -1593,11 +3816,121 @@ class IndexStore private constructor(
      *    a growing wait of [backoffMs], and then thrown with the file untouched;
      *  - a full-text index that fails its check is rebuilt in place by [create];
      *  - damage to a main table is confirmed by a second look, then every readable row is copied into a new file;
-     *  - only an index with nothing readable, or one from a newer Trawl (a downgrade), is deleted and started again.
+     *  - only an index with nothing readable is deleted and started again; an index from a newer Trawl ([IndexRecovery.TooNew])
+     *    is NEVER deleted and is kept untouched on disk so the user can update Trawl without losing their index.
      * It used to be moved aside as `*.corrupt-<time>`, which kept a full copy of the user's text that nothing ever removed;
      * any such copy, and any half-made salvage file, is deleted here.
      */
+    const val SPACE_TEXT_VISION = "text_vision"
+    const val SPACE_SOUND = "sound"
+
+    fun coarseKindOf(kind: FileKind): String = when (kind) {
+      FileKind.IMAGE, FileKind.SCREENSHOT -> "IMG"
+      FileKind.PDF, FileKind.DOCUMENT -> "DOC"
+      FileKind.VIDEO -> "VIDEO"
+      FileKind.AUDIO -> "AUDIO"
+      FileKind.OTHER -> "OTHER"
+    }
+
+    private val JUNK_ANCESTOR_SEGMENTS = setOf(
+      "node_modules", ".git", ".next", "_next", "_working", "build", "dist", "target",
+      "__pycache__", ".gradle", ".idea", ".vscode", "stickers_used", "stickers",
+      "cache", "caches", ".trash", "\$recycle.bin",
+    )
+
+    private val TRANSIENT_LEAF_NAMES = setOf(
+      "downloads", "desktop", "screenshots", "trash", "tmp", "temp",
+    )
+
+    fun isJunkFolderForMagnet(dirPath: String): Boolean {
+      val norm = dirPath.replace('\\', '/').trimEnd('/')
+      if (norm.isEmpty()) return true
+      val lower = norm.lowercase()
+      if ("/skin/icons" in lower) return true
+      val leaf = norm.substringAfterLast('/')
+      if (leaf.startsWith(".") || leaf.startsWith("_")) return true
+      if (leaf.lowercase() in TRANSIENT_LEAF_NAMES) return true
+      val segments = lower.split('/')
+      for (seg in segments) {
+        if (seg.isEmpty()) continue
+        if (seg in JUNK_ANCESTOR_SEGMENTS) return true
+        if ("whatsapp" in seg) return true
+      }
+      return false
+    }
+
     private fun walBytesOf(file: File): Long = File(file.path + "-wal").let { if (it.exists()) it.length() else 0L }
+
+    /**
+     * Computes an exact half-open `[lo, hi)` UTF-8/UTF-16 lexicographic range for a folder URI prefix ending in `'/'`
+     * (ASCII 47 -> `'0'` ASCII 48), avoiding SQL `LIKE` escaping issues with `%` / `_` in folder names.
+     */
+    fun uriPrefixBounds(rawPrefix: String): Pair<String, String> {
+      val lo = if (rawPrefix.endsWith("/")) rawPrefix else "$rawPrefix/"
+      val hi = lo.substring(0, lo.length - 1) + '0'
+      return lo to hi
+    }
+
+    /**
+     * Appends SQL predicates for granular URI scope: allow folder prefixes + allow exact file URIs, minus excluded
+     * folder prefixes + excluded exact file URIs (exclusions ALWAYS win). Returns false if an active allow-list
+     * matches nothing (caller should immediately return empty).
+     */
+    fun appendUriScopeSql(
+      sb: StringBuilder,
+      args: MutableList<Any?>,
+      col: String = "uri",
+      allowedUriPrefixes: List<String>? = null,
+      allowedExactUris: Set<String> = emptySet(),
+      excludedUriPrefixes: List<String> = emptyList(),
+      excludedExactUris: Set<String> = emptySet(),
+    ): Boolean {
+      if (allowedUriPrefixes != null) {
+        if (allowedUriPrefixes.isEmpty() && allowedExactUris.isEmpty()) return false
+        sb.append(" AND (")
+        var first = true
+        for (prefix in allowedUriPrefixes) {
+          if (!first) sb.append(" OR ")
+          first = false
+          val (lo, hi) = uriPrefixBounds(prefix)
+          sb.append("($col >= ? AND $col < ?)")
+          args += lo
+          args += hi
+        }
+        if (allowedExactUris.isNotEmpty()) {
+          if (!first) sb.append(" OR ")
+          sb.append("$col IN (")
+          allowedExactUris.forEachIndexed { idx, uri ->
+            if (idx > 0) sb.append(",")
+            sb.append("?")
+            args += uri
+          }
+          sb.append(")")
+        }
+        sb.append(")")
+      }
+      if (excludedUriPrefixes.isNotEmpty()) {
+        sb.append(" AND NOT (")
+        excludedUriPrefixes.forEachIndexed { idx, prefix ->
+          if (idx > 0) sb.append(" OR ")
+          val (lo, hi) = uriPrefixBounds(prefix)
+          sb.append("($col >= ? AND $col < ?)")
+          args += lo
+          args += hi
+        }
+        sb.append(")")
+      }
+      if (excludedExactUris.isNotEmpty()) {
+        sb.append(" AND $col NOT IN (")
+        excludedExactUris.forEachIndexed { idx, uri ->
+          if (idx > 0) sb.append(",")
+          sb.append("?")
+          args += uri
+        }
+        sb.append(")")
+      }
+      return true
+    }
 
     /** Deterministic, order-independent SHA-256 fingerprint of [r] for O(1) [applyRules] short-circuiting. */
     internal fun rulesFingerprint(r: PrivacyRules): String {
@@ -1618,6 +3951,52 @@ class IndexStore private constructor(
       return md.digest().joinToString("") { "%02x".format(it) }
     }
 
+    /**
+     * Opens an existing index strictly read-only (`PRAGMA query_only = ON` on every connection): never creates, migrates,
+     * repairs, or checkpoints the database, so a standalone reader (such as `Trawl --mcp` stdio mode) can query concurrently
+     * alongside a running Trawl Desktop process with zero write-lock contention. Returns null if no usable index exists yet.
+     */
+    fun openReadOnly(
+      dir: File,
+      driver: SQLiteDriver = BundledSQLiteDriver(),
+      dim: Int = Fp16.DIM,
+      readers: Int = 2,
+      log: (String) -> Unit = {},
+      quickDim: Int = QUICK_DIM,
+      storage: StorageConfig = StorageConfig.DEFAULT,
+    ): IndexStore? {
+      val file = File(dir, FILE_NAME)
+      if (!file.isFile) return null
+      val opened = ArrayList<Db>()
+      return try {
+        val anchor = Db(driver.open(file.path)).also { opened += it }
+        anchor.exec("PRAGMA busy_timeout = 5000")
+        anchor.exec("PRAGMA query_only = ON")
+        anchor.exec("PRAGMA temp_store = MEMORY")
+        anchor.exec("PRAGMA cache_size = -$READER_CACHE_KB")
+        val version = anchor.long("PRAGMA user_version") ?: 0L
+        if (version <= 0L || version > Schema.VERSION) {
+          opened.forEach { runCatching { it.close() } }
+          return null
+        }
+        val pool = ArrayBlockingQueue<Db>(readers.coerceAtLeast(1))
+        repeat(readers.coerceAtLeast(1)) {
+          val reader = Db(driver.open(file.path)).also { opened += it }
+          reader.exec("PRAGMA busy_timeout = 5000")
+          reader.exec("PRAGMA query_only = ON")
+          reader.exec("PRAGMA temp_store = MEMORY")
+          reader.exec("PRAGMA cache_size = -$READER_CACHE_KB")
+          runCatching { reader.query("PRAGMA mmap_size = $MMAP_BYTES") { } }
+          pool.put(reader)
+        }
+        IndexStore(file, anchor, pool, dim, log, quickDim, cleanClose = true, readOnly = true, initialStorage = storage)
+      } catch (t: Throwable) {
+        opened.forEach { runCatching { it.close() } }
+        log("read-only index open failed (${t.javaClass.simpleName})")
+        null
+      }
+    }
+
     fun open(
       dir: File,
       driver: SQLiteDriver = BundledSQLiteDriver(),
@@ -1635,6 +4014,7 @@ class IndexStore private constructor(
        * [verifyIntegrity] asynchronously off the cold-start critical path.
        */
       fastOpen: Boolean = false,
+      storage: StorageConfig = StorageConfig.DEFAULT,
     ): IndexStore {
       dir.mkdirs()
       val file = File(dir, FILE_NAME)
@@ -1645,13 +4025,16 @@ class IndexStore private constructor(
       var salvaged = false
       while (true) {
         try {
-          return create(file, driver, dim, readers, log, quickDim, fastOpen)
+          return create(file, driver, dim, readers, log, quickDim, fastOpen, storage)
         } catch (t: Throwable) {
           val brief = com.craneai.findr.core.FindrLog.brief(t)
           when {
-            t is IndexRecovery.TooNew -> return startFresh(file, driver, dim, readers, log, quickDim, "${t.message}", t)
+            t is IndexRecovery.TooNew -> {
+              log("${t.message}; keeping it untouched")
+              throw t
+            }
             IndexRecovery.isDamage(t) || (t is androidx.sqlite.SQLiteException && IndexRecovery.notADatabase(file)) -> {
-              if (salvaged) return startFresh(file, driver, dim, readers, log, quickDim, "still failing after a salvage: $brief", t)
+              if (salvaged) return startFresh(file, driver, dim, readers, log, quickDim, "still failing after a salvage: $brief", t, storage)
               if (++looks == 1) {   // a second look first: a check that fails once may only have met a file another process was still closing
                 log("index failed a check ($brief); looking again")
                 Thread.sleep(backoffMs)
@@ -1660,7 +4043,7 @@ class IndexStore private constructor(
               log("index is damaged ($brief); copying out everything readable")
               com.craneai.findr.diag.Diag.handled(com.craneai.findr.diag.HandledKind.INDEX_CORRUPT, t)
               val kept = IndexRecovery.salvage(file, driver, log)
-              if (kept == null) return startFresh(file, driver, dim, readers, log, quickDim, "nothing readable: $brief", t)
+              if (kept == null) return startFresh(file, driver, dim, readers, log, quickDim, "nothing readable: $brief", t, storage)
               log("kept ${kept.files} files and ${kept.segments} segments; ${kept.unreadable} unreadable rows, their files will be read again")
               salvaged = true
             }
@@ -1682,12 +4065,14 @@ class IndexStore private constructor(
     /** The last resort: nothing in the file can be used. The reason is logged first; the deleted file leaves no copy behind. */
     private fun startFresh(
       file: File, driver: SQLiteDriver, dim: Int, readers: Int, log: (String) -> Unit, quickDim: Int, reason: String, cause: Throwable,
+      storage: StorageConfig = StorageConfig.DEFAULT,
     ): IndexStore {
       log("index unusable ($reason); deleting it and starting fresh")
       com.craneai.findr.diag.Diag.handled(com.craneai.findr.diag.HandledKind.INDEX_CORRUPT, cause)
       IndexRecovery.deleteWithSidecars(file)
       IndexRecovery.deleteWithSidecars(File(file.path + IndexRecovery.SALVAGE_SUFFIX))
-      return create(file, driver, dim, readers, log, quickDim, fastOpen = false)
+      Fp16Sidecar.shredAndDelete(File(file.parentFile, Fp16Sidecar.FILE_NAME))
+      return create(file, driver, dim, readers, log, quickDim, fastOpen = false, storage = storage)
     }
 
     private fun setMetaIn(db: Db, key: String, value: String) =
@@ -1695,6 +4080,7 @@ class IndexStore private constructor(
 
     private fun create(
       file: File, driver: SQLiteDriver, dim: Int, readerCount: Int, log: (String) -> Unit, quickDim: Int, fastOpen: Boolean,
+      storage: StorageConfig = StorageConfig.DEFAULT,
     ): IndexStore {
       val opened = ArrayList<Db>()
       try {
@@ -1763,6 +4149,31 @@ class IndexStore private constructor(
           }
           cleanOnOpen = false
         }
+        // Additive downgrade-safe Clean & Organize tables (no schema version bump; v7/v8 readers ignore cleanly).
+        if (writer.long("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'file_hashes'") == 0L) {
+          writer.transaction {
+            setMetaIn(writer, Schema.Meta.CLEAN_CLOSE, "0")
+            writer.exec(CREATE_FILE_HASHES_SQL)
+          }
+          cleanOnOpen = false
+        }
+        if (writer.long("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'clean_keep_prefs'") == 0L) {
+          writer.transaction {
+            setMetaIn(writer, Schema.Meta.CLEAN_CLOSE, "0")
+            writer.exec(CREATE_CLEAN_KEEP_PREFS_SQL)
+          }
+          cleanOnOpen = false
+        }
+        if (writer.long("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'organization_batches'") == 0L ||
+          writer.long("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'organization_moves'") == 0L
+        ) {
+          writer.transaction {
+            setMetaIn(writer, Schema.Meta.CLEAN_CLOSE, "0")
+            writer.exec(CREATE_ORG_BATCHES_SQL)
+            writer.exec(CREATE_ORG_MOVES_SQL)
+          }
+          cleanOnOpen = false
+        }
         val pool = ArrayBlockingQueue<Db>(readerCount)
         repeat(readerCount) {
           val reader = Db(driver.open(file.path)).also { opened += it }
@@ -1773,7 +4184,7 @@ class IndexStore private constructor(
           runCatching { reader.query("PRAGMA mmap_size = $MMAP_BYTES") { } }
           pool.put(reader)
         }
-        return IndexStore(file, writer, pool, dim, log, quickDim, cleanClose = cleanOnOpen)
+        return IndexStore(file, writer, pool, dim, log, quickDim, cleanClose = cleanOnOpen, initialStorage = storage)
       } catch (t: Throwable) {
         opened.forEach { runCatching { it.close() } }
         throw t

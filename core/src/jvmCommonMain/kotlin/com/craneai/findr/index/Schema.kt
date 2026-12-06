@@ -12,7 +12,7 @@ import com.craneai.findr.core.FileKind
  *  - A trigger drops the keyword row when a segment goes, so a cascade from `files` can never leave words behind.
  */
 object Schema {
-  const val VERSION = 9L
+  const val VERSION = 10L
 
   /**
    * `meta.vec_gen` (EmbeddingGemma's modalities) and `meta.vec_gen_quick` (the quick-look pass's) count every change to what
@@ -92,14 +92,34 @@ object Schema {
     listOf("ALTER TABLE segments ADD COLUMN marks TEXT"),
     // 6 -> 7: `files(kind, state)`, so the per-kind-and-state counts behind every status (and the phone's "is anything waiting") read a
     // small index instead of the whole table: 115 ms -> 12 ms on 180,000 files (the research notes, "desktop-cpu-stats"). No data moves.
-    listOf("CREATE INDEX files_kind_state ON files(kind, state)"),
+    listOf("CREATE INDEX IF NOT EXISTS files_kind_state ON files(kind, state)"),
     listOf(
-      "CREATE VIRTUAL TABLE sees_fts USING fts5(body, tokenize = '$FTS_TOKENIZER')",
-      "CREATE TRIGGER sees_gone AFTER DELETE ON segments BEGIN DELETE FROM sees_fts WHERE rowid = old.id; END",
+      "CREATE VIRTUAL TABLE IF NOT EXISTS sees_fts USING fts5(body, tokenize = '$FTS_TOKENIZER')",
+      "CREATE TRIGGER IF NOT EXISTS sees_gone AFTER DELETE ON segments BEGIN DELETE FROM sees_fts WHERE rowid = old.id; END",
     ),
     // 8 -> 9: partial and range indexes for folder prefix counts/removals, sensitive counts, unscored privacy queue, words-pending queue,
     // and quick-look clip lookups/counts. Indexes only: no column changes, no data moves.
     V9_INDEXES,
+    // 9 -> 10: read-ready compressed text tables (`compression_dicts` for append-only static + personal zstd dictionaries, and
+    // `segment_text` for zstd-compressed segment bodies) + idempotent sees_fts ensure for Desktop v8 upgrades.
+    listOf(
+      "CREATE VIRTUAL TABLE IF NOT EXISTS sees_fts USING fts5(body, tokenize = '$FTS_TOKENIZER')",
+      "CREATE TRIGGER IF NOT EXISTS sees_gone AFTER DELETE ON segments BEGIN DELETE FROM sees_fts WHERE rowid = old.id; END",
+      """
+      CREATE TABLE IF NOT EXISTS compression_dicts(
+        dict_id INTEGER PRIMARY KEY,
+        created_at INTEGER NOT NULL,
+        sample_count INTEGER NOT NULL,
+        bytes BLOB NOT NULL
+      )
+      """.trimIndent(),
+      """
+      CREATE TABLE IF NOT EXISTS segment_text(
+        segment_id INTEGER PRIMARY KEY REFERENCES segments(id) ON DELETE CASCADE,
+        body_zstd BLOB NOT NULL
+      )
+      """.trimIndent(),
+    ),
   )
 
   /** FTS5 table: file names in `name`, folder words and extracted/OCR text in `body`. Porter stems word endings. */
@@ -154,6 +174,20 @@ object Schema {
     , marks TEXT)
     """,
     "CREATE INDEX segments_file ON segments(file)",
+    """
+    CREATE TABLE compression_dicts(
+      dict_id INTEGER PRIMARY KEY,
+      created_at INTEGER NOT NULL,
+      sample_count INTEGER NOT NULL,
+      bytes BLOB NOT NULL
+    )
+    """.trimIndent(),
+    """
+    CREATE TABLE segment_text(
+      segment_id INTEGER PRIMARY KEY REFERENCES segments(id) ON DELETE CASCADE,
+      body_zstd BLOB NOT NULL
+    )
+    """.trimIndent(),
     "CREATE VIRTUAL TABLE fts USING fts5(name, body, tokenize = '$FTS_TOKENIZER')",
     "CREATE VIRTUAL TABLE sees_fts USING fts5(body, tokenize = '$FTS_TOKENIZER')",
     "CREATE TRIGGER sees_gone AFTER DELETE ON segments BEGIN DELETE FROM sees_fts WHERE rowid = old.id; END",
@@ -273,6 +307,10 @@ object Schema {
     const val CLEAN_CLOSE = "clean_close"
     /** Deterministic SHA-256 fingerprint of the [PrivacyRules] last synced onto `files.sensitive`, for O(1) [IndexStore.applyRules] short-circuit. */
     const val RULES_FINGERPRINT = "rules_fingerprint"
+    /** Active `compression_dicts.dict_id` used for new compressed `segment_text` writes (1 = bundled generic dict, 2+ = on-device personal dict). */
+    const val ACTIVE_DICT_ID = "active_dict_id"
+    /** `'1'` once `fts` has been explicitly migrated to contentless FTS5 (`content=''`); absent/0 on standard dual-read indexes. */
+    const val CONTENTLESS_FTS = "contentless_fts"
     fun mediaVersion(volume: String) = "ms_version:$volume"
     fun mediaGeneration(volume: String) = "ms_generation:$volume"
   }

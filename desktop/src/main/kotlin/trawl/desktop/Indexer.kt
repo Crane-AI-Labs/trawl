@@ -161,9 +161,8 @@ class Indexer(private val store: IndexStore, private val vectors: VectorIndex, p
   }
 
   /** The words the words pass stored for a picture, or null when there are none. */
-  private fun storedWords(id: Long): String? = store.read { db ->
-    db.text("SELECT group_concat(f.body, char(10)) FROM segments s JOIN fts f ON f.rowid = s.id WHERE s.file = ? AND s.kind = 'ocr' AND f.body != ''", id)
-  }?.takeIf { it.isNotBlank() }
+  private fun storedWords(id: Long): String? =
+    store.segmentTextsOfFile(id, listOf(SegmentKind.OCR)).joinToString("\n").takeIf { it.isNotBlank() }
 
   private fun save(id: Long, kind: FileKind, segs: List<Segment>, pages: Int?, replace: Boolean = true) {
     // Read is read: an empty document or a picture with no text and no vector is done too, or it would be queued forever.

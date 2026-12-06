@@ -13,6 +13,7 @@ import com.craneai.findr.core.fileOrder
 import com.craneai.findr.core.sortRanked
 import com.craneai.findr.core.SearchEngine
 import com.craneai.findr.core.SearchResults
+import com.craneai.findr.core.trawlExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -26,7 +27,7 @@ import kotlinx.coroutines.flow.StateFlow
  * engine in `createEngine`. Nothing here touches the disk or the network.
  */
 class FakeSearchEngine(@Suppress("unused") private val app: Application) : SearchEngine {
-  private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+  private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default + trawlExceptionHandler("FakeSearchEngine"))
   private val entries: List<FakeEntry> = FakeData.build(System.currentTimeMillis())
 
   private val settingsFlow = MutableStateFlow(FindrSettings())
@@ -66,6 +67,14 @@ class FakeSearchEngine(@Suppress("unused") private val app: Application) : Searc
     "camera" to 4210, "screenshots" to 868, "whatsapp_images" to 5120, "whatsapp_video" to 214, "whatsapp_documents" to 96,
     "whatsapp_voice" to 1450, "downloads" to 331, "documents" to 58, "music" to 402, "other" to 777,
   )
+
+  override suspend fun kindCounts(): Map<KindFilter, Int> {
+    val includeSensitive = settingsFlow.value.showSensitive || sensitiveRevealed.value
+    val visible = entries.map { it.file }.filter { it.kind != FileKind.OTHER && (includeSensitive || !it.sensitive) }
+    return KindFilter.entries.associateWith { filter ->
+      if (filter == KindFilter.ALL) visible.size else visible.count { it.kind in filter.kinds }
+    }
+  }
 
   override fun startIndexing() = sim.start()
   override fun pauseIndexing() = sim.pause()

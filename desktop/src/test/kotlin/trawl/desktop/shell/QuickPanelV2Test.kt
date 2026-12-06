@@ -2,7 +2,11 @@ package trawl.desktop.shell
 
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.unit.dp
 import com.craneai.findr.core.FileKind
 import com.craneai.findr.core.IndexedFile
 import java.awt.Window
@@ -43,43 +47,139 @@ internal fun fakeWindow(): Window {
 }
 
 class QuickPanelSizingTest {
-  @Test fun aBigLaptopGetsTheFullSpotlightPanel() {
-    val s = QuickPanelSizing.of(1512, 982, preview = false)
-    assertEquals(760, s.width)
-    assertEquals(620, s.height)
+  @Test fun aBigLaptopGetsTheCompactAndUnifiedSplitPanel() {
+    val c = QuickPanelSizing.of(1512, 982, preview = false, compact = true)
+    assertEquals(720, c.width)
+    assertEquals(70, c.height)
+
+    val l = QuickPanelSizing.of(1512, 982, preview = false)
+    assertEquals(720, l.width)
+    assertEquals(600, l.height)
+
+    val p = QuickPanelSizing.of(1512, 982, preview = true)
+    assertEquals(980, p.width)
+    assertEquals(600, p.height)
+    assertEquals(l.height, p.height, "toggling split preview on/off must have ZERO vertical jump")
+    assertEquals(p, QuickPanelSizing.boundingCanvas(1512, 982))
+    assertEquals(243, QuickPanelSizing.compactTopOffset(600, 70))
   }
 
-  @Test fun aSmallLaptopGetsASmallerPanelThatStillFits() {
+  @Test fun aSmallLaptopGetsCalmZeroJumpSizingThatStillFits() {
     val s = QuickPanelSizing.of(1280, 800, preview = false)
-    assertEquals(760, s.width)
-    assertEquals(560, s.height)
+    assertEquals(720, s.width)
+    assertEquals(600, s.height)
     val p = QuickPanelSizing.of(1280, 800, preview = true)
-    assertTrue(p.width <= 1280 * 0.86 + 1 && p.height <= 800 * 0.84 + 1, "the preview panel keeps a margin on a 1280 x 800 screen: $p")
+    assertEquals(980, p.width)
+    assertEquals(600, p.height)
+    assertTrue(p.width <= 1280 * 0.88 + 1 && p.height <= 800 * 0.80 + 1, "the split panel keeps a margin on a 1280 x 800 screen: $p")
   }
 
-  @Test fun theListPanelIsNeverWiderThanNinetyPercentOfASmallScreen() {
+  @Test fun narrowScreensStayListOnlyWithoutOverflowing() {
+    assertTrue(QuickPanelSizing.of(720, 600, preview = true).width <= 680)
     assertTrue(QuickPanelSizing.of(800, 600, false).width <= 720)
     assertTrue(QuickPanelSizing.of(300, 300, false).width >= QuickPanelSizing.MIN_WIDTH)
   }
 
-  @Test fun thePreviewIsWiderAndTallerThanTheList() {
+  @Test fun theSplitPanelIsWiderThanListAtTheExactSameHeight() {
     val l = QuickPanelSizing.of(1512, 982, false)
     val p = QuickPanelSizing.of(1512, 982, true)
-    assertTrue(p.width > l.width && p.height > l.height - 1)
-    assertEquals(1040, p.width)
-    assertEquals(700, p.height)
+    assertTrue(p.width > l.width)
+    assertEquals(l.height, p.height)
+    assertEquals(980, p.width)
+    assertEquals(600, p.height)
   }
 
-  @Test fun itIsCentredAndSitsInTheUpperThird() {
-    assertEquals(376, QuickPanelSizing.left(0, 1512, 760))
-    assertEquals(1920 + 580, QuickPanelSizing.left(1920, 1920, 760))   // a second screen to the right
-    assertEquals(157, QuickPanelSizing.top(0, 982, 620))
+  @Test fun itIsCentredAndSitsNearOpticalCenter() {
+    assertEquals(266, QuickPanelSizing.left(0, 1512, 980))
+    assertEquals(1920 + 470, QuickPanelSizing.left(1920, 1920, 980))   // a second screen to the right
+    assertEquals(401, QuickPanelSizing.top(0, 982, 70))                // compact summon pill near optical center
+    assertEquals(168, QuickPanelSizing.top(0, 982, 600))               // split panel centered vertically
   }
 
   @Test fun itMovesUpRatherThanRunOffTheBottom() {
     val top = QuickPanelSizing.top(0, 800, 672)
     assertTrue(top + 672 <= 800, "the card ends on screen: top=$top")
     assertTrue(top >= 0)
+  }
+
+  @Test fun initialOverlayBoundsAreCenteredNeverAtZeroZero() {
+    val screen = java.awt.Rectangle(0, 0, 1512, 982)
+    val canvas = QuickPanelSizing.boundingCanvas(screen.width, screen.height)
+    val bounds = trawl.desktop.ui.quick.initialOverlayBounds(screen, canvas, insetPx = 28)
+    assertTrue(bounds.x > 0, "Initial ComposeWindow X must be horizontally centered, never 0: $bounds")
+    assertTrue(bounds.y > 0, "Initial ComposeWindow Y must be vertically centered, never 0: $bounds")
+    assertEquals(980 + 56, bounds.width)
+    assertEquals(600 + 56, bounds.height)
+    assertEquals(168 - 28, bounds.y)
+
+    // Secondary display to the right is centered on THAT screen, never at (0, 0)
+    val second = java.awt.Rectangle(1512, 0, 1920, 1080)
+    val b2 = trawl.desktop.ui.quick.initialOverlayBounds(second, QuickPanelSizing.boundingCanvas(second.width, second.height), insetPx = 28)
+    assertTrue(b2.x > 1512 && b2.y > 0, "Secondary monitor overlay must center on second display: $b2")
+  }
+
+  @OptIn(ExperimentalTestApi::class)
+  @Test fun everySummonFocusNonceStartsStrictlyAtCompactCenterEvenAfterExpandedSessionAndExpandsSmoothlyOnType() {
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    val files = listOf(fakeFile(1, "invoice-march.pdf", FileKind.PDF))
+    val api = PreviewSearch(files)
+    val state = QuickPanelState(api, scope, onClose = {}, debounceMs = 0L)
+    val nonce = androidx.compose.runtime.mutableIntStateOf(1)
+    val expectedTop = QuickPanelSizing.compactTopOffset(600, QuickPanelSizing.COMPACT_HEIGHT).toFloat()
+    try {
+      trawl.desktop.runDesktopComposeUiTest(width = 980, height = 600) {
+        mainClock.autoAdvance = false
+        setContent {
+          trawl.desktop.ui.SunlightTheme(trawl.desktop.ThemeChoice.DARK) {
+            trawl.desktop.ui.quick.QuickPanel(
+              state = state,
+              os = Os.MAC,
+              shortcut = "⌘Space",
+              focusNonce = nonce.intValue,
+              inset = 0.dp,
+              animatedCanvas = true,
+              reduceMotion = false,
+            )
+          }
+        }
+        // Frame 0 of Summon #1: MUST already sit dead at optical-center compactTopOffset (NEVER 0.dp!)
+        mainClock.advanceTimeByFrame()
+        val f0Summon1 = onNodeWithTag("quick_panel_card").getUnclippedBoundsInRoot()
+        assertEquals(expectedTop, f0Summon1.top.value, 1.5f, "Frame 0 of summon #1 must start at compactTopOffset ($expectedTop), got ${f0Summon1.top}")
+        assertEquals(QuickPanelSizing.COMPACT_HEIGHT.toFloat(), (f0Summon1.bottom - f0Summon1.top).value, 1.5f)
+
+        // Start typing -> triggers smooth 180 ms expansion (NOT instant snap at 60 ms, reaches 0.dp / 600.dp after 220 ms)
+        state.setQuery("invoice")
+        mainClock.advanceTimeBy(60L)
+        val midExpand = onNodeWithTag("quick_panel_card").getUnclippedBoundsInRoot()
+        assertTrue(midExpand.top.value in 1f..(expectedTop - 1f), "Typing must smoothly animate upward from $expectedTop -> 0 (mid=${midExpand.top})")
+        assertTrue((midExpand.bottom - midExpand.top).value in 80f..590f, "Typing must smoothly grow height (mid=${midExpand.bottom - midExpand.top})")
+
+        mainClock.advanceTimeBy(220L)
+        val expandedBounds = onNodeWithTag("quick_panel_card").getUnclippedBoundsInRoot()
+        assertEquals(0f, expandedBounds.top.value, 1.5f, "Expanded list must reach top = 0.dp")
+        assertEquals(600f, (expandedBounds.bottom - expandedBounds.top).value, 1.5f)
+
+        // Simulate hide + re-summon (reset + focusNonce++): Frame 0 of Summon #2 MUST immediately start at compactTopOffset (ZERO 0.dp flash!)
+        state.reset()
+        nonce.intValue = 2
+        mainClock.advanceTimeByFrame()
+        val f0Summon2 = onNodeWithTag("quick_panel_card").getUnclippedBoundsInRoot()
+        assertEquals(expectedTop, f0Summon2.top.value, 1.5f, "Frame 0 of summon #2 after expanded session must start at compactTopOffset ($expectedTop), NEVER 0.dp!")
+        assertEquals(QuickPanelSizing.COMPACT_HEIGHT.toFloat(), (f0Summon2.bottom - f0Summon2.top).value, 1.5f)
+
+        // Summon #3 after another hide/re-open also starts strictly at compactTopOffset
+        state.setQuery("invoice")
+        mainClock.advanceTimeBy(250L)
+        state.reset()
+        nonce.intValue = 3
+        mainClock.advanceTimeByFrame()
+        val f0Summon3 = onNodeWithTag("quick_panel_card").getUnclippedBoundsInRoot()
+        assertEquals(expectedTop, f0Summon3.top.value, 1.5f, "Frame 0 of summon #3 must start strictly at compactTopOffset ($expectedTop)")
+      }
+    } finally {
+      scope.cancel()
+    }
   }
 }
 
@@ -218,23 +318,33 @@ class PanelRaiserTest {
 }
 
 class QuickKeyV2Test {
-  @Test fun spaceOnAnEmptyQueryOrSelectedRowTogglesThePreviewAndOtherwiseTypes() {
-    assertEquals(QuickKey.TOGGLE_PREVIEW, quickKeyFor(Key.Spacebar, true, false, false, Os.LINUX, queryBlank = true))
-    assertEquals(QuickKey.TOGGLE_PREVIEW, quickKeyFor(Key.Spacebar, true, false, false, Os.MAC, queryBlank = false, rowSelected = true))
-    assertEquals(QuickKey.TOGGLE_PREVIEW, quickKeyFor(Key.Spacebar, true, false, false, Os.MAC, queryBlank = false, previewOpen = true, rowSelected = false))
-    assertNull(quickKeyFor(Key.Spacebar, true, false, false, Os.LINUX, queryBlank = false, rowSelected = false), "a space inside a query is a space")
+  @Test fun spaceTogglesOptionalSidePreviewWhenSelectedOrBlankAndOtherwiseTypes() {
+    assertEquals(QuickKey.TOGGLE_PREVIEW, quickKeyFor(Key.Spacebar, true, false, false, Os.LINUX, queryBlank = true, previewOpen = false))
+    assertEquals(QuickKey.TOGGLE_PREVIEW, quickKeyFor(Key.Spacebar, true, false, false, Os.MAC, queryBlank = false, previewOpen = true, rowSelected = true))
+    assertEquals(QuickKey.TOGGLE_PREVIEW, quickKeyFor(Key.Spacebar, true, false, false, Os.MAC, queryBlank = false, previewOpen = false, rowSelected = true))
+    assertNull(
+      quickKeyFor(Key.Spacebar, true, false, false, Os.MAC, queryBlank = false, previewOpen = true, rowSelected = false),
+      "typing spaces in a multi-word query while side preview is open must never hijack Spacebar",
+    )
+    assertNull(quickKeyFor(Key.Spacebar, true, false, false, Os.LINUX, queryBlank = false, rowSelected = false, previewOpen = false), "a space inside a typed query is a space")
     assertNull(quickKeyFor(Key.Spacebar, false, false, false, Os.LINUX, queryBlank = true), "key up does nothing")
   }
 
-  @Test fun modifierCCopiesSelectedOrRecentRowWithoutBreakingSearchTextCopy() {
+  @Test fun modifierCAndShiftCAndShiftTCopyFilePathAndText() {
     assertEquals(QuickKey.COPY, quickKeyFor(Key.C, true, ctrl = false, meta = true, os = Os.MAC, queryBlank = true))
     assertEquals(QuickKey.COPY, quickKeyFor(Key.C, true, ctrl = false, meta = true, os = Os.MAC, queryBlank = false, rowSelected = true))
-    assertEquals(QuickKey.COPY, quickKeyFor(Key.C, true, ctrl = true, meta = false, os = Os.LINUX, queryBlank = false, previewOpen = true))
-    assertNull(quickKeyFor(Key.C, true, ctrl = false, meta = true, os = Os.MAC, queryBlank = false, rowSelected = false, previewOpen = false))
+    assertEquals(QuickKey.COPY_PATH, quickKeyFor(Key.C, true, ctrl = false, meta = true, shift = true, os = Os.MAC, queryBlank = false))
+    assertEquals(QuickKey.COPY_PATH, quickKeyFor(Key.C, true, ctrl = true, meta = false, shift = true, os = Os.WINDOWS, queryBlank = false))
+    assertEquals(QuickKey.COPY_TEXT, quickKeyFor(Key.T, true, ctrl = false, meta = true, shift = true, os = Os.MAC, queryBlank = false))
+    assertEquals(QuickKey.COPY_TEXT, quickKeyFor(Key.T, true, ctrl = true, meta = false, shift = true, os = Os.LINUX, queryBlank = false))
+    assertNull(quickKeyFor(Key.C, true, ctrl = false, meta = true, os = Os.MAC, queryBlank = false, rowSelected = false, previewOpen = true))
     assertNull(quickKeyFor(Key.C, true, ctrl = false, meta = false, os = Os.MAC, queryBlank = true))
   }
 
-  @Test fun modifierYTogglesThePreviewAnywhereAndWithShiftAsksForTheFullPreview() {
+  @Test fun tabAndModifierPAndModifierYTogglePreviewAndShiftYOpensQuickLook() {
+    assertEquals(QuickKey.TOGGLE_PREVIEW, quickKeyFor(Key.Tab, true, ctrl = false, meta = false, os = Os.MAC))
+    assertEquals(QuickKey.TOGGLE_PREVIEW, quickKeyFor(Key.P, true, ctrl = false, meta = true, os = Os.MAC))
+    assertEquals(QuickKey.TOGGLE_PREVIEW, quickKeyFor(Key.P, true, ctrl = true, meta = false, os = Os.WINDOWS))
     assertEquals(QuickKey.TOGGLE_PREVIEW, quickKeyFor(Key.Y, true, ctrl = true, meta = false, os = Os.LINUX))
     assertEquals(QuickKey.TOGGLE_PREVIEW, quickKeyFor(Key.Y, true, ctrl = false, meta = true, os = Os.MAC))
     assertEquals(QuickKey.FULL_PREVIEW, quickKeyFor(Key.Y, true, ctrl = false, meta = true, os = Os.MAC, shift = true))
@@ -243,10 +353,13 @@ class QuickKeyV2Test {
     assertNull(quickKeyFor(Key.Y, true, ctrl = true, meta = false, os = Os.MAC), "Ctrl+Y is not the Mac's key")
   }
 
-  @Test fun theOldKeysStillMeanWhatTheyDid() {
+  @Test fun enterOpensDirectModifierEnterOpensFullSearchAndModifierRReveals() {
     assertEquals(QuickKey.OPEN, quickKeyFor(Key.Enter, true, false, false, Os.LINUX))
-    assertEquals(QuickKey.SHOW_IN_FOLDER, quickKeyFor(Key.Enter, true, true, false, Os.LINUX))
-    assertEquals(QuickKey.SHOW_IN_FOLDER, quickKeyFor(Key.Enter, true, false, true, Os.MAC))
+    assertEquals(QuickKey.OPEN_FULL_SEARCH, quickKeyFor(Key.Enter, true, true, false, Os.LINUX))
+    assertEquals(QuickKey.OPEN_FULL_SEARCH, quickKeyFor(Key.Enter, true, false, true, Os.MAC))
+    assertEquals(QuickKey.SHOW_IN_FOLDER, quickKeyFor(Key.R, true, true, false, Os.WINDOWS))
+    assertEquals(QuickKey.SHOW_IN_FOLDER, quickKeyFor(Key.R, true, false, true, Os.MAC))
+    assertNull(quickKeyFor(Key.R, true, false, false, Os.MAC), "a plain r is typed")
     assertEquals(QuickKey.CLOSE, quickKeyFor(Key.Escape, true, false, false, Os.LINUX))
   }
 }
@@ -254,12 +367,18 @@ class QuickKeyV2Test {
 /** A search whose preview and system preview are fakes, so the panel's preview rules are tested without a screen. */
 private class PreviewSearch(private val files: List<IndexedFile>, val full: FakeFull = FakeFull(true)) : QuickSearchApi {
   val lock = MutableStateFlow(false)
+  val opened = mutableListOf<IndexedFile>()
+  val shown = mutableListOf<IndexedFile>()
   val copied = mutableListOf<IndexedFile>()
+  val copiedTexts = mutableListOf<String>()
   override val locked: StateFlow<Boolean> get() = lock
-  override fun search(query: String): Flow<List<QuickHit>> = flow { emit(files.map { QuickHit(it, null) }) }
-  override fun open(file: IndexedFile) {}
-  override fun showInFolder(file: IndexedFile) {}
+  override fun search(query: String): Flow<List<QuickHit>> = flow {
+    emit(files.map { QuickHit(it, if (it.kind == FileKind.PDF) "Matched «invoice» total 420" else null) })
+  }
+  override fun open(file: IndexedFile) { opened += file }
+  override fun showInFolder(file: IndexedFile) { shown += file }
   override fun copy(file: IndexedFile) { copied += file }
+  override fun copyText(text: String): Boolean { copiedTexts += text; return true }
   override val preview: QuickPreviewApi = object : QuickPreviewApi {
     override suspend fun picture(file: IndexedFile, side: Int, blurred: Boolean): ImageBitmap? = null
     override suspend fun frame(file: IndexedFile, momentMs: Long, side: Int): ImageBitmap? = null
@@ -294,35 +413,261 @@ class QuickPanelPreviewTest {
     val api = PreviewSearch(files)
     val closed = intArrayOf(0)
     val st = QuickPanelState(api, scope, onClose = { closed[0]++ }, debounceMs = 10)
-    try { eventually("recent") { st.hits.value.size == 3 }; block(st, api, closed) } finally { scope.cancel() }
+    try {
+      eventually("recent") { st.hits.value.size == 3 }
+      st.expand()
+      block(st, api, closed)
+    } finally { scope.cancel() }
   }
 
-  @Test fun thePreviewOpensAndClosesAndFollowsTheSelection() = rig { st, _, _ ->
-    assertFalse(st.previewing.value)
+  @Test fun compactSummonActivatesEvenWithRecentFilesAndExpandsOnDownOrTyping() = runBlocking {
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    val api = PreviewSearch(files)
+    val st = QuickPanelState(api, scope, onClose = {}, debounceMs = 10)
+    try {
+      eventually("recent loaded") { st.hits.value.size == 3 && st.answered.value == "" }
+      // Even with 3 recent files loaded, State 1 compact summon pill MUST stay active until Down / typing / filter chip!
+      assertTrue(st.isCompactNow, "State 1 compact summon pill must activate even when recent files exist")
+      assertFalse(st.expanded.value)
+
+      // First Down expands cleanly into Recent with row 0 selected (never skips past row 0)
+      st.onKey(QuickKey.DOWN)
+      assertFalse(st.isCompactNow)
+      assertTrue(st.expanded.value)
+      assertEquals(0, st.selected.value)
+
+      // Next Down advances to row 1
+      st.onKey(QuickKey.DOWN)
+      assertEquals(1, st.selected.value)
+
+      // Re-summon (reset) returns to State 1 compact pill even after recent reloads
+      st.reset()
+      eventually("recent reloaded") { st.hits.value.size == 3 && st.answered.value == "" }
+      assertTrue(st.isCompactNow, "reset() must return to State 1 compact summon pill")
+
+      // Clicking a filter chip or typing expands immediately
+      st.toggleInlineFilter("ext:pdf")
+      assertFalse(st.isCompactNow)
+      assertTrue(st.expanded.value)
+    } finally {
+      scope.cancel()
+    }
+  }
+
+  @Test fun compactModeBlocksInvisibleRowActionsAndEnterExpandsInsteadOfBlindOpening() = runBlocking {
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    val api = PreviewSearch(files)
+    var closed = 0
+    val st = QuickPanelState(api, scope, onClose = { closed++ }, debounceMs = 10)
+    try {
+      eventually("recent loaded behind compact pill") { st.hits.value.size == 3 && st.answered.value == "" }
+      assertTrue(st.isCompactNow)
+      assertFalse(st.previewing.value, "preview pane defaults OFF on summon")
+
+      // None of SHOW_IN_FOLDER, COPY, COPY_PATH, COPY_TEXT, FULL_PREVIEW, or TOGGLE_PREVIEW may fire on invisible rows!
+      st.onKey(QuickKey.SHOW_IN_FOLDER)
+      st.onKey(QuickKey.COPY)
+      assertFalse(st.copyPath())
+      assertFalse(st.copyText())
+      assertFalse(st.fullPreview())
+      st.onKey(QuickKey.TOGGLE_PREVIEW)
+      assertTrue(api.opened.isEmpty(), "compact mode must never open invisible rows")
+      assertTrue(api.shown.isEmpty(), "compact mode must never reveal invisible rows")
+      assertTrue(api.copied.isEmpty(), "compact mode must never copy invisible rows")
+      assertTrue(api.copiedTexts.isEmpty(), "compact mode must never copy invisible path or text")
+      assertTrue(api.full.opened.isEmpty(), "compact mode must never Quick Look invisible rows")
+      assertFalse(st.previewing.value, "TOGGLE_PREVIEW in compact mode must not open preview on unseen rows")
+      assertEquals(0, closed)
+
+      // First Enter in compact mode safely expands into Recent with row 0 highlighted instead of blindly opening!
+      st.onKey(QuickKey.OPEN)
+      assertFalse(st.isCompactNow)
+      assertTrue(st.expanded.value)
+      assertEquals(0, st.selected.value)
+      assertTrue(api.opened.isEmpty(), "first Enter from compact pill must expand into Recent, not blindly open unseen row 0")
+      assertEquals(0, closed)
+
+      // Second Enter (now that row 0 IS visibly rendered!) opens row 0 cleanly
+      st.onKey(QuickKey.OPEN)
+      assertEquals(listOf("invoice-march.pdf"), api.opened.map { it.name })
+      assertEquals(1, closed)
+    } finally {
+      scope.cancel()
+    }
+  }
+
+  @Test fun stage1ToStage2RefiningStateFlipsTrueThenFalseCleanly() = runBlocking {
+    val gate = kotlinx.coroutines.CompletableDeferred<Unit>()
+    val api = object : QuickSearchApi {
+      override fun search(query: String): Flow<List<QuickHit>> = flow {
+        if (query.isBlank()) { emit(emptyList()); return@flow }
+        emit(listOf(QuickHit(files[0], null)))
+        gate.await()
+        emit(listOf(QuickHit(files[2], null), QuickHit(files[0], null)))
+      }
+      override fun open(file: IndexedFile) {}
+      override fun showInFolder(file: IndexedFile) {}
+    }
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    val st = QuickPanelState(api, scope, onClose = {}, debounceMs = 10)
+    try {
+      assertFalse(st.refining.value)
+      st.setQuery("beach")
+      eventually("stage 1 arrived with refining=true") { st.answered.value == "beach" && st.hits.value.size == 1 && st.refining.value }
+      assertTrue(st.refining.value, "refining must be true between Stage 1 words and Stage 2 meaning")
+      gate.complete(Unit)
+      eventually("stage 2 finished with refining=false") { st.hits.value.size == 2 && !st.refining.value }
+      assertFalse(st.refining.value, "refining must flip false once Stage 2 finishes")
+    } finally {
+      scope.cancel()
+    }
+  }
+
+  @Test fun togglingPreviewQuickLookOrRepeatingSameQueryNeverReRunsSearch() = runBlocking {
+    val searchCalls = java.util.concurrent.atomic.AtomicInteger(0)
+    val full = FakeFull(true)
+    val api = object : QuickSearchApi {
+      override fun search(query: String): Flow<List<QuickHit>> = flow {
+        if (query.isNotBlank()) searchCalls.incrementAndGet()
+        emit(files.map { QuickHit(it, null) })
+      }
+      override fun open(file: IndexedFile) {}
+      override fun showInFolder(file: IndexedFile) {}
+      override val preview: QuickPreviewApi = object : QuickPreviewApi by QuickPreviewApi.None {
+        override val full: FullPreview get() = full
+      }
+    }
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    val st = QuickPanelState(api, scope, onClose = {}, debounceMs = 10)
+    try {
+      st.setQuery("invoice")
+      eventually("invoice answered") { st.answered.value == "invoice" && st.hits.value.size == 3 }
+      assertEquals(1, searchCalls.get())
+
+      // Select row 1, toggle preview ON/OFF, trigger Quick Look, and re-set identical query string -> ZERO extra search calls!
+      st.onKey(QuickKey.DOWN)
+      assertEquals(1, st.selected.value)
+      st.onKey(QuickKey.TOGGLE_PREVIEW)
+      assertTrue(st.previewing.value)
+      assertTrue(st.fullPreview())
+      st.onKey(QuickKey.TOGGLE_PREVIEW)
+      assertFalse(st.previewing.value)
+      st.setQuery("invoice")
+      Thread.sleep(60)
+      assertEquals(1, searchCalls.get(), "toggling preview, Quick Look, or repeating the same query must never re-run Stage 1 -> Stage 2")
+      assertEquals(1, st.selected.value, "repeating identical query string must preserve current row selection")
+      assertTrue(st.userSelectedRow.value)
+    } finally {
+      scope.cancel()
+    }
+  }
+
+  @Test fun openFullSearchOnAlreadyLoadedQueryPreservesResultsAndBackgroundRefreshSkipsSelectedOrScrolledSearch() {
+    val dataDir = Files.createTempDirectory("trawl-same-query").toFile()
+    val docsDir = Files.createTempDirectory("trawl-same-query-docs").toFile()
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    val doc = File(docsDir, "water-pump-quote.txt").apply { writeText("borehole water pump repair quote") }
+    val c = trawl.desktop.AppController(
+      dataDir,
+      trawl.desktop.Platform.UserFolders(docsDir, docsDir, docsDir),
+      logSink = {},
+      scope = scope,
+    )
+    val shell = Shell(c, dataDir, CoroutineScope(SupervisorJob() + Dispatchers.Default), trayAvailable = true, nativeHotkey = null)
+    try {
+      c.skipFirstRun()
+      c.closeQuickTour(dontShowAgain = true)
+      c.addFolder(docsDir)
+      eventually("indexed doc") { c.index.value.total >= 1 }
+      c.setQuery("water pump")
+      eventually("main results loaded") { c.results.value.query == "water pump" && c.results.value.rows.isNotEmpty() }
+      val beforeResults = c.results.value
+
+      // Re-invoking Shell.openFullSearch with the exact already-open query must be a no-op on results (zero reset / zero Stage 1 -> 2 flash!)
+      shell.openFullSearch("  water pump  ")
+      Thread.sleep(150)
+      assertTrue(c.results.value === beforeResults, "openFullSearch on an already-open query must keep exact existing ResultsUi intact")
+
+      // Verify background generation refresh guard skips when user selected/previewed or scrolled an open search
+      val activeSearch = beforeResults.copy(browse = false)
+      assertTrue(
+        trawl.desktop.AppController.shouldSkipBackgroundQueryRefresh(again = true, current = activeSearch, selectedId = doc.name.hashCode().toLong(), scrollIndex = 0, scrollOffset = 0),
+        "must skip background refresh when a result is selected/previewed",
+      )
+      assertTrue(
+        trawl.desktop.AppController.shouldSkipBackgroundQueryRefresh(again = true, current = activeSearch, selectedId = null, scrollIndex = 2, scrollOffset = 0),
+        "must skip background refresh when scrolled down",
+      )
+      assertFalse(
+        trawl.desktop.AppController.shouldSkipBackgroundQueryRefresh(again = true, current = activeSearch, selectedId = null, scrollIndex = 0, scrollOffset = 0),
+        "may refresh calmly when at top with nothing selected",
+      )
+      assertFalse(
+        trawl.desktop.AppController.shouldSkipBackgroundQueryRefresh(again = false, current = activeSearch, selectedId = 1L, scrollIndex = 5, scrollOffset = 10),
+        "explicit new query/filter/sort must never be skipped",
+      )
+    } finally {
+      runCatching { shell.close() }
+      runCatching { c.close() }
+      scope.cancel()
+      dataDir.deleteRecursively()
+      docsDir.deleteRecursively()
+    }
+  }
+
+  @Test fun thePreviewDefaultsOffTogglesOnAndOffAndFollowsSelection() = rig { st, _, _ ->
+    assertFalse(st.previewing.value, "Optional side preview defaults OFF so the 720 dp list breathes")
     st.onKey(QuickKey.TOGGLE_PREVIEW)
     assertTrue(st.previewing.value)
     st.onKey(QuickKey.DOWN)
-    assertTrue(st.previewing.value, "stepping to the next file keeps the preview open")
+    assertTrue(st.previewing.value, "stepping to the next file keeps the side preview open")
     assertEquals("secret-selfie.jpg", st.current?.file?.name)
     st.onKey(QuickKey.TOGGLE_PREVIEW)
     assertFalse(st.previewing.value)
   }
 
-  @Test fun copyCopiesSelectedFileWithoutClosingPanel() = rig { st, api, closed ->
+  @Test fun copyCopiesSelectedFilePathAndTextWhileBlockingHiddenFiles() = rig { st, api, closed ->
+    val hides = { f: IndexedFile -> f.name == "secret-selfie.jpg" }
+    // Row 0 is invoice-march.pdf (not hidden, has snippet)
+    assertTrue(st.copyPath(hides))
+    assertTrue(st.copyText(hides = hides))
+    assertEquals(listOf("/tmp/invoice-march.pdf", "Matched invoice total 420"), api.copiedTexts)
+
+    // Row 1 is secret-selfie.jpg (hidden): copyPath, copyText, and copy MUST all refuse!
     st.onKey(QuickKey.DOWN)
-    st.onKey(QuickKey.COPY)
-    assertEquals(listOf("secret-selfie.jpg"), api.copied.map { it.name })
+    assertFalse(st.copyPath(hides), "hidden file path must never be copied")
+    assertFalse(st.copyText(explicitText = "secret", hides = hides), "hidden file text must never be copied")
+    st.copy(hides)
+    assertTrue(api.copied.isEmpty(), "hidden file must never be copied")
+
+    // Row 2 is holiday.jpg (not hidden): copy works without closing panel
+    st.onKey(QuickKey.DOWN)
+    st.copy(hides)
+    assertEquals(listOf("holiday.jpg"), api.copied.map { it.name })
     assertEquals(0, closed[0], "copying leaves the panel open")
     assertTrue(st.copiedTick.value >= 1)
   }
 
-  @Test fun escClosesThePreviewBeforeThePanel() = rig { st, _, closed ->
-    st.onKey(QuickKey.TOGGLE_PREVIEW)
-    st.onKey(QuickKey.CLOSE)
+  @Test fun inlineFilterTokenHelperTogglesCleanlyWhilePreservingSearchTerms() {
+    assertEquals("invoice ext:pdf", QuickPanelState.applyInlineFilterToken("invoice", "ext:pdf"))
+    assertEquals("invoice", QuickPanelState.applyInlineFilterToken("invoice ext:pdf", "ext:pdf"))
+    assertEquals("invoice type:photo", QuickPanelState.applyInlineFilterToken("invoice ext:pdf", "type:photo"))
+    assertEquals("invoice type:photo last 7 days", QuickPanelState.applyInlineFilterToken("invoice type:photo", "last 7 days"))
+    assertEquals("invoice", QuickPanelState.applyInlineFilterToken("invoice type:photo last 7 days", "all"))
+    assertTrue(QuickPanelState.hasInlineFilterToken("invoice ext:pdf", "ext:pdf"))
+    assertTrue(QuickPanelState.hasInlineFilterToken("invoice last 7 days", "last 7 days"))
+    assertFalse(QuickPanelState.hasInlineFilterToken("invoice ext:pdf", "all"))
+  }
+
+  @Test fun escClosesSidePreviewFirstThenDismissesPanel() = rig { st, _, closed ->
     assertFalse(st.previewing.value)
-    assertEquals(0, closed[0], "the first Esc only closed the preview")
+    st.onKey(QuickKey.TOGGLE_PREVIEW)
+    assertTrue(st.previewing.value)
     st.onKey(QuickKey.CLOSE)
-    assertEquals(1, closed[0])
+    assertFalse(st.previewing.value, "1st Esc closes ONLY the side preview pane")
+    assertEquals(0, closed[0])
+    st.onKey(QuickKey.CLOSE)
+    assertEquals(1, closed[0], "2nd Esc dismisses Quick Search")
   }
 
   @Test fun escClosesTheSystemPreviewBeforeEverythingElse() = rig { st, api, closed ->
@@ -332,9 +677,14 @@ class QuickPanelPreviewTest {
     assertEquals(1, api.full.closes)
     assertTrue(st.previewing.value, "the in-panel preview was not touched by that Esc")
     assertEquals(0, closed[0])
+    st.onKey(QuickKey.CLOSE)
+    assertFalse(st.previewing.value)
+    assertEquals(0, closed[0])
+    st.onKey(QuickKey.CLOSE)
+    assertEquals(1, closed[0])
   }
 
-  @Test fun enterOpensAndClosesTheWholePanelNotJustThePreview() = rig { st, _, closed ->
+  @Test fun enterOpensAndClosesTheWholePanel() = rig { st, _, closed ->
     st.onKey(QuickKey.TOGGLE_PREVIEW)
     st.onKey(QuickKey.OPEN)
     assertEquals(1, closed[0])
@@ -343,6 +693,7 @@ class QuickPanelPreviewTest {
 
   @Test fun lockingClosesThePreviewAndTheSystemPreview() = rig { st, api, _ ->
     st.onKey(QuickKey.TOGGLE_PREVIEW)
+    assertTrue(st.previewing.value)
     st.fullPreview()
     api.lock.value = true
     eventually("preview closed by the lock") { !st.previewing.value }
@@ -370,17 +721,22 @@ class QuickPanelPreviewTest {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val api = PreviewSearch(files, FakeFull(false))
     val st = QuickPanelState(api, scope, onClose = {}, debounceMs = 10)
-    try { eventually("recent") { st.hits.value.size == 3 }; assertFalse(st.fullPreview()); assertTrue(api.full.opened.isEmpty()) } finally { scope.cancel() }
+    try { eventually("recent") { st.hits.value.size == 3 }; st.expand(); assertFalse(st.fullPreview()); assertTrue(api.full.opened.isEmpty()) } finally { scope.cancel() }
   }
 
-  @Test fun hidingThePanelDismissesBothPreviews() = rig { st, api, _ ->
-    st.onKey(QuickKey.TOGGLE_PREVIEW); st.fullPreview()
+  @Test fun hidingThePanelDismissesBothPreviewsAndResetReturnsToCompactWithPreviewOff() = rig { st, api, _ ->
+    st.onKey(QuickKey.TOGGLE_PREVIEW)
+    assertTrue(st.previewing.value)
+    st.fullPreview()
     st.dismissPreviews()
-    assertFalse(st.previewing.value)
+    st.reset()
+    assertFalse(st.previewing.value, "re-opening after hide must start with preview OFF")
+    assertTrue(st.isCompactNow, "re-opening after hide must start centered in State 1 compact mode")
+    assertFalse(st.refining.value)
     assertTrue(api.full.closes >= 1)
   }
 
-  @Test fun persistentSpacePreviewStaysOpenAcrossArrowsAndNeverDropsSelectionOnUpAtRowZero() = runBlocking {
+  @Test fun persistentSplitPreviewStaysOpenAcrossArrowsAndUpClampsAtRowZero() = runBlocking {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val api = PreviewSearch(files)
     val st = QuickPanelState(api, scope, onClose = {}, debounceMs = 10, onOpenFullSearch = {})
@@ -388,16 +744,16 @@ class QuickPanelPreviewTest {
       eventually("recent") { st.hits.value.size == 3 }
       st.setQuery("i")
       eventually("answered") { st.answered.value == "i" }
+      assertFalse(st.previewing.value, "preview defaults OFF until toggled")
       st.onKey(QuickKey.DOWN)
       assertTrue(st.userSelectedRow.value)
       assertEquals(0, st.selected.value)
 
-      // Open Space preview, arrow across files, and press UP at row 0: preview and row selection must stay active!
+      // Toggle preview ON, press UP at row 0 -> preview & selection stay active!
       st.onKey(QuickKey.TOGGLE_PREVIEW)
       assertTrue(st.previewing.value)
       st.onKey(QuickKey.UP)
       assertTrue(st.previewing.value, "UP at row 0 must keep preview open")
-      assertTrue(st.userSelectedRow.value, "UP at row 0 while previewing must not unselect row 0")
       assertEquals(0, st.selected.value)
 
       st.onKey(QuickKey.DOWN)
@@ -410,7 +766,7 @@ class QuickPanelPreviewTest {
       assertEquals(0, st.selected.value)
       assertTrue(st.previewing.value)
 
-      // Space toggles preview off cleanly.
+      // Space / Tab / Cmd+Y toggles preview off cleanly.
       st.onKey(QuickKey.TOGGLE_PREVIEW)
       assertFalse(st.previewing.value)
     } finally {
@@ -666,6 +1022,7 @@ class PreviewPlayerTest {
       val waitHits = System.currentTimeMillis() + 2_000
       while (state.hits.value.size < 2 && System.currentTimeMillis() < waitHits) Thread.sleep(10)
       assertEquals(2, state.hits.value.size)
+      state.expand()
 
       fun startPlaying() {
         gate = java.util.concurrent.CountDownLatch(1)
@@ -681,6 +1038,7 @@ class PreviewPlayerTest {
       }
 
       // 1. Space opens preview -> Play -> 1st Esc stops audio & closes preview -> 2nd Esc dismisses Quick Panel!
+      assertFalse(state.previewing.value)
       state.onKey(QuickKey.TOGGLE_PREVIEW)
       assertTrue(state.previewing.value)
       startPlaying()
@@ -691,15 +1049,18 @@ class PreviewPlayerTest {
       state.onKey(QuickKey.CLOSE)
       assertEquals(1, closedCalls, "Second Esc MUST dismiss Quick Panel immediately")
 
-      // 2. Space toggles preview off -> stops audio
+      // 2. Toggle preview off -> stops audio
       state.onKey(QuickKey.TOGGLE_PREVIEW)
+      assertTrue(state.previewing.value)
       startPlaying()
       state.onKey(QuickKey.TOGGLE_PREVIEW)
       assertFalse(state.previewing.value)
-      assertStopped("Space toggling Quick Preview off")
+      assertStopped("Toggling Quick Preview off")
 
       // 3. Switching selected file via DOWN -> stops audio
+      state.expand()
       state.onKey(QuickKey.TOGGLE_PREVIEW)
+      assertTrue(state.previewing.value)
       startPlaying()
       state.onKey(QuickKey.DOWN)
       assertEquals(1, state.selected.value)

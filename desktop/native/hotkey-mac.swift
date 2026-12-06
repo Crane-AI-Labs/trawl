@@ -48,10 +48,15 @@ func register(_ code: UInt32, _ mods: UInt32) -> String {
 func unregister() { if let r = hotKeyRef { UnregisterEventHotKey(r); hotKeyRef = nil } }
 
 // The system shortcuts the person has changed or enabled (System Settings > Keyboard > Keyboard Shortcuts), as Carbon codes.
-// Defaults that were never touched are not in this file; Trawl's own table covers the documented ones.
+// Flushes CFPreferences so cross-process System Settings toggles take effect immediately on retry, and emits untouched
+// default-enabled Spotlight keys (64: Command+Space, 65: Command+Option+Space) whenever absent from AppleSymbolicHotKeys.
 func systemHotkeys() -> [String] {
-    guard let all = UserDefaults(suiteName: "com.apple.symbolichotkeys")?.dictionary(forKey: "AppleSymbolicHotKeys") else { return [] }
+    let suite = "com.apple.symbolichotkeys" as CFString
+    CFPreferencesAppSynchronize(suite)
+    let all = (CFPreferencesCopyAppValue("AppleSymbolicHotKeys" as CFString, suite) as? [String: Any]) ?? [:]
     var out: [String] = []
+    if all["64"] == nil { out.append("sys 49 \(cmdKey)") }
+    if all["65"] == nil { out.append("sys 49 \(cmdKey | optionKey)") }
     for (_, v) in all {
         guard let d = v as? [String: Any], (d["enabled"] as? Bool) == true,
               let value = d["value"] as? [String: Any], let p = value["parameters"] as? [Any], p.count >= 3,

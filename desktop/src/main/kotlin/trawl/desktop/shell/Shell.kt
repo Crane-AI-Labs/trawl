@@ -117,6 +117,9 @@ class Shell(
   /** The shortcut now working, as the person reads it, or null. */
   fun shortcutLabel(): String? = hotkey.active?.label(os)
 
+  /** Live active shortcut key parts (falling back to the OS default), for readable keycaps in UI and Quick Tour. */
+  fun activeHotkeyParts(): List<String> = (hotkey.active ?: Hotkey.default(os)).parts(os)
+
   // ---- windows -------------------------------------------------------------------------------------------------
 
   // The index is told first, before the window paints: a computer that was put behind the person's programs while no window showed is
@@ -140,6 +143,8 @@ class Shell(
     panel.dismissPreviews()
     runCatching { controller.previewPlayer.stop() }
     _panelVisible.value = false
+    // Reset back to centered compact pill immediately while hidden so the next summon opens dead-center with zero 1-frame flash.
+    panel.reset()
     runCatching { controller.panelShown(false) }
   }
 
@@ -162,7 +167,7 @@ class Shell(
   /** Opens the full Trawl search window pre-filled with [query] and hides the quick panel. */
   fun openFullSearch(query: String) {
     if (controller.screen.value != trawl.desktop.Screen.FIRST_RUN) controller.closeSettings()
-    controller.setQuery(query.trim())
+    controller.setQueryFromHandoff(query.trim())
     showMain()
   }
 
@@ -204,8 +209,8 @@ class Shell(
   fun setKeepRunning(on: Boolean) = save(_prefs.value.copy(keepRunning = on))
 
   /** Tries [h] for real; if it works it is saved and stays registered. Blocking (a native call): run it off the UI thread. */
-  fun tryHotkey(h: Hotkey?): ShortcutCheck {
-    val r = hotkey.probe(h)
+  fun tryHotkey(h: Hotkey?, allowSystemOverride: Boolean = false): ShortcutCheck {
+    val r = hotkey.probe(h, allowSystemOverride)
     if (r is ShortcutCheck.Ok) save(_prefs.value.copy(hotkeyOn = true, hotkey = r.hotkey.spec))
     return r
   }

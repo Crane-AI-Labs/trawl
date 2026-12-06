@@ -8,6 +8,7 @@ import kotlinx.coroutines.withContext
 import trawl.desktop.AppController
 import trawl.desktop.PreviewPlayer
 import trawl.desktop.Thumbnails
+import trawl.desktop.VideoStreamPlayer
 import trawl.desktop.privacy.PrivateThumbnails
 
 /**
@@ -28,8 +29,11 @@ interface QuickPreviewApi {
   /** Plays audio or video from a moment; null where this computer cannot. */
   val player: PreviewPlayer? get() = null
 
+  /** Continuous 24-30 FPS hardware video frame stream paired with [player]; null falls back to still frames. */
+  val videoPlayer: VideoStreamPlayer? get() = null
+
   /** The file on disk, for the details line and the system preview. */
-  fun fileOf(file: IndexedFile): File = File(java.net.URI(file.uri))
+  fun fileOf(file: IndexedFile): File = runCatching { File(java.net.URI(file.uri)) }.getOrElse { File(file.uri.removePrefix("file://")) }
 
   /** The system's own full preview (macOS Quick Look), if there is one. */
   val full: FullPreview get() = NoFullPreview
@@ -46,6 +50,7 @@ class ControllerPreview(
   private val c: AppController,
   override val full: FullPreview = NoFullPreview,
   override val player: PreviewPlayer? = null,
+  override val videoPlayer: VideoStreamPlayer? = c.videoStreamPlayer,
 ) : QuickPreviewApi {
   override fun fileOf(file: IndexedFile): File = c.fileOf(file)
 

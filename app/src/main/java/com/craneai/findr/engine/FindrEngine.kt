@@ -18,10 +18,15 @@ import androidx.work.OutOfQuotaPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
+import com.craneai.findr.apps.AndroidAppCatalog
+import com.craneai.findr.apps.AppSearchEntry
+import com.craneai.findr.apps.AppSearchService
+import com.craneai.findr.apps.SemanticAppIndex
 import com.craneai.findr.core.AsrEngine
 import com.craneai.findr.core.DeliveryService
 import com.craneai.findr.core.FileKind
 import com.craneai.findr.core.FindrLog as Log
+import com.craneai.findr.core.rethrowIfCancellationOrFatal
 import com.craneai.findr.core.FindrLog.redact
 import com.craneai.findr.core.FindrSettings
 import com.craneai.findr.core.Forgotten
@@ -213,6 +218,44 @@ class FindrEngine internal constructor(
     dim = IndexStore.QUICK_DIM, initialCapacity = 256, parallelism = 1, holds = VectorIndex.QUICK_LOOK,
     backing = File(indexDir, QUICK_VECTORS_FILE), quiet = { vectorsQuiet() },
   )
+
+  /** Launchable Android app catalog (standard `<queries>` intents only, zero `QUERY_ALL_PACKAGES`). */
+  val appCatalog = AndroidAppCatalog(context)
+
+  /** Persistent on-device semantic index over launchable Android apps (FP16 `app-vectors.bin` + CSLS hubness). */
+  val semanticAppIndex = SemanticAppIndex(File(indexDir, SemanticAppIndex.CACHE_FILE_NAME), appCatalog) { Log.i(TAG, it) }
+
+  private val appSyncLock = Mutex()
+  private val appSyncStateLock = Any()
+  @Volatile private var appSyncJob: Job? = null
+  @Volatile private var appResyncPending = false
+
+  /** Unified Stage-1 lexical + Stage-2 semantic app search service shared by Quick Search and Main Search. */
+  val appSearch: AppSearchService = object : AppSearchService {
+    override val readyGeneration: StateFlow<Int> get() = semanticAppIndex.readyGeneration
+    override val semanticReady: Boolean get() = !Edition.GO && semanticAppIndex.ready
+
+    override fun searchLexicalMixed(query: String, limit: Int): List<AppSearchEntry> =
+      appCatalog.searchMixed(query, limit).map { it.app }
+
+    override suspend fun searchSemanticMixed(
+      query: String,
+      limit: Int,
+      excludePackageNames: Set<String>,
+    ): List<AppSearchEntry> {
+      if (Edition.GO || !semanticAppIndex.ready) return emptyList()
+      val q = query.trim()
+      if (q.length < SemanticAppIndex.MIN_QUERY_CHARS) return emptyList()
+      val qv = queryVectorForApps(q) ?: return emptyList()
+      return semanticAppIndex.searchSemantic(
+        queryVec = qv,
+        queryText = q,
+        limit = limit,
+        mixedMode = true,
+        excludePackageNames = excludePackageNames,
+      ).map { it.app }
+    }
+  }
 
   /** No indexing pass or crawl is running, so no saved vector is still waiting to reach the in-memory index. */
   private fun vectorsQuiet(): Boolean = !workerState.running && !workerState.scanning && !workerLock.isLocked && !crawlLock.isLocked
@@ -562,6 +605,92 @@ class FindrEngine internal constructor(
     watchPower()
     watchScreen()
     watchThermal()
+    watchPackages()
+    if (!Edition.GO) {
+      scope.launch(Dispatchers.IO) {
+        val fp = embedder.textFingerprint ?: return@launch
+        val loaded = runCatching { semanticAppIndex.loadCached(fp) }.getOrDefault(0)
+        if (loaded > 0) Log.i(TAG, "semantic apps cache warm: $loaded apps")
+      }
+      scope.launch {
+        embedder.ready.collect { ready ->
+          if (ready) scheduleSemanticAppSync()
+        }
+      }
+    }
+  }
+
+  /** Invalidates the app catalog on install/update/uninstall broadcasts and incrementally updates app embeddings when ready. */
+  private fun watchPackages() {
+    val receiver = object : BroadcastReceiver() {
+      override fun onReceive(c: Context, intent: Intent) {
+        appCatalog.invalidate()
+        intent.data?.schemeSpecificPart?.takeIf { it.isNotBlank() }?.let { pkg ->
+          com.craneai.findr.ui.common.AppIconCache.evict(pkg)
+        }
+        if (!Edition.GO && embedder.ready.value) scheduleSemanticAppSync()
+      }
+    }
+    val filter = IntentFilter().apply {
+      addAction(Intent.ACTION_PACKAGE_ADDED)
+      addAction(Intent.ACTION_PACKAGE_REMOVED)
+      addAction(Intent.ACTION_PACKAGE_REPLACED)
+      addDataScheme("package")
+    }
+    runCatching { ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_EXPORTED) }
+  }
+
+  private fun scheduleSemanticAppSync() {
+    if (Edition.GO || paused || embedder.repairing.value) return
+    if (embedder.modelFile == null || embedder.textFingerprint == null) return
+    synchronized(appSyncStateLock) {
+      appResyncPending = true
+      if (appSyncJob?.isActive == true) return
+      appSyncJob = scope.launch(Dispatchers.IO) {
+        try {
+          appSyncLock.withLock {
+            while (!paused && !Edition.GO && !embedder.repairing.value) {
+              val shouldRun = synchronized(appSyncStateLock) {
+                if (appResyncPending) {
+                  appResyncPending = false
+                  true
+                } else {
+                  false
+                }
+              }
+              if (!shouldRun) break
+              val fp = embedder.textFingerprint ?: break
+              if (embedder.modelFile == null) break
+              semanticAppIndex.sync(
+                modelFingerprint = fp,
+                embedDoc = { title, text ->
+                  if (paused || Edition.GO || embedder.modelFile == null || embedder.repairing.value) {
+                    throw CancellationException("paused or unavailable")
+                  }
+                  embedder.document(text, title)
+                },
+                beforeEmbed = {
+                  while (userInteracting || workerState.running) {
+                    if (paused || embedder.repairing.value) throw CancellationException("paused")
+                    delay(300)
+                  }
+                  if (paused || embedder.repairing.value) throw CancellationException("paused")
+                },
+              )
+            }
+          }
+        } catch (t: Throwable) {
+          t.rethrowIfCancellationOrFatal()
+          Log.w(TAG, "semantic app sync failed (${t.javaClass.simpleName})")
+        } finally {
+          val restart = synchronized(appSyncStateLock) {
+            appSyncJob = null
+            appResyncPending && !paused && !Edition.GO && !embedder.repairing.value
+          }
+          if (restart) scheduleSemanticAppSync()
+        }
+      }
+    }
   }
 
   internal fun startUiTracking(startedActivities: Int) {
@@ -822,7 +951,9 @@ class FindrEngine internal constructor(
   override fun prewarm() {
     scope.launch {
       ensureVectors()
-      if (embedder.modelFile != null && vectors.size > 0) runCatching { embedder.warm() }.onFailure { Log.w(TAG, "prewarm failed", it) }
+      if (embedder.modelFile != null && (vectors.size > 0 || semanticAppIndex.ready)) {
+        runCatching { embedder.warm() }.onFailure { Log.w(TAG, "prewarm failed", it) }
+      }
       if (quickVectors.size > 0 && settingsFlow.value.quickLook) runCatching { clip.warmText() }.onFailure { Log.w(TAG, "quick-look prewarm failed", it) }
     }
   }
@@ -906,6 +1037,11 @@ class FindrEngine internal constructor(
   override fun clearQueryCache() {
     queryCache.clear()
     quickQueryCache.clear()
+  }
+
+  private suspend fun queryVectorForApps(q: String): FloatArray? {
+    if (Edition.GO || q.length < SemanticAppIndex.MIN_QUERY_CHARS || !semanticAppIndex.ready) return null
+    return queryVector(q, skipSizeCheck = true)
   }
 
   private suspend fun queryVector(q: String, skipSizeCheck: Boolean = false): FloatArray? {
@@ -1001,6 +1137,10 @@ class FindrEngine internal constructor(
 
   override fun pauseIndexing() {
     setPaused(IndexPause.after(IndexPause.Event.PAUSE, paused))
+    synchronized(appSyncStateLock) {
+      appResyncPending = false
+      appSyncJob?.cancel()
+    }
     asr.releaseLocal()
     WorkManager.getInstance(context).let { wm -> listOf(IndexWorker.NAME, IndexWorker.BULK, IndexWorker.CHARGER, IndexWorker.LATER, IndexWorker.NEXT, IndexWorker.RESUME).forEach(wm::cancelUniqueWork) }
     scope.launch { refreshStatus() }
@@ -1009,6 +1149,7 @@ class FindrEngine internal constructor(
   override fun resumeIndexing() {
     setPaused(IndexPause.after(IndexPause.Event.RESUME, paused))
     startIndexing()
+    if (!Edition.GO && embedder.ready.value) scheduleSemanticAppSync()
   }
 
   private fun setPaused(value: Boolean) {
@@ -1317,6 +1458,7 @@ class FindrEngine internal constructor(
         store.backlogMark()   // the first finished crawl draws the line between the backlog and new files (IndexPolicy)
         report.added + report.changed + gone.size > 0
       } catch (t: Throwable) {
+        t.rethrowIfCancellationOrFatal()
         if (!noteIfStorageFull(t)) Log.w(TAG, "crawl failed", t)   // a full disk is said on the meter and retried later, not just logged
         false
       } finally {
@@ -1328,6 +1470,23 @@ class FindrEngine internal constructor(
   }
 
   /**
+   * Removes user-trashed or deleted file rows from SQLite and evicts their in-memory vectors & privacy cache
+   * immediately so Clean & Search stay 100% consistent without waiting for the next MediaStore crawl.
+   */
+  suspend fun pruneDeletedFiles(fileIds: Collection<Long>): Int = withContext(Dispatchers.IO) {
+    if (fileIds.isEmpty()) return@withContext 0
+    val st = awaitStore() ?: return@withContext 0
+    val deleted = st.markDeleted(fileIds, checkpoint = true)
+    privacyOnDemand.evict(fileIds)
+    if (vectorsReady) {
+      vectors.removeFiles(fileIds)
+      quickVectors.removeFiles(fileIds)
+    }
+    refreshStatus()
+    deleted
+  }
+
+  /**
    * "Delete everything Findr knows" (Settings). Stops all indexing and leaves it paused, so nothing is read again until
    * the person taps Resume. Then deletes the index (names, folders, document and OCR text, transcripts, vectors), its
    * write-ahead log, any old corrupt copy, and the whole cache directory (temporary copies, runtime caches). Settings and
@@ -1336,6 +1495,11 @@ class FindrEngine internal constructor(
    */
   override suspend fun deleteIndex(): Forgotten = withContext(Dispatchers.IO) {
     setPaused(IndexPause.after(IndexPause.Event.PAUSE, paused))
+    val activeAppSync = synchronized(appSyncStateLock) {
+      appResyncPending = false
+      appSyncJob?.also { it.cancel() }
+    }
+    activeAppSync?.join()
     val wm = WorkManager.getInstance(context)
     // BULK (waiting for the charger) and LATER (waiting for the battery or heat to recover) are battery-policy requests: a pending
     // one must not outlive the delete and start reading again when the phone is plugged in. The worker also checks `paused`.
@@ -1363,6 +1527,10 @@ class FindrEngine internal constructor(
     com.craneai.findr.diag.Diag.forgetReports()
     vectors.clear()
     quickVectors.clear()
+    appSyncLock.withLock {
+      semanticAppIndex.clear()
+    }
+    com.craneai.findr.ui.common.AppIconCache.clear()
     privacyOnDemand.forget()
     clearQueryCache()
     vectorsReady = false
@@ -1376,6 +1544,13 @@ class FindrEngine internal constructor(
     if (!hasAllFilesAccess()) return@withContext emptyMap()
     runCatching { Crawler(store, MediaStoreSource(context), { settingsFlow.value }).countByGroup() }
       .onFailure { Log.w(TAG, "folder counts failed", it) }.getOrDefault(emptyMap())
+  }
+
+  override suspend fun kindCounts(): Map<KindFilter, Int> = withContext(Dispatchers.IO) {
+    val openStore = storeOrNull() ?: return@withContext emptyMap()
+    val includeSensitive = settingsFlow.value.showSensitive || sensitiveRevealed.value
+    runCatching { openStore.visibleKindCounts(includeSensitive) }
+      .onFailure { Log.w(TAG, "kind counts failed", it) }.getOrDefault(emptyMap())
   }
 
   /** Lays the person's [LearningSpeed] over the phone's tuning ([LearningProfile]). */

@@ -1,6 +1,7 @@
 package com.craneai.findr.ui.search
 
 import com.craneai.findr.R
+import com.craneai.findr.apps.AppSearchEntry
 import com.craneai.findr.core.FileKind
 import com.craneai.findr.core.IndexedFile
 import com.craneai.findr.core.KindFilter
@@ -110,6 +111,7 @@ class FeedTest {
     is FeedItem.PhotosPeek -> "P"
     is FeedItem.Cell -> "C"
     is FeedItem.Row -> "R"
+    is FeedItem.AppRow -> "A"
     is FeedItem.WeakToggle -> "W"
   }
   private fun List<FeedItem>.shape() = joinToString("") { it.tag() }
@@ -238,5 +240,27 @@ class FeedTest {
     val feed = buildRecentFeed(files)
     val rowIds = feed.filterIsInstance<FeedItem.Row>().map { it.hit.file.id }
     assertEquals(listOf(7L, 8L), rowIds.take(2))
+  }
+
+  @Test fun blendMainFeedWithAppsProducesUniqueKeysWhenLexicalSemanticAndExactFileAllMatch() {
+    val exactDoc = SearchHit(
+      file = IndexedFile(101L, "fake://101", "Docs/notes.pdf", "notes.pdf", FileKind.PDF, "application/pdf", 1024L, 10_000L),
+      score = 9.0,
+      reason = MatchReason.WORDS,
+    )
+    val lexApp = AppSearchEntry("Notes", "com.example.notes", "com.example.notes/.Main", "Productivity")
+    val semApp = AppSearchEntry("Obsidian", "md.obsidian", "md.obsidian/.Main", "Productivity")
+    val fileFeed = buildResultFeed(listOf(exactDoc), strongCount = 1, weakExpanded = false)
+    val blended = blendMainFeedWithApps(
+      lexicalApps = listOf(lexApp),
+      semanticApps = listOf(semApp),
+      fileHits = listOf(exactDoc),
+      fileFeed = fileFeed,
+      query = "notes",
+    )
+    val keys = blended.map { it.key }
+    assertEquals("Every LazyVerticalGrid item key must be unique (no duplicate Apps headers): $keys", keys.size, keys.distinct().size)
+    // Lexical app leads, exact-filename file stays ahead of semantic-only app
+    assertEquals(listOf("app-com.example.notes", "f101", "app-md.obsidian"), blended.filter { it !is FeedItem.Header }.map { it.key })
   }
 }

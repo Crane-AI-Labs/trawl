@@ -14,12 +14,7 @@ object Sq8 {
   fun quantizeFloats(src: FloatArray, dim: Int, dst: ByteArray, dstOffset: Int = 0): Float {
     var maxAbs = 0f
     for (i in 0 until dim) {
-      val x = src[i]
-      if (!x.isFinite()) {
-        java.util.Arrays.fill(dst, dstOffset, dstOffset + dim, 0.toByte())
-        return 0f
-      }
-      val a = abs(x)
+      val a = abs(src[i])
       if (a > maxAbs) maxAbs = a
     }
     if (maxAbs <= 0f || !maxAbs.isFinite()) {
@@ -41,12 +36,7 @@ object Sq8 {
     val table = Halves.TO_FLOAT
     var maxAbs = 0f
     for (i in 0 until dim) {
-      val x = table[src[i].toInt() and 0xFFFF]
-      if (!x.isFinite()) {
-        java.util.Arrays.fill(dst, dstOffset, dstOffset + dim, 0.toByte())
-        return 0f
-      }
-      val a = abs(x)
+      val a = abs(table[src[i].toInt() and 0xFFFF])
       if (a > maxAbs) maxAbs = a
     }
     if (maxAbs <= 0f || !maxAbs.isFinite()) {
@@ -65,7 +55,7 @@ object Sq8 {
 
   /**
    * Computes the L2-renormalised leading [stageDim] dims of fp16 vector [full] and quantizes them into [dst].
-   * Returns the stage-1 float32 scale (0f for a zero or non-finite vector).
+   * Returns the stage-1 float32 scale (0f for a zero vector).
    */
   fun quantizeStageFromHalves(full: ShortArray, stageDim: Int, dst: ByteArray, dstOffset: Int = 0): Float {
     val table = Halves.TO_FLOAT
@@ -73,25 +63,17 @@ object Sq8 {
     var maxAbs = 0f
     for (i in 0 until stageDim) {
       val x = table[full[i].toInt() and 0xFFFF]
-      if (!x.isFinite()) {
-        java.util.Arrays.fill(dst, dstOffset, dstOffset + stageDim, 0.toByte())
-        return 0f
-      }
       sum += x.toDouble() * x
       val a = abs(x)
       if (a > maxAbs) maxAbs = a
     }
-    if (!sum.isFinite() || sum <= 0.0 || maxAbs <= 0f || !maxAbs.isFinite()) {
+    if (sum <= 0.0 || maxAbs <= 0f || !maxAbs.isFinite()) {
       java.util.Arrays.fill(dst, dstOffset, dstOffset + stageDim, 0.toByte())
       return 0f
     }
     val invNorm = (1.0 / Math.sqrt(sum)).toFloat()
     val normMax = maxAbs * invNorm
     val scale = normMax / 127f
-    if (!scale.isFinite() || scale <= 0f) {
-      java.util.Arrays.fill(dst, dstOffset, dstOffset + stageDim, 0.toByte())
-      return 0f
-    }
     val inv = 127f / maxAbs   // (x * invNorm) * (127 / (maxAbs * invNorm)) == x * (127 / maxAbs)
     for (i in 0 until stageDim) {
       var q = Math.round(table[full[i].toInt() and 0xFFFF] * inv)
@@ -103,32 +85,24 @@ object Sq8 {
 
   /**
    * Computes the L2-renormalised leading [stageDim] dims of float vector [full] and quantizes them into [dst].
-   * Returns the stage-1 float32 scale (0f for a zero or non-finite vector).
+   * Returns the stage-1 float32 scale (0f for a zero vector).
    */
   fun quantizeStageFromFloats(full: FloatArray, stageDim: Int, dst: ByteArray, dstOffset: Int = 0): Float {
     var sum = 0.0
     var maxAbs = 0f
     for (i in 0 until stageDim) {
       val x = full[i]
-      if (!x.isFinite()) {
-        java.util.Arrays.fill(dst, dstOffset, dstOffset + stageDim, 0.toByte())
-        return 0f
-      }
       sum += x.toDouble() * x
       val a = abs(x)
       if (a > maxAbs) maxAbs = a
     }
-    if (!sum.isFinite() || sum <= 0.0 || maxAbs <= 0f || !maxAbs.isFinite()) {
+    if (sum <= 0.0 || maxAbs <= 0f || !maxAbs.isFinite()) {
       java.util.Arrays.fill(dst, dstOffset, dstOffset + stageDim, 0.toByte())
       return 0f
     }
     val invNorm = (1.0 / Math.sqrt(sum)).toFloat()
     val normMax = maxAbs * invNorm
     val scale = normMax / 127f
-    if (!scale.isFinite() || scale <= 0f) {
-      java.util.Arrays.fill(dst, dstOffset, dstOffset + stageDim, 0.toByte())
-      return 0f
-    }
     val inv = 127f / maxAbs
     for (i in 0 until stageDim) {
       var q = Math.round(full[i] * inv)
@@ -151,9 +125,7 @@ object Sq8 {
     val lo = ByteArray(dim)
     var qMax = 0f
     for (i in 0 until dim) {
-      val x = q[i]
-      if (!x.isFinite()) return QuantizedQuery(hi, 0f, lo, 0f)
-      val a = abs(x)
+      val a = abs(q[i])
       if (a > qMax) qMax = a
     }
     if (qMax <= 0f || !qMax.isFinite()) return QuantizedQuery(hi, 0f, lo, 0f)
@@ -193,7 +165,7 @@ object Sq8 {
   ) {
     for (r in 0 until n) {
       val sc = scales[scaleStart + r]
-      if (!sc.isFinite() || sc == 0f) { out[firstRow + r] = 0f; continue }
+      if (sc == 0f) { out[firstRow + r] = 0f; continue }
       var base = vecStart + r * dim
       var a0 = 0f; var a1 = 0f; var a2 = 0f; var a3 = 0f
       var i = 0
@@ -205,14 +177,13 @@ object Sq8 {
         base += 4; i += 4
       }
       while (i < dim) { a0 += vecs[base] * q[i]; base++; i++ }
-      val score = ((a0 + a1) + (a2 + a3)) * sc
-      out[firstRow + r] = if (score.isFinite()) score else 0f
+      out[firstRow + r] = ((a0 + a1) + (a2 + a3)) * sc
     }
   }
 
   /** Pure-JVM SQ8 scoring for one row against float query [q]. */
   fun scoreOne(q: FloatArray, vecs: ByteArray, vecStart: Int, scale: Float, dim: Int): Float {
-    if (!scale.isFinite() || scale == 0f) return 0f
+    if (scale == 0f) return 0f
     var base = vecStart
     var a0 = 0f; var a1 = 0f; var a2 = 0f; var a3 = 0f
     var i = 0
@@ -224,7 +195,6 @@ object Sq8 {
       base += 4; i += 4
     }
     while (i < dim) { a0 += vecs[base] * q[i]; base++; i++ }
-    val score = ((a0 + a1) + (a2 + a3)) * scale
-    return if (score.isFinite()) score else 0f
+    return ((a0 + a1) + (a2 + a3)) * scale
   }
 }

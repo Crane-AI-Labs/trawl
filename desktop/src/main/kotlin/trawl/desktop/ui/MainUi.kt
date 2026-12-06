@@ -27,6 +27,8 @@ class MainUi {
   var quickLook by mutableStateOf(false)
   /** Grid (photo tiles + document rows) vs uniform multi-column List view. */
   var viewMode by mutableStateOf(ResultViewMode.GRID)
+  /** True when the Main Window's `Apps` filter chip is selected (shows installed desktop apps without SQLite files). */
+  var appsOnlyChip by mutableStateOf(false)
   /** The index details panel (Package C's), opened from the status bar. */
   var detailOpen by mutableStateOf(false)
   var showWeak by mutableStateOf(false)
@@ -43,6 +45,8 @@ class MainUi {
   var dateMenu by mutableStateOf(false)
   var subTypeMenu by mutableStateOf(false)
   var dateDialog by mutableStateOf(false)
+  /** Non-null while the "Select similar…" slider modal is open for this seed file. */
+  var selectSimilarSeed by mutableStateOf<com.craneai.findr.core.IndexedFile?>(null)
 
   /** Every selectable id in reading order, set from the built list; the range and "select all" rules read it. Not state: only read on a click or key. */
   var order: List<Long> = emptyList()
@@ -76,6 +80,15 @@ class MainUi {
 
   /** Bumped by Cmd/Ctrl K: the search field selects all of its text, so typing replaces the old query. */
   var selectAllSignal by mutableIntStateOf(0)
+
+  /**
+   * Bumped ONLY by explicit keyboard navigation (`Move`, `Home`, `End`, `Page`, `Step`, `Extend`) so [ResultsList]
+   * scrolls the keyboard cursor into view — NEVER triggered by infinite-scroll page appends, mouse clicks, file opens,
+   * or background index refreshes.
+   */
+  var scrollToSelectionSignal by mutableIntStateOf(0)
+
+  fun revealSelection() { scrollToSelectionSignal++ }
 
   /** The query the selection was last reconciled for (not state: only read when results change). */
   var lastQuery: String = ""

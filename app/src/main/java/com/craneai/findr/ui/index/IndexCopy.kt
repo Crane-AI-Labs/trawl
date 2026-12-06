@@ -33,6 +33,7 @@ fun IndexOpenProblem.sentence(): String = stringResource(
     IndexOpenProblem.STORAGE_FULL -> R.string.open_problem_storage_full
     IndexOpenProblem.IO -> R.string.open_problem_io
     IndexOpenProblem.MEMORY -> R.string.open_problem_memory
+    IndexOpenProblem.TOO_NEW -> R.string.open_problem_other
     IndexOpenProblem.OTHER -> R.string.open_problem_other
   },
 )

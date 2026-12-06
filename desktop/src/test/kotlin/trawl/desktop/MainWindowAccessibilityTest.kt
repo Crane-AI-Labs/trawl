@@ -108,6 +108,8 @@ class MainWindowAccessibilityTest {
   @Test fun everyFolderRemoveButtonSaysWhichFolder() = runComposeUiTest {
     val c = controller()
     setContent { SunlightTheme(trawl.desktop.ThemeChoice.LIGHT) { SettingsScreen(c) } }
+    onAllNodes(hasText(t("settings_nav_folders")))[0].performClick()
+    waitForIdle()
     val folder = File(c.settings.value.folders.first())
     onNodeWithContentDescription("Remove ${folder.name}").assertExists()
   }

@@ -152,6 +152,9 @@ fun SettingsScreen(
       SunSectionHeading(appString(R.string.settings_section_kinds))
       KindSwitches(settings, indexViewModel)
 
+      SunSectionHeading(stringResource(R.string.quick_name))
+      QuickWidgetDiscoveryCard()
+
       // Trawl Go has no blur scorer and no add-ons (they are models): these two sections do not exist there.
       if (Edition.MODELS) {
         SunSectionHeading(appString(R.string.settings_section_previews))

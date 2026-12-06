@@ -100,6 +100,8 @@ class VectorIndex(
   @Volatile private var cachedBytes = 0L
   private val sampleLock = Any()
   @Volatile private var cachedSample: ScaleSample? = null
+  private val hubnessLock = Any()
+  @Volatile private var cachedHubness: HubnessModel? = null
   private val rowScratch = ShortArray(dim)
   private val stageScratch = ShortArray(stageDim)
   private val scanBuffer = ThreadLocal.withInitial { ShortArray(dim * SCAN_ROWS) }
@@ -177,7 +179,10 @@ class VectorIndex(
     }
   }
 
-  private fun invalidateSampleCache() { cachedSample = null }
+  private fun invalidateSampleCache() {
+    cachedSample = null
+    cachedHubness = null
+  }
 
   /** Runs [block] as a change: the lock held for writing, the file marked open before anything in it moves, a settle scheduled after. */
   private inline fun <T> changing(block: () -> T): T = lock.write {
@@ -691,6 +696,27 @@ class VectorIndex(
   }
 
   /**
+   * Verifies per-chunk CRC32 checksums on the mapped `vectors.bin` file and returns the exact set of `fileId`s
+   * belonging to any corrupted chunks so Compact (SQ8-only) mode can trigger targeted background re-embedding of
+   * only affected files without rebuilding the entire index. Empty when healthy or heap-backed.
+   */
+  fun corruptedFileIds(): Set<Long> = lock.read {
+    val f = file ?: return@read emptySet()
+    val badChunks = f.verifyChunkCrcs()
+    if (badChunks.isEmpty()) return@read emptySet()
+    val affected = HashSet<Long>()
+    for (chunk in badChunks) {
+      val from = chunk * f.rowsPerChunk
+      val to = minOf(count, from + f.rowsPerChunk)
+      for (row in from until to) {
+        val fid = files[row]
+        if (fid > 0L) affected += fid
+      }
+    }
+    affected
+  }
+
+  /**
    * Flushes the file and marks it settled at the database's current vector generation, if the app is [quiet] (a change the
    * file has not seen yet could otherwise be recorded as seen). Returns false when it was not quiet and should be retried.
    */
@@ -770,7 +796,7 @@ class VectorIndex(
   fun close() {
     if (backing != null && settleDelayMs >= 0) {
       runCatching { settleNow() }
-      if (settlerCreated.get()) settler.shutdownNow()
+      if (settlerCreated.get()) settler.shutdown()
     }
     lock.write {
       pool?.shutdown()
@@ -997,16 +1023,11 @@ class VectorIndex(
     out
   }
 
-  /** The first [stageDim] dims of [query], scaled to unit length: the stage-1 query. Non-finite or zero queries yield all zeros. */
+  /** The first [stageDim] dims of [query], scaled to unit length: the stage-1 query. */
   private fun stageQuery(query: FloatArray): FloatArray {
     var sum = 0.0
-    for (i in 0 until stageDim) {
-      val x = query[i]
-      if (!x.isFinite()) return FloatArray(stageDim)
-      sum += x.toDouble() * x
-    }
-    if (!sum.isFinite() || sum <= 0.0) return FloatArray(stageDim)
-    val inv = (1.0 / Math.sqrt(sum)).toFloat()
+    for (i in 0 until stageDim) sum += query[i].toDouble() * query[i]
+    val inv = if (sum > 0.0) (1.0 / Math.sqrt(sum)).toFloat() else 0f
     return FloatArray(stageDim) { query[it] * inv }
   }
 
@@ -1210,15 +1231,391 @@ class VectorIndex(
     return result
   }
 
+  /**
+   * Decodes [rows] directly from the live vector backing (mmap SQ8, mmap FP16, heap SQ8, or heap FP16) into a flat
+   * unit-normalized `rows.size * dim` float array. Call inside [read].
+   */
+  fun readFloatVectors(rows: IntArray): FloatArray = lock.read {
+    val n = rows.size
+    val out = FloatArray(n * dim)
+    if (n == 0) return@read out
+    val f = file
+    val d = dim
+    if (f == null) {
+      if (format == VectorFormat.FP16) {
+        val table = HALF_TO_FLOAT
+        for (i in 0 until n) {
+          val srcBase = rows[i] * d
+          val dstBase = i * d
+          for (j in 0 until d) out[dstBase + j] = table[halves[srcBase + j].toInt() and 0xFFFF]
+          normalizeSliceInPlace(out, dstBase, d)
+        }
+      } else {
+        for (i in 0 until n) {
+          val r = rows[i]
+          val srcBase = r * d
+          val dstBase = i * d
+          val sc = q8Scales[r]
+          for (j in 0 until d) out[dstBase + j] = q8Vecs[srcBase + j] * sc
+          normalizeSliceInPlace(out, dstBase, d)
+        }
+      }
+      return@read out
+    }
+    if (f.format == VectorFormat.SQ8) {
+      val reader = f.reader()
+      val buf = sq8ScanBuffer.get()!!
+      val scBuf = sq8ScaleBuffer.get()!!
+      for (i in 0 until n) {
+        reader.fetchSq8(rows[i], 1, buf, scBuf)
+        val sc = scBuf[0]
+        val dstBase = i * d
+        for (j in 0 until d) out[dstBase + j] = buf[j] * sc
+        normalizeSliceInPlace(out, dstBase, d)
+      }
+      return@read out
+    }
+    val reader = f.reader()
+    val buf = scanBuffer.get()!!
+    val table = HALF_TO_FLOAT
+    for (i in 0 until n) {
+      reader.fetch(rows[i], 1, buf)
+      val dstBase = i * d
+      for (j in 0 until d) out[dstBase + j] = table[buf[j].toInt() and 0xFFFF]
+      normalizeSliceInPlace(out, dstBase, d)
+    }
+    out
+  }
+
+  /**
+   * Lightweight per-modality background bank (`<= 128` stride-sampled unit vectors, ~384 KB) powering 0-byte-per-row
+   * hubness suppression (CSLS / QB-Norm) in semantic search and symmetric mean-centered CSLS in `similar()`.
+   * Active ONLY when a modality has `>= HUBNESS_MIN_ROWS` (64) scale rows AND real anisotropy (`||mean|| >= 0.30`).
+   */
+  class HubnessBank(
+    val modality: Int,
+    val dim: Int,
+    val bankCount: Int,
+    val rawBank: FloatArray,
+    val mean: FloatArray,
+    val meanNorm: Float,
+    val centeredBank: FloatArray,
+    val baselineRawHubness: Float,
+    val baselineCenteredHubness: Float,
+  ) {
+    /** Mean of top-[k] cosines between unit vector `vec[offset..offset+dim)` and [rawBank] (excluding near-identical self). */
+    fun rawHubness(vec: FloatArray, offset: Int = 0, k: Int = HUBNESS_TOP_K): Float =
+      topKMeanDot(vec, offset, rawBank, bankCount, dim, k)
+
+    /** Mean of top-[k] cosines between centered unit `centeredVec[offset..offset+dim)` and [centeredBank]. */
+    fun centeredHubness(centeredVec: FloatArray, offset: Int = 0, k: Int = HUBNESS_TOP_K): Float =
+      topKMeanDot(centeredVec, offset, centeredBank, bankCount, dim, k)
+
+    /** Mean-centers and unit-normalizes `vec[offset..offset+dim)` into [dst]; returns null if degenerate. */
+    fun center(vec: FloatArray, offset: Int = 0, dst: FloatArray = FloatArray(dim)): FloatArray? {
+      var sumSq = 0.0
+      for (i in 0 until dim) {
+        val x = vec[offset + i] - mean[i]
+        dst[i] = x
+        sumSq += x.toDouble() * x
+      }
+      if (sumSq <= 1e-12) return null
+      val inv = (1.0 / Math.sqrt(sumSq)).toFloat()
+      for (i in 0 until dim) dst[i] *= inv
+      return dst
+    }
+  }
+
+  /**
+   * Cached per-index hubness banks and precomputed hubness values on a bounded scale sample (`<= 384` rows/modality).
+   * Zero per-segment RAM overhead; invalidated automatically on every index write.
+   */
+  class HubnessModel(
+    val banks: Array<HubnessBank?>,
+    val groupRows: IntArray,
+    val sampleRows: IntArray,
+    val sampleModalities: IntArray,
+    val sampleRawHubness: FloatArray,
+    val sampleCenteredHubness: FloatArray,
+  ) {
+    val anyActive: Boolean = banks.any { it != null }
+    fun bank(modality: Int): HubnessBank? = if (modality in banks.indices) banks[modality] else null
+    fun anyActiveFor(only: Int): Boolean = if (only >= 0) bank(only) != null else anyActive
+  }
+
+  /** Lazily builds and caches the [HubnessModel] for the current vector snapshot. Call inside [read]. */
+  fun hubnessModel(): HubnessModel {
+    cachedHubness?.let { return it }
+    return synchronized(hubnessLock) {
+      cachedHubness?.let { return@synchronized it }
+      buildHubnessModelLocked().also { cachedHubness = it }
+    }
+  }
+
+  /**
+   * Builds a strictly in-scope [HubnessBank] array from pre-filtered [rows] so aggregate statistics never touch
+   * disallowed or private rows. Call inside [read].
+   */
+  fun buildScopedHubnessBanks(rows: IntArray): Array<HubnessBank?> {
+    val groups = Modality.entries.size
+    val banks = arrayOfNulls<HubnessBank>(groups)
+    if (rows.size < HUBNESS_MIN_ROWS) return banks
+    val perMod = Array(groups) { ArrayList<Int>() }
+    for (r in rows) {
+      if (lates[r].toInt() == Schema.Late.LATER_STEP) continue
+      perMod[modalities[r].toInt()] += r
+    }
+    for (g in 0 until groups) {
+      val modRows = perMod[g]
+      if (modRows.size < HUBNESS_MIN_ROWS) continue
+      val take = minOf(modRows.size, HUBNESS_BANK_SIZE)
+      val picked = IntArray(take) { i -> modRows[(i.toLong() * modRows.size / take).toInt()] }
+      banks[g] = buildSingleHubnessBank(g, readFloatVectors(picked), take)
+    }
+    return banks
+  }
+
+  /** Computes `r_doc` (raw top-K hubness against each row's modality [HubnessBank]) in parallel for [rows]. Call inside [read]. */
+  fun computeRawHubness(rows: IntArray, banks: Array<HubnessBank?>): FloatArray {
+    val n = rows.size
+    val out = FloatArray(n)
+    if (n == 0) return out
+    val vecs = readFloatVectors(rows)
+    val d = dim
+    val pool = pool
+    fun runSlice(from: Int, to: Int) {
+      for (i in from until to) {
+        val bank = banks[modalities[rows[i]].toInt()] ?: continue
+        out[i] = bank.rawHubness(vecs, i * d)
+      }
+    }
+    if (pool == null || n < 64) {
+      runSlice(0, n)
+    } else {
+      val step = (n + threads - 1) / threads
+      val jobs = (0 until threads).mapNotNull { t ->
+        val from = t * step
+        val to = minOf(n, from + step)
+        if (from >= to) null else Callable { runSlice(from, to) }
+      }
+      pool.invokeAll(jobs).forEach { it.get() }
+    }
+    return out
+  }
+
+  /**
+   * Computes symmetric mean-centered + CSLS scores `dot(seedCentered[m], v') - alpha * r_centered(v')` in parallel
+   * for [rows] belonging to modalities with active [banks] (leaving inactive modalities at `fallbackScores`). Call inside [read].
+   */
+  fun computeCenteredCslsScores(
+    rows: IntArray,
+    seedCenteredByMod: Array<FloatArray?>,
+    banks: Array<HubnessBank?>,
+    alpha: Float,
+    fallbackScores: FloatArray,
+  ): FloatArray {
+    val n = rows.size
+    val out = FloatArray(n) { fallbackScores[it] }
+    if (n == 0) return out
+    val vecs = readFloatVectors(rows)
+    val d = dim
+    val pool = pool
+    fun runSlice(from: Int, to: Int) {
+      val scratch = FloatArray(d)
+      for (i in from until to) {
+        val m = modalities[rows[i]].toInt()
+        val bank = banks[m] ?: continue
+        val qCentered = seedCenteredByMod[m] ?: continue
+        val vCentered = bank.center(vecs, i * d, scratch) ?: continue
+        val c = dotUnrolled(qCentered, 0, vCentered, 0, d)
+        val hub = bank.centeredHubness(vCentered, 0)
+        out[i] = c - alpha * hub
+      }
+    }
+    if (pool == null || n < 64) {
+      runSlice(0, n)
+    } else {
+      val step = (n + threads - 1) / threads
+      val jobs = (0 until threads).mapNotNull { t ->
+        val from = t * step
+        val to = minOf(n, from + step)
+        if (from >= to) null else Callable { runSlice(from, to) }
+      }
+      pool.invokeAll(jobs).forEach { it.get() }
+    }
+    return out
+  }
+
+  private fun buildHubnessModelLocked(): HubnessModel {
+    val groups = Modality.entries.size
+    val empty = HubnessModel(arrayOfNulls(groups), IntArray(groups), IntArray(0), IntArray(0), FloatArray(0), FloatArray(0))
+    val n = count
+    if (n < HUBNESS_MIN_ROWS) return empty
+
+    val currentAll = IntArray(groups)
+    val staleAll = IntArray(groups)
+    for (row in 0 until n) {
+      val late = lates[row].toInt()
+      if (late == Schema.Late.LATER_STEP) continue
+      val g = modalities[row].toInt()
+      if (late == Schema.Late.CURRENT) currentAll[g]++ else staleAll[g]++
+    }
+    val includeStale = BooleanArray(groups) { currentAll[it] < Fusion.MIN_GROUP }
+    val groupRows = IntArray(groups) { g -> currentAll[g] + if (includeStale[g]) staleAll[g] else 0 }
+
+    val anyEligible = groupRows.any { it >= HUBNESS_MIN_ROWS }
+    if (!anyEligible) return empty
+
+    // Single pass to pick stride-sampled bank rows (<= 128/mod) and scale-sample rows (<= 384/mod).
+    val bankCap = IntArray(groups) { g -> if (groupRows[g] >= HUBNESS_MIN_ROWS) minOf(groupRows[g], HUBNESS_BANK_SIZE) else 0 }
+    val bankRows = Array(groups) { g -> IntArray(bankCap[g]) }
+    val bankTaken = IntArray(groups)
+
+    val scaleCap = IntArray(groups) { g -> minOf(groupRows[g], HUBNESS_SCALE_SAMPLE) }
+    var totalScale = 0
+    for (g in 0 until groups) totalScale += scaleCap[g]
+    val sampleRows = IntArray(totalScale)
+    val sampleModalities = IntArray(totalScale)
+    var scaleTaken = 0
+
+    val seen = IntArray(groups)
+    for (row in 0 until n) {
+      val late = lates[row].toInt()
+      if (late == Schema.Late.LATER_STEP) continue
+      val g = modalities[row].toInt()
+      if (late == Schema.Late.STALE && !includeStale[g]) continue
+      val s = seen[g]
+      val total = groupRows[g]
+      val bc = bankCap[g]
+      if (bc > 0 && bankTaken[g] < bc && (s + 1).toLong() * bc / total > s.toLong() * bc / total) {
+        bankRows[g][bankTaken[g]++] = row
+      }
+      val sc = scaleCap[g]
+      if (sc > 0 && (s + 1).toLong() * sc / total > s.toLong() * sc / total) {
+        sampleRows[scaleTaken] = row
+        sampleModalities[scaleTaken] = g
+        scaleTaken++
+      }
+      seen[g] = s + 1
+    }
+
+    val banks = arrayOfNulls<HubnessBank>(groups)
+    var anyActive = false
+    for (g in 0 until groups) {
+      val cnt = bankTaken[g]
+      if (cnt < HUBNESS_MIN_ROWS) continue
+      val rowsForBank = if (cnt == bankRows[g].size) bankRows[g] else bankRows[g].copyOf(cnt)
+      val bank = buildSingleHubnessBank(g, readFloatVectors(rowsForBank), cnt)
+      if (bank != null) {
+        banks[g] = bank
+        anyActive = true
+      }
+    }
+    if (!anyActive) return empty
+
+    val actualSampleRows = if (scaleTaken == sampleRows.size) sampleRows else sampleRows.copyOf(scaleTaken)
+    val actualSampleMods = if (scaleTaken == sampleModalities.size) sampleModalities else sampleModalities.copyOf(scaleTaken)
+    val sampleVecs = readFloatVectors(actualSampleRows)
+    val sampleRawHub = FloatArray(scaleTaken)
+    val sampleCenteredHub = FloatArray(scaleTaken)
+    val d = dim
+    val pool = pool
+
+    fun computeSampleSlice(from: Int, to: Int) {
+      val scratch = FloatArray(d)
+      for (i in from until to) {
+        val bank = banks[actualSampleMods[i]] ?: continue
+        sampleRawHub[i] = bank.rawHubness(sampleVecs, i * d)
+        val cVec = bank.center(sampleVecs, i * d, scratch)
+        if (cVec != null) sampleCenteredHub[i] = bank.centeredHubness(cVec, 0)
+      }
+    }
+    if (pool == null || scaleTaken < 64) {
+      computeSampleSlice(0, scaleTaken)
+    } else {
+      val step = (scaleTaken + threads - 1) / threads
+      val jobs = (0 until threads).mapNotNull { t ->
+        val from = t * step
+        val to = minOf(scaleTaken, from + step)
+        if (from >= to) null else Callable { computeSampleSlice(from, to) }
+      }
+      pool.invokeAll(jobs).forEach { it.get() }
+    }
+
+    return HubnessModel(banks, groupRows, actualSampleRows, actualSampleMods, sampleRawHub, sampleCenteredHub)
+  }
+
+  private fun buildSingleHubnessBank(modality: Int, rawBank: FloatArray, bankCount: Int): HubnessBank? {
+    if (bankCount < HUBNESS_MIN_ROWS) return null
+    val d = dim
+    val sum = DoubleArray(d)
+    for (i in 0 until bankCount) {
+      val base = i * d
+      for (j in 0 until d) sum[j] += rawBank[base + j].toDouble()
+    }
+    val mean = FloatArray(d) { (sum[it] / bankCount).toFloat() }
+    var meanSq = 0.0
+    for (x in mean) meanSq += x.toDouble() * x
+    val meanNorm = Math.sqrt(meanSq).toFloat()
+    // Guard: isotropic / synthetic orthogonal-axis corpora stay 100% untouched.
+    // A genuine anisotropic cone (EmbeddingGemma/SigLIP) has high ||μ|| AND positive alignment even at p25.
+    if (meanNorm < HUBNESS_MIN_MEAN_NORM || meanNorm > HUBNESS_MAX_MEAN_NORM) return null
+    val meanUnit = FloatArray(d) { mean[it] / meanNorm }
+    val aligns = FloatArray(bankCount) { i -> dotUnrolled(rawBank, i * d, meanUnit, 0, d) }
+    aligns.sort()
+    val p25Align = aligns[(bankCount - 1) / 4]
+    if (p25Align < HUBNESS_MIN_P25_ALIGN) return null
+
+    val centeredBank = FloatArray(bankCount * d)
+    for (i in 0 until bankCount) {
+      val base = i * d
+      var sq = 0.0
+      for (j in 0 until d) {
+        val c = rawBank[base + j] - mean[j]
+        centeredBank[base + j] = c
+        sq += c.toDouble() * c
+      }
+      if (sq > 1e-12) {
+        val inv = (1.0 / Math.sqrt(sq)).toFloat()
+        for (j in 0 until d) centeredBank[base + j] *= inv
+      }
+    }
+
+    var sumRawHub = 0.0
+    var sumCenteredHub = 0.0
+    for (i in 0 until bankCount) {
+      sumRawHub += topKMeanDot(rawBank, i * d, rawBank, bankCount, d, HUBNESS_TOP_K).toDouble()
+      sumCenteredHub += topKMeanDot(centeredBank, i * d, centeredBank, bankCount, d, HUBNESS_TOP_K).toDouble()
+    }
+    return HubnessBank(
+      modality = modality,
+      dim = d,
+      bankCount = bankCount,
+      rawBank = rawBank,
+      mean = mean,
+      meanNorm = meanNorm,
+      centeredBank = centeredBank,
+      baselineRawHubness = (sumRawHub / bankCount).toFloat(),
+      baselineCenteredHubness = (sumCenteredHub / bankCount).toFloat(),
+    )
+  }
+
+  private fun normalizeSliceInPlace(arr: FloatArray, offset: Int, len: Int) {
+    var sumSq = 0.0
+    for (i in 0 until len) {
+      val x = arr[offset + i]
+      sumSq += x.toDouble() * x
+    }
+    if (sumSq <= 1e-12) return
+    val inv = (1.0 / Math.sqrt(sumSq)).toFloat()
+    for (i in 0 until len) arr[offset + i] *= inv
+  }
+
   private fun normalised(v: FloatArray): FloatArray {
     var sum = 0.0
-    for (x in v) {
-      if (!x.isFinite()) return FloatArray(v.size)
-      sum += x.toDouble() * x
-    }
-    if (!sum.isFinite() || sum <= 0.0) return FloatArray(v.size)
+    for (x in v) sum += x.toDouble() * x
     val norm = Math.sqrt(sum).toFloat()
-    return if (Math.abs(norm - 1f) < 1e-6f) v else FloatArray(v.size) { v[it] / norm }
+    return if (norm == 0f || Math.abs(norm - 1f) < 1e-6f) v else FloatArray(v.size) { v[it] / norm }
   }
 
   // ---- row facts (call inside read) --------------------------------------------------------------------------------
@@ -1277,6 +1674,62 @@ class VectorIndex(
 
     /** Every fp16 bit pattern as a float (lazy via [Halves.TO_FLOAT] so Go never allocates 256 KB). */
     private val HALF_TO_FLOAT: FloatArray get() = Halves.TO_FLOAT
+
+    /** Minimum scale rows per modality before hubness normalization activates (keeps tiny synthetic test corpora untouched). */
+    const val HUBNESS_MIN_ROWS = 64
+    /** Minimum modality mean L2 norm (`||μ||`) and 25th-percentile cone alignment required to activate hubness normalization. */
+    const val HUBNESS_MIN_MEAN_NORM = 0.30f
+    const val HUBNESS_MIN_P25_ALIGN = 0.25f
+    const val HUBNESS_MAX_MEAN_NORM = 0.985f
+    /** Background bank size per active modality (128 x 768 x 4 B ≈ 384 KB; 0 bytes per index row). */
+    const val HUBNESS_BANK_SIZE = 128
+    /** Top-K background neighbors (~12.5% of bank) averaged for CSLS hubness `r_k(d)` so small topic clusters aren't over-penalized. */
+    const val HUBNESS_TOP_K = 16
+    /** Bounded scale sample per modality for precomputed hubness-adjusted z-scale estimation. */
+    const val HUBNESS_SCALE_SAMPLE = 384
+
+    internal fun dotUnrolled(a: FloatArray, aOff: Int, b: FloatArray, bOff: Int, dim: Int): Float {
+      var a0 = 0f; var a1 = 0f; var a2 = 0f; var a3 = 0f
+      var i = 0
+      while (i + 4 <= dim) {
+        a0 += a[aOff + i] * b[bOff + i]
+        a1 += a[aOff + i + 1] * b[bOff + i + 1]
+        a2 += a[aOff + i + 2] * b[bOff + i + 2]
+        a3 += a[aOff + i + 3] * b[bOff + i + 3]
+        i += 4
+      }
+      while (i < dim) { a0 += a[aOff + i] * b[bOff + i]; i++ }
+      return (a0 + a1) + (a2 + a3)
+    }
+
+    internal fun topKMeanDot(vec: FloatArray, offset: Int, bank: FloatArray, bankCount: Int, dim: Int, k: Int): Float {
+      val topK = minOf(k, bankCount).coerceAtLeast(1)
+      val best = FloatArray(topK) { Float.NEGATIVE_INFINITY }
+      var filled = 0
+      for (b in 0 until bankCount) {
+        val d = dotUnrolled(vec, offset, bank, b * dim, dim)
+        if (d >= 0.9995f) continue   // exclude identical self-match when vec is in bank
+        if (filled < topK) {
+          var pos = filled++
+          while (pos > 0 && d > best[pos - 1]) {
+            best[pos] = best[pos - 1]
+            pos--
+          }
+          best[pos] = d
+        } else if (d > best[topK - 1]) {
+          var pos = topK - 1
+          while (pos > 0 && d > best[pos - 1]) {
+            best[pos] = best[pos - 1]
+            pos--
+          }
+          best[pos] = d
+        }
+      }
+      if (filled == 0) return 0f
+      var sum = 0f
+      for (i in 0 until filled) sum += best[i]
+      return sum / filled.toFloat()
+    }
   }
 }
 

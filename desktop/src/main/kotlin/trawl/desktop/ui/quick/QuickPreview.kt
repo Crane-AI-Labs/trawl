@@ -44,6 +44,7 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -54,11 +55,15 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.craneai.findr.core.CalcResult
 import com.craneai.findr.core.FileKind
 import com.craneai.findr.core.IndexedFile
 import com.craneai.findr.ui.common.formatDuration
 import com.craneai.findr.ui.theme.LocalSunlight
 import trawl.desktop.PlayState
+import trawl.desktop.VideoFrameState
+import trawl.desktop.VideoStreamPlayer
 import trawl.desktop.shell.QuickHit
 import trawl.desktop.shell.QuickPreviewApi
 import trawl.desktop.t
@@ -66,15 +71,18 @@ import trawl.desktop.ui.A11yIconButton
 import trawl.desktop.ui.Icons
 import trawl.desktop.ui.KindTile
 import trawl.desktop.ui.PathText
-import trawl.desktop.ui.PreviewAction
-import trawl.desktop.ui.PreviewActionGrid
 import trawl.desktop.ui.PreviewFacts
 import trawl.desktop.ui.Sun
 import trawl.desktop.ui.SunType
 import trawl.desktop.ui.SnippetText
-import trawl.desktop.ui.FactRow
 import trawl.desktop.ui.a11yClickable
 import trawl.desktop.ui.a11yLive
+import trawl.desktop.ui.kindLabel
+import com.craneai.findr.ui.common.formatBytes
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 /** What the preview draws large, chosen from the file's kind and whether the privacy blur is hiding it. Pure, so each case is a test. */
 enum class PreviewShape {
@@ -122,9 +130,9 @@ internal const val PICTURE_SIDE = 1400
 internal const val FRAME_SIDE = 900
 
 /**
- * The large preview beside the list: the picture, the document's opening text with the match marked, a video's frame at the moment the search
- * matched with a play button, or an audio tile with the same, then the file's details and the three actions. Nothing here opens the file:
- * Enter does that. A picture the blur is hiding is only ever asked for blurred, shows "hidden" for its name, and gets no text, frame or play.
+ * The live concentric inline preview beside the list: the picture, the document's opening text with the match marked, a video's frame at the
+ * moment the search matched with a play button, or an audio tile with the same, paired with a 1-click Copy text pill and a compact 2×2
+ * metadata grid. A picture the blur is hiding is only ever asked for blurred, shows "hidden" for its name, and gets no text, metadata, or Copy text.
  */
 @Composable
 fun QuickPreview(
@@ -132,8 +140,14 @@ fun QuickPreview(
   onOpen: () -> Unit, onFolder: () -> Unit, onFull: () -> Unit, onClose: () -> Unit,
   modifier: Modifier = Modifier,
   onCopy: (() -> Unit)? = null,
+  onCopyText: ((String?) -> Unit)? = null,
 ) {
   val tk = LocalSunlight.current
+  val app = hit.app
+  if (app != null) {
+    AppQuickPreview(app, onClose, modifier)
+    return
+  }
   val f = hit.file
   val shape = PreviewShape.of(f.kind, hidden)
   val player = preview.player
@@ -141,13 +155,54 @@ fun QuickPreview(
   DisposableEffect(f.id) { onDispose { player?.stop() } }
   val file = remember(f.id) { preview.fileOf(f) }
   val folder = remember(f.id) { PathText.tilde(file.parent.orEmpty()) }
+  val cleanSnippet = remember(hit.snippet, hidden) {
+    if (hidden) null else hit.snippet?.replace("«", "")?.replace("»", "")?.replace(Regex("\\s+"), " ")?.trim()?.takeIf { it.isNotBlank() }
+  }
+  val matchReason = remember(hit.snippet, f.name, f.kind, query) {
+    when {
+      query.isBlank() -> t("quick_match_recent")
+      hit.snippet != null -> t("quick_match_text")
+      f.name.contains(query.trim(), ignoreCase = true) -> t("quick_match_name")
+      f.kind == FileKind.IMAGE || f.kind == FileKind.SCREENSHOT -> t("quick_match_visual")
+      else -> t("quick_match_name")
+    }
+  }
+  val modifiedLabel = remember(f.modifiedMillis, f.dateMillis) {
+    val ms = (if (f.modifiedMillis > 0L) f.modifiedMillis else f.dateMillis).takeIf { it > 0L }
+    if (ms == null) "—" else PREVIEW_DATE_FMT.format(Instant.ofEpochMilli(ms).atZone(ZoneId.systemDefault()))
+  }
 
-  Column(modifier.background(tk.paper2).semantics { contentDescription = t("quick_preview_label") }.padding(Sun.S16), verticalArrangement = Arrangement.spacedBy(Sun.S12)) {
+  Column(
+    modifier.background(tk.paper2).semantics { contentDescription = t("quick_preview_label") }
+      .padding(horizontal = Sun.S16, vertical = Sun.S12),
+    verticalArrangement = Arrangement.spacedBy(Sun.S12),
+  ) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Sun.S8)) {
       Text(
-        if (hidden) t("hidden_label") else f.name, style = SunType.PanelTitle, color = tk.ink, maxLines = 2, overflow = TextOverflow.Ellipsis,
+        if (hidden) t("hidden_label") else f.name,
+        style = SunType.PanelTitle,
+        color = tk.ink,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
         modifier = Modifier.weight(1f),
       )
+      if (!hidden && onCopyText != null && cleanSnippet != null) {
+        val pillShape = RoundedCornerShape(8.dp)
+        Row(
+          Modifier
+            .clip(pillShape)
+            .background(tk.paper)
+            .border(Sun.Hairline, tk.line2, pillShape)
+            .a11yClickable("${t("quick_copy_text")} ($mod⇧T)", pillShape) { onCopyText(cleanSnippet) }
+            .padding(horizontal = Sun.S8, vertical = 5.dp),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(5.dp),
+        ) {
+          Icon(Icons.Copy, contentDescription = null, tint = tk.ink2, modifier = Modifier.size(13.dp))
+          Text(t("quick_copy_text"), style = SunType.CaptionBold, color = tk.ink)
+          Text("$mod⇧T", style = SunType.Caption, color = tk.ink2)
+        }
+      }
       A11yIconButton(Icons.Close, t("quick_preview_close"), onClose)
     }
     Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -160,18 +215,204 @@ fun QuickPreview(
         }
       }
     }
-    if (!hidden) Column(verticalArrangement = Arrangement.spacedBy(Sun.S4)) { PreviewFacts.of(f, folder).forEach { FactRow(it) } }
-    val actions = buildList {
-      add(PreviewAction(label = t("action_open"), keyCap = "Enter", primary = true, onClick = onOpen))
-      add(PreviewAction(label = t("action_show_folder"), keyCap = "$mod Enter", onClick = onFolder))
-      if (onCopy != null && !hidden) {
-        add(PreviewAction(label = t("action_copy"), keyCap = "$mod C", icon = Icons.Copy, onClick = onCopy))
-      }
-      if (preview.full.available) {
-        add(PreviewAction(label = t("quick_full_preview"), keyCap = "$mod Shift Y", enabled = !hidden, onClick = onFull))
+    if (!hidden) {
+      PreviewMetaGrid(
+        folder = folder.ifBlank { "—" },
+        sizeAndKind = "${formatBytes(f.sizeBytes)} · ${kindLabel(f.kind)}",
+        modified = modifiedLabel,
+        whyMatched = matchReason,
+      )
+    }
+  }
+}
+
+private val PREVIEW_DATE_FMT: DateTimeFormatter = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.ENGLISH)
+
+@Composable
+private fun PreviewMetaGrid(folder: String, sizeAndKind: String, modified: String, whyMatched: String) {
+  val tk = LocalSunlight.current
+  val cardShape = RoundedCornerShape(10.dp)
+  Column(
+    Modifier
+      .fillMaxWidth()
+      .clip(cardShape)
+      .background(tk.paper)
+      .border(Sun.Hairline, tk.line2, cardShape)
+      .padding(horizontal = Sun.S12, vertical = Sun.S8),
+    verticalArrangement = Arrangement.spacedBy(6.dp),
+  ) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Sun.S12)) {
+      MetaCell(t("fact_folder"), folder, Modifier.weight(1f))
+      MetaCell(t("fact_size"), sizeAndKind, Modifier.weight(1f))
+    }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Sun.S12)) {
+      MetaCell(t("fact_modified"), modified, Modifier.weight(1f))
+      MetaCell(t("quick_why_matched"), whyMatched, Modifier.weight(1f))
+    }
+  }
+}
+
+@Composable
+private fun MetaCell(label: String, value: String, modifier: Modifier = Modifier) {
+  val tk = LocalSunlight.current
+  Column(modifier, verticalArrangement = Arrangement.spacedBy(1.dp)) {
+    Text(label, style = SunType.Caption, color = tk.ink2, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Text(value, style = SunType.CaptionBold, color = tk.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+  }
+}
+
+/** Spotlight/Raycast-grade right-hand Calculator & Unit Converter Preview Card inside Quick Search. */
+@Composable
+fun CalcQuickPreview(
+  calc: CalcResult,
+  mod: String,
+  copied: Boolean,
+  onCopy: () -> Unit,
+  onClose: () -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  val tk = LocalSunlight.current
+  Column(
+    modifier
+      .testTag("quick_calc_preview")
+      .background(tk.paper2)
+      .semantics { contentDescription = t("quick_calc_label") }
+      .padding(horizontal = Sun.S16, vertical = Sun.S12),
+    verticalArrangement = Arrangement.spacedBy(Sun.S12),
+  ) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Sun.S8)) {
+      Text(
+        t("quick_calc_label"),
+        style = SunType.PanelTitle,
+        color = tk.ink,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.weight(1f),
+      )
+      A11yIconButton(Icons.Close, t("quick_preview_close"), onClose)
+    }
+
+    Box(frame(Modifier.weight(1f), tk), contentAlignment = Alignment.Center) {
+      Column(
+        Modifier.fillMaxWidth().padding(horizontal = Sun.S24, vertical = Sun.S20),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Sun.S12),
+      ) {
+        val badgeShape = RoundedCornerShape(10.dp)
+        Box(
+          Modifier
+            .size(40.dp)
+            .clip(badgeShape)
+            .background(tk.marker.copy(alpha = 0.22f))
+            .border(Sun.Hairline, tk.marker.copy(alpha = 0.70f), badgeShape),
+          contentAlignment = Alignment.Center,
+        ) {
+          Text(
+            "=",
+            style = SunType.Heading.copy(fontSize = 22.sp, fontWeight = FontWeight.Bold),
+            color = tk.ink,
+          )
+        }
+
+        Text(
+          calc.expression,
+          style = SunType.BodyLarge,
+          color = tk.ink2,
+          textAlign = TextAlign.Center,
+          maxLines = 2,
+          overflow = TextOverflow.Ellipsis,
+        )
+
+        SelectionContainer {
+          Text(
+            calc.formatted,
+            style = SunType.Heading.copy(
+              fontSize = 38.sp,
+              lineHeight = 44.sp,
+              fontWeight = FontWeight.Bold,
+              fontFeatureSettings = "tnum",
+            ),
+            color = tk.ink,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+          )
+        }
+
+        val detail = calc.detail
+        if (!detail.isNullOrBlank()) {
+          val detailShape = RoundedCornerShape(999.dp)
+          Text(
+            detail,
+            style = SunType.CaptionBold.copy(fontFeatureSettings = "tnum"),
+            color = tk.ink2,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+              .clip(detailShape)
+              .background(tk.paper2)
+              .border(Sun.Hairline, tk.line2, detailShape)
+              .padding(horizontal = 10.dp, vertical = 4.dp),
+          )
+        }
+
+        val btnShape = RoundedCornerShape(10.dp)
+        val btnBg = if (copied) tk.good else tk.marker
+        val btnFg = if (copied) tk.paper else tk.onMarker
+        val btnLabel = if (copied) "✓ ${t("quick_calc_copied")}" else "↵ ${t("quick_calc_copy_result")}"
+        Row(
+          Modifier
+            .testTag("quick_calc_copy_btn")
+            .padding(top = Sun.S4)
+            .clip(btnShape)
+            .background(btnBg)
+            .a11yClickable("$btnLabel ($mod C)", btnShape, onCopy)
+            .padding(horizontal = Sun.S16, vertical = 9.dp),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+          Text(
+            btnLabel,
+            style = SunType.Label.copy(fontWeight = FontWeight.Bold),
+            color = btnFg,
+            maxLines = 1,
+          )
+        }
       }
     }
-    PreviewActionGrid(actions)
+  }
+}
+
+/** Clean, crash-proof side preview for installed desktop application rows (shows native icon, bundle ID, and location). */
+@Composable
+private fun AppQuickPreview(
+  app: trawl.desktop.apps.AppEntry,
+  onClose: () -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  val tk = LocalSunlight.current
+  val folder = remember(app.path) { PathText.tilde(java.io.File(app.path).parent.orEmpty()) }
+  Column(
+    modifier.background(tk.paper2).semantics { contentDescription = t("quick_preview_label") }
+      .padding(horizontal = Sun.S16, vertical = Sun.S12),
+    verticalArrangement = Arrangement.spacedBy(Sun.S12),
+  ) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Sun.S8)) {
+      Text(app.name, style = SunType.PanelTitle, color = tk.ink, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+      A11yIconButton(Icons.Close, t("quick_preview_close"), onClose)
+    }
+    Box(frame(Modifier.weight(1f), tk), contentAlignment = Alignment.Center) {
+      Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Sun.S12)) {
+        AppIconThumb(app, 84.dp)
+        Text(t("kind_app"), style = SunType.PanelDetail, color = tk.ink2)
+      }
+    }
+    PreviewMetaGrid(
+      folder = folder.ifBlank { "—" },
+      sizeAndKind = t("kind_app"),
+      modified = app.bundleId?.takeIf { it.isNotBlank() } ?: "—",
+      whyMatched = t("badge_app"),
+    )
   }
 }
 
@@ -207,8 +448,12 @@ private fun PictureBox(f: IndexedFile, preview: QuickPreviewApi, blurred: Boolea
 }
 
 /**
- * A video's live frame synced to the playback/scrub position (or an audio tile), paired with an interactive timeline scrubber showing
- * start/end duration, a match-moment marker pin, and a live moving playhead. Shared by the quick panel and the main window's preview.
+ * A video's live hardware-decoded frame stream synced to the playback/scrub position (or an audio tile), paired with an interactive
+ * timeline scrubber showing start/end duration, a match-moment marker pin, and a live moving playhead.
+ * Shared by Organize/Clean QuickLook, the main window's preview, and the quick panel.
+ *
+ * Frame updates (24-30 FPS) and playhead ticks (~25 Hz) are isolated into scoped sub-composables so playback never recomposes
+ * surrounding text snippets, buttons, or QuickLook/Organize chrome.
  */
 @Composable
 fun MediaBox(
@@ -222,65 +467,95 @@ fun MediaBox(
 ) {
   val tk = LocalSunlight.current
   val player = preview.player
-  // Switching files stops any active audio/video playback immediately and leaves the next file Idle until Play is clicked.
-  DisposableEffect(f.id, player) { onDispose { player?.stop() } }
+  val videoPlayer = preview.videoPlayer
   val file = remember(f.id) { preview.fileOf(f) }
-  val rawPlayState: PlayState = if (player != null) player.state.collectAsState().value else PlayState.Idle
-  val playerFile = if (player != null) player.activeFile.collectAsState().value else null
-  // Ignore any playback state belonging to a different file (eliminates even 1-frame state bleed on rapid switching).
-  val playState: PlayState = if (playerFile != null && playerFile.absolutePath == file.absolutePath) rawPlayState else PlayState.Idle
+  // Switching files stops any active audio/video playback immediately and leaves the next file Idle until Play is clicked.
+  DisposableEffect(f.id, player, videoPlayer) {
+    onDispose {
+      videoPlayer?.stop()
+      player?.stop()
+    }
+  }
+
   val durationMs = (f.durationMs ?: 0L).coerceAtLeast(0L)
   var seekMs by remember(f.id, from) { mutableStateOf(from.coerceAtLeast(0L)) }
   var userSeeked by remember(f.id, from) { mutableStateOf(false) }
-  val activeMs = when (val s = playState) {
-    is PlayState.Playing -> (s.fromMs + s.elapsedMs).let { pos -> if (durationMs > 0L) pos.coerceIn(0L, durationMs) else pos }
-    else -> seekMs
+  var stillFrame by remember(f.id, f.modifiedMillis) { mutableStateOf<Loaded>(if (video) Loaded.Wait else Loaded.Empty) }
+  var fallbackPolling by remember(f.id, f.modifiedMillis) { mutableStateOf(false) }
+
+  // Only changes on Play / Seek-while-playing / Stop / Done (0 recompositions/sec during steady playback).
+  val rawSession = if (player != null) player.session.collectAsState().value else null
+  val activeSession = rawSession?.takeIf { it.file.absolutePath == file.absolutePath }
+  val streamingActive = video && activeSession != null
+
+  // Start/restart the continuous 24-30 FPS hardware video stream on every play/seek session for this file.
+  LaunchedEffect(f.id, video, activeSession?.id, videoPlayer) {
+    if (!video) return@LaunchedEffect
+    val s = activeSession
+    if (s != null && videoPlayer != null && player != null) {
+      fallbackPolling = false
+      videoPlayer.start(
+        file = file,
+        fromMs = s.fromMs,
+        spanMs = s.spanMs,
+        clockMs = { player.livePositionMs(file) },
+      )
+    } else {
+      videoPlayer?.stop()
+      if (s != null && videoPlayer == null) fallbackPolling = true
+    }
   }
-  val playing = playState is PlayState.Loading || playState is PlayState.Playing
-  // 1 s cadence while playing (with monotonic guard so a slow decode never jumps backwards); exact 250 ms bucket on seek.
-  val stepMs = if (playing) 1_000L else 250L
-  val frameBucket = (activeMs / stepMs) * stepMs
-  var frameLoaded by remember(f.id, f.modifiedMillis) { mutableStateOf<Loaded>(if (video) Loaded.Wait else Loaded.Empty) }
-  var lastFrameMs by remember(f.id, f.modifiedMillis) { mutableStateOf(-1L) }
-  val latestBucket = androidx.compose.runtime.rememberUpdatedState(frameBucket)
-  val latestPlaying = androidx.compose.runtime.rememberUpdatedState(playing)
-  // Reset monotonic frame guard whenever playback starts fresh so replaying from an earlier timestamp never freezes at the old end frame.
-  LaunchedEffect(f.id, playing) {
-    if (playing) lastFrameMs = -1L
-  }
-  // Conflated snapshotFlow lets slow (>1s) 4K HEVC/ffmpeg/MF keyframe decodes finish instead of getting cancelled every 1s tick.
+
+  // Still frame loader for initial open & paused scrubbing (250 ms bucket; skipped while live hardware video is streaming).
+  val pausedBucket = (seekMs / 250L) * 250L
+  val latestPausedBucket = androidx.compose.runtime.rememberUpdatedState(pausedBucket)
+  val latestStreaming = androidx.compose.runtime.rememberUpdatedState(streamingActive && !fallbackPolling)
   LaunchedEffect(f.id, f.modifiedMillis, video) {
-    if (!video) { frameLoaded = Loaded.Empty; return@LaunchedEffect }
-    androidx.compose.runtime.snapshotFlow { latestBucket.value }
+    if (!video) { stillFrame = Loaded.Empty; return@LaunchedEffect }
+    androidx.compose.runtime.snapshotFlow { latestPausedBucket.value }
       .conflate()
       .collect { bucket ->
-        if (latestPlaying.value && lastFrameMs >= 0L && bucket < lastFrameMs) return@collect
+        if (latestStreaming.value && stillFrame is Loaded.Ready) return@collect
         val next = preview.frame(f, bucket, FRAME_SIDE)
         currentCoroutineContext().ensureActive()
         if (next != null) {
-          lastFrameMs = bucket
-          frameLoaded = Loaded.Ready(next)
-        } else if (frameLoaded == Loaded.Wait) {
-          frameLoaded = Loaded.Empty
+          stillFrame = Loaded.Ready(next)
+        } else if (stillFrame == Loaded.Wait) {
+          stillFrame = Loaded.Empty
         }
       }
   }
 
+  // Fallback still-frame poller ONLY when no continuous videoStream decoder is available (e.g. legacy mock/decoder).
+  if (video && activeSession != null && fallbackPolling && player != null) {
+    FallbackVideoFramePoller(
+      f = f,
+      file = file,
+      durationMs = durationMs,
+      player = player,
+      preview = preview,
+      onFrame = { bmp -> stillFrame = Loaded.Ready(bmp) },
+    )
+  }
+
   Column(modifier, verticalArrangement = Arrangement.spacedBy(Sun.S8)) {
     Box(frame(Modifier.weight(1f), tk), contentAlignment = Alignment.Center) {
-      when (val fl = frameLoaded) {
-        is Loaded.Ready -> Image(
-          fl.image, contentDescription = t("quick_frame_at", formatDuration(activeMs)), modifier = Modifier.fillMaxSize().padding(Sun.S4), contentScale = ContentScale.Fit,
-        )
-        Loaded.Wait -> if (video) Text(t("quick_preview_loading"), style = SunType.PanelDetail, color = tk.ink2) else KindTile(f.kind, 72.dp, fileName = f.name)
-        Loaded.Empty -> KindTile(f.kind, 72.dp, fileName = f.name)
-      }
+      VideoSurfaceBox(
+        f = f,
+        file = file,
+        video = video,
+        seekMs = seekMs,
+        stillFrame = stillFrame,
+        videoPlayer = videoPlayer,
+        streamingActive = streamingActive,
+        onUnsupported = { fallbackPolling = true },
+      )
       // Corner expand button on videos so one click pops the clip straight into full native playback.
       if (video && onOpen != null) {
         Row(
           Modifier.align(Alignment.BottomStart).padding(Sun.S8).clip(RoundedCornerShape(8.dp))
             .background(tk.paper.copy(alpha = 0.90f)).border(Sun.Hairline, tk.line2, RoundedCornerShape(8.dp))
-            .a11yClickable(t("action_open"), RoundedCornerShape(8.dp)) { player?.stop(); onOpen() }
+            .a11yClickable(t("action_open"), RoundedCornerShape(8.dp)) { videoPlayer?.stop(); player?.stop(); onOpen() }
             .padding(horizontal = Sun.S8, vertical = 4.dp),
           verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
@@ -288,42 +563,183 @@ fun MediaBox(
           Text(t("action_open"), style = SunType.Caption, color = tk.ink)
         }
       }
-      // Live timestamp badge over the corner so video/audio position is immediately visible while playing or scrubbing.
-      if (durationMs > 0L || activeMs > 0L) {
-        val stamp = if (durationMs > 0L) "${formatDuration(activeMs)} / ${formatDuration(durationMs)}" else formatDuration(activeMs)
-        Text(
-          stamp,
-          style = SunType.Caption,
-          color = if (playing) tk.focus else tk.ink,
-          modifier = Modifier.align(Alignment.BottomEnd).padding(Sun.S8).clip(RoundedCornerShape(6.dp))
-            .background(tk.paper.copy(alpha = 0.88f)).border(Sun.Hairline, tk.line2, RoundedCornerShape(6.dp))
-            .padding(horizontal = Sun.S8, vertical = 2.dp),
-        )
-      }
+      // Isolated timestamp badge: ticks independently from the 30 FPS video surface and surrounding preview chrome.
+      MediaTimestampBadge(
+        file = file,
+        seekMs = seekMs,
+        durationMs = durationMs,
+        player = player,
+        modifier = Modifier.align(Alignment.BottomEnd).padding(Sun.S8),
+      )
     }
     val snippet = snippetText?.replace(Regex("\\s+"), " ")?.trim()?.takeIf { it.isNotBlank() }
     if (snippet != null) SnippetText(snippet, lines = 3, style = SunType.PanelDetail, modifier = Modifier.fillMaxWidth())
     if (durationMs > 0L) {
-      MediaTimeline(
-        currentMs = activeMs,
+      MediaTimelineHost(
+        file = file,
+        seekMs = seekMs,
         durationMs = durationMs,
         matchMs = from.takeIf { it > 0L && it <= durationMs },
-        playing = playing,
-        onSeek = { targetMs ->
-          lastFrameMs = -1L
+        player = player,
+        onSeek = { targetMs, isPlayingNow ->
           seekMs = targetMs
           userSeeked = true
-          if (playing && player != null) player.play(file, targetMs)
+          if (isPlayingNow && player != null) {
+            player.play(file, targetMs, allowSilentVideo = video, durationMs = durationMs)
+          }
         },
-        onJumpToMatch = { matchPos ->
-          lastFrameMs = -1L
+        onJumpToMatch = { matchPos, isPlayingNow ->
           seekMs = matchPos
           userSeeked = false
-          if (playing && player != null) player.play(file, trawl.desktop.PreviewPlayer.matchPlayStartMs(matchPos))
+          if (isPlayingNow && player != null) {
+            player.play(file, trawl.desktop.PreviewPlayer.matchPlayStartMs(matchPos), allowSilentVideo = video, durationMs = durationMs)
+          }
         },
       )
     }
-    PlayBar(preview, f, seekMs, playFrom = if (userSeeked) seekMs else trawl.desktop.PreviewPlayer.matchPlayStartMs(seekMs))
+    PlayBar(
+      preview = preview,
+      f = f,
+      from = seekMs,
+      playFrom = if (userSeeked) seekMs else trawl.desktop.PreviewPlayer.matchPlayStartMs(seekMs),
+      allowSilentVideo = video,
+      durationMs = durationMs,
+    )
+  }
+}
+
+/** Isolated 24-30 FPS video frame canvas: collecting [VideoStreamPlayer.state] here avoids recomposing controls or chrome. */
+@Composable
+private fun VideoSurfaceBox(
+  f: IndexedFile,
+  file: java.io.File,
+  video: Boolean,
+  seekMs: Long,
+  stillFrame: Loaded,
+  videoPlayer: VideoStreamPlayer?,
+  streamingActive: Boolean,
+  onUnsupported: () -> Unit,
+) {
+  val tk = LocalSunlight.current
+  val streamState = if (video && videoPlayer != null) videoPlayer.state.collectAsState().value else VideoFrameState.Idle
+  LaunchedEffect(streamState, file.absolutePath) {
+    if (streamState is VideoFrameState.Unsupported && streamState.filePath == file.absolutePath) {
+      onUnsupported()
+    }
+  }
+  val liveFrame = (streamState as? VideoFrameState.Frame)?.takeIf {
+    streamingActive && it.filePath == file.absolutePath
+  }
+  when {
+    liveFrame != null -> Image(
+      bitmap = liveFrame.image,
+      contentDescription = t("quick_frame_at", formatDuration(liveFrame.ptsMs)),
+      modifier = Modifier.fillMaxSize().padding(Sun.S4),
+      contentScale = ContentScale.Fit,
+    )
+    stillFrame is Loaded.Ready -> Image(
+      bitmap = stillFrame.image,
+      contentDescription = t("quick_frame_at", formatDuration(seekMs)),
+      modifier = Modifier.fillMaxSize().padding(Sun.S4),
+      contentScale = ContentScale.Fit,
+    )
+    stillFrame == Loaded.Wait && video -> Text(t("quick_preview_loading"), style = SunType.PanelDetail, color = tk.ink2)
+    else -> KindTile(f.kind, 72.dp, fileName = f.name)
+  }
+}
+
+/** Isolated corner timestamp pill: collects [PreviewPlayer.state] without recomposing the video surface or snippet. */
+@Composable
+private fun MediaTimestampBadge(
+  file: java.io.File,
+  seekMs: Long,
+  durationMs: Long,
+  player: trawl.desktop.PreviewPlayer?,
+  modifier: Modifier = Modifier,
+) {
+  val tk = LocalSunlight.current
+  val rawState = if (player != null) player.state.collectAsState().value else PlayState.Idle
+  val playerFile = if (player != null) player.activeFile.collectAsState().value else null
+  val playState = if (playerFile != null && playerFile.absolutePath == file.absolutePath) rawState else PlayState.Idle
+  val activeMs = when (playState) {
+    is PlayState.Playing -> (playState.fromMs + playState.elapsedMs).let { pos -> if (durationMs > 0L) pos.coerceIn(0L, durationMs) else pos }
+    else -> seekMs
+  }
+  val playing = playState is PlayState.Loading || playState is PlayState.Playing
+  if (durationMs > 0L || activeMs > 0L) {
+    val stamp = if (durationMs > 0L) "${formatDuration(activeMs)} / ${formatDuration(durationMs)}" else formatDuration(activeMs)
+    Text(
+      stamp,
+      style = SunType.Caption,
+      color = if (playing) tk.focus else tk.ink,
+      modifier = modifier.clip(RoundedCornerShape(6.dp))
+        .background(tk.paper.copy(alpha = 0.88f)).border(Sun.Hairline, tk.line2, RoundedCornerShape(6.dp))
+        .padding(horizontal = Sun.S8, vertical = 2.dp),
+    )
+  }
+}
+
+/** Isolated scrubber host: collects [PreviewPlayer.state] at ~25 Hz without recomposing the video surface or snippet. */
+@Composable
+private fun MediaTimelineHost(
+  file: java.io.File,
+  seekMs: Long,
+  durationMs: Long,
+  matchMs: Long?,
+  player: trawl.desktop.PreviewPlayer?,
+  onSeek: (targetMs: Long, playing: Boolean) -> Unit,
+  onJumpToMatch: (matchMs: Long, playing: Boolean) -> Unit,
+) {
+  val rawState = if (player != null) player.state.collectAsState().value else PlayState.Idle
+  val playerFile = if (player != null) player.activeFile.collectAsState().value else null
+  val playState = if (playerFile != null && playerFile.absolutePath == file.absolutePath) rawState else PlayState.Idle
+  val playing = playState is PlayState.Loading || playState is PlayState.Playing
+  val activeMs = when (playState) {
+    is PlayState.Playing -> (playState.fromMs + playState.elapsedMs).let { pos -> if (durationMs > 0L) pos.coerceIn(0L, durationMs) else pos }
+    else -> seekMs
+  }
+  MediaTimeline(
+    currentMs = activeMs,
+    durationMs = durationMs,
+    matchMs = matchMs,
+    playing = playing,
+    onSeek = { targetMs -> onSeek(targetMs, playing) },
+    onJumpToMatch = { matchPos -> onJumpToMatch(matchPos, playing) },
+  )
+}
+
+/** Fallback poller used only when a custom/mock decoder does not implement continuous [MediaDecoder.videoStream]. */
+@Composable
+private fun FallbackVideoFramePoller(
+  f: IndexedFile,
+  file: java.io.File,
+  durationMs: Long,
+  player: trawl.desktop.PreviewPlayer,
+  preview: QuickPreviewApi,
+  onFrame: (ImageBitmap) -> Unit,
+) {
+  val rawState by player.state.collectAsState()
+  val playerFile by player.activeFile.collectAsState()
+  val playState = if (playerFile?.absolutePath == file.absolutePath) rawState else PlayState.Idle
+  val activeMs = when (playState) {
+    is PlayState.Playing -> (playState.fromMs + playState.elapsedMs).let { pos -> if (durationMs > 0L) pos.coerceIn(0L, durationMs) else pos }
+    else -> 0L
+  }
+  val bucket = (activeMs / 250L) * 250L
+  val latestBucket = androidx.compose.runtime.rememberUpdatedState(bucket)
+  LaunchedEffect(f.id, f.modifiedMillis) {
+    var lastBucket = -1L
+    androidx.compose.runtime.snapshotFlow { latestBucket.value }
+      .conflate()
+      .collect { b ->
+        if (lastBucket >= 0L && b <= lastBucket) return@collect
+        val next = preview.frame(f, b, FRAME_SIDE)
+        currentCoroutineContext().ensureActive()
+        if (next != null) {
+          lastBucket = b
+          onFrame(next)
+        }
+      }
   }
 }
 
@@ -394,7 +810,14 @@ private fun MediaTimeline(
 
 /** Play from a moment, with what it is doing said in words. Hidden when this computer has no player. */
 @Composable
-fun PlayBar(preview: QuickPreviewApi, f: IndexedFile, from: Long, playFrom: Long = from) {
+fun PlayBar(
+  preview: QuickPreviewApi,
+  f: IndexedFile,
+  from: Long,
+  playFrom: Long = from,
+  allowSilentVideo: Boolean = false,
+  durationMs: Long = 0L,
+) {
   val tk = LocalSunlight.current
   val player = preview.player ?: return
   val file = remember(f.id) { preview.fileOf(f) }
@@ -413,7 +836,9 @@ fun PlayBar(preview: QuickPreviewApi, f: IndexedFile, from: Long, playFrom: Long
     val label = if (playing) t("quick_play_stop") else t("quick_play_from", formatDuration(from))
     Row(
       Modifier.clip(RoundedCornerShape(24.dp)).background(tk.paper).border(Sun.Hairline, tk.line2, RoundedCornerShape(24.dp))
-        .a11yClickable(label, RoundedCornerShape(24.dp)) { if (playing) player.stop() else player.play(file, playFrom) }
+        .a11yClickable(label, RoundedCornerShape(24.dp)) {
+          if (playing) player.stop() else player.play(file, playFrom, allowSilentVideo = allowSilentVideo, durationMs = durationMs)
+        }
         .padding(horizontal = Sun.S16, vertical = Sun.S8),
       verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Sun.S8),
     ) {

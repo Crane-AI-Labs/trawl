@@ -98,6 +98,92 @@ class QuickPanelLogicTest {
     assertEquals(listOf(1L, 2L, 3L, 4L), vm.state.value.hits.map { it.file.id })
   }
 
+  @Test fun `quick search respects initial filter, inline chip switching, and reopen reset`() = runTest(dispatcher) {
+    val seenFilters = mutableListOf<KindFilter>()
+    val photoFile = IndexedFile(10L, "fake://10", "DCIM/p.jpg", "p.jpg", FileKind.IMAGE, null, 100L, 10_000L)
+    val docFile = IndexedFile(11L, "fake://11", "Docs/d.pdf", "d.pdf", FileKind.PDF, null, 100L, 11_000L)
+    val engine = object : SearchEngine {
+      override val status = MutableStateFlow(IndexStatus(filesKnown = 2, filesSearchable = 2))
+      override val settings = MutableStateFlow(FindrSettings())
+      override suspend fun search(query: String, filter: KindFilter, limit: Int, view: ResultView) =
+        SearchResults(query, emptyList(), 0, 1L, indexIncomplete = false)
+      override fun searchProgressive(query: String, filter: KindFilter, limit: Int, meaningDelayMs: Long, view: ResultView): Flow<SearchResults> {
+        seenFilters += filter
+        val matched = when (filter) {
+          KindFilter.PHOTOS -> listOf(SearchHit(photoFile, 9.0, MatchReason.WORDS))
+          KindFilter.DOCUMENTS -> listOf(SearchHit(docFile, 9.0, MatchReason.WORDS))
+          else -> listOf(SearchHit(photoFile, 9.0, MatchReason.WORDS), SearchHit(docFile, 8.0, MatchReason.WORDS))
+        }
+        return flowOf(SearchResults(query, matched, matched.size, 1L, indexIncomplete = false))
+      }
+      override suspend fun recent(filter: KindFilter, limit: Int, view: ResultView): List<IndexedFile> = when (filter) {
+        KindFilter.PHOTOS -> listOf(photoFile)
+        KindFilter.DOCUMENTS -> listOf(docFile)
+        else -> listOf(photoFile, docFile)
+      }
+      override fun startIndexing() = Unit
+      override fun pauseIndexing() = Unit
+      override fun resumeIndexing() = Unit
+      override suspend fun deleteIndex() = Forgotten(0, 0)
+      override suspend fun updateSettings(transform: (FindrSettings) -> FindrSettings) = Unit
+    }
+
+    val vm = QuickSearchViewModel(engine, initialFilter = KindFilter.PHOTOS)
+    advanceUntilIdle()
+    assertEquals(KindFilter.PHOTOS, vm.state.value.filter)
+    // Tapping a 1-tap kind chip surfaces recent files of that kind immediately even before typing
+    assertEquals(listOf(10L), vm.state.value.hits.map { it.file.id })
+
+    vm.setQuery("receipt")
+    advanceUntilIdle()
+    assertEquals(KindFilter.PHOTOS, seenFilters.last())
+    assertEquals(listOf(10L), vm.state.value.hits.map { it.file.id })
+
+    vm.setFilter(KindFilter.DOCUMENTS)
+    advanceUntilIdle()
+    assertEquals(KindFilter.DOCUMENTS, seenFilters.last())
+    assertEquals(listOf(11L), vm.state.value.hits.map { it.file.id })
+
+    vm.resetForReopen(KindFilter.ALL)
+    advanceUntilIdle()
+    assertEquals(KindFilter.ALL, vm.state.value.filter)
+    assertEquals("", vm.state.value.query)
+    assertTrue(vm.state.value.hits.isEmpty())
+  }
+
+  @Test fun `quick search blocked initially does not fetch recents behind lock screen`() = runTest(dispatcher) {
+    var recentCalls = 0
+    val photoFile = IndexedFile(10L, "fake://10", "DCIM/p.jpg", "p.jpg", FileKind.IMAGE, null, 100L, 10_000L)
+    val engine = object : SearchEngine {
+      override val status = MutableStateFlow(IndexStatus(filesKnown = 1, filesSearchable = 1))
+      override val settings = MutableStateFlow(FindrSettings())
+      override suspend fun search(query: String, filter: KindFilter, limit: Int, view: ResultView) =
+        SearchResults(query, emptyList(), 0, 1L, indexIncomplete = false)
+      override fun searchProgressive(query: String, filter: KindFilter, limit: Int, meaningDelayMs: Long, view: ResultView): Flow<SearchResults> =
+        flowOf(SearchResults(query, emptyList(), 0, 1L, indexIncomplete = false))
+      override suspend fun recent(filter: KindFilter, limit: Int, view: ResultView): List<IndexedFile> {
+        recentCalls++
+        return listOf(photoFile)
+      }
+      override fun startIndexing() = Unit
+      override fun pauseIndexing() = Unit
+      override fun resumeIndexing() = Unit
+      override suspend fun deleteIndex() = Forgotten(0, 0)
+      override suspend fun updateSettings(transform: (FindrSettings) -> FindrSettings) = Unit
+    }
+
+    val vm = QuickSearchViewModel(engine, initialFilter = KindFilter.PHOTOS, initialBlocked = true)
+    advanceUntilIdle()
+    assertEquals("Blocked ViewModel must never fetch recents while locked", 0, recentCalls)
+    assertTrue(vm.state.value.hits.isEmpty())
+
+    // Unlocking then runs the pending kind filter cleanly
+    vm.setBlocked(false)
+    advanceUntilIdle()
+    assertEquals(1, recentCalls)
+    assertEquals(listOf(10L), vm.state.value.hits.map { it.file.id })
+  }
+
   // Copy's path resolution (formerly QuickActions.pathFromIndex) now lives in, and is tested by,
   // com.craneai.findr.ui.common.FileActionsTest: the panel's Copy delegates to FileActions.clipboardUri.
 }

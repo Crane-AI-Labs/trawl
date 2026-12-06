@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -85,16 +86,28 @@ fun ResultMenu(ui: MainUi, c: AppController, row: ResultRow) {
   // files is sensitive (one question for a whole selection); marking is the privacy package's own entry.
   val privacy = LocalPrivacyUi.current
   val blur = trawl.desktop.privacy.LocalPreviewBlur.current
+  val settings by c.settings.collectAsState()
   fun leaving(ids: Collection<Long>, action: () -> Unit) { if (privacy == null) action() else privacy.leave(ids, action) }
   val several = ui.multi && f.id in ui.picked
   val items = if (several) {
     val files = pickedFiles(ui, c)
     val n = files.size
     val ids = files.map { it.id }
+    val mcpEligible = if (settings.mcpEnabled) files.filterNot { trawl.desktop.mcp.McpPrivacy.isExcluded(it) } else emptyList()
     buildList {
       add(MenuItem(tn("action_copy_n", n, formatCount(n)), Icons.Copy, "$mod C") { close(); leaving(ids) { c.copyFiles(files) } })
       add(MenuItem(t("action_show_folders"), Icons.FolderOpen, "$mod Enter") { close(); leaving(ids) { c.showInFolders(files) } })
       if (c.canShare) add(MenuItem(tn("action_share_n", n, formatCount(n)), Icons.Share, null) { close(); leaving(ids) { c.share(files) } })
+      if (mcpEligible.isNotEmpty()) {
+        val anyAllowed = mcpEligible.any { c.isFileAllowedForMcp(it) }
+        add(
+          MenuItem(
+            if (anyAllowed) t("mcp_action_hide") else t("mcp_action_share"),
+            if (anyAllowed) Icons.Lock else Icons.Plug,
+            null,
+          ) { close(); c.setMcpFilesAccessible(mcpEligible, allow = !anyAllowed) },
+        )
+      }
       if (privacy != null && files.any { !it.sensitive }) {
         add(MenuItem(t("sensitive_mark"), Icons.Lock, null) { close(); privacy.mark(ids, true) })
       }
@@ -105,7 +118,20 @@ fun ResultMenu(ui: MainUi, c: AppController, row: ResultRow) {
     add(MenuItem(t("action_copy"), Icons.Copy, "$mod C") { close(); leaving(listOf(f.id)) { c.copyFiles(listOf(f)) } })
     add(MenuItem(t("action_copy_path"), Icons.Copy, "$mod Shift C") { close(); leaving(listOf(f.id)) { c.copyPath(f) } })
     if (c.canShare) add(MenuItem(t("action_share"), Icons.Share, null) { close(); leaving(listOf(f.id)) { c.share(listOf(f)) } })
-    if (c.canFindSimilar(f)) add(MenuItem(t("action_find_similar"), Icons.ImageSearch, "$mod Shift S") { close(); c.findSimilar(f, nameHidden = blur.hides(f)) })
+    if (c.canFindSimilar(f)) {
+      add(MenuItem(t("action_find_similar"), Icons.ImageSearch, "$mod Shift S") { close(); c.findSimilar(f, nameHidden = blur.hides(f)) })
+      add(MenuItem(t("action_select_similar"), Icons.Sparkles, null) { close(); ui.selectSimilarSeed = f })
+    }
+    if (settings.mcpEnabled && !trawl.desktop.mcp.McpPrivacy.isExcluded(f)) {
+      val allowed = c.isFileAllowedForMcp(f)
+      add(
+        MenuItem(
+          if (allowed) t("mcp_action_hide") else t("mcp_action_share"),
+          if (allowed) Icons.Lock else Icons.Plug,
+          null,
+        ) { close(); c.setMcpFileAccessible(f, allow = !allowed) },
+      )
+    }
     // Marking is the person's own word for "this one is private": the file then stays out of results until they show sensitive files.
     // A file that is only sensitive because of its folder cannot be unmarked here (the folder rule is in Settings, Privacy).
     if (privacy != null && (f.markedSensitive || !f.sensitive)) {

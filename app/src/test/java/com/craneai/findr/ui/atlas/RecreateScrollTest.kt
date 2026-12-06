@@ -11,7 +11,8 @@ import org.junit.Test
 class RecreateScrollTest : AtlasTestBase() {
   @get:Rule val rule = createEmptyComposeRule()
 
-  private fun headerShown() = rule.onAllNodes(hasTestTag("filters-header"), useUnmergedTree = true).fetchSemanticsNodes().size
+  private fun topStripShown() = rule.onAllNodes(hasTestTag("slim-top-strip"), useUnmergedTree = true).fetchSemanticsNodes().size
+  private fun firstFeedHeadingShown() = rule.onAllNodes(androidx.compose.ui.test.hasText("Recent documents", substring = true), useUnmergedTree = true).fetchSemanticsNodes().size
 
   @Test fun recreateKeepsTheScrollPlace() {
     val a = Atlas(rule, "t-recreate-scroll")
@@ -21,10 +22,10 @@ class RecreateScrollTest : AtlasTestBase() {
       a.launchSearch(c, v)
       a.settle(300)
       rule.onNode(androidx.compose.ui.test.hasScrollToIndexAction()).performScrollToIndex(30); a.settle(200)
-      assertEquals("setup: the filters row should have scrolled away", 0, headerShown())
+      assertEquals("setup: top section should have scrolled away", 0, firstFeedHeadingShown())
       a.reconfigure(Cfg(1.3f))
       a.settle(500)
-      assertEquals("the list went back to the top after recreate", 0, headerShown())
+      assertEquals("the list went back to the top after recreate (topStrip=${topStripShown()})", 0, firstFeedHeadingShown())
     }
     a.assertNoFailures()
   }

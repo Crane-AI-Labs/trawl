@@ -116,7 +116,11 @@ class ParityShotsTest {
       ResultRow(entry(3, a1, FileKind.AUDIO, 252_000), "remember to bring the blue folder on Thursday", MatchReason.BOTH, null, true, startMs = 83_000),
       ResultRow(entry(4, File(dir, "Holiday.mp4").also { it.writeBytes(ByteArray(10)) }, FileKind.VIDEO, 754_000), null, null, null, false, startMs = null),
     )
-    val ready = { rows.take(2).all { c.frames.peek(c.fileOf(it.file), FrameThumbs.momentFor(it.startMs, it.file.durationMs)) != null } }
+    val ready = {
+      rows.take(2).all {
+        c.frames.peek(c.fileOf(it.file), FrameThumbs.momentFor(it.startMs, it.file.durationMs), modifiedMillis = it.file.modifiedMillis) != null
+      }
+    }
     try {
       both("video-rows", waitMs = 20_000, ready = ready) {
         Column(Modifier.width(1100.dp).padding(Sun.S20)) {

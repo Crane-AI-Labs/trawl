@@ -7,15 +7,25 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -23,19 +33,28 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.craneai.findr.core.FileKind
 import com.craneai.findr.core.IndexedFile
+import com.craneai.findr.ui.common.formatBytes
 import com.craneai.findr.ui.common.formatCount
 import com.craneai.findr.ui.theme.LocalSunlight
+import java.io.File
+import kotlinx.coroutines.launch
+import trawl.desktop.clean.DuplicateScanner
+import trawl.desktop.clean.SmartKeepRanker
+import trawl.desktop.rethrowIfCancellationOrFatal
 import trawl.desktop.t
 import trawl.desktop.tn
 import trawl.desktop.ui.Icons
 import trawl.desktop.ui.Sun
-import trawl.desktop.ui.SunButton
+import trawl.desktop.ui.SunDivider
 import trawl.desktop.ui.SunIconButton
 import trawl.desktop.ui.SunOutlinedButton
 import trawl.desktop.ui.SunTextButton
 import trawl.desktop.ui.SunType
 import trawl.desktop.ui.a11yLive
+import trawl.desktop.ui.clean.CleanFileThumb
+import trawl.desktop.ui.clean.TrashConfirmDialog
 import trawl.desktop.ui.kindIcon
 
 /**
@@ -104,7 +123,7 @@ fun PickMark(on: Boolean, modifier: Modifier = Modifier) {
   ) { if (on) Icon(Icons.Check, contentDescription = null, tint = tk.onMarker, modifier = Modifier.size(16.dp)) }
 }
 
-/** What the bar over the list does to the chosen results. */
+/** What the bar over the list and the reworked Multi-Select Inspector do to the chosen results. */
 class PickActions(
   val canShare: Boolean,
   val onCopy: () -> Unit,
@@ -113,6 +132,13 @@ class PickActions(
   val onAll: () -> Unit,
   val onClose: () -> Unit,
   val onRemoveFromIndex: (() -> Unit)? = null,
+  val onSelectSimilar: (() -> Unit)? = null,
+  val onCheckDuplicates: (suspend () -> DuplicateScanner.ScanResult)? = null,
+  val onOpenClean: (() -> Unit)? = null,
+  val onOrganizeIntoFolders: (() -> Unit)? = null,
+  val onMoveToFolder: (() -> Unit)? = null,
+  val onTrash: ((permanent: Boolean) -> Unit)? = null,
+  val fileOf: (IndexedFile) -> File = { File(SmartKeepRanker.pathOf(it)) },
 )
 
 /** The bar over the list while several results are chosen: how many, then Copy, Show in folders, Share (where the computer has it), Select all, and a way out. */
@@ -133,48 +159,304 @@ fun SelectionBar(count: Int, actions: PickActions, modifier: Modifier = Modifier
   }
 }
 
-/** The right-hand pane while several results are chosen: how many, the first few names, and the same actions as large buttons. */
+/**
+ * Reworked right-hand Multi-Select Inspector (Board 1):
+ * - Header: `N selected · X MB` + `Clear (Esc)`
+ * - Compact visual thumbnail strip (up to 5 thumbnails honoring `PreviewBlur` + `+N` overflow badge) + kind breakdown + `Show/Hide list`
+ * - Aligned 2x2 live actions (`Select similar…`, `Check duplicates`, `Copy files`, `Show in folders`) + full-width `Share N files`
+ * - Clearly separated Removal Zone distinguishing `Hide from Trawl` (index only, files stay on disk) from `Move N files to Trash` (OS Trash, with confirmation dialog).
+ * Zero unwired/placeholder buttons.
+ */
 @Composable
 fun MultiPane(files: List<IndexedFile>, actions: PickActions, modifier: Modifier = Modifier) {
   val tk = LocalSunlight.current
   val n = files.size
+  val totalBytes = remember(files) { files.sumOf { it.sizeBytes } }
   val blur = trawl.desktop.privacy.LocalPreviewBlur.current
-  Column(modifier.padding(Sun.S24), verticalArrangement = Arrangement.spacedBy(Sun.S12)) {
-    Text(tn("select_count", n, formatCount(n)), style = SunType.Heading, color = tk.ink, modifier = Modifier.a11yLive())
-    Text(t("select_pane_body"), style = SunType.Body, color = tk.ink2)
-    Column(verticalArrangement = Arrangement.spacedBy(Sun.S4)) {
-      files.take(NAMES_SHOWN).forEach { f ->
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Sun.S8)) {
-          Icon(kindIcon(f.kind), contentDescription = null, tint = tk.ink2, modifier = Modifier.size(Sun.IconSmall))
-          Text(if (blur.hides(f)) t("hidden_tile") else f.name, style = SunType.Body, color = tk.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        }
-      }
-      if (n > NAMES_SHOWN) Text(t("select_more_names", formatCount(n - NAMES_SHOWN)), style = SunType.Caption, color = tk.ink2)
-    }
-    Spacer(Modifier.height(Sun.S4))
-    SunButton(onClick = actions.onCopy) {
-      Icon(Icons.Copy, contentDescription = null, modifier = Modifier.size(Sun.IconSmall))
-      Spacer(Modifier.width(Sun.S8))
-      Text(tn("action_copy_n", n, formatCount(n)), style = SunType.Label)
-    }
-    SunOutlinedButton(onClick = actions.onShow) {
-      Icon(Icons.FolderOpen, contentDescription = null, modifier = Modifier.size(Sun.IconSmall))
-      Spacer(Modifier.width(Sun.S8))
-      Text(t("action_show_folders"), style = SunType.Label)
-    }
-    if (actions.canShare) SunOutlinedButton(onClick = actions.onShare) {
-      Icon(Icons.Share, contentDescription = null, modifier = Modifier.size(Sun.IconSmall))
-      Spacer(Modifier.width(Sun.S8))
-      Text(tn("action_share_n", n, formatCount(n)), style = SunType.Label)
-    }
-    actions.onRemoveFromIndex?.let { remove ->
-      SunOutlinedButton(onClick = remove, danger = true) {
-        Icon(Icons.Close, contentDescription = null, modifier = Modifier.size(Sun.IconSmall))
-        Spacer(Modifier.width(Sun.S8))
-        Text(tn("action_remove_from_index_n", n, formatCount(n)), style = SunType.Label)
+  val scope = trawl.desktop.rememberSafeCoroutineScope("multi-pane")
+  val selectionKey = remember(files) { files.map { it.id } }
+
+  var listExpanded by remember(selectionKey) { mutableStateOf(false) }
+  var checkingDups by remember(selectionKey) { mutableStateOf(false) }
+  var dupResult by remember(selectionKey) { mutableStateOf<DuplicateScanner.ScanResult?>(null) }
+  var dupError by remember(selectionKey) { mutableStateOf<String?>(null) }
+  var confirmTrash by remember(selectionKey) { mutableStateOf(false) }
+
+  val kindSummary = remember(files) {
+    val counts = LinkedHashMap<FileKind, Int>()
+    files.forEach { f -> counts[f.kind] = (counts[f.kind] ?: 0) + 1 }
+    counts.entries.take(3).joinToString(" · ") { (kind, c) ->
+      when (kind) {
+        FileKind.IMAGE -> tn("count_photos", c, formatCount(c))
+        FileKind.SCREENSHOT -> tn("count_screenshots", c, formatCount(c))
+        FileKind.VIDEO -> tn("count_videos", c, formatCount(c))
+        FileKind.AUDIO -> tn("count_recordings", c, formatCount(c))
+        FileKind.DOCUMENT, FileKind.PDF -> tn("count_documents_pdfs", c, formatCount(c))
+        FileKind.OTHER -> tn("count_files", c, formatCount(c))
       }
     }
   }
+
+  Column(
+    modifier.background(tk.paper2).verticalScroll(rememberScrollState()).padding(Sun.S16),
+    verticalArrangement = Arrangement.spacedBy(Sun.S8),
+  ) {
+    // Header: N selected · X MB + Clear (Esc)
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Sun.S8)) {
+      Row(Modifier.weight(1f), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(Sun.S8)) {
+        Text(
+          tn("select_count", n, formatCount(n)),
+          style = SunType.Heading,
+          color = tk.ink,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
+          modifier = Modifier.a11yLive(),
+        )
+        Text("· ${formatBytes(totalBytes)}", style = SunType.Label, color = tk.ink2, maxLines = 1)
+      }
+      SunTextButton(onClick = actions.onClose) {
+        Text(t("multi_clear_esc"), style = SunType.Label)
+      }
+    }
+
+    // Compact visual thumbnail strip (up to 5 + overflow badge)
+    if (files.isNotEmpty()) {
+      val shown = files.take(THUMBS_SHOWN)
+      val extra = (n - shown.size).coerceAtLeast(0)
+      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Sun.S8), verticalAlignment = Alignment.CenterVertically) {
+        shown.forEach { f ->
+          val shape = RoundedCornerShape(8.dp)
+          Box(
+            Modifier.size(44.dp).clip(shape).background(tk.paper).border(Sun.Hairline, tk.line2, shape),
+            contentAlignment = Alignment.Center,
+          ) {
+            CleanFileThumb(file = f, diskFile = actions.fileOf(f), hidden = blur.hides(f), side = 128, modifier = Modifier.fillMaxSize())
+          }
+        }
+        if (extra > 0) {
+          val shape = RoundedCornerShape(8.dp)
+          Box(
+            Modifier.size(44.dp).clip(shape).background(tk.paper).border(Sun.Hairline, tk.line, shape),
+            contentAlignment = Alignment.Center,
+          ) {
+            Text("+${formatCount(extra)}", style = SunType.Label, color = tk.ink)
+          }
+        }
+      }
+    }
+
+    // Kind summary + Show/Hide list toggle
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Sun.S8)) {
+      Text(kindSummary, style = SunType.Caption, color = tk.ink2, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+      SunTextButton(onClick = { listExpanded = !listExpanded }) {
+        Text(if (listExpanded) t("multi_hide_list") else t("multi_show_list"), style = SunType.Label)
+        Spacer(Modifier.width(4.dp))
+        Icon(if (listExpanded) Icons.ExpandLess else Icons.ExpandMore, contentDescription = null, modifier = Modifier.size(Sun.IconSmall))
+      }
+    }
+
+    if (listExpanded) {
+      Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(tk.paper)
+          .border(Sun.Hairline, tk.line2, RoundedCornerShape(8.dp)).padding(Sun.S12),
+        verticalArrangement = Arrangement.spacedBy(Sun.S4),
+      ) {
+        files.take(NAMES_SHOWN).forEach { f ->
+          Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Sun.S8)) {
+            Icon(kindIcon(f.kind), contentDescription = null, tint = tk.ink2, modifier = Modifier.size(Sun.IconSmall))
+            Text(
+              if (blur.hides(f)) t("hidden_tile") else f.name,
+              style = SunType.Body,
+              color = tk.ink,
+              maxLines = 1,
+              overflow = TextOverflow.Ellipsis,
+              modifier = Modifier.weight(1f),
+            )
+            Text(formatBytes(f.sizeBytes), style = SunType.Caption, color = tk.ink2)
+          }
+        }
+        if (n > NAMES_SHOWN) {
+          Text(t("select_more_names", formatCount(n - NAMES_SHOWN)), style = SunType.Caption, color = tk.ink2)
+        }
+      }
+    }
+
+    if (actions.onOrganizeIntoFolders != null || actions.onMoveToFolder != null) {
+      SunDivider()
+      Text(t("multi_organize_heading"), style = SunType.CaptionBold, color = tk.ink2)
+      actions.onOrganizeIntoFolders?.let { organize ->
+        Button(
+          onClick = organize,
+          modifier = Modifier.fillMaxWidth().heightIn(min = 40.dp),
+          shape = RoundedCornerShape(10.dp),
+          colors = ButtonDefaults.buttonColors(containerColor = tk.marker, contentColor = tk.onMarker),
+        ) {
+          Icon(Icons.Sparkles, contentDescription = null, modifier = Modifier.size(Sun.IconSmall))
+          Spacer(Modifier.width(6.dp))
+          Text(t("multi_organize_into_folders"), style = SunType.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+      }
+      actions.onMoveToFolder?.let { move ->
+        SunOutlinedButton(onClick = move, modifier = Modifier.fillMaxWidth().heightIn(min = 38.dp)) {
+          Icon(Icons.DriveFileMove, contentDescription = null, modifier = Modifier.size(Sun.IconSmall))
+          Spacer(Modifier.width(6.dp))
+          Text(t("multi_move_to_folder"), style = SunType.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+      }
+    }
+
+    SunDivider()
+    Text(t("multi_actions_heading"), style = SunType.CaptionBold, color = tk.ink2)
+
+    // Aligned 2x2 actions grid (strictly live wired actions only)
+    if (actions.onSelectSimilar != null || actions.onCheckDuplicates != null) {
+      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Sun.S8)) {
+        if (actions.onSelectSimilar != null) {
+          SunOutlinedButton(onClick = actions.onSelectSimilar, modifier = Modifier.weight(1f).heightIn(min = 38.dp)) {
+            Icon(Icons.Sparkles, contentDescription = null, modifier = Modifier.size(Sun.IconSmall))
+            Spacer(Modifier.width(6.dp))
+            Text(t("action_select_similar"), style = SunType.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+          }
+        }
+        if (actions.onCheckDuplicates != null) {
+          SunOutlinedButton(
+            onClick = {
+              if (!checkingDups) {
+                checkingDups = true
+                dupError = null
+                scope.launch {
+                  try {
+                    dupResult = actions.onCheckDuplicates.invoke()
+                  } catch (t: Throwable) {
+                    t.rethrowIfCancellationOrFatal()
+                    dupError = trawl.desktop.UserErrorMapper.toUserMessage(t, "clean_error_failed")
+                  } finally {
+                    checkingDups = false
+                  }
+                }
+              }
+            },
+            enabled = !checkingDups,
+            modifier = Modifier.weight(1f).heightIn(min = 38.dp),
+          ) {
+            Icon(Icons.Copy, contentDescription = null, modifier = Modifier.size(Sun.IconSmall))
+            Spacer(Modifier.width(6.dp))
+            Text(
+              if (checkingDups) t("multi_checking_dups") else t("multi_check_duplicates"),
+              style = SunType.Label,
+              maxLines = 1,
+              overflow = TextOverflow.Ellipsis,
+            )
+          }
+        }
+      }
+    }
+
+    if (dupError != null) {
+      Text(dupError!!, style = SunType.Caption, color = tk.danger)
+    } else if (dupResult != null) {
+      val res = dupResult!!
+      val groups = res.groups
+      val cardShape = RoundedCornerShape(8.dp)
+      Row(
+        Modifier.fillMaxWidth().clip(cardShape).background(tk.paper).border(Sun.Hairline, tk.line2, cardShape)
+          .padding(horizontal = Sun.S12, vertical = Sun.S8),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Sun.S8),
+      ) {
+        Icon(if (groups.isEmpty()) Icons.Check else Icons.Warning, contentDescription = null, tint = if (groups.isEmpty()) tk.good else tk.ink, modifier = Modifier.size(Sun.IconSmall))
+        val msg = if (groups.isEmpty()) {
+          t("multi_dups_none", formatCount(n))
+        } else {
+          val reclaim = groups.sumOf { it.reclaimableBytes }
+          tn("multi_dups_found", groups.size, formatCount(groups.size), formatBytes(reclaim))
+        }
+        Text(msg, style = SunType.Caption, color = tk.ink, modifier = Modifier.weight(1f))
+        if (groups.isNotEmpty() && actions.onOpenClean != null) {
+          SunTextButton(onClick = actions.onOpenClean) { Text(t("action_clean"), style = SunType.Label) }
+        }
+      }
+    }
+
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Sun.S8)) {
+      SunOutlinedButton(onClick = actions.onCopy, modifier = Modifier.weight(1f).heightIn(min = 38.dp)) {
+        Icon(Icons.Copy, contentDescription = null, modifier = Modifier.size(Sun.IconSmall))
+        Spacer(Modifier.width(6.dp))
+        Text(t("multi_copy_files"), style = SunType.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      }
+      SunOutlinedButton(onClick = actions.onShow, modifier = Modifier.weight(1f).heightIn(min = 38.dp)) {
+        Icon(Icons.FolderOpen, contentDescription = null, modifier = Modifier.size(Sun.IconSmall))
+        Spacer(Modifier.width(6.dp))
+        Text(t("action_show_folders"), style = SunType.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      }
+    }
+
+    if (actions.canShare) {
+      SunOutlinedButton(onClick = actions.onShare, modifier = Modifier.fillMaxWidth().heightIn(min = 38.dp)) {
+        Icon(Icons.Share, contentDescription = null, modifier = Modifier.size(Sun.IconSmall))
+        Spacer(Modifier.width(Sun.S8))
+        Text(tn("action_share_n", n, formatCount(n)), style = SunType.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      }
+    }
+
+    // Clearly separated Removal Zone: Hide from Trawl (index only) vs Move N files to Trash (OS Trash)
+    if (actions.onRemoveFromIndex != null || actions.onTrash != null) {
+      SunDivider()
+      Text(t("multi_remove_heading"), style = SunType.CaptionBold, color = tk.ink2)
+
+      actions.onRemoveFromIndex?.let { remove ->
+        val cardShape = RoundedCornerShape(10.dp)
+        Row(
+          Modifier.fillMaxWidth().clip(cardShape).background(tk.paper).border(Sun.Hairline, tk.line2, cardShape)
+            .padding(horizontal = Sun.S12, vertical = Sun.S8),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(Sun.S12),
+        ) {
+          Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(t("multi_hide_title"), style = SunType.Label, color = tk.ink)
+            Text(t("multi_hide_subtitle"), style = SunType.Caption, color = tk.ink2)
+          }
+          SunOutlinedButton(onClick = remove) {
+            Text(t("multi_hide_action"), style = SunType.Label)
+          }
+        }
+      }
+
+      actions.onTrash?.let {
+        val cardShape = RoundedCornerShape(10.dp)
+        Row(
+          Modifier.fillMaxWidth().clip(cardShape).background(tk.danger.copy(alpha = 0.08f))
+            .border(Sun.Hairline, tk.danger.copy(alpha = 0.65f), cardShape)
+            .padding(horizontal = Sun.S12, vertical = Sun.S8),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(Sun.S12),
+        ) {
+          Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(tn("multi_trash_title", n, formatCount(n)), style = SunType.Label, color = tk.danger)
+            Text(t("multi_trash_subtitle", formatBytes(totalBytes)), style = SunType.Caption, color = tk.ink2)
+          }
+          SunOutlinedButton(onClick = { confirmTrash = true }, danger = true) {
+            Icon(Icons.Delete, contentDescription = null, modifier = Modifier.size(Sun.IconSmall))
+            Spacer(Modifier.width(4.dp))
+            Text(t("multi_trash_action"), style = SunType.Label)
+          }
+        }
+      }
+    }
+  }
+
+  if (confirmTrash && actions.onTrash != null) {
+    TrashConfirmDialog(
+      count = n,
+      totalBytes = totalBytes,
+      onConfirm = { permanent ->
+        confirmTrash = false
+        actions.onTrash.invoke(permanent)
+      },
+      onDismiss = { confirmTrash = false },
+    )
+  }
 }
 
-private const val NAMES_SHOWN = 8
+private const val THUMBS_SHOWN = 5
+private const val NAMES_SHOWN = 12

@@ -86,7 +86,7 @@ class QuickPanelCompletenessTest {
       hit(1, FileKind.VIDEO, "clip.mp4"),
       hit(2, FileKind.AUDIO, "memo.m4a"),
       hit(3, FileKind.IMAGE, "receipt.jpg"),
-      hit(4, FileKind.DOCUMENT, "notes.md"),
+      hit(4, FileKind.DOCUMENT, "memo.md"),
       hit(5, FileKind.SCREENSHOT, "screen.png"),
       hit(6, FileKind.PDF, "contract.pdf"),
     )
@@ -101,5 +101,192 @@ class QuickPanelCompletenessTest {
 
     val audioQuery = ControllerQuickSearch.prioritizeHits(hits, "voice recording")
     assertEquals(listOf(1L, 2L, 3L, 4L, 5L, 6L), audioQuery.map { it.file.id })
+  }
+
+  @Test fun quickPanelSupportsInlineTypeAndExtFiltersStandaloneAndWithWords() = runBlocking {
+    val data = Files.createTempDirectory("trawl-quick-inline-data").toFile()
+    val root = Files.createTempDirectory("trawl-quick-inline-files").toFile()
+    val now = 1_790_000_000_000L
+    val photo = File(root, "sunset-beach.jpg").apply { writeBytes(byteArrayOf(1, 2, 3)) }
+    val shot = File(root, "CleanShot 2026-11-28.png").apply { writeBytes(byteArrayOf(1, 2, 3)) }
+    val pdf = File(root, "beach-invoice.pdf").apply { writeText("beach invoice pdf") }
+    val txt = File(root, "beach-notes.txt").apply { writeText("beach notes txt") }
+    val vid = File(root, "beach-clip.mp4").apply { writeBytes(byteArrayOf(1, 2, 3)) }
+
+    val seedStore = com.craneai.findr.index.IndexStore.open(File(data, "index"), log = {})
+    try {
+      fun seed(f: File, kind: FileKind, mtime: Long, text: String? = null) {
+        val p = f.toPath().toAbsolutePath().normalize()
+        val rec = com.craneai.findr.index.CrawlRecord(
+          volume = trawl.desktop.Crawler.VOLUME,
+          mediaStoreId = trawl.desktop.Crawler.idOf(p),
+          uri = p.toUri().toString(),
+          relativePath = "",
+          name = f.name,
+          kind = kind,
+          mimeType = null,
+          sizeBytes = f.length(),
+          modifiedMillis = mtime,
+          dateMillis = mtime,
+        )
+        seedStore.upsertFromCrawl(listOf(rec))
+        var id = -1L
+        seedStore.read { db -> db.query("SELECT id FROM files WHERE volume = ? AND uri = ?", trawl.desktop.Crawler.VOLUME, rec.uri) { id = it.getLong(0) } }
+        if (text != null) {
+          seedStore.saveSegments(
+            id,
+            listOf(com.craneai.findr.index.Segment(com.craneai.findr.index.SegmentKind.CHUNK, com.craneai.findr.index.Modality.TEXT, text = text)),
+            com.craneai.findr.index.FileState.UNDERSTOOD,
+          )
+        }
+      }
+      seed(photo, FileKind.IMAGE, now - 1_000L, "sunset beach ocean")
+      seed(shot, FileKind.IMAGE, now - 2_000L, "beach wifi screenshot")
+      seed(pdf, FileKind.PDF, now - 3_000L, "beach invoice contract")
+      seed(txt, FileKind.DOCUMENT, now - 4_000L, "beach invoice notes")
+      seed(vid, FileKind.VIDEO, now - 5_000L, "beach wave video")
+    } finally {
+      seedStore.close()
+    }
+
+    trawl.desktop.SettingsStore(data).save(trawl.desktop.Settings(onboarded = true, folders = listOf(root.absolutePath), indexPaused = true))
+    val c = AppController(dataDir = data, userFolders = Platform.UserFolders(data, data, data), logSink = {})
+    try {
+      waitFor("index opened") { c.searchApi.recent(KindFilter.ALL).files.size == 5 }
+      val quick = ControllerQuickSearch(c, meaningDelayMs = 0L)
+
+      // Standalone `type:photo` returns ONLY photos + screenshots (zero docs/PDFs/videos)
+      val photosOnly = quick.search("type:photo").first()
+      assertEquals(setOf("sunset-beach.jpg", "CleanShot 2026-11-28.png"), photosOnly.map { it.file.name }.toSet())
+
+      // Standalone `type:video` returns ONLY videos
+      val videosOnly = quick.search("type:video").first()
+      assertEquals(listOf("beach-clip.mp4"), videosOnly.map { it.file.name })
+
+      // Standalone `type:screenshot` returns ONLY screenshots via cross-OS heuristic
+      val shotsOnly = quick.search("type:screenshot").first()
+      assertEquals(listOf("CleanShot 2026-11-28.png"), shotsOnly.map { it.file.name })
+
+      // Standalone `ext:pdf` returns ONLY PDFs
+      val pdfsOnly = quick.search("ext:pdf").first()
+      assertEquals(listOf("beach-invoice.pdf"), pdfsOnly.map { it.file.name })
+
+      // Query words + inline filter (`beach type:photo`, `beach ext:pdf`, `beach type:video`)
+      val beachPhotos = quick.search("beach type:photo").first()
+      assertTrue(beachPhotos.isNotEmpty() && beachPhotos.all { it.file.kind == FileKind.IMAGE || it.file.kind == FileKind.SCREENSHOT })
+      val beachPdfs = quick.search("beach ext:pdf").first()
+      assertEquals(listOf("beach-invoice.pdf"), beachPdfs.map { it.file.name })
+      val beachVideos = quick.search("beach type:video").first()
+      assertEquals(listOf("beach-clip.mp4"), beachVideos.map { it.file.name })
+
+      // Inline filter pill label formatting
+      trawl.desktop.Strings.use(java.util.Locale.ENGLISH)
+      assertEquals("Photos", trawl.desktop.ui.quick.quickInlineFilterLabel(trawl.desktop.InlineQueryFilters.parse("type:photo")))
+      assertEquals("Screenshot", trawl.desktop.ui.quick.quickInlineFilterLabel(trawl.desktop.InlineQueryFilters.parse("type:screenshot")))
+      assertEquals("Documents · .pdf", trawl.desktop.ui.quick.quickInlineFilterLabel(trawl.desktop.InlineQueryFilters.parse("type:doc ext:pdf invoice")))
+      assertEquals(".mp4", trawl.desktop.ui.quick.quickInlineFilterLabel(trawl.desktop.InlineQueryFilters.parse("ext:mp4")))
+      assertEquals(null, trawl.desktop.ui.quick.quickInlineFilterLabel(trawl.desktop.InlineQueryFilters.parse("plain query")))
+    } finally {
+      c.close()
+      data.deleteRecursively()
+      root.deleteRecursively()
+    }
+  }
+
+  @Test fun stage2UpgradeNeverJumpsBackToDocumentPileAndLocksCursorOnceUserPressesDown() = runBlocking {
+    val docA = hit(10, FileKind.PDF, "doc-a.pdf")
+    val docB = hit(11, FileKind.DOCUMENT, "doc-b.txt")
+    val photo1 = hit(20, FileKind.IMAGE, "photo-1.jpg")
+    val photo2 = hit(21, FileKind.IMAGE, "photo-2.jpg")
+
+    // Scenario A: User has NOT pressed Down when Stage 2 upgrades top results to photos ->
+    // selection MUST stay at index 0 (photo1, NEVER following unchosen Stage-1 docA down to index 2!),
+    // and pressing Down MUST walk visual order strictly 0 -> 1 -> 2 -> 3!
+    run {
+      val gate = kotlinx.coroutines.CompletableDeferred<Unit>()
+      val api = object : QuickSearchApi {
+        override fun search(query: String): Flow<List<QuickHit>> = kotlinx.coroutines.flow.flow {
+          if (query.isBlank()) { emit(emptyList()); return@flow }
+          emit(listOf(docA, docB))
+          gate.await()
+          emit(listOf(photo1, photo2, docA, docB))
+        }
+        override fun open(file: IndexedFile) {}
+        override fun showInFolder(file: IndexedFile) {}
+      }
+      val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+      val st = QuickPanelState(api, scope, onClose = {}, debounceMs = 10L, onOpenFullSearch = {})
+      try {
+        st.setQuery("beach")
+        waitFor("stage 1") { st.answered.value == "beach" && st.hits.value.size == 2 }
+        assertEquals(0, st.selected.value)
+        gate.complete(Unit)
+        waitFor("stage 2") { st.hits.value.size == 4 }
+        assertEquals(listOf(20L, 21L, 10L, 11L), st.hits.value.map { it.file.id })
+        assertEquals(0, st.selected.value, "Unselected user must stay at index 0 (photo-1), NEVER jump down to doc-a!")
+        assertEquals("photo-1.jpg", st.current?.file?.name)
+
+        // Pressing Down walks visual order strictly: photo1 (0) -> photo2 (1) -> docA (2) -> docB (3)
+        st.onKey(QuickKey.DOWN); assertEquals(0, st.selected.value); assertEquals("photo-1.jpg", st.current?.file?.name)
+        st.onKey(QuickKey.DOWN); assertEquals(1, st.selected.value); assertEquals("photo-2.jpg", st.current?.file?.name)
+        st.onKey(QuickKey.DOWN); assertEquals(2, st.selected.value); assertEquals("doc-a.pdf", st.current?.file?.name)
+        st.onKey(QuickKey.DOWN); assertEquals(3, st.selected.value); assertEquals("doc-b.txt", st.current?.file?.name)
+      } finally {
+        scope.cancel()
+      }
+    }
+
+    // Scenario B: User ALREADY pressed Down during Stage 1 -> Stage 2 arrives with photos ->
+    // user's selected file stays anchored at its exact index (zero jump!), newly arrived photos append calmly below,
+    // and pressing Down advances strictly to visual index i + 1!
+    run {
+      val gate = kotlinx.coroutines.CompletableDeferred<Unit>()
+      val api = object : QuickSearchApi {
+        override fun search(query: String): Flow<List<QuickHit>> = kotlinx.coroutines.flow.flow {
+          if (query.isBlank()) { emit(emptyList()); return@flow }
+          emit(listOf(docA, docB))
+          gate.await()
+          emit(listOf(photo1, photo2, docA, docB))
+        }
+        override fun open(file: IndexedFile) {}
+        override fun showInFolder(file: IndexedFile) {}
+      }
+      val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+      val st = QuickPanelState(api, scope, onClose = {}, debounceMs = 10L, onOpenFullSearch = {})
+      try {
+        st.setQuery("beach")
+        waitFor("stage 1") { st.answered.value == "beach" && st.hits.value.size == 2 }
+        st.onKey(QuickKey.DOWN) // selects row 0 (docA)
+        assertEquals(0, st.selected.value)
+        assertEquals("doc-a.pdf", st.current?.file?.name)
+        gate.complete(Unit)
+        waitFor("stage 2 merged") { st.hits.value.size == 4 }
+        assertEquals(0, st.selected.value, "Selected row must stay anchored at exact index 0 when Stage 2 arrives")
+        assertEquals("doc-a.pdf", st.current?.file?.name, "Selected file ID must remain anchored across Stage 2")
+        assertEquals(listOf(10L, 20L, 21L, 11L), st.hits.value.map { it.file.id })
+        // Pressing Down moves strictly to visual index 1 (photo-1), never jumping backwards
+        st.onKey(QuickKey.DOWN)
+        assertEquals(1, st.selected.value)
+        assertEquals("photo-1.jpg", st.current?.file?.name)
+      } finally {
+        scope.cancel()
+      }
+    }
+
+    // Scenario C: Exact filename matches (`Compute Card.jpeg`, `card_9_large1a5a.jpeg`) stay ahead of
+    // semantic-only scans (`Scan 1.jpeg`, `Scan 2.jpeg`) on Stage 2!
+    val scan1 = hit(101, FileKind.IMAGE, "Scan 1.jpeg")
+    val scan2 = hit(102, FileKind.IMAGE, "Scan 2.jpeg")
+    val computeCard = hit(103, FileKind.IMAGE, "Compute Card.jpeg")
+    val card9 = hit(104, FileKind.IMAGE, "card_9_large1a5a.jpeg")
+    val promoted = ControllerQuickSearch.promoteExactFilenameMatches(
+      listOf(scan1, scan2, computeCard, card9),
+      "card",
+    )
+    assertEquals(
+      listOf("Compute Card.jpeg", "card_9_large1a5a.jpeg", "Scan 1.jpeg", "Scan 2.jpeg"),
+      promoted.map { it.file.name },
+      "Exact filename matches for 'card' must stay ahead of semantic-only scans on Stage 2",
+    )
   }
 }

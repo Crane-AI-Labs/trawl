@@ -9,6 +9,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineScope
@@ -126,21 +127,24 @@ class QuickKeysTest {
     }
   }
 
-  @Test fun showInFolderIsCommandEnterOnAMacAndCtrlEnterElsewhere() {
-    assertEquals(QuickKey.SHOW_IN_FOLDER, quickKeyFor(Key.Enter, true, ctrl = false, meta = true, os = Os.MAC))
+  @Test fun fullSearchIsCommandEnterOnAMacAndCtrlEnterElsewhereAndRevealIsModR() {
+    assertEquals(QuickKey.OPEN_FULL_SEARCH, quickKeyFor(Key.Enter, true, ctrl = false, meta = true, os = Os.MAC))
     assertEquals(QuickKey.OPEN, quickKeyFor(Key.Enter, true, ctrl = true, meta = false, os = Os.MAC))
-    assertEquals(QuickKey.SHOW_IN_FOLDER, quickKeyFor(Key.Enter, true, ctrl = true, meta = false, os = Os.WINDOWS))
-    assertEquals(QuickKey.SHOW_IN_FOLDER, quickKeyFor(Key.Enter, true, ctrl = true, meta = false, os = Os.LINUX))
+    assertEquals(QuickKey.OPEN_FULL_SEARCH, quickKeyFor(Key.Enter, true, ctrl = true, meta = false, os = Os.WINDOWS))
+    assertEquals(QuickKey.OPEN_FULL_SEARCH, quickKeyFor(Key.Enter, true, ctrl = true, meta = false, os = Os.LINUX))
     assertEquals(QuickKey.OPEN, quickKeyFor(Key.Enter, true, ctrl = false, meta = true, os = Os.WINDOWS))
+    assertEquals(QuickKey.SHOW_IN_FOLDER, quickKeyFor(Key.R, true, ctrl = false, meta = true, os = Os.MAC))
+    assertEquals(QuickKey.SHOW_IN_FOLDER, quickKeyFor(Key.R, true, ctrl = true, meta = false, os = Os.WINDOWS))
+    assertEquals(QuickKey.SHOW_IN_FOLDER, quickKeyFor(Key.R, true, ctrl = true, meta = false, os = Os.LINUX))
   }
 
-  @Test fun shiftEnterMapsToOpenTopWithoutConflictingWithShowInFolder() {
+  @Test fun shiftEnterMapsToOpenTopWithoutConflictingWithFullSearch() {
     for (os in Os.entries) {
       assertEquals(QuickKey.OPEN_TOP, quickKeyFor(Key.Enter, true, ctrl = false, meta = false, os = os, shift = true))
       assertEquals(QuickKey.OPEN_TOP, quickKeyFor(Key.NumPadEnter, true, ctrl = false, meta = false, os = os, shift = true))
     }
-    assertEquals(QuickKey.SHOW_IN_FOLDER, quickKeyFor(Key.Enter, true, ctrl = false, meta = true, os = Os.MAC, shift = true))
-    assertEquals(QuickKey.SHOW_IN_FOLDER, quickKeyFor(Key.Enter, true, ctrl = true, meta = false, os = Os.LINUX, shift = true))
+    assertEquals(QuickKey.OPEN_FULL_SEARCH, quickKeyFor(Key.Enter, true, ctrl = false, meta = true, os = Os.MAC, shift = true))
+    assertEquals(QuickKey.OPEN_FULL_SEARCH, quickKeyFor(Key.Enter, true, ctrl = true, meta = false, os = Os.LINUX, shift = true))
   }
 }
 
@@ -198,8 +202,10 @@ class QuickPanelStateTest {
 
   @Test fun arrowsMoveTheSelectionAndStopAtTheEnds() = withPanel { st, _, _ ->
     eventually("recent files") { st.hits.value.size == 3 }
-    assertEquals(0, st.selected.value)
+    assertTrue(st.isCompactNow)
     st.onKey(QuickKey.UP); assertEquals(0, st.selected.value)
+    // First Down from compact summon expands into Recent at row 0; next two step to row 1 and row 2
+    st.onKey(QuickKey.DOWN); assertFalse(st.isCompactNow); assertEquals(0, st.selected.value)
     st.onKey(QuickKey.DOWN); st.onKey(QuickKey.DOWN); assertEquals(2, st.selected.value)
     st.onKey(QuickKey.DOWN); assertEquals(2, st.selected.value)
     st.onKey(QuickKey.FIRST); assertEquals(0, st.selected.value)
@@ -208,6 +214,7 @@ class QuickPanelStateTest {
 
   @Test fun enterOpensTheSelectedFileAndClosesThePanel() = withPanel { st, api, closed ->
     eventually("recent files") { st.hits.value.size == 3 }
+    st.expand()
     st.onKey(QuickKey.DOWN)
     st.onKey(QuickKey.OPEN)
     assertEquals(listOf(files[1]), api.opened)
@@ -250,7 +257,7 @@ class QuickPanelStateTest {
     assertFalse(st.userSelectedRow.value)
   }
 
-  @Test fun enterWithNonBlankUnselectedQueryOpensFullSearchImmediatelyWithoutOpeningStaleRecentFile() = runBlocking {
+  @Test fun typingAndPressingEnterOpensFullSearchImmediatelyWithoutOpeningStaleRecentFile() = runBlocking {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val api = FakeSearch(files)
     val fullSearch = mutableListOf<String>()
@@ -261,6 +268,8 @@ class QuickPanelStateTest {
       eventually("recent files") { st.hits.value.size == 3 }
       st.setQuery("  tax return  ")
       assertFalse(st.userSelectedRow.value)
+      assertFalse(st.previewing.value)
+      // Plain Enter while typing (no row selected) opens full Trawl search with the query (never opening a stale recent file!)
       st.onKey(QuickKey.OPEN)
       assertEquals(listOf("tax return"), fullSearch)
       assertTrue(api.opened.isEmpty(), "must never open a stale recent file during debounce")
@@ -268,7 +277,7 @@ class QuickPanelStateTest {
     } finally { scope.cancel() }
   }
 
-  @Test fun arrowingSelectsRowSoEnterOpensFileAndTypingResetsSelectionFlag() = runBlocking {
+  @Test fun arrowingSelectsRowSoEnterOpensFileAndTypingResetsSelectionBackToFullSearch() = runBlocking {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val api = FakeSearch(files)
     val fullSearch = mutableListOf<String>()
@@ -277,11 +286,12 @@ class QuickPanelStateTest {
     try {
       st.setQuery("invoice")
       eventually("invoice hits") { st.answered.value == "invoice" && st.hits.value.size == 2 }
-      // First Down highlights row 0 cleanly (no implicit highlight before arrowing); second Down moves to row 1.
+      // Row 0 is NOT highlighted before pressing Down: 1st Down highlights row 0, 2nd Down moves to row 1!
+      assertFalse(st.userSelectedRow.value)
       st.onKey(QuickKey.DOWN)
       assertTrue(st.userSelectedRow.value)
       assertEquals(0, st.selected.value)
-      // Pressing Up from row 0 returns cleanly to the search box (unselected).
+      // Up from row 0 returns cleanly to the unselected search box
       st.onKey(QuickKey.UP)
       assertFalse(st.userSelectedRow.value)
       st.onKey(QuickKey.DOWN)
@@ -293,12 +303,16 @@ class QuickPanelStateTest {
       assertTrue(fullSearch.isEmpty())
       assertEquals(1, closed)
 
-      // Typing a new query resets userSelectedRow so Enter goes back to opening full search.
+      // Typing a new query resets selection so plain Enter opens full Trawl search again, while Shift+Enter opens #1 directly!
       st.setQuery("holiday")
       assertFalse(st.userSelectedRow.value)
-      eventually("holiday hit") { st.answered.value == "holiday" }
+      eventually("holiday hit") { st.answered.value == "holiday" && st.hits.value.size == 1 }
+      assertNotNull(st.searchElapsedMs.value)
       st.onKey(QuickKey.OPEN)
       assertEquals(listOf("holiday"), fullSearch)
+      st.onKey(QuickKey.OPEN_TOP)
+      assertEquals(listOf(files[1], files[2]), api.opened)
+      assertEquals(2, closed)
     } finally { scope.cancel() }
   }
 
@@ -329,7 +343,7 @@ class QuickPanelStateTest {
     } finally { scope.cancel() }
   }
 
-  @Test fun blankQueryEnterStillOpensSelectedRecentFileEvenWhenFullSearchWired() = runBlocking {
+  @Test fun blankQueryEnterExpandsFirstThenOpensSelectedRecentFileEvenWhenFullSearchWired() = runBlocking {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val api = FakeSearch(files)
     val fullSearch = mutableListOf<String>()
@@ -337,6 +351,13 @@ class QuickPanelStateTest {
     val st = QuickPanelState(api, scope, onClose = { closed++ }, debounceMs = 20, onOpenFullSearch = { fullSearch += it })
     try {
       eventually("recent files") { st.hits.value.size == 3 }
+      assertTrue(st.isCompactNow)
+      // 1st Enter from compact summon expands into Recent without blindly opening an invisible file
+      st.onKey(QuickKey.OPEN)
+      assertFalse(st.isCompactNow)
+      assertTrue(api.opened.isEmpty())
+      assertEquals(0, closed)
+      // 2nd Enter opens visible Recent row 0 cleanly
       st.onKey(QuickKey.OPEN)
       assertEquals(listOf(files[0]), api.opened)
       assertTrue(fullSearch.isEmpty())

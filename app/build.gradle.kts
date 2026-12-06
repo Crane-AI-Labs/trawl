@@ -22,8 +22,8 @@ android {
     applicationId = "com.craneai.findr"
     minSdk = 30   // MediaStore generations (the change journal Findr's crawler relies on) start at Android 11
     targetSdk = 36   // compile against 37, but keep 36 runtime behaviour until it's tested
-    versionCode = 13
-    versionName = "1.2.0"
+    versionCode = 14
+    versionName = "1.3.0"
     // Compose UI tests (src/androidTest): screenshot-free checks of the Sunlight components on a phone.
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     // The ABI is per edition (productFlavors below): the full app is 64-bit only, Trawl Go is 32-bit only.
@@ -230,7 +230,14 @@ android {
     // Screenshot tests (Robolectric + Compose UI test) read the app's resources, strings and themes.
     unitTests.isIncludeAndroidResources = true
     // The app-path benchmark harness (src/test/.../harness) loads tens of thousands of vectors; the 512 MB default is too small.
-    unitTests.all { it.maxHeapSize = "4g" }
+    // On macOS, keep Robolectric/AWT GradleWorkerMain invisible in background so tests never steal Full-Screen Space focus.
+    unitTests.all {
+      it.maxHeapSize = "4g"
+      if (System.getProperty("os.name").startsWith("Mac")) {
+        it.systemProperty("apple.awt.UIElement", "true")
+        it.jvmArgs("-Dapple.awt.UIElement=true")
+      }
+    }
   }
 }
 

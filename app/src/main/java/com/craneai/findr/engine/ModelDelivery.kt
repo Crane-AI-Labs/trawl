@@ -9,6 +9,7 @@ import com.craneai.findr.core.DeliveryPhase
 import com.craneai.findr.core.DeliveryService
 import com.craneai.findr.core.DeliveryState
 import com.craneai.findr.core.FindrLog as Log
+import com.craneai.findr.core.rethrowIfCancellationOrFatal
 import com.craneai.findr.core.ChoiceKeyValue
 import com.craneai.findr.core.ModelChoice
 import com.craneai.findr.core.ModelChoiceStore
@@ -374,6 +375,7 @@ class ModelDelivery(
               cancelled = { cancelled },
             )
           } catch (t: Throwable) {
+            t.rethrowIfCancellationOrFatal()
             Log.w(TAG, "bundle install failed", t)
             com.craneai.findr.diag.Diag.handled(com.craneai.findr.diag.HandledKind.MODEL_INSTALL, t)
             // A full disk, a file that ran out, a file that cannot be opened: each says what it is, not "damaged" for all of them.

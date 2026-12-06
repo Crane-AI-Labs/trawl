@@ -71,31 +71,67 @@ fun addOnProblemText(p: AddOnProblem): String = when (p) {
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun AddOnsSection(manager: AddOnManager, privacy: PrivacyController, modelsDir: File, speechInstalled: Boolean = false, searchFolders: () -> List<File> = { Platform.userFolders().let { listOf(it.downloads, it.documents) } }) {
+fun AddOnsSection(
+  manager: AddOnManager,
+  privacy: PrivacyController,
+  modelsDir: File,
+  speechInstalled: Boolean = false,
+  activeSpeechPack: String? = null,
+  onSelectSpeechPack: (String?) -> Unit = {},
+  searchFolders: () -> List<File> = { Platform.userFolders().let { listOf(it.downloads, it.documents) } },
+  showPrivacy: Boolean = true,
+  showSpeech: Boolean = true,
+) {
   val states by manager.states.collectAsState()
   val settings by privacy.settings.collectAsState()
   var removing by remember { mutableStateOf<AddOnDef?>(null) }
 
   // The update notice reads a few zip headers in the usual folders: off the UI thread, and again after any change.
   val updates by produceState(emptyList<AddOnUpdate>(), states, settings.dismissedUpdates) {
-    value = withContext(Dispatchers.IO) { runCatching { UpdateNotice.find(modelsDir, searchFolders(), dismissed = privacy::updateDismissed) }.getOrDefault(emptyList()) }
+    value = withContext(Dispatchers.IO) { trawl.desktop.runCatchingNonFatal { UpdateNotice.find(modelsDir, searchFolders(), dismissed = privacy::updateDismissed) }.getOrDefault(emptyList()) }
   }
 
-  SectionHeading(t("settings_addons_title"))
-  Text(t("addons_intro"), style = SunType.Body, color = MaterialTheme.colorScheme.onBackground)
-  Spacer(Modifier.height(Sun.S12))
+  if (showPrivacy) {
+    SectionHeading(t("settings_addons_title"))
+    Text(t("addons_intro"), style = SunType.Body, color = MaterialTheme.colorScheme.onBackground)
+    Spacer(Modifier.height(Sun.S12))
+  }
   Column(verticalArrangement = Arrangement.spacedBy(Sun.S12)) {
-    for (def in AddOnCatalog.all) {
+    for (def in AddOnCatalog.core) {
+      val isSpeechCore = def.bundled
+      if (isSpeechCore && !showSpeech) continue
+      if (!isSpeechCore && !showPrivacy) continue
       val update = updates.firstOrNull { it.packId == def.id }
       if (def.bundled) BundledCard(def, speechInstalled)
       else AddOnCard(def, states[def.id] ?: AddOnState.NotInstalled, declined = privacy.declined(def.id), update = update, manager = manager, privacy = privacy, onRemove = { removing = def })
+    }
+    if (showSpeech) {
+      if (showPrivacy) Spacer(Modifier.height(Sun.S8))
+      SectionHeading(t("addons_speech_packs_title"))
+      Text(t("addons_speech_packs_intro"), style = SunType.Body, color = MaterialTheme.colorScheme.onBackground)
+      for (def in AddOnCatalog.speechLanguagePacks) {
+        val update = updates.firstOrNull { it.packId == def.id }
+        AddOnCard(
+          def = def,
+          state = states[def.id] ?: AddOnState.NotInstalled,
+          declined = privacy.declined(def.id),
+          update = update,
+          manager = manager,
+          privacy = privacy,
+          active = activeSpeechPack == def.id,
+          onActivate = { onSelectSpeechPack(def.id) },
+          onDeactivate = { onSelectSpeechPack(null) },
+          onRemove = { removing = def },
+        )
+      }
     }
     Text(t("addons_checked"), style = SunType.Caption)
   }
   removing?.let { def ->
     val size = def.shownSize(states[def.id] ?: AddOnState.NotInstalled)
+    val bodyKey = if (def.isSpeechLanguagePack) "addons_speech_pack_remove_body" else "addons_remove_body"
     SunDialog(
-      title = t("addons_remove_title", t(def.nameKey)), body = t("addons_remove_body", size),
+      title = t("addons_remove_title", t(def.nameKey)), body = t(bodyKey, size),
       confirmLabel = t("addons_remove_confirm"), dismissLabel = t("auth_cancel"),
       onConfirm = { manager.remove(def.id); removing = null }, onDismiss = { removing = null }, danger = true,
     )
@@ -109,7 +145,7 @@ fun AddOnsSection(manager: AddOnManager, privacy: PrivacyController, modelsDir: 
 @Composable
 fun FirstRunAddOns(manager: AddOnManager, privacy: PrivacyController) {
   val ids by produceState<List<String>?>(null) {
-    withContext(Dispatchers.IO) { runCatching { manager.refresh() } }
+    withContext(Dispatchers.IO) { trawl.desktop.runCatchingNonFatal { manager.refresh() } }
     value = AddOnOffer.idsAtFirstRun(AddOnCatalog.all, manager.states.value)
   }
   val offered = ids?.mapNotNull(AddOnCatalog::byId).orEmpty()
@@ -144,7 +180,18 @@ internal fun BundledCard(def: AddOnDef, installed: Boolean) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun AddOnCard(def: AddOnDef, state: AddOnState, declined: Boolean, update: AddOnUpdate?, manager: AddOnManager, privacy: PrivacyController, onRemove: () -> Unit) {
+private fun AddOnCard(
+  def: AddOnDef,
+  state: AddOnState,
+  declined: Boolean,
+  update: AddOnUpdate?,
+  manager: AddOnManager,
+  privacy: PrivacyController,
+  active: Boolean = false,
+  onActivate: (() -> Unit)? = null,
+  onDeactivate: (() -> Unit)? = null,
+  onRemove: () -> Unit,
+) {
   SunCard(Modifier.fillMaxWidth()) {
     Column(Modifier.padding(Sun.S16), verticalArrangement = Arrangement.spacedBy(Sun.S8)) {
       Row(horizontalArrangement = Arrangement.spacedBy(Sun.S12)) {
@@ -153,11 +200,12 @@ private fun AddOnCard(def: AddOnDef, state: AddOnState, declined: Boolean, updat
           when {
             !def.available -> t("addons_status_soon")
             !def.supported() -> t("addons_status_unsupported")
+            state is AddOnState.Installed && def.isSpeechLanguagePack && active -> t("addons_speech_pack_active")
             state is AddOnState.Installed -> t("addons_status_added")
             state is AddOnState.Installing -> t("addons_status_adding")
             else -> t("addons_status_not_added")
           },
-          marker = state is AddOnState.Installed,
+          marker = state is AddOnState.Installed && (!def.isSpeechLanguagePack || active),
         )
       }
       Text(t(def.benefitKey), style = SunType.Body)
@@ -170,7 +218,18 @@ private fun AddOnCard(def: AddOnDef, state: AddOnState, declined: Boolean, updat
           SunProgress(state.fraction)
           Text(state.fraction?.let { t("addons_adding_pct", (it * 100).toInt().toString()) } ?: t("addons_adding"), style = SunType.Caption)
         }
-        state is AddOnState.Installed -> SunOutlinedButton(onClick = onRemove, danger = true) { Text(t("addons_remove", def.shownSize(state))) }
+        state is AddOnState.Installed -> {
+          FlowRow(horizontalArrangement = Arrangement.spacedBy(Sun.S8), verticalArrangement = Arrangement.spacedBy(Sun.S8)) {
+            if (def.isSpeechLanguagePack) {
+              if (active && onDeactivate != null) {
+                SunOutlinedButton(onClick = onDeactivate) { Text(t("addons_speech_pack_stop_using")) }
+              } else if (!active && onActivate != null) {
+                SunButton(onClick = onActivate) { Text(t("addons_speech_pack_use")) }
+              }
+            }
+            SunOutlinedButton(onClick = onRemove, danger = true) { Text(t("addons_remove", def.shownSize(state))) }
+          }
+        }
         else -> {
           if (state is AddOnState.Failed) Notice(addOnProblemText(state.problem), bad = true)
           else if (declined) Text(t("addons_declined"), style = SunType.Caption)

@@ -109,10 +109,13 @@ class ClearSearchLayoutTest {
     save("$name-1-home")
     assertOneFilterBlock("home before the search")
 
-    // A phone whose newest things are pictures: the grid of photo cells sits right under the filters, the same cells the answers show.
+    // A phone whose newest things are pictures: open the Rising 2x3 Bento sheet and pick Photos.
     if (photosOnly) {
-      rule.onAllNodesWithText("Photos")[0].performClick()
+      rule.onNode(androidx.compose.ui.test.hasTestTag("bento-trigger")).performClick()
+      rule.waitForIdle()
+      rule.onNode(androidx.compose.ui.test.hasTestTag("bento-card-photos")).performClick()
       waitFor("photo grid", search) { it.filter == KindFilter.PHOTOS && it.mode == SearchMode.RECENT && it.feed.any { f -> f is FeedItem.Cell } }
+      rule.onNode(androidx.compose.ui.test.hasTestTag("bento-trigger")).performClick()
       rule.waitForIdle()
       save("$name-1b-photos")
     }
@@ -135,16 +138,15 @@ class ClearSearchLayoutTest {
     assertOneFilterBlock("home after clearing")
   }
 
-  /** One group of kind filters on the screen, the Newest chip under it and not over anything. */
+  /** Concept 2B: one slim top strip + one bottom search dock, with feed headings cleanly below the top strip and no overlap. */
   private fun assertOneFilterBlock(where: String) {
-    val groups = boundsOfAll("Show which files")
-    assertEquals("$where: kind filter groups on screen: $groups", 1, groups.size)
-    val sort = boundsOfText("Date modified (newest)")
-    assertTrue("$where: sort chip count ${sort.size}", sort.isNotEmpty())
-    val group = groups.single()
+    val docks = rule.onAllNodes(androidx.compose.ui.test.hasTestTag("bottom-search-dock"), useUnmergedTree = true).fetchSemanticsNodes().map { it.boundsInRoot }
+    assertEquals("$where: bottom search dock count: $docks", 1, docks.size)
+    val strips = rule.onAllNodes(androidx.compose.ui.test.hasTestTag("slim-top-strip"), useUnmergedTree = true).fetchSemanticsNodes().map { it.boundsInRoot }
+    assertEquals("$where: slim top strip count: $strips", 1, strips.size)
+    val strip = strips.single()
     val sections = rule.onAllNodes(hasText("Recent", substring = true)).fetchSemanticsNodes().map { it.boundsInRoot }
-    assertTrue("$where: a recent-files heading ($sections) is drawn over the filters ($group)", sections.all { it.top >= group.bottom - 1f })
-    assertTrue("$where: the Newest chip ($sort) overlaps the filters ($group)", sort.all { it.top >= group.bottom - 1f })
+    assertTrue("$where: a recent-files heading ($sections) is drawn over the top strip ($strip)", sections.all { it.top >= strip.bottom - 1f })
   }
 
   @Test fun fontScale1() = searchThenClear("font1.0", 1.0f)

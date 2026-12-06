@@ -36,7 +36,15 @@ fun emptyKind(r: ResultsUi, filter: KindFilter): EmptyKind = when {
  * change (so an empty list is never read as "your file does not exist").
  */
 @Composable
-fun EmptyResults(results: ResultsUi, filter: KindFilter, c: AppController, ui: MainUi, modifier: Modifier = Modifier) {
+fun EmptyResults(
+  results: ResultsUi,
+  filter: KindFilter,
+  c: AppController,
+  ui: MainUi,
+  modifier: Modifier = Modifier,
+  appsOnly: Boolean = false,
+  onClearAppsFilter: (() -> Unit)? = null,
+) {
   val tk = LocalSunlight.current
   Column(modifier.padding(horizontal = Sun.S20, vertical = Sun.S24)) {
     when (emptyKind(results, filter)) {
@@ -57,9 +65,13 @@ fun EmptyResults(results: ResultsUi, filter: KindFilter, c: AppController, ui: M
       }
       EmptyKind.FILTERED -> Text(t("search_recent_empty_filter"), style = SunType.BodyLarge, color = tk.ink2)
       EmptyKind.FRESH -> {
-        Text(t("search_fresh_title"), style = SunType.Heading, color = tk.ink, modifier = Modifier.a11yHeading())
-        Spacer(Modifier.height(6.dp))
-        Text(t("search_fresh_body"), style = SunType.Body, color = tk.ink2)
+        if (appsOnly) {
+          Text(t("search_recent_empty_filter"), style = SunType.BodyLarge, color = tk.ink2)
+        } else {
+          Text(t("search_fresh_title"), style = SunType.Heading, color = tk.ink, modifier = Modifier.a11yHeading())
+          Spacer(Modifier.height(6.dp))
+          Text(t("search_fresh_body"), style = SunType.Body, color = tk.ink2)
+        }
       }
       EmptyKind.NO_MATCH -> {
         Text(t("search_nothing_title"), style = SunType.Heading, color = tk.ink, modifier = Modifier.a11yHeading())
@@ -67,11 +79,14 @@ fun EmptyResults(results: ResultsUi, filter: KindFilter, c: AppController, ui: M
         Text(t("search_nothing_body", results.words.ifBlank { results.query }), style = SunType.Body, color = tk.ink2)
         Spacer(Modifier.height(6.dp))
         Text(t("search_nothing_try_all"), style = SunType.Body, color = tk.ink2)
-        if (filter != KindFilter.ALL) {
+        if (appsOnly && onClearAppsFilter != null) {
+          Spacer(Modifier.height(Sun.S12))
+          SunOutlinedButton(onClick = { onClearAppsFilter(); ui.focusSearch() }) { Text(t("search_all_button"), style = SunType.Label) }
+        } else if (filter != KindFilter.ALL) {
           Spacer(Modifier.height(Sun.S12))
           SunOutlinedButton(onClick = { c.setFilter(KindFilter.ALL); ui.focusSearch() }) { Text(t("search_all_button"), style = SunType.Label) }
         }
-        if (results.indexIncomplete) Note(t("search_nothing_incomplete"))
+        if (!appsOnly && results.indexIncomplete) Note(t("search_nothing_incomplete"))
       }
     }
   }

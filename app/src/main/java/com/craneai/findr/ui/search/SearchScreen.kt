@@ -1,5 +1,7 @@
 package com.craneai.findr.ui.search
 
+import com.craneai.findr.apps.AndroidAppCatalog
+import com.craneai.findr.apps.AppSearchEntry
 import com.craneai.findr.engine.Edition
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -22,10 +24,13 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -45,9 +50,15 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import androidx.compose.material.icons.outlined.AutoAwesomeMosaic
+import androidx.compose.material.icons.outlined.CleaningServices
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import com.craneai.findr.ui.common.AppIcon
+import com.craneai.findr.ui.theme.LocalSunlight
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
@@ -157,6 +168,11 @@ fun SearchScreen(
   onOpenSettings: () -> Unit,
   onAllowAccess: () -> Unit,
   onRequestNotifications: () -> Unit = {},
+  onOpenTopics: (() -> Unit)? = null,
+  onOpenOrganize: (() -> Unit)? = null,
+  onOpenDataMap: (() -> Unit)? = null,
+  handoff: com.craneai.findr.ui.QuickHandoff? = null,
+  onConsumeHandoff: () -> Unit = {},
 ) {
   val state by searchViewModel.state.collectAsStateWithLifecycle()
   // The status is NOT collected here. It re-emits every couple of seconds while the worker runs, and a collector at this
@@ -203,6 +219,19 @@ fun SearchScreen(
     } else if (state.query.isNotEmpty() && textState.text.toString() != state.query) {
       textState.setTextAndPlaceCursorAtEnd(state.query)
     }
+  }
+  // Explicit handoff from Quick Search overlay ("Full app"): sets filter & query (including empty query to clear stale search).
+  LaunchedEffect(handoff) {
+    val h = handoff ?: return@LaunchedEffect
+    searchViewModel.setFilter(h.filter)
+    if (h.query.isNotEmpty()) {
+      textState.setTextAndPlaceCursorAtEnd(h.query)
+      searchViewModel.setQuery(h.query)
+    } else {
+      if (textState.text.isNotEmpty()) textState.clearText()
+      searchViewModel.setQuery("")
+    }
+    onConsumeHandoff()
   }
   // Typing counts as interaction too: every keystroke starts a short window in which the worker waits between files.
   LaunchedEffect(textState) {
@@ -311,124 +340,257 @@ fun SearchScreen(
 
   // Hoisted so Find similar can snapshot the exact visible scroll position and restore it on Back / chip cross.
   val gridState = rememberLazyGridState()
+  // Concept 2B: Rising 2x3 Bento filter sheet & scroll-driven Bottom Morphing Lens Pill.
+  var bentoOpen by rememberSaveable { mutableStateOf(false) }
+  val searchFocusRequester = remember { FocusRequester() }
+  val morphChrome = rememberMorphChromeState(
+    gridState = gridState,
+    allowCollapse = !selecting && !bentoOpen && !fieldFocused.value && state.feed.isNotEmpty() && !state.nothingFound,
+    resetKey = Triple(state.mode, state.filter, state.resultsQuery),
+  )
+  val shownCount = remember(state.feed, state.mode, state.query, state.similar, state.nothingFound) {
+    if ((state.query.isBlank() && state.similar == null) || state.nothingFound) null
+    else {
+      var listed = 0
+      var folded = 0
+      for (item in state.feed) {
+        when (item) {
+          is FeedItem.Cell, is FeedItem.Row, is FeedItem.AppRow -> listed++
+          is FeedItem.WeakToggle -> if (!item.expanded && folded == 0) folded = item.count
+          else -> {}
+        }
+      }
+      listed + folded
+    }
+  }
+  val currentDockStatus = dockStatus(state)
   // A short window (a phone or tablet on its side): the header, cards, meter and chips are the first thing in the list, not fixed
-  // above it, so they scroll away and the results get the screen (ShortWindow). A tall window keeps the stacked layout as it was.
+  // above it, so they scroll away and the results get the screen (ShortWindow).
   val short = rememberShortWindow()
   val widthDp = LocalConfiguration.current.screenWidthDp
-  Column(
+  val searchingNow = state.query.isNotBlank()
+  val searchingResults = state.mode == SearchMode.RESULTS && (state.resultsQuery.isNotBlank() || state.similar != null)
+  val homeCompact = rememberHomeCompact()
+  val homeCards: @Composable () -> Unit = {
+    HomeCardSlot(
+      deliveryViewModel = deliveryViewModel,
+      indexViewModel = indexViewModel,
+      access = access,
+      fieldFocused = fieldFocused,
+      searching = searchingNow,
+      firstSearchDone = firstSearchDone,
+      onRequestNotifications = onRequestNotifications,
+      onAllowAccess = onAllowAccess,
+      compact = homeCompact,
+      modifier = Modifier.sunContentWidth(),
+    )
+  }
+  val meter: @Composable (Modifier) -> Unit = { m ->
+    if (access.allFiles) {
+      MeterUnlessTyping(
+        fieldFocused = fieldFocused,
+        indexViewModel = indexViewModel,
+        compact = searchingNow || homeCompact,
+        onClick = openSheet,
+        modifier = m,
+        searching = searchingNow,
+      )
+    }
+  }
+  val sensitiveChip: @Composable () -> Unit = {
+    SensitiveChip(state.hiddenCount, state.revealedForNow && state.showsSensitive, Modifier.sunContentWidth().padding(horizontal = Sun.Gutter, vertical = Sun.S4))
+  }
+  val meterPadding = Modifier.sunContentWidth().padding(horizontal = Sun.Gutter, vertical = Sun.S4)
+  val shortTop: (@Composable () -> Unit)? = if (!short) null else {
+    {
+      Column(Modifier.sunContentWidth()) {
+        if (!selecting) {
+          ShortHeader(
+            onOpenSettings = onOpenSettings,
+            onOpenClean = onOpenOrganize,
+            onOpenTopics = onOpenTopics,
+            meter = if (ShortWindow.mergedHeader(widthDp) && access.allFiles) meter else null,
+          )
+        }
+        homeCards()
+        if (selecting || !ShortWindow.mergedHeader(widthDp)) meter(meterPadding)
+        sensitiveChip()
+      }
+    }
+  }
+
+  Box(
     Modifier
       .fillMaxSize()
       .background(MaterialTheme.colorScheme.background),
   ) {
-    if (selecting) {
-      val shown = state.feed.shownFiles()
-      SelectionTopBar(
-        modifier = Modifier.sunContentWidth(),
-        count = state.selected.size,
-        allSelected = shown.isNotEmpty() && state.selected.size >= shown.size,
-        onSelectAll = searchViewModel::selectAll,
-        onExit = searchViewModel::clearSelection,
-      )
-    } else if (!short) Header(onOpenSettings, Modifier.sunContentWidth().statusBarsPadding())
-    // Home shows at most one card above the meter (crash report, missing access, models, pause note, notification question),
-    // and a short strip instead of a full card on a wide, short or large-text window, so the results always keep their room.
-    val searchingNow = state.query.isNotBlank()
-    val homeCompact = rememberHomeCompact()
-    val homeCards: @Composable () -> Unit = {
-      HomeCardSlot(
-        deliveryViewModel = deliveryViewModel,
-        indexViewModel = indexViewModel,
-        access = access,
-        fieldFocused = fieldFocused,
-        searching = searchingNow,
-        firstSearchDone = firstSearchDone,
-        onRequestNotifications = onRequestNotifications,
-        onAllowAccess = onAllowAccess,
-        compact = homeCompact,
-        modifier = Modifier.sunContentWidth(),
-      )
-    }
-    val meter: @Composable (Modifier) -> Unit = { m ->
-      if (access.allFiles) {
-        MeterUnlessTyping(
-          fieldFocused = fieldFocused,
-          indexViewModel = indexViewModel,
-          compact = searchingNow || homeCompact,
-          onClick = openSheet,
-          modifier = m,
-          searching = searchingNow,
+    Column(
+      Modifier
+        .fillMaxSize()
+        .then(if (!selecting) Modifier.statusBarsPadding() else Modifier)
+        .imePadding(),
+    ) {
+      if (selecting) {
+        val shown = state.feed.shownFiles()
+        SelectionTopBar(
+          modifier = Modifier.sunContentWidth(),
+          count = state.selected.size,
+          allSelected = shown.isNotEmpty() && state.selected.size >= shown.size,
+          onSelectAll = searchViewModel::selectAll,
+          onExit = searchViewModel::clearSelection,
+        )
+      } else if (!short) {
+        SlimTopStrip(
+          visible = !morphChrome.collapsed || bentoOpen,
+          statusText = currentDockStatus?.text,
+          totalFiles = state.kindCounts[KindFilter.ALL] ?: 0,
+          onOpenSettings = onOpenSettings,
+          onOpenClean = onOpenOrganize,
+          onOpenTopics = onOpenTopics,
+          onOpenDataMap = onOpenDataMap,
         )
       }
-    }
-    val sensitiveChip: @Composable () -> Unit = {
-      SensitiveChip(state.hiddenCount, state.revealedForNow && state.showsSensitive, Modifier.sunContentWidth().padding(horizontal = Sun.Gutter, vertical = Sun.S4))
-    }
-    val meterPadding = Modifier.sunContentWidth().padding(horizontal = Sun.Gutter, vertical = Sun.S4)
-    if (!short) {
-      homeCards()
-      meter(meterPadding)
-      sensitiveChip()
-    }
-    val shortTop: (@Composable () -> Unit)? = if (!short) null else {
-      {
-        Column(Modifier.sunContentWidth()) {
-          // Wide enough: the wordmark, the meter and Settings share one line. Narrower (or choosing files, when the bar above
-          // already says so), the header and the meter stack as they do on a phone.
-          if (!selecting) ShortHeader(onOpenSettings, if (ShortWindow.mergedHeader(widthDp) && access.allFiles) meter else null)
-          homeCards()
-          if (selecting || !ShortWindow.mergedHeader(widthDp)) meter(meterPadding)
-          sensitiveChip()
+      if (!short && (!morphChrome.collapsed || bentoOpen)) {
+        ActiveContextChipsRow(
+          similar = state.similar?.name,
+          onClearSimilar = searchViewModel::clearSimilar,
+          date = state.date,
+          onDatePreset = searchViewModel::setDatePreset,
+          onPickDates = { pickingDates = true },
+          onClearDate = searchViewModel::clearDate,
+          filter = state.filter,
+          subType = state.subType,
+          onSubType = searchViewModel::setSubType,
+        )
+        homeCards()
+        meter(meterPadding)
+      }
+      if (!short) {
+        // Keep sensitive reveal/hide control reachable even while scrolled down into the pill.
+        sensitiveChip()
+      }
+
+      Box(Modifier.weight(1f).fillMaxWidth()) {
+        CompositionLocalProvider(LocalClockSkewMs provides state.clockSkewMs) {   // ages count from the proven "now" when the clock is behind its files
+          Results(
+            state, indexViewModel, onOpen, onShare, onCopy, searchViewModel::toggleSelected, searchViewModel::toggleWeak, searchViewModel::setInteracting,
+            listCovered = showSheet, onListVisible = searchViewModel::setListVisible,
+            fieldFocused = fieldFocused,
+            shortTop = shortTop,
+            onOpenAt = onOpenAt, onPeek = { f, ms -> peekUri = f.uri; peekMs = ms },
+            onOpenApp = { app ->
+              if (!AndroidAppCatalog.launch(context, app)) {
+                val msg = context.getString(R.string.app_open_failed, app.name)
+                scope.launch { snackbar.currentSnackbarData?.dismiss(); snackbar.showSnackbar(msg) }
+              }
+            },
+            gridState = gridState, onConsumeScrollRestore = searchViewModel::consumeScrollRestore,
+            bottomDockPadding = if (selecting) 84.dp else if (morphChrome.collapsed && !bentoOpen) 76.dp else 88.dp,
+          )
         }
       }
     }
 
-    Box(Modifier.weight(1f).fillMaxWidth().then(if (short && !selecting) Modifier.statusBarsPadding() else Modifier)) {
-      CompositionLocalProvider(LocalClockSkewMs provides state.clockSkewMs) {   // ages count from the proven "now" when the clock is behind its files
-        Results(state, indexViewModel, onOpen, onShare, onCopy, searchViewModel::toggleSelected, searchViewModel::toggleWeak, searchViewModel::setInteracting,
-          onFilter = searchViewModel::setFilter, listCovered = showSheet, onListVisible = searchViewModel::setListVisible,
-          fieldFocused = fieldFocused,
-          onSort = searchViewModel::setSort, onDatePreset = searchViewModel::setDatePreset, onPickDates = { pickingDates = true }, onClearDate = searchViewModel::clearDate,
-          onClearSimilar = searchViewModel::clearSimilar, onSubType = searchViewModel::setSubType, onViewMode = searchViewModel::setViewMode, shortTop = shortTop,
-          onOpenAt = onOpenAt, onPeek = { f, ms -> peekUri = f.uri; peekMs = ms },
-          gridState = gridState, onConsumeScrollRestore = searchViewModel::consumeScrollRestore)
-      }
+    // Concept 2B lightweight full-screen scrim behind the Rising 2x3 Bento Filter Sheet.
+    if (!selecting) {
+      BentoScrim(
+        visible = bentoOpen,
+        onDismiss = { bentoOpen = false },
+      )
     }
 
-    SnackbarHost(snackbar)
-    if (selecting) {
-      val picked = searchViewModel.selectedFiles()
-      SelectionActionBar(
-        modifier = Modifier.sunContentWidth(),
-        onShare = { leave(picked, copy = false) },
-        onCopy = { leave(picked, copy = true) },
-        onMark = if (picked.any { !it.sensitive }) ({
-          searchViewModel.markSensitive(picked, true)
-          scope.launch { snackbar.currentSnackbarData?.dismiss(); snackbar.showSnackbar(markedManyMsg) }
-        }) else null,
-        onUnmark = if (picked.any { it.markedSensitive }) ({
-          searchViewModel.markSensitive(picked, false)
-          scope.launch { snackbar.currentSnackbarData?.dismiss(); snackbar.showSnackbar(unmarkedManyMsg) }
-        }) else null,
-        onMore = if (picked.size == 1) ({ actionUri = picked.single().uri }) else null,
-      )
-    } else SearchDock(
-      modifier = Modifier.sunContentWidth(),
-      textState = textState,
-      status = dockStatus(state),
-      fieldFocused = fieldFocused,
-      focusHold = focusHold,
-      onFocused = { fieldFocused.value = true; searchViewModel.prewarm(); searchViewModel.setSearchFocus(true) },
-      onFocusLost = { fieldFocused.value = false; searchViewModel.setSearchFocus(false) },
-      learning = { LiveLearningLine(indexViewModel) },
-    )
+    // Floating bottom chrome:
+    // - When selecting: Snackbar + SelectionActionBar (unchanged insets).
+    // - Otherwise: Snackbar + RisingBentoFilterSheetCard stacked cleanly above BottomMorphDock
+    //   inside one inset-aware Column (zero hardcoded bottom clearance, zero 200% fontScale overlap).
+    Column(
+      Modifier
+        .align(Alignment.BottomCenter)
+        .fillMaxWidth()
+        .then(if (!selecting) Modifier.statusBarsPadding().navigationBarsPadding().imePadding() else Modifier),
+      horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+      SnackbarHost(snackbar)
+      if (selecting) {
+        val picked = searchViewModel.selectedFiles()
+        SelectionActionBar(
+          modifier = Modifier.sunContentWidth(),
+          onShare = { leave(picked, copy = false) },
+          onCopy = { leave(picked, copy = true) },
+          onMark = if (picked.any { !it.sensitive }) ({
+            searchViewModel.markSensitive(picked, true)
+            scope.launch { snackbar.currentSnackbarData?.dismiss(); snackbar.showSnackbar(markedManyMsg) }
+          }) else null,
+          onUnmark = if (picked.any { it.markedSensitive }) ({
+            searchViewModel.markSensitive(picked, false)
+            scope.launch { snackbar.currentSnackbarData?.dismiss(); snackbar.showSnackbar(unmarkedManyMsg) }
+          }) else null,
+          onMore = if (picked.size == 1) ({ actionUri = picked.single().uri }) else null,
+        )
+      } else {
+        RisingBentoFilterSheetCard(
+          visible = bentoOpen,
+          filter = state.filter,
+          kindCounts = state.kindCounts,
+          sort = state.sort,
+          searching = searchingResults,
+          viewMode = state.viewMode,
+          date = state.date,
+          subType = state.subType,
+          onFilter = searchViewModel::setFilter,
+          onSort = searchViewModel::setSort,
+          onViewMode = searchViewModel::setViewMode,
+          onDatePreset = searchViewModel::setDatePreset,
+          onPickDates = { bentoOpen = false; pickingDates = true },
+          onClearDate = searchViewModel::clearDate,
+          onSubType = searchViewModel::setSubType,
+          onDismiss = { bentoOpen = false },
+          onOpenTopics = onOpenTopics,
+          onOpenOrganize = onOpenOrganize,
+          modifier = Modifier.weight(1f, fill = false),
+        )
+        BottomMorphDock(
+          textState = textState,
+          collapsed = morphChrome.collapsed,
+          bentoOpen = bentoOpen,
+          filter = state.filter,
+          shownCount = shownCount,
+          onToggleBento = {
+            focus.clearFocus()
+            val next = !bentoOpen
+            bentoOpen = next
+            if (next) morphChrome.expand()
+          },
+          onExpandFromPill = { focusSearch ->
+            morphChrome.expand()
+            if (focusSearch) searchFocusRequester.requestFocus()
+          },
+          onFocused = {
+            bentoOpen = false
+            morphChrome.expand()
+            fieldFocused.value = true
+            searchViewModel.prewarm()
+            searchViewModel.setSearchFocus(true)
+          },
+          onFocusLost = { fieldFocused.value = false; searchViewModel.setSearchFocus(false) },
+          fieldFocused = fieldFocused,
+          focusHold = focusHold,
+          focusRequester = searchFocusRequester,
+          applyInsets = false,
+          learning = { LiveLearningLine(indexViewModel) },
+        )
+      }
+    }
   }
 
+  // Rising Bento sheet: Back dismisses the filter sheet before leaving Find similar or the app.
+  BackHandler(enabled = bentoOpen) { bentoOpen = false }
   // "Find similar": Back leaves it and restores the prior search (or home) instead of closing the app.
-  BackHandler(enabled = state.similar != null && !selecting) { searchViewModel.clearSimilar() }
+  BackHandler(enabled = state.similar != null && !selecting && !bentoOpen) { searchViewModel.clearSimilar() }
   // Choosing files: Back leaves selection first. Choosing starts with the keyboard put away and the search box not in use.
   BackHandler(enabled = selecting) { searchViewModel.clearSelection() }
   LaunchedEffect(selecting) {
-    if (selecting) { focus.clearFocus(); fieldFocused.value = false; searchViewModel.setSearchFocus(false) }
+    if (selecting) { bentoOpen = false; focus.clearFocus(); fieldFocused.value = false; searchViewModel.setSearchFocus(false) }
   }
   if (pickingDates) DateRangeDialog(
     onApply = { from, to -> pickingDates = false; searchViewModel.setDateRange(from, to) },
@@ -628,32 +790,28 @@ private fun EmptyHome(indexViewModel: IndexViewModel, scrolls: Boolean = true) {
   if (filesKnown == 0) FreshPhone(scrolls = scrolls) else EmptyFilter()
 }
 
-/** The wordmark, and Settings as an icon with its word (every icon has its word). */
-@Composable
-private fun Header(onOpenSettings: () -> Unit, modifier: Modifier = Modifier) {
-  val settings = stringResource(R.string.search_settings)
-  Row(
-    modifier.fillMaxWidth().padding(start = Sun.Gutter, end = Sun.S8, top = Sun.S4),
-    verticalAlignment = Alignment.CenterVertically,
-  ) {
-    Wordmark(Modifier.weight(1f))
-    SunIconAction(Icons.Outlined.Settings, settings, settings, onOpenSettings)
-  }
-}
-
 /**
  * The header of a short window: the wordmark, the live meter in the space between, and Settings, on one line (it is the first thing
- * in the list, so it scrolls away). Without a [meter] (narrow window, no access) the space between is empty, as in [Header].
+ * in the list, so it scrolls away). Without a [meter] (narrow window, no access) the space between is empty.
  */
 @Composable
-private fun ShortHeader(onOpenSettings: () -> Unit, meter: (@Composable (Modifier) -> Unit)?) {
+private fun ShortHeader(
+  onOpenSettings: () -> Unit,
+  onOpenClean: (() -> Unit)? = null,
+  onOpenTopics: (() -> Unit)? = null,
+  meter: (@Composable (Modifier) -> Unit)? = null,
+) {
   val settings = stringResource(R.string.search_settings)
+  val clean = stringResource(R.string.top_clean_action)
+  val topics = stringResource(R.string.topics_title)
   Row(
     Modifier.fillMaxWidth().padding(start = Sun.Gutter, end = Sun.S8, top = Sun.S4),
     verticalAlignment = Alignment.CenterVertically,
   ) {
     Wordmark()
     if (meter != null) meter(Modifier.weight(1f).padding(horizontal = Sun.S16)) else Spacer(Modifier.weight(1f))
+    if (onOpenClean != null) SunIconAction(Icons.Outlined.CleaningServices, clean, clean, onOpenClean)
+    if (onOpenTopics != null) SunIconAction(Icons.Outlined.AutoAwesomeMosaic, topics, topics, onOpenTopics)
     SunIconAction(Icons.Outlined.Settings, settings, settings, onOpenSettings)
   }
 }
@@ -694,66 +852,30 @@ private fun Results(
   onToggle: (IndexedFile) -> Unit,
   onToggleWeak: () -> Unit,
   onInteracting: (Boolean) -> Unit,
-  onFilter: (KindFilter) -> Unit,
   listCovered: Boolean = false,
   onListVisible: (Boolean) -> Unit = {},
   fieldFocused: State<Boolean> = mutableStateOf(false),
-  onSort: (SortOrder) -> Unit = {},
-  onDatePreset: (com.craneai.findr.core.DatePreset) -> Unit = {},
-  onPickDates: () -> Unit = {},
-  onClearDate: () -> Unit = {},
-  onClearSimilar: () -> Unit = {},
-  onSubType: (FileSubType?) -> Unit = {},
-  onViewMode: (ResultViewMode) -> Unit = {},
-  /** A short window (ShortWindow): the header, cards, meter and chips, drawn as the first thing in the list so they scroll away with it. */
+  /** A short window (ShortWindow): the header, cards and meter drawn as the first thing in the list so they scroll away with it. */
   shortTop: (@Composable () -> Unit)? = null,
   /** Opens a video at a time: the pictures of a video row's strip (MomentStrip). */
   onOpenAt: ((IndexedFile, Long) -> Unit)? = null,
   /** Opens the sheet with the pictures around a video tile's matched moment. */
   onPeek: ((IndexedFile, Long) -> Unit)? = null,
+  /** Launches a matched installed Android app. */
+  onOpenApp: (AppSearchEntry) -> Unit = {},
   /** Shared grid scroll state (hoisted so Find similar snapshots & restores exact scroll offset). */
   gridState: LazyGridState = rememberLazyGridState(),
   onConsumeScrollRestore: (Int) -> Unit = {},
+  /** Bottom inset padding so the last feed item scrolls cleanly above the floating BottomMorphDock / DynamicLensPill. */
+  bottomDockPadding: androidx.compose.ui.unit.Dp = 88.dp,
 ) {
   val reduce = LocalReduceMotion.current
   val short = shortTop != null
   // Typing: the box has focus and the keyboard is up, so only a little of the list shows above the keyboard. Rows go compact
   // (one line each for name, what and where, matched words) and come back in full when the keyboard hides. Layout only.
-  // While typing the filter line and the section headings step aside too, so the rows get the little room there is; the
-  // filter is then changed from the box itself (SearchDock's filter button). Both come back when the keyboard hides.
   val compactRows = fieldFocused.value && WindowInsets.isImeVisible
   val selecting = state.selected.isNotEmpty()
   val shownFeed = remember(state.feed, compactRows) { if (compactRows) state.feed.filter { it !is FeedItem.Header && it !is FeedItem.PhotosPeek } else state.feed }
-  // The filters lead the list: big tiles above the newest files, one compact line above search results. Inside the grid, so
-  // they scroll away with it and the grid keeps the whole screen between the meter and the search box.
-  // The sort and date chips sit under the kind filters. A date typed in the box ("last week") is a chip here too (never inside the box).
-  // B1: "searching" is a property of the LIST on screen (its own query), not of the box: the box empties at once, the list a moment later.
-  val searching = state.mode == SearchMode.RESULTS && (state.resultsQuery.isNotBlank() || state.similar != null)
-  // A short window that is also wider than the reading column (a tablet on its side): one line of chips would run past the column and
-  // hide Sort and Date off the right edge, so the chips take the two lines of the tall layout, compact kind chips over sort and date.
-  // A phone on its side is wide too but only ~360 dp tall: two chip lines would take a third of it (UI audit item 3), so it keeps the one scrolling line.
-  val cfg = LocalConfiguration.current
-  val wideShort = short && !ContentWidth.chipsOnOneLine(short, cfg.screenWidthDp) && cfg.screenHeightDp >= ShortWindow.TWO_CHIP_LINES_MIN_HEIGHT_DP
-  // The six big tiles are three rows of a tall tile: at large text or on a narrow phone they push every file below the fold (D3, D24).
-  val tilesFit = LocalDensity.current.fontScale < 1.3f && cfg.screenWidthDp >= ShortWindow.TILES_MIN_WIDTH_DP
-  val filters: @Composable () -> Unit = if (short && !wideShort) ({
-    // Short window: the kind, subtype, sort, date and view-mode chips share one line (the tiles of the home screen are too tall for it too).
-    FilterSortRow(
-      state.filter, onFilter, state.sort, searching, state.date, onSort, onDatePreset, onPickDates, onClearDate,
-      Modifier.padding(horizontal = Sun.S4, vertical = Sun.S4), similar = state.similar?.name, onClearSimilar = onClearSimilar,
-      subType = state.subType, onSubType = onSubType, viewMode = state.viewMode, onViewMode = onViewMode,
-    )
-  }) else ({
-    Column {
-      if (state.mode == SearchMode.RESULTS || wideShort || !tilesFit) FilterRow(state.filter, onFilter, Modifier.padding(horizontal = Sun.S4, vertical = Sun.S4))
-      else FilterTiles(state.filter, onFilter, Modifier.padding(horizontal = Sun.S4, vertical = Sun.S4))
-      SortDateRow(
-        state.sort, searching, state.date, onSort, onDatePreset, onPickDates, onClearDate, Modifier.padding(horizontal = Sun.S4, vertical = Sun.S4),
-        similar = state.similar?.name, onClearSimilar = onClearSimilar,
-        filter = state.filter, subType = state.subType, onSubType = onSubType, viewMode = state.viewMode, onViewMode = onViewMode,
-      )
-    }
-  })
   val scope = rememberCoroutineScope()
   // While the list moves (finger down or gliding) the index worker yields between files; it resumes ~1.5 s after.
   LaunchedEffect(gridState) {
@@ -831,35 +953,29 @@ private fun Results(
     if (!short) notes()
     when {
       state.mode == SearchMode.RESULTS && state.nothingFound -> {
-        // In a short window the body is an item of the scrolling list, so it does not scroll by itself: it is at least SHORT_EMPTY_BODY
-        // tall and grows with its words (a fixed 260 dp cut the words off at large text and scrolled inside the list, UI audit P6).
-        if (short) LazyColumn(Modifier.weight(1f).fillMaxWidth()) {
+        if (short) LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(bottom = bottomDockPadding)) {
           item { shortLead() }
-          item { Box(Modifier.sunContentWidth().padding(horizontal = Sun.S12)) { filters() } }
           item {
             Box(Modifier.fillMaxWidth().heightIn(min = SHORT_EMPTY_BODY).testTag("empty-body"), contentAlignment = Alignment.Center) {
               NothingFound(query = state.resultsQuery, indexIncomplete = state.indexIncomplete, date = state.date?.filter?.label, similarTo = state.similar?.name, scrolls = false)
             }
           }
         } else {
-          Box(Modifier.sunContentWidth().padding(horizontal = Sun.S12)) { filters() }
-          Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+          Box(Modifier.weight(1f).fillMaxWidth().padding(bottom = bottomDockPadding), contentAlignment = Alignment.Center) {
             NothingFound(query = state.resultsQuery, indexIncomplete = state.indexIncomplete, date = state.date?.filter?.label, similarTo = state.similar?.name)
           }
         }
       }
       state.feed.isEmpty() && state.mode == SearchMode.RECENT && !state.searching -> {
-        if (short) LazyColumn(Modifier.weight(1f).fillMaxWidth()) {
+        if (short) LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(bottom = bottomDockPadding)) {
           item { shortLead() }
-          if (!compactRows) item { Box(Modifier.sunContentWidth().padding(horizontal = Sun.S12)) { filters() } }
           item {
             Box(Modifier.fillMaxWidth().heightIn(min = SHORT_EMPTY_BODY).testTag("empty-body"), contentAlignment = Alignment.Center) {
               EmptyHome(indexViewModel, scrolls = false)
             }
           }
         } else {
-          if (!compactRows) Box(Modifier.sunContentWidth().padding(horizontal = Sun.S12)) { filters() }
-          Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+          Box(Modifier.weight(1f).fillMaxWidth().padding(bottom = bottomDockPadding), contentAlignment = Alignment.Center) {
             EmptyHome(indexViewModel)
           }
         }
@@ -902,22 +1018,13 @@ private fun Results(
           columns = GridCells.Adaptive(104.dp),
           state = gridState,
           modifier = Modifier.weight(1f).fillMaxWidth().fadeAtBottom(gridState, MaterialTheme.colorScheme.background),
-          contentPadding = PaddingValues(start = listInset, end = listInset, top = if (compactRows) 2.dp else 6.dp, bottom = 12.dp),
+          contentPadding = PaddingValues(start = listInset, end = listInset, top = if (compactRows) 2.dp else 4.dp, bottom = bottomDockPadding),
           horizontalArrangement = Arrangement.spacedBy(6.dp),
           verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-          // The filter lines stay while typing in RESULTS (the box holds no chips: its width is for the words, and an active kind,
-          // sort or date shows here, highlighted, with its cross). The big home tiles do hide to leave room above the keyboard.
           // A short window: the top of the screen is the first thing in the list (full width, so it scrolls away with it).
           if (showTop || showNotes) {
             item(key = "short-top", span = { GridItemSpan(maxLineSpan) }, contentType = "short-top") { Column { shortLead() } }
-          }
-          if (!compactRows || state.mode == SearchMode.RESULTS) {
-            // One header, one key at index 0 for both lists: it never changes key between frames. The grid itself is replaced when the
-            // mode flips (key(state.mode) above) and the view model flips the mode and the feed in the same state update.
-            item(key = "filters", span = { GridItemSpan(maxLineSpan) }, contentType = "filters") {
-              Box(Modifier.testTag("filters-header")) { filters() }
-            }
           }
           items(
             items = shownFeed,
@@ -931,10 +1038,8 @@ private fun Results(
             when (item) {
               is FeedItem.Header -> SectionHeader(stringResource(item.title), motion)
               is FeedItem.PhotosPeek -> PhotosPeekHeader(item, onOpen = {
-                // The rest of the photo group: its own heading further down. The filters line is item 0 of the grid.
                 val target = shownFeed.indexOfFirst { it.key == "header-${R.string.section_photos_videos}" }
-                // Items before the feed: the short window's top (when shown) and the filters line (when shown).
-                val lead = (if (showTop || showNotes) 1 else 0) + (if (!compactRows || state.mode == SearchMode.RESULTS) 1 else 0)
+                val lead = if (showTop || showNotes) 1 else 0
                 if (target >= 0) scope.launch { gridState.animateScrollToItem(target + lead) }
               }, motion)
               is FeedItem.Cell -> {
@@ -982,6 +1087,11 @@ private fun Results(
                   sort = state.sort,
                   listMode = isListMode,
                 )
+              }
+              is FeedItem.AppRow -> {
+                val app = item.app
+                val openApp = remember(app, onOpenApp) { { onOpenApp(app) } }
+                MainAppRow(app = app, onOpen = openApp, compact = compactItem, modifier = motion)
               }
               is FeedItem.WeakToggle -> WeakToggle(item, onToggleWeak, motion)
             }
@@ -1038,6 +1148,61 @@ private fun PhotosPeekHeader(item: FeedItem.PhotosPeek, onOpen: () -> Unit, modi
   ) {
     Text(title, style = SunType.Label, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f).semantics { heading() })
     if (item.more) Icon(Icons.Rounded.ExpandMore, contentDescription = null, tint = MaterialTheme.colorScheme.onBackground, modifier = Modifier.size(Sun.Icon))
+  }
+}
+
+@Composable
+private fun MainAppRow(
+  app: AppSearchEntry,
+  onOpen: () -> Unit,
+  compact: Boolean,
+  modifier: Modifier = Modifier,
+) {
+  val t = LocalSunlight.current
+  val openLabel = stringResource(R.string.action_open)
+  val appBadge = stringResource(R.string.app_badge_label)
+  val subtitle = app.categoryLabel.ifBlank { appBadge }
+  val shape = MaterialTheme.shapes.small
+  Row(
+    modifier
+      .fillMaxWidth()
+      .defaultMinSize(minHeight = if (compact) 52.dp else 60.dp)
+      .clip(shape)
+      .background(t.paper2)
+      .sunBorder(shape)
+      .clickable(onClickLabel = openLabel, role = Role.Button, onClick = onOpen)
+      .padding(horizontal = Sun.S12, vertical = if (compact) Sun.S8 else Sun.S12)
+      .testTag("main-app-${app.packageName}"),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(Sun.S12),
+  ) {
+    AppIcon(
+      packageName = app.packageName,
+      size = if (compact) 36.dp else 42.dp,
+      modifier = Modifier.clearAndSetSemantics { },
+    )
+    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+      Text(
+        text = app.name,
+        style = SunType.BodyLarge,
+        color = t.ink,
+        maxLines = if (compact) 1 else 2,
+        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+      )
+      Text(
+        text = subtitle,
+        style = SunType.Caption,
+        color = t.ink2,
+        maxLines = 1,
+        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+      )
+    }
+    Icon(
+      imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
+      contentDescription = null,
+      tint = t.ink2,
+      modifier = Modifier.size(Sun.Icon),
+    )
   }
 }
 

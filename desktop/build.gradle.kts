@@ -39,7 +39,6 @@ sourceSets.main {
   // Android org.json, which the 2013 Apache-2.0 copy lacks. Put it back with a typed org.json.
   kotlin.exclude("**/core/SettingsCodec.kt")
   resources.srcDir(rootDir.resolve("../app/src/main/assets"))   // the word lists and language centroids the engine reads
-  resources.srcDir(rootDir.resolve("../app/src/full/assets"))   // full-edition word lists, BPE merges, language centroids, and models-known.json
   resources.srcDir(rootDir.resolve("../app/src/main/res/font")) // Atkinson Hyperlegible, the same two weights the phone bundles
   resources.srcDir(rootDir.resolve("native"))                    // the OCR helper scripts: extracted next to the index at run time
   resources.srcDir(layout.buildDirectory.dir("native"))          // the Apple Vision helper, compiled by buildAppleOcr (macOS builds only)
@@ -340,6 +339,7 @@ dependencies {
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.10.2")   // Apache-2.0: the Main dispatcher on the AWT thread
   implementation("androidx.sqlite:sqlite-bundled-jvm:2.7.1")   // Apache-2.0: SQLite with FTS5 (porter), the same driver Android uses
+  implementation("com.github.luben:zstd-jni:1.5.7-2")          // BSD-2-Clause: lossless zstd -3 text compression & per-user dictionary training
   implementation("androidx.annotation:annotation-jvm:1.9.1")
   // Apache-2.0: the org.json classes lifted from the Android SDK (same package and API as the phone's), so the shared sources that parse JSON
   // (SignedBundle, LanguageCentroids) compile unchanged. Replaces org.json:json 2025, whose JSON licence ("Good, not Evil") is not OSI.
@@ -390,6 +390,11 @@ val shippedGcReturnArgs = listOf(
 
 tasks.test {
   useJUnitPlatform()
+  // Never spawn a foreground Dock icon or steal macOS Full-Screen Space focus from GradleWorkerMain during Skiko/AWT tests.
+  if (org.gradle.internal.os.OperatingSystem.current().isMacOsX) {
+    systemProperty("apple.awt.UIElement", "true")
+    jvmArgs("-Dapple.awt.UIElement=true")
+  }
   // The index-open regression test starts child JVMs with the flags the installers ship (see IndexOpensUnderShippedHeapTest).
   systemProperty("trawl.shippedHeapArgs", shippedHeapArgs.joinToString(" "))
   // Gradle starts test JVMs headless. On a Linux box with an X display (Xvfb is enough) the X11 tests need real AWT windows, so give them one;
@@ -652,16 +657,21 @@ compose.desktop {
     // The runtime inside every installer: the pinned Temurin from fetchRuntimeJdk above, never the machine's own JDK.
     pinnedJdkHome?.let { javaHome = it.absolutePath }
     jvmArgs += shippedHeapArgs + shippedGcReturnArgs + listOf("-Dfile.encoding=UTF-8")
-    // macOS only matters here: lets privacy/SecureWindow.kt reach the NSWindow to keep it out of screenshots. Harmless on other systems.
-    jvmArgs += listOf("--add-opens=java.desktop/sun.awt=ALL-UNNAMED", "--add-opens=java.desktop/sun.lwawt=ALL-UNNAMED", "--add-opens=java.desktop/sun.lwawt.macosx=ALL-UNNAMED")
-    // Linux only matters here: WmClass.kt names the X11 window class after the .deb's launcher entry (the dock icon). Harmless on other systems.
-    jvmArgs += listOf("--add-opens=java.desktop/sun.awt.X11=ALL-UNNAMED")
+    val buildOs = org.gradle.internal.os.OperatingSystem.current()
+    // macOS only matters here: lets privacy/SecureWindow.kt reach the NSWindow to keep it out of screenshots.
+    if (buildOs.isMacOsX) {
+      jvmArgs += listOf("--add-opens=java.desktop/sun.awt=ALL-UNNAMED", "--add-opens=java.desktop/sun.lwawt=ALL-UNNAMED", "--add-opens=java.desktop/sun.lwawt.macosx=ALL-UNNAMED")
+    }
+    // Linux only matters here: WmClass.kt names the X11 window class after the .deb's launcher entry (the dock icon).
+    if (buildOs.isLinux) {
+      jvmArgs += listOf("--add-opens=java.desktop/sun.awt.X11=ALL-UNNAMED")
+    }
     nativeDistributions {
       targetFormats(TargetFormat.Deb, TargetFormat.Msi, TargetFormat.Dmg)
-      // The name people see: Trawl.app and Trawl-1.1.0.dmg on a Mac, the Start menu and the .msi on Windows. A per-OS `packageName` in the
+      // The name people see: Trawl.app and Trawl-1.3.0.dmg on a Mac, the Start menu and the .msi on Windows. A per-OS `packageName` in the
       // macOS block only sets the menu-bar name (jpackage --mac-package-name), not the file names, so the top-level one has to be "Trawl".
       packageName = "Trawl"
-      packageVersion = "1.1.0"
+      packageVersion = "1.3.0"
       appResourcesRootDir.set(layout.buildDirectory.dir("appres"))   // appres/windows/ lands in the app's resources folder on Windows only
       description = "Search your own files by meaning, on this computer. Nothing leaves it."
       vendor = "Crane AI Labs"
@@ -669,7 +679,7 @@ compose.desktop {
       modules("java.sql", "java.management", "jdk.management", "java.desktop", "java.logging", "java.xml", "java.naming", "jdk.unsupported", "jdk.crypto.ec")
       // The mark, drawn from site/favicon.svg by scripts/make_desktop_icons.py: a PNG for the .deb (its menu entry and .desktop file),
       // an .ico for the .msi (the exe, its shortcuts, Add/Remove Programs) and an .icns for the macOS slot.
-      // A .deb package name is lowercase by convention (trawl_1.1.0_amd64.deb); the menu entry still reads "Trawl" from the .desktop file.
+      // A .deb package name is lowercase by convention (trawl_1.3.0_amd64.deb); the menu entry still reads "Trawl" from the .desktop file.
       linux { packageName = "trawl"; menuGroup = "Utility"; shortcut = true; debMaintainer = "Crane AI Labs"; iconFile.set(project.file("packaging/trawl.png")) }
       windows { menuGroup = "Trawl"; shortcut = true; perUserInstall = true; upgradeUuid = "6f1d1f7e-3c0e-4a5e-9d57-2b1f5e0c7a11"; iconFile.set(project.file("packaging/trawl.ico")) }
       // Apple silicon only (litertlm-jvm and sqlite-bundled ship no Intel Mac natives). Unsigned: signing and notarisation need an Apple

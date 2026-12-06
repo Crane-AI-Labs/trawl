@@ -3,14 +3,13 @@ package trawl.desktop.ui.search
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -20,6 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
@@ -192,25 +192,37 @@ private fun ChoiceRow(ch: Choice, keyboardActive: Boolean) {
 fun defaultSort(browse: Boolean): SortOrder = if (browse) SortOrder.NEWEST else SortOrder.BEST
 
 /**
- * The date and sort chips and, in "Find similar", the chip that says so. They sit in the filter bar after the kind chips; [FlowRow] wraps them
- * onto a second line in a narrow window so none is cut off.
+ * Single non-wrapping horizontal row of kind chips followed by subtype, date, sort, view mode, and "Find similar".
+ * Scrolls horizontally on narrow windows so chips never wrap onto a second line; hides file-only controls in Apps mode.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun FilterBarRow(c: AppController, ui: MainUi, view: ViewUi, modifier: Modifier = Modifier, kindChips: @Composable () -> Unit) {
+fun FilterBarRow(
+  c: AppController,
+  ui: MainUi,
+  view: ViewUi,
+  modifier: Modifier = Modifier,
+  appsOnly: Boolean = false,
+  kindChips: @Composable () -> Unit,
+) {
   val filter by c.filter.collectAsState()
   val subType by c.subType.collectAsState()
-  FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(Sun.S8), verticalArrangement = Arrangement.spacedBy(Sun.S8), itemVerticalAlignment = Alignment.CenterVertically) {
+  Row(
+    modifier.horizontalScroll(rememberScrollState()),
+    horizontalArrangement = Arrangement.spacedBy(6.dp),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
     kindChips()
-    SubTypeChip(c, ui, filter, subType)
-    DateChip(c, ui, view)
-    SortChip(c, ui, view)
-    ViewModeToggle(ui)
-    view.similar?.let { seed ->
-      ControlChip(
-        label = t("similar_chip", seed.name), icon = Icons.ImageSearch, active = true, spoken = t("similar_chip", seed.name), onClick = {},
-        clearLabel = t("similar_remove"), onClear = { c.clearSimilar(); ui.focusSearch() }, modifier = Modifier.widthIn(max = 320.dp),
-      )
+    if (!appsOnly) {
+      SubTypeChip(c, ui, filter, subType)
+      DateChip(c, ui, view)
+      SortChip(c, ui, view)
+      ViewModeToggle(ui)
+      view.similar?.let { seed ->
+        ControlChip(
+          label = t("similar_chip", seed.name), icon = Icons.ImageSearch, active = true, spoken = t("similar_chip", seed.name), onClick = {},
+          clearLabel = t("similar_remove"), onClear = { c.clearSimilar(); ui.focusSearch() }, modifier = Modifier.widthIn(max = 320.dp),
+        )
+      }
     }
   }
 }
@@ -300,6 +312,12 @@ private val ListViewIcon by lazy {
 /** Compact segmented Grid / List view toggle right next to Sort in the filter bar. */
 @Composable
 private fun ViewModeToggle(ui: MainUi) {
+  ViewModeToggle(mode = ui.viewMode, onChange = { ui.viewMode = it })
+}
+
+/** Shared segmented Grid | List view toggle used on Main Screen and Clean → Old Screenshots. */
+@Composable
+internal fun ViewModeToggle(mode: ResultViewMode, onChange: (ResultViewMode) -> Unit) {
   val tk = LocalSunlight.current
   Row(
     Modifier.heightIn(min = Sun.Chip).clip(CircleShape).background(tk.paper).border(Sun.Border, tk.line, CircleShape)
@@ -310,14 +328,14 @@ private fun ViewModeToggle(ui: MainUi) {
     ViewModeSegment(
       label = t("view_grid"),
       icon = GridViewIcon,
-      selected = ui.viewMode == ResultViewMode.GRID,
-      onClick = { ui.viewMode = ResultViewMode.GRID },
+      selected = mode == ResultViewMode.GRID,
+      onClick = { onChange(ResultViewMode.GRID) },
     )
     ViewModeSegment(
       label = t("view_list"),
       icon = ListViewIcon,
-      selected = ui.viewMode == ResultViewMode.LIST,
-      onClick = { ui.viewMode = ResultViewMode.LIST },
+      selected = mode == ResultViewMode.LIST,
+      onClick = { onChange(ResultViewMode.LIST) },
     )
   }
 }

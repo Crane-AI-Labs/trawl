@@ -17,6 +17,7 @@ import com.craneai.findr.core.SearchEngine
 import com.craneai.findr.ui.language.AppLocale
 import com.craneai.findr.core.SpeechDefault
 import com.craneai.findr.ui.addons.AddOnsViewModel
+import com.craneai.findr.ui.clean.CleanViewModel
 import com.craneai.findr.ui.delivery.DeliveryViewModel
 import com.craneai.findr.ui.index.IndexViewModel
 import com.craneai.findr.ui.search.SearchViewModel
@@ -91,6 +92,7 @@ class AppViewModel(app: Application, private val engine: SearchEngine) : Android
       initializer { IndexViewModel(engine) }
       initializer { AddOnsViewModel(engine) }
       initializer { DeliveryViewModel(engine) }
+      initializer { CleanViewModel(app, engine) }
     }
 
     /** Intent for the "All files access" switch for this app, with the generic list as a fallback. */

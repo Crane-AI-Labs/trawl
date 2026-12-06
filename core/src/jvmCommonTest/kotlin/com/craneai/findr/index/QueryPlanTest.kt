@@ -71,7 +71,7 @@ class QueryPlanTest {
       CrawlRecord(
         volume = "desktop",
         mediaStoreId = i.toLong(),
-        uri = "file:///Users/test/${folder}file_$i.dat",
+        uri = "file:///var/tmp/trawl-test/${folder}file_$i.dat",
         relativePath = folder,
         name = "file_$i.dat",
         kind = kind,
@@ -114,7 +114,7 @@ class QueryPlanTest {
       populateCorpus(store, n = 1_000)
 
       // 1a. countUnder (desktop)
-      val prefix = "file:///Users/test/Folder7/"
+      val prefix = "file:///var/tmp/trawl-test/Folder7/"
       assertUsesIndex(
         "countUnder",
         explain(store, "SELECT COUNT(*) FROM files WHERE volume = ? AND state != 'skipped' AND uri >= ? AND uri < ?", "desktop", prefix, prefix + "\uFFFD"),
@@ -615,7 +615,7 @@ class QueryPlanTest {
     val fastOpenUs = measureUs(5) { IndexStore.open(sub, log = {}, fastOpen = true).close() }
 
     val v8 = IndexStore.open(sub, log = {}, fastOpen = true)
-    val prefix = "file:///Users/test/Folder7/"
+    val prefix = "file:///var/tmp/trawl-test/Folder7/"
     val visual = setOf(FileKind.IMAGE, FileKind.SCREENSHOT, FileKind.VIDEO)
     val wordsKinds = setOf(FileKind.DOCUMENT, FileKind.PDF, FileKind.IMAGE, FileKind.SCREENSHOT)
     val wordsIn = wordsKinds.joinToString(",") { "'${it.name}'" }

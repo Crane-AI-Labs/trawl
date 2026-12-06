@@ -50,11 +50,17 @@ kotlin {
         compileOnly("org.json:json:20251224")
         // ... and org.xmlpull.v1 (the pull-parser API), which android.jar also carries; jvmMain brings the kxml2 implementation.
         compileOnly("net.sf.kxml:kxml2:2.3.0")
+        // Zstandard compression & on-device dictionary training (BSD-2-Clause, zero telemetry): JVM jar on jvmMain, AAR on androidMain.
+        compileOnly("com.github.luben:zstd-jni:1.5.7-2")
       }
     }
     jvmMain.dependencies {
       implementation("org.json:json:20251224")
       implementation("net.sf.kxml:kxml2:2.3.0")
+      api("com.github.luben:zstd-jni:1.5.7-2")
+    }
+    androidMain.dependencies {
+      api("com.github.luben:zstd-jni:1.5.7-2@aar")
     }
     // Tests in jvmCommonTest run twice, once per target (jvmTest and the Android host test), like the code they cover.
     named("jvmCommonTest") {
@@ -74,6 +80,7 @@ kotlin {
       implementation("org.json:json:20180813")
       implementation("net.sf.kxml:kxml2:2.3.0")
       implementation(libs.androidx.sqlite.bundled.jvm)
+      implementation("com.github.luben:zstd-jni:1.5.7-2")
     }
   }
 }
@@ -84,6 +91,10 @@ configurations.matching { it.name.contains("HostTest") }.configureEach {
 }
 tasks.withType<Test>().configureEach {
   maxHeapSize = "4g"
+  if (System.getProperty("os.name").startsWith("Mac")) {
+    systemProperty("apple.awt.UIElement", "true")
+    jvmArgs("-Dapple.awt.UIElement=true")
+  }
 }
 
 // Optional ARM64 NEON SDOT native library for SQ8 vector scoring (macOS ARM64 .dylib and Linux ARM64 .so; skipped on x86_64/Windows).

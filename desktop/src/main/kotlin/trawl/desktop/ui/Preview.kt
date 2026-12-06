@@ -57,6 +57,7 @@ import java.time.format.FormatStyle
 import java.util.Locale
 import trawl.desktop.AppController
 import trawl.desktop.ResultRow
+import trawl.desktop.apps.AppEntry
 import trawl.desktop.t
 import trawl.desktop.privacy.LocalPreviewBlur
 import trawl.desktop.ui.privacy.LocalPrivacyUi
@@ -163,7 +164,18 @@ private fun PreviewActionButton(action: PreviewAction, modifier: Modifier) {
  * Privacy block under the facts with the mark/unmark action. Quick Look reuses PreviewMedia, so it follows.
  */
 @Composable
-fun PreviewPane(row: ResultRow?, browsing: Boolean, c: AppController, modifier: Modifier = Modifier) {
+fun PreviewPane(
+  row: ResultRow?,
+  browsing: Boolean,
+  c: AppController,
+  modifier: Modifier = Modifier,
+  app: AppEntry? = null,
+  onSelectSimilar: ((IndexedFile) -> Unit)? = null,
+) {
+  if (app != null) {
+    AppPreviewPane(app, c, modifier)
+    return
+  }
   val tk = LocalSunlight.current
   Box(modifier.background(tk.paper2).semantics { contentDescription = t("preview_label") }) {
     if (row == null) {
@@ -206,6 +218,9 @@ fun PreviewPane(row: ResultRow?, browsing: Boolean, c: AppController, modifier: 
             add(PreviewAction(label = t("action_copy"), keyCap = "${MainUi.modName} C", icon = Icons.Copy, onClick = { leave(f.id) { c.copyFiles(listOf(f)) } }))
             if (c.canFindSimilar(f)) {
               add(PreviewAction(label = t("action_find_similar"), keyCap = "${MainUi.modName} Shift S", icon = Icons.ImageSearch, onClick = { c.findSimilar(f, nameHidden = hidden) }))
+              if (onSelectSimilar != null) {
+                add(PreviewAction(label = t("action_select_similar"), icon = Icons.Sparkles, onClick = { onSelectSimilar(f) }))
+              }
             }
           }
           PreviewActionGrid(actions)
@@ -242,6 +257,53 @@ fun PreviewPane(row: ResultRow?, browsing: Boolean, c: AppController, modifier: 
               Text(t("action_remove_from_index"), style = SunType.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
           }
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Clean, zero-dead-controls right-hand preview pane for an installed desktop application (`Apps` tab or mixed search):
+ * large native app icon (`NSWorkspace` / `FileSystemView` / Linux theme), app name + `App` badge, uniform action grid
+ * (`Open`, `Show in folder`, `Copy path` — NO "Find similar", NO privacy/index removal), and Type / Folder / Bundle ID facts.
+ */
+@Composable
+fun AppPreviewPane(app: AppEntry, c: AppController, modifier: Modifier = Modifier) {
+  val tk = LocalSunlight.current
+  val scope = trawl.desktop.rememberSafeCoroutineScope("app-preview", c.appLog::log)
+  val folder = remember(app.path) { PathText.tilde(java.io.File(app.path).parent.orEmpty()) }
+  val shape = RoundedCornerShape(10.dp)
+  Box(modifier.background(tk.paper2).semantics { contentDescription = t("preview_label") }) {
+    key(app.syntheticId) {
+      Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Sun.S20),
+        verticalArrangement = Arrangement.spacedBy(Sun.S16),
+      ) {
+        Box(
+          Modifier.fillMaxWidth().height(210.dp).clip(shape).background(tk.paper).border(Sun.Hairline, tk.line2, shape),
+          contentAlignment = Alignment.Center,
+        ) {
+          AppIconTile(app, size = 96.dp)
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(Sun.S8)) {
+          SelectionContainer {
+            Text(app.name, style = SunType.Heading, color = tk.ink, maxLines = 3, overflow = TextOverflow.Ellipsis)
+          }
+          Badge(t("badge_app"))
+        }
+        PreviewActionGrid(
+          listOf(
+            PreviewAction(label = t("action_open"), keyCap = "Enter", primary = true, onClick = { MainApps.launch(scope, c, app) }),
+            PreviewAction(label = t("action_show_folder"), keyCap = "${MainUi.modName} Enter", onClick = { MainApps.reveal(scope, c, app) }),
+            PreviewAction(label = t("action_copy_path"), keyCap = "${MainUi.modName} Shift C", icon = Icons.Copy, onClick = { MainApps.copyPath(c, app) }),
+          ),
+        )
+        SunDivider()
+        Column(verticalArrangement = Arrangement.spacedBy(Sun.S8)) {
+          FactRow(Fact(t("fact_kind"), t("kind_app")))
+          if (folder.isNotBlank()) FactRow(Fact(t("fact_folder"), folder))
+          if (!app.bundleId.isNullOrBlank()) FactRow(Fact(t("fact_bundle_id"), app.bundleId))
         }
       }
     }

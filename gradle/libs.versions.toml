@@ -31,6 +31,8 @@ exifinterface = "1.4.2"
 # Google Play Asset Delivery (on-demand model & speech packs). Only linked into Play AAB builds (-PtrawlPlayAssetDelivery=true);
 # sideload APKs never pull it in, and Play Store handles the download over IPC so Trawl stays at 0 INTERNET permission.
 playAssetDelivery = "2.3.0"
+# BSD-2-Clause lossless Zstandard compression + dictionary training for segment text storage (zero telemetry, JDK <= 21).
+zstdJni = "1.5.7-2"
 
 [libraries]
 androidx-exifinterface = { group = "androidx.exifinterface", name = "exifinterface", version.ref = "exifinterface" }

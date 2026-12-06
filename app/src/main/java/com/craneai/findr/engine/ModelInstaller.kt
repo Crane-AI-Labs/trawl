@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Environment
 import com.craneai.findr.BuildConfig
 import com.craneai.findr.core.FindrLog as Log
+import com.craneai.findr.core.rethrowIfCancellationOrFatal
 import com.craneai.findr.core.FindrLog.redact
 import com.craneai.findr.core.PackCatalog
 import com.craneai.findr.core.PackProblem
@@ -83,6 +84,7 @@ class ModelInstaller(
         }
         true
       } catch (t: Throwable) {
+        t.rethrowIfCancellationOrFatal()
         Log.w(TAG, "model install failed", t)
         com.craneai.findr.diag.Diag.handled(com.craneai.findr.diag.HandledKind.MODEL_INSTALL, t)
         false

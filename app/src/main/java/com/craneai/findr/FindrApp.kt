@@ -9,6 +9,7 @@ import com.craneai.findr.core.AndroidLogSink
 import com.craneai.findr.core.BuildFlags
 import com.craneai.findr.core.LogSinks
 import com.craneai.findr.core.SearchEngine
+import com.craneai.findr.core.trawlExceptionHandler
 import com.craneai.findr.privacy.PrivacyController
 import com.craneai.findr.privacy.PrivacyPrefs
 import kotlinx.coroutines.CompletableDeferred
@@ -31,7 +32,7 @@ open class FindrApp : Application() {
     private set
 
   private val ready = CompletableDeferred<SearchEngine>()
-  private val startupScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+  private val startupScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + trawlExceptionHandler("FindrApp"))
   @Volatile var isReady = false
     private set
 
@@ -96,7 +97,12 @@ open class FindrApp : Application() {
   @Suppress("DEPRECATION")
   override fun onTrimMemory(level: Int) {
     super.onTrimMemory(level)
-    if (level != TRIM_MEMORY_UI_HIDDEN && ::engine.isInitialized) { engine.clearQueryCache(); engine.noteMemoryTrim(level); com.craneai.findr.ui.common.VideoStripLoader.clear() }
+    if (level != TRIM_MEMORY_UI_HIDDEN && ::engine.isInitialized) {
+      engine.clearQueryCache()
+      engine.noteMemoryTrim(level)
+      com.craneai.findr.ui.common.VideoStripLoader.clear()
+      com.craneai.findr.ui.common.AppIconCache.clear()
+    }
   }
 }
 

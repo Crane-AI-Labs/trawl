@@ -99,7 +99,7 @@ object Fusion {
   }
 
   /** [text] lower-cased and split on anything that is not a letter or digit: every word, stopwords included, in order. */
-  internal fun words(text: String): List<String> {
+  fun words(text: String): List<String> {
     val out = ArrayList<String>()
     val sb = StringBuilder()
     for (ch in QueryNumbers.normalise(text).lowercase()) {

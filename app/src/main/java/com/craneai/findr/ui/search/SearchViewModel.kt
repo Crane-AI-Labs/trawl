@@ -1,5 +1,8 @@
 package com.craneai.findr.ui.search
 
+import com.craneai.findr.apps.AppSearchEntry
+import com.craneai.findr.apps.AppSearchService
+import com.craneai.findr.apps.SemanticAppIndex
 import com.craneai.findr.core.FindrLog as Log
 import com.craneai.findr.core.FindrLog.redact
 import androidx.lifecycle.ViewModel
@@ -18,6 +21,7 @@ import com.craneai.findr.core.ResultView
 import com.craneai.findr.core.SortOrder
 import com.craneai.findr.core.SearchEngine
 import com.craneai.findr.core.SearchResults
+import com.craneai.findr.engine.FindrEngine
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -85,6 +89,8 @@ data class SearchUiState(
   val pendingScrollRestore: ScrollRestore? = null,
   /** How far the phone's clock is behind its own files, in ms ([com.craneai.findr.core.ClockSense]); 0 for a right clock. Ages on the list count from clock + this. */
   val clockSkewMs: Long = 0L,
+  /** Live visible indexed file count per [KindFilter] (from the index; empty until loaded). Never hardcoded. */
+  val kindCounts: Map<KindFilter, Int> = emptyMap(),
 )
 
 /** The file "Find similar" started from. */
@@ -120,6 +126,7 @@ class SearchViewModel(
   private val weekStart: () -> DayOfWeek = { WeekFields.of(Locale.getDefault()).firstDayOfWeek },
   /** Where the browse feed is built (thousands of items, off the UI thread). Tests pass their own dispatcher so they can wait for it. */
   private val feedDispatcher: CoroutineDispatcher = Dispatchers.Default,
+  private val appSearch: AppSearchService = (engine as? FindrEngine)?.appSearch ?: AppSearchService.NONE,
 ) : ViewModel() {
   private data class Request(val query: String, val filter: KindFilter, val immediate: Boolean, val nonce: Int = 0)
 
@@ -151,6 +158,14 @@ class SearchViewModel(
   @Volatile private var clockEvidence: List<Long> = emptyList()
   private var clockSensedAtMs = Long.MIN_VALUE
   private var clockSensedNonce = Int.MIN_VALUE
+  private var kindCountsNonce = Int.MIN_VALUE
+
+  private suspend fun refreshKindCountsIfNeeded(nonce: Int) {
+    if (nonce == kindCountsNonce && _state.value.kindCounts.isNotEmpty()) return
+    val counts = engine.kindCounts()
+    kindCountsNonce = nonce
+    if (counts != _state.value.kindCounts) _state.update { it.copy(kindCounts = counts) }
+  }
 
   /** The clock, unless the files prove it behind ([ClockSense]); to the millisecond the clock itself when it is right. */
   private fun now(): ZonedDateTime = ClockSense.now(clock(), clockEvidence)
@@ -227,6 +242,8 @@ class SearchViewModel(
   val state: StateFlow<SearchUiState> = _state
 
   private var lastResults: SearchResults? = null
+  private var lastLexicalApps: List<AppSearchEntry> = emptyList()
+  private var lastSemanticApps: List<AppSearchEntry> = emptyList()
   private var weakExpanded = false
   /** The file "Find similar" was started on (whole file: the engine needs its name too). Typing a query leaves it. */
   private var similarTo: IndexedFile? = null
@@ -289,6 +306,15 @@ class SearchViewModel(
         .distinctUntilChanged().drop(1).collect {
           request.update { r -> r.copy(immediate = true, nonce = r.nonce + 1) }
         }
+    }
+    // Refresh an active unfiltered query when semantic app vectors finish warming up or syncing.
+    viewModelScope.launch {
+      appSearch.readyGeneration.drop(1).collect {
+        val cur = request.value
+        if (cur.query.isNotBlank() && cur.filter == KindFilter.ALL && similarTo == null) {
+          request.update { r -> r.copy(immediate = true, nonce = r.nonce + 1) }
+        }
+      }
     }
   }
 
@@ -525,18 +551,20 @@ class SearchViewModel(
     val sorted = d.sort != SortOrder.BEST
     val prioritize = !d.similar && shouldPrioritizeImagesAndDocuments(d.text, request.value.filter)
     val (filteredHits, filteredStrong) = applySubType(results.hits, results.strongCount)
-    _state.update {
-      it.copy(
-        feed = buildResultFeed(
-          filteredHits,
-          filteredStrong,
-          weakExpanded,
-          sorted,
-          listMode = activeViewMode == ResultViewMode.LIST,
-          prioritizeImagesAndDocs = prioritize,
-        ),
-      )
+    val fileFeed = buildResultFeed(
+      filteredHits,
+      filteredStrong,
+      weakExpanded,
+      sorted,
+      listMode = activeViewMode == ResultViewMode.LIST,
+      prioritizeImagesAndDocs = prioritize,
+    )
+    val blended = if (!d.similar && request.value.filter == KindFilter.ALL && activeSubType == null && d.date == null) {
+      blendMainFeedWithApps(lastLexicalApps, lastSemanticApps, filteredHits, fileFeed, d.text)
+    } else {
+      fileFeed
     }
+    _state.update { it.copy(feed = blended) }
   }
 
   /** The UI calls this one frame after a new feed was composed: that is when its pixels are on screen. */
@@ -569,6 +597,7 @@ class SearchViewModel(
   private suspend fun load(r: Request) {
     wordsOnlyRequest.value = null
     senseClock(r.nonce)
+    refreshKindCountsIfNeeded(r.nonce)
     val d = derive(r.query)
     val q = d.text
     // The same question, chips, sort and date as the last time, only the nonce moved: a refresh. The person is looking at this list.
@@ -607,6 +636,8 @@ class SearchViewModel(
     }
     if (q.isEmpty()) {
       lastResults = null
+      lastLexicalApps = emptyList()
+      lastSemanticApps = emptyList()
       val rawRecent = engine.recent(r.filter, RECENT_LIMIT, d.view)
       val recent = if (subType == null) rawRecent else rawRecent.filter { subType.matches(it.name) }
       val hidden = engine.recentHiddenCount(r.filter, d.view.dates)
@@ -637,6 +668,13 @@ class SearchViewModel(
       return
     }
     _state.update { it.copy(searching = true, date = d.date) }
+    val allowApps = r.filter == KindFilter.ALL && subType == null && d.date == null && appSearch !== AppSearchService.NONE
+    val lexicalApps = if (allowApps) {
+      withContext(feedDispatcher) { appSearch.searchLexicalMixed(q, AppSearchService.MIXED_APP_LIMIT) }
+    } else {
+      emptyList()
+    }
+    val lexicalPackages = lexicalApps.mapTo(HashSet()) { it.packageName }
     // Word matches arrive at once, meaning matches when the model is free (it may be busy indexing): show each step.
     var phraseWasContent = false
     engine.searchProgressive(q, r.filter, limit = SEARCH_LIMIT, meaningDelayMs = if (r.immediate) 0L else DEBOUNCE_MS, view = d.view).collect { results ->
@@ -649,12 +687,32 @@ class SearchViewModel(
         return@collect
       }
       val (filteredHits, filteredStrong) = applySubType(results.hits, results.strongCount)
+      val semanticApps = if (
+        allowApps &&
+        results.complete &&
+        lexicalApps.size < AppSearchService.MIXED_APP_LIMIT &&
+        q.length >= SemanticAppIndex.MIN_QUERY_CHARS &&
+        appSearch.semanticReady
+      ) {
+        withContext(feedDispatcher) {
+          appSearch.searchSemanticMixed(
+            query = q,
+            limit = AppSearchService.MIXED_APP_LIMIT - lexicalApps.size,
+            excludePackageNames = lexicalPackages,
+          )
+        }
+      } else {
+        emptyList()
+      }
+      val hasAnyMatch = filteredHits.isNotEmpty() || lexicalApps.isNotEmpty() || semanticApps.isNotEmpty()
       // A half-typed word that matches nothing keeps the last list for a moment instead of flashing "nothing found" between
       // keystrokes; the next keystroke cancels this wait. A finished search shows its answer exactly as before.
-      if (!r.immediate && results.complete && filteredHits.isEmpty()) delay(DEBOUNCE_MS)
+      if (!r.immediate && results.complete && !hasAnyMatch) delay(DEBOUNCE_MS)
       lastResults = results
+      lastLexicalApps = lexicalApps
+      lastSemanticApps = semanticApps
       val prioritize = shouldPrioritizeImagesAndDocuments(q, r.filter)
-      val feed = buildResultFeed(
+      val fileFeed = buildResultFeed(
         filteredHits,
         filteredStrong,
         weakExpanded,
@@ -662,6 +720,11 @@ class SearchViewModel(
         listMode = listMode,
         prioritizeImagesAndDocs = prioritize,
       )
+      val feed = if (allowApps) {
+        blendMainFeedWithApps(lexicalApps, semanticApps, filteredHits, fileFeed, q)
+      } else {
+        fileFeed
+      }
       // An answer whose list equals the one already drawn composes nothing new, so the screen's draw hook (keyed on the feed) never
       // fires for it and its mark would wait for the next, different list. The pixels are right already: close the mark now.
       // (With a draw still pending for that same list, pendingMark is not null and that draw closes this mark instead.)
@@ -675,7 +738,7 @@ class SearchViewModel(
           quietRefresh = quiet,
           selected = it.selected.keepIn(feed),
           searching = !results.complete,
-          nothingFound = results.complete && filteredHits.isEmpty(),
+          nothingFound = results.complete && !hasAnyMatch,
           indexIncomplete = results.indexIncomplete,
           resultsQuery = q,
           hiddenCount = results.hiddenCount,

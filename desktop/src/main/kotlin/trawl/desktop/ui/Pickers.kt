@@ -49,6 +49,20 @@ object Pickers {
     }
   }
 
+  /** Multi-select picker accepting both files and folders (for granular AI agent sharing/hiding exceptions). */
+  fun filesAndFolders(start: File? = null, title: String = t("mcp_pick_share_dialog")): List<File> {
+    val c = JFileChooser(start?.takeIf { it.isDirectory }).apply {
+      fileSelectionMode = JFileChooser.FILES_AND_DIRECTORIES
+      isMultiSelectionEnabled = true
+      dialogTitle = title
+    }
+    return if (c.showOpenDialog(null) == JFileChooser.APPROVE_OPTION) {
+      c.selectedFiles.orEmpty().filter { it.exists() }
+    } else {
+      emptyList()
+    }
+  }
+
   fun modelsZip(start: File? = null): File? {
     val c = JFileChooser(start?.takeIf { it.isDirectory }).apply {
       fileSelectionMode = JFileChooser.FILES_ONLY

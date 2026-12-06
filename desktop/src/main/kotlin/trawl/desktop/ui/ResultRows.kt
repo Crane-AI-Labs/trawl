@@ -9,6 +9,7 @@ import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -17,18 +18,26 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.isCtrlPressed
@@ -46,13 +55,21 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntRect
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Popup
+import androidx.compose.ui.window.PopupPositionProvider
+import androidx.compose.ui.window.PopupProperties
 import com.craneai.findr.core.FileKind
 import com.craneai.findr.core.SortOrder
 import com.craneai.findr.ui.common.formatBytes
 import com.craneai.findr.ui.theme.LocalSunlight
 import trawl.desktop.AppController
 import trawl.desktop.ResultRow
+import trawl.desktop.apps.AppEntry
 import trawl.desktop.privacy.LocalPreviewBlur
 import trawl.desktop.ui.privacy.rememberLeave
 import trawl.desktop.t
@@ -238,8 +255,9 @@ private fun ListHeaderCell(
 fun DocRow(row: ResultRow, c: AppController, ui: MainUi, selected: Boolean, listFocused: Boolean) {
   val tk = LocalSunlight.current
   val f = row.file
+  val file = remember(f.id, f.uri) { c.fileOf(f) }
   val leave = rememberLeave()
-  val folder = remember(f.id) { PathText.tilde(c.fileOf(f).parent.orEmpty()) }
+  val folder = remember(f.id, file.parent) { PathText.tilde(file.parent.orEmpty()) }
   // A hidden row (a blurred picture) shows no excerpt and says "hidden" in place of its name.
   val hidden = LocalPreviewBlur.current.hides(f)
   val snippet = remember(row, hidden) { if (hidden) null else cleanSnippet(row) }
@@ -279,8 +297,8 @@ fun DocRow(row: ResultRow, c: AppController, ui: MainUi, selected: Boolean, list
           Row(Modifier.weight(1.9f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Sun.S8)) {
             when {
               f.kind == FileKind.IMAGE || f.kind == FileKind.SCREENSHOT ->
-                Thumb(c.fileOf(f), Modifier.size(LIST_THUMB_SIZE).clip(LIST_THUMB_SHAPE).border(Sun.Hairline, tk.line2, LIST_THUMB_SHAPE), side = 120, iconSize = 16.dp, row = f)
-              f.kind == FileKind.VIDEO -> VideoFrameTile(row, c.fileOf(f), c.frames, hidden, size = LIST_THUMB_SIZE)
+                Thumb(file, Modifier.size(LIST_THUMB_SIZE).clip(LIST_THUMB_SHAPE).border(Sun.Hairline, tk.line2, LIST_THUMB_SHAPE), side = 120, iconSize = 16.dp, row = f)
+              f.kind == FileKind.VIDEO -> VideoFrameTile(row, file, c.frames, hidden, size = LIST_THUMB_SIZE)
               else -> KindTile(f.kind, size = LIST_THUMB_SIZE, fileName = if (hidden) null else f.name)
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
@@ -337,7 +355,7 @@ fun DocRow(row: ResultRow, c: AppController, ui: MainUi, selected: Boolean, list
           verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Sun.S12),
         ) {
           if (ui.multi) PickMark(selected)
-          if (f.kind == FileKind.VIDEO) VideoFrameTile(row, c.fileOf(f), c.frames, hidden) else KindTile(f.kind, fileName = f.name)
+          if (f.kind == FileKind.VIDEO) VideoFrameTile(row, file, c.frames, hidden) else KindTile(f.kind, fileName = f.name)
           Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             if (rc.stack) {
               Text(name, style = SunType.Label, color = tk.ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -364,6 +382,7 @@ fun DocRow(row: ResultRow, c: AppController, ui: MainUi, selected: Boolean, list
 fun PhotoTile(row: ResultRow, c: AppController, ui: MainUi, selected: Boolean, listFocused: Boolean, modifier: Modifier = Modifier) {
   val tk = LocalSunlight.current
   val f = row.file
+  val file = remember(f.id, f.uri) { c.fileOf(f) }
   val leave = rememberLeave()
   val hidden = LocalPreviewBlur.current.hides(f)
   // ---- SEARCH PACKAGE (A): several-chosen marks and the "..." button on the picture ----
@@ -379,7 +398,7 @@ fun PhotoTile(row: ResultRow, c: AppController, ui: MainUi, selected: Boolean, l
         .dragFiles(f.id) {
           if (hidden || f.sensitive) emptyList()
           else if (ui.multi && f.id in ui.picked) c.results.value.rows.filter { it.file.id in ui.picked && !it.file.sensitive }.map { c.fileOf(it.file) }
-          else listOf(c.fileOf(f))
+          else listOf(file)
         }
         .resultPointer(f.id, ui.multi && f.id in ui.picked, { shift, toggle -> ui.press(f.id, shift, toggle) }, { leave(f.id) { c.open(f) } }, { ui.pressSecondary(f.id); ui.menu = MenuRequest(f.id, it.x.toInt(), it.y.toInt()) })
         .resultSemantics(selected, t("action_open")) { leave(f.id) { c.open(f) } }
@@ -390,7 +409,7 @@ fun PhotoTile(row: ResultRow, c: AppController, ui: MainUi, selected: Boolean, l
         // Omit the competing inner hairline when selected so there is no double-bezel halo inside the outer selection border.
         val thumbMod = Modifier.fillMaxWidth().aspectRatio(1f).clip(THUMB_SHAPE)
           .then(if (!selected) Modifier.border(Sun.Hairline, tk.line2.copy(alpha = 0.7f), THUMB_SHAPE) else Modifier)
-        Thumb(c.fileOf(f), thumbMod, side = 360, row = f)
+        Thumb(file, thumbMod, side = 360, row = f)
         if (ui.multi) PickMark(selected, Modifier.align(Alignment.TopStart).padding(6.dp))
         if (selected || hovered) {
           Box(Modifier.align(Alignment.TopEnd).padding(4.dp).clip(MORE_SHAPE).background(tk.paper.copy(alpha = 0.92f))) { MoreButton(ui, f.id, box) }
@@ -412,13 +431,18 @@ fun PhotoTile(row: ResultRow, c: AppController, ui: MainUi, selected: Boolean, l
 @Composable
 fun TileRow(rows: List<ResultRow>, cols: Int, c: AppController, ui: MainUi, listFocused: Boolean) {
   Row(Modifier.fillMaxWidth().padding(horizontal = Sun.S8 - 4.dp), horizontalArrangement = Arrangement.spacedBy(Layout.TILE_GAP.dp - 4.dp)) {
-    rows.forEach { PhotoTile(it, c, ui, ui.isPicked(it.file.id), listFocused, Modifier.weight(1f)) }
+    rows.forEach { r ->
+      androidx.compose.runtime.key(r.file.id) {
+        PhotoTile(r, c, ui, ui.isPicked(r.file.id), listFocused, Modifier.weight(1f))
+      }
+    }
     repeat((cols - rows.size).coerceAtLeast(0)) { Spacer(Modifier.weight(1f)) }
   }
 }
 
-/** The heading over each result section: Photos, Documents and PDFs, Videos, or Audio. */
+/** The heading over each result section: Apps, Photos, Documents and PDFs, Videos, or Audio. */
 fun groupTitle(group: Group, mix: Mix = Mix.DOCUMENTS): String = when (group) {
+  Group.APPS -> t("filter_apps")
   Group.PHOTOS -> t("kind_plural_photos")
   Group.VIDEOS -> t("kind_plural_videos")
   Group.AUDIO -> t("kind_plural_audio")
@@ -426,6 +450,168 @@ fun groupTitle(group: Group, mix: Mix = Mix.DOCUMENTS): String = when (group) {
     Mix.MEDIA -> t("group_media")
     Mix.BOTH -> t("group_documents_media")
     Mix.DOCUMENTS -> t("kind_plural_documents")
+  }
+}
+
+private val APP_MENU_SHAPE = RoundedCornerShape(10.dp)
+private val APP_MENU_ROW_SHAPE = RoundedCornerShape(7.dp)
+
+/**
+ * One installed desktop application row in the Main Window (`Apps` tab or top mixed search matches):
+ * renders real native app icon (`NSWorkspace` / `FileSystemView` / Linux icon theme), `App` pill badge,
+ * single-click select, double-click / `Enter` launch, and a clean app-only context menu (no "Find similar",
+ * no "Mark as sensitive", no "Remove from index").
+ */
+@Composable
+fun AppRow(app: AppEntry, c: AppController, ui: MainUi, selected: Boolean, listFocused: Boolean) {
+  val tk = LocalSunlight.current
+  val scope = trawl.desktop.rememberSafeCoroutineScope("app-row", c.appLog::log)
+  val folder = remember(app.path) { PathText.tilde(java.io.File(app.path).parent.orEmpty()) }
+  val sub = remember(folder) { listOfNotNull(t("kind_app"), folder.takeIf { it.isNotBlank() }).joinToString("  ·  ") }
+  val rc = LocalRowContext.current
+  val source = remember { MutableInteractionSource() }
+  val hovered by source.collectIsHoveredAsState()
+  val ring = listFocused && ui.isCursor(app.syntheticId)
+  val box = remember { Spot() }
+  val spoken = remember(app.name, sub) { ResultSpeech.join(app.name, sub) }
+  Box(Modifier.fillMaxWidth().padding(horizontal = Sun.S8, vertical = 1.dp).spot(box)) {
+    Row(
+      Modifier.fillMaxWidth().pointerHoverIcon(PointerIcon.Default).resultSurface(selected, ring, ROW_SHAPE, source)
+        .resultPointer(
+          id = app.syntheticId,
+          preserveMultiOnPress = false,
+          onSelect = { _, _ -> ui.press(app.syntheticId, shift = false, toggle = false) },
+          onOpen = { MainApps.launch(scope, c, app) },
+          onMenu = {
+            ui.press(app.syntheticId, shift = false, toggle = false)
+            ui.menu = MenuRequest(app.syntheticId, it.x.toInt(), it.y.toInt())
+          },
+        )
+        .resultSemantics(selected, t("action_open")) { MainApps.launch(scope, c, app) }
+        .padding(start = Sun.S12, end = Sun.S4, top = if (rc.listMode) 7.dp else 10.dp, bottom = if (rc.listMode) 7.dp else 10.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(Sun.S12),
+    ) {
+      if (rc.listMode) {
+        val vis = remember(rc.listWidthDp, rc.sort) { ListColumnVisibility.forWidth(rc.listWidthDp, rc.sort) }
+        Row(
+          Modifier.weight(1f).clearAndSetSemantics { contentDescription = spoken },
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(COL_GAP),
+        ) {
+          Row(Modifier.weight(1.9f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Sun.S8)) {
+            AppIconTile(app, size = LIST_THUMB_SIZE)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+              Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(app.name, style = SunType.Label, color = tk.ink, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                Badge(t("badge_app"))
+              }
+              if (!vis.showFolder && folder.isNotBlank()) {
+                Text(folder, style = SunType.Caption, color = tk.ink2, maxLines = 1, overflow = TextOverflow.Ellipsis)
+              }
+            }
+          }
+          if (vis.showFolder) {
+            Text(folder.ifBlank { "\u2014" }, style = SunType.Caption, color = tk.ink2, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1.1f))
+          }
+          Text("\u2014", style = SunType.Caption, color = tk.ink2, maxLines = 1, textAlign = TextAlign.End, modifier = Modifier.width(COL_SIZE_W))
+          if (vis.showModified) Text("\u2014", style = SunType.Caption, color = tk.ink2, maxLines = 1, textAlign = TextAlign.End, modifier = Modifier.width(COL_MODIFIED_W))
+          if (vis.showCreated) Text("\u2014", style = SunType.Caption, color = tk.ink2, maxLines = 1, textAlign = TextAlign.End, modifier = Modifier.width(COL_CREATED_W))
+        }
+      } else {
+        Row(
+          Modifier.weight(1f).clearAndSetSemantics { contentDescription = spoken },
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(Sun.S12),
+        ) {
+          AppIconTile(app, size = Sun.Thumb)
+          Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+            if (rc.stack) {
+              Text(app.name, style = SunType.Label, color = tk.ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
+              Badge(t("badge_app"))
+            } else {
+              Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Sun.S8)) {
+                Text(app.name, style = SunType.Label, color = tk.ink, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                Badge(t("badge_app"))
+              }
+            }
+            Text(sub, style = SunType.Caption, color = tk.ink2, maxLines = if (rc.stack) 2 else 1, overflow = TextOverflow.Ellipsis)
+          }
+        }
+      }
+      if (selected || hovered) MoreButton(ui, app.syntheticId, box) else Spacer(Modifier.size(Sun.Target))
+    }
+    AppRowMenu(ui, c, app)
+  }
+}
+
+private class AppMenuItem(val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val cap: String?, val run: () -> Unit)
+
+/** Context menu for installed app rows: strictly Open, Show in folder, Copy path (zero dead file/vector actions). */
+@Composable
+private fun AppRowMenu(ui: MainUi, c: AppController, app: AppEntry) {
+  val openForRow by remember(app.syntheticId, ui) { derivedStateOf { ui.menu?.id == app.syntheticId } }
+  if (!openForRow) return
+  val m = ui.menu ?: return
+  val tk = LocalSunlight.current
+  val scope = trawl.desktop.rememberSafeCoroutineScope("app-row", c.appLog::log)
+  val mod = MainUi.modName
+  val close = { ui.menu = null }
+  val items = listOf(
+    AppMenuItem(t("action_open"), Icons.OpenInNew, "Enter") { close(); MainApps.launch(scope, c, app) },
+    AppMenuItem(t("action_show_folder"), Icons.FolderOpen, "$mod Enter") { close(); MainApps.reveal(scope, c, app) },
+    AppMenuItem(t("action_copy_path"), Icons.Copy, "$mod Shift C") { close(); MainApps.copyPath(c, app) },
+  )
+  var active by remember(m) { mutableIntStateOf(0) }
+  val provider = remember(m) {
+    object : PopupPositionProvider {
+      override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize, layoutDirection: LayoutDirection, popupContentSize: IntSize): IntOffset {
+        val x = (anchorBounds.left + m.x).coerceIn(0, (windowSize.width - popupContentSize.width).coerceAtLeast(0))
+        val y = (anchorBounds.top + m.y).coerceIn(0, (windowSize.height - popupContentSize.height).coerceAtLeast(0))
+        return IntOffset(x, y)
+      }
+    }
+  }
+  Popup(
+    popupPositionProvider = provider,
+    onDismissRequest = close,
+    properties = PopupProperties(focusable = true),
+    onPreviewKeyEvent = { e ->
+      if (e.type != KeyEventType.KeyDown) false
+      else when (e.key) {
+        Key.Escape -> { close(); true }
+        Key.DirectionDown -> { active = (active + 1) % items.size; true }
+        Key.DirectionUp -> { active = (active + items.size - 1) % items.size; true }
+        Key.Enter, Key.NumPadEnter -> { items[active].run(); true }
+        else -> false
+      }
+    },
+  ) {
+    Column(
+      Modifier.widthIn(min = 240.dp).width(IntrinsicSize.Max).clip(APP_MENU_SHAPE).background(tk.paper).border(Sun.Border, tk.line, APP_MENU_SHAPE).padding(Sun.S4),
+    ) {
+      items.forEachIndexed { i, item ->
+        val rowSource = remember { MutableInteractionSource() }
+        val rowHovered by rowSource.collectIsHoveredAsState()
+        val keyboardActive = active == i
+        Row(
+          Modifier.fillMaxWidth().clip(APP_MENU_ROW_SHAPE).pointerHoverIcon(PointerIcon.Hand).hoverable(rowSource)
+            .background(if (rowHovered || keyboardActive) tk.paper2 else androidx.compose.ui.graphics.Color.Transparent, APP_MENU_ROW_SHAPE)
+            .menuActiveRing(keyboardActive, APP_MENU_ROW_SHAPE)
+            .clickable(role = Role.Button, onClick = item.run)
+            .heightIn(min = 34.dp).padding(horizontal = Sun.S12, vertical = Sun.S4),
+          verticalAlignment = Alignment.CenterVertically,
+        ) {
+          Icon(item.icon, contentDescription = null, tint = tk.ink, modifier = Modifier.size(Sun.IconSmall))
+          Spacer(Modifier.width(Sun.S12))
+          Text(item.label, style = SunType.Body, color = tk.ink, modifier = Modifier.weight(1f))
+          item.cap?.takeIf { it.isNotBlank() }?.let {
+            Spacer(Modifier.width(Sun.S16))
+            KeyCap(it)
+          }
+        }
+      }
+    }
   }
 }
 
