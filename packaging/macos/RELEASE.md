@@ -45,7 +45,7 @@ spctl --assess --type open --context context:primary-signature -v "$DMG"
 shasum -a 256 "$DMG"
 ```
 
-Replace `REPLACE_WITH_RELEASE_DMG_SHA256` in `packaging/homebrew/trawl.rb` and bump `version` to match `AppInfo.VERSION` and `desktop/build.gradle.kts` `packageVersion`.
+Update `sha256` in `packaging/homebrew/trawl.rb` and bump `version` to match `AppInfo.VERSION` and `desktop/build.gradle.kts` `packageVersion`.
 
 ## 4. Verification Checklist
 

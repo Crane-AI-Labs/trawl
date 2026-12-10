@@ -24,18 +24,18 @@ modules:
   - name: trawl
     buildsystem: simple
     build-commands:
+      - ar x trawl_1.3.1_amd64.deb
+      - tar -xf data.tar.*
       - mkdir -p /app/trawl /app/bin
-      - cp -a Trawl/* /app/trawl/
+      - cp -a opt/trawl/* /app/trawl/
       - ln -s /app/trawl/bin/Trawl /app/bin/trawl
       - install -Dm644 com.craneailabs.Trawl.metainfo.xml /app/share/metainfo/com.craneailabs.Trawl.metainfo.xml
       - install -Dm644 trawl.png /app/share/icons/hicolor/256x256/apps/com.craneailabs.Trawl.png
       - install -Dm644 com.craneailabs.Trawl.desktop /app/share/applications/com.craneailabs.Trawl.desktop
     sources:
-      # Replace with the release tarball produced from `desktop/build/compose/binaries/main/app/Trawl`
-      # on Linux x86_64/aarch64 (carrying the pinned Temurin 21 runtime & zero-telemetry natives).
-      - type: archive
-        url: https://github.com/Crane-AI-Labs/trawl/releases/download/v1.3.0/Trawl-1.3.0-linux-x64.tar.gz
-        sha256: REPLACE_WITH_RELEASE_LINUX_TARBALL_SHA256
+      - type: file
+        url: https://github.com/Crane-AI-Labs/trawl/releases/download/v1.3.1/trawl_1.3.1_amd64.deb
+        sha256: c6505056f38d4afbd8afcf43eda04caa3297d0cc35ff6299f253e683981628b8
       - type: file
         path: com.craneailabs.Trawl.metainfo.xml
       - type: file

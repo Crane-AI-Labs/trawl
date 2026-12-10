@@ -8,6 +8,8 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -22,6 +24,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -43,6 +47,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
@@ -58,6 +63,8 @@ import com.craneai.findr.R
 import com.craneai.findr.core.IndexedFile
 import com.craneai.findr.extract.DocumentTextExtractor
 import com.craneai.findr.extract.TextDecoding
+import com.craneai.findr.ui.common.ExternalFileActions
+import com.craneai.findr.ui.common.LocalPreviewBlur
 import com.craneai.findr.ui.theme.LocalSunlight
 import com.craneai.findr.ui.theme.Sun
 import com.craneai.findr.ui.theme.SunType
@@ -90,6 +97,9 @@ internal fun StructuredPreviewSheet(
   onCopy: () -> Unit,
   onReveal: () -> Unit,
   onDismiss: () -> Unit,
+  onOpenContainingFolder: (() -> Unit)? = null,
+  onCopyFilePath: (() -> Unit)? = null,
+  onOpenWith: (() -> Unit)? = null,
 ) {
   ModalBottomSheet(
     onDismissRequest = onDismiss,
@@ -105,10 +115,14 @@ internal fun StructuredPreviewSheet(
       onShare = onShare,
       onCopy = onCopy,
       onReveal = onReveal,
+      onOpenContainingFolder = onOpenContainingFolder,
+      onCopyFilePath = onCopyFilePath,
+      onOpenWith = onOpenWith,
     )
   }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun StructuredPreviewContent(
   file: IndexedFile,
@@ -118,8 +132,12 @@ private fun StructuredPreviewContent(
   onShare: () -> Unit,
   onCopy: () -> Unit,
   onReveal: () -> Unit,
+  onOpenContainingFolder: (() -> Unit)? = null,
+  onCopyFilePath: (() -> Unit)? = null,
+  onOpenWith: (() -> Unit)? = null,
 ) {
   val context = LocalContext.current
+  val blur = LocalPreviewBlur.current
   val t = LocalSunlight.current
   val dark = t.paper.luminance() < 0.5f
   val style = remember(file.name, file.kind) { FileTypeVisual.of(file.name, file.kind) }
@@ -238,12 +256,64 @@ private fun StructuredPreviewContent(
         PreviewActionButton(Icons.AutoMirrored.Outlined.OpenInNew, stringResource(R.string.action_open), onOpenExternal, Modifier.fillMaxWidth())
         PreviewActionButton(Icons.Outlined.Share, stringResource(R.string.action_share), onShare, Modifier.fillMaxWidth())
         PreviewActionButton(Icons.Outlined.ContentCopy, stringResource(R.string.action_copy), onCopy, Modifier.fillMaxWidth())
+        if (onOpenContainingFolder != null) {
+          PreviewActionButton(
+            Icons.Outlined.FolderOpen,
+            stringResource(R.string.action_open_containing_folder),
+            { ExternalFileActions.guardPrivacyBlur(blur, file) { onOpenContainingFolder() } },
+            Modifier.fillMaxWidth().testTag("structured-preview-open-folder"),
+          )
+        }
+        if (onCopyFilePath != null) {
+          PreviewActionButton(
+            Icons.Outlined.Link,
+            stringResource(R.string.action_copy_file_path),
+            { ExternalFileActions.guardPrivacyBlur(blur, file) { onCopyFilePath() } },
+            Modifier.fillMaxWidth().testTag("structured-preview-copy-path"),
+          )
+        }
+        if (onOpenWith != null) {
+          PreviewActionButton(
+            Icons.AutoMirrored.Outlined.OpenInNew,
+            stringResource(R.string.action_open_with),
+            { ExternalFileActions.guardPrivacyBlur(blur, file) { onOpenWith() } },
+            Modifier.fillMaxWidth().testTag("structured-preview-open-with"),
+          )
+        }
       }
     } else {
-      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Sun.S8)) {
-        PreviewActionButton(Icons.AutoMirrored.Outlined.OpenInNew, stringResource(R.string.action_open), onOpenExternal, Modifier.weight(1f))
-        PreviewActionButton(Icons.Outlined.Share, stringResource(R.string.action_share), onShare, Modifier.weight(1f))
-        PreviewActionButton(Icons.Outlined.ContentCopy, stringResource(R.string.action_copy), onCopy, Modifier.weight(1f))
+      FlowRow(
+        Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(Sun.S8),
+        verticalArrangement = Arrangement.spacedBy(Sun.S8),
+      ) {
+        PreviewActionButton(Icons.AutoMirrored.Outlined.OpenInNew, stringResource(R.string.action_open), onOpenExternal)
+        PreviewActionButton(Icons.Outlined.Share, stringResource(R.string.action_share), onShare)
+        PreviewActionButton(Icons.Outlined.ContentCopy, stringResource(R.string.action_copy), onCopy)
+        if (onOpenContainingFolder != null) {
+          PreviewActionButton(
+            Icons.Outlined.FolderOpen,
+            stringResource(R.string.action_open_containing_folder),
+            { ExternalFileActions.guardPrivacyBlur(blur, file) { onOpenContainingFolder() } },
+            Modifier.testTag("structured-preview-open-folder"),
+          )
+        }
+        if (onCopyFilePath != null) {
+          PreviewActionButton(
+            Icons.Outlined.Link,
+            stringResource(R.string.action_copy_file_path),
+            { ExternalFileActions.guardPrivacyBlur(blur, file) { onCopyFilePath() } },
+            Modifier.testTag("structured-preview-copy-path"),
+          )
+        }
+        if (onOpenWith != null) {
+          PreviewActionButton(
+            Icons.AutoMirrored.Outlined.OpenInNew,
+            stringResource(R.string.action_open_with),
+            { ExternalFileActions.guardPrivacyBlur(blur, file) { onOpenWith() } },
+            Modifier.testTag("structured-preview-open-with"),
+          )
+        }
       }
     }
   }

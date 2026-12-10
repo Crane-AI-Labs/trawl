@@ -12,7 +12,7 @@
 
 <p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-111111?style=flat" alt="Apache-2.0 License" /></a>
-  <a href="https://github.com/Crane-AI-Labs/trawl/releases/tag/v1.3.0"><img src="https://img.shields.io/badge/Release-v1.3.0-111111?style=flat&logo=github&logoColor=FFD400" alt="Release v1.3.0" /></a>
+  <a href="https://github.com/Crane-AI-Labs/trawl/releases/tag/v1.3.1"><img src="https://img.shields.io/badge/Release-v1.3.1-111111?style=flat&logo=github&logoColor=FFD400" alt="Release v1.3.1" /></a>
   <a href="PRIVACY.md"><img src="https://img.shields.io/badge/Telemetry-None-146B37?style=flat" alt="Zero Telemetry" /></a>
   <a href="https://trawlsearch.com"><img src="https://img.shields.io/badge/Website-trawlsearch.com-FFD400?style=flat&labelColor=111111" alt="trawlsearch.com" /></a>
   <a href="https://app.trawlsearch.com"><img src="https://img.shields.io/badge/Web%20Demo-Try%20in%20Browser-FFD400?style=flat&labelColor=111111" alt="Try Web Demo" /></a>
@@ -42,7 +42,7 @@ Describe what is *inside* a file — even when its filename is `IMG_4821.jpg`, `
 |---|---|---|
 | **Visual & Scene Search** | `"happy man singing"`, `"sunset by the water"`, `"the dog at the lake"` | On-device multimodal image & video-frame search with smooth 30 fps hardware video preview — no cloud tagging. |
 | **Text Inside Images & PDFs (OCR)** | `"wifi password"`, `"receipt from hardware shop"`, `"50000"` *(matches `50k` / `50,000`)* | Reads screenshots, photographed receipts, scanned PDFs, Office docs & `.xls` sheets. |
-| **Spoken Words in Audio & Video** | `"meeting about the budget"`, `"school fees due Friday"` | On-device speech transcription in **English** plus optional offline packs on Desktop 1.3.0 & Android 1.2.0+ for **5 East African languages**: Luganda, Swahili, Runyankole, Acholi, and Lusoga *(beta)*. |
+| **Spoken Words in Audio & Video** | `"meeting about the budget"`, `"school fees due Friday"` | On-device speech transcription in **English** plus optional offline packs on Desktop 1.3.0+ & Android 1.2.0+ for **5 East African languages**: Luganda, Swahili, Runyankole, Acholi, and Lusoga *(beta)*. |
 | **Clean, Organize & Virtual Topics** | Open **Clean**, **Organize**, or **Topics** | Review exact duplicates & similar photos (Desktop Grid/Stack cards + Android 50/50 Split Loupe), organize messy folders into smart collections with 1-click Undo, and browse automatic Virtual Topics. |
 | **Semantic App Search & Calculator** | `type:app music production`, `18% of 450000`, `2.5 GB to MB` | Find installed apps by what they do (macOS, Windows, Linux, Android) and evaluate math or unit conversions offline. |
 | **Local AI Agents (MCP, Opt-in)** | Connect Claude Desktop, Cursor, or local CLI tools | Opt-in loopback-only (`127.0.0.1` / `stdio`) Model Context Protocol server in Trawl Desktop with per-folder allow/exclude scopes ([`skills/trawl-mcp/SKILL.md`](skills/trawl-mcp/SKILL.md)). |
@@ -61,15 +61,15 @@ Describe what is *inside* a file — even when its filename is `IMG_4821.jpg`, `
 
 ## Download
 
-All desktop and mobile releases are free, open source, and published directly on [GitHub Releases (`v1.3.0`)](https://github.com/Crane-AI-Labs/trawl/releases/tag/v1.3.0) with `SHA256SUMS`.
+All desktop and mobile releases are free, open source, and published directly on [GitHub Releases (`v1.3.1`)](https://github.com/Crane-AI-Labs/trawl/releases/tag/v1.3.1) with `SHA256SUMS`.
 
-| Platform | Download (`v1.3.0`) | Notes |
+| Platform | Download (`v1.3.1`) | Notes |
 |---|---|---|
-| **macOS** *(Apple Silicon, 13+)* | [`Trawl-1.3.0-arm64.dmg`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.3.0/Trawl-1.3.0-arm64.dmg) | Unsigned release — right-click → **Open** on first launch. |
-| **Windows** *(64-bit x64)* | [`Trawl-1.3.0.msi`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.3.0/Trawl-1.3.0.msi) | Unsigned release — SmartScreen → **More info** → **Run anyway**. |
-| **Linux** *(Debian/Ubuntu x64)* | [`trawl_1.3.0_amd64.deb`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.3.0/trawl_1.3.0_amd64.deb) | `sudo apt install ./trawl_1.3.0_amd64.deb` (`ffmpeg` for video). |
-| **Android** *(64-bit, Android 11+)* | [`trawl-1.3.0.apk`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.3.0/trawl-1.3.0.apk) | Full semantic, OCR, Clean Split Loupe, Topics, App Search, 4×2 Widget & voice-note search. |
-| **Android Go** *(32-bit / 2 GB RAM)* | [`trawl-go-1.3.0.apk`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.3.0/trawl-go-1.3.0.apk) | Lightweight words + OCR edition — no model download needed. |
+| **macOS** *(Apple Silicon, 13+)* | [`Trawl-1.3.1-arm64.dmg`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.3.1/Trawl-1.3.1-arm64.dmg) | Unsigned release — right-click → **Open** on first launch. |
+| **Windows** *(64-bit x64)* | [`Trawl-1.3.1.msi`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.3.1/Trawl-1.3.1.msi) | Unsigned release — SmartScreen → **More info** → **Run anyway**. |
+| **Linux** *(Debian/Ubuntu x64)* | [`trawl_1.3.1_amd64.deb`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.3.1/trawl_1.3.1_amd64.deb) | `sudo apt install ./trawl_1.3.1_amd64.deb` (`ffmpeg` for video). |
+| **Android** *(64-bit, Android 11+)* | [`trawl-1.3.1.apk`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.3.1/trawl-1.3.1.apk) | Full semantic, OCR, Clean Split Loupe, Topics, App Search, 1-tap `⋮` file actions, Add files picker, 4×2 Widget & voice-note search. |
+| **Android Go** *(32-bit / 2 GB RAM)* | [`trawl-go-1.3.1.apk`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.3.1/trawl-go-1.3.1.apk) | Lightweight words + OCR edition — no model download needed. |
 | **Web Demo** *(Any modern browser)* | [**app.trawlsearch.com**](https://app.trawlsearch.com) | Runs locally in WebAssembly + OPFS. Zero file uploads. |
 | **iPhone (iOS)** | *In progress* | Native on-device iOS app under active development (`PrivacyInfo.xcprivacy` with "Data Not Collected"). |
 
@@ -80,8 +80,8 @@ All AI weights are optional offline zips published in [**`models-v1`**](https://
 - **Core search bundles:**
   - `trawl-models.zip` *(670 MB)* — Desktop & Android devices with 3 GB+ RAM.
   - `trawl-models-lite.zip` *(304 MB)* — Android devices with 2 GB RAM.
-- **Offline East African speech packs on Desktop 1.3.0 & Android 1.2.0+ (~101 MB each):**
-  - Luganda (`trawl-speech-lg.zip`), Swahili (`trawl-speech-sw.zip`), Runyankole (`trawl-speech-nyn.zip`), Acholi (`trawl-speech-ach.zip`), and Lusoga beta (`trawl-speech-xog.zip`) on Android 1.2.0+ & Desktop 1.3.0.
+- **Offline East African speech packs on Desktop 1.3.0+ & Android 1.2.0+ (~101 MB each):**
+  - Luganda (`trawl-speech-lg.zip`), Swahili (`trawl-speech-sw.zip`), Runyankole (`trawl-speech-nyn.zip`), Acholi (`trawl-speech-ach.zip`), and Lusoga beta (`trawl-speech-xog.zip`) on Android 1.2.0+ & Desktop 1.3.0+.
 
 <details>
 <summary><strong>Official Android signing certificate (SHA-256)</strong></summary>
@@ -98,9 +98,9 @@ All AI weights are optional offline zips published in [**`models-v1`**](https://
 
 Trawl doesn't ask you to trust a privacy policy — it is built so you can verify it yourself ([`PRIVACY.md`](PRIVACY.md)):
 
-- **Zero internet permission on Android:** `trawl-1.3.0.apk` and `trawl-go-1.3.0.apk` declare **zero `android.permission.INTERNET`** and **zero `QUERY_ALL_PACKAGES`**. Verify any APK yourself:
+- **Zero internet permission on Android:** `trawl-1.3.1.apk` and `trawl-go-1.3.1.apk` declare **zero `android.permission.INTERNET`** and **zero `QUERY_ALL_PACKAGES`**. Verify any APK yourself:
   ```bash
-  aapt dump permissions trawl-1.3.0.apk | grep INTERNET || echo "0 network permissions"
+  aapt dump permissions trawl-1.3.1.apk | grep INTERNET || echo "0 network permissions"
   ```
 - **100% on-device storage & indexing:** Your index lives exclusively in local SQLite/FTS5 + quantized vectors on your device. No account, no telemetry, no analytics, no ads, and Trawl only moves or trashes files when you explicitly review and confirm in Clean or Organize.
 - **Opt-in loopback-only Local AI Agents (MCP):** Off by default; when enabled on Desktop, binds strictly to `127.0.0.1` or local `stdio`, requires a per-device bearer token, and enforces explicit per-folder allow/exclude scopes.

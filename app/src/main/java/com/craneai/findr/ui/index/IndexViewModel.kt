@@ -50,6 +50,10 @@ class IndexViewModel(private val engine: SearchEngine) : ViewModel() {
 
   fun setGroup(id: String, on: Boolean) = update { it.withGroup(id, on) }
   fun addFolder(folder: String) = update { it.withIncludedFolder(folder) }
+  fun addFolders(folders: Collection<String>) {
+    if (folders.isEmpty()) return
+    update { settings -> folders.fold(settings) { acc, folder -> acc.withIncludedFolder(folder) } }
+  }
   fun removeAddedFolder(folder: String) = update { it.withoutIncludedFolder(folder) }
   fun excludeFolder(folder: String) = update { it.withExcludedFolder(folder) }
   fun stopExcluding(folder: String) = update { it.withoutExcludedFolder(folder) }

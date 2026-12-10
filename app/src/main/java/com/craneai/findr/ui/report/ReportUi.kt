@@ -1,5 +1,11 @@
 package com.craneai.findr.ui.report
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.widget.Toast
+import com.craneai.findr.core.FindrLog as Log
+import com.craneai.findr.core.rethrowIfCancellationOrFatal
 import com.craneai.findr.ui.common.HomeBanner
 import com.craneai.findr.ui.common.appString
 import androidx.compose.foundation.border
@@ -12,8 +18,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -28,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -67,10 +79,21 @@ fun CrashReportCard(modifier: Modifier = Modifier, compact: Boolean = false) {
   val scope = rememberCoroutineScope()
   var viewing by rememberSaveable { mutableStateOf(false) }
   var message by remember { mutableStateOf<Int?>(null) }
+  var copied by remember { mutableStateOf(false) }
   val send: () -> Unit = {
     scope.launch {
       val report = withContext(Dispatchers.IO) { Diag.buildReport(null) }
       if (ReportSender.email(context, report) == SendResult.STARTED) Diag.acknowledge() else message = R.string.report_no_email
+    }
+  }
+  val copyReport: () -> Unit = {
+    scope.launch {
+      val report = withContext(Dispatchers.IO) { Diag.buildReport(null) }
+      if (copyReportToClipboard(context, report.text)) {
+        copied = true
+        message = null
+        Toast.makeText(context, R.string.report_copied, Toast.LENGTH_SHORT).show()
+      }
     }
   }
   if (compact) {
@@ -79,13 +102,22 @@ fun CrashReportCard(modifier: Modifier = Modifier, compact: Boolean = false) {
     HomeBanner(
       title = appString(R.string.report_card_title),
       modifier = modifier,
-      body = message?.let { stringResource(it) },
+      body = when {
+        message != null -> stringResource(message!!)
+        copied -> stringResource(R.string.report_copied)
+        else -> null
+      },
       dismissLabel = stringResource(R.string.report_not_now),
       onDismiss = { Diag.acknowledge() },
       color = LocalSunlight.current.paper2,
     ) {
       SunButton(onClick = send) { Text(stringResource(R.string.report_send), style = SunType.Label) }
       SunOutlinedButton(onClick = { viewing = true }) { Text(stringResource(R.string.report_view), style = SunType.Label) }
+      SunOutlinedButton(onClick = copyReport, modifier = Modifier.testTag("report-card-copy-btn")) {
+        Icon(Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(Sun.S8))
+        Text(stringResource(R.string.report_copy), style = SunType.Label)
+      }
     }
     if (viewing) ReportDialog(note = null, onDismiss = { viewing = false }, onSent = { viewing = false; Diag.acknowledge() })
     return
@@ -95,9 +127,22 @@ fun CrashReportCard(modifier: Modifier = Modifier, compact: Boolean = false) {
       Text(appString(R.string.report_card_title), style = SunType.Heading, color = MaterialTheme.colorScheme.onSurface)
       Text(stringResource(R.string.report_card_body), style = SunType.Body, color = MaterialTheme.colorScheme.onSurface)
       message?.let { SunErrorText(stringResource(it)) }
+      if (copied) {
+        Text(
+          stringResource(R.string.report_copied),
+          style = SunType.Body,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+          modifier = Modifier.testTag("report-card-copied-msg"),
+        )
+      }
       FlowRow(horizontalArrangement = Arrangement.spacedBy(Sun.S8), verticalArrangement = Arrangement.spacedBy(Sun.S8)) {
         SunButton(onClick = send) { Text(stringResource(R.string.report_send), style = SunType.Label) }
         SunOutlinedButton(onClick = { viewing = true }) { Text(stringResource(R.string.report_view), style = SunType.Label) }
+        SunOutlinedButton(onClick = copyReport, modifier = Modifier.testTag("report-card-copy-btn")) {
+          Icon(Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
+          Spacer(Modifier.width(Sun.S8))
+          Text(stringResource(R.string.report_copy), style = SunType.Label)
+        }
         SunTextButton(onClick = { Diag.acknowledge() }) { Text(stringResource(R.string.report_not_now), style = SunType.Label) }
       }
     }
@@ -160,15 +205,25 @@ fun ReportProblemSection() {
   if (viewing) ReportDialog(note = note, onDismiss = { viewing = false }, onSent = { viewing = false })
 }
 
-/** The whole report text, and the ways to send it. WhatsApp shows only when a number is set (and the second step only when WhatsApp is installed). */
+/** The whole report text, and the ways to copy or send it. WhatsApp shows only when a number is set (and the second step only when WhatsApp is installed). */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ReportDialog(note: String?, onDismiss: () -> Unit, onSent: () -> Unit) {
+fun ReportDialog(
+  note: String?,
+  onDismiss: () -> Unit,
+  onSent: () -> Unit,
+  initialReport: BuiltReport? = null,
+) {
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
-  var report by remember { mutableStateOf<BuiltReport?>(null) }
+  var report by remember(initialReport) { mutableStateOf(initialReport) }
   var message by remember { mutableStateOf<Int?>(null) }
-  androidx.compose.runtime.LaunchedEffect(note) { report = withContext(Dispatchers.IO) { Diag.buildReport(note) } }
+  var copied by remember { mutableStateOf(false) }
+  androidx.compose.runtime.LaunchedEffect(note, initialReport) {
+    if (initialReport == null) {
+      report = withContext(Dispatchers.IO) { Diag.buildReport(note) }
+    }
+  }
   val t = LocalSunlight.current
   SettingsDialog(
     title = stringResource(R.string.report_dialog_title),
@@ -205,12 +260,36 @@ fun ReportDialog(note: String?, onDismiss: () -> Unit, onSent: () -> Unit) {
       )
     }
     message?.let { SunErrorText(stringResource(it), Modifier.padding(top = Sun.S8)) }
-    if (ReportSender.whatsAppConfigured()) {
-      FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(Sun.S8),
-        verticalArrangement = Arrangement.spacedBy(Sun.S8),
-        modifier = Modifier.padding(top = Sun.S8),
+    if (copied) {
+      Text(
+        stringResource(R.string.report_copied),
+        style = SunType.Body,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(top = Sun.S8).testTag("report-copied-msg"),
+      )
+    }
+    FlowRow(
+      horizontalArrangement = Arrangement.spacedBy(Sun.S8),
+      verticalArrangement = Arrangement.spacedBy(Sun.S8),
+      modifier = Modifier.padding(top = Sun.S8),
+    ) {
+      SunOutlinedButton(
+        enabled = r != null,
+        onClick = {
+          r?.let {
+            if (copyReportToClipboard(context, it.text)) {
+              copied = true
+              message = null
+            }
+          }
+        },
+        modifier = Modifier.testTag("report-copy-btn"),
       ) {
+        Icon(Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(Sun.S8))
+        Text(stringResource(R.string.report_copy), style = SunType.Label)
+      }
+      if (ReportSender.whatsAppConfigured()) {
         SunOutlinedButton(
           enabled = r != null,
           onClick = { r?.let { message = if (ReportSender.whatsAppSummary(context, it) == SendResult.STARTED) null else R.string.report_no_whatsapp } },
@@ -224,4 +303,19 @@ fun ReportDialog(note: String?, onDismiss: () -> Unit, onSent: () -> Unit) {
       }
     }
   }
+}
+
+internal fun copyReportToClipboard(context: Context, text: String): Boolean = try {
+  val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+  if (clipboard == null) {
+    Log.w("ReportUi", "ClipboardManager unavailable while copying report")
+    false
+  } else {
+    clipboard.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.report_dialog_title), text))
+    true
+  }
+} catch (t: Throwable) {
+  t.rethrowIfCancellationOrFatal()
+  Log.w("ReportUi", "copyReportToClipboard failed (${t.javaClass.simpleName})")
+  false
 }

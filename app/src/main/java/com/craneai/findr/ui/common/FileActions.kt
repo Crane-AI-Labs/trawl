@@ -7,7 +7,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Environment
-import android.provider.DocumentsContract
 import android.provider.MediaStore
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
@@ -193,22 +192,9 @@ object FileActions {
     }
   }
 
-  /** Opens the folder the file lives in, in the phone's Files app. */
-  fun showInFolder(context: Context, file: IndexedFile): OpenResult {
-    if (isSample(file)) return OpenResult.SAMPLE
-    if (!LaunchGate.allowNow()) return OpenResult.OPENED
-    val dir = file.relativePath.trim('/')
-    val folder = DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:$dir")
-    val intent = Intent(Intent.ACTION_VIEW).setDataAndType(folder, DocumentsContract.Document.MIME_TYPE_DIR)
-    return try {
-      context.startActivity(intent)
-      OpenResult.OPENED
-    } catch (_: ActivityNotFoundException) {
-      OpenResult.NO_APP
-    } catch (_: SecurityException) {
-      OpenResult.NO_APP
-    }
-  }
+  /** Opens the folder the file lives in, in the phone's Files app (delegates to [ExternalFileActions.openContainingFolder]). */
+  fun showInFolder(context: Context, file: IndexedFile): OpenResult =
+    ExternalFileActions.openContainingFolder(context, file)
 
   /**
    * A content URI another app can actually read after a clipboard paste: Findr's own FileProvider wrapping the file's
@@ -231,7 +217,7 @@ object FileActions {
   }
 
   /** MediaStore knows the real path; the index only knows the folder and name, which is the same thing on primary storage. */
-  private fun pathOnDisk(context: Context, file: IndexedFile): String? {
+  internal fun pathOnDisk(context: Context, file: IndexedFile): String? {
     val fromStore = runCatching {
       @Suppress("DEPRECATION")
       context.contentResolver.query(file.uri.toUri(), arrayOf(MediaStore.MediaColumns.DATA), null, null, null)?.use { c ->

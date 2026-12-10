@@ -215,4 +215,122 @@ class HubnessSearchTest {
       vecs.close()
     }
   }
+
+  @Test fun streamingHubnessAndCenteredCslsMatchExactReferenceAcrossFp16AndSq8HeapAndVectorFile() {
+    val rowCount = 600
+    val configs = listOf(
+      Triple("heap-fp16", VectorFormat.FP16, false),
+      Triple("heap-sq8", VectorFormat.SQ8, false),
+      Triple("file-fp16", VectorFormat.FP16, true),
+      Triple("file-sq8", VectorFormat.SQ8, true),
+    )
+    val seedVec = coneVec(coneWeight = 0.92f, topicAxis = 3, topicWeight = 0.39f)
+    for ((label, fmt, useFile) in configs) {
+      val rng = Random(20261210L + fmt.ordinal)
+      val backing = if (useFile) File(dir, "vec_$label.bin") else null
+      val vecs = VectorIndex(parallelism = 4, backing = backing, format = fmt)
+      try {
+        for (i in 0 until rowCount) {
+          val v = if (i % 25 == 0) coneVec(0.95f, (i % 8) + 2, 0.31f) else coneBg(rng)
+          vecs.add(
+            segmentId = i.toLong() + 1L,
+            fileId = i.toLong() + 1L,
+            kind = FileKind.PDF,
+            modality = Modality.TEXT,
+            late = false,
+            vector = v,
+          )
+        }
+        vecs.read {
+          val model = vecs.hubnessModel()
+          assertTrue("$label: HubnessModel must be active", model.anyActive)
+          val allRows = IntArray(rowCount) { it }
+
+          // Reference using readFloatVectors
+          val refMat = vecs.readFloatVectors(allRows)
+          val d = vecs.dim
+          val bank = model.bank(Modality.TEXT.ordinal)!!
+          val refRaw = FloatArray(rowCount) { i -> bank.rawHubness(refMat, i * d) }
+          val actualRaw = vecs.computeRawHubness(allRows, model.banks)
+          for (i in 0 until rowCount) {
+            assertEquals("$label rawHubness mismatch at row $i", refRaw[i], actualRaw[i], 1e-6f)
+          }
+
+          val seedCentered = Array(model.banks.size) { m -> model.banks[m]?.center(seedVec) }
+          val fallback = vecs.scoresAt(seedVec, allRows)
+          val scratch = FloatArray(d)
+          val refCsls = FloatArray(rowCount) { i ->
+            val vc = bank.center(refMat, i * d, scratch)
+            if (vc == null) fallback[i]
+            else VectorIndex.dotUnrolled(seedCentered[Modality.TEXT.ordinal]!!, 0, vc, 0, d) - 0.35f * bank.centeredHubness(vc, 0)
+          }
+          val actualCsls = vecs.computeCenteredCslsScores(allRows, seedCentered, model.banks, 0.35f, fallback)
+          for (i in 0 until rowCount) {
+            assertEquals("$label centeredCsls mismatch at row $i", refCsls[i], actualCsls[i], 1e-6f)
+          }
+        }
+      } finally {
+        vecs.close()
+      }
+    }
+  }
+
+  @Test fun commonWordSearchWithLargeWordFilesBoundsExactHubnessRowsInFullAndTwoStageModes() {
+    val hubnessRerankK = 160
+    val exactAllLimit = 512
+    val totalFiles = exactAllLimit + 220 // 732 files (> 512 exact-all cutoff)
+    val rng = Random(314159L)
+    val exactVecs = VectorIndex(parallelism = 2, format = VectorFormat.SQ8)
+    val twoStageVecs = VectorIndex(
+      parallelism = 2,
+      format = VectorFormat.SQ8,
+      twoStage = TwoStage(stageDim = 256, candidates = 400, minRows = 400, scaleSample = 128),
+    )
+    try {
+      val trueVec = coneVec(coneWeight = 0.68f, topicAxis = 3, topicWeight = 0.73f)
+      val queryVec = coneVec(coneWeight = 0.94f, topicAxis = 3, topicWeight = 0.34f)
+      val batchRecords = ArrayList<CrawlRecord>(totalFiles)
+      for (i in 0 until totalFiles) {
+        val msId = nextId++
+        val name = if (i == totalFiles - 1) "solar_invoice_target.pdf" else "invoice_doc_$i.pdf"
+        batchRecords += CrawlRecord("external", msId, "content://media/external/file/$msId", "Documents/", name, FileKind.PDF, null, 2048L, t0, dateMillis = t0)
+      }
+      store.upsertFromCrawl(batchRecords)
+      val idMap = store.knownMediaStoreIds("external")
+      for (i in 0 until totalFiles) {
+        val rec = batchRecords[i]
+        val fileId = idMap.getValue(rec.mediaStoreId)
+        val v = if (i == totalFiles - 1) trueVec else coneBg(rng)
+        val segIds = store.saveSegments(fileId, listOf(Segment(SegmentKind.CHUNK, Modality.TEXT, text = "monthly invoice summary $i", vector = v)), FileState.UNDERSTOOD)
+        exactVecs.add(segIds[0], fileId, FileKind.PDF, Modality.TEXT, false, v)
+        twoStageVecs.add(segIds[0], fileId, FileKind.PDF, Modality.TEXT, false, v)
+      }
+
+      val maxAllowed = Modality.entries.size * 2 * hubnessRerankK
+
+      // 1. Full exact mode (> HUBNESS_EXACT_ALL_LIMIT rows, ALL 732 files match FTS "invoice")
+      val exactSearcher = Searcher(store, exactVecs)
+      val resFull = exactSearcher.search("invoice", queryVec, KindFilter.ALL, limit = 10)
+      assertTrue("Full search with large wordFiles must return hits", resFull.hits.isNotEmpty())
+      assertEquals("solar_invoice_target.pdf", resFull.hits[0].file.name)
+      assertTrue(
+        "Full search exact hubness rows (${exactSearcher.lastExactHubnessRowCount}) must be strictly bounded <= $maxAllowed (not $totalFiles!)",
+        exactSearcher.lastExactHubnessRowCount in 1..maxAllowed && exactSearcher.lastExactHubnessRowCount <= 2 * hubnessRerankK,
+      )
+
+      // 2. Two-stage candidate mode
+      val twoStageSearcher = Searcher(store, twoStageVecs)
+      assertTrue(twoStageVecs.read { twoStageVecs.twoStageApplies() })
+      val resTwoStage = twoStageSearcher.search("invoice", queryVec, KindFilter.ALL, limit = 10)
+      assertTrue("Two-stage search with large wordFiles must return hits", resTwoStage.hits.isNotEmpty())
+      assertEquals("solar_invoice_target.pdf", resTwoStage.hits[0].file.name)
+      assertTrue(
+        "Two-stage exact hubness rows (${twoStageSearcher.lastExactHubnessRowCount}) must be strictly bounded <= ${2 * hubnessRerankK}",
+        twoStageSearcher.lastExactHubnessRowCount in 1..(2 * hubnessRerankK),
+      )
+    } finally {
+      exactVecs.close()
+      twoStageVecs.close()
+    }
+  }
 }

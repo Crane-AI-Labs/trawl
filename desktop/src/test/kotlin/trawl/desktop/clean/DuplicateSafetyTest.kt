@@ -274,15 +274,15 @@ class DuplicateSafetyTest {
     assertEquals(-1, SmartKeepRanker.folderScore(fake(5, "Downloads/degrees 2/grad.jpg")))
   }
 
-  @Test fun desktopVersionIs130AcrossAppInfoAndCli() {
-    assertEquals("1.3.0", AppInfo.VERSION)
+  @Test fun desktopVersionIs131AcrossAppInfoAndCli() {
+    assertEquals("1.3.1", AppInfo.VERSION)
     val dataDir = tmpDir("trawl-ver-cli")
     val backend = StandaloneMcpBackend(dataDir, enableEmbeddings = false, log = {}).also { closeables += it }
     val out = ByteArrayOutputStream()
     val err = ByteArrayOutputStream()
     val code = McpCli.execute(listOf("--version"), backend, PrintStream(out, true, Charsets.UTF_8), PrintStream(err, true, Charsets.UTF_8))
     assertEquals(McpCli.EXIT_OK, code)
-    assertEquals("Trawl 1.3.0", out.toString(Charsets.UTF_8).trim())
+    assertEquals("Trawl 1.3.1", out.toString(Charsets.UTF_8).trim())
     assertEquals("", err.toString(Charsets.UTF_8).trim())
   }
 

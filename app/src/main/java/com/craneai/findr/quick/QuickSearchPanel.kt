@@ -117,7 +117,10 @@ import com.craneai.findr.core.SearchHit
 import kotlinx.coroutines.delay
 import com.craneai.findr.ui.common.AppIcon
 import com.craneai.findr.ui.common.BrandMark
+import android.widget.Toast
+import com.craneai.findr.ui.common.ExternalFileActions
 import com.craneai.findr.ui.common.FileThumbnail
+import com.craneai.findr.ui.common.OpenResult
 import com.craneai.findr.ui.common.LocalPreviewBlur
 import com.craneai.findr.ui.common.appString
 import com.craneai.findr.ui.common.highlightedSnippet
@@ -614,6 +617,7 @@ private fun Body(
   // The file whose long-press sheet is open, by uri so a new result list closes it by itself.
   var sheetUri by rememberSaveable { mutableStateOf<String?>(null) }
   val sheetFile = sheetUri?.let { uri -> state.hits.firstOrNull { it.file.uri == uri }?.file }
+  val sheetContext = LocalContext.current
   sheetFile?.let { file ->
     FileActionSheet(
       file = file,
@@ -621,6 +625,20 @@ private fun Body(
       onCopy = { sheetUri = null; onCopy(file) },
       onOpen = { sheetUri = null; onOpen(file) },
       onShowFolder = { sheetUri = null; onShowFolder(file) },
+      onOpenWith = {
+        sheetUri = null
+        if (ExternalFileActions.openWith(sheetContext, file) == OpenResult.NO_APP) {
+          Toast.makeText(sheetContext, R.string.snack_no_app, Toast.LENGTH_SHORT).show()
+        }
+      },
+      onCopyFilePath = {
+        sheetUri = null
+        when (ExternalFileActions.copyFilePath(sheetContext, file)) {
+          OpenResult.COPIED -> Toast.makeText(sheetContext, R.string.snack_path_copied, Toast.LENGTH_SHORT).show()
+          OpenResult.NO_APP -> Toast.makeText(sheetContext, R.string.snack_no_app, Toast.LENGTH_SHORT).show()
+          else -> {}
+        }
+      },
       onMarkSensitive = { on -> sheetUri = null; onMarkSensitive(file, on) },
       onDismiss = { sheetUri = null },
     )

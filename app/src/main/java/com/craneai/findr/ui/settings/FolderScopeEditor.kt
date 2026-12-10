@@ -1,11 +1,13 @@
 package com.craneai.findr.ui.settings
 
+import com.craneai.findr.ui.common.FileDocumentFolderResolver
 import com.craneai.findr.ui.common.appString
 import android.provider.DocumentsContract
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -17,6 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Chat
+import androidx.compose.material.icons.automirrored.rounded.NoteAdd
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CreateNewFolder
 import androidx.compose.material.icons.rounded.Description
@@ -34,11 +37,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -54,6 +60,9 @@ import com.craneai.findr.ui.theme.Sun
 import com.craneai.findr.ui.theme.SunOutlinedButton
 import com.craneai.findr.ui.theme.SunType
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * "What should it search?": one switch per place people keep files (with how many files are there), the folders
@@ -62,10 +71,14 @@ import java.util.Locale
  */
 @Composable
 fun FolderScopeEditor(vm: IndexViewModel, modifier: Modifier = Modifier, refreshKey: Any? = Unit) {
+  val context = LocalContext.current
+  val coroutineScope = rememberCoroutineScope()
   val settings by vm.settings.collectAsStateWithLifecycle()
   val counts by vm.groupCounts.collectAsStateWithLifecycle()
   val scope = settings.folderScope()
   var pickerError by remember { mutableStateOf(false) }
+  var addFilesFeedback by remember { mutableStateOf<String?>(null) }
+  var addFilesError by remember { mutableStateOf<String?>(null) }
 
   // Counted again when [refreshKey] changes (onboarding passes whether file access is on).
   androidx.compose.runtime.LaunchedEffect(refreshKey) { vm.refreshGroupCounts() }
@@ -74,9 +87,32 @@ fun FolderScopeEditor(vm: IndexViewModel, modifier: Modifier = Modifier, refresh
     if (uri == null) return
     val folder = runCatching { relativeFolderFromDocumentId(DocumentsContract.getTreeDocumentId(uri)) }.getOrNull()
     pickerError = folder == null
-    if (folder != null) then(folder)
+    if (folder != null) {
+      addFilesError = null
+      then(folder)
+    }
   }
   val addPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { pickedFolder(it, vm::addFolder) }
+  val addFilesPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+    if (uris.isEmpty()) return@rememberLauncherForActivityResult
+    coroutineScope.launch {
+      val resolved = withContext(Dispatchers.IO) {
+        FileDocumentFolderResolver.resolveParentFoldersFromPickedFiles(context, uris)
+      }
+      if (resolved.folders.isEmpty()) {
+        addFilesFeedback = null
+        addFilesError = context.getString(R.string.scope_add_files_bad)
+      } else {
+        vm.addFolders(resolved.folders)
+        addFilesError = null
+        addFilesFeedback = when {
+          resolved.skippedCount > 0 -> context.getString(R.string.scope_added_files_partial, resolved.folders.size, resolved.skippedCount)
+          resolved.folders.size == 1 -> context.getString(R.string.scope_added_files_one)
+          else -> context.getString(R.string.scope_added_files_many, resolved.folders.size)
+        }
+      }
+    }
+  }
   val excludePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { pickedFolder(it, vm::excludeFolder) }
 
   Column(modifier) {
@@ -105,11 +141,13 @@ fun FolderScopeEditor(vm: IndexViewModel, modifier: Modifier = Modifier, refresh
     settings.includedFolders.sorted().forEach { folder ->
       FolderRow(Icons.Rounded.Folder, folder, stringResource(R.string.scope_added_remove, folder)) { vm.removeAddedFolder(folder) }
     }
-    SunOutlinedButton(onClick = { addPicker.launch(null) }, modifier = Modifier.fillMaxWidth().padding(top = Sun.S8)) {
-      Icon(Icons.Rounded.CreateNewFolder, contentDescription = null, modifier = Modifier.size(20.dp))
-      Spacer(Modifier.width(Sun.S8))
-      Text(stringResource(R.string.scope_add), style = SunType.Label)
-    }
+    ScopeAddActionsRow(
+      onAddFolder = { addPicker.launch(null) },
+      onAddFiles = { addFilesPicker.launch(arrayOf("*/*")) },
+      feedback = addFilesFeedback,
+      error = addFilesError,
+      modifier = Modifier.padding(top = Sun.S8),
+    )
 
     Spacer(Modifier.height(Sun.S24))
     Text(stringResource(R.string.settings_section_excluded), style = SunType.Label, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.semantics { heading() })
@@ -160,6 +198,55 @@ internal fun groupLabel(id: String): Int? = when (id) {
 private fun filesLabel(n: Int): String {
   @PluralsRes val plural = R.plurals.scope_files
   return LocalContext.current.resources.getQuantityString(plural, n, String.format(Locale.getDefault(), "%,d", n))
+}
+
+@Composable
+internal fun ScopeAddActionsRow(
+  onAddFolder: () -> Unit,
+  onAddFiles: () -> Unit,
+  feedback: String? = null,
+  error: String? = null,
+  modifier: Modifier = Modifier,
+) {
+  val stacked = LocalDensity.current.fontScale >= 1.3f
+  Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Sun.S8)) {
+    if (stacked) {
+      SunOutlinedButton(onClick = onAddFolder, modifier = Modifier.fillMaxWidth().testTag("scope-add-folder-btn")) {
+        Icon(Icons.Rounded.CreateNewFolder, contentDescription = null, modifier = Modifier.size(20.dp))
+        Spacer(Modifier.width(Sun.S8))
+        Text(stringResource(R.string.scope_add), style = SunType.Label, maxLines = 2, overflow = TextOverflow.Ellipsis)
+      }
+      SunOutlinedButton(onClick = onAddFiles, modifier = Modifier.fillMaxWidth().testTag("scope-add-files-btn")) {
+        Icon(Icons.AutoMirrored.Rounded.NoteAdd, contentDescription = null, modifier = Modifier.size(20.dp))
+        Spacer(Modifier.width(Sun.S8))
+        Text(stringResource(R.string.scope_add_files), style = SunType.Label, maxLines = 2, overflow = TextOverflow.Ellipsis)
+      }
+    } else {
+      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Sun.S8)) {
+        SunOutlinedButton(onClick = onAddFolder, modifier = Modifier.weight(1f).testTag("scope-add-folder-btn")) {
+          Icon(Icons.Rounded.CreateNewFolder, contentDescription = null, modifier = Modifier.size(20.dp))
+          Spacer(Modifier.width(Sun.S8))
+          Text(stringResource(R.string.scope_add), style = SunType.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        SunOutlinedButton(onClick = onAddFiles, modifier = Modifier.weight(1f).testTag("scope-add-files-btn")) {
+          Icon(Icons.AutoMirrored.Rounded.NoteAdd, contentDescription = null, modifier = Modifier.size(20.dp))
+          Spacer(Modifier.width(Sun.S8))
+          Text(stringResource(R.string.scope_add_files), style = SunType.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+      }
+    }
+    if (!feedback.isNullOrBlank()) {
+      Text(
+        text = feedback,
+        style = SunType.Body,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.testTag("scope-add-files-feedback"),
+      )
+    }
+    if (!error.isNullOrBlank()) {
+      SunErrorText(error, Modifier.testTag("scope-add-files-error"))
+    }
+  }
 }
 
 @Composable

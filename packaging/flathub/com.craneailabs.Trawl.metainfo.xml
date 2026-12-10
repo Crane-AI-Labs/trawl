@@ -26,6 +26,14 @@
   </categories>
   <content_rating type="oars-1.1" />
   <releases>
+    <release version="1.3.1" date="2026-12-10">
+      <description>
+        <ul>
+          <li>Eliminated heap OOM spikes on large vector indexes with streaming hubness scoring and bounded word-candidate reranking</li>
+          <li>Bounded Clean image vector SQLite scan for faster scanning on 8,000+ photo libraries</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.3.0" date="2026-12-06">
       <description>
         <ul>

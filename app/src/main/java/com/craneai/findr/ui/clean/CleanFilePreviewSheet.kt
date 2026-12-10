@@ -1,6 +1,7 @@
 package com.craneai.findr.ui.clean
 
 import android.content.Context
+import android.widget.Toast
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
@@ -34,6 +35,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
@@ -71,9 +74,11 @@ import com.craneai.findr.clean.CleanPathResolver
 import com.craneai.findr.clean.OrganizeEngine
 import com.craneai.findr.core.FileKind
 import com.craneai.findr.core.IndexedFile
+import com.craneai.findr.ui.common.ExternalFileActions
 import com.craneai.findr.ui.common.FileActions
 import com.craneai.findr.ui.common.FileThumbnail
 import com.craneai.findr.ui.common.LocalPreviewBlur
+import com.craneai.findr.ui.common.OpenResult
 import com.craneai.findr.ui.common.formatBytes
 import com.craneai.findr.ui.common.formatShortDate
 import com.craneai.findr.ui.search.MomentPlayerSheet
@@ -119,6 +124,30 @@ fun CleanFilePreviewSheet(
       onCopy = { FileActions.copy(context, file); onDismiss() },
       onReveal = { blur.reveal(file) },
       onDismiss = onDismiss,
+      onOpenContainingFolder = {
+        when (ExternalFileActions.openContainingFolder(context, file)) {
+          OpenResult.OPENED -> onDismiss()
+          OpenResult.NO_APP -> Toast.makeText(context, R.string.snack_no_folder_app, Toast.LENGTH_SHORT).show()
+          OpenResult.SAMPLE -> Toast.makeText(context, R.string.snack_sample, Toast.LENGTH_SHORT).show()
+          OpenResult.COPIED -> {}
+        }
+      },
+      onCopyFilePath = {
+        val msg = when (ExternalFileActions.copyFilePath(context, file)) {
+          OpenResult.COPIED -> R.string.snack_path_copied
+          OpenResult.SAMPLE -> R.string.snack_sample
+          else -> R.string.snack_no_app
+        }
+        Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+      },
+      onOpenWith = {
+        when (ExternalFileActions.openWith(context, file)) {
+          OpenResult.OPENED -> onDismiss()
+          OpenResult.NO_APP -> Toast.makeText(context, R.string.snack_no_app, Toast.LENGTH_SHORT).show()
+          OpenResult.SAMPLE -> Toast.makeText(context, R.string.snack_sample, Toast.LENGTH_SHORT).show()
+          OpenResult.COPIED -> {}
+        }
+      },
     )
     return
   }
@@ -140,6 +169,7 @@ fun CleanFilePreviewSheet(
   val context = LocalContext.current
   var previewBitmap by remember(file.id, hidden) { mutableStateOf<Bitmap?>(null) }
   var loading by remember(file.id, hidden) { mutableStateOf(!hidden && !isSample) }
+  var actionFeedback by remember(file.id, hidden) { mutableStateOf<String?>(null) }
 
   LaunchedEffect(file.id, hidden) {
     if (hidden || isSample) {
@@ -298,7 +328,7 @@ fun CleanFilePreviewSheet(
         }
       }
 
-      // Action buttons — gated behind Privacy Blur reveal so blurred photos can NEVER leak to Gallery/Share!
+      // Action buttons — gated behind Privacy Blur reveal so blurred photos can NEVER leak to Gallery/Share/Clipboard!
       if (!hidden) {
         FlowRow(
           Modifier.fillMaxWidth(),
@@ -325,6 +355,70 @@ fun CleanFilePreviewSheet(
             Spacer(Modifier.width(6.dp))
             Text(stringResource(R.string.clean_preview_share), style = SunType.Label, color = t.ink)
           }
+          OutlinedButton(
+            onClick = {
+              ExternalFileActions.guardPrivacyBlur(blur, file) {
+                when (ExternalFileActions.openContainingFolder(context, file)) {
+                  OpenResult.OPENED -> onDismiss()
+                  OpenResult.NO_APP -> actionFeedback = context.getString(R.string.snack_no_folder_app)
+                  OpenResult.SAMPLE -> actionFeedback = context.getString(R.string.snack_sample)
+                  OpenResult.COPIED -> {}
+                }
+              }
+            },
+            border = BorderStroke(1.dp, t.line),
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier.heightIn(min = 48.dp).testTag("clean-preview-open-folder-btn"),
+          ) {
+            Icon(Icons.Outlined.FolderOpen, contentDescription = null, tint = t.ink, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(stringResource(R.string.action_open_containing_folder), style = SunType.Label, color = t.ink)
+          }
+          OutlinedButton(
+            onClick = {
+              ExternalFileActions.guardPrivacyBlur(blur, file) {
+                actionFeedback = when (ExternalFileActions.copyFilePath(context, file)) {
+                  OpenResult.COPIED -> context.getString(R.string.snack_path_copied)
+                  OpenResult.SAMPLE -> context.getString(R.string.snack_sample)
+                  else -> context.getString(R.string.snack_no_app)
+                }
+              }
+            },
+            border = BorderStroke(1.dp, t.line),
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier.heightIn(min = 48.dp).testTag("clean-preview-copy-path-btn"),
+          ) {
+            Icon(Icons.Outlined.Link, contentDescription = null, tint = t.ink, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(stringResource(R.string.action_copy_file_path), style = SunType.Label, color = t.ink)
+          }
+          OutlinedButton(
+            onClick = {
+              ExternalFileActions.guardPrivacyBlur(blur, file) {
+                when (ExternalFileActions.openWith(context, file)) {
+                  OpenResult.OPENED -> onDismiss()
+                  OpenResult.NO_APP -> actionFeedback = context.getString(R.string.snack_no_app)
+                  OpenResult.SAMPLE -> actionFeedback = context.getString(R.string.snack_sample)
+                  OpenResult.COPIED -> {}
+                }
+              }
+            },
+            border = BorderStroke(1.dp, t.line),
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier.heightIn(min = 48.dp).testTag("clean-preview-open-with-btn"),
+          ) {
+            Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = null, tint = t.ink, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(stringResource(R.string.action_open_with), style = SunType.Label, color = t.ink)
+          }
+        }
+        actionFeedback?.let { msg ->
+          Text(
+            text = msg,
+            style = SunType.Caption,
+            color = t.ink2,
+            modifier = Modifier.testTag("clean-preview-action-feedback"),
+          )
         }
       }
       Spacer(Modifier.height(Sun.S8))

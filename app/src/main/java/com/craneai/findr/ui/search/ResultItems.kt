@@ -192,6 +192,8 @@ fun MediaCell(
   selected: Boolean = false,
   /** A video found at a moment: its time label opens the sheet with the pictures around it (MomentPeekSheet). Null leaves the label a plain label. */
   onPeek: (() -> Unit)? = null,
+  /** Direct `⋮` badge opening [FileActionSheet] in 1 tap (gated by `LocalPreviewBlur`). */
+  onMoreOptions: (() -> Unit)? = null,
 ) {
   SideEffect { UiCounters.cellComposes.incrementAndGet() }
   val file = hit.file
@@ -260,6 +262,12 @@ fun MediaCell(
       if (selected) Box(Modifier.fillMaxSize().background(LocalSunlight.current.marker.copy(alpha = 0.28f)).border(3.dp, LocalSunlight.current.focus, MaterialTheme.shapes.extraSmall))
       SelectMark(selected, Modifier.align(Alignment.TopStart).padding(6.dp))
     } else {
+      ResultOverflowMenuButton(
+        file = file,
+        onMoreOptions = onMoreOptions,
+        asDarkBadge = true,
+        modifier = Modifier.align(if (atLabel == null) Alignment.TopStart else Alignment.BottomStart),
+      )
       ShareBadge(onShare, Modifier.align(Alignment.BottomEnd).testTag("share-badge"), painter = icons?.share, fileName = file.name)
     }
   }
@@ -294,6 +302,8 @@ fun FileRow(
   sort: SortOrder = SortOrder.NEWEST,
   /** Dense metadata list row (List view mode): shows thumbnail/badge, folder, exact size, and Date Modified/Created. */
   listMode: Boolean = false,
+  /** Direct `⋮` button opening [FileActionSheet] in 1 tap (gated by `LocalPreviewBlur`). */
+  onMoreOptions: (() -> Unit)? = null,
 ) {
   val file = hit.file
   val haptics = LocalHapticFeedback.current
@@ -480,20 +490,40 @@ fun FileRow(
     .heightIn(min = Sun.Row)
     .then(if (selecting && selected) Modifier.background(t.marker.copy(alpha = 0.22f)) else Modifier)
     .drawBehind { drawLine(divider, Offset(0f, size.height - 0.5f), Offset(size.width, size.height - 0.5f), strokeWidth = 1.dp.toPx()) }
+  val overflowButton: (@Composable () -> Unit)? =
+    if (onMoreOptions != null) {
+      {
+        ResultOverflowMenuButton(
+          file = file,
+          onMoreOptions = onMoreOptions,
+          asDarkBadge = false,
+        )
+      }
+    } else null
   // Choosing files: the row's own Share and Copy step aside (the bar at the bottom acts on everything ticked).
+  // On phones (< 520 dp) with the contextual `⋮` overflow button present, place Share + Copy + `⋮` on a tidy
+  // right-aligned action strip below the file info so filenames keep the full screen width (zero mid-word crushing
+  // on 360 dp Android Go and 412 dp phones!). On tablets / wide windows (>= 520 dp), keep them inline.
+  val stackActions = stacked || (overflowButton != null && LocalConfiguration.current.screenWidthDp < 520)
   if (selecting) {
     Row(rowModifier, verticalAlignment = Alignment.CenterVertically) { openPart(Modifier.weight(1f)) }
-  } else if (stacked) {
+  } else if (stackActions) {
     Column(rowModifier) {
       openPart(Modifier.fillMaxWidth())
-      RowActions(name = file.name, onShare = onShare, onCopy = onCopy, modifier = Modifier.align(Alignment.End))
+      RowActions(
+        name = file.name,
+        onShare = onShare,
+        onCopy = onCopy,
+        overflow = overflowButton,
+        modifier = Modifier.align(Alignment.End).padding(end = 4.dp, bottom = 2.dp),
+      )
       strip()
     }
   } else {
     Column(rowModifier) {
       Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         openPart(Modifier.weight(1f))
-        RowActions(name = file.name, onShare = onShare, onCopy = onCopy)
+        RowActions(name = file.name, onShare = onShare, onCopy = onCopy, overflow = overflowButton)
       }
       strip()
     }

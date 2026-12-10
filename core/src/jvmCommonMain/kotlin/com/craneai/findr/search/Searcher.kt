@@ -903,7 +903,10 @@ class Searcher(
     return Fusion.estimateScale(sScores, sMods, groupRows)
   }
 
-  /** Applies exact `r_doc` hubness tax to Top-[HUBNESS_RERANK_K] candidates per active modality (+ wordFiles) and baseline tax to remaining rows. */
+  /** Diagnostic/test hook: exact hubness row count passed to `computeRawHubness` on the most recent search. */
+  @Volatile internal var lastExactHubnessRowCount: Int = 0
+
+  /** Applies exact `r_doc` hubness tax to bounded Top-[HUBNESS_RERANK_K] candidates + bounded Top-[HUBNESS_RERANK_K] word-matched candidates per active modality, and baseline tax to remaining rows. */
   private fun applySearchHubnessToCandidates(
     rows: IntArray,
     scores: FloatArray,
@@ -915,6 +918,7 @@ class Searcher(
   ) {
     val groups = Modality.entries.size
     val tops = Array(groups) { TopK(HUBNESS_RERANK_K) }
+    val wordTops = if (wordFiles.isNotEmpty()) Array(groups) { TopK(HUBNESS_RERANK_K) } else null
     val exactPos = BooleanArray(rows.size)
     for (i in rows.indices) {
       val row = rows[i]
@@ -922,8 +926,8 @@ class Searcher(
       if (banks[mod] == null) continue
       if ((only >= 0 && mod != only) || (skip >= 0 && vectors.fileId(row) == skip)) continue
       if (!allowed[vectors.kindOrdinal(row)]) continue
-      if (wordFiles.isNotEmpty() && vectors.fileId(row) in wordFiles) {
-        exactPos[i] = true
+      if (wordTops != null && vectors.fileId(row) in wordFiles) {
+        wordTops[mod].offer(i, scores[i])
       } else {
         tops[mod].offer(i, scores[i])
       }
@@ -931,9 +935,13 @@ class Searcher(
     for (g in 0 until groups) {
       if (banks[g] == null) continue
       for (pos in tops[g].rows()) exactPos[pos] = true
+      if (wordTops != null) {
+        for (pos in wordTops[g].rows()) exactPos[pos] = true
+      }
     }
     var exactCount = 0
     for (b in exactPos) if (b) exactCount++
+    lastExactHubnessRowCount = exactCount
     if (exactCount > 0) {
       val pickPos = IntArray(exactCount)
       val pickRows = IntArray(exactCount)
@@ -984,6 +992,7 @@ class Searcher(
   ) {
     val n = scores.size
     if (n <= HUBNESS_EXACT_ALL_LIMIT) {
+      lastExactHubnessRowCount = n
       val allRows = IntArray(n) { it }
       val hub = vectors.computeRawHubness(allRows, hubModel.banks)
       for (r in 0 until n) {
@@ -995,13 +1004,14 @@ class Searcher(
     }
     val groups = Modality.entries.size
     val tops = Array(groups) { TopK(HUBNESS_RERANK_K) }
+    val wordTops = if (wordFiles.isNotEmpty()) Array(groups) { TopK(HUBNESS_RERANK_K) } else null
     val exactRow = BooleanArray(n)
     for (r in 0 until n) {
       val mod = vectors.modalityOrdinal(r)
       if (hubModel.bank(mod) == null) continue
       if (!allowed[vectors.kindOrdinal(r)]) continue
-      if (wordFiles.isNotEmpty() && vectors.fileId(r) in wordFiles) {
-        exactRow[r] = true
+      if (wordTops != null && vectors.fileId(r) in wordFiles) {
+        wordTops[mod].offer(r, scores[r])
       } else {
         tops[mod].offer(r, scores[r])
       }
@@ -1009,9 +1019,13 @@ class Searcher(
     for (g in 0 until groups) {
       if (hubModel.bank(g) == null) continue
       for (r in tops[g].rows()) exactRow[r] = true
+      if (wordTops != null) {
+        for (r in wordTops[g].rows()) exactRow[r] = true
+      }
     }
     var exactCount = 0
     for (b in exactRow) if (b) exactCount++
+    lastExactHubnessRowCount = exactCount
     if (exactCount > 0) {
       val pickRows = IntArray(exactCount)
       var p = 0

@@ -1237,10 +1237,13 @@ class VectorIndex(
    */
   fun readFloatVectors(rows: IntArray): FloatArray = lock.read {
     val n = rows.size
-    val out = FloatArray(n * dim)
+    val d = dim
+    require(n == 0 || n <= Int.MAX_VALUE / d.coerceAtLeast(1)) {
+      "readFloatVectors row count $n overflows FloatArray for dim=$d"
+    }
+    val out = FloatArray(n * d)
     if (n == 0) return@read out
     val f = file
-    val d = dim
     if (f == null) {
       if (format == VectorFormat.FP16) {
         val table = HALF_TO_FLOAT
@@ -1285,6 +1288,47 @@ class VectorIndex(
       normalizeSliceInPlace(out, dstBase, d)
     }
     out
+  }
+
+  /**
+   * Decodes a single row directly into reusable per-thread scratch buffer [dst] (`dim` floats, ~3 KB),
+   * avoiding any `FloatArray(rows.size * dim)` allocation on large hubness/CSLS passes.
+   * Caller must hold [lock.read] and supply a thread-private [reader] and decode buffer when [f] is non-null.
+   */
+  private fun readFloatVectorInto(
+    row: Int,
+    dst: FloatArray,
+    f: VectorFile?,
+    reader: VectorFile.Reader?,
+    sq8Buf: ByteArray?,
+    sq8ScalesBuf: FloatArray?,
+    fp16Buf: ShortArray?,
+  ) {
+    val d = dim
+    if (f == null) {
+      if (format == VectorFormat.FP16) {
+        val table = HALF_TO_FLOAT
+        val srcBase = row * d
+        for (j in 0 until d) dst[j] = table[halves[srcBase + j].toInt() and 0xFFFF]
+      } else {
+        val srcBase = row * d
+        val sc = q8Scales[row]
+        for (j in 0 until d) dst[j] = q8Vecs[srcBase + j] * sc
+      }
+      normalizeSliceInPlace(dst, 0, d)
+      return
+    }
+    if (f.format == VectorFormat.SQ8) {
+      reader!!.fetchSq8(row, 1, sq8Buf!!, sq8ScalesBuf!!)
+      val sc = sq8ScalesBuf[0]
+      for (j in 0 until d) dst[j] = sq8Buf[j] * sc
+      normalizeSliceInPlace(dst, 0, d)
+      return
+    }
+    reader!!.fetch(row, 1, fp16Buf!!)
+    val table = HALF_TO_FLOAT
+    for (j in 0 until d) dst[j] = table[fp16Buf[j].toInt() and 0xFFFF]
+    normalizeSliceInPlace(dst, 0, d)
   }
 
   /**
@@ -1375,18 +1419,29 @@ class VectorIndex(
     return banks
   }
 
-  /** Computes `r_doc` (raw top-K hubness against each row's modality [HubnessBank]) in parallel for [rows]. Call inside [read]. */
-  fun computeRawHubness(rows: IntArray, banks: Array<HubnessBank?>): FloatArray {
+  /**
+   * Computes `r_doc` (raw top-K hubness against each row's modality [HubnessBank]) in parallel for [rows].
+   * Streams row-by-row into a tiny per-thread `FloatArray(dim)` (~3 KB) instead of materializing `FloatArray(n * dim)`,
+   * keeping peak Java heap O(threads * dim) regardless of `rows.size`. Call inside [read].
+   */
+  fun computeRawHubness(rows: IntArray, banks: Array<HubnessBank?>): FloatArray = lock.read {
     val n = rows.size
     val out = FloatArray(n)
-    if (n == 0) return out
-    val vecs = readFloatVectors(rows)
+    if (n == 0) return@read out
     val d = dim
+    val f = file
     val pool = pool
     fun runSlice(from: Int, to: Int) {
+      val vec = FloatArray(d)
+      val reader = f?.reader()
+      val sq8Buf = if (f != null && f.format == VectorFormat.SQ8) ByteArray(d) else null
+      val sq8ScalesBuf = if (f != null && f.format == VectorFormat.SQ8) FloatArray(1) else null
+      val fp16Buf = if (f != null && f.format == VectorFormat.FP16) ShortArray(d) else null
       for (i in from until to) {
-        val bank = banks[modalities[rows[i]].toInt()] ?: continue
-        out[i] = bank.rawHubness(vecs, i * d)
+        val r = rows[i]
+        val bank = banks[modalities[r].toInt()] ?: continue
+        readFloatVectorInto(r, vec, f, reader, sq8Buf, sq8ScalesBuf, fp16Buf)
+        out[i] = bank.rawHubness(vec, 0)
       }
     }
     if (pool == null || n < 64) {
@@ -1400,12 +1455,13 @@ class VectorIndex(
       }
       pool.invokeAll(jobs).forEach { it.get() }
     }
-    return out
+    out
   }
 
   /**
    * Computes symmetric mean-centered + CSLS scores `dot(seedCentered[m], v') - alpha * r_centered(v')` in parallel
-   * for [rows] belonging to modalities with active [banks] (leaving inactive modalities at `fallbackScores`). Call inside [read].
+   * for [rows] belonging to modalities with active [banks] (leaving inactive modalities at `fallbackScores`).
+   * Streams row-by-row into tiny per-thread `FloatArray(dim)` scratch buffers (~6 KB/thread). Call inside [read].
    */
   fun computeCenteredCslsScores(
     rows: IntArray,
@@ -1413,20 +1469,27 @@ class VectorIndex(
     banks: Array<HubnessBank?>,
     alpha: Float,
     fallbackScores: FloatArray,
-  ): FloatArray {
+  ): FloatArray = lock.read {
     val n = rows.size
     val out = FloatArray(n) { fallbackScores[it] }
-    if (n == 0) return out
-    val vecs = readFloatVectors(rows)
+    if (n == 0) return@read out
     val d = dim
+    val f = file
     val pool = pool
     fun runSlice(from: Int, to: Int) {
+      val vec = FloatArray(d)
       val scratch = FloatArray(d)
+      val reader = f?.reader()
+      val sq8Buf = if (f != null && f.format == VectorFormat.SQ8) ByteArray(d) else null
+      val sq8ScalesBuf = if (f != null && f.format == VectorFormat.SQ8) FloatArray(1) else null
+      val fp16Buf = if (f != null && f.format == VectorFormat.FP16) ShortArray(d) else null
       for (i in from until to) {
-        val m = modalities[rows[i]].toInt()
+        val r = rows[i]
+        val m = modalities[r].toInt()
         val bank = banks[m] ?: continue
         val qCentered = seedCenteredByMod[m] ?: continue
-        val vCentered = bank.center(vecs, i * d, scratch) ?: continue
+        readFloatVectorInto(r, vec, f, reader, sq8Buf, sq8ScalesBuf, fp16Buf)
+        val vCentered = bank.center(vec, 0, scratch) ?: continue
         val c = dotUnrolled(qCentered, 0, vCentered, 0, d)
         val hub = bank.centeredHubness(vCentered, 0)
         out[i] = c - alpha * hub
@@ -1443,7 +1506,7 @@ class VectorIndex(
       }
       pool.invokeAll(jobs).forEach { it.get() }
     }
-    return out
+    out
   }
 
   private fun buildHubnessModelLocked(): HubnessModel {
@@ -1515,18 +1578,24 @@ class VectorIndex(
 
     val actualSampleRows = if (scaleTaken == sampleRows.size) sampleRows else sampleRows.copyOf(scaleTaken)
     val actualSampleMods = if (scaleTaken == sampleModalities.size) sampleModalities else sampleModalities.copyOf(scaleTaken)
-    val sampleVecs = readFloatVectors(actualSampleRows)
     val sampleRawHub = FloatArray(scaleTaken)
     val sampleCenteredHub = FloatArray(scaleTaken)
     val d = dim
+    val f = file
     val pool = pool
 
     fun computeSampleSlice(from: Int, to: Int) {
+      val vec = FloatArray(d)
       val scratch = FloatArray(d)
+      val reader = f?.reader()
+      val sq8Buf = if (f != null && f.format == VectorFormat.SQ8) ByteArray(d) else null
+      val sq8ScalesBuf = if (f != null && f.format == VectorFormat.SQ8) FloatArray(1) else null
+      val fp16Buf = if (f != null && f.format == VectorFormat.FP16) ShortArray(d) else null
       for (i in from until to) {
         val bank = banks[actualSampleMods[i]] ?: continue
-        sampleRawHub[i] = bank.rawHubness(sampleVecs, i * d)
-        val cVec = bank.center(sampleVecs, i * d, scratch)
+        readFloatVectorInto(actualSampleRows[i], vec, f, reader, sq8Buf, sq8ScalesBuf, fp16Buf)
+        sampleRawHub[i] = bank.rawHubness(vec, 0)
+        val cVec = bank.center(vec, 0, scratch)
         if (cVec != null) sampleCenteredHub[i] = bank.centeredHubness(cVec, 0)
       }
     }

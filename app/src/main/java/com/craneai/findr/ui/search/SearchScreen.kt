@@ -125,6 +125,7 @@ import com.craneai.findr.core.IndexedFile
 import com.craneai.findr.ui.app.AccessState
 import com.craneai.findr.ui.app.UiPrefs
 import com.craneai.findr.ui.common.BrandMark
+import com.craneai.findr.ui.common.ExternalFileActions
 import com.craneai.findr.ui.common.FileActions
 import com.craneai.findr.ui.common.OpenResult
 import com.craneai.findr.ui.common.UiCounters
@@ -242,8 +243,16 @@ fun SearchScreen(
   }
 
   val noApp = stringResource(R.string.snack_no_app)
+  val noFolderApp = stringResource(R.string.snack_no_folder_app)
   val sample = stringResource(R.string.snack_sample)
   val copied = stringResource(R.string.snack_copied)
+  val pathCopied = stringResource(R.string.snack_path_copied)
+  fun showSnack(message: String) {
+    scope.launch {
+      snackbar.currentSnackbarData?.dismiss()
+      snackbar.showSnackbar(message)
+    }
+  }
   fun report(result: OpenResult) {
     val message = when (result) {
       OpenResult.OPENED -> return
@@ -252,10 +261,7 @@ fun SearchScreen(
       OpenResult.NO_APP -> noApp
       OpenResult.SAMPLE -> sample
     }
-    scope.launch {
-      snackbar.currentSnackbarData?.dismiss()
-      snackbar.showSnackbar(message)
-    }
+    showSnack(message)
   }
   // The video/audio file open in the in-app seekable moment player sheet (null = closed), and its target moment (ms).
   var playUri by rememberSaveable { mutableStateOf<String?>(null) }
@@ -310,7 +316,28 @@ fun SearchScreen(
   }
   val onShare: (IndexedFile) -> Unit = remember(context) { { f -> leave(listOf(f), copy = false) } }
   val onCopy: (IndexedFile) -> Unit = remember(context) { { f -> leave(listOf(f), copy = true) } }
-  val onShowFolder: (IndexedFile) -> Unit = remember(context) { { reportState.value(FileActions.showInFolder(context, it)) } }
+  val showSnackState = rememberUpdatedState(::showSnack)
+  val onShowFolder: (IndexedFile) -> Unit = remember(context) {
+    { f ->
+      when (ExternalFileActions.openContainingFolder(context, f)) {
+        OpenResult.NO_APP -> showSnackState.value(noFolderApp)
+        OpenResult.SAMPLE -> reportState.value(OpenResult.SAMPLE)
+        else -> {}
+      }
+    }
+  }
+  val onCopyFilePath: (IndexedFile) -> Unit = remember(context) {
+    { f ->
+      when (ExternalFileActions.copyFilePath(context, f)) {
+        OpenResult.COPIED -> showSnackState.value(pathCopied)
+        OpenResult.SAMPLE -> reportState.value(OpenResult.SAMPLE)
+        else -> reportState.value(OpenResult.NO_APP)
+      }
+    }
+  }
+  val onOpenWith: (IndexedFile) -> Unit = remember(context) {
+    { f -> reportState.value(ExternalFileActions.openWith(context, f)) }
+  }
   // The file whose single-file sheet is open (null = closed). Opened from "More" on the selection bar with one file ticked.
   // Held by uri so it survives a rotation.
   var actionUri by rememberSaveable { mutableStateOf<String?>(null) }
@@ -486,6 +513,7 @@ fun SearchScreen(
             },
             gridState = gridState, onConsumeScrollRestore = searchViewModel::consumeScrollRestore,
             bottomDockPadding = if (selecting) 84.dp else if (morphChrome.collapsed && !bentoOpen) 76.dp else 88.dp,
+            onMoreOptions = { f -> actionUri = f.uri },
           )
         }
       }
@@ -604,6 +632,8 @@ fun SearchScreen(
       onCopy = { actionUri = null; searchViewModel.clearSelection(); onCopy(file) },
       onOpen = { actionUri = null; reportState.value(FileActions.open(context, file, null)) },
       onShowFolder = { actionUri = null; onShowFolder(file) },
+      onOpenWith = { actionUri = null; onOpenWith(file) },
+      onCopyFilePath = { actionUri = null; onCopyFilePath(file) },
       onFindSimilar = if (Edition.FIND_SIMILAR) ({
         actionUri = null
         searchViewModel.findSimilar(file, gridState.firstVisibleItemIndex, gridState.firstVisibleItemScrollOffset)
@@ -657,6 +687,9 @@ fun SearchScreen(
       onCopy = { previewUri = null; onCopy(file) },
       onReveal = { prevBlur.reveal(file) },
       onDismiss = { previewUri = null },
+      onOpenContainingFolder = { previewUri = null; onShowFolder(file) },
+      onCopyFilePath = { onCopyFilePath(file) },
+      onOpenWith = { previewUri = null; onOpenWith(file) },
     )
   }
 
@@ -868,6 +901,7 @@ private fun Results(
   onConsumeScrollRestore: (Int) -> Unit = {},
   /** Bottom inset padding so the last feed item scrolls cleanly above the floating BottomMorphDock / DynamicLensPill. */
   bottomDockPadding: androidx.compose.ui.unit.Dp = 88.dp,
+  onMoreOptions: ((IndexedFile) -> Unit)? = null,
 ) {
   val reduce = LocalReduceMotion.current
   val short = shortTop != null
@@ -1051,6 +1085,7 @@ private fun Results(
                 val cellPeek = remember(file, momentMs, onPeek) {
                   if (momentMs != null && onPeek != null) ({ onPeek(file, momentMs) }) else null
                 }
+                val cellMore = remember(file, onMoreOptions) { onMoreOptions?.let { cb -> { cb(file) } } }
                 MediaCell(
                   item.hit,
                   onOpen = cellOpen,
@@ -1061,6 +1096,7 @@ private fun Results(
                   selecting = selecting,
                   selected = file.id in state.selected,
                   onPeek = cellPeek,
+                  onMoreOptions = cellMore,
                 )
               }
               is FeedItem.Row -> {
@@ -1073,6 +1109,7 @@ private fun Results(
                 val rowOpenAt = remember(file, onOpenAt) {
                   onOpenAt?.let { open -> { ms: Long -> open(file, ms) } }
                 }
+                val rowMore = remember(file, onMoreOptions) { onMoreOptions?.let { cb -> { cb(file) } } }
                 FileRow(
                   item.hit,
                   onOpen = rowOpen,
@@ -1086,6 +1123,7 @@ private fun Results(
                   onOpenAt = rowOpenAt,
                   sort = state.sort,
                   listMode = isListMode,
+                  onMoreOptions = rowMore,
                 )
               }
               is FeedItem.AppRow -> {

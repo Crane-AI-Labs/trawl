@@ -29,14 +29,18 @@ import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.ImageSearch
+import androidx.compose.material.icons.outlined.Link
+import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -49,6 +53,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -58,6 +63,8 @@ import androidx.compose.ui.unit.dp
 import com.craneai.findr.R
 import com.craneai.findr.core.FileKind
 import com.craneai.findr.core.IndexedFile
+import com.craneai.findr.ui.common.ExternalFileActions
+import com.craneai.findr.ui.common.LocalPreviewBlur
 
 /** The kinds "Find similar" works on: pictures and videos (their picture vectors). Documents are left out. */
 private val SIMILAR_KINDS = setOf(FileKind.IMAGE, FileKind.SCREENSHOT, FileKind.VIDEO)
@@ -68,12 +75,82 @@ private val SIMILAR_KINDS = setOf(FileKind.IMAGE, FileKind.SCREENSHOT, FileKind.
  * apart: at large text the two words touched and read as one phrase, "Share Copy" (UI audit P8, D19).
  */
 @Composable
-fun RowActions(name: String, onShare: () -> Unit, onCopy: () -> Unit, modifier: Modifier = Modifier) {
-  // 8 dp at normal text, 16 dp at large text, where the words are twice as tall and 8 dp still read as one space.
-  val gap = if (androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.29f) Sun.S16 else Sun.S8
+fun RowActions(
+  name: String,
+  onShare: () -> Unit,
+  onCopy: () -> Unit,
+  modifier: Modifier = Modifier,
+  overflow: (@Composable () -> Unit)? = null,
+) {
+  // 8 dp at normal text (4 dp when paired with overflow `⋮` so the file name keeps breathing room),
+  // 16 dp at large text where the words are twice as tall and 8 dp still read as one space.
+  val large = androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.29f
+  val gap = when {
+    large -> Sun.S16
+    overflow != null -> 2.dp
+    else -> Sun.S8
+  }
   Row(modifier, horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
     SunIconAction(Icons.Outlined.Share, stringResource(R.string.action_share), stringResource(R.string.action_share_file, name), onShare)
     SunIconAction(Icons.Outlined.ContentCopy, stringResource(R.string.action_copy), stringResource(R.string.action_copy_file, name), onCopy)
+    overflow?.invoke()
+  }
+}
+
+/**
+ * Direct `⋮` overflow button on Search Results (`FileRow` & `MediaCell`) that opens [FileActionSheet] in 1 tap
+ * (Option A: zero intermediate dropdown hop).
+ *
+ * Strictly enforces [LocalPreviewBlur]: if `blur.hides(file)` is true, tapping `⋮` calls `blur.reveal(file)` first
+ * and NEVER opens the action sheet or exposes file actions until the user reveals the file.
+ */
+@Composable
+fun ResultOverflowMenuButton(
+  file: IndexedFile,
+  onMoreOptions: (() -> Unit)?,
+  asDarkBadge: Boolean = false,
+  modifier: Modifier = Modifier,
+) {
+  if (onMoreOptions == null) return
+  val blur = LocalPreviewBlur.current
+  val t = LocalSunlight.current
+  val label = stringResource(R.string.action_more_for_file, file.name)
+
+  val onTriggerClick = {
+    ExternalFileActions.guardPrivacyBlur(blur, file) {
+      onMoreOptions()
+    }
+    Unit
+  }
+
+  if (asDarkBadge) {
+    Box(
+      modifier
+        .size(48.dp)
+        .clip(CircleShape)
+        .clickable(onClickLabel = label, role = Role.Button, onClick = onTriggerClick)
+        .semantics { contentDescription = label }
+        .testTag("result-more-${file.id}"),
+      contentAlignment = Alignment.Center,
+    ) {
+      Box(Modifier.size(30.dp).clip(CircleShape).background(BADGE_DISC), contentAlignment = Alignment.Center) {
+        Icon(Icons.Outlined.MoreVert, contentDescription = null, tint = Color.White, modifier = Modifier.size(17.dp))
+      }
+    }
+  } else {
+    IconButton(
+      onClick = onTriggerClick,
+      modifier = modifier
+        .minimumInteractiveComponentSize()
+        .testTag("result-more-${file.id}"),
+    ) {
+      Icon(
+        Icons.Outlined.MoreVert,
+        contentDescription = label,
+        tint = t.ink,
+        modifier = Modifier.size(22.dp),
+      )
+    }
   }
 }
 
@@ -128,6 +205,7 @@ private data class SheetActionSpec(
   val onClick: () -> Unit,
   val primary: Boolean = false,
   val hint: String? = null,
+  val testTag: String? = null,
 )
 
 /**
@@ -149,6 +227,10 @@ fun FileActionSheet(
   onFindSimilar: (() -> Unit)? = null,
   /** In-app structured preview (JSON, CSV/Excel, code); null leaves the action out. */
   onPreview: (() -> Unit)? = null,
+  /** Always-chooser "Open with…" action; null leaves the action out. */
+  onOpenWith: (() -> Unit)? = null,
+  /** Copies the human-readable device path to clipboard; null leaves the action out. */
+  onCopyFilePath: (() -> Unit)? = null,
 ) {
   ModalBottomSheet(
     onDismissRequest = onDismiss,
@@ -156,56 +238,112 @@ fun FileActionSheet(
     containerColor = MaterialTheme.colorScheme.background,
     tonalElevation = 0.dp,
   ) {
-    val stacked = androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f
-    Column(
-      Modifier
-        .fillMaxWidth()
-        .verticalScroll(rememberScrollState())
-        .padding(horizontal = Sun.Gutter)
-        .padding(bottom = Sun.S16)
-        .navigationBarsPadding(),
-      verticalArrangement = Arrangement.spacedBy(Sun.S12),
-    ) {
-      Text(
-        file.name,
-        style = SunType.BodyLarge.copy(fontWeight = FontWeight.Bold),
-        color = MaterialTheme.colorScheme.onSurface,
-        maxLines = 2,
-        overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.padding(horizontal = 4.dp),
-      )
-      val actions = buildList {
-        add(SheetActionSpec(Icons.Outlined.Share, stringResource(R.string.action_share), onShare, primary = true))
-        if (onPreview != null) {
-          add(SheetActionSpec(Icons.Outlined.Description, stringResource(R.string.action_preview), onPreview))
-        }
-        add(SheetActionSpec(Icons.AutoMirrored.Outlined.OpenInNew, stringResource(R.string.action_open), onOpen))
-        add(SheetActionSpec(Icons.Outlined.ContentCopy, stringResource(R.string.action_copy), onCopy))
-        add(SheetActionSpec(Icons.Outlined.FolderOpen, stringResource(R.string.action_show_folder), onShowFolder))
-        if (onFindSimilar != null && file.kind in SIMILAR_KINDS) {
-          add(SheetActionSpec(Icons.Outlined.ImageSearch, stringResource(R.string.action_find_similar), onFindSimilar, hint = stringResource(R.string.action_find_similar_help)))
-        }
-        // User marking is one of the only two ways a file becomes sensitive (the other is a private folder). Never a guess.
-        // A file that is sensitive only because of its folder is un-hidden by changing the folder, not here.
-        if (!file.sensitive) {
-          add(SheetActionSpec(Icons.Outlined.VisibilityOff, stringResource(R.string.action_mark_sensitive), { onMarkSensitive(true) }))
-        } else if (file.markedSensitive) {
-          add(SheetActionSpec(Icons.Outlined.Visibility, stringResource(R.string.action_unmark_sensitive), { onMarkSensitive(false) }))
-        }
+    FileActionSheetContent(
+      file = file,
+      onShare = onShare,
+      onCopy = onCopy,
+      onOpen = onOpen,
+      onShowFolder = onShowFolder,
+      onMarkSensitive = onMarkSensitive,
+      onFindSimilar = onFindSimilar,
+      onPreview = onPreview,
+      onOpenWith = onOpenWith,
+      onCopyFilePath = onCopyFilePath,
+    )
+  }
+}
+
+@Composable
+internal fun FileActionSheetContent(
+  file: IndexedFile,
+  onShare: () -> Unit,
+  onCopy: () -> Unit,
+  onOpen: () -> Unit,
+  onShowFolder: () -> Unit,
+  onMarkSensitive: (Boolean) -> Unit,
+  onFindSimilar: (() -> Unit)? = null,
+  onPreview: (() -> Unit)? = null,
+  onOpenWith: (() -> Unit)? = null,
+  onCopyFilePath: (() -> Unit)? = null,
+) {
+  val blur = LocalPreviewBlur.current
+  val stacked = androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f
+  Column(
+    Modifier
+      .fillMaxWidth()
+      .verticalScroll(rememberScrollState())
+      .padding(horizontal = Sun.Gutter)
+      .padding(bottom = Sun.S16)
+      .navigationBarsPadding()
+      .testTag("file-action-sheet"),
+    verticalArrangement = Arrangement.spacedBy(Sun.S12),
+  ) {
+    Text(
+      file.name,
+      style = SunType.BodyLarge.copy(fontWeight = FontWeight.Bold),
+      color = MaterialTheme.colorScheme.onSurface,
+      maxLines = 2,
+      overflow = TextOverflow.Ellipsis,
+      modifier = Modifier.padding(horizontal = 4.dp),
+    )
+    val actions = buildList {
+      add(SheetActionSpec(Icons.Outlined.Share, stringResource(R.string.action_share), onShare, primary = true))
+      if (onPreview != null) {
+        add(SheetActionSpec(Icons.Outlined.Description, stringResource(R.string.action_preview), onPreview))
       }
-      Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Sun.S8)) {
-        if (stacked) {
-          actions.forEach { action ->
-            SheetAction(action, Modifier.fillMaxWidth().heightIn(min = Sun.Target))
-          }
-        } else {
-          actions.chunked(2).forEach { pair ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Sun.S8)) {
-              pair.forEach { action ->
-                SheetAction(action, Modifier.weight(1f).heightIn(min = Sun.Target))
-              }
-              if (pair.size == 1) Spacer(Modifier.weight(1f))
+      add(SheetActionSpec(Icons.AutoMirrored.Outlined.OpenInNew, stringResource(R.string.action_open), onOpen))
+      if (onOpenWith != null) {
+        add(
+          SheetActionSpec(
+            Icons.AutoMirrored.Outlined.OpenInNew,
+            stringResource(R.string.action_open_with),
+            { ExternalFileActions.guardPrivacyBlur(blur, file) { onOpenWith() } },
+            testTag = "sheet-action-open-with",
+          ),
+        )
+      }
+      add(SheetActionSpec(Icons.Outlined.ContentCopy, stringResource(R.string.action_copy), onCopy))
+      if (onCopyFilePath != null) {
+        add(
+          SheetActionSpec(
+            Icons.Outlined.Link,
+            stringResource(R.string.action_copy_file_path),
+            { ExternalFileActions.guardPrivacyBlur(blur, file) { onCopyFilePath() } },
+            testTag = "sheet-action-copy-path",
+          ),
+        )
+      }
+      add(
+        SheetActionSpec(
+          Icons.Outlined.FolderOpen,
+          stringResource(R.string.action_open_containing_folder),
+          { ExternalFileActions.guardPrivacyBlur(blur, file) { onShowFolder() } },
+          testTag = "sheet-action-open-folder",
+        ),
+      )
+      if (onFindSimilar != null && file.kind in SIMILAR_KINDS) {
+        add(SheetActionSpec(Icons.Outlined.ImageSearch, stringResource(R.string.action_find_similar), onFindSimilar, hint = stringResource(R.string.action_find_similar_help)))
+      }
+      // User marking is one of the only two ways a file becomes sensitive (the other is a private folder). Never a guess.
+      // A file that is sensitive only because of its folder is un-hidden by changing the folder, not here.
+      if (!file.sensitive) {
+        add(SheetActionSpec(Icons.Outlined.VisibilityOff, stringResource(R.string.action_mark_sensitive), { onMarkSensitive(true) }))
+      } else if (file.markedSensitive) {
+        add(SheetActionSpec(Icons.Outlined.Visibility, stringResource(R.string.action_unmark_sensitive), { onMarkSensitive(false) }))
+      }
+    }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Sun.S8)) {
+      if (stacked) {
+        actions.forEach { action ->
+          SheetAction(action, Modifier.fillMaxWidth().heightIn(min = Sun.Target))
+        }
+      } else {
+        actions.chunked(2).forEach { pair ->
+          Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Sun.S8)) {
+            pair.forEach { action ->
+              SheetAction(action, Modifier.weight(1f).heightIn(min = Sun.Target))
             }
+            if (pair.size == 1) Spacer(Modifier.weight(1f))
           }
         }
       }
@@ -221,6 +359,7 @@ private fun SheetAction(action: SheetActionSpec, modifier: Modifier = Modifier) 
   val shape = MaterialTheme.shapes.small
   Row(
     modifier
+      .then(if (action.testTag != null) Modifier.testTag(action.testTag) else Modifier)
       .clip(shape)
       .background(bg, shape)
       .border(Sun.Border, if (action.primary) t.action else t.line, shape)
