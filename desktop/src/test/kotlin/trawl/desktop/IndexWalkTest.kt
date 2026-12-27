@@ -7,6 +7,7 @@ import java.nio.file.Files
 import java.nio.file.Paths
 import java.nio.file.attribute.PosixFilePermissions
 import java.util.concurrent.atomic.AtomicInteger
+import org.junit.jupiter.api.Assumptions.assumeTrue
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -19,6 +20,7 @@ import kotlin.test.assertTrue
 class IndexWalkTest {
   private fun tmp() = Files.createTempDirectory("trawl-walk-ix").toFile().canonicalFile
   private fun file(root: File, rel: String, text: String = "x") = File(root, rel).apply { parentFile.mkdirs(); writeText(text) }
+  private val isPosix = runCatching { Files.getPosixFilePermissions(Paths.get(".")) }.isSuccess
   private fun lock(d: File) = Files.setPosixFilePermissions(d.toPath(), PosixFilePermissions.fromString("---------"))
   private fun unlock(d: File) = Files.setPosixFilePermissions(d.toPath(), PosixFilePermissions.fromString("rwxr-xr-x"))
   private fun canStillList(d: File) = runCatching { Files.newDirectoryStream(d.toPath()).use { }; true }.getOrDefault(false)
@@ -41,6 +43,7 @@ class IndexWalkTest {
   }
 
   @Test fun anUnreadableSubfolderIsReportedByKindAndItsRowsSurviveEveryScanWhileTheRestStaysHonest() {
+    assumeTrue(isPosix, "POSIX permissions required for chmod 000 unreadable directory test")
     val r = tmp(); val data = tmp()
     file(r, "a/keep.txt", "keep"); file(r, "a/gone.txt", "gone"); file(r, "locked/inside.txt", "inside"); file(r, "b/other.txt", "other")
     val locked = File(r, "locked")
@@ -79,6 +82,7 @@ class IndexWalkTest {
   }
 
   @Test fun aFolderThatCannotBeReadAtTheFirstScanIsNeverCountedAsEmpty() {
+    assumeTrue(isPosix, "POSIX permissions required for chmod 000 unreadable directory test")
     val r = tmp(); val data = tmp()
     file(r, "a/one.txt"); file(r, "locked/two.txt")
     IndexService(data).use { ix ->

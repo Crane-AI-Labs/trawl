@@ -313,7 +313,8 @@ fun SearchScreen(
       return
     }
     if (files.any { it.sensitive }) { leaveIsCopy = copy; leaveIds = files.map { it.id } }
-    else reportState.value(if (copy) FileActions.copyAll(context, files) else FileActions.shareAll(context, files))
+    else if (copy) scope.launch { reportState.value(FileActions.copyAllAsync(context, files)) }
+    else reportState.value(FileActions.shareAll(context, files))
   }
   val onShare: (IndexedFile) -> Unit = remember(context) { { f -> leave(listOf(f), copy = false) } }
   val onCopy: (IndexedFile) -> Unit = remember(context) { { f -> leave(listOf(f), copy = true) } }
@@ -703,8 +704,11 @@ fun SearchScreen(
       copy = leaveIsCopy,
       many = leaveFiles.size > 1,
       onConfirm = {
+        val chosen = leaveFiles
+        val isCopy = leaveIsCopy
         leaveIds = emptyList()
-        reportState.value(if (leaveIsCopy) FileActions.copyAll(context, leaveFiles) else FileActions.shareAll(context, leaveFiles))
+        if (isCopy) scope.launch { reportState.value(FileActions.copyAllAsync(context, chosen)) }
+        else reportState.value(FileActions.shareAll(context, chosen))
       },
       onDismiss = { leaveIds = emptyList() },
     )

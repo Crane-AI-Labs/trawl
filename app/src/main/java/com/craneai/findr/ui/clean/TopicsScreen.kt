@@ -240,7 +240,7 @@ fun TopicsScreen(
           verticalArrangement = Arrangement.spacedBy(Sun.S12),
           modifier = Modifier.fillMaxSize().sunContentWidth().testTag("topics-grid"),
         ) {
-          items(state.snapshot.topics, key = { it.id }) { topic ->
+          items(state.snapshot.topics, key = { it.id }, contentType = { "topic-card" }) { topic ->
             TopicCollectionCard(
               topic = topic,
               onClick = { onSelectTopic(topic.id) },
@@ -355,7 +355,7 @@ private fun TopicDetailList(
     verticalArrangement = Arrangement.spacedBy(Sun.S8),
     modifier = Modifier.fillMaxSize().sunContentWidth().testTag("topic-detail-list"),
   ) {
-    items(topic.files, key = { it.id }) { file ->
+    items(topic.files, key = { it.id }, contentType = { "topic-file-row" }) { file ->
       val hidden = blur.hides(file)
       val shape = RoundedCornerShape(12.dp)
       val clickLabel = stringResource(if (hidden) R.string.action_show_picture else R.string.action_open)

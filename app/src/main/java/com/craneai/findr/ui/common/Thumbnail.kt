@@ -71,7 +71,6 @@ fun FileThumbnail(
 ) {
   val tone = file.kind.tone()
   val context = LocalContext.current
-  val reduceMotion = LocalReduceMotion.current
   val blur = LocalPreviewBlur.current
   val look = blur.look(file)
   val hidden = blur.hides(file)
@@ -107,7 +106,7 @@ fun FileThumbnail(
     if (iconPainter == null) Icon(file.kind.icon(), contentDescription = null, tint = tone.content, modifier = Modifier.size(iconSize).alpha(0.75f))
     if (loadable && !failed) {
       val systemThumb = !fallback && (file.kind == FileKind.IMAGE || (file.kind == FileKind.VIDEO && frameMs == null))
-      val request = remember(file.uri, file.modifiedMillis, file.sizeBytes, frameMs, reduceMotion, systemThumb, hidden) {
+      val request = remember(file.uri, file.modifiedMillis, file.sizeBytes, frameMs, systemThumb, hidden) {
         ImageRequest.Builder(context)
           .data(if (systemThumb) MediaThumb(file.uri, file.modifiedMillis, file.sizeBytes) else file.uri)
           .allowRgb565(true) // half the memory for a thumbnail nobody inspects pixel by pixel

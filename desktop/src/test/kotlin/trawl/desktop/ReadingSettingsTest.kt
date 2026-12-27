@@ -96,7 +96,9 @@ class ReadingSettingsTest {
   }
 
   @Test fun theSkipListNeverHoldsAFolderThatAnotherEntryCovers() {
-    val a = "/r/one"; val inner = "/r/one/two"; val other = "/r/three"
+    val a = SafePath.of("/r/one")!!.toString()
+    val inner = SafePath.of("/r/one/two")!!.toString()
+    val other = SafePath.of("/r/three")!!.toString()
     assertEquals(listOf(a), Scope.withSkipped(listOf(a), inner), "already covered by the parent")
     assertEquals(listOf(a), Scope.withSkipped(listOf(inner), a), "the parent replaces what it covers")
     assertEquals(listOf(a, other), Scope.withSkipped(listOf(a), other))

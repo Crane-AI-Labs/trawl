@@ -207,6 +207,7 @@ class MappedVectorIndexTest {
     val next = mapped()
     next.loadFrom({ generation }, noRows())
     assertEquals(why, 1_500, next.size)
+    next.close()
   }
 
   private fun patch(offset: Long, vararg bytes: Int) = RandomAccessFile(file(), "rw").use { it.seek(offset); bytes.forEach { b -> it.write(b) } }
@@ -427,11 +428,48 @@ class MappedVectorIndexTest {
   }
 
   @Test fun destroyShredsAndDeletes() {
+    val vm = System.getProperty("java.vm.name").orEmpty()
+    if (!vm.contains("Dalvik", ignoreCase = true)) {
+      assertTrue("desktop JVM must support explicit MappedByteBuffer unmapping for Windows NTFS", VectorFile.canUnmap)
+    }
     val index = mapped("gone.bin")
     fill(index, rows(100, seed = 27))
     index.destroy()
     assertFalse(file("gone.bin").exists())
     assertEquals(0, index.size)
+  }
+
+  @Test fun shrinkToRemapAllPathTruncatesAndPreservesSurvivingRows() {
+    val path = file("remap-shrink.bin")
+    val vf = VectorFile.create(path, dim = 16, rowsPerChunk = 10, stageDim = 8, format = VectorFormat.SQ8)
+    try {
+      vf.markOpen()
+      vf.ensureCapacity(40)
+      assertEquals(40, vf.capacity)
+      val v = FloatArray(16) { if (it == 0) 1f else 0f }
+      for (r in 0 until 40) {
+        vf.putMeta(r, r + 1L, r / 2L + 1L, FileKind.IMAGE.ordinal, Modality.IMAGE.ordinal, 0)
+        vf.putFloatVector(r, v)
+      }
+      vf.setCount(40)
+      val fullLen = path.length()
+      // Exercise the exact Windows NTFS unmap-all -> truncate -> remap path on every OS.
+      vf.setCount(15)
+      val freed = vf.shrinkTo(15, remapAll = true)
+      assertTrue("remapAll shrinkTo must free 2 chunks: freed=$freed", freed > 0)
+      assertEquals(VectorFile.HEADER + 2L * VectorFile.chunkBytesFor(16, 10, 8, VectorFormat.SQ8), path.length())
+      assertTrue(path.length() < fullLen)
+      vf.settle(9L)
+      val seen = ArrayList<Long>()
+      vf.forEachMeta(15) { _, seg, _, _, _, _ -> seen += seg }
+      assertEquals((1L..15L).toList(), seen)
+    } finally {
+      vf.close()
+    }
+    val reopened = VectorFile.openExisting(path, dim = 16, rowsPerChunk = 10, stageDim = 8, format = VectorFormat.SQ8)
+    assertTrue("shrunk file must reopen cleanly", reopened != null)
+    assertEquals(15, reopened!!.count)
+    reopened.close()
   }
 
   @Test fun clearZeroesTheRowsItDrops() {

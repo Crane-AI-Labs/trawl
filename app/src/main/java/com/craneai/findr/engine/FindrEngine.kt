@@ -183,12 +183,27 @@ class FindrEngine internal constructor(
         return real.open(fileName)
       }
     }
-    return IndexStore.open(indexDir, driver = driver, onRetry = onTransient)
+    return IndexStore.open(indexDir, driver = driver, onRetry = onTransient, fastOpen = true)
   }
 
   /** Runs once the index is open (not on the opener's thread: a crawl can take minutes). After a failed start it does what the failure skipped. */
   private suspend fun indexOpened(opened: IndexStore, recovered: Boolean) {
     refreshStatus()
+    // Keep cold-start open fast: defer FTS integrity verification (when skipped on clean open) and any remaining
+    // v9 -> v10 fts_fold backfill to small yielding IO batches in the background.
+    scope.launch(Dispatchers.IO) {
+      if (opened.skippedFtsCheckOnOpen && opener.current === opened) {
+        runCatching { opened.verifyIntegrity() }
+      }
+      var drained = 0
+      while (opener.current === opened && !paused) {
+        val batch = runCatching { opened.backfillFoldBatch(500) }.getOrDefault(0)
+        if (batch <= 0) break
+        drained += batch
+        kotlinx.coroutines.delay(50)
+      }
+      if (drained > 0) Log.i(TAG, "fts_fold background backfill drained $drained segments")
+    }
     val startNow = synchronized(indexStartLock) { startWhenOpen.also { startWhenOpen = false } }
     // Opening Trawl while the index could not be opened skipped its crawl; an index that already knows files is crawled again too.
     // (Never for an empty index otherwise: reading must not start before the person taps Start on the first-run screen.)

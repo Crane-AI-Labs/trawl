@@ -32,9 +32,6 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import coil3.ImageLoader
-import coil3.SingletonImageLoader
-import coil3.video.VideoFrameDecoder
 import com.craneai.findr.FindrApp
 import com.craneai.findr.MainActivity
 import com.craneai.findr.R
@@ -50,12 +47,11 @@ import com.craneai.findr.privacy.followSecureWindow
 import com.craneai.findr.ui.app.UiPrefs
 import com.craneai.findr.ui.common.FileActions
 import com.craneai.findr.ui.common.LocalPreviewBlur
-import com.craneai.findr.ui.common.MediaThumbFetcher
-import com.craneai.findr.ui.common.MediaThumbKeyer
 import com.craneai.findr.ui.common.OpenResult
 import com.craneai.findr.ui.common.PreviewBlur
 import com.craneai.findr.ui.common.appString
 import com.craneai.findr.ui.common.blurHintOnce
+import com.craneai.findr.ui.common.installTrawlImageLoader
 import com.craneai.findr.ui.language.AppLocale
 import com.craneai.findr.ui.privacy.LocalPrivacy
 import com.craneai.findr.ui.privacy.SensitiveLeaveDialog
@@ -368,13 +364,7 @@ class QuickSearchActivity : FragmentActivity() {   // FragmentActivity: the phon
 
   /** Same loader as the main screen: thumbnails of videos come from a frame of the file itself. No network. */
   private fun installImageLoader() {
-    SingletonImageLoader.setSafe { context ->
-      ImageLoader.Builder(context).components {
-        add(MediaThumbKeyer())
-        add(MediaThumbFetcher.Factory())
-        add(VideoFrameDecoder.Factory())
-      }.build()
-    }
+    installTrawlImageLoader()
   }
 
   /** Logcat lines the timing runs read: how old the process is (cold or warm), first frame, keyboard up. Tag QuickPerf. */

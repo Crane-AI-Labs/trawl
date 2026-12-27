@@ -38,7 +38,8 @@ sourceSets.main {
   // SettingsCodec is left out: only FindrEngine (phone-only) uses it, and its `keys().asSequence()` needs the generic Iterator<String> of today's
   // Android org.json, which the 2013 Apache-2.0 copy lacks. Put it back with a typed org.json.
   kotlin.exclude("**/core/SettingsCodec.kt")
-  resources.srcDir(rootDir.resolve("../app/src/main/assets"))   // the word lists and language centroids the engine reads
+  resources.srcDir(rootDir.resolve("../app/src/main/assets"))   // shared assets (local keywords, licenses)
+  resources.srcDir(rootDir.resolve("../app/src/full/assets"))   // full-edition assets (models-known, engine probes, word lists, language centroids, sees)
   resources.srcDir(rootDir.resolve("../app/src/main/res/font")) // Atkinson Hyperlegible, the same two weights the phone bundles
   resources.srcDir(rootDir.resolve("native"))                    // the OCR helper scripts: extracted next to the index at run time
   resources.srcDir(layout.buildDirectory.dir("native"))          // the Apple Vision helper, compiled by buildAppleOcr (macOS builds only)
@@ -610,4 +611,12 @@ tasks.register("e2eClasspath") {
   val cp = sourceSets.test.get().runtimeClasspath
   val outFile = layout.buildDirectory.file("e2e-classpath.txt")
   doLast { outFile.get().asFile.writeText(cp.asPath) }
+}
+
+// Garden-lint architectural gate (G1-G49): enforces cross-platform parity (G48), CI matrix/native helpers/version sync (G49), and zero-network/hygiene rules.
+tasks.register<Exec>("checkCodebaseGarden") {
+  group = "verification"
+  description = "Runs scripts/garden-lint.py across the repository (including G48 parity and G49 CI/version checks)."
+  workingDir = rootDir.parentFile
+  commandLine("python3", "scripts/garden-lint.py", "--root", rootDir.parentFile.absolutePath)
 }

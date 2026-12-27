@@ -75,6 +75,7 @@ class QuickPanelSemanticsTest {
     try {
       setContent { Panel(r, Os.WINDOWS) }
       waitUntil(timeoutMillis = 3000) { r.state.hits.value.size == 3 }
+      waitForIdle()
       onNodeWithContentDescription(field).performTextInput("invoice")
       waitUntil(timeoutMillis = 3000) { r.state.answered.value == "invoice" }
       waitForIdle()
@@ -83,7 +84,7 @@ class QuickPanelSemanticsTest {
       for (node in rows) {
         val label = node.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString()
         assertTrue(label != null && label.startsWith("invoice-"), "a row reads its file name: $label")
-        assertTrue(label!!.contains("/tmp"), "a row says the real folder the file is in: $label")
+        assertTrue(label!!.replace('\\', '/').contains("/tmp"), "a row says the real folder the file is in: $label")
       }
     } finally { r.scope.cancel() }
   }
@@ -98,6 +99,7 @@ class QuickPanelSemanticsTest {
       setContent { Panel(r, Os.WINDOWS) }
       waitUntil(timeoutMillis = 3000) { r.state.hits.value.size == 3 }
       onNodeWithContentDescription(field).performTextInput("a")   // makes the Clear button appear
+      waitUntil(timeoutMillis = 3000) { r.state.answered.value == "a" }
       waitForIdle()
       val clickables = onAllNodes(hasClickAction()).fetchSemanticsNodes()
       assertTrue(clickables.size >= 2, "the clear button and the rows")
@@ -113,10 +115,14 @@ class QuickPanelSemanticsTest {
     val r = rig(files)
     try {
       setContent { Panel(r, Os.WINDOWS) }
+      waitUntil(timeoutMillis = 3000) { r.state.hits.value.size == 3 }
+      waitForIdle()
       onNodeWithContentDescription("Clear the search").assertDoesNotExist()
       onNodeWithContentDescription(field).performTextInput("holiday")
+      waitUntil(timeoutMillis = 3000) { r.state.answered.value == "holiday" }
       waitForIdle()
       onNodeWithContentDescription("Clear the search").assertHasClickAction().performClick()
+      waitUntil(timeoutMillis = 3000) { r.state.query.value.isEmpty() && r.state.answered.value == "" }
       waitForIdle()
       assertEquals("", r.state.query.value)
     } finally { r.scope.cancel() }

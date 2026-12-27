@@ -414,7 +414,7 @@ private fun TablePreviewBox(data: StructuredPreview.TableData) {
         .weight(1f, fill = false)
         .horizontalScroll(hScroll),
     ) {
-      item(key = "header") {
+      item(key = "header", contentType = "table-header") {
         Row(
           Modifier
             .background(t.paper2)
@@ -434,7 +434,7 @@ private fun TablePreviewBox(data: StructuredPreview.TableData) {
           }
         }
       }
-      itemsIndexed(data.rows, key = { idx, _ -> idx }) { idx, row ->
+      itemsIndexed(data.rows, key = { idx, _ -> idx }, contentType = { _, _ -> "table-row" }) { idx, row ->
         Row(
           Modifier
             .background(if (idx % 2 == 0) t.paper else t.paper2)

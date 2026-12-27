@@ -13,6 +13,8 @@ import androidx.core.net.toUri
 import com.craneai.findr.core.FileKind
 import com.craneai.findr.core.IndexedFile
 import java.io.File
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** What happened when we tried to hand a file to another app. */
 enum class OpenResult { OPENED, COPIED, NO_APP, SAMPLE }
@@ -143,6 +145,27 @@ object FileActions {
     }
   }
 
+  /** Several files on the clipboard as URIs (see [copy]); resolves MediaStore paths on IO before writing the clipboard on Main. */
+  suspend fun copyAllAsync(context: Context, files: List<IndexedFile>): OpenResult {
+    if (files.isEmpty()) return OpenResult.NO_APP
+    if (files.size == 1) return copyAsync(context, files.single())
+    if (files.any(::isSample)) return OpenResult.SAMPLE
+    return try {
+      val uris = withContext(Dispatchers.IO) { files.map { clipboardUri(context, it) } }
+      withContext(Dispatchers.Main) {
+        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        val clip = ClipData.newUri(context.contentResolver, files.first().name, uris.first())
+        uris.drop(1).forEach { clip.addItem(context.contentResolver, ClipData.Item(it)) }
+        clipboard.setPrimaryClip(clip)
+      }
+      OpenResult.COPIED
+    } catch (_: SecurityException) {
+      OpenResult.NO_APP
+    } catch (_: RuntimeException) {
+      OpenResult.NO_APP
+    }
+  }
+
   /** Several files on the clipboard as URIs (see [copy]); a paste into WhatsApp or Messages attaches all of them. */
   fun copyAll(context: Context, files: List<IndexedFile>): OpenResult {
     if (files.isEmpty()) return OpenResult.NO_APP
@@ -172,6 +195,23 @@ object FileActions {
     if (all.distinct().size == 1) return all.first()
     val majors = all.map { it.substringBefore('/') }.distinct()
     return if (majors.size == 1) "${majors.first()}/*" else "*/*"
+  }
+
+  /** Puts one file on the clipboard as a content URI without running MediaStore resolution on the main thread. */
+  suspend fun copyAsync(context: Context, file: IndexedFile): OpenResult {
+    if (isSample(file)) return OpenResult.SAMPLE
+    return try {
+      val uri = withContext(Dispatchers.IO) { clipboardUri(context, file) }
+      withContext(Dispatchers.Main) {
+        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        clipboard.setPrimaryClip(ClipData.newUri(context.contentResolver, file.name, uri))
+      }
+      OpenResult.COPIED
+    } catch (_: SecurityException) {
+      OpenResult.NO_APP
+    } catch (_: RuntimeException) {
+      OpenResult.NO_APP
+    }
   }
 
   /**

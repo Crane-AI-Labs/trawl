@@ -18,15 +18,11 @@ import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
-import coil3.ImageLoader
-import coil3.SingletonImageLoader
-import coil3.video.VideoFrameDecoder
 import com.craneai.findr.core.KindFilter
 import com.craneai.findr.ui.FindrRoot
 import com.craneai.findr.ui.QuickHandoff
 import com.craneai.findr.ui.app.AppViewModel
-import com.craneai.findr.ui.common.MediaThumbFetcher
-import com.craneai.findr.ui.common.MediaThumbKeyer
+import com.craneai.findr.ui.common.installTrawlImageLoader
 import com.craneai.findr.ui.privacy.LocalPrivacy
 import com.craneai.findr.ui.privacy.LockScreen
 import com.craneai.findr.ui.theme.FindrTheme
@@ -62,13 +58,7 @@ class MainActivity : FragmentActivity() {   // FragmentActivity because the phon
 
   private fun showContent() {
     // Thumbnails of videos come from a frame of the file itself. Nothing is downloaded: Findr has no network.
-    SingletonImageLoader.setSafe { context ->
-      ImageLoader.Builder(context).components {
-        add(MediaThumbKeyer())
-        add(MediaThumbFetcher.Factory())
-        add(VideoFrameDecoder.Factory())
-      }.build()
-    }
+    installTrawlImageLoader()
 
     // Blank this window in recents and block screenshots while it shows sensitive results, or when the person asked for it.
     // Followed from here, not from the composition, so the flag is on before the first frame that shows one (UI audit P10).

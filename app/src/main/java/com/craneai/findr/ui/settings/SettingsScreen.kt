@@ -326,8 +326,8 @@ fun SettingsScreen(
       danger = true,
       onConfirm = {
         confirmDelete = false
-        // Thumbnails the image loader holds: in memory, and on disk if it ever caches there (the engine wipes the cache folder too).
-        SingletonImageLoader.get(context).let { it.memoryCache?.clear(); it.diskCache?.clear() }
+        // Thumbnails the image loader holds in memory (diskCache is disabled; the engine wipes the cache folder on IO).
+        SingletonImageLoader.get(context).memoryCache?.clear()
         indexViewModel.deleteIndex()
       },
       onDismiss = { confirmDelete = false },

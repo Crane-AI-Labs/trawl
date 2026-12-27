@@ -41,7 +41,7 @@ class HeicRouteTest {
 
   @Test fun pathLookupFindsAProgramInOneOfTheFolders() {
     val here = setOf(File("/usr/bin/heif-convert"))
-    assertTrue(HeicRoute.onPath("heif-convert", "/opt/x:/usr/bin", isFile = { it in here }))
+    assertTrue(HeicRoute.onPath("heif-convert", "/opt/x${File.pathSeparator}/usr/bin", isFile = { it in here }))
     assertFalse(HeicRoute.onPath("heif-convert", "/opt/x", isFile = { it in here }))
     assertFalse(HeicRoute.onPath("heif-convert", null, isFile = { true }))
   }

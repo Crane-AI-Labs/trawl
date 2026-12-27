@@ -39,9 +39,16 @@ open class FindrApp : Application() {
   suspend fun awaitEngine(): SearchEngine = ready.await()
 
   private var startedActivities = 0
-  private val startupActivities = object : ActivityLifecycleCallbacks {
+  private val activityTracker = object : ActivityLifecycleCallbacks {
     override fun onActivityStarted(activity: Activity) { startedActivities++ }
-    override fun onActivityStopped(activity: Activity) { startedActivities = maxOf(0, startedActivities - 1) }
+    override fun onActivityStopped(activity: Activity) {
+      startedActivities = maxOf(0, startedActivities - 1)
+      // Evict decoded bitmaps when the last UI activity moves to the background (not during rotation),
+      // even when an active foreground indexing service suppresses TRIM_MEMORY_UI_HIDDEN.
+      if (startedActivities == 0 && !activity.isChangingConfigurations) {
+        com.craneai.findr.ui.common.evictBitmapCaches(this@FindrApp)
+      }
+    }
     override fun onActivityCreated(activity: Activity, state: Bundle?) {}
     override fun onActivityResumed(activity: Activity) {}
     override fun onActivityPaused(activity: Activity) {}
@@ -64,7 +71,7 @@ open class FindrApp : Application() {
 
   override fun onCreate() {
     super.onCreate()
-    registerActivityLifecycleCallbacks(startupActivities)
+    registerActivityLifecycleCallbacks(activityTracker)
     startupScope.launch {
       try {
         val prepared = withContext(Dispatchers.IO) {
@@ -78,7 +85,6 @@ open class FindrApp : Application() {
         privacy = PrivacyController(this@FindrApp, engine, prepared.second)
         privacy.start(startedActivities)
         (engine as? com.craneai.findr.engine.FindrEngine)?.startUiTracking(startedActivities)
-        unregisterActivityLifecycleCallbacks(startupActivities)
         isReady = true
         ready.complete(engine)
       } catch (failure: Throwable) {
@@ -91,17 +97,18 @@ open class FindrApp : Application() {
   protected open fun createSearchEngine(): SearchEngine = createEngine(this)
 
   /**
-   * The system wants memory back: drop the cached query vectors. Not on UI_HIDDEN, which fires whenever our last screen
-   * goes away: the quick panel would lose its cache each time it is dismissed, and that is not memory pressure.
+   * The system wants memory back: always evict decoded bitmaps at UI_HIDDEN or higher, while keeping cached query
+   * vectors until real background memory pressure (TRIM_MEMORY_BACKGROUND) so quick-panel dismissal stays instant.
    */
   @Suppress("DEPRECATION")
   override fun onTrimMemory(level: Int) {
     super.onTrimMemory(level)
+    if (level >= TRIM_MEMORY_UI_HIDDEN) {
+      com.craneai.findr.ui.common.evictBitmapCaches(this)
+    }
     if (level != TRIM_MEMORY_UI_HIDDEN && ::engine.isInitialized) {
       engine.clearQueryCache()
       engine.noteMemoryTrim(level)
-      com.craneai.findr.ui.common.VideoStripLoader.clear()
-      com.craneai.findr.ui.common.AppIconCache.clear()
     }
   }
 }

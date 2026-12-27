@@ -10,6 +10,7 @@
 #                                                Trawl key from ~/.gradle/gradle.properties (passwords pass only as env vars, never printed).
 #                                                The key never leaves this machine. Everything after the build is the same as the local path.
 #   scripts/release.sh <version> --remote --skip-build   re-sign the APKs a previous --remote run left in app/build/outputs
+#   scripts/release.sh <version> --os-receipts <path>   validate OS_TEST_RECEIPTS.json (version, commit, linux/windows/macos/android == pass) before building
 #   scripts/release.sh <version> --check-apk-paths       build without the publishing key, check both flavour paths, then STOP
 #                                                       before release signing, copying APKs, bundling models or printing publish commands.
 #                                                       Also works with --remote and --remote --skip-build; no signing key is read.
@@ -43,9 +44,24 @@ cd "$(dirname "$0")/.."
 
 REPO=Crane-AI-Labs/trawl
 VERSION=${1:-}; shift || true
-PRINT_ONLY=0; NO_MODELS=0; REMOTE=0; SKIP_BUILD=0; CHECK_APK_PATHS=0
-for a in "$@"; do case "$a" in --print-only) PRINT_ONLY=1;; --no-models) NO_MODELS=1;; --remote) REMOTE=1;; --skip-build) SKIP_BUILD=1;; --check-apk-paths) CHECK_APK_PATHS=1;; *) echo "unknown option: $a"; exit 2;; esac; done
-[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "usage: scripts/release.sh <version, like 1.0.0> [--print-only|--no-models|--remote|--skip-build|--check-apk-paths]"; exit 2; }
+PRINT_ONLY=0; NO_MODELS=0; REMOTE=0; SKIP_BUILD=0; CHECK_APK_PATHS=0; OS_RECEIPTS=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --print-only) PRINT_ONLY=1 ;;
+    --no-models) NO_MODELS=1 ;;
+    --remote) REMOTE=1 ;;
+    --skip-build) SKIP_BUILD=1 ;;
+    --check-apk-paths) CHECK_APK_PATHS=1 ;;
+    --os-receipts)
+      shift
+      [ $# -gt 0 ] || { echo "--os-receipts requires a path to OS_TEST_RECEIPTS.json"; exit 2; }
+      OS_RECEIPTS="$1"
+      ;;
+    *) echo "unknown option: $1"; exit 2 ;;
+  esac
+  shift
+done
+[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "usage: scripts/release.sh <version, like 1.0.0> [--print-only|--no-models|--remote|--skip-build|--check-apk-paths|--os-receipts <path>]"; exit 2; }
 [ "$SKIP_BUILD" = 0 ] || [ "$REMOTE" = 1 ] || { echo "--skip-build goes with --remote (it re-signs the APKs a previous --remote run left in app/build/outputs)."; exit 2; }
 [ "$CHECK_APK_PATHS" = 0 ] || [ "$PRINT_ONLY" = 0 ] || { echo "--check-apk-paths cannot be combined with --print-only."; exit 2; }
 
@@ -59,6 +75,30 @@ if [ "$NO_MODELS" = 0 ] && [ "$PRINT_ONLY" = 0 ] && [ "$CHECK_APK_PATHS" = 0 ]; 
   : "${TRAWL_VAULT:?set TRAWL_VAULT=<Azure Key Vault name> (the vault that holds the bundle-signing key) or pass --no-models}"
 fi
 [ "$VERSION" = "$GRADLE_VERSION" ] || { echo "versionName in app/build.gradle.kts is $GRADLE_VERSION, not $VERSION. Raise it (and versionCode) first."; exit 1; }
+if [ -n "$OS_RECEIPTS" ]; then
+  HEAD_SHA=$(git rev-parse HEAD)
+  python3 - "$OS_RECEIPTS" "$VERSION" "$HEAD_SHA" <<'PY' || exit 1
+import json, sys
+path, want_ver, want_sha = sys.argv[1], sys.argv[2], sys.argv[3]
+try:
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+except Exception as exc:
+    sys.exit(f"Cannot read --os-receipts file '{path}': {exc}")
+got_ver = data.get("version")
+if got_ver != want_ver:
+    sys.exit(f"OS receipts version '{got_ver}' does not match release version '{want_ver}'.")
+got_sha = data.get("commit")
+if got_sha != want_sha:
+    sys.exit(f"OS receipts commit '{got_sha}' does not match HEAD '{want_sha}'.")
+results = data.get("results") or {}
+for os_name in ("linux", "windows", "macos", "android"):
+    st = results.get(os_name)
+    if st != "pass":
+        sys.exit(f"OS receipts check failed: {os_name}='{st}' (expected 'pass').")
+print(f"OS_TEST_RECEIPTS verified: version={got_ver}, commit={got_sha[:8]}, linux/windows/macos/android=pass")
+PY
+fi
 read -r STD LITE_V < <(python3 -c "import json;c=json.load(open('app/src/full/assets/models-known.json'))['classes'];print(c['standard']['version'],c['lite']['version'])")
 [ "$STD" = "$LITE_V" ] || { echo "standard bundle is version $STD and lite is $LITE_V; they ship under one models tag, so keep them equal."; exit 1; }
 MODELS_TAG="models-v$STD"

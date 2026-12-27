@@ -865,7 +865,11 @@ private fun CleanBucketDetailBody(
         modifier = Modifier.weight(1f).fillMaxWidth().sunContentWidth().testTag("clean-detail-list"),
       ) {
         if (groups.isNotEmpty()) {
-          items(groups, key = { it.id }) { group ->
+          items(
+            groups,
+            key = { it.id },
+            contentType = { group -> if (isVisualMediaGroup(group)) "media-dup-group" else "file-dup-group" },
+          ) { group ->
             if (isVisualMediaGroup(group)) {
               MediaDuplicateGroupCard(
                 group = group,
@@ -887,7 +891,7 @@ private fun CleanBucketDetailBody(
           }
         } else if (bucket == CleanBucket.OLD_SCREENSHOTS) {
           val pairs = flatFiles.chunked(2)
-          items(pairs, key = { pair -> "shot-row-${pair.first().id}" }) { pair ->
+          items(pairs, key = { pair -> "shot-row-${pair.first().id}" }, contentType = { "gallery-row" }) { pair ->
             VisualGalleryTwoColRow(
               files = pair,
               selectedIds = selectedIds,
@@ -901,7 +905,7 @@ private fun CleanBucketDetailBody(
           val (visualMedia, otherFiles) = flatFiles.partition { isVisualMediaKind(it.kind) }
           if (visualMedia.isNotEmpty()) {
             if (otherFiles.isNotEmpty()) {
-              item(key = "large-visual-hdr") {
+              item(key = "large-visual-hdr", contentType = "section-header") {
                 Text(
                   text = stringResource(R.string.clean_section_visual_media),
                   style = SunType.CaptionBold,
@@ -910,7 +914,7 @@ private fun CleanBucketDetailBody(
               }
             }
             val pairs = visualMedia.chunked(2)
-            items(pairs, key = { pair -> "large-vis-${pair.first().id}" }) { pair ->
+            items(pairs, key = { pair -> "large-vis-${pair.first().id}" }, contentType = { "gallery-row" }) { pair ->
               VisualGalleryTwoColRow(
                 files = pair,
                 selectedIds = selectedIds,
@@ -921,7 +925,7 @@ private fun CleanBucketDetailBody(
           }
           if (otherFiles.isNotEmpty()) {
             if (visualMedia.isNotEmpty()) {
-              item(key = "large-other-hdr") {
+              item(key = "large-other-hdr", contentType = "section-header") {
                 Text(
                   text = stringResource(R.string.clean_section_other_files),
                   style = SunType.CaptionBold,
@@ -930,7 +934,7 @@ private fun CleanBucketDetailBody(
                 )
               }
             }
-            items(otherFiles, key = { it.id }) { file ->
+            items(otherFiles, key = { it.id }, contentType = { "file-row" }) { file ->
               CleanFileRow(
                 file = file,
                 checked = file.id in selectedIds,
@@ -942,7 +946,7 @@ private fun CleanBucketDetailBody(
             }
           }
         }
-        item(key = "bottom-pad") { Spacer(Modifier.height(Sun.S12)) }
+        item(key = "bottom-pad", contentType = "spacer") { Spacer(Modifier.height(Sun.S12)) }
       }
     }
 
@@ -1307,7 +1311,7 @@ private fun MediaDuplicateGroupCard(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier.fillMaxWidth().testTag("clean-media-row-${group.id}"),
       ) {
-        items(group.items, key = { it.file.id }) { item ->
+        items(group.items, key = { it.file.id }, contentType = { "media-tile" }) { item ->
           MediaCompareTile(
             item = item,
             checked = item.file.id in selectedIds,

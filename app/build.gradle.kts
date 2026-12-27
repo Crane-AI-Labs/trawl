@@ -217,6 +217,14 @@ android {
       // anyway. Kept narrow on purpose: an arm64 clash would mix ORT versions in one process and must fail the build.
       pickFirsts += "lib/x86/libonnxruntime.so"
     }
+    resources {
+      // PDFBox pulls in BouncyCastle solely for encrypted PDF parsing; its post-quantum (pqc) and X.509 certificate
+      // resource tables are unused offline and add ~3.96 MiB uncompressed to the APK.
+      excludes += listOf(
+        "org/bouncycastle/pqc/**",
+        "org/bouncycastle/x509/**",
+      )
+    }
   }
   // Translation hygiene (docs: the translation notes). Text in layouts and malformed format strings fail the build; a language
   // that is only partly translated is fine (the missing strings fall back to English on purpose), so MissingTranslation is
@@ -264,6 +272,12 @@ dependencies {
   "fullImplementation"(libs.litertlm)
   // sherpa-onnx (ONNX Runtime linked in): speech to words, VAD and sound labels. scripts/fetch-asr.sh puts it in app/libs.
   "fullImplementation"(fileTree("libs") { include("*.aar") })
+  // Clean CI fallback only (app/libs/onnxruntime-slim.aar is gitignored and built locally via scripts/ort-slim/build.sh).
+  // Local and release builds ALWAYS ship app/libs/onnxruntime-slim.aar and never set -PtrawlCiStockOrt=true.
+  val hasLocalOrtAar = file("libs").listFiles()?.any { it.name.startsWith("onnxruntime") && it.name.endsWith(".aar") } == true
+  if (!hasLocalOrtAar && providers.gradleProperty("trawlCiStockOrt").orNull == "true") {
+    "fullImplementation"("com.microsoft.onnxruntime:onnxruntime-android:1.31.0")
+  }
   // Google Play Asset Delivery client: linked into full Play AAB builds only (-PtrawlPlayAssetDelivery=true).
   // Downloads are performed over IPC by the Google Play Store app; Trawl itself keeps 0 INTERNET permission.
   if (playAssetDelivery) {

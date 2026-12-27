@@ -48,15 +48,15 @@ fun LicencesScreen(onBack: () -> Unit) {
       Modifier.weight(1f).navigationBarsPadding(),
       contentPadding = PaddingValues(start = sunSideInset(Sun.Gutter), end = sunSideInset(Sun.Gutter), top = Sun.S8, bottom = Sun.S32),
     ) {
-      item {
+      item(key = "intro", contentType = "intro") {
         Text(appString(R.string.licences_intro), style = SunType.Body, color = MaterialTheme.colorScheme.onSurfaceVariant)
       }
-      item { SunSectionHeading(appString(R.string.licences_section_required)) }
-      items(LicenceNotices.required) { NoticeRow(it) }
-      item { SunSectionHeading(appString(R.string.licences_section_components)) }
-      items(LicenceNotices.components) { NoticeRow(it) }
-      item { SunSectionHeading(appString(R.string.licences_section_texts)) }
-      items(LicenceNotices.texts) { FullText(it) }
+      item(key = "hdr-required", contentType = "heading") { SunSectionHeading(appString(R.string.licences_section_required)) }
+      items(LicenceNotices.required, key = { "req-${it.name}" }, contentType = { "notice" }) { NoticeRow(it) }
+      item(key = "hdr-components", contentType = "heading") { SunSectionHeading(appString(R.string.licences_section_components)) }
+      items(LicenceNotices.components, key = { "comp-${it.name}" }, contentType = { "notice" }) { NoticeRow(it) }
+      item(key = "hdr-texts", contentType = "heading") { SunSectionHeading(appString(R.string.licences_section_texts)) }
+      items(LicenceNotices.texts, key = { "txt-${it.asset}" }, contentType = { "full-text" }) { FullText(it) }
     }
   }
 }

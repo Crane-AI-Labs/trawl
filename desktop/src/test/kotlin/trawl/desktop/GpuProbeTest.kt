@@ -44,8 +44,9 @@ class GpuProbeTest {
     assertEquals("trawl.desktop.GpuProbe", cmd[cmd.indexOf("-cp") + 2])
     java.deleteRecursively()
     // No bin/java (the macOS runtime): the app's own launcher, told by a flag.
-    val mac = GpuProbe.childCommand(File("/m/model.litertlm"), "/nonexistent", "cp.jar", { "/Applications/Trawl.app/Contents/MacOS/Trawl" }, logs, Os.MAC)
-    assertEquals(listOf("/Applications/Trawl.app/Contents/MacOS/Trawl", "--gpu-probe", "/m/model.litertlm"), mac)
+    val model = File("/m/model.litertlm")
+    val mac = GpuProbe.childCommand(model, "/nonexistent", "cp.jar", { "/Applications/Trawl.app/Contents/MacOS/Trawl" }, logs, Os.MAC)
+    assertEquals(listOf("/Applications/Trawl.app/Contents/MacOS/Trawl", "--gpu-probe", model.absolutePath), mac)
   }
 
   private fun icd(vararg names: Pair<String, String>) = names.map { VulkanIcds.Icd(it.first, it.second) }
@@ -64,7 +65,7 @@ class GpuProbeTest {
     val files = mapOf(
       "/usr/share/vulkan/icd.d/lvp_icd.json" to """{ "file_format_version": "1.0.0", "ICD": { "library_path": "libvulkan_lvp.so", "api_version": "1.3" } }""",
     )
-    val read = { f: File -> files[f.path] }
+    val read = { f: File -> files[f.path.replace('\\', '/')] }
     val list = { d: File -> files.keys.filter { File(it).parent == d.path }.map(::File) }
     val found = VulkanIcds.installed(emptyMap(), "/home/u", read, list)
     assertEquals(listOf(VulkanIcds.Icd("lvp_icd.json", "libvulkan_lvp.so")), found)

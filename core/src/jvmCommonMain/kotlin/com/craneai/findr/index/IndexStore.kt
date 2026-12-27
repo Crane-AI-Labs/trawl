@@ -2543,12 +2543,12 @@ class IndexStore private constructor(
      * because `meta` is disjoint from these tables, stamping it never invalidates the fingerprint, while any
      * crash (dirty WAL / cleared CLEAN_CLOSE) or external shadow-table tamper immediately triggers full FTS check.
      */
-    internal fun cleanCloseFingerprint(db: Db): String? = runCatching {
+    internal fun cleanCloseFingerprint(db: Db, includeFold: Boolean = true): String? = runCatching {
       val segs = db.long("SELECT COUNT(*) FROM segments") ?: return null
       val docsize = db.long("SELECT COUNT(*) FROM fts_docsize") ?: return null
       val data = db.long("SELECT COUNT(*) FROM fts_data") ?: return null
       val content = db.long("SELECT COUNT(*) FROM fts_content") ?: return null
-      val foldData = db.long("SELECT COUNT(*) FROM fts_fold_data") ?: 0L
+      val foldData = if (includeFold) db.long("SELECT COUNT(*) FROM fts_fold_data") ?: 0L else 0L
       "$segs:$docsize:$data:$content:$foldData"
     }.getOrNull()
 
@@ -2590,9 +2590,11 @@ class IndexStore private constructor(
             val savedFp = if (!preWalHasFrames && markedClean) {
               runCatching { writer.text("SELECT value FROM meta WHERE key = ?", CLEAN_CLOSE_FP_KEY) }.getOrNull()
             } else null
-            val fpClean = savedFp != null && savedFp == cleanCloseFingerprint(writer)
-            val repaired = IndexRecovery.check(writer, log, checkFts = !fpClean)
-            skippedFtsCheck = fpClean
+            val fpClean = savedFp != null && savedFp == cleanCloseFingerprint(writer, includeFold = version >= 10L)
+            // Skip FTS5 integrity-check on schema < 10 because the v9 -> v10 migration drops and rebuilds `fts` from `fts_content`.
+            val checkFts = !fpClean && version >= 10L
+            val repaired = IndexRecovery.check(writer, log, checkFts = checkFts)
+            skippedFtsCheck = !checkFts
             if (repaired && markedClean) {
               setMetaIn(writer, Schema.Meta.CLEAN_CLOSE, "0")
             } else {
@@ -2612,11 +2614,19 @@ class IndexStore private constructor(
         // A fresh index was just created at the current version, so there is nothing to migrate (until now no migration
         // existed, which hid that the loop used to start at 0 and would have run step 1 -> 2 on a brand-new database).
         for (from in (if (version == 0L) Schema.VERSION else version) until Schema.VERSION) {
-          writer.transaction {
-            setMetaIn(writer, Schema.Meta.CLEAN_CLOSE, "0")
-            Schema.MIGRATIONS[(from - 1).toInt()].forEach { writer.exec(it) }
-            writer.run("UPDATE meta SET value = ? WHERE key = ?", (from + 1).toString(), Schema.Meta.SCHEMA)
-            writer.exec("PRAGMA user_version = ${from + 1}")
+          // On v9 -> v10, `DROP TABLE fts` immediately rewrites the same rows into the new `fts` table; disabling
+          // SQLite's page-zeroing strictly around this DDL avoids slow flash zero-fill without exposing deleted user data.
+          val fastDdl = from == 9L
+          if (fastDdl) writer.exec("PRAGMA secure_delete = OFF")
+          try {
+            writer.transaction {
+              setMetaIn(writer, Schema.Meta.CLEAN_CLOSE, "0")
+              Schema.MIGRATIONS[(from - 1).toInt()].forEach { writer.exec(it) }
+              writer.run("UPDATE meta SET value = ? WHERE key = ?", (from + 1).toString(), Schema.Meta.SCHEMA)
+              writer.exec("PRAGMA user_version = ${from + 1}")
+            }
+          } finally {
+            if (fastDdl) writer.exec("PRAGMA secure_delete = ON")
           }
           cleanOnOpen = false
           log("upgraded index schema $from -> ${from + 1}")

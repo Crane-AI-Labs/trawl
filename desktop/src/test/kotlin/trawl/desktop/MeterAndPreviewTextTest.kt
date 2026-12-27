@@ -144,7 +144,7 @@ class MeterAndPreviewTextTest {
 
   @Test fun quickPanelNamesTheRealFolder() {
     val folder = trawl.desktop.ui.quick.quickFolder("file:///data/Tax/2026/invoice.pdf", "Documents")
-    assertTrue(folder.endsWith("Tax/2026"), folder)
+    assertTrue(folder.replace('\\', '/').endsWith("Tax/2026"), folder)
     assertEquals("Documents", trawl.desktop.ui.quick.quickFolder("not a uri", "Documents"), "an unreadable location falls back to what the index knew")
   }
 }

@@ -6,10 +6,8 @@
 
 # LiteRT-LM: the Kotlin API wraps JNI; native code looks classes, fields and methods up by name.
 -keep class com.google.ai.edge.litertlm.** { *; }
--keepclasseswithmembernames class * { native <methods>; }
 
-# SQLite (bundled, with FTS5): JNI entry points and the driver classes the native library calls back into.
--keep class androidx.sqlite.driver.bundled.** { *; }
+# SQLite (bundled, with FTS5): consumer rules in androidx.sqlite:sqlite-bundled already keep JNI entry points.
 
 # ML Kit text recognition (on-device, bundled model). Its MlKitInitProvider builds a component graph by class identity
 # (ComponentRegistrar -> Component<T> -> required Dependency<T>); renaming those classes crashed the first release build at
@@ -28,8 +26,7 @@
 -dontwarn com.gemalto.jp2.**
 -dontwarn org.bouncycastle.**
 
-# WorkManager: workers are created by class name from its database. (Its AAR keeps ListenableWorker subclasses; these are a
-# second line for ours.)
+# WorkManager: workers are created by class name from its database (defense-in-depth alongside WorkManager's AAR rules; enforced by G22).
 -keep class com.craneai.findr.engine.IndexWorker { *; }
 -keep class com.craneai.findr.engine.ChangeWorker { *; }
 

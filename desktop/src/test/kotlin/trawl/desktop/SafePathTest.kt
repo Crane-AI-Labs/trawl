@@ -16,7 +16,7 @@ class SafePathTest {
     assertNull(SafePath.of(File(bad)))
     assertNull(SafePath.of(bad))
     assertNotNull(SafePath.of(File("/home/u/Pictures/../Pictures/x")))
-    assertEquals("/home/u/Pictures/x", SafePath.of("/home/u/Pictures/../Pictures/x")?.toString()?.replace('\\', '/')?.removePrefix("C:"))
+    assertEquals("/home/u/Pictures/x", SafePath.of("/home/u/Pictures/../Pictures/x")?.toString()?.replace('\\', '/')?.replace(Regex("^[A-Za-z]:"), ""))
   }
 
   @Test fun `a private folder that cannot be read is refused, and a bad root is ignored`() {

@@ -32,10 +32,10 @@ class OsUnlockTest {
   @Test fun `touch id check never asks for a prompt, auth passes the reason`() {
     val seen = ArrayList<List<String>>()
     MacTouchId(mac, runner("available:biometry", seen)).availability()
-    assertEquals(listOf("/x/touchid-apple", "check"), seen.single())
+    assertEquals(listOf(mac.absolutePath, "check"), seen.single())
     seen.clear()
     MacTouchId(mac, runner("ok", seen)).authenticate("Unlock Trawl")
-    assertEquals(listOf("/x/touchid-apple", "auth", "Unlock Trawl"), seen.single())
+    assertEquals(listOf(mac.absolutePath, "auth", "Unlock Trawl"), seen.single())
   }
 
   @Test fun `outcomes map one to one and anything odd is an error, never a yes`() {
@@ -51,7 +51,7 @@ class OsUnlockTest {
     val seen = ArrayList<List<String>>()
     assertEquals(OsAvailability.Available(OsPrompt.WINDOWS_HELLO), WindowsHello(ps1, runner("available", seen)).availability())
     assertEquals("powershell.exe", seen.single().first())
-    assertTrue("-File" in seen.single() && "/x/hello-windows.ps1" in seen.single() && seen.single().last() == "check")
+    assertTrue("-File" in seen.single() && ps1.absolutePath in seen.single() && seen.single().last() == "check")
     assertEquals(OsAvailability.Unavailable("DeviceNotPresent"), WindowsHello(ps1, runner("unavailable:DeviceNotPresent")).availability())
     assertEquals(OsOutcome.OK, WindowsHello(ps1, runner("ok")).authenticate("Unlock Trawl"))
   }

@@ -218,6 +218,7 @@ class IndexWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
     }
     try {
       Tuning.useThermal(engine.policy().reducedThreads)
+      drainFoldBackfill(engine)
       return run(engine)
     } finally {
       screenOffTicker.cancel()
@@ -225,6 +226,19 @@ class IndexWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
       Tuning.useThermal(false)
       engine.workerLock.unlock()
     }
+  }
+
+  /** Finishes any pending v9 -> v10 `fts_fold` backfill in small yielding batches so upgraded libraries reach 100% folding. */
+  private suspend fun drainFoldBackfill(engine: FindrEngine) {
+    val store = engine.storeOrNull() ?: return
+    var total = 0
+    while (!mustStop() && !engine.paused) {
+      val n = withContext(Dispatchers.IO) { runCatching { store.backfillFoldBatch(500) }.getOrDefault(0) }
+      if (n <= 0) break
+      total += n
+      delay(25)
+    }
+    if (total > 0) Log.i(TAG, "fts_fold backfill: drained $total segments")
   }
 
   /**

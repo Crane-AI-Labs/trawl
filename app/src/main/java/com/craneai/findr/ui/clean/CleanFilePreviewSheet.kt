@@ -1,5 +1,6 @@
 package com.craneai.findr.ui.clean
 
+import android.app.ActivityManager
 import android.content.Context
 import android.widget.Toast
 import android.graphics.Bitmap
@@ -57,6 +58,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -90,6 +92,7 @@ import com.craneai.findr.ui.theme.SunType
 import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
@@ -116,12 +119,13 @@ fun CleanFilePreviewSheet(
 
   if (!isSample && StructuredPreview.kindOf(file.name) != null) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     StructuredPreviewSheet(
       file = file,
       hidden = hidden,
       onOpenExternal = { onDismiss(); onOpenExternal(file) },
       onShare = { onDismiss(); onShare(file) },
-      onCopy = { FileActions.copy(context, file); onDismiss() },
+      onCopy = { scope.launch { FileActions.copyAsync(context, file); onDismiss() } },
       onReveal = { blur.reveal(file) },
       onDismiss = onDismiss,
       onOpenContainingFolder = {
@@ -427,11 +431,23 @@ fun CleanFilePreviewSheet(
 }
 
 private const val MAX_PREVIEW_DIM = 1440
+private const val LOW_RAM_PREVIEW_DIM = 960
+private const val LOW_RAM_THRESHOLD_BYTES = 3L * 1024L * 1024L * 1024L
+
+internal fun previewMaxDim(context: Context): Int {
+  if (com.craneai.findr.BuildConfig.EDITION_GO) return LOW_RAM_PREVIEW_DIM
+  val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager ?: return MAX_PREVIEW_DIM
+  if (am.isLowRamDevice) return LOW_RAM_PREVIEW_DIM
+  val info = ActivityManager.MemoryInfo()
+  am.getMemoryInfo(info)
+  return if (info.totalMem in 1L..LOW_RAM_THRESHOLD_BYTES) LOW_RAM_PREVIEW_DIM else MAX_PREVIEW_DIM
+}
 
 private fun decodePreviewBitmap(context: Context, file: IndexedFile): Bitmap? {
+  val maxDim = previewMaxDim(context)
   return when (file.kind) {
-    FileKind.IMAGE, FileKind.SCREENSHOT -> decodeImageBitmap(context, file, maxDim = MAX_PREVIEW_DIM)
-    FileKind.PDF -> decodePdfFirstPage(context, file)
+    FileKind.IMAGE, FileKind.SCREENSHOT -> decodeImageBitmap(context, file, maxDim = maxDim)
+    FileKind.PDF -> decodePdfFirstPage(context, file, maxDim = maxDim)
     else -> null
   }
 }
@@ -510,15 +526,15 @@ internal fun applyExifOrientation(bitmap: Bitmap, orientation: Int): Bitmap {
   }
 }
 
-private fun decodePdfFirstPage(context: Context, file: IndexedFile): Bitmap? {
+private fun decodePdfFirstPage(context: Context, file: IndexedFile, maxDim: Int = MAX_PREVIEW_DIM): Bitmap? {
   val pfd: ParcelFileDescriptor = openPfd(context, file) ?: return null
   return pfd.use { fd ->
     PdfRenderer(fd).use { renderer ->
       if (renderer.pageCount <= 0) return@use null
       renderer.openPage(0).use { page ->
-        val scale = (MAX_PREVIEW_DIM.toFloat() / maxOf(page.width, page.height).coerceAtLeast(1)).coerceIn(0.5f, 2.0f)
-        val w = (page.width * scale).toInt().coerceIn(240, MAX_PREVIEW_DIM)
-        val h = (page.height * scale).toInt().coerceIn(240, MAX_PREVIEW_DIM)
+        val scale = (maxDim.toFloat() / maxOf(page.width, page.height).coerceAtLeast(1)).coerceIn(0.5f, 2.0f)
+        val w = (page.width * scale).toInt().coerceIn(240, maxDim)
+        val h = (page.height * scale).toInt().coerceIn(240, maxDim)
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         Canvas(bmp).drawColor(AndroidColor.WHITE)
         page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)

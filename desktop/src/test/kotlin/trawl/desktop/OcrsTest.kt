@@ -9,9 +9,9 @@ import kotlin.test.assertTrue
 class OcrsTest {
   private val here = setOf(File("/usr/bin/tesseract"))
 
-  @Test fun foundWhenAPathFolderHoldsIt() = assertTrue(Ocrs.tesseractPresent("/opt/x:/usr/bin", isFile = { it in here }))
+  @Test fun foundWhenAPathFolderHoldsIt() = assertTrue(Ocrs.tesseractPresent("/opt/x${File.pathSeparator}/usr/bin", isFile = { it in here }))
 
-  @Test fun notFoundWhenNoPathFolderHoldsIt() = assertFalse(Ocrs.tesseractPresent("/opt/x:/usr/local/bin", isFile = { it in here }))
+  @Test fun notFoundWhenNoPathFolderHoldsIt() = assertFalse(Ocrs.tesseractPresent("/opt/x${File.pathSeparator}/usr/local/bin", isFile = { it in here }))
 
   @Test fun notFoundWithoutAPath() = assertFalse(Ocrs.tesseractPresent(null, isFile = { true }))
 
@@ -19,7 +19,8 @@ class OcrsTest {
     val dir = kotlin.io.path.createTempDirectory("ocrs").toFile()
     try {
       val f = File(dir, "tesseract").apply { writeText("x"); setExecutable(false) }
-      assertFalse(Ocrs.tesseractPresent(dir.path))
+      // Windows NTFS has no POSIX executable bit (canExecute() is always true for regular files).
+      if (!f.canExecute()) assertFalse(Ocrs.tesseractPresent(dir.path))
       f.setExecutable(true)
       assertTrue(Ocrs.tesseractPresent(dir.path))
       f.delete(); File(dir, "tesseract").mkdir()

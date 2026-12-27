@@ -343,7 +343,7 @@ internal fun OrganizeTabContent(
             verticalArrangement = Arrangement.spacedBy(Sun.S12),
             modifier = Modifier.fillMaxSize().sunContentWidth().testTag("organize-plan-list"),
           ) {
-            item(key = "plan-summary") {
+            item(key = "plan-summary", contentType = "summary") {
               Text(
                 text = stringResource(
                   R.string.organize_plan_summary,
@@ -354,7 +354,7 @@ internal fun OrganizeTabContent(
                 color = t.ink2,
               )
             }
-            items(activePlan.folders, key = { it.id }) { folder ->
+            items(activePlan.folders, key = { it.id }, contentType = { "folder-card" }) { folder ->
               ProposedFolderCard(
                 folder = folder,
                 excludedIds = state.excludedFileIds,
@@ -362,7 +362,7 @@ internal fun OrganizeTabContent(
                 onPreviewFile = onPreviewFile,
               )
             }
-            item(key = "bottom-pad") { Spacer(Modifier.height(12.dp)) }
+            item(key = "bottom-pad", contentType = "spacer") { Spacer(Modifier.height(12.dp)) }
           }
         }
       }
@@ -434,7 +434,7 @@ internal fun OrganizeTabContent(
           verticalArrangement = Arrangement.spacedBy(6.dp),
           modifier = Modifier.fillMaxWidth().heightIn(max = 380.dp),
         ) {
-          items(state.folders, key = { it.first }) { (rel, count) ->
+          items(state.folders, key = { it.first }, contentType = { "folder-row" }) { (rel, count) ->
             val isSelected = rel == state.selectedRelFolder
             val label = rel.trimEnd('/').substringAfterLast('/').ifEmpty { rel.trimEnd('/') }
             val shape = RoundedCornerShape(12.dp)

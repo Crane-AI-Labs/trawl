@@ -650,7 +650,11 @@ private fun Body(
       contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
       verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-      itemsIndexed(items, key = { _, item -> item.key }) { index, item ->
+      itemsIndexed(
+        items,
+        key = { _, item -> item.key },
+        contentType = { _, item -> when (item) { is QuickDisplayItem.App -> "quick-app"; is QuickDisplayItem.File -> "quick-file" } },
+      ) { index, item ->
         when (item) {
           is QuickDisplayItem.App -> QuickAppRow(
             app = item.app,
@@ -667,7 +671,7 @@ private fun Body(
         }
       }
       if (offerTile) {
-        item(key = "tile-offer") {
+        item(key = "tile-offer", contentType = "tile-offer") {
           TileOfferCard(onAddTile, onDeclineTile)
         }
       }

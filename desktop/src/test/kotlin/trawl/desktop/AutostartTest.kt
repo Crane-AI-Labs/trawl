@@ -53,7 +53,8 @@ class AutostartTest {
       assertTrue(Autostart.apply(true, l, os, home, emptyMap()))
       assertTrue(Autostart.isOn(os, home, emptyMap()))
       val entry = assertNotNull(Autostart.entryFile(os, home, emptyMap()))
-      assertTrue(l.absolutePath in entry.readText(), "$os: the entry names the launcher")
+      val expectedPath = if (os == Os.LINUX) l.absolutePath.replace("\\", "\\\\") else l.absolutePath
+      assertTrue(expectedPath in entry.readText(), "$os: the entry names the launcher")
       assertTrue(entry.parentFile.listFiles().none { it.name.endsWith(".part") }, "written atomically, no temp file left")
       assertTrue(Autostart.apply(false, l, os, home, emptyMap()))
       assertFalse(Autostart.isOn(os, home, emptyMap()))

@@ -418,8 +418,9 @@ class VectorIndex(
     // Single write-lock bulk rebuild: avoids per-row lock acquisition, header count writes, and settle rescheduling.
     // The mapped file is created lazily on the first matching row so an empty/freshly-wiped database leaves no empty vectors.bin behind.
     lock.write {
-      file?.close()
+      val old = file
       file = null
+      old?.close()
       count = 0
       maxSegmentId = Long.MIN_VALUE
       headOfFile.clear()
@@ -647,12 +648,12 @@ class VectorIndex(
           }
         }
       }
+      file = null
       f?.close()
       heapFallback = true
       q8Vecs = allVecs; q8Scales = allScales
       stageQ8Vecs = allStageVecs; stageQ8Scales = allStageScales
       halves = ShortArray(0); stageHalves = ShortArray(0)
-      file = null
       publishStats()
       backing?.let { runCatching { VectorFile.shred(it); it.delete() } }
       return
@@ -677,11 +678,11 @@ class VectorIndex(
         System.arraycopy(stage, 0, newStageHalves, r * stageDim, stageDim)
       }
     }
+    file = null
     f?.close()
     heapFallback = true
     halves = all
     stageHalves = newStageHalves
-    file = null
     publishStats()
     backing?.let { runCatching { VectorFile.shred(it); it.delete() } }
   }
@@ -747,8 +748,8 @@ class VectorIndex(
    */
   fun shred(): Long = lock.write {
     val f = file
-    f?.close()
     file = null
+    f?.close()
     count = 0
     maxSegmentId = Long.MIN_VALUE
     headOfFile.clear()
@@ -770,8 +771,9 @@ class VectorIndex(
    * database rather than reopening whatever went wrong. Does not overwrite the file with zeros (nothing is being forgotten).
    */
   fun discardFile() = lock.write {
-    file?.close()
+    val old = file
     file = null
+    old?.close()
     count = 0
     maxSegmentId = Long.MIN_VALUE
     headOfFile.clear()
@@ -801,8 +803,9 @@ class VectorIndex(
     }
     lock.write {
       pool?.shutdown()
-      file?.close()
+      val old = file
       file = null
+      old?.close()
       invalidateSampleCache()
       publishStats()
     }

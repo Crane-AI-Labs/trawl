@@ -8,6 +8,7 @@ import java.nio.file.Files
 import java.nio.file.NoSuchFileException
 import java.nio.file.attribute.PosixFilePermissions
 import java.util.concurrent.CopyOnWriteArrayList
+import org.junit.jupiter.api.Assumptions.assumeTrue
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -21,6 +22,7 @@ import kotlin.test.assertTrue
 class WalkCutShortTest {
   private fun tmp() = Files.createTempDirectory("trawl-walk").toFile().canonicalFile
   private fun file(root: File, rel: String, text: String = "x") = File(root, rel).apply { parentFile.mkdirs(); writeText(text) }
+  private val isPosix = runCatching { Files.getPosixFilePermissions(java.nio.file.Paths.get(".")) }.isSuccess
   private fun lock(d: File) = Files.setPosixFilePermissions(d.toPath(), PosixFilePermissions.fromString("---------"))
   private fun unlock(d: File) = Files.setPosixFilePermissions(d.toPath(), PosixFilePermissions.fromString("rwxr-xr-x"))
   /** Running as root, nothing is locked: such a run proves nothing about locked folders, so it says so and stops. */
@@ -37,7 +39,8 @@ class WalkCutShortTest {
     }
     assertTrue(res.complete, "a file that is gone is just gone; it says nothing about the folder")
     assertTrue(res.unreadable.isEmpty())
-    assertTrue(res.vanished > 0, "it is counted, for the log")
+    // On POSIX readdir()+lstat() surfaces NoSuchFileException for the deleted siblings; Windows FindNextFile skips them inline.
+    if (isPosix) assertTrue(res.vanished > 0, "it is counted, for the log")
     r.deleteRecursively()
   }
 
@@ -57,6 +60,7 @@ class WalkCutShortTest {
   // ---- cause 2: a folder the system will not open --------------------------------------------------------------------
 
   @Test fun aSubfolderThatCannotBeReadIsNamedAndTheRestIsStillRead() {
+    assumeTrue(isPosix, "POSIX permissions required for chmod 000 unreadable directory test")
     val r = tmp()
     file(r, "a/one.txt"); file(r, "locked/two.txt"); file(r, "b/three.txt")
     val locked = File(r, "locked")

@@ -670,7 +670,7 @@ private fun DynamicLensPill(
     contentColor = t.ink,
     tonalElevation = 0.dp,
     shadowElevation = 0.dp,
-    border = BorderStroke(Sun.Border, t.marker),
+    border = BorderStroke(Sun.Border, t.line),
   ) {
     Row(
       Modifier.padding(start = 6.dp, end = 6.dp, top = 2.dp, bottom = 2.dp),
@@ -678,6 +678,7 @@ private fun DynamicLensPill(
     ) {
       Row(
         Modifier
+          .weight(1f, fill = false)
           .minimumInteractiveComponentSize()
           .heightIn(min = 44.dp)
           .clip(CircleShape)
@@ -721,7 +722,7 @@ private fun DynamicLensPill(
           overflow = TextOverflow.Ellipsis,
           modifier = Modifier.widthIn(max = 112.dp),
         )
-        Icon(Icons.Rounded.KeyboardArrowUp, contentDescription = null, tint = t.ink2, modifier = Modifier.size(16.dp))
+        Icon(Icons.Rounded.KeyboardArrowUp, contentDescription = null, tint = t.ink2, modifier = Modifier.size(20.dp))
       }
     }
   }
@@ -866,13 +867,18 @@ private fun ExpandedBottomSearchBar(
         Box(
           Modifier
             .minimumInteractiveComponentSize()
-            .size(34.dp)
-            .clip(CircleShape)
             .clickable(role = Role.Button, onClick = { textState.clearText() })
             .semantics { contentDescription = clearLabel },
           contentAlignment = Alignment.Center,
         ) {
-          Icon(Icons.Rounded.Close, contentDescription = null, tint = t.ink2, modifier = Modifier.size(18.dp))
+          Box(
+            Modifier
+              .size(40.dp)
+              .clip(CircleShape),
+            contentAlignment = Alignment.Center,
+          ) {
+            Icon(Icons.Rounded.Close, contentDescription = null, tint = t.ink2, modifier = Modifier.size(20.dp))
+          }
         }
       }
       // Compact Sun-Gold active-filter badge ONLY when focused with a narrowed kind filter (keeps active filter 1-tap visible).
@@ -882,20 +888,25 @@ private fun ExpandedBottomSearchBar(
         exit = if (reduce) fadeOut(snap()) else fadeOut(fastEaseOut(false, 100)) + shrinkHorizontally(fastEaseOut(false, FOCUS_ABSORB_MS)),
       ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-          Spacer(Modifier.width(4.dp))
+          Spacer(Modifier.width(6.dp))
           Box(
             Modifier
               .minimumInteractiveComponentSize()
-              .size(28.dp)
-              .clip(CircleShape)
-              .background(t.marker)
-              .border(1.5.dp, t.onMarker, CircleShape)
               .clickable(role = Role.Button, onClick = onToggleBento)
               .semantics { contentDescription = triggerDesc }
               .testTag("focused-filter-badge"),
             contentAlignment = Alignment.Center,
           ) {
-            Icon(filter.icon(), contentDescription = null, tint = t.onMarker, modifier = Modifier.size(15.dp))
+            Box(
+              Modifier
+                .size(40.dp)
+                .clip(CircleShape)
+                .background(t.marker)
+                .border(1.5.dp, t.onMarker, CircleShape),
+              contentAlignment = Alignment.Center,
+            ) {
+              Icon(filter.icon(), contentDescription = null, tint = t.onMarker, modifier = Modifier.size(20.dp))
+            }
           }
         }
       }
