@@ -76,24 +76,18 @@ class HotkeyX11(
       val d = x.XOpenDisplay(null)
       if (d == null) { answer.complete(HotkeyResult.Unsupported(false, "no X server to connect to")); return@Thread }
       try {
+        previous = x.XSetErrorHandler(handler)
         val root = x.XDefaultRootWindow(d)
-        val keycode = x.XKeysymToKeycode(d, HotkeyCodes.xKeysym(h.key))
+        val keycode = x.XKeysymToKeycode(d, HotkeyCodes.xKeysym(h.key)).takeIf { it != 0 }
+          ?: evdevAnsiKeycode(h.key)
+          ?: 0
         if (keycode == 0) { answer.complete(HotkeyResult.Failed("this keyboard has no ${h.key} key")); return@Thread }
         val base = HotkeyCodes.xMods(h)
-        // Install process-global XSetErrorHandler ONLY across XGrabKey + XSync under a shared lock with PanelRaiseNative,
-        // restoring previous immediately so AWT's handler and PanelRaiseNative never race a freed callback trampoline.
-        val failed = synchronized(PanelRaiseNative.x11ErrorHandlerLock) {
-          previous = x.XSetErrorHandler(handler)
-          try {
-            // No XSelectInput: a grab delivers its KeyPress to the grabbing client on its own. Selecting KeyPress on the root window would
-            // also deliver EVERY key typed while no window has the focus (found with Xvfb), and the panel would open on any key.
-            for (lock in HotkeyCodes.xLockVariants()) x.XGrabKey(d, keycode, base or lock, root, 0, GRAB_MODE_ASYNC, GRAB_MODE_ASYNC)
-            x.XSync(d, 0)   // the server's BadAccess, if any, reaches the handler before this returns
-            failure
-          } finally {
-            x.XSetErrorHandler(previous)
-          }
-        }
+        // No XSelectInput: a grab delivers its KeyPress to the grabbing client on its own. Selecting KeyPress on the root window would
+        // also deliver EVERY key typed while no window has the focus (found with Xvfb), and the panel would open on any key.
+        for (lock in HotkeyCodes.xLockVariants()) x.XGrabKey(d, keycode, base or lock, root, 0, GRAB_MODE_ASYNC, GRAB_MODE_ASYNC)
+        x.XSync(d, 0)   // the server's BadAccess, if any, reaches the handler before this returns
+        val failed = failure
         if (failed != null) {
           for (lock in HotkeyCodes.xLockVariants()) x.XUngrabKey(d, keycode, base or lock, root)
           x.XSync(d, 0)
@@ -109,9 +103,9 @@ class HotkeyX11(
           c.poll(fd, 1, POLL_MS)
           while (x.XPending(d) > 0) {
             x.XNextEvent(d, event)
-            // Mask strictly to Shift/Ctrl/Mod1/Mod4 (0x4D) so Caps/NumLock, XKB 2nd-layout group bits (0x6000), and mouse button bits (0x1F00) are ignored.
+            // Belt and braces: only our chord (XKeyEvent: state at byte 80, keycode at 84), ignoring Caps/Num Lock and XKB layout group bits (0x6000).
             if (event.getInt(0) == KEY_PRESS && event.getInt(KEYCODE_OFFSET) == keycode &&
-              (event.getInt(STATE_OFFSET) and RELEVANT_MODS) == base) {
+              matchesModifiers(event.getInt(STATE_OFFSET), base)) {
               val now = System.nanoTime() / 1_000_000
               if (now - lastMs > DEBOUNCE_MS) { lastMs = now; runCatching(onPressed) }
             }
@@ -120,6 +114,7 @@ class HotkeyX11(
         for (lock in HotkeyCodes.xLockVariants()) x.XUngrabKey(d, keycode, base or lock, root)
         x.XSync(d, 0)
       } finally {
+        x.XSetErrorHandler(previous)
         x.XCloseDisplay(d)
         if (!answer.isDone) answer.complete(HotkeyResult.Failed("the key grab stopped early"))
       }
@@ -139,12 +134,14 @@ class HotkeyX11(
     thread = null
   }
 
-  private companion object {
+  internal companion object {
     const val KEY_PRESS = 2
     const val STATE_OFFSET = 80L
     const val KEYCODE_OFFSET = 84L
-    /** ShiftMask (0x1), ControlMask (0x4), Mod1Mask (0x8), Mod4Mask (0x40): ignores Caps/NumLock, XKB layout groups, and mouse buttons. */
-    const val RELEVANT_MODS = 0x01 or 0x04 or 0x08 or 0x40
+    /** LockMask (Caps Lock = 0x2), Mod2Mask (Num Lock = 0x10), and XKB Group bits 13..14 (0x6000, non-Latin layouts like Russian ЙЦУКЕН). */
+    const val LOCKS = 0x2 or 0x10
+    const val XKB_GROUP_MASK = 0x6000
+    const val IGNORED_STATE_BITS = LOCKS or XKB_GROUP_MASK
     const val GRAB_MODE_ASYNC = 1
     const val BAD_ACCESS = 10
     /** XErrorEvent: type int, display ptr, resourceid ulong, serial ulong, error_code uchar. */
@@ -153,5 +150,20 @@ class HotkeyX11(
     const val POLLIN: Short = 1
     const val POLL_MS = 250
     const val DEBOUNCE_MS = 250
+
+    /** True when the XKeyEvent modifier [state] matches [base] after masking Caps Lock, Num Lock, and XKB Group bits (0x6000). */
+    internal fun matchesModifiers(state: Int, base: Int): Boolean = (state and IGNORED_STATE_BITS.inv()) == base
+
+    /** Standard Linux evdev + 8 X11 physical ANSI keycode fallback for single-layout non-Latin keyboards where XKeysymToKeycode returns 0. */
+    private val EVDEV_ANSI_KEYCODES: Map<String, Int> = mapOf(
+      "SPACE" to 65,
+      "1" to 10, "2" to 11, "3" to 12, "4" to 13, "5" to 14, "6" to 15, "7" to 16, "8" to 17, "9" to 18, "0" to 19,
+      "Q" to 24, "W" to 25, "E" to 26, "R" to 27, "T" to 28, "Y" to 29, "U" to 30, "I" to 31, "O" to 32, "P" to 33,
+      "A" to 38, "S" to 39, "D" to 40, "F" to 41, "G" to 42, "H" to 43, "J" to 44, "K" to 45, "L" to 46,
+      "Z" to 52, "X" to 53, "C" to 54, "V" to 55, "B" to 56, "N" to 57, "M" to 58,
+      "F1" to 67, "F2" to 68, "F3" to 69, "F4" to 70, "F5" to 71, "F6" to 72, "F7" to 73, "F8" to 74, "F9" to 75, "F10" to 76, "F11" to 95, "F12" to 96,
+    )
+
+    internal fun evdevAnsiKeycode(key: String): Int? = EVDEV_ANSI_KEYCODES[key.uppercase()]
   }
 }

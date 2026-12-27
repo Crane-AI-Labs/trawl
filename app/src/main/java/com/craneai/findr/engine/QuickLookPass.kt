@@ -63,8 +63,9 @@ class QuickLookPass(
           if (stopped() || !engine.quickLookShouldRun()) break
           coroutineContext.ensureActive()
           val t0 = System.nanoTime()
-          val ok = one(p)
-          if (ok == null) return@withContext   // the model itself won't run: stop, don't mark every file unreadable
+          val entry = encodeOne(p) ?: return@withContext   // the model itself won't run: stop, don't mark every file unreadable
+          pending += entry
+          if (pending.size >= FLUSH_BATCH) flushPending()
           val workMs = (System.nanoTime() - t0) / 1_000_000
           Log.i(TAG, "quick ${redact(p.file.name)}: ${p.file.kind} ok in $workMs ms")   // log-safe: the file name is redacted, the kind is an enum
           decodeMs += workMs - engine.clip.lastPrepMs - engine.clip.lastModelMs
@@ -90,19 +91,32 @@ class QuickLookPass(
           // Heat pacing (a study knob, off in every shipped build): once the phone is warm, a further rest in proportion to the work.
           if (Tuning.current.paces) HeatPace.restMs(workMs, engine.heatPaced(), Tuning.current.paceQuickDuty).let { if (it > 0) delay(it) }
         }
+        flushPending()
         val now = System.nanoTime()
         Log.i(TAG, "quick look: $inBatch files in ${ms(now - batchStart)} ms (per file: decode ${decodeMs / maxOf(inBatch, 1)}, " +
           "prep ${prepMs / maxOf(inBatch, 1)}, model ${modelMs / maxOf(inBatch, 1)} ms); $done this run")
         batchStart = now; prepMs = 0; modelMs = 0; decodeMs = 0; inBatch = 0
       }
     } finally {
+      runCatching { flushPending() }
       if (!engine.keepModelsResident()) engine.clip.releaseImage()   // a roomy phone keeps the picture model for the next run
       if (done > 0) Log.i(TAG, "quick look done: $done files in ${ms(System.nanoTime() - started) / 1000} s")
     }
   }
 
-  /** True: saved (a vector, or a mark that the file can't be read). Null: the model failed to run, so the pass stops. */
-  private fun one(p: PendingFile): Boolean? {
+  private val pending = ArrayList<com.craneai.findr.index.IndexStore.QuickEntry>(FLUSH_BATCH)
+
+  private fun flushPending() {
+    if (pending.isEmpty()) return
+    val ids = engine.store.saveQuickBatch(pending)
+    for (i in pending.indices) {
+      if (ids[i] >= 0 && pending[i].vector != null) engine.onQuickIndexed(pending[i].fileId)
+    }
+    pending.clear()
+  }
+
+  /** Decodes and embeds one file into a pending quick-look entry. Null: the model failed to run, so the pass stops. */
+  private fun encodeOne(p: PendingFile): com.craneai.findr.index.IndexStore.QuickEntry? {
     val file = p.file
     val uri = Uri.parse(file.uri)
     val video = file.kind == FileKind.VIDEO
@@ -125,15 +139,19 @@ class QuickLookPass(
     } finally {
       bitmap.recycle()
     }
-    val id = engine.store.saveQuick(file.id, if (video) SegmentKind.FRAME else SegmentKind.IMAGE, vector, locStart = if (video) seekMs else null)
-    if (id >= 0 && vector != null) engine.onQuickIndexed(file.id)
-    return true
+    return com.craneai.findr.index.IndexStore.QuickEntry(
+      file.id,
+      if (video) SegmentKind.FRAME else SegmentKind.IMAGE,
+      vector,
+      locStart = if (video) seekMs else null,
+    )
   }
 
   private fun ms(nanos: Long) = nanos / 1_000_000
 
   companion object {
     private const val BATCH = 16
+    private const val FLUSH_BATCH = 8
 
     /**
      * The share of the time the pass works while EmbeddingGemma is embedding. Measured on the A06 (`d2-bench.sh cost`, A/B/A

@@ -20,11 +20,13 @@ object Strings {
 
   @Volatile private var local: Properties? = null
   @Volatile private var localeTag = "en"
+  @Volatile private var activeLocale: Locale = Locale.ENGLISH
 
   /** Switches the language the keys are looked up in first; an unknown language leaves English. */
   fun use(locale: Locale) {
-    localeTag = locale.language
-    local = if (locale.language == "en") null else load("${BASE}_${locale.language}.properties")
+    localeTag = locale.language.ifBlank { "en" }
+    activeLocale = if (localeTag == "en") Locale.ENGLISH else locale
+    local = if (localeTag == "en") null else load("${BASE}_${localeTag}.properties")
   }
 
   val language: String get() = localeTag
@@ -32,7 +34,8 @@ object Strings {
   /** The text for [key] with [args] filled in. A key nobody wrote shows as itself, in brackets, so it is seen and not silent. */
   fun get(key: String, vararg args: Any?): String {
     val raw = local?.getProperty(key) ?: english.getProperty(key) ?: return "[$key]"
-    return if (args.isEmpty()) raw.replace("%%", "%") else String.format(Locale.ROOT, raw, *args)
+    val fmtLocale = if (local?.getProperty(key) != null) activeLocale else Locale.ROOT
+    return if (args.isEmpty()) raw else String.format(fmtLocale, raw, *args)
   }
 
   /**
@@ -44,9 +47,11 @@ object Strings {
   fun plural(key: String, count: Long, vararg args: Any?): String {
     fun pick(p: Properties?, lang: String): String? =
       p?.getProperty("${key}_${Plurals.category(lang, count)}") ?: p?.getProperty("${key}_other")
-    val raw = pick(local, localeTag) ?: pick(english, "en") ?: return "[$key]"
-    val shown = if (args.isEmpty()) arrayOf<Any?>(java.text.NumberFormat.getIntegerInstance().format(count)) else arrayOf(*args)
-    return String.format(Locale.ROOT, raw, *shown)
+    val fromLocal = pick(local, localeTag)
+    val raw = fromLocal ?: pick(english, "en") ?: return "[$key]"
+    val fmtLocale = if (fromLocal != null) activeLocale else Locale.ROOT
+    val shown = if (args.isEmpty()) arrayOf<Any?>(java.text.NumberFormat.getIntegerInstance(fmtLocale).format(count)) else arrayOf(*args)
+    return String.format(fmtLocale, raw, *shown)
   }
 
   fun has(key: String): Boolean = english.getProperty(key) != null

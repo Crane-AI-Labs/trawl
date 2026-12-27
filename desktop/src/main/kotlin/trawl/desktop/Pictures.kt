@@ -134,190 +134,38 @@ object Exif {
   }
 }
 
-/**
- * LIFO cancellable decode scheduler for photo thumbnails.
- *
- * When a user scrolls rapidly through thousands of photos, Compose cancels `LaunchedEffect` for scrolled-past tiles.
- * Pending jobs are immediately evicted from the deque in O(1) without touching disk, running jobs (such as macOS
- * `sips` HEIC decodes) are interrupted cleanly, and the newest visible tiles at the current viewport pop first (LIFO).
- */
-internal object ThumbDecodeQueue {
-  private const val WORKERS = 4
-
-  private class Task(
-    val cont: kotlinx.coroutines.CancellableContinuation<ImageBitmap?>,
-    val work: () -> ImageBitmap?,
-  ) {
-    @Volatile var cancelled = false
-    @Volatile var runningThread: Thread? = null
-  }
-
-  private val lock = java.util.concurrent.locks.ReentrantLock()
-  private val notEmpty = lock.newCondition()
-  private val deque = ArrayDeque<Task>()
-
-  init {
-    for (i in 1..WORKERS) {
-      Thread({ workerLoop() }, "trawl-thumb-$i").apply {
-        isDaemon = true
-        priority = (Thread.NORM_PRIORITY - 1).coerceAtLeast(Thread.MIN_PRIORITY)
-        start()
-      }
-    }
-  }
-
-  private fun workerLoop() {
-    while (true) {
-      val task = lock.lock().let {
-        try {
-          while (deque.isEmpty()) notEmpty.await()
-          // LIFO: decode the most recently composed (currently visible) tiles first!
-          deque.removeLast()
-        } catch (_: InterruptedException) {
-          Thread.interrupted()
-          null
-        } finally {
-          lock.unlock()
-        }
-      } ?: continue
-
-      if (task.cancelled || !task.cont.isActive) continue
-      task.runningThread = Thread.currentThread()
-      var result: ImageBitmap? = null
-      try {
-        if (!task.cancelled && task.cont.isActive) {
-          result = runCatching { task.work() }.getOrNull()
-        }
-      } finally {
-        task.runningThread = null
-        // Clear any cancellation interrupt so the worker thread stays healthy for the next tile.
-        Thread.interrupted()
-      }
-      if (!task.cancelled && task.cont.isActive) {
-        task.cont.resumeWith(Result.success(result))
-      }
-    }
-  }
-
-  suspend fun submit(work: () -> ImageBitmap?): ImageBitmap? =
-    kotlinx.coroutines.suspendCancellableCoroutine { cont ->
-      val task = Task(cont, work)
-      lock.lock()
-      try {
-        deque.addLast(task)
-        notEmpty.signal()
-      } finally {
-        lock.unlock()
-      }
-      cont.invokeOnCancellation {
-        task.cancelled = true
-        lock.lock()
-        try {
-          deque.remove(task)
-        } finally {
-          lock.unlock()
-        }
-        // Interrupt an in-flight decode (e.g., sips subprocess on macOS) if this tile already scrolled out of view.
-        task.runningThread?.interrupt()
-      }
-    }
-}
-
-/** Small previews of pictures for the result grid: decoded at a fraction of full size (ImageIO subsampling), turned upright, kept in a small byte-bounded cache. */
+/** Small previews of pictures for the result grid: decoded at a fraction of full size (ImageIO subsampling), turned upright, kept in a small cache. */
 object Thumbnails {
-  private const val KEEP = 240
-  private const val MAX_CACHE_BYTES = 64L * 1024L * 1024L
-  private const val MAX_DECODE_PIXELS = 4_000_000L
-  private const val FAILED_TTL_MS = 30_000L
-  private const val MAX_FAILED_ENTRIES = 512
-  private val EXIF_EXTENSIONS = setOf("jpg", "jpeg", "jpe", "tif", "tiff")
-  private var cachedBytes = 0L
+  private const val KEEP = 300
   private val cache = object : LinkedHashMap<String, ImageBitmap>(KEEP, 0.75f, true) {
-    override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, ImageBitmap>): Boolean {
-      val evict = size > KEEP || cachedBytes > MAX_CACHE_BYTES
-      if (evict) cachedBytes = (cachedBytes - bitmapBytes(eldest.value)).coerceAtLeast(0L)
-      return evict
-    }
+    override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, ImageBitmap>) = size > KEEP
   }
-  private val failedAt = object : LinkedHashMap<String, Long>(64, 0.75f, true) {
-    override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Long>): Boolean = size > MAX_FAILED_ENTRIES
-  }
-
-  private fun bitmapBytes(bmp: ImageBitmap): Long = bmp.width.toLong() * bmp.height.toLong() * 4L
 
   @Synchronized fun cached(key: String): ImageBitmap? = cache[key]
 
-  @Synchronized private fun recentlyFailed(key: String): Boolean {
-    val at = failedAt[key] ?: return false
-    if (System.currentTimeMillis() - at < FAILED_TTL_MS) return true
-    failedAt.remove(key)
-    return false
-  }
-
-  /** The thumbnail if it is already decoded (no decoding, no waiting), so a tile that scrolls back into view draws at once instead of flashing empty. Pass [modifiedMillis] from [com.craneai.findr.core.IndexedFile] when known to avoid a filesystem stat on the UI thread. */
-  fun peek(file: File, side: Int = 360, modifiedMillis: Long? = null): ImageBitmap? =
-    cached("${file.absolutePath}|${modifiedMillis ?: file.lastModified()}|$side")
-
-  /** Cancellable LIFO thumbnail load for Compose UI grids: scrolled-past requests are dropped before decoding. */
-  suspend fun loadSuspend(file: File, side: Int = 360, modifiedMillis: Long? = null): ImageBitmap? {
-    val key = "${file.absolutePath}|${modifiedMillis ?: file.lastModified()}|$side"
-    cached(key)?.let { return it }
-    if (recentlyFailed(key)) return null
-    return ThumbDecodeQueue.submit { load(file, side, modifiedMillis) }
-  }
+  /** The thumbnail if it is already decoded (no decoding, no waiting), so a tile that scrolls back into view draws at once instead of flashing empty. */
+  fun peek(file: File, side: Int = 360): ImageBitmap? = cached("${file.absolutePath}|${file.lastModified()}|$side")
 
   /** The picture at about [side] px on its short side, or null when ImageIO cannot read it (a damaged file, or a HEIC on a computer with no decoder for it). Blocking: call it off the UI thread. */
-  fun load(file: File, side: Int = 360, modifiedMillis: Long? = null): ImageBitmap? {
-    val key = "${file.absolutePath}|${modifiedMillis ?: file.lastModified()}|$side"
+  fun load(file: File, side: Int = 360): ImageBitmap? {
+    val key = "${file.absolutePath}|${file.lastModified()}|$side"
     cached(key)?.let { return it }
-    if (Thread.currentThread().isInterrupted) return null
-    val img = decode(file, side)
-    if (img == null) {
-      if (!Thread.currentThread().isInterrupted) synchronized(this) { failedAt[key] = System.currentTimeMillis() }
-      return null
-    }
-    if (Thread.currentThread().isInterrupted) return null
+    val img = decode(file, side) ?: return null
     val bmp = img.toComposeImageBitmap()
-    synchronized(this) {
-      failedAt.remove(key)
-      cache.put(key, bmp)?.let { prev -> cachedBytes = (cachedBytes - bitmapBytes(prev)).coerceAtLeast(0L) }
-      cachedBytes += bitmapBytes(bmp)
-      val it = cache.entries.iterator()
-      while (it.hasNext() && (cache.size > KEEP || cachedBytes > MAX_CACHE_BYTES)) {
-        val e = it.next()
-        if (e.key == key) break
-        cachedBytes = (cachedBytes - bitmapBytes(e.value)).coerceAtLeast(0L)
-        it.remove()
-      }
-    }
+    synchronized(this) { cache[key] = bmp }
     return bmp
   }
 
   internal fun decode(file: File, side: Int): BufferedImage? = try {
-    if (Thread.currentThread().isInterrupted) return null
     ImageIO.createImageInputStream(file)?.use { iis ->
       val readers = ImageIO.getImageReaders(iis)
       if (!readers.hasNext()) return ImageFormats.thumbnail(file, side)   // hook (Package C): HEIC/AVIF via the computer's decoder
       val r = readers.next()
       try {
         r.input = iis
-        val w = r.getWidth(0).coerceAtLeast(1)
-        val h = r.getHeight(0).coerceAtLeast(1)
-        val safeSide = side.coerceAtLeast(32)
-        val shortStep = minOf(w, h) / safeSide
-        // Guard against extreme-aspect stitched screenshots / crafted 200x200000 images allocating multi-hundred-MB buffers.
-        val longStep = maxOf(w, h) / (safeSide * 3).coerceAtLeast(2048)
-        val totalPixels = w.toLong() * h.toLong()
-        val pixelStep = if (totalPixels > MAX_DECODE_PIXELS) {
-          kotlin.math.ceil(kotlin.math.sqrt(totalPixels.toDouble() / MAX_DECODE_PIXELS.toDouble())).toInt()
-        } else 1
-        val step = maxOf(1, shortStep, longStep, pixelStep)
-        if (Thread.currentThread().isInterrupted) return null
+        val step = maxOf(1, minOf(r.getWidth(0), r.getHeight(0)) / side)
         val param: ImageReadParam = r.defaultReadParam.apply { setSourceSubsampling(step, step, 0, 0) }
-        val raw = r.read(0, param) ?: return null
-        if (Thread.currentThread().isInterrupted) return null
-        val ext = file.extension.lowercase()
-        if (ext in EXIF_EXTENSIONS) Exif.upright(raw, Exif.orientation(file)) else raw
+        Exif.upright(r.read(0, param), Exif.orientation(file))
       } finally { r.dispose() }
     }
   } catch (_: Throwable) { null }

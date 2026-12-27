@@ -53,6 +53,12 @@ class PrivacyPass(
     val started = System.nanoTime()
     var batchStart = started
     var prepMs = 0L; var modelMs = 0L; var decodeMs = 0L; var inBatch = 0
+    val pending = ArrayList<Pair<Long, Float?>>(BATCH)
+    fun flushPending() {
+      if (pending.isEmpty()) return
+      store.saveLooksPrivateBatch(pending)
+      pending.clear()
+    }
     try {
       while (!stopped() && engine.privacyShouldRun()) {
         while (engine.userInteracting && !stopped()) delay(250)
@@ -69,7 +75,9 @@ class PrivacyPass(
           if (stopped() || !engine.privacyShouldRun()) break
           coroutineContext.ensureActive()
           val t0 = System.nanoTime()
-          if (scoreAndSave(context, engine, file, "pass") == null) return@withContext   // the model itself won't run: stop, don't mark every file unreadable
+          val scored = scoreOnly(context, engine, file, "pass") ?: return@withContext   // the model itself won't run: stop, don't mark every file unreadable
+          pending += file.id to scored.raw
+          engine.privacyOnDemand.saved(file.id, scored.saved, "pass")
           val workMs = (System.nanoTime() - t0) / 1_000_000
           decodeMs += workMs - engine.privacy.lastPrepMs - engine.privacy.lastModelMs
           prepMs += engine.privacy.lastPrepMs; modelMs += engine.privacy.lastModelMs
@@ -91,12 +99,14 @@ class PrivacyPass(
           // Heat pacing (a study knob, off in every shipped build): once the phone is warm, a further rest in proportion to the work.
           if (Tuning.current.paces) HeatPace.restMs(workMs, engine.heatPaced(), Tuning.current.pacePrivacyDuty).let { if (it > 0) delay(it) }
         }
+        flushPending()
         val now = System.nanoTime()
         Log.i(TAG, "privacy scores: $inBatch files in ${(now - batchStart) / 1_000_000} ms (per file: decode " +
           "${decodeMs / maxOf(inBatch, 1)}, prep ${prepMs / maxOf(inBatch, 1)}, model ${modelMs / maxOf(inBatch, 1)} ms); $done this run")
         batchStart = now; prepMs = 0; modelMs = 0; decodeMs = 0; inBatch = 0
       }
     } finally {
+      runCatching { flushPending() }
       engine.privacyPassRunning = false
       // A roomy phone keeps the small scorer for the next run; so does a phone still scoring thumbnails on screen.
       if (!engine.keepModelsResident() && !engine.privacyOnDemand.busy) engine.privacy.release()
@@ -105,12 +115,9 @@ class PrivacyPass(
   }
 
   companion object {
-    /**
-     * Scores one picture and saves it, and tells the thumbnails waiting for it ([PrivacyOnDemand.saved]). The score, or
-     * [IndexStore.UNREADABLE_SCORE] when the file can't be read (saved too, so it isn't retried every run); null when the model itself
-     * failed to run (nothing saved). Blocking: call it on [dispatcher]. [via] names the caller in the detail log ("pass", "demand").
-     */
-    internal fun scoreAndSave(context: Context, engine: FindrEngine, file: IndexedFile, via: String): Float? {
+    private class Scored(val raw: Float?, val saved: Float)
+
+    private fun scoreOnly(context: Context, engine: FindrEngine, file: IndexedFile, via: String): Scored? {
       val uri = Uri.parse(file.uri)
       val scores = ArrayList<Float>(3)
       try {
@@ -131,10 +138,19 @@ class PrivacyPass(
         Log.w(TAG, "can't read ${redact(file.name)}: ${t.javaClass.simpleName}")
       }
       val score = PrivateLook.ofFrames(scores)
-      engine.store.saveLooksPrivate(file.id, score)
-      val saved = score ?: IndexStore.UNREADABLE_SCORE
-      engine.privacyOnDemand.saved(file.id, saved, via)
-      return saved
+      return Scored(score, score ?: IndexStore.UNREADABLE_SCORE)
+    }
+
+    /**
+     * Scores one picture and saves it, and tells the thumbnails waiting for it ([PrivacyOnDemand.saved]). The score, or
+     * [IndexStore.UNREADABLE_SCORE] when the file can't be read (saved too, so it isn't retried every run); null when the model itself
+     * failed to run (nothing saved). Blocking: call it on [dispatcher]. [via] names the caller in the detail log ("pass", "demand").
+     */
+    internal fun scoreAndSave(context: Context, engine: FindrEngine, file: IndexedFile, via: String): Float? {
+      val scored = scoreOnly(context, engine, file, via) ?: return null
+      engine.store.saveLooksPrivate(file.id, scored.raw)
+      engine.privacyOnDemand.saved(file.id, scored.saved, via)
+      return scored.saved
     }
 
     private fun pictures(context: Context, file: IndexedFile, uri: Uri): Sequence<Bitmap> =

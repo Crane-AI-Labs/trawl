@@ -51,13 +51,14 @@ class QueryLanguageTest {
     assertFalse(non("invoice 2024 12"))
   }
 
-  @Test fun `a query with no a to z token is non-English only for another script`() {
+  @Test fun `a query with non-Latin or mixed script tokens counts Unicode words`() {
     assertTrue(non("فاتورة الكهرباء"))
     assertTrue(non("電気代の請求書"))
     assertFalse(non(""))
     assertFalse(non("   "))
     assertFalse(non("12345"))
-    assertFalse("another script mixed with a-z tokens is judged by the a-z tokens only", non("receipt فاتورة"))
+    assertTrue("mixed English + Arabic (1/2 = 0.5 < 0.6) counts as non-English", non("receipt فاتورة"))
+    assertFalse("majority English + Arabic (2/3 = 0.67 >= 0.6) stays English", non("receipt invoice فاتورة"))
   }
 
   @Test fun `contractions and curly apostrophes are English, Luganda apostrophes are not`() {

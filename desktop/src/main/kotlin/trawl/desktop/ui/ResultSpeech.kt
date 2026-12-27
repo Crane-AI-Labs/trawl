@@ -1,6 +1,7 @@
 package trawl.desktop.ui
 
 import com.craneai.findr.core.FileKind
+import com.craneai.findr.core.HighlightMarkers
 import com.craneai.findr.ui.common.formatDuration
 import trawl.desktop.ResultRow
 import trawl.desktop.t
@@ -31,7 +32,7 @@ object ResultSpeech {
   fun doc(row: ResultRow, name: String, subtitle: String, snippet: String?, hidden: Boolean): String {
     val kind = kindLabel(row.file.kind)
     val extra = badges(row).filter { it != kind }
-    return join(name, kind, subtitle, extra.joinToString(", "), if (hidden || snippet == null) null else t("speak_matched_text", snippet))
+    return join(name, kind, subtitle, extra.joinToString(", "), if (hidden || snippet == null) null else t("speak_matched_text", HighlightMarkers.stripControlMarkers(snippet)))
   }
 
   /** A picture tile: its name (or "hidden"), what kind of picture, and the sensitive mark. */

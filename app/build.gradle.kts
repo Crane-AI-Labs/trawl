@@ -22,11 +22,11 @@ android {
     applicationId = "com.craneai.findr"
     minSdk = 30   // MediaStore generations (the change journal Findr's crawler relies on) start at Android 11
     targetSdk = 36   // compile against 37, but keep 36 runtime behaviour until it's tested
-    versionCode = 15
-    versionName = "1.3.1"
+    versionCode = 16
+    versionName = "1.4.0"
     // Compose UI tests (src/androidTest): screenshot-free checks of the Sunlight components on a phone.
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    // The ABI is per edition (productFlavors below): the full app is 64-bit only, Trawl Go is 32-bit only.
+    // The ABI is per edition (productFlavors below): the full app is 64-bit only, while Trawl Go ships both 64-bit and 32-bit.
     // D4: prefer Findr's language-tuned model bundle when it is installed (`-PfindrFinetuned=true`). Off by default.
     buildConfigField("boolean", "FINDR_FINETUNED", providers.gradleProperty("findrFinetuned").orNull ?: "false")
     // Test builds only: `-PfindrProfile=lite|standard` fixes the memory profile in any build type (a release side build on a
@@ -89,10 +89,10 @@ android {
   // Two editions of one code base (src/main shared; src/full and src/go hold what differs):
   //  - full: Trawl as shipped. EmbeddingGemma on LiteRT-LM, quick look and privacy blur on ONNX Runtime, speech on sherpa-onnx.
   //    arm64-v8a only (LiteRT-LM ships no other ABI besides x86_64). Its behaviour and APK are unchanged by the go flavor.
-  //  - go: Trawl Go, for 32-bit, low-memory Android Go phones (the itel A669W class: armeabi-v7a, 1 GB free). None of the
-  //    three native stacks above has an armeabi-v7a build we can use, so Go has NO model code at all: it finds files by their
-  //    names and the words in them (document text, and OCR of photos and screenshots), and says so. Its own package id, so it
-  //    installs beside the full app (and so the full app's data and a Go phone's never mix).
+  //  - go: Trawl Go, for low-memory budget and Android Go phones (both 32-bit armeabi-v7a and 64-bit arm64-v8a Android 14/15/16
+  //    devices with limited free RAM). Go ships NO AI model code at all: it finds files by their names and the words in them
+  //    (document text, and OCR of photos and screenshots), and says so. Its own package id, so it installs beside the full app
+  //    (and so the full app's data and a Go phone's never mix).
   // The permission itself lives in its own manifest, added only when the request is built, so the flag and the manifest cannot disagree.
   if (batteryExemptionRequest) {
     sourceSets.getByName("debug").manifest.srcFile("src/batteryRequest/AndroidManifest.xml")
@@ -110,7 +110,7 @@ android {
       applicationIdSuffix = ".go"
       versionNameSuffix = "-go"
       buildConfigField("boolean", "EDITION_GO", "true")
-      ndk { abiFilters += "armeabi-v7a" }
+      ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
   }
   // Attach mediaProcessing to the `full` flavor sourceSet (which has no own AndroidManifest.xml) so it merges with

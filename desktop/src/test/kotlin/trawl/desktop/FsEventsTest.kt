@@ -52,6 +52,21 @@ class FsEventsTest {
     assertEquals(listOf(Dirty(File("/Users/x/Pictures/a").toPath(), true)), got)
   }
 
+  @Test fun onlyGitMarkerBoundaryChangesPassTheHiddenFilter() {
+    for (flags in listOf(0x100, 0x200, 0x800)) {
+      val got = ArrayList<Dirty>()
+      val marker = root.resolve("project/.git")
+      MacFsEvents.report(root, root, marker.toString(), flags or 0x20000, got::add)
+      assertEquals(listOf(Dirty(marker, true)), got)
+    }
+    val got = ArrayList<Dirty>()
+    for (path in listOf("project/.git/index", "project/.git/objects/pack", ".cache/project/.git", "project/.gitignore")) {
+      MacFsEvents.report(root, root, root.resolve(path).toString(), 0x100 or 0x20000, got::add)
+    }
+    MacFsEvents.report(root, root, root.resolve("project/.git").toString(), 0x1000 or 0x20000, got::add)
+    assertTrue(got.isEmpty())
+  }
+
   /** The real kernel stream, on a Mac only (a no-op elsewhere). */
   @Test fun theRealStreamReportsAnAddedAndADeletedFile() {
     if (Platform.os != Os.MAC) return

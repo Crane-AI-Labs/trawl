@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="pack_size_mb">%1$d МБ</string>
+  <string name="pack_speech_name">Поиск по речи</string>
+  <string name="pack_speech_benefit">Находит сказанное в видео и голосовых заметках: нужный файл на первом месте в %1$d%% случаев вместо %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Добавляет около %1$d секунды на минуту видео при чтении. Пока только для английской речи.</item>
+    <item quantity="few">Добавляет около %1$d секунд на минуту видео при чтении. Пока только для английской речи.</item>
+    <item quantity="many">Добавляет около %1$d секунд на минуту видео при чтении. Пока только для английской речи.</item>
+    <item quantity="other">Добавляет около %1$d секунды на минуту видео при чтении. Пока только для английской речи.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Быстрый обзор для фото</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Делает всю галерею доступной для поиска по смыслу за минуты вместо часов: около %1$s фото в час вместо %2$d на бюджетном телефоне (запросы на английском). Полная детализация подгрузится позже.</item>
+    <item quantity="few">Делает всю галерею доступной для поиска по смыслу за минуты вместо часов: около %1$s фото в час вместо %2$d на бюджетном телефоне (запросы на английском). Полная детализация подгрузится позже.</item>
+    <item quantity="many">Делает всю галерею доступной для поиска по смыслу за минуты вместо часов: около %1$s фото в час вместо %2$d на бюджетном телефоне (запросы на английском). Полная детализация подгрузится позже.</item>
+    <item quantity="other">Делает всю галерею доступной для поиска по смыслу за минуты вместо часов: около %1$s фото в час вместо %2$d на бюджетном телефоне (запросы на английском). Полная детализация подгрузится позже.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Только для запросов на английском: запросы на других языках ждут полного чтения. Полное чтение идёт примерно на %1$d%% медленнее, пока дополнение работает, и требует немного дополнительной памяти.</string>
+  <string name="pack_privacy_name">Размывать потенциально личные превью</string>
+  <string name="pack_privacy_benefit">Размывает маленькие превью фото, которые выглядят личными (нагота, нижнее бельё), чтобы при случайном взгляде на экран было видно меньше. Нажмите на превью, чтобы открыть его. Оно только размывается: ничего не скрывается и не перемещается в результатах.</string>
+  <string name="pack_privacy_cost">Возможны ошибки в обе стороны, а медицинские фото (сыпь, кормящая мать) тоже могут быть размыты. Проверяет фото в фоне на зарядке и замедляет полное чтение примерно на %1$d%% во время работы.</string>
+  <string name="pack_privacy_recommended">Рекомендуется, если вы пользуетесь панелью быстрого поиска</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> никогда не выходит в сеть, поэтому не может скачать это сам. Получите файл %1$s (%2$s) от Crane AI Labs и скопируйте его в папку «Загрузки» на телефоне. Затем нажмите «Установить»: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> проверит файл и добавит его. После этого .zip можно удалить.</string>
+  <string name="pack_how_to_add_play">Play доставит %1$s (%2$s), когда вы нажмёте «Установить». Больше ничего делать не нужно.</string>
+  <string name="notif_channel_name">Изучение вашего телефона</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> изучает ваш телефон</string>
+  <string name="notif_getting_ready">Подготовка…</string>
+  <string name="notif_reading_photo">Чтение фото</string>
+  <string name="notif_reading_screenshot">Чтение скриншота</string>
+  <string name="notif_reading_video">Чтение видео</string>
+  <string name="notif_reading_document">Чтение документа</string>
+  <string name="notif_reading_recording">Чтение записи</string>
+  <string name="notif_reading_file">Чтение файла</string>
+  <string name="notif_waiting_polite">Ожидание, пока вы пользуетесь телефоном</string>
+  <string name="notif_waiting_other_app">Ожидание, пока вы в другом приложении</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+</resources>

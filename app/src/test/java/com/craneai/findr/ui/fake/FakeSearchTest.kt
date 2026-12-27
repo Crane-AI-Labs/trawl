@@ -1,6 +1,7 @@
 package com.craneai.findr.ui.fake
 
 import com.craneai.findr.core.FileKind
+import com.craneai.findr.core.HighlightMarkers
 import com.craneai.findr.core.KindFilter
 import com.craneai.findr.core.Locator
 import com.craneai.findr.ui.common.plainSnippet
@@ -40,14 +41,14 @@ class FakeSearchTest {
     val all = queries.flatMap { FakeSearch.run(entries, it, KindFilter.ALL, 60, true).first }
     assertTrue("a page locator", all.any { it.locator is Locator.Page })
     assertTrue("a time locator", all.any { it.locator is Locator.Time })
-    assertTrue("a highlighted snippet", all.any { it.snippet?.contains('«') == true })
+    assertTrue("a highlighted snippet", all.any { it.snippet?.contains(HighlightMarkers.OPEN) == true })
   }
 
   @Test fun snippetMarkersAreBalanced() {
     val hits = listOf("school", "wedding", "momo", "rent").flatMap { FakeSearch.run(entries, it, KindFilter.ALL, 60, true).first }
     for (h in hits) {
       val s = h.snippet ?: continue
-      assertEquals(s, s.count { it == '«' }, s.count { it == '»' })
+      assertEquals(s, s.count { it == HighlightMarkers.OPEN }, s.count { it == HighlightMarkers.CLOSE })
     }
   }
 
@@ -58,7 +59,7 @@ class FakeSearchTest {
       val hit = FakeSearch.run(listOf(entry), "target", KindFilter.ALL, 60, false).first.single()
       val snippet = hit.snippet!!
       assertEquals("…" + text.substringAfter("opening ").substringBeforeLast(" mwisho") + "…", plainSnippet(snippet))
-      assertTrue(snippet, snippet.contains("«target»"))
+      assertTrue(snippet, snippet.contains("${HighlightMarkers.OPEN}target${HighlightMarkers.CLOSE}"))
     }
   }
 
@@ -66,6 +67,6 @@ class FakeSearchTest {
     val word = "target" + "a".repeat(200)
     val entry = FakeEntry(entries.first { it.file.kind == FileKind.DOCUMENT }.file, pages = listOf("before $word after"))
     val hit = FakeSearch.run(listOf(entry), "target", KindFilter.ALL, 60, false).first.single()
-    assertEquals("before «$word»…", hit.snippet)
+    assertEquals("before ${HighlightMarkers.OPEN}$word${HighlightMarkers.CLOSE}…", hit.snippet)
   }
 }

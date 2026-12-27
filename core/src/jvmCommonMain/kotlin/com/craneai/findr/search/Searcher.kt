@@ -2,6 +2,7 @@ package com.craneai.findr.search
 
 import com.craneai.findr.core.FileKind
 import com.craneai.findr.core.FrameMoment
+import com.craneai.findr.core.HighlightMarkers
 import com.craneai.findr.core.DateParser
 import com.craneai.findr.core.DateRange
 import com.craneai.findr.core.KindFilter
@@ -20,6 +21,7 @@ import com.craneai.findr.index.IndexStore
 import com.craneai.findr.index.Modality
 import com.craneai.findr.index.SegmentKind
 import com.craneai.findr.index.longOrNull
+import com.craneai.findr.lang.ScriptNormalizer
 
 /**
  * Hybrid search over the index: meaning (EmbeddingGemma vectors, scored in memory) fused with words (FTS5), by
@@ -53,7 +55,7 @@ class Searcher(
 ) {
 
   private class Meaning(val z: Double, val segmentId: Long)
-  private class WordMatch(val file: Long, val segment: Long)
+  private class WordMatch(val file: Long, val segment: Long, val snippet: String?)
   /**
    * [phrase]: the files with all of the query's words (two or more) side by side in one chunk or OCR text.
    * [prefixOnly]: the files where the last word, typed as a prefix ("toy*"), matched only as the start of a longer word (it reaches "toilet": stemming makes "toy" "toi"),
@@ -63,28 +65,17 @@ class Searcher(
     val matches: List<WordMatch>, val coverage: Map<Long, Double>, val phrase: Set<Long>, val prefixOnly: Set<Long> = emptySet(),
     /** [named]: the files whose NAME holds all of the query's words (two or more): the best words signal there is. */
     val named: Set<Long> = emptySet(),
-    /** Expanded query term groups used to render `«...»` snippets only for the final winning hits. */
-    val matchGroups: List<SnippetBuilder.MatchGroup> = emptyList(),
+    /** [exactCoverage]: share of query terms matched strictly in lossless `fts` (used for minimal-pair tie-breaking). */
+    val exactCoverage: Map<Long, Double> = emptyMap(),
+    /** True when cross-lingual [LocalKeywords] expansion ran, so translated English plurals keep equal score with native words. */
+    val crossLingual: Boolean = false,
   ) {
     companion object { val NONE = Words(emptyList(), emptyMap(), emptySet()) }
   }
 
   /** 1-slot cache of the last FTS5 words pass so ProgressiveSearch's fused Stage 2 reuses Stage 1's exact words in 0 ms when the index has not changed. */
   private data class WordsCacheKey(
-    val rev: Long,
-    val query: String,
-    val kinds: Set<FileKind>,
-    val prefixLast: Boolean,
-    val dates: DateRange?,
-    val datePhrase: String?,
-    val allowedUriPrefixes: List<String>? = null,
-    val excludePrivateBlurred: Boolean = false,
-    val extensions: Set<String> = emptySet(),
-    val allowedExactUris: Set<String> = emptySet(),
-    val excludedUriPrefixes: List<String> = emptyList(),
-    val excludedExactUris: Set<String> = emptySet(),
-    val sees: Boolean = false,
-    val maxWordFiles: Int = MAX_WORD_FILES,
+    val rev: Long, val query: String, val filter: KindFilter, val prefixLast: Boolean, val dates: DateRange?, val datePhrase: String?, val sees: Boolean, val maxWordFiles: Int,
   )
   @Volatile private var lastWords: Pair<WordsCacheKey, Words>? = null
 
@@ -109,34 +100,17 @@ class Searcher(
      * strong matches among themselves and the weak ones among themselves, so it can never lift a weak match above a strong one.
      */
     view: ResultView = ResultView.DEFAULT,
-    /** Optional folder URI prefix allow-list enforced BEFORE FTS5 ranking and BEFORE vector dot-product scoring (MCP scope isolation). */
-    allowedUriPrefixes: List<String>? = null,
-    /** When true, unconditionally excludes sensitive and private-blurred (`looks_private >= 0.9`) files before scoring and ranking. */
-    excludePrivateBlurred: Boolean = false,
-    /** Optional lowercase extension allow-list (without leading dot) pushed directly into SQL FTS5 & candidate filtering before LIMIT. */
-    extensions: Set<String> = emptySet(),
-    /** Optional explicit [FileKind] set overriding `filter.kinds` (e.g. Desktop Photos chip covering IMAGE + SCREENSHOT). */
-    kindsOverride: Set<FileKind>? = null,
-    /** Optional exact file URIs allowed alongside [allowedUriPrefixes] (MCP granular file sharing). */
-    allowedExactUris: Set<String> = emptySet(),
-    /** Optional folder URI prefixes explicitly excluded (ALWAYS overrides allow rules). */
-    excludedUriPrefixes: List<String> = emptyList(),
-    /** Optional exact file URIs explicitly excluded (ALWAYS overrides allow rules). */
-    excludedExactUris: Set<String> = emptySet(),
   ): SearchResults {
-    val effectiveKinds = kindsOverride ?: filter.kinds
     val started = System.nanoTime()
     var hidden = 0
     fun results(hits: List<SearchHit>, strong: Int) = SearchResults(
       query = query, hits = hits, strongCount = strong,
       tookMs = (System.nanoTime() - started) / 1_000_000,
-      indexIncomplete = store.waiting(effectiveKinds.intersect(indexedKinds())) > 0,
+      indexIncomplete = store.waiting(filter.kinds.intersect(indexedKinds())) > 0,
       hiddenCount = hidden,
     )
-    if (limit <= 0 || effectiveKinds.isEmpty()) return results(emptyList(), 0)
-    if (allowedUriPrefixes != null && allowedUriPrefixes.isEmpty() && allowedExactUris.isEmpty()) return results(emptyList(), 0)
+    if (limit <= 0) return results(emptyList(), 0)
 
-    val cleanExts = extensions.mapNotNull { it.trim().trimStart('.').lowercase().takeIf(String::isNotEmpty) }.toSet()
     val terms = Fusion.terms(query)
     val hinted = Fusion.kindHints(query)
     val sees = FileKind.VIDEO in hinted
@@ -146,12 +120,7 @@ class Searcher(
     val carriers = if (dates != null && view.datePhrase != null && DateParser.namesCalendarDate(view.datePhrase)) carrying(view.datePhrase) else emptySet()
     val wordsRev = store.changeCount
     val maxWordFiles = limit.coerceIn(MAX_WORD_FILES, MAX_WORD_FILES_CAP)
-    val wordsKey = WordsCacheKey(
-      wordsRev, query, effectiveKinds, prefixLast, dates, view.datePhrase,
-      allowedUriPrefixes, excludePrivateBlurred, cleanExts,
-      allowedExactUris, excludedUriPrefixes, excludedExactUris,
-      sees = sees, maxWordFiles = maxWordFiles,
-    )
+    val wordsKey = WordsCacheKey(wordsRev, query, filter, prefixLast, dates, view.datePhrase, sees, maxWordFiles)
     val cachedWords = lastWords
     val found = if (cachedWords != null && cachedWords.first == wordsKey) {
       cachedWords.second
@@ -164,39 +133,16 @@ class Searcher(
       // A Luganda or Swahili query's words as the table reads them (LocalKeywords.words: "ng'ombe" stays one word); another local
       // language's without its grammar words, matching its English words; any other query's as before.
       val computed = if (table != null && language != null) {
-        words(
-          table.terms(query, language), effectiveKinds, prefixLast, dates, carriers,
-          nounClasses = language.bantu, english = { table.english(language, it) },
-          allowedUriPrefixes = allowedUriPrefixes, excludePrivateBlurred = excludePrivateBlurred, extensions = cleanExts,
-          allowedExactUris = allowedExactUris, excludedUriPrefixes = excludedUriPrefixes, excludedExactUris = excludedExactUris,
-          sees = sees, maxWordFiles = maxWordFiles,
-        )
+        words(table.terms(query, language), filter, prefixLast, dates, carriers, nounClasses = language.bantu, english = { table.english(language, it) }, sees = sees, maxWordFiles = maxWordFiles)
       } else {
         val lgsw = if (local) table else null
-        words(
-          lgsw?.terms(query) ?: terms, effectiveKinds, prefixLast, dates, carriers,
-          nounClasses = local, english = lgsw?.let { t -> { t.english(it) } },
-          allowedUriPrefixes = allowedUriPrefixes, excludePrivateBlurred = excludePrivateBlurred, extensions = cleanExts,
-          allowedExactUris = allowedExactUris, excludedUriPrefixes = excludedUriPrefixes, excludedExactUris = excludedExactUris,
-          sees = sees, maxWordFiles = maxWordFiles,
-        )
+        words(lgsw?.terms(query) ?: terms, filter, prefixLast, dates, carriers, nounClasses = local, english = lgsw?.let { t -> { t.english(it) } }, sees = sees, maxWordFiles = maxWordFiles)
       }
       if (store.changeCount == wordsRev) lastWords = wordsKey to computed
       computed
     }
     val inRange = dates?.let { d -> store.idsInDateRange(d).let { if (carriers.isEmpty()) it else it + carriers } }
-    val hasUriScope = allowedUriPrefixes != null || excludedUriPrefixes.isNotEmpty() || excludedExactUris.isNotEmpty()
-    val scopedFileIds = if (hasUriScope) {
-      store.fileIdsInUriScope(
-        allowedUriPrefixes = allowedUriPrefixes,
-        allowedExactUris = allowedExactUris,
-        excludedUriPrefixes = excludedUriPrefixes,
-        excludedExactUris = excludedExactUris,
-        includeSensitive = includeSensitive && !excludePrivateBlurred,
-        excludePrivateBlurred = excludePrivateBlurred,
-      )
-    } else null
-    val best = meaning(queryVector, effectiveKinds, quickVector, found.coverage.filterValues { it >= Fusion.MIN_COVERAGE }.keys, inRange, scopedFileIds)
+    val best = meaning(queryVector, filter, quickVector, found.coverage.filterValues { it >= Fusion.MIN_COVERAGE }.keys, inRange)
     val words = found.matches
     val coverage = found.coverage
 
@@ -216,22 +162,35 @@ class Searcher(
     val pending = if (best.isEmpty()) emptySet() else store.pendingMeaning(candidates.filterTo(HashSet()) { best[it] == null })
     val scored = ArrayList<Pair<Long, Double>>(candidates.size)
     val literal = HashSet<Long>()   // every word of the query, written out in the file (see the promotion below)
+    // Apply exact-form minimal-pair tie-breaker (+0.35) only when at least one candidate matched via Layer-2 fold
+    // (exactCoverage < coverage) AND candidates actually differ in exactCoverage (maxExact > minExact) on a
+    // non-cross-lingual query. Preserves all exact-only & uniform-stem scores while guaranteeing exact forms beat folded forms.
+    val hasExactVsFoldCompetition = if (found.crossLingual || candidates.size < 2) {
+      false
+    } else {
+      var hasFolded = false
+      var minEx = Double.POSITIVE_INFINITY
+      var maxEx = Double.NEGATIVE_INFINITY
+      for (f in candidates) {
+        val cov = coverage[f] ?: 0.0
+        if (cov <= 0.0) continue
+        val ex = found.exactCoverage[f] ?: 0.0
+        if (ex < cov - 1e-9) hasFolded = true
+        if (ex < minEx) minEx = ex
+        if (ex > maxEx) maxEx = ex
+      }
+      hasFolded && maxEx > minEx + 1e-9
+    }
     for (file in candidates) {
       val info = kindOf[file] ?: continue
       // Sensitive files (the person's own marks) are dropped here, before the limit, so a page of hits is never short
       // because hidden files took its places. They are counted, so the "N hidden" chip can offer them after unlock.
       if (info.sensitive && !includeSensitive) { hidden++; continue }
-      if (excludePrivateBlurred && (info.sensitive || com.craneai.findr.core.PrivateLook.blurs(info.looksPrivate, com.craneai.findr.core.PrivateLook.THRESHOLD))) continue
-      if (scopedFileIds != null && file !in scopedFileIds) continue
-      if (cleanExts.isNotEmpty()) {
-        val dot = info.name.lastIndexOf('.')
-        val ext = if (dot > 0 && dot < info.name.lastIndex) info.name.substring(dot + 1).lowercase() else ""
-        if (ext !in cleanExts) continue
-      }
       val kind = info.kind
       if ((coverage[file] ?: 0.0) >= LITERAL_COVERAGE && file !in found.prefixOnly) literal += file
+      val exactBonus = if (hasExactVsFoldCompetition) Fusion.EXACT_FORM_BONUS * (found.exactCoverage[file] ?: 0.0) else 0.0
       scored += file to Fusion.score(
-        best[file]?.z, coverage[file] ?: 0.0, lookup, kind in hinted, wordWeight, phrase = file in found.phrase, pending = file in pending, named = file in found.named,
+        best[file]?.z, coverage[file] ?: 0.0, lookup, kind in hinted, wordWeight, phrase = file in found.phrase, pending = file in pending, named = file in found.named, exactBonus = exactBonus,
       )
     }
     scored.sortWith(compareByDescending<Pair<Long, Double>> { it.second }.thenBy { it.first })
@@ -274,22 +233,24 @@ class Searcher(
       val keyword = keywordOf[file]
       val semantic = best[file]
 
-      val kwFacts = keyword?.let { facts[it.segment] }
-      val kwSnippet = kwFacts?.text?.let { body -> SnippetBuilder.build(body, found.matchGroups) }
-
       // Quote the matched words only when they come from the segment we point at, so a PDF hit on page 5 never
       // shows page 2's words. A picture's vector has no text of its own and may borrow its OCR words, which
       // describe the same picture; a file name's match is not worth quoting.
-      var snippet = if (keyword != null && keyword.segment == segment) kwSnippet else null
-      if (snippet == null && here.text.isNullOrBlank() && here.locStart == null && kwSnippet != null &&
-        kwFacts.kind != SegmentKind.NAME
-      ) snippet = kwSnippet
+      var snippet = keyword?.takeIf { it.segment == segment }?.snippet?.takeIf { HighlightMarkers.hasHighlight(it) }
+      if (snippet == null && here.text.isNullOrBlank() && here.locStart == null && HighlightMarkers.hasHighlight(keyword?.snippet) &&
+        facts[keyword!!.segment]?.kind != SegmentKind.NAME
+      ) snippet = keyword.snippet
+      // Layer-2 (`fts_fold`) fallback highlighter (<0.1 ms): when the match came through folded/stemmed forms so
+      // `snippet(fts, ...)` produced no highlight markers, highlight the verbatim source token directly.
+      val byWords = (coverage[file] ?: 0.0) >= Fusion.MIN_COVERAGE
+      if (snippet == null && byWords && here.kind in TEXT_SEGMENTS && !here.text.isNullOrBlank()) {
+        snippet = ScriptNormalizer.highlightFallbackSnippet(here.text, terms, prefixLast)
+      }
       // A passage found by meaning alone still shows what it says.
       if (snippet == null && here.kind in TEXT_SEGMENTS) snippet = here.text?.let { lead(it, charsBefore(here)) }
-      else snippet = tidied(snippet, if (keyword != null && snippet === kwSnippet) kwFacts else here)
+      else snippet = tidied(snippet, if (keyword != null && snippet === keyword.snippet) facts[keyword.segment] else here)
 
       val byMeaning = semantic != null && semantic.z >= zGate
-      val byWords = (coverage[file] ?: 0.0) >= Fusion.MIN_COVERAGE
       val reason = when {
         byMeaning && byWords -> MatchReason.BOTH
         byWords -> MatchReason.WORDS
@@ -297,8 +258,8 @@ class Searcher(
       }
       // When the segment pointed at has no moment (a meaning hit on the "Sounds:" line, which stands for none), the words that matched
       // may still have one: a caption or a spoken phrase. Display only: the score, the order and the reason are decided above.
-      val locator = locatorOf(here, if (keyword != null && keyword.segment == segment) kwSnippet else null, terms)
-        ?: keyword?.takeIf { it.segment != segment }?.let { kwFacts?.takeIf { it.kind == SegmentKind.OCR || it.kind == SegmentKind.TRANSCRIPT }?.let { locatorOf(it, kwSnippet, terms) } }
+      val locator = locatorOf(here, keyword?.takeIf { it.segment == segment }?.snippet, terms)
+        ?: keyword?.takeIf { it.segment != segment }?.let { k -> facts[k.segment]?.takeIf { it.kind == SegmentKind.OCR || it.kind == SegmentKind.TRANSCRIPT }?.let { locatorOf(it, k.snippet, terms) } }
       hits += SearchHit(info, score, reason, snippet, locator)
     }
     // The strong ones are the first [strongCount] of the full ranking (within the ratio of the top score, plus the literal hits promoted
@@ -332,16 +293,6 @@ class Searcher(
     label: String = "",
     /** When true, accepts any EmbeddingGemma modality (text, image, audio, sound) as seed and matches across all modalities allowed by [filter]. */
     crossModal: Boolean = false,
-    /** Optional folder URI prefix allow-list enforced BEFORE vector dot-product scoring (MCP scope isolation). */
-    allowedUriPrefixes: List<String>? = null,
-    /** When true, unconditionally excludes sensitive and private-blurred files before scoring. */
-    excludePrivateBlurred: Boolean = false,
-    /** Optional exact file URIs allowed alongside [allowedUriPrefixes]. */
-    allowedExactUris: Set<String> = emptySet(),
-    /** Optional folder URI prefixes explicitly excluded (ALWAYS overrides allow rules). */
-    excludedUriPrefixes: List<String> = emptyList(),
-    /** Optional exact file URIs explicitly excluded (ALWAYS overrides allow rules). */
-    excludedExactUris: Set<String> = emptySet(),
     /** The seed's quick-look vector, made on demand (the image tower, ~0.1 s): called at most once, and only when [similarSeed] needs it. */
     quickSeed: (() -> FloatArray?)? = null,
   ): SearchResults {
@@ -352,25 +303,9 @@ class Searcher(
       indexIncomplete = store.waiting(filter.kinds.intersect(indexedKinds())) > 0, hiddenCount = hidden,
     )
     if (limit <= 0) return results(emptyList(), 0)
-    if (allowedUriPrefixes != null && allowedUriPrefixes.isEmpty() && allowedExactUris.isEmpty()) return results(emptyList(), 0)
     val seedFile = store.fileById(fileId) ?: return results(emptyList(), 0)
     // A hidden seed (the lock closed after its result was drawn) must not draw out its neighbours.
     if (seedFile.sensitive && !includeSensitive) return results(emptyList(), 0)
-    if (excludePrivateBlurred && (seedFile.sensitive || com.craneai.findr.core.PrivateLook.blurs(seedFile.looksPrivate, com.craneai.findr.core.PrivateLook.THRESHOLD))) {
-      return results(emptyList(), 0)
-    }
-    val hasUriScope = allowedUriPrefixes != null || excludedUriPrefixes.isNotEmpty() || excludedExactUris.isNotEmpty()
-    val scopedFileIds = if (hasUriScope) {
-      store.fileIdsInUriScope(
-        allowedUriPrefixes = allowedUriPrefixes,
-        allowedExactUris = allowedExactUris,
-        excludedUriPrefixes = excludedUriPrefixes,
-        excludedExactUris = excludedExactUris,
-        includeSensitive = includeSensitive && !excludePrivateBlurred,
-        excludePrivateBlurred = excludePrivateBlurred,
-      )
-    } else null
-    if (scopedFileIds != null && (fileId !in scopedFileIds || scopedFileIds.size <= 1)) return results(emptyList(), 0)
     val seed = similarSeed(fileId, crossModal = crossModal, quickSeed = quickSeed) ?: return results(emptyList(), 0)
 
     val index = seed.space.index(vectors, quick) ?: return results(emptyList(), 0)
@@ -380,16 +315,13 @@ class Searcher(
     fun offer(file: Long, z: Double, segment: Long) {
       if (file == fileId) return
       if (inRange != null && file !in inRange) return
-      if (scopedFileIds != null && file !in scopedFileIds) return
       val current = best[file]
       if (current == null || z > current.z) best[file] = Meaning(z, segment)
     }
     index.read {
       val only = if (crossModal && seed.space == SimilarSpace.EMBEDDING_GEMMA) -1 else seed.space.modality.ordinal
       for (vector in seed.vectors) {
-        if (scopedFileIds != null) {
-          exactSimilarScoped(index, vector, allowed, only, fileId, scopedFileIds, ::offer)
-        } else if (index === vectors && inRange == null && vectors.twoStageApplies()) {
+        if (index === vectors && inRange == null && vectors.twoStageApplies()) {
           twoStageMeaning(vector, allowed, emptySet(), ::offer, only = only, skip = fileId, isSimilar = true)
         } else {
           exactSimilar(index, vector, allowed, only, fileId, ::offer)
@@ -404,8 +336,6 @@ class Searcher(
     for (file in candidates) {
       val info = kindOf[file] ?: continue
       if (info.sensitive && !includeSensitive) { hidden++; continue }
-      if (excludePrivateBlurred && (info.sensitive || com.craneai.findr.core.PrivateLook.blurs(info.looksPrivate, com.craneai.findr.core.PrivateLook.THRESHOLD))) continue
-      if (scopedFileIds != null && file !in scopedFileIds) continue
       scored += file to best.getValue(file).z
     }
     scored.sortWith(compareByDescending<Pair<Long, Double>> { it.second }.thenBy { it.first })
@@ -419,7 +349,7 @@ class Searcher(
     return results(hits, if (view.sort == SortOrder.BEST) Fusion.strongCount(hits.map { it.score }) else minOf(strongCount, hits.size))
   }
 
-  /** The exact scan for [similar]: every row of [index] scored, using symmetric Mean-Centered + CSLS when anisotropic (`>= 64` rows & `||μ|| >= 0.20`). */
+  /** The exact scan for [similar]: every row of [index] scored, using symmetric Mean-Centered + CSLS when anisotropic (`>= 64` rows & `||μ|| >= 0.30`). */
   private fun exactSimilar(
     index: VectorIndex, vector: FloatArray, allowed: BooleanArray, only: Int, skip: Long, offer: (Long, Double, Long) -> Unit,
   ) {
@@ -466,81 +396,6 @@ class Searcher(
     }
     val scores = index.scores(vector)
     val sub = FloatArray(rows.size) { scores[rows[it]] }
-    val mods = IntArray(rows.size) { if (only < 0) index.modalityOrdinal(rows[it]) else only }
-    val z = Fusion.meaning(
-      sub, mods, BooleanArray(rows.size) { !index.isLate(rows[it]) }, BooleanArray(rows.size) { index.isStale(rows[it]) },
-    )
-    for (i in rows.indices) {
-      val row = rows[i]
-      if (allowed[index.kindOrdinal(row)]) offer(index.fileId(row), z[i], index.segmentId(row))
-    }
-  }
-
-  /** Pre-filtered [similar] scan: resolves only rows belonging to [scopedFileIds] BEFORE vector dot-product scoring (zero dot products or stats from disallowed folders). */
-  private fun exactSimilarScoped(
-    index: VectorIndex,
-    vector: FloatArray,
-    allowed: BooleanArray,
-    only: Int,
-    skip: Long,
-    scopedFileIds: Set<Long>,
-    offer: (Long, Double, Long) -> Unit,
-  ) {
-    val scopedIds = scopedFileIds.toLongArray().also { it.sort() }
-    val rawRows = index.rowsOfFiles(scopedIds)
-    val rows = rawRows.filter { (only < 0 || index.modalityOrdinal(it) == only) && index.fileId(it) != skip }.toIntArray()
-    if (rows.isEmpty()) return
-    val scopedBanks = index.buildScopedHubnessBanks(rows)
-    val anyActive = if (only >= 0) scopedBanks[only] != null else scopedBanks.any { it != null }
-    val sub = if (anyActive) {
-      val seedCenteredByMod = buildSeedCenteredByMod(vector, scopedBanks)
-      if (rows.size <= HUBNESS_EXACT_ALL_LIMIT) {
-        val raw = index.scoresAt(vector, rows)
-        index.computeCenteredCslsScores(rows, seedCenteredByMod, scopedBanks, HUBNESS_SIMILAR_ALPHA, raw)
-      } else {
-        // Sample <= 512 in-scope scale rows + Top-HUBNESS_RERANK_K in-scope candidates.
-        val groups = Modality.entries.size
-        val sampleIdx = ArrayList<Int>()
-        val perModCount = IntArray(groups)
-        for (i in rows.indices) if (!index.isLate(rows[i])) perModCount[index.modalityOrdinal(rows[i])]++
-        val seen = IntArray(groups)
-        for (i in rows.indices) {
-          if (index.isLate(rows[i])) continue
-          val m = index.modalityOrdinal(rows[i])
-          val tot = perModCount[m]
-          val cap = minOf(tot, VectorIndex.HUBNESS_SCALE_SAMPLE)
-          val s = seen[m]
-          if (cap > 0 && (s + 1).toLong() * cap / tot > s.toLong() * cap / tot) sampleIdx += i
-          seen[m] = s + 1
-        }
-        val sampleRows = IntArray(sampleIdx.size) { rows[sampleIdx[it]] }
-        val sampleMods = IntArray(sampleIdx.size) { if (only < 0) index.modalityOrdinal(sampleRows[it]) else only }
-        val sampleFallback = index.scoresAt(vector, sampleRows)
-        val sampleAdj = index.computeCenteredCslsScores(sampleRows, seedCenteredByMod, scopedBanks, HUBNESS_SIMILAR_ALPHA, sampleFallback)
-        val scale = Fusion.estimateScale(sampleAdj, sampleMods, perModCount)
-        val stageVec = if (only >= 0) (seedCenteredByMod[only] ?: vector) else vector
-        val rough = index.scoresAt(stageVec, rows)
-        val tops = Array(groups) { TopK(HUBNESS_RERANK_K) }
-        for (i in rows.indices) {
-          val row = rows[i]
-          if (!allowed[index.kindOrdinal(row)]) continue
-          tops[index.modalityOrdinal(row)].offer(row, rough[i])
-        }
-        val candList = ArrayList<Int>()
-        for (g in 0 until groups) for (r in tops[g].rows()) candList += r
-        val candRows = candList.toIntArray().also { it.sort() }
-        val candFallback = index.scoresAt(vector, candRows)
-        val candAdj = index.computeCenteredCslsScores(candRows, seedCenteredByMod, scopedBanks, HUBNESS_SIMILAR_ALPHA, candFallback)
-        for (i in candRows.indices) {
-          val row = candRows[i]
-          val mod = if (only < 0) index.modalityOrdinal(row) else only
-          offer(index.fileId(row), scale.z(candAdj[i], mod), index.segmentId(row))
-        }
-        return
-      }
-    } else {
-      index.scoresAt(vector, rows)
-    }
     val mods = IntArray(rows.size) { if (only < 0) index.modalityOrdinal(rows[it]) else only }
     val z = Fusion.meaning(
       sub, mods, BooleanArray(rows.size) { !index.isLate(rows[it]) }, BooleanArray(rows.size) { index.isStale(rows[it]) },
@@ -626,80 +481,22 @@ class Searcher(
    * 0.78 at half done, photos 0.68 vs 0.57) and tied it elsewhere except CLIP-only photos (0.63 vs 0.69); the research notes.
    */
   private fun meaning(
-    queryVector: FloatArray?, allowedKinds: Set<FileKind>, quickVector: FloatArray?, wordFiles: Set<Long>,
+    queryVector: FloatArray?, filter: KindFilter, quickVector: FloatArray?, wordFiles: Set<Long>,
     /** With a date range: the ids of the files inside it. Rows of other files are scored (the scale needs them) but not offered. */
     inRange: Set<Long>? = null,
-    /** Optional pre-filtered allowed file IDs: when non-null, ONLY rows belonging to these files are dot-producted and scaled. */
-    scopedFileIds: Set<Long>? = null,
   ): Map<Long, Meaning> {
     val eg = queryVector?.takeIf { it.size == vectors.dim }
     val qi = quick?.takeIf { quickVector != null && quickVector.size == it.dim }
     if (eg == null && qi == null) return emptyMap()
-    if (scopedFileIds != null && scopedFileIds.isEmpty()) return emptyMap()
-    val allowed = BooleanArray(FileKind.entries.size).also { a -> allowedKinds.forEach { a[it.ordinal] = true } }
+    val allowed = BooleanArray(FileKind.entries.size).also { a -> filter.kinds.forEach { a[it.ordinal] = true } }
     val best = HashMap<Long, Meaning>()
     fun offer(file: Long, z: Double, segment: Long) {
       if (inRange != null && file !in inRange) return
-      if (scopedFileIds != null && file !in scopedFileIds) return
       val current = best[file]
       if (current == null || z > current.z) best[file] = Meaning(z, segment)
     }
     vectors.read {
       withQuick(qi) {
-        if (scopedFileIds != null) {
-          // Pre-filter vector rows (EmbeddingGemma AND Quick-Look CLIP) BEFORE any dot-product computation.
-          val sortedIds = scopedFileIds.toLongArray().also { it.sort() }
-          val egRows = if (eg != null) vectors.rowsOfFiles(sortedIds) else IntArray(0)
-          val n = egRows.size
-          var quickRows = IntArray(0)
-          var quickScores = FloatArray(0)
-          if (qi != null && qi.size > 0) {
-            val covered = HashSet<Long>(n * 2)
-            val image = Modality.IMAGE.ordinal
-            for (i in 0 until n) {
-              val row = egRows[i]
-              if (vectors.modalityOrdinal(row) == image) covered += vectors.fileId(row)
-            }
-            quickRows = qi.rowsOfFiles(sortedIds).filter { qi.fileId(it) !in covered }.toIntArray()
-            if (quickRows.isNotEmpty()) quickScores = qi.scoresAt(quickVector!!, quickRows)
-          }
-          val m = quickRows.size
-          if (n + m == 0) return@withQuick
-          val egScores = if (n > 0) vectors.scoresAt(eg!!, egRows) else FloatArray(0)
-          if (n > 0 && vectors.isQuantized) rescoreTopFp16Rows(eg!!, egRows, egScores, allowed, -1, -1L)
-          if (n > 0) {
-            val scopedBanks = vectors.buildScopedHubnessBanks(egRows)
-            if (scopedBanks.any { it != null }) {
-              applySearchHubnessToSubset(egRows, egScores, scopedBanks, allowed, wordFiles)
-            }
-          }
-          val scores = FloatArray(n + m)
-          val modality = IntArray(n + m)
-          val setsScale = BooleanArray(n + m)
-          val stale = BooleanArray(n + m)
-          for (i in 0 until n) {
-            val row = egRows[i]
-            scores[i] = egScores[i]; modality[i] = vectors.modalityOrdinal(row)
-            stale[i] = vectors.isStale(row); setsScale[i] = !vectors.isLate(row)
-          }
-          for (j in 0 until m) {
-            val row = quickRows[j]
-            scores[n + j] = quickScores[j]; modality[n + j] = qi!!.modalityOrdinal(row); setsScale[n + j] = true
-          }
-          val zEg = if (m == 0) Fusion.meaning(scores, modality, setsScale, stale)
-            else if (n == 0) DoubleArray(0)
-            else Fusion.meaning(scores.copyOf(n), modality.copyOf(n), setsScale.copyOf(n), stale.copyOf(n))
-          val zAll = if (m == 0) zEg else Fusion.meaning(scores, modality, setsScale, stale)
-          for (i in 0 until n) {
-            val row = egRows[i]
-            if (allowed[vectors.kindOrdinal(row)]) offer(vectors.fileId(row), zEg[i], vectors.segmentId(row))
-          }
-          for (j in 0 until m) {
-            val row = quickRows[j]
-            if (allowed[qi!!.kindOrdinal(row)]) offer(qi.fileId(row), zAll[n + j], qi.segmentId(row))
-          }
-          return@withQuick
-        }
         val n = if (eg != null) vectors.size else 0
         // Quick rows of files EmbeddingGemma has picture vectors for are left out: its vectors supersede (normally the quick
         // row was already dropped when the file was understood; this keeps the end state EmbeddingGemma's even if one lingers).
@@ -771,7 +568,6 @@ class Searcher(
     if (isSimilar && hubModel.anyActiveFor(only)) {
       val seedCenteredByMod = buildSeedCenteredByMod(eg, hubModel.banks)
       val scale = estimateSimilarHubnessScale(vectors, eg, seedCenteredByMod, hubModel, only, skip)
-      // For single-modality similar, Stage-1 query `normalize(v_seed - μ)` suppresses hubs across all 1.67M rows in 0 extra ms!
       val stageQuery = if (only >= 0) (seedCenteredByMod[only] ?: eg) else eg
       val rows = vectors.stageCandidates(stageQuery, allowed)
       if (rows.isEmpty()) return
@@ -779,7 +575,6 @@ class Searcher(
       if (vectors.isQuantized) {
         rescoreTopFp16Rows(eg, rows, rawScores, allowed, only, skip)
       }
-      // Rerank Top-HUBNESS_RERANK_K per active modality with exact symmetric Mean-Centered + CSLS.
       val groups = Modality.entries.size
       val tops = Array(groups) { TopK(HUBNESS_RERANK_K) }
       val stageRough = if (stageQuery === eg) rawScores else vectors.scoresAt(stageQuery, rows)
@@ -805,7 +600,6 @@ class Searcher(
     }
 
     if (!isSimilar && hubModel.anyActiveFor(only)) {
-      // Main Semantic Search: hubness-adjusted z-scale (cached sample hubness) + Top-HUBNESS_RERANK_K CSLS tax.
       val sampleRows = hubModel.sampleRows
       val sampleMods = hubModel.sampleModalities
       val sampleScores = vectors.scoresAt(eg, sampleRows)
@@ -835,9 +629,9 @@ class Searcher(
       return
     }
 
-    val sample = vectors.scaleSample(only, skip)
-    val sampleScores = vectors.scoresAt(eg, sample.pickedRows)
-    val scale = Fusion.estimateScale(sampleScores, sample.pickedModalities, sample.groupRows)
+    val ss = vectors.scaleSample(only, skip)
+    val sampleScores = vectors.scoresAt(eg, ss.pickedRows)
+    val scale = Fusion.estimateScale(sampleScores, ss.pickedModalities, ss.groupRows)
 
     val staged = vectors.stageCandidates(eg, allowed)
     val ofWords = vectors.rowsOfFiles(wordFiles.toLongArray().also { it.sort() })
@@ -848,9 +642,9 @@ class Searcher(
     }
     for (i in rows.indices) {
       val row = rows[i]
-      val mod = vectors.modalityOrdinal(row)
-      if ((only >= 0 && mod != only) || (skip >= 0 && vectors.fileId(row) == skip)) continue
-      if (allowed[vectors.kindOrdinal(row)]) offer(vectors.fileId(row), scale.z(scores[i], mod), vectors.segmentId(row))
+      val m = vectors.modalityOrdinal(row)
+      if ((only >= 0 && m != only) || (skip >= 0L && vectors.fileId(row) == skip)) continue
+      if (allowed[vectors.kindOrdinal(row)]) offer(vectors.fileId(row), scale.z(scores[i], m), vectors.segmentId(row))
     }
   }
 
@@ -906,7 +700,11 @@ class Searcher(
   /** Diagnostic/test hook: exact hubness row count passed to `computeRawHubness` on the most recent search. */
   @Volatile internal var lastExactHubnessRowCount: Int = 0
 
-  /** Applies exact `r_doc` hubness tax to bounded Top-[HUBNESS_RERANK_K] candidates + bounded Top-[HUBNESS_RERANK_K] word-matched candidates per active modality, and baseline tax to remaining rows. */
+  /**
+   * Applies exact `r_doc` hubness tax to Top-[HUBNESS_RERANK_K] semantic candidates plus Top-[HUBNESS_RERANK_K]
+   * keyword-matched (`wordFiles`) candidates per active modality, and baseline tax to remaining rows.
+   * Strictly bounds `exactCount <= groups * 2 * HUBNESS_RERANK_K` so common-word queries never explode.
+   */
   private fun applySearchHubnessToCandidates(
     rows: IntArray,
     scores: FloatArray,
@@ -965,25 +763,6 @@ class Searcher(
     }
   }
 
-  private fun applySearchHubnessToSubset(
-    rows: IntArray,
-    scores: FloatArray,
-    banks: Array<VectorIndex.HubnessBank?>,
-    allowed: BooleanArray,
-    wordFiles: Set<Long>,
-  ) {
-    if (rows.size <= HUBNESS_EXACT_ALL_LIMIT) {
-      val hub = vectors.computeRawHubness(rows, banks)
-      for (i in rows.indices) {
-        if (banks[vectors.modalityOrdinal(rows[i])] != null) {
-          scores[i] -= HUBNESS_SEARCH_ALPHA * hub[i]
-        }
-      }
-    } else {
-      applySearchHubnessToCandidates(rows, scores, banks, allowed, wordFiles, -1, -1L)
-    }
-  }
-
   private fun applySearchHubnessToFull(
     scores: FloatArray,
     hubModel: VectorIndex.HubnessModel,
@@ -1035,7 +814,6 @@ class Searcher(
         scores[pickRows[j]] -= HUBNESS_SEARCH_ALPHA * hub[j]
       }
     }
-    // Apply cached exact hubness to scale-sample rows not in Top-K, and baseline hubness to remaining tail rows so Fusion.meaning stays calibrated.
     val sampleApplied = BooleanArray(n)
     for (i in hubModel.sampleRows.indices) {
       val r = hubModel.sampleRows[i]
@@ -1180,146 +958,258 @@ class Searcher(
    * also matches them, and they count as that word being there too: a word's share of the coverage is the same, whichever form matched.
    */
   private fun words(
-    terms: List<String>, allowedKinds: Set<FileKind>, prefixLast: Boolean, dates: DateRange? = null, carriers: Set<Long> = emptySet(),
+    terms: List<String>, filter: KindFilter, prefixLast: Boolean, dates: DateRange? = null, carriers: Set<Long> = emptySet(),
     nounClasses: Boolean = false, english: ((List<List<String>>) -> List<List<String>>)? = null,
-    allowedUriPrefixes: List<String>? = null,
-    excludePrivateBlurred: Boolean = false,
-    extensions: Set<String> = emptySet(),
-    allowedExactUris: Set<String> = emptySet(),
-    excludedUriPrefixes: List<String> = emptyList(),
-    excludedExactUris: Set<String> = emptySet(),
-    sees: Boolean = false,
-    maxWordFiles: Int = MAX_WORD_FILES,
+    sees: Boolean = false, maxWordFiles: Int = MAX_WORD_FILES,
   ): Words {
-    if (terms.isEmpty() || allowedKinds.isEmpty()) return Words.NONE
-    if (allowedUriPrefixes != null && allowedUriPrefixes.isEmpty() && allowedExactUris.isEmpty()) return Words.NONE
-    val kinds = allowedKinds.joinToString(",") { "'${it.name}'" }
+    if (terms.isEmpty() || filter.kinds.isEmpty()) return Words.NONE
+    val kinds = filter.kinds.joinToString(",") { "'${it.name}'" }
     val inDates = dateClause("f", dates, carriers)
-    val scopeArgs = ArrayList<Any?>()
-    val scopeSb = StringBuilder()
-    if (excludePrivateBlurred) {
-      scopeSb.append(" AND f.sensitive = 0 AND (f.looks_private IS NULL OR f.looks_private < ?)")
-      scopeArgs += com.craneai.findr.core.PrivateLook.THRESHOLD.toDouble()
-    }
-    if (!IndexStore.appendUriScopeSql(scopeSb, scopeArgs, "f.uri", allowedUriPrefixes, allowedExactUris, excludedUriPrefixes, excludedExactUris)) {
-      return Words.NONE
-    }
-    if (extensions.isNotEmpty()) {
-      scopeSb.append(" AND (")
-      extensions.forEachIndexed { idx, ext ->
-        if (idx > 0) scopeSb.append(" OR ")
-        scopeSb.append("lower(f.name) LIKE ?")
-        scopeArgs += "%.$ext"
-      }
-      scopeSb.append(")")
-    }
-    val scopeSql = scopeSb.toString()
     return try {
       store.read { db ->
-        val classForms = terms.map { if (nounClasses) Fusion.nounClassForms(it) else listOf(it) }
+        // Include NFC canonical form alongside raw NFD inputs (e.g. macOS filenames / Indic nukta) without collapsing diacritics or ё/й/ї/ў.
+        val normTerms = terms.map { java.text.Normalizer.normalize(it, java.text.Normalizer.Form.NFC) }
+        val classForms = terms.mapIndexed { idx, raw ->
+          val nfc = normTerms[idx]
+          val base = if (nounClasses) Fusion.nounClassForms(nfc) else listOf(nfc)
+          if (raw != nfc && raw !in base) base + raw else base
+        }
         val englishWords = english?.invoke(classForms)
         val forms = if (englishWords == null) classForms else classForms.mapIndexed { i, g -> g + englishWords[i] }
         // Two-letter prefixes ("yo"*, "ma"*) expand across hundreds of thousands of FTS5 postings while typing; match them exact until 3+ letters.
-        val usePrefixLast = prefixLast && terms.last().length >= 3
-        val star = BooleanArray(terms.size) { usePrefixLast && it == terms.lastIndex }
+        val usePrefixLast = prefixLast && normTerms.last().length >= 3
+        val star = BooleanArray(normTerms.size) { usePrefixLast && it == normTerms.lastIndex }
         // One word's pattern: `"word"`, or `("form1" OR "form2" ...)` for its noun-class forms; `*` after each when it is a prefix.
         fun group(i: Int, prefix: Boolean): String {
           val s = if (prefix) "*" else ""
           return if (forms[i].size == 1) "\"${forms[i][0]}\"$s" else forms[i].joinToString(" OR ", "(", ")") { "\"$it\"$s" }
         }
-        val patterns = terms.indices.map { group(it, star[it]) }.toMutableList()
-        // A word that is in no file as typed matches as the start of longer words (stemming only covers endings),
-        // so a result the panel showed while typing does not vanish when typing stops. A word that is in the index
-        // stays whole ("cat" must not bring in "category"), and two-letter words are too short to stand for one.
-        for (i in terms.indices) {
-          if (terms[i].length >= 3 && !star[i] && !isIndexed(db, patterns[i]) && !(sees && seesIndexed(db, patterns[i]))) { star[i] = true; patterns[i] = group(i, true) }
+        // Folded/stemmed/bigram pattern for Layer 2 (`fts_fold`). Multi-bigram CJK terms require all bigrams (AND).
+        fun foldGroup(i: Int, prefix: Boolean): String? {
+          val s = if (prefix) "*" else ""
+          val clauses = ArrayList<String>(forms[i].size)
+          for (form in forms[i]) {
+            val fToks = if (prefix) ScriptNormalizer.queryPrefixFoldTokens(form) else ScriptNormalizer.queryFoldTokens(form)
+            if (fToks.isEmpty()) continue
+            val isCjkBigramSeq = fToks.size >= 2 && fToks.all { it.length == 2 && it.codePoints().anyMatch(com.craneai.findr.lang.UnicodeScript::isCjkIdeograph) }
+            clauses += if (fToks.size == 1) {
+              "\"${fToks[0]}\"$s"
+            } else if (isCjkBigramSeq) {
+              fToks.joinToString(" AND ", "(", ")") { "\"$it\"" }
+            } else {
+              fToks.joinToString(" OR ", "(", ")") { "\"$it\"$s" }
+            }
+          }
+          if (clauses.isEmpty()) return null
+          return if (clauses.size == 1) clauses[0] else clauses.joinToString(" OR ", "(", ")")
         }
-        val matchGroups = terms.indices.map { SnippetBuilder.MatchGroup(forms[it], star[it]) }
+        val patterns = normTerms.indices.map { group(it, star[it]) }.toMutableList()
+        val foldPatterns = normTerms.indices.map { foldGroup(it, star[it]) }.toMutableList()
+        // A word that is in no file as typed (neither in lossless `fts`, nor via folded forms in `fts`/`fts_fold`, nor in `sees_fts`) matches as a prefix.
+        for (i in normTerms.indices) {
+          if (normTerms[i].length >= 3 && !star[i] &&
+            !isIndexed(db, patterns[i]) &&
+            !(foldPatterns[i]?.let { fp -> isFoldIndexed(db, fp) || (fp != patterns[i] && isIndexed(db, fp)) } ?: false) &&
+            !(sees && seesIndexed(db, patterns[i]))
+          ) {
+            star[i] = true
+            patterns[i] = group(i, true)
+            foldPatterns[i] = foldGroup(i, true)
+          }
+        }
         val words = ArrayList<WordMatch>()
         val seen = HashSet<Long>()
-        // FTS5 `rank MATCH 'bm25(3.0, 1.0)' ORDER BY fts.rank` uses FTS5's native rank-ordered index scan.
-        // Snippets are deferred out of the LIMIT 1000 SQL loop (where ~900 snippets were discarded) and rendered
-        // in Kotlin from `fts.body` already loaded by `segmentFacts` for only the final winning hits.
-        val wordQueryArgs = Array<Any?>(1 + scopeArgs.size) { idx ->
-          if (idx == 0) patterns.joinToString(" OR ") else scopeArgs[idx - 1]
-        }
+        val rawExactFiles = HashSet<Long>()
+        // Single-term pure-ASCII prefix fast path ("toy*" + Porter "toi*"): combine into ONE Layer-1 `fts` scan
+        // because pure ASCII has no diacritic/ё minimal-pair collisions and whole-word disambiguation separates prefix-only hits.
+        val singleAsciiPrefixFold = patterns.size == 1 && star[0] &&
+          normTerms[0].all { it.code < 128 } &&
+          foldPatterns[0] != null && foldPatterns[0] != patterns[0]
+        val mainFtsMatch = if (singleAsciiPrefixFold) "(${patterns[0]}) OR (${foldPatterns[0]})" else patterns.joinToString(" OR ")
+        // Layer 1 (lossless `fts`): native BM25 rank-ordered scan, preserving exact script distinctions.
         db.query(
           """
-          SELECT s.file, s.id FROM fts
+          SELECT s.file, s.id, snippet(fts, 1, char(1), char(2), '…', 12) FROM fts
           JOIN segments s ON s.id = fts.rowid
           JOIN files f ON f.id = s.file
-          WHERE fts MATCH ? AND fts.rank MATCH 'bm25(3.0, 1.0)' AND f.state != 'skipped' AND f.kind IN ($kinds)$inDates$scopeSql
+          WHERE fts MATCH ? AND fts.rank MATCH 'bm25(3.0, 1.0)' AND f.state != 'skipped' AND f.kind IN ($kinds)$inDates
           ORDER BY fts.rank LIMIT 1000
           """,
-          *wordQueryArgs,
+          mainFtsMatch,
         ) { row ->
           val file = row.getLong(0)
-          if (words.size < maxWordFiles && seen.add(file)) words += WordMatch(file, row.getLong(1))
+          rawExactFiles += file
+          if (words.size < maxWordFiles && seen.add(file)) words += WordMatch(file, row.getLong(1), if (row.isNull(2)) null else row.getText(2))
         }
-        if (sees && FileKind.VIDEO in allowedKinds) {
+        // Layer 2 (FoldRecall = fts(fold(q)) UNION fts_fold(fold(q))):
+        // Sparse `fts_fold` omits tokens where fold(w)==w (they already live in `fts`), so querying BOTH `fts_fold`
+        // AND `fts` with fold(q) achieves 100% recall for bare-stem docs ("договор" <- "договору", "review" <- "reviews",
+        // "все" <- "всё") while keeping `rawExactFiles` strictly lossless!
+        val activeFoldPats = foldPatterns.filterNotNull()
+        val distinctFoldForFts = if (singleAsciiPrefixFold) {
+          emptyList()
+        } else {
+          foldPatterns.indices.mapNotNull { i ->
+            val fp = foldPatterns[i]
+            if (fp != null && fp != patterns[i]) fp else null
+          }
+        }
+        if (distinctFoldForFts.isNotEmpty() && words.size < maxWordFiles) {
+          runCatching {
+            db.query(
+              """
+              SELECT s.file, s.id FROM fts
+              JOIN segments s ON s.id = fts.rowid
+              JOIN files f ON f.id = s.file
+              WHERE fts MATCH ? AND fts.rank MATCH 'bm25(3.0, 1.0)' AND f.state != 'skipped' AND f.kind IN ($kinds)$inDates
+              ORDER BY fts.rank LIMIT 1000
+              """,
+              distinctFoldForFts.joinToString(" OR "),
+            ) { row ->
+              val file = row.getLong(0)
+              if (words.size < maxWordFiles && seen.add(file)) words += WordMatch(file, row.getLong(1), null)
+            }
+          }
+        }
+        var mainFoldHadHits = false
+        val foldPatsToQuery = activeFoldPats.filter { !isFoldKnownAbsent(it) }
+        if (foldPatsToQuery.isNotEmpty() && words.size < maxWordFiles) {
+          val revBefore = store.changeCount
+          var foldHits = 0
+          runCatching {
+            db.query(
+              """
+              SELECT s.file, s.id FROM fts_fold
+              JOIN segments s ON s.id = fts_fold.rowid
+              JOIN files f ON f.id = s.file
+              WHERE fts_fold MATCH ? AND f.state != 'skipped' AND f.kind IN ($kinds)$inDates
+              LIMIT 1000
+              """,
+              foldPatsToQuery.joinToString(" OR "),
+            ) { row ->
+              foldHits++
+              val file = row.getLong(0)
+              if (words.size < maxWordFiles && seen.add(file)) words += WordMatch(file, row.getLong(1), null)
+            }
+          }
+          mainFoldHadHits = foldHits > 0
+          // When an unfiltered query over all kinds finds 0 rows in fts_fold, cache each pattern as absent for this changeCount.
+          if (foldHits == 0 && filter == KindFilter.ALL && dates == null) {
+            for (fp in foldPatsToQuery) recordFoldIndexed(revBefore, fp, false)
+          }
+        }
+        if (sees && FileKind.VIDEO in filter.kinds) {
           var added = 0
           db.query(
             "SELECT s.file, s.id FROM sees_fts JOIN segments s ON s.id = sees_fts.rowid JOIN files f ON f.id = s.file " +
-              "WHERE sees_fts MATCH ? AND s.kind = 'sees' AND f.kind = 'VIDEO' AND f.state != 'skipped'$inDates$scopeSql ORDER BY sees_fts.rank LIMIT 1000",
-            *wordQueryArgs,
+              "WHERE sees_fts MATCH ? AND s.kind = 'sees' AND f.kind = 'VIDEO' AND f.state != 'skipped'$inDates ORDER BY sees_fts.rank LIMIT 1000",
+            patterns.joinToString(" OR "),
           ) { row ->
             if (added < maxWordFiles && seen.add(row.getLong(0))) {
-              words += WordMatch(row.getLong(0), row.getLong(1))
+              words += WordMatch(row.getLong(0), row.getLong(1), null)
               added++
             }
           }
         }
         val coverage = HashMap<Long, Double>()
+        val exactCoverage = HashMap<Long, Double>()
         val prefixOnly = HashSet<Long>()
         if (words.isNotEmpty()) {
           if (patterns.size == 1 && !star[0]) {
-            for (w in words) coverage[w.file] = 1.0
+            for (w in words) {
+              coverage[w.file] = 1.0
+              if (w.file in rawExactFiles) exactCoverage[w.file] = 1.0
+            }
           } else {
             val fileIdx = LongIntMap(words.size)
             for (idx in words.indices) fileIdx.put(words[idx].file, idx)
             val files = words.joinToString(",") { it.file.toString() }
-            // Covering-index scan (segments_file) streams rows ordered by (file, id); compressing contiguous runs into
-            // SegmentFileRuns shrinks 460k+ segments from a 12.6 MB resizing LongIntMap down to ~4 KB in L1 cache.
-            val segRuns = SegmentFileRuns(maxOf(words.size * 4, 64))
+            // Covering-index scan (segments_file) maps each candidate segment rowid -> file index in RAM so FTS5 coverage
+            // and prefix-only checks scan pure FTS rowids instead of probing the multi-GB `segments` vec-BLOB table per hit.
+            val segToFile = LongIntMap(maxOf(words.size * 4, 64))
             db.query("SELECT id, file FROM segments WHERE file IN ($files)") { row ->
               val idx = fileIdx.get(row.getLong(1))
-              if (idx >= 0) segRuns.add(row.getLong(0), idx)
+              if (idx >= 0) segToFile.put(row.getLong(0), idx)
             }
-            segRuns.finish()
             val seenBuf = BooleanArray(words.size)
-            fun filesMatching(pat: String): HashSet<Long> {
+            fun filesMatchingRaw(pat: String): HashSet<Long> {
               java.util.Arrays.fill(seenBuf, false)
               val out = HashSet<Long>()
-              var foundCount = 0
-              val target = words.size
               db.query("SELECT rowid FROM fts WHERE fts MATCH ?", pat) { row ->
-                if (foundCount >= target) return@query
-                val idx = segRuns.fileIdxOf(row.getLong(0))
+                val idx = segToFile.get(row.getLong(0))
                 if (idx >= 0 && !seenBuf[idx]) {
                   seenBuf[idx] = true
-                  foundCount++
                   out += words[idx].file
                 }
               }
               if (sees) seesFiles(db, pat, files, out)
               return out
             }
+            fun filesMatchingFold(rawPat: String, foldPat: String?): HashSet<Long> {
+              if (foldPat == null) return HashSet()
+              java.util.Arrays.fill(seenBuf, false)
+              val out = HashSet<Long>()
+              if (mainFoldHadHits && !isFoldKnownAbsent(foldPat)) {
+                runCatching {
+                  db.query("SELECT rowid FROM fts_fold WHERE fts_fold MATCH ?", foldPat) { row ->
+                    val idx = segToFile.get(row.getLong(0))
+                    if (idx >= 0 && !seenBuf[idx]) {
+                      seenBuf[idx] = true
+                      out += words[idx].file
+                    }
+                  }
+                }
+              }
+              if (foldPat != rawPat) {
+                runCatching {
+                  db.query("SELECT rowid FROM fts WHERE fts MATCH ?", foldPat) { row ->
+                    val idx = segToFile.get(row.getLong(0))
+                    if (idx >= 0 && !seenBuf[idx]) {
+                      seenBuf[idx] = true
+                      out += words[idx].file
+                    }
+                  }
+                }
+              }
+              return out
+            }
             for ((i, pattern) in patterns.withIndex()) {
               val matched = if (patterns.size == 1) {
-                HashSet<Long>(words.size * 2).also { s -> for (w in words) { s += w.file; coverage[w.file] = 1.0 } }
+                HashSet<Long>(words.size * 2).also { s ->
+                  for (w in words) { s += w.file; coverage[w.file] = 1.0 }
+                  for (f in rawExactFiles) exactCoverage[f] = 1.0
+                }
               } else {
-                filesMatching(pattern).also { m -> for (f in m) coverage.merge(f, 1.0 / patterns.size, Double::plus) }
+                val rawMatched = filesMatchingRaw(pattern)
+                val foldMatched = filesMatchingFold(pattern, foldPatterns[i])
+                val union = HashSet<Long>(rawMatched.size + foldMatched.size)
+                union.addAll(rawMatched)
+                union.addAll(foldMatched)
+                for (f in union) coverage.merge(f, 1.0 / patterns.size, Double::plus)
+                for (f in rawMatched) exactCoverage.merge(f, 1.0 / patterns.size, Double::plus)
+                union
               }
               if (star[i]) {
                 // One more query, only for a prefix: the files with the word whole ("toy", "toys") tell the others ("toilet") apart.
-                val whole = filesMatching(group(i, false))
+                val wholeRaw = group(i, false)
+                val wholeFold = foldGroup(i, false)
+                val combinedWholeFts = if (wholeFold != null && wholeFold != wholeRaw) "($wholeRaw) OR ($wholeFold)" else wholeRaw
+                val whole = filesMatchingRaw(combinedWholeFts)
+                if (mainFoldHadHits && wholeFold != null && !isFoldKnownAbsent(wholeFold)) {
+                  runCatching {
+                    db.query("SELECT rowid FROM fts_fold WHERE fts_fold MATCH ?", wholeFold) { row ->
+                      val idx = segToFile.get(row.getLong(0))
+                      if (idx >= 0) whole += words[idx].file
+                    }
+                  }
+                }
                 prefixOnly += matched - whole
               }
             }
           }
         }
         // The files whose name holds every word of a 2+ word query ("Minutes of PTA meeting 12 Sept.docx" for "minutes of pta meeting 12
-        // sept"). Only among the files that already matched on words, so this is one small query; the folder is not part of the name.
+        // sept"). Checks exact lossless `fts` first, then verifies folded/stemmed names for remaining full-coverage candidates.
         val named = HashSet<Long>()
         if (patterns.size >= 2 && words.isNotEmpty()) {
           val files = words.joinToString(",") { it.file.toString() }
@@ -1327,6 +1217,17 @@ class Searcher(
             "SELECT DISTINCT s.file FROM fts JOIN segments s ON s.id = fts.rowid WHERE fts MATCH ? AND s.kind = 'name' AND s.file IN ($files)",
             "name : (" + patterns.joinToString(" AND ") + ")",
           ) { named += it.getLong(0) }
+          val needFoldName = words.map { it.file }.filter {
+            it !in named && (coverage[it] ?: 0.0) >= LITERAL_COVERAGE && (exactCoverage[it] ?: 0.0) < LITERAL_COVERAGE
+          }.take(24)
+          if (needFoldName.isNotEmpty()) {
+            val nList = needFoldName.joinToString(",")
+            db.query("SELECT s.file, fts.name FROM segments s JOIN fts ON fts.rowid = s.id WHERE s.kind = 'name' AND s.file IN ($nList)") { row ->
+              val fid = row.getLong(0)
+              val nm = if (row.isNull(1)) "" else row.getText(1)
+              if (ScriptNormalizer.nameMatchesAllTerms(nm, terms, usePrefixLast)) named += fid
+            }
+          }
         }
         val phrase = HashSet<Long>()
         if (words.isNotEmpty() && coverage.values.any { it >= 1.0 - 1e-9 }) {
@@ -1341,8 +1242,25 @@ class Searcher(
               phrasePattern,
             ) { phrase += it.getLong(0) }
           }
+          // Folded/stemmed contiguous phrase check ONLY on full-coverage candidates that matched at least one term via Layer-2 fold
+          // (exactCoverage < 1.0), avoiding full-corpus Kotlin re-stemming when SQLite native `fts` already checked exact phrases.
+          val needFoldPhrase = words.map { it.file }.filter {
+            it !in phrase && (coverage[it] ?: 0.0) >= 1.0 - 1e-9 && (exactCoverage[it] ?: 0.0) < 1.0 - 1e-9
+          }.take(24)
+          if (terms.size >= 2 && needFoldPhrase.isNotEmpty()) {
+            val pList = needFoldPhrase.joinToString(",")
+            db.query(
+              "SELECT s.file, fts.body FROM segments s JOIN fts ON fts.rowid = s.id " +
+                "WHERE s.file IN ($pList) AND s.kind IN ($PHRASE_KINDS)",
+            ) { row ->
+              val fid = row.getLong(0)
+              if (fid !in phrase && !row.isNull(1) && ScriptNormalizer.containsFoldedPhrase(row.getText(1), terms, usePrefixLast)) {
+                phrase += fid
+              }
+            }
+          }
         }
-        Words(words, coverage, phrase, prefixOnly, named, matchGroups)
+        Words(words, coverage, phrase, prefixOnly, named, exactCoverage, crossLingual = english != null)
       }
     } catch (e: androidx.sqlite.SQLiteException) {
       Words.NONE   // a query FTS5 cannot parse is "no word matches", not a crash
@@ -1433,6 +1351,50 @@ class Searcher(
     return found
   }
 
+  private fun isFoldKnownAbsent(pattern: String): Boolean {
+    val rev = store.changeCount
+    synchronized(indexedCacheLock) {
+      if (indexedCacheRev != rev) {
+        indexedCache.clear()
+        indexedCacheRev = rev
+        return false
+      }
+      return indexedCache["F:$pattern"] == false
+    }
+  }
+
+  private fun recordFoldIndexed(rev: Long, pattern: String, found: Boolean) {
+    synchronized(indexedCacheLock) {
+      if (store.changeCount == rev) {
+        if (indexedCacheRev != rev) {
+          indexedCache.clear()
+          indexedCacheRev = rev
+        }
+        indexedCache["F:$pattern"] = found
+      }
+    }
+  }
+
+  private fun isFoldIndexed(db: Db, pattern: String): Boolean {
+    val key = "F:$pattern"
+    val rev = store.changeCount
+    synchronized(indexedCacheLock) {
+      if (indexedCacheRev != rev) {
+        indexedCache.clear()
+        indexedCacheRev = rev
+      }
+      indexedCache[key]?.let { return it }
+    }
+    var found = false
+    runCatching {
+      db.query("SELECT 1 FROM fts_fold WHERE fts_fold MATCH ? LIMIT 1", pattern) { found = true }
+    }
+    recordFoldIndexed(rev, pattern, found)
+    return found
+  }
+
+  // ---- hit details ---------------------------------------------------------------------------------------------------
+
   private fun seesIndexed(db: Db, pattern: String): Boolean {
     var found = false
     db.query("SELECT 1 FROM sees_fts JOIN segments s ON s.id = sees_fts.rowid JOIN files f ON f.id = s.file WHERE sees_fts MATCH ? AND f.kind = 'VIDEO' AND f.state != 'skipped' LIMIT 1", pattern) { found = true }
@@ -1445,8 +1407,6 @@ class Searcher(
     }
   }
 
-  // ---- hit details ---------------------------------------------------------------------------------------------------
-
   private class SegmentFacts(val id: Long, val file: Long, val kind: SegmentKind, val locStart: Long?, val locEnd: Long?, val text: String?, val marks: String? = null)
 
   private fun segmentFacts(ids: Collection<Long>): Map<Long, SegmentFacts> {
@@ -1454,27 +1414,11 @@ class Searcher(
     if (ids.isEmpty()) return out
     val list = ids.distinct().joinToString(",")
     store.read { db ->
-      if (store.hasSegmentTextTable) {
-        db.query(
-          "SELECT s.id, s.file, s.kind, s.loc_start, s.loc_end, st.body_zstd, fts.body, s.marks " +
-            "FROM segments s LEFT JOIN segment_text st ON st.segment_id = s.id LEFT JOIN fts ON fts.rowid = s.id " +
-            "WHERE s.id IN ($list)",
-        ) {
-          val zstd = if (it.isNull(5)) null else it.getBlob(5)
-          val ftsBody = if (it.isNull(6)) null else it.getText(6)
-          out[it.getLong(0)] = SegmentFacts(
-            it.getLong(0), it.getLong(1), SegmentKind.of(it.getText(2)), it.longOrNull(3), it.longOrNull(4),
-            store.decodeSegmentText(zstd, ftsBody),
-            if (it.isNull(7)) null else it.getText(7),
-          )
-        }
-      } else {
-        db.query("SELECT s.id, s.file, s.kind, s.loc_start, s.loc_end, fts.body, s.marks FROM segments s LEFT JOIN fts ON fts.rowid = s.id WHERE s.id IN ($list)") {
-          out[it.getLong(0)] = SegmentFacts(
-            it.getLong(0), it.getLong(1), SegmentKind.of(it.getText(2)), it.longOrNull(3), it.longOrNull(4), if (it.isNull(5)) null else it.getText(5),
-            if (it.isNull(6)) null else it.getText(6),
-          )
-        }
+      db.query("SELECT s.id, s.file, s.kind, s.loc_start, s.loc_end, fts.body, s.marks FROM segments s LEFT JOIN fts ON fts.rowid = s.id WHERE s.id IN ($list)") {
+        out[it.getLong(0)] = SegmentFacts(
+          it.getLong(0), it.getLong(1), SegmentKind.of(it.getText(2)), it.longOrNull(3), it.longOrNull(4), if (it.isNull(5)) null else it.getText(5),
+          if (it.isNull(6)) null else it.getText(6),
+        )
       }
     }
     return out
@@ -1516,8 +1460,7 @@ class Searcher(
     val t = SnippetEdges.tidy(text.trim().replace(Regex("\\s+"), " "), before)
     if (t.isEmpty()) return null
     if (t.length <= limit) return t
-    val cut = t.lastIndexOf(' ', limit).let { if (it < limit / 2) limit else it }
-    return t.substring(0, cut) + "…"
+    return SnippetEdges.window(t, 0, limit, highlights = false)
   }
 
   /**
@@ -1527,7 +1470,7 @@ class Searcher(
   private fun tidied(snippet: String?, from: SegmentFacts?): String? {
     val text = from?.text
     if (snippet == null || text == null) return snippet
-    val plain = snippet.removePrefix("…").removeSuffix("…").replace("«", "").replace("»", "")
+    val plain = HighlightMarkers.stripFromSnippet(snippet.removePrefix("…").removeSuffix("…"))
     if (plain.isEmpty()) return snippet
     val at = text.indexOf(plain)
     if (at < 0) return snippet
@@ -1550,21 +1493,10 @@ class Searcher(
     var previous: String? = null
     try {
       store.read { db ->
-        if (store.hasSegmentTextTable) {
-          db.query(
-            "SELECT st.body_zstd, fts.body FROM segments s LEFT JOIN segment_text st ON st.segment_id = s.id LEFT JOIN fts ON fts.rowid = s.id WHERE s.file = ? AND s.kind = 'chunk' AND s.id < ? ORDER BY s.id DESC LIMIT 1",
-            chunk.file, chunk.id,
-          ) {
-            val zstd = if (it.isNull(0)) null else it.getBlob(0)
-            val ftsBody = if (it.isNull(1)) null else it.getText(1)
-            previous = store.decodeSegmentText(zstd, ftsBody)
-          }
-        } else {
-          db.query(
-            "SELECT fts.body FROM segments s JOIN fts ON fts.rowid = s.id WHERE s.file = ? AND s.kind = 'chunk' AND s.id < ? ORDER BY s.id DESC LIMIT 1",
-            chunk.file, chunk.id,
-          ) { previous = if (it.isNull(0)) null else it.getText(0) }
-        }
+        db.query(
+          "SELECT fts.body FROM segments s JOIN fts ON fts.rowid = s.id WHERE s.file = ? AND s.kind = 'chunk' AND s.id < ? ORDER BY s.id DESC LIMIT 1",
+          chunk.file, chunk.id,
+        ) { previous = if (it.isNull(0)) null else it.getText(0) }
       }
     } catch (e: androidx.sqlite.SQLiteException) {
       return ""
@@ -1576,8 +1508,7 @@ class Searcher(
 
   private companion object {
     const val MAX_WORD_FILES = 100
-    /** Upper cap when callers pass a larger search limit (e.g. Android Browse / unlimited feed). */
-    const val MAX_WORD_FILES_CAP = 1000
+    const val MAX_WORD_FILES_CAP = 500
     const val MAX_CARRIERS = 2000
     const val IS_INDEXED_CACHE_MAX = 256
     /** A file whose words cover this much of the query (every word, allowing for float sums) holds all of it. */

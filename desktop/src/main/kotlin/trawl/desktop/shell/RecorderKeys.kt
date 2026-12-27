@@ -25,8 +25,8 @@ object RecorderKeys {
   }
 
   /** The combination just pressed, or null while only modifiers (or an unusable key) are down. It may still be unusable: the check says why. */
-  fun fromEvent(awtCode: Int, ctrl: Boolean, alt: Boolean, shift: Boolean, meta: Boolean): Hotkey? {
-    val key = keyName(awtCode) ?: return null
+  fun fromEvent(awtCode: Int, ctrl: Boolean, alt: Boolean, shift: Boolean, meta: Boolean, charCode: Int = 0): Hotkey? {
+    val key = keyName(awtCode) ?: trawl.desktop.ui.PhysicalKeyFallback.hotkeyLetterFor(charCode) ?: return null
     val mods = buildSet {
       if (ctrl) add(Mod.CTRL)
       if (alt) add(Mod.ALT)

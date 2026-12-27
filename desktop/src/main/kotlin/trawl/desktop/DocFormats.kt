@@ -97,17 +97,9 @@ object DocFormats {
    * from PDFBox for a PDF (named or hidden under a text name) and from the core's extractors for everything else.
    */
   fun pages(file: File, namedPdf: Boolean): Pages {
-    fun readPdf(): Pages {
-      if (file.length() > ExtractLimits.MAX_FILE_BYTES) return Pages(emptyList(), pdf = true, failure = Why.TOO_BIG.detail)
-      return try {
-        Pages(Extract.pdfPages(file), pdf = true)
-      } catch (_: Throwable) {
-        Pages(emptyList(), pdf = true, failure = Why.DAMAGED.detail)
-      }
-    }
-    if (namedPdf) return readPdf()
+    if (namedPdf) return Pages(Extract.pdfPages(file), pdf = true)
     val r = read(file)
-    if (r.pdf) return readPdf()
+    if (r.pdf) return Pages(Extract.pdfPages(file), pdf = true)
     return Pages(r.pages.map { Chunker.chunks(it) }, pdf = false, failure = r.why?.detail)
   }
 

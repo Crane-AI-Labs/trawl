@@ -46,22 +46,26 @@ class SnippetWindowTest {
   }
 
   @Test fun aMarkedWordOrPhraseCannotBeCutAway() {
+    val o = SnippetEdges.OPEN
+    val c = SnippetEdges.CLOSE
     for (match in listOf("ng'ombe", "two matched words", "long".repeat(80))) {
-      val text = "before «$match» after"
-      val start = text.indexOf('«')
-      val end = text.indexOf('»')
+      val text = "before $o$match$c after"
+      val start = text.indexOf(o)
+      val end = text.indexOf(c)
       for (cut in start + 1 until end) {
-        assertEquals("…«$match»…", SnippetEdges.window(text, cut, end))
+        assertEquals("…$o$match$c…", SnippetEdges.window(text, cut, end))
       }
       for (cut in start + 2..end) {
-        assertEquals("…«$match»…", SnippetEdges.window(text, start, cut))
+        assertEquals("…$o$match$c…", SnippetEdges.window(text, start, cut))
       }
     }
   }
 
   @Test fun adjacentHighlightsAcrossAnApostropheStayAligned() {
-    val text = "before «ng»'«ombe» after"
-    assertEquals("…«ng»'«ombe»…", SnippetEdges.window(text, text.indexOf("ombe") + 1, text.indexOf("ombe") + 2))
+    val o = SnippetEdges.OPEN
+    val c = SnippetEdges.CLOSE
+    val text = "before ${o}ng${c}'${o}ombe${c} after"
+    assertEquals("…${o}ng${c}'${o}ombe${c}…", SnippetEdges.window(text, text.indexOf("ombe") + 1, text.indexOf("ombe") + 2))
   }
 
   @Test fun aLongFirstWordIsNotTruncatedToMeetTheBudget() {
@@ -98,10 +102,12 @@ class SnippetWindowTest {
     assertEquals("…$uganda…", SnippetEdges.window(text, second - 4, second))
   }
 
-  @Test fun guillemetsAreQuotationMarksNotHighlightsWhenHighlightsAreOff() {
+  @Test fun guillemetsAreAlwaysQuotationMarksNotHighlights() {
     val text = "Il a dit «" + "mot ".repeat(100) + "fin»"
     assertEquals(text.substring(0, text.indexOf(' ', 200)) + "…", SnippetEdges.window(text, 0, 200, highlights = false))
+    assertEquals(text.substring(0, text.indexOf(' ', 200)) + "…", SnippetEdges.window(text, 0, 200, highlights = true))
     assertEquals("«fin»", SnippetEdges.window("«fin»", 0, 5, highlights = false))
+    assertEquals("«fin»", SnippetEdges.window("«fin»", 0, 5, highlights = true))
   }
 
   @Test fun aWordWithNoBreakIsCutNearTheBudgetNotKeptToItsEnd() {

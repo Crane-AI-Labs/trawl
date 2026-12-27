@@ -19,14 +19,30 @@ class LanguagesTest {
   private val translated = Languages.shipped.filter { it.tag != "en" }
   private val placeholder = Regex("""%(?:\d+\$)?[sdf]""")
 
-  @Test fun theListIsTheFourteenTheAndroidAppShips() {
+  @Test fun theListIsTheTwentyTheAndroidAppShips() {
     assertEquals(
-      listOf("en", "fr", "pt", "ar", "sw", "lg", "rw", "nyn", "ach", "am", "ha", "yo", "so", "zu").sorted(),
+      listOf(
+        "en", "fr", "pt", "ar", "sw", "lg", "rw", "nyn", "ach", "am", "ha", "yo", "so", "zu",
+        "ru", "uk", "es", "de", "hi", "zh",
+      ).sorted(),
       Languages.shipped.map { it.tag }.sorted(),
     )
     assertEquals(setOf("nyn", "ach"), Languages.shipped.filter { it.preview }.map { it.tag }.toSet(), "the two the phone calls a preview")
     assertEquals(Languages.shipped.size, Languages.shipped.map { it.tag }.toSet().size)
     assertTrue(Languages.shipped.all { it.nativeName.isNotBlank() })
+  }
+
+  @Test fun russianAndUkrainianPluralsUseAllSlavicForms() {
+    for (tag in listOf("ru", "uk")) {
+      Strings.use(Locale.forLanguageTag(tag))
+      val one = tn("count_documents", 1, "1")
+      val few = tn("count_documents", 2, "2")
+      val many = tn("count_documents", 5, "5")
+      val twentyOne = tn("count_documents", 21, "21")
+      assertNotEquals(one, few, "$tag: 1 vs 2 documents should differ")
+      assertNotEquals(few, many, "$tag: 2 vs 5 documents should differ")
+      assertTrue(twentyOne.endsWith(one.removePrefix("1")), "$tag: 21 should share singular noun with 1 ($one vs $twentyOne)")
+    }
   }
 
   @Test fun everyShippedLanguageHasAWordFileThatLoads() {

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">语音搜索</string>
+  <string name="pack_speech_benefit">查找视频和语音消息中说过的话：首位命中率从 %2$d%% 提升至 %1$d%%。</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">读取时每分钟视频约增加 %1$d 秒处理时间。目前仅支持英语语音。</item>
+    <item quantity="other">读取时每分钟视频约增加 %1$d 秒处理时间。目前仅支持英语语音。</item>
+  </plurals>
+  <string name="pack_quicklook_name">照片快速识别</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">几分钟内即可按语义搜索整个图库，而无需等待数小时：在入门级手机上每小时可处理约 %1$s 张照片，而非 %2$d 张（英文搜索）。完整精度仍会在后台继续补齐。</item>
+    <item quantity="other">几分钟内即可按语义搜索整个图库，而无需等待数小时：在入门级手机上每小时可处理约 %1$s 张照片，而非 %2$d 张（英文搜索）。完整精度仍会在后台继续补齐。</item>
+  </plurals>
+  <string name="pack_quicklook_cost">仅支持英文搜索；其他语言的搜索需等待完整读取完成。运行时完整读取速度约降低 %1$d%%，并会略微增加读取时的内存占用。</string>
+  <string name="pack_privacy_name">模糊疑似私密内容的预览</string>
+  <string name="pack_privacy_benefit">自动模糊可能涉及隐私的照片缩略图（如裸露、内衣等），防止旁人瞥见屏幕内容。轻点缩略图即可显示。此功能仅作模糊处理，不会隐藏或移动搜索结果。</string>
+  <string name="pack_privacy_cost">识别可能出现误判或漏判，健康类照片（如皮疹、哺乳画面）也可能被模糊。在充电时于后台分析照片，工作时完整读取速度约减慢 %1$d%%。</string>
+  <string name="pack_privacy_recommended">如果你使用快速搜索面板，建议开启</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g>从不联网，因此无法自行下载。请从 Crane AI Labs 获取文件 %1$s（%2$s）并复制到手机的“下载”文件夹，然后轻点“安装”：<xliff:g id="app_name" example="Trawl">%3$s</xliff:g>会校验并添加该文件。完成后可以删除 .zip 文件。</string>
+  <string name="pack_how_to_add_play">轻点“安装”后，Play 会自动下发 %1$s（%2$s），无需其他操作。</string>
+  <string name="notif_channel_name">正在学习手机文件</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>正在学习你的手机文件</string>
+  <string name="notif_getting_ready">正在准备…</string>
+  <string name="notif_reading_photo">正在读取照片</string>
+  <string name="notif_reading_screenshot">正在读取截图</string>
+  <string name="notif_reading_video">正在读取视频</string>
+  <string name="notif_reading_document">正在读取文档</string>
+  <string name="notif_reading_recording">正在读取录音</string>
+  <string name="notif_reading_file">正在读取文件</string>
+  <string name="notif_waiting_polite">正在等待，避免打扰你使用手机</string>
+  <string name="notif_waiting_other_app">你正在使用其他应用，已暂候</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s。%2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s。</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+</resources>

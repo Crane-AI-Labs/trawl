@@ -92,38 +92,38 @@ object Schema {
     listOf("ALTER TABLE segments ADD COLUMN marks TEXT"),
     // 6 -> 7: `files(kind, state)`, so the per-kind-and-state counts behind every status (and the phone's "is anything waiting") read a
     // small index instead of the whole table: 115 ms -> 12 ms on 180,000 files (the research notes, "desktop-cpu-stats"). No data moves.
-    listOf("CREATE INDEX IF NOT EXISTS files_kind_state ON files(kind, state)"),
+    listOf("CREATE INDEX files_kind_state ON files(kind, state)"),
     listOf(
-      "CREATE VIRTUAL TABLE IF NOT EXISTS sees_fts USING fts5(body, tokenize = '$FTS_TOKENIZER')",
-      "CREATE TRIGGER IF NOT EXISTS sees_gone AFTER DELETE ON segments BEGIN DELETE FROM sees_fts WHERE rowid = old.id; END",
+      "CREATE VIRTUAL TABLE sees_fts USING fts5(body, tokenize = '$SEES_FTS_TOKENIZER')",
+      "CREATE TRIGGER sees_gone AFTER DELETE ON segments BEGIN DELETE FROM sees_fts WHERE rowid = old.id; END",
     ),
     // 8 -> 9: partial and range indexes for folder prefix counts/removals, sensitive counts, unscored privacy queue, words-pending queue,
     // and quick-look clip lookups/counts. Indexes only: no column changes, no data moves.
     V9_INDEXES,
-    // 9 -> 10: read-ready compressed text tables (`compression_dicts` for append-only static + personal zstd dictionaries, and
-    // `segment_text` for zstd-compressed segment bodies) + idempotent sees_fts ensure for Desktop v8 upgrades.
+    // 9 -> 10: Dual-Layer FTS5 (lossless `fts` with `unicode61 remove_diacritics 0` + contentless sparse `fts_fold`).
+    // Copies existing `fts_content` verbatim through a temp table so `sqlite_master.sql` matches a fresh v10 index identically.
+    // `fts_fold` is backfilled lazily in non-blocking batches via [IndexStore.backfillFoldBatch].
     listOf(
-      "CREATE VIRTUAL TABLE IF NOT EXISTS sees_fts USING fts5(body, tokenize = '$FTS_TOKENIZER')",
-      "CREATE TRIGGER IF NOT EXISTS sees_gone AFTER DELETE ON segments BEGIN DELETE FROM sees_fts WHERE rowid = old.id; END",
-      """
-      CREATE TABLE IF NOT EXISTS compression_dicts(
-        dict_id INTEGER PRIMARY KEY,
-        created_at INTEGER NOT NULL,
-        sample_count INTEGER NOT NULL,
-        bytes BLOB NOT NULL
-      )
-      """.trimIndent(),
-      """
-      CREATE TABLE IF NOT EXISTS segment_text(
-        segment_id INTEGER PRIMARY KEY REFERENCES segments(id) ON DELETE CASCADE,
-        body_zstd BLOB NOT NULL
-      )
-      """.trimIndent(),
+      "CREATE TEMP TABLE _fts_v10_migrate(id INTEGER PRIMARY KEY, name TEXT, body TEXT)",
+      "INSERT INTO _fts_v10_migrate(id, name, body) SELECT id, c0, c1 FROM fts_content",
+      "DROP TABLE fts",
+      "CREATE VIRTUAL TABLE fts USING fts5(name, body, tokenize = '$FTS_TOKENIZER')",
+      "INSERT INTO fts(rowid, name, body) SELECT id, name, body FROM _fts_v10_migrate",
+      "DROP TABLE _fts_v10_migrate",
+      FTS_FOLD_CREATE,
+      "INSERT INTO meta(key, value) VALUES('${Meta.FTS_FOLD_CURSOR}', '0') ON CONFLICT(key) DO UPDATE SET value = '0'",
     ),
   )
 
-  /** FTS5 table: file names in `name`, folder words and extracted/OCR text in `body`. Porter stems word endings. */
-  const val FTS_TOKENIZER = "porter unicode61 remove_diacritics 2"
+  /**
+   * Lossless FTS5 tokenizer (`remove_diacritics 0`): preserves exact script distinctions (Russian `ё` vs `е`,
+   * Cyrillic `й/ї/ў`, Latin diacritics, Arabic harakat). Language-aware folding and stemming live in [FTS_FOLD_CREATE].
+   */
+  const val FTS_TOKENIZER = "unicode61 remove_diacritics 0"
+  /** Visual caption `sees_fts` holds English vision tags only and retains Porter stemming. */
+  const val SEES_FTS_TOKENIZER = "porter unicode61 remove_diacritics 2"
+  /** Contentless, posting-only (`detail='none'`) sparse fold layer paired with lossless `fts`. */
+  const val FTS_FOLD_CREATE = "CREATE VIRTUAL TABLE fts_fold USING fts5(fold, content='', detail='none', tokenize = '$FTS_TOKENIZER')"
 
   val CREATE = listOf(
     """
@@ -174,22 +174,9 @@ object Schema {
     , marks TEXT)
     """,
     "CREATE INDEX segments_file ON segments(file)",
-    """
-    CREATE TABLE compression_dicts(
-      dict_id INTEGER PRIMARY KEY,
-      created_at INTEGER NOT NULL,
-      sample_count INTEGER NOT NULL,
-      bytes BLOB NOT NULL
-    )
-    """.trimIndent(),
-    """
-    CREATE TABLE segment_text(
-      segment_id INTEGER PRIMARY KEY REFERENCES segments(id) ON DELETE CASCADE,
-      body_zstd BLOB NOT NULL
-    )
-    """.trimIndent(),
     "CREATE VIRTUAL TABLE fts USING fts5(name, body, tokenize = '$FTS_TOKENIZER')",
-    "CREATE VIRTUAL TABLE sees_fts USING fts5(body, tokenize = '$FTS_TOKENIZER')",
+    FTS_FOLD_CREATE,
+    "CREATE VIRTUAL TABLE sees_fts USING fts5(body, tokenize = '$SEES_FTS_TOKENIZER')",
     "CREATE TRIGGER sees_gone AFTER DELETE ON segments BEGIN DELETE FROM sees_fts WHERE rowid = old.id; END",
     """
     CREATE TRIGGER segments_gone AFTER DELETE ON segments BEGIN
@@ -307,10 +294,8 @@ object Schema {
     const val CLEAN_CLOSE = "clean_close"
     /** Deterministic SHA-256 fingerprint of the [PrivacyRules] last synced onto `files.sensitive`, for O(1) [IndexStore.applyRules] short-circuit. */
     const val RULES_FINGERPRINT = "rules_fingerprint"
-    /** Active `compression_dicts.dict_id` used for new compressed `segment_text` writes (1 = bundled generic dict, 2+ = on-device personal dict). */
-    const val ACTIVE_DICT_ID = "active_dict_id"
-    /** `'1'` once `fts` has been explicitly migrated to contentless FTS5 (`content=''`); absent/0 on standard dual-read indexes. */
-    const val CONTENTLESS_FTS = "contentless_fts"
+    /** Highest `fts` rowid backfilled into `fts_fold` after a v9 -> v10 upgrade; absent once backfill is complete. */
+    const val FTS_FOLD_CURSOR = "fts_fold_backfill_cursor"
     fun mediaVersion(volume: String) = "ms_version:$volume"
     fun mediaGeneration(volume: String) = "ms_generation:$volume"
   }

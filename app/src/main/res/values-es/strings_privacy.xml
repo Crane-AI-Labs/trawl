@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> está bloqueado</string>
+  <string name="lock_body">Desbloquea con la huella, el rostro, el PIN o el patrón de tu teléfono.</string>
+  <string name="lock_button">Desbloquear</string>
+  <string name="quick_device_locked">Desbloquea tu teléfono para buscar.</string>
+  <string name="lock_prompt_title">Desbloquear <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Usa el bloqueo de pantalla de tu teléfono</string>
+  <string name="settings_section_privacy">Privacidad</string>
+  <string name="privacy_lock_title">Bloquear <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Pedir tu huella, rostro, PIN o patrón antes de mostrar nada.</string>
+  <string name="privacy_lock_needs_screen_lock">Configura primero un bloqueo de pantalla en tu teléfono (Ajustes, Seguridad). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> usa el mismo desbloqueo.</string>
+  <string name="privacy_lock_on_prompt">Activar el bloqueo de <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Desactivar el bloqueo de <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Volver a bloquear tras</string>
+  <string name="privacy_lock_after_now">Cada vez</string>
+  <string name="privacy_lock_after_minutes">%1$d min</string>
+  <string name="privacy_lock_after_hint">Cuánto tiempo puede permanecer <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> en segundo plano antes de volver a pedir desbloqueo. También se bloquea al apagarse la pantalla.</string>
+  <string name="privacy_recents_title">Ocultar <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> en aplicaciones recientes</string>
+  <string name="privacy_recents_hint">La tarjeta de <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aparece en blanco en la lista de aplicaciones recientes. A cambio, también se bloquean las capturas de pantalla de <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="privacy_show_title">Mostrar resultados confidenciales</string>
+  <string name="privacy_show_hint">Desactivado: los archivos que marques como confidenciales y los de carpetas privadas no aparecen en los resultados ni en el panel rápido hasta que los desbloquees.</string>
+  <string name="privacy_show_prompt">Mostrar resultados confidenciales</string>
+  <string name="privacy_pin_note">Cualquiera que conozca el PIN de tu teléfono puede mostrar los resultados confidenciales. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> no tiene un PIN propio.</string>
+  <string name="privacy_no_screen_lock_note">Tu teléfono no tiene bloqueo de pantalla, así que cualquiera que lo tenga en sus manos puede abrir <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> y verlo todo. Configura un bloqueo de pantalla para protegerlo.</string>
+  <string name="privacy_folders_title">Carpetas privadas</string>
+  <string name="privacy_folders_hint">Todo lo que está en una carpeta privada se trata como confidencial. A diferencia de las carpetas excluidas, sigue leyéndose para que puedas buscar en ella tras desbloquear.</string>
+  <string name="privacy_folders_empty">No hay carpetas privadas.</string>
+  <string name="privacy_folders_add">Añadir carpeta privada</string>
+  <string name="privacy_folders_bad">Esa carpeta no puede marcarse como privada. Elige una carpeta en el almacenamiento principal del teléfono.</string>
+  <string name="privacy_folders_remove">Dejar de tratar %1$s como privada</string>
+  <string name="privacy_folders_remove_prompt">Hacer que la carpeta no sea privada</string>
+  <string name="onb_lock_title">Bloquear <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (opcional)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> puede pedir tu huella, rostro, PIN o patrón antes de mostrar nada, para que quien sostenga tu teléfono no pueda buscar en él. Puedes cambiar esto en Ajustes.</string>
+  <string name="onb_lock_action">Activar bloqueo</string>
+  <string name="onb_lock_on">Bloqueo activado</string>
+  <string name="onb_lock_no_screen_lock">Tu teléfono todavía no tiene bloqueo de pantalla. Configura uno en los Ajustes del teléfono para usar esto.</string>
+  <string name="privacy_hidden_chip">%1$d ocultos</string>
+  <string name="privacy_hidden_action">Mostrar</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">%1$d resultado confidencial está oculto. Toca dos veces para desbloquear y mostrarlo.</item>
+    <item quantity="other">%1$d resultados confidenciales están ocultos. Toca dos veces para desbloquear y mostrarlos.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Resultados confidenciales visibles</string>
+  <string name="privacy_shown_action">Ocultar</string>
+  <string name="privacy_reveal_title">Mostrar resultados confidenciales</string>
+  <string name="privacy_reveal_subtitle">Usa el bloqueo de pantalla de tu teléfono</string>
+  <string name="action_mark_sensitive">Marcar como confidencial</string>
+  <string name="action_unmark_sensitive">No confidencial</string>
+  <string name="snack_marked_sensitive">Marcado como confidencial. Ahora está oculto en los resultados.</string>
+  <string name="snack_unmarked_sensitive">Ya no es confidencial.</string>
+  <string name="sensitive_share_title">¿Compartir un elemento confidencial?</string>
+  <string name="sensitive_share_body">Marcaste esto como confidencial. Quien lo reciba puede conservarlo y compartirlo.</string>
+  <string name="sensitive_share_confirm">Compartir</string>
+  <string name="sensitive_copy_title">¿Copiar un elemento confidencial?</string>
+  <string name="sensitive_copy_body">Marcaste esto como confidencial. Cualquier aplicación donde lo pegues recibirá el archivo.</string>
+  <string name="sensitive_copy_confirm">Copiar</string>
+  <string name="sensitive_cancel">Cancelar</string>
+</resources>

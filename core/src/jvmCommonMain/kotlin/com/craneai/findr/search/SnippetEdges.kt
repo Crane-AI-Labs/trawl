@@ -1,5 +1,7 @@
 package com.craneai.findr.search
 
+import com.craneai.findr.core.HighlightMarkers
+
 /**
  * Tidies the two ends of a snippet. A snippet is a piece cut out of a longer text, and the cut can land inside a word:
  * a chunk starts where a character count put it ("h's notice in writing" for "one month's notice in
@@ -20,8 +22,8 @@ package com.craneai.findr.search
  */
 object SnippetEdges {
   const val ELLIPSIS = "…"
-  private const val OPEN = '«'
-  private const val CLOSE = '»'
+  const val OPEN = HighlightMarkers.OPEN
+  const val CLOSE = HighlightMarkers.CLOSE
 
   /** How far past the requested edge a window may stretch to finish a word, so a preview stays about one row long. A highlight is never cut. */
   const val WORD_OVERRUN = 200

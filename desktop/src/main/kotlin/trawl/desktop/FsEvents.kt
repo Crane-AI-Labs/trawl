@@ -121,6 +121,10 @@ object MacFsEvents : FsEventsBackend {
     if (!p.startsWith(real)) return
     val rel = real.relativize(p)
     val mapped = root.resolve(rel.toString()).normalize()
+    if (rel.fileName?.toString() == ".git" && rel.parent?.any { it.toString().startsWith(".") } != true && flags and FOLDER_APPEARED_OR_WENT != 0) {
+      sink(Dirty(mapped, true))
+      return
+    }
     // Anything inside a hidden folder (a ".git", a ".cache") is never read, and such folders are the busiest on a developer's disk: not news.
     if (rel.any { it.toString().startsWith(".") && it.toString() != ".." }) return
     if (flags and (MUST_SCAN_SUBDIRS or ROOT_CHANGED) != 0) { sink(Dirty(mapped, true)); return }

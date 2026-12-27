@@ -28,7 +28,8 @@ class SchemaMigrationTest {
   private fun layout(store: IndexStore): String = store.read { db ->
     val out = ArrayList<String>()
     db.query(
-      "SELECT sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' AND name NOT LIKE 'fts_%' AND name NOT LIKE 'sees_fts_%' ORDER BY type, name",
+      "SELECT sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' " +
+        "AND (name NOT LIKE 'fts_%' OR name = 'fts_fold') AND name NOT LIKE 'fts_fold_%' AND name NOT LIKE 'sees_fts_%' ORDER BY type, name",
     ) { out += it.getText(0).trim() }
     out.joinToString(";\n\n") + ";\n"
   }

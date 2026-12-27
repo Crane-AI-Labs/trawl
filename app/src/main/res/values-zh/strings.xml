@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">文档</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">照片</string>
+  <string name="kind_screenshot">截图</string>
+  <string name="kind_video">视频</string>
+  <string name="kind_audio">音频</string>
+  <string name="kind_other">文件</string>
+  <string name="filter_all">全部</string>
+  <string name="filter_photos">照片</string>
+  <string name="filter_screenshots">截图</string>
+  <string name="filter_videos">视频</string>
+  <string name="filter_documents">文档</string>
+  <string name="filter_audio">音频</string>
+  <string name="kind_plural_screenshots">截图</string>
+  <string name="kind_plural_photos">照片</string>
+  <string name="kind_plural_documents">文档和 PDF</string>
+  <string name="kind_plural_videos">视频</string>
+  <string name="kind_plural_audio">音频</string>
+  <string name="section_photos_videos">照片和视频</string>
+  <string name="section_documents_text">文档和文本</string>
+  <string name="section_recent_documents">近期文档</string>
+  <string name="section_recent_photos_videos">近期照片和视频</string>
+  <string name="badge_page">第 %1$d 页</string>
+  <string name="badge_at_time">位于 %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d 页</item>
+    <item quantity="other">%d 页</item>
+  </plurals>
+  <string name="action_open">打开</string>
+  <string name="action_share">分享</string>
+  <string name="action_copy">复制</string>
+  <string name="action_show_folder">在文件夹中显示</string>
+  <string name="action_more">更多操作</string>
+  <string name="snack_copied">已复制</string>
+  <string name="meter_title_not_started">尚未开始读取</string>
+  <string name="meter_title_scanning">正在扫描手机文件</string>
+  <string name="meter_title_indexing">正在学习你的文件</string>
+  <string name="meter_title_needs_models">等待搜索模型</string>
+  <string name="meter_title_up_to_date">已全部同步</string>
+  <string name="meter_title_error">出了点问题</string>
+  <string name="meter_sub_not_started">能够访问你的文件后，<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>就会立即开始。</string>
+  <string name="meter_sub_scanning">目前已找到 %1$s 个文件。</string>
+  <string name="meter_sub_names_first">先读取名称和文字，你现在就可以开始搜索。</string>
+  <string name="meter_sub_progress_eta">已理解 %1$s / %2$s · 预计还需约 %3$s</string>
+  <string name="meter_sub_progress_estimating">已理解 %1$s / %2$s · 正在估算剩余时间</string>
+  <string name="meter_sub_needs_charger">现在可按名称和文字搜索，充电时开始语义理解。</string>
+  <string name="meter_sub_needs_models">现在可按名称和文字搜索，模型安装到手机后开始语义理解。</string>
+  <string name="meter_sub_reembed">正在用新模型更新照片：%1$s / %2$s，期间仍可正常搜索。</string>
+  <string name="meter_sub_reembed_eta">正在用新模型更新照片：%1$s / %2$s · 预计还需约 %3$s</string>
+  <string name="meter_sub_reembed_battery">正在用新模型更新照片：%1$s / %2$s，其余部分将在充电时继续。</string>
+  <string name="meter_sub_light_reading">正在读取照片以供快速搜索，完整质量将在充电时完成。</string>
+  <string name="meter_sub_light_done">所有内容现在都可搜索，完整质量将在充电时完成。</string>
+  <string name="meter_sub_paused">已理解 %1$s / %2$s，搜索功能仍可正常使用。</string>
+  <string name="meter_sub_up_to_date">%1$s 个文件已可供搜索。</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">%1$s 个文件已可供搜索。有 %2$d 个文件无法读取，但你仍可按文件名找到它。</item>
+    <item quantity="other">%1$s 个文件已可供搜索。有 %2$d 个文件无法读取，但你仍可按文件名找到它们。</item>
+  </plurals>
+  <string name="meter_sub_error">轻点查看详情。</string>
+  <string name="meter_a11y">%1$s。%2$s。已理解百分之 %3$d。</string>
+  <string name="meter_open_details">显示读取详情</string>
+  <string name="pause_not_charging">等待连接充电器</string>
+  <string name="pause_not_charging_detail">以完整质量读取全部文件会消耗较多电量，因此<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>会在手机充电时执行这部分任务。在此期间搜索仍可正常使用。</string>
+  <string name="pause_too_hot">正在降温</string>
+  <string name="pause_too_hot_detail">手机温度较高，<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>已暂停以保护设备。待手机降温后会自动继续。</string>
+  <string name="pause_battery_low">电量不足</string>
+  <string name="pause_battery_low_detail">电量低于 30%%，为节省剩余电量，<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>目前仅读取名称和文字。接通充电器后会自动继续。</string>
+  <string name="pause_user">已由你暂停</string>
+  <string name="pause_user_detail">读取已暂停，但你仍可搜索<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>目前已学习的内容。</string>
+  <string name="pause_no_permission">需要文件访问权限</string>
+  <string name="pause_no_permission_detail">在授予“所有文件访问权限”之前，<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>无法看到你的文件。它只会读取文件，绝不更改任何内容。</string>
+  <string name="pause_storage_low">手机存储空间即将用尽</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>需要少量空间来保存索引。释放一些空间后它会自动继续。</string>
+  <string name="action_pause">暂停</string>
+  <string name="action_resume">继续</string>
+  <string name="action_read_on_battery">使用电池时仍继续读取</string>
+  <string name="action_allow_access">允许访问</string>
+  <string name="action_free_space">释放空间</string>
+  <string name="action_retry">重试</string>
+  <string name="eta_under_minute">不到 1 分钟</string>
+  <string name="eta_minutes">%d 分钟</string>
+  <string name="eta_hours_single">%d 小时</string>
+  <string name="eta_hours_range">%1$d 至 %2$d 小时</string>
+  <string name="eta_while_charging">充电时约需 %1$s</string>
+  <string name="sheet_title">正在读取你的文件</string>
+  <string name="sheet_detail_up_to_date"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>可见的所有文件均已准备就绪。新增文件会自动纳入索引。</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>正在整理文件列表，这需要一两分钟。</string>
+  <string name="sheet_detail_light_on_battery">目前已读取名称和文字，并对照片进行了快速识别，因此现在即可搜索。能带来最佳匹配效果的完整质量理解将在手机充电时完成。</string>
+  <string name="sheet_detail_needs_charger">正在读取名称和文字，因此现在即可搜索。手机充电时将开始理解照片和文档的语义内容。</string>
+  <string name="sheet_detail_needs_models">正在读取名称和文字，因此现在即可搜索。将搜索模型安装到手机后，才会开始理解照片和文档的语义内容，此前即使充电也不会启动。</string>
+  <string name="sheet_detail_indexing">先读取名称和文字，几乎立刻就能开始搜索。理解照片和文档的语义内容耗时较长，建议夜间充电时完成。</string>
+  <string name="sheet_detail_error">读取意外停止，但此前的索引结果均已安全保留。</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>尚未开始读取。</string>
+  <string name="sheet_by_kind">按文件类型</string>
+  <string name="sheet_reading_now">正在读取</string>
+  <string name="sheet_resumes_by_itself">问题解决后会自动继续。</string>
+  <string name="level_searchable">可按名称和文字搜索</string>
+  <string name="level_searchable_hint">速度快。可通过文件中包含的文字查找文件。</string>
+  <string name="level_understood">可按语义搜索</string>
+  <string name="level_understood_hint">速度较慢。可通过文件表达的主题和含义查找文件。</string>
+  <string name="level_quicklook">快速识别：照片和视频</string>
+  <string name="level_quicklook_hint">速度快。由更轻量的模型根据画面内容查找照片（支持英文搜索）。每张照片完成深度理解后，会自动替换为完整精度。</string>
+  <string name="meter_quicklook">快速识别：%1$s / %3$s 张照片 · 完整精度：%2$s / %3$s</string>
+  <string name="level_a11y">%1$s：%2$s / %3$s</string>
+  <string name="count_of">%1$s / %2$s</string>
+  <string name="stat_time_left">剩余时间</string>
+  <string name="stat_speed">速度</string>
+  <string name="stat_index_size">索引大小</string>
+  <string name="stat_model_size">模型大小</string>
+  <string name="stat_when_charging">充电时开始</string>
+  <string name="stat_estimating">正在估算</string>
+  <string name="stat_measuring">正在测速</string>
+  <string name="stat_done">已完成</string>
+  <string name="stat_rate_value">%1$s 个文件/小时</string>
+  <string name="onb_next">下一步</string>
+  <string name="onb_back">返回</string>
+  <string name="onb_start">开始使用<xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>需要先获得“所有文件访问权限”才能启动</string>
+  <string name="onb_allow_access">允许访问文件</string>
+  <string name="onb_page_of">第 %1$d 步，共 %2$d 步</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>可根据文档、照片和截图中的文字与画面帮你找到文件。</string>
+  <string name="welcome_point_ai_body">理解你文件的 AI 完全运行在这部手机上，绝不向服务器发送任何数据。</string>
+  <string name="welcome_point_reads_title">仅读取你的文件</string>
+  <string name="welcome_point_reads_body">它绝不会修改、移动或删除任何文件。你也可以随时清除它学习到的全部内容。</string>
+  <string name="onb_choose_folders">选择文件夹</string>
+  <string name="onb1_eyebrow">天生私密</string>
+  <string name="onb1_title">你的文件绝不离开这部手机。</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>能根据文字和画面内容查找文档、PDF、截图、照片、表情包和视频。一切处理都在这部手机本地完成。</string>
+  <string name="onb1_point_internet_title">无联网权限</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>完全无法连接互联网。Android 系统本身就会阻止它向外发送任何内容。</string>
+  <string name="onb1_point_model_title">AI 运行在你的手机上</string>
+  <string name="onb1_point_model_body">用于理解文件的 Google EmbeddingGemma 2 模型直接在本地运行，无需将任何内容上传至服务器。</string>
+  <string name="onb1_point_delete_title">一切由你掌控</string>
+  <string name="onb1_point_delete_body">你可以随时跳过任意文件夹，或彻底删除<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>学习到的所有数据。</string>
+  <string name="onb2_eyebrow">接下来会发生什么</string>
+  <string name="onb2_title">几分钟即可搜索，一夜完成深度理解。</string>
+  <string name="onb2_step1_title">几分钟内</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>会列出你的文件并读取其中的文件名和文字，让你马上就能开始搜索。</string>
+  <string name="onb2_step2_title">接下来的几小时</string>
+  <string name="onb2_step2_body">随后它会理解每张照片和文档的主题，这样即使文件里没有出现原词，搜索“学费收据”也能精准找到对应文件。这对手机而言是一项耗时较长的工作。</string>
+  <string name="onb2_step3_title">主要在充电时进行</string>
+  <string name="onb2_step3_body">为节省电量，<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>会在充电时完成耗时较长的部分。只需夜间插电放置一次即可。你可以随时查看进度、暂停或调整设置。</string>
+  <string name="onb3_eyebrow">两项权限</string>
+  <string name="onb3_title">允许<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>查看你的文件</string>
+  <string name="onb3_files_title">所有文件访问权限</string>
+  <string name="onb3_files_body">需要此权限才能查看各个文件夹中的文件（例如 WhatsApp 文档）。<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>仅读取文件，绝不会更改、移动或删除任何内容。</string>
+  <string name="onb3_files_action">打开设置</string>
+  <string name="onb3_files_granted">已允许</string>
+  <string name="onb3_files_hint">在打开的列表中开启“授予管理所有文件的权限”，然后返回此处。</string>
+  <string name="onb3_notif_title">通知（可选）</string>
+  <string name="onb3_notif_body">仅用于让<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>在读取完成时通知你，不做其他用途。</string>
+  <string name="onb3_notif_action">允许</string>
+  <string name="onb3_notif_granted">已允许</string>
+  <string name="onb4_eyebrow">可选扩展</string>
+  <string name="onb4_title">添加扩展组件？</string>
+  <string name="onb4_body">不添加这些组件，<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>同样可以正常使用。每个组件都能强化一项特定能力。因为<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>从不联网，你需要先将对应文件复制到“下载”文件夹。</string>
+  <string name="onb4_add">添加</string>
+  <string name="onb4_not_now">暂不添加</string>
+  <string name="onb4_added">已添加</string>
+  <string name="onb4_skipped">已跳过，之后可随时添加。</string>
+  <string name="onb4_footer">之后可在“设置 → 扩展组件”中更改。</string>
+  <string name="search_hint">搜索你的文件</string>
+  <string name="search_hint_a11y">按文字或画面内容搜索你的文件</string>
+  <string name="search_clear">清除搜索</string>
+  <string name="search_searching">正在搜索</string>
+  <string name="search_settings">设置</string>
+  <string name="search_nothing_title">未找到结果</string>
+  <string name="search_nothing_body">没有与“%1$s”匹配的文件。</string>
+  <string name="search_nothing_try_all">请尝试减少或更换关键词，或在“全部”中搜索。</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>仍在学习你的文件，结果之后可能会更新，请稍后再试。</string>
+  <string name="search_repairing_note">搜索索引正在自动修复。名称和文字搜索仍可使用，语义搜索将在几分钟后恢复。</string>
+  <string name="search_incomplete_note">名称和文字搜索现已可用。语义搜索仍在学习中，后续会出现更多匹配结果。</string>
+  <string name="search_incomplete_note_charger">名称和文字搜索现已可用。按语义搜索（例如搜索“摩托”查找摩托车照片）将在手机充电时启动。</string>
+  <string name="search_weak_toggle">较弱匹配（%1$d）</string>
+  <string name="search_weak_only">没有高度匹配的结果，以下是相近项。</string>
+  <string name="search_weak_expand">显示较弱匹配</string>
+  <string name="search_weak_collapse">隐藏较弱匹配</string>
+  <string name="search_fresh_title">暂无可显示内容</string>
+  <string name="search_fresh_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>发现你的文件后，最新文件会显示在这里。在上方输入内容即可搜索。</string>
+  <string name="search_recent_empty_filter">暂无此类文件。</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>尚无法查看你的文件</string>
+  <string name="access_banner_body">请允许“所有文件访问权限”以便读取文件，它绝不会更改任何内容。</string>
+  <string name="snack_no_app">此手机上没有可打开该文件的应用。</string>
+  <string name="snack_sample">这是一个示例文件，无法打开。</string>
+  <string name="settings_title">设置</string>
+  <string name="settings_back">返回</string>
+  <string name="settings_section_reading">读取</string>
+  <string name="learn_speed_title">学习速度</string>
+  <string name="learn_gentle">轻柔</string>
+  <string name="learn_gentle_hint">仅在充电时使用较少线程读取。耗电与发热最低；新文件会等到充电时再处理。</string>
+  <string name="learn_balanced">均衡</string>
+  <string name="learn_balanced_hint">推荐方式。充电时完整读取整个图库；使用电池时仅处理新文件和快速识别。</string>
+  <string name="learn_fast">快速</string>
+  <string name="learn_fast_hint">使用电池时也会全面读取，仅在你使用其他应用时暂停。完成更快，但耗电更多且发热更明显。</string>
+  <string name="settings_section_kinds">读取内容</string>
+  <string name="settings_recordings">语音消息和录音</string>
+  <string name="settings_recordings_hint">识别其中的人声与环境声，方便日后搜索。</string>
+  <string name="settings_deeper">深度声音搜索（较慢）：音乐与其他声音</string>
+  <string name="settings_deeper_hint">不仅按词语，还能按声音特征查找音频。在入门级手机上，每分钟音频约需 15 秒读取时间。</string>
+  <string name="settings_section_addons">扩展组件</string>
+  <string name="addons_intro">可选扩展，用于增强搜索能力。由于<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>从不联网，你需要先将每个扩展文件复制到“下载”文件夹。所有内容均保存在本机。</string>
+  <string name="addons_status_not_added">未添加</string>
+  <string name="addons_status_adding">正在添加</string>
+  <string name="addons_status_added">已添加</string>
+  <string name="addons_status_soon">即将推出</string>
+  <string name="addons_size">大小：%1$s</string>
+  <string name="addons_add">添加</string>
+  <string name="addons_add_with_size">添加（%1$s）</string>
+  <string name="addons_remove">移除，可释放 %1$s</string>
+  <string name="addons_on">已开启</string>
+  <string name="addons_off">已关闭</string>
+  <string name="addons_adding_pct">正在校验并添加… %1$d%%</string>
+  <string name="addons_adding">正在校验并添加…</string>
+  <string name="addons_try_again">重试</string>
+  <string name="addons_soon_hint">尚未准备就绪，上线后会显示在这里。</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g>在“下载”文件夹中未找到 %1$s。请将其复制到该文件夹后重试。</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>需要“所有文件访问权限”才能读取“下载”文件夹。开启后再重试。</string>
+  <string name="addons_problem_bad">“下载”文件夹中的文件已损坏或不匹配，因此<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>未使用该文件。请重新复制后再试。</string>
+  <string name="addons_problem_unavailable">当前版本暂不支持添加此扩展组件。</string>
+  <string name="addons_add_title">添加 %1$s</string>
+  <string name="addons_add_install">安装</string>
+  <string name="addons_download_browser">在浏览器中下载</string>
+  <string name="addons_download_return_hint">文件下载到“下载”文件夹完成后，返回此处并轻点“安装”。</string>
+  <string name="addons_no_browser">未找到可打开下载链接的浏览器应用。</string>
+  <string name="addons_remove_title">移除 %1$s？</string>
+  <string name="addons_remove_body">此操作将释放 %1$s 并关闭该功能。<xliff:g id="app_name" example="Trawl">%2$s</xliff:g>已学习的文字和语义在文件重新读取前仍会保留。你可随时重新添加。</string>
+  <string name="addons_remove_confirm">移除</string>
+  <string name="settings_section_excluded">已跳过的文件夹</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>不会读取这些文件夹中的任何内容。</string>
+  <string name="settings_excluded_empty">无。<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>会读取它能看到的所有文件夹。</string>
+  <string name="settings_excluded_remove">不再跳过 %1$s</string>
+  <string name="settings_excluded_bad">无法从此处选择该文件夹。请选择手机主存储中的文件夹。</string>
+  <string name="onb_scope_eyebrow">由你决定</string>
+  <string name="scope_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>应该搜索哪些内容？</string>
+  <string name="scope_intro">关闭不想被搜到的类别，对应文件会立即从搜索结果中移出；再次开启后又会恢复。</string>
+  <string name="scope_counts_unknown"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>能够访问你的文件后，这里会显示文件数量。</string>
+  <string name="scope_private">隐藏文件夹、包含 .nomedia 的文件夹以及其他应用的私有文件夹绝不会被读取。</string>
+  <string name="scope_added_title">你添加的文件夹</string>
+  <string name="scope_add">添加文件夹</string>
+  <string name="scope_added_remove">停止搜索 %1$s</string>
+  <string name="scope_exclude">排除文件夹</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">有 %1$d 个文件因超出本机内存限制而被跳过，其余文件均可正常搜索。</item>
+    <item quantity="other">有 %1$d 个文件因超出本机内存限制而被跳过，其余文件均可正常搜索。</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">有 %1$d 个文件无法读取（可能已损坏或格式不受本机支持），但你仍可按文件名找到它。</item>
+    <item quantity="other">有 %1$d 个文件无法读取（可能已损坏或格式不受本机支持），但你仍可按文件名找到它们。</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s 个文件</item>
+    <item quantity="other">%1$s 个文件</item>
+  </plurals>
+  <string name="scope_group_camera">相机</string>
+  <string name="scope_group_screenshots">截图</string>
+  <string name="scope_group_whatsapp_images">WhatsApp 图片</string>
+  <string name="scope_group_whatsapp_video">WhatsApp 视频</string>
+  <string name="scope_group_whatsapp_documents">WhatsApp 文档</string>
+  <string name="scope_group_whatsapp_voice">WhatsApp 语音消息</string>
+  <string name="scope_group_whatsapp_status">WhatsApp 动态</string>
+  <string name="scope_group_downloads">下载</string>
+  <string name="scope_group_documents">文档</string>
+  <string name="scope_group_music">音乐和录音</string>
+  <string name="scope_group_other">其他文件夹</string>
+  <string name="settings_section_storage">已用存储空间</string>
+  <string name="settings_storage_index">搜索索引</string>
+  <string name="settings_storage_model">AI 模型</string>
+  <string name="settings_delete">删除<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>学到的全部内容</string>
+  <string name="settings_delete_hint">删除<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>从你的文件中读取的索引和临时文件。你自己的文件不会被改动。</string>
+  <string name="settings_delete_title">删除<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>学到的全部内容？</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>将立即删除你的文件索引：包括文件名、文档中的文字、照片和截图中识别的文字、视频和语音消息的转写内容，以及 AI 为各文件生成的语义记录。临时文件和问题报告也会一并删除。\n\n你自己的文件不会被改动。各项设置（包括已跳过的文件夹）均会保留。\n\n随后<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>会停止读取，在轻点“继续”之前搜索结果将保持为空。</string>
+  <string name="settings_delete_done">已删除 %1$s。<xliff:g id="app_name" example="Trawl">%2$s</xliff:g>已暂停，轻点“继续”即可恢复。</string>
+  <string name="settings_storage_model_hint">语义搜索必需。</string>
+  <string name="settings_storage_index_hint">数据库及其日志。</string>
+  <string name="settings_storage_estimate">全部文件读取完成时</string>
+  <string name="settings_storage_estimate_value">约 %1$s</string>
+  <string name="settings_storage_memory">搜索时的内存占用</string>
+  <string name="settings_storage_memory_hint">仅在打开<xliff:g id="app_name" example="Trawl">%2$s</xliff:g>时占用。全部文件读取完成时约为 %1$s。</string>
+  <string name="settings_storage_remove">移除</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>绝不消耗移动数据流量：它没有任何网络权限。</string>
+  <string name="settings_delete_confirm">删除</string>
+  <string name="settings_cancel">取消</string>
+  <string name="settings_section_appearance">外观</string>
+  <string name="settings_theme_system">跟随系统</string>
+  <string name="settings_theme_light">浅色</string>
+  <string name="settings_theme_dark">深色</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>意外停止。是否发送报告以帮助修复？</string>
+  <string name="report_card_body">报告不包含文件名、搜索词或你的文件内容。你可以先审阅，只有在自己的邮件应用中点击发送后才会发出。</string>
+  <string name="report_send">发送</string>
+  <string name="report_not_now">暂不</string>
+  <string name="report_view">查看报告</string>
+  <string name="report_close">关闭</string>
+  <string name="report_send_email">通过邮件发送</string>
+  <string name="report_send_whatsapp">通过 WhatsApp 发送</string>
+  <string name="report_send_whatsapp_file">在 WhatsApp 中发送完整报告</string>
+  <string name="report_no_email">此手机上未找到邮件应用。请使用“查看报告”阅读内容，或安装一个邮件应用。</string>
+  <string name="report_no_whatsapp">无法打开 WhatsApp。</string>
+  <string name="report_building">正在准备报告…</string>
+  <string name="report_dialog_title">问题报告</string>
+  <string name="report_dialog_hint">以下为将要发送的全部内容，不包含你的文件、文件夹和搜索记录。</string>
+  <string name="settings_section_report">报告问题</string>
+  <string name="settings_report_hint">打开邮件应用并准备好待发送的报告。报告仅包含手机与<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>版本及<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>遇到的错误，不包含任何文件名、搜索词或文件内容。你可以先查看，只有在邮件应用中点击发送后才会发出。</string>
+  <string name="settings_report_note">发生了什么问题？（可选）</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>在本机最多保留 10 份报告，共约 100 KB。执行“删除<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>学到的全部内容”即可一并清除。</string>
+  <string name="settings_section_about">关于</string>
+  <string name="settings_about_version">版本 %1$s</string>
+  <string name="settings_about_model">搜索基于 Google 的 EmbeddingGemma 2（Apache 2.0），完全在这部手机本地运行。</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>没有联网权限。你的文件以及从中学习到的信息绝不会离开这部手机。</string>
+  <string name="settings_about_maker">由 Crane AI Labs 打造。</string>
+  <string name="settings_check_updates">检查更新</string>
+  <string name="settings_check_updates_hint">在浏览器中打开下载页面。</string>
+  <string name="settings_licences">许可证与致谢</string>
+  <string name="licences_title">许可证与致谢</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>基于以下项目构建。这些声明既是许可证的要求，也是我们的致谢。</string>
+  <string name="licences_section_required">声明</string>
+  <string name="licences_section_components"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>中的其他组件</string>
+  <string name="licences_section_texts">完整许可证文本</string>
+  <string name="licences_show">显示全文</string>
+  <string name="licences_hide">隐藏全文</string>
+  <string name="settings_close">关闭</string>
+</resources>

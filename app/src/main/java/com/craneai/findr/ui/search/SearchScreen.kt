@@ -52,6 +52,7 @@ import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.AutoAwesomeMosaic
+import androidx.compose.material.icons.outlined.BatteryChargingFull
 import androidx.compose.material.icons.outlined.CleaningServices
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Search
@@ -374,6 +375,7 @@ fun SearchScreen(
     gridState = gridState,
     allowCollapse = !selecting && !bentoOpen && !fieldFocused.value && state.feed.isNotEmpty() && !state.nothingFound,
     resetKey = Triple(state.mode, state.filter, state.resultsQuery),
+    autoCollapseOnReset = shouldAutoCollapseOnKindPick(state.filter, state.query),
   )
   val shownCount = remember(state.feed, state.mode, state.query, state.similar, state.nothingFound) {
     if ((state.query.isBlank() && state.similar == null) || state.nothingFound) null
@@ -514,6 +516,7 @@ fun SearchScreen(
             gridState = gridState, onConsumeScrollRestore = searchViewModel::consumeScrollRestore,
             bottomDockPadding = if (selecting) 84.dp else if (morphChrome.collapsed && !bentoOpen) 76.dp else 88.dp,
             onMoreOptions = { f -> actionUri = f.uri },
+            onOpenIndexSheet = openSheet,
           )
         }
       }
@@ -605,7 +608,7 @@ fun SearchScreen(
           focusHold = focusHold,
           focusRequester = searchFocusRequester,
           applyInsets = false,
-          learning = { LiveLearningLine(indexViewModel) },
+          learningHairline = { m -> LiveLearningHairline(indexViewModel, m) },
         )
       }
     }
@@ -764,14 +767,59 @@ internal fun IndexStatus.learning(): Learning? {
   return Learning(filesUnderstood, filesReadable, charger, paused = phase == IndexPhase.PAUSED || phase == IndexPhase.ERROR)
 }
 
+/** Pure ambient progress fraction for the 2 dp Sun-Gold hairline inside the search bar top edge (null when idle/done). */
+internal fun IndexStatus.learningProgress(): Float? {
+  if (!modelReady) return null
+  val l = learning() ?: return null
+  if (l.paused) return null
+  return (l.understood.toFloat() / l.known.coerceAtLeast(1)).coerceIn(0.06f, 0.99f)
+}
+
 /**
- * The meter and the "still learning" note, folded into one part of the line under the results while typing: "Still learning:
- * 1,240 of 3,000 · more results may appear". Nothing when every file is understood. Follows the live status in its own scope.
+ * 2 dp Sun-Gold ambient progress hairline tucked along the inner top edge of the 56 dp search bar.
+ * Follows live status in its own tiny scope: 0 dp added height, 0 words cluttering typing, 0 ms IME-dismiss linger.
  */
 @Composable
-private fun LiveLearningLine(indexViewModel: IndexViewModel) {
-  val learning by remember(indexViewModel) { indexViewModel.status.map { it.learning() }.distinctUntilChanged() }
-    .collectAsStateWithLifecycle(initialValue = null)
+private fun LiveLearningHairline(indexViewModel: IndexViewModel, modifier: Modifier = Modifier) {
+  val progress by remember(indexViewModel) {
+    indexViewModel.status.map { it.learningProgress() }.distinctUntilChanged()
+  }.collectAsStateWithLifecycle(initialValue = null)
+  val target = progress ?: return
+  val reduce = LocalReduceMotion.current
+  val animated by animateFloatAsState(
+    targetValue = target,
+    animationSpec = motionTween(reduce, Motion.Standard),
+    label = "dockLearningHairline",
+  )
+  val t = LocalSunlight.current
+  Box(
+    modifier
+      .height(2.5.dp)
+      .testTag("dock-learning-hairline"),
+  ) {
+    Box(
+      Modifier
+        .fillMaxWidth(animated)
+        .height(2.5.dp)
+        .background(t.marker),
+    )
+  }
+}
+
+/**
+ * Quiet bottom-of-list footer while the index is still learning: "Still learning: 1,240 of 3,000 · more results may appear".
+ * Tucked at the end of the results list instead of above the search bar so typing stays crisp and uncluttered; on thin results
+ * (1-2 matches) it sits gently right below them and taps open the full index detail sheet.
+ */
+@Composable
+private fun LiveLearningFooter(
+  indexViewModel: IndexViewModel,
+  onClick: () -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  val learning by remember(indexViewModel) {
+    indexViewModel.status.map { if (it.modelReady) it.learning() else null }.distinctUntilChanged()
+  }.collectAsStateWithLifecycle(initialValue = null)
   val l = learning ?: return
   val t = LocalSunlight.current
   val text = stringResource(
@@ -782,24 +830,28 @@ private fun LiveLearningLine(indexViewModel: IndexViewModel) {
     },
     formatCount(l.understood), formatCount(l.known),
   )
-  Row(verticalAlignment = Alignment.CenterVertically) {
-    Icon(Icons.Outlined.Schedule, contentDescription = null, tint = t.ink2, modifier = Modifier.size(18.dp))
+  Row(
+    modifier
+      .fillMaxWidth()
+      .clip(MaterialTheme.shapes.small)
+      .clickable(role = Role.Button, onClick = onClick)
+      .padding(horizontal = Sun.S4, vertical = Sun.S12),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    Icon(
+      if (l.charger) Icons.Outlined.BatteryChargingFull else Icons.Outlined.Schedule,
+      contentDescription = null,
+      tint = t.ink2,
+      modifier = Modifier.size(16.dp),
+    )
     Spacer(Modifier.width(Sun.S8))
     Text(text, style = SunType.Caption, color = t.ink2)
   }
 }
 
-/** The note above results while the index is still filling in; it says why meaning is not ready when it is the charger. */
-@Composable
-private fun LiveIncompleteNote(indexViewModel: IndexViewModel) {
-  val note by remember(indexViewModel) { indexViewModel.status.map { incompleteNote(it) }.distinctUntilChanged() }
-    .collectAsStateWithLifecycle(initialValue = IncompleteNoteKind.MEANING)
-  when (note) {
-    IncompleteNoteKind.NONE -> {}
-    IncompleteNoteKind.CHARGER -> IncompleteNote(waitingForCharger = true)
-    IncompleteNoteKind.MEANING -> IncompleteNote(waitingForCharger = false)
-  }
-}
+/** Whether the quiet bottom-of-list learning footer should be attached to the results grid. */
+internal fun showLearningFooter(mode: SearchMode, indexIncomplete: Boolean, nothingFound: Boolean, hasItems: Boolean): Boolean =
+  mode == SearchMode.RESULTS && indexIncomplete && !nothingFound && hasItems
 
 internal enum class IncompleteNoteKind { NONE, CHARGER, MEANING }
 
@@ -902,6 +954,7 @@ private fun Results(
   /** Bottom inset padding so the last feed item scrolls cleanly above the floating BottomMorphDock / DynamicLensPill. */
   bottomDockPadding: androidx.compose.ui.unit.Dp = 88.dp,
   onMoreOptions: ((IndexedFile) -> Unit)? = null,
+  onOpenIndexSheet: () -> Unit = {},
 ) {
   val reduce = LocalReduceMotion.current
   val short = shortTop != null
@@ -975,8 +1028,6 @@ private fun Results(
 
   val notes: @Composable () -> Unit = {
     if (state.mode == SearchMode.RESULTS && state.repairing) RepairingNote()
-    // While typing the note is folded into the line under the results (LiveLearningLine), with the meter.
-    if (state.mode == SearchMode.RESULTS && state.indexIncomplete && !state.nothingFound && !compactRows) LiveIncompleteNote(indexViewModel)
   }
   // A short window keeps the top of the screen in the list: not while typing (the keyboard has taken the room; the meter and the
   // note fold into the line under the results then), and the notes ride with it.
@@ -1132,6 +1183,11 @@ private fun Results(
                 MainAppRow(app = app, onOpen = openApp, compact = compactItem, modifier = motion)
               }
               is FeedItem.WeakToggle -> WeakToggle(item, onToggleWeak, motion)
+            }
+          }
+          if (showLearningFooter(state.mode, state.indexIncomplete, state.nothingFound, shownFeed.isNotEmpty())) {
+            item(key = "learning-footer", span = { GridItemSpan(maxLineSpan) }, contentType = "learning-footer") {
+              LiveLearningFooter(indexViewModel, onClick = onOpenIndexSheet, modifier = Modifier.testTag("learning-footer"))
             }
           }
         }

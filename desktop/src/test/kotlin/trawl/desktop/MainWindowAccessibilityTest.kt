@@ -16,6 +16,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.runComposeUiTest
 import com.craneai.findr.core.KindFilter
 import java.io.File
 import java.nio.file.Files
@@ -108,8 +109,6 @@ class MainWindowAccessibilityTest {
   @Test fun everyFolderRemoveButtonSaysWhichFolder() = runComposeUiTest {
     val c = controller()
     setContent { SunlightTheme(trawl.desktop.ThemeChoice.LIGHT) { SettingsScreen(c) } }
-    onAllNodes(hasText(t("settings_nav_folders")))[0].performClick()
-    waitForIdle()
     val folder = File(c.settings.value.folders.first())
     onNodeWithContentDescription("Remove ${folder.name}").assertExists()
   }

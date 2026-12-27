@@ -9,9 +9,19 @@ package trawl.desktop
 object Plurals {
   fun category(language: String, n: Long): String {
     val a = Math.abs(n)
-    return when (language) {
-      "yo" -> "other"                                                        // Yoruba has one form
-      "fr", "pt", "am", "zu" -> if (a == 0L || a == 1L) "one" else "other"   // 0 and 1 share the singular
+    val base = language.substringBefore('-').substringBefore('_').lowercase(java.util.Locale.ROOT)
+    return when (base) {
+      "yo", "zh", "ja", "ko", "vi", "th", "id", "ms" -> "other"              // languages with invariant plural form
+      "fr", "pt", "am", "zu", "hi" -> if (a == 0L || a == 1L) "one" else "other"   // 0 and 1 share the singular
+      "ru", "uk", "be", "hr", "sr", "bs" -> {                                 // CLDR East/South Slavic (1 файл, 2-4 файла, 5-20 файлов)
+        val mod10 = a % 10L
+        val mod100 = a % 100L
+        when {
+          mod10 == 1L && mod100 != 11L -> "one"
+          mod10 in 2L..4L && mod100 !in 12L..14L -> "few"
+          else -> "many"
+        }
+      }
       "ar" -> when {
         a == 0L -> "zero"
         a == 1L -> "one"

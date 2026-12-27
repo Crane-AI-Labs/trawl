@@ -123,6 +123,24 @@ class IndexAdminTest {
     assertNotNull(store.meta(IndexAdmin.FORMATS_KEY))
   }
 
+  @Test fun filesFailedByTheFullVectorIndexAreQueuedOnce() {
+    add("a.pdf", FileKind.PDF, state = FileState.FAILED, detail = "arraycopy: last destination index 204073728 out of bounds for short[204072960]")
+    add("b.jpg", FileKind.IMAGE, state = FileState.FAILED, detail = "Java heap space")
+    add("c.png", FileKind.IMAGE, state = FileState.FAILED, detail = "unreadable picture")
+    add("d.txt", FileKind.DOCUMENT, state = FileState.UNDERSTOOD)
+    val log = ArrayList<String>()
+    assertEquals(2, IndexAdmin.rereadVectorOverflow(store) { log += it })
+    assertEquals(FileState.SEARCHABLE.db to null, stateOf("a.pdf"))
+    assertEquals(FileState.SEARCHABLE.db to null, stateOf("b.jpg"))
+    assertEquals(FileState.FAILED.db, stateOf("c.png").first, "another failure stays failed")
+    assertEquals(FileState.UNDERSTOOD.db, stateOf("d.txt").first)
+    assertEquals(listOf("2 files go back in the queue: they failed when the vectors outgrew the memory"), log)
+    // Once per index: a file that fails the same way later is not queued again at the next start.
+    add("e.jpg", FileKind.IMAGE, state = FileState.FAILED, detail = "Java heap space")
+    assertEquals(0, IndexAdmin.rereadVectorOverflow(store))
+    assertEquals(FileState.FAILED.db, stateOf("e.jpg").first)
+  }
+
   @Test fun legacyWorkbooksAreQueuedOnceEvenWhereTheFirstCleanUpRan() {
     store.setMeta(IndexAdmin.FORMATS_KEY, "1")   // an index that already ran the first formats clean-up
     add("budget.xls", FileKind.DOCUMENT, state = FileState.UNDERSTOOD, detail = IndexStore.NAME_ONLY)

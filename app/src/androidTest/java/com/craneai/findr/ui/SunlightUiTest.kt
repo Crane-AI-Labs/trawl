@@ -235,7 +235,7 @@ class SunlightUiTest {
   /** While typing (keyboard up) a row is one line each for name, meta and snippet: shorter, and the targets stay 56 dp. */
   @Test fun aCompactRowIsShorterAndKeepsItsTargets() {
     val long = file.copy(name = "school_fees_receipt_nile_valley_primary_term2_2026_final_copy.pdf")
-    val hit = SearchHit(long, 1.0, MatchReason.WORDS, snippet = "BRIGHT HILL PRIMARY SCHOOL OFFICIAL «RECEIPT» Receipt No: BH-2026-0412 received from")
+    val hit = SearchHit(long, 1.0, MatchReason.WORDS, snippet = "BRIGHT HILL PRIMARY SCHOOL OFFICIAL \u0001RECEIPT\u0002 Receipt No: BH-2026-0412 received from")
     var compact by mutableStateOf(false)
     show { FileRow(hit, onOpen = {}, onShare = {}, onCopy = {}, onToggle = {}, compact = compact) }
     val fullHeight = rule.onNodeWithContentDescription("${long.name}, ", substring = true).fetchSemanticsNode().boundsInRoot.height

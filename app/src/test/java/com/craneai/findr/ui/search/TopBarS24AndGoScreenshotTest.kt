@@ -32,7 +32,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Verifies S24 top-bar UX layout and contrast:
+ * Verifies the live S24 top-bar UX polish:
  *  - Original full-size 32dp Trawl Wordmark restored (with 7-tap Data Map trigger intact).
  *  - Zero bloated "OFFLINE" pill in the top bar.
  *  - Prominent, unmistakable "Clean" button right at the top alongside Topics and Settings.

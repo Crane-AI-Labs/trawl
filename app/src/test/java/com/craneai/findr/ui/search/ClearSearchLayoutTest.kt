@@ -110,14 +110,18 @@ class ClearSearchLayoutTest {
     assertOneFilterBlock("home before the search")
 
     // A phone whose newest things are pictures: open the Rising 2x3 Bento sheet and pick Photos.
+    // v1.3.2 auto-dismisses the sheet and morphs straight into DynamicLensPill; tap the pill to focus & type.
     if (photosOnly) {
       rule.onNode(androidx.compose.ui.test.hasTestTag("bento-trigger")).performClick()
       rule.waitForIdle()
       rule.onNode(androidx.compose.ui.test.hasTestTag("bento-card-photos")).performClick()
       waitFor("photo grid", search) { it.filter == KindFilter.PHOTOS && it.mode == SearchMode.RECENT && it.feed.any { f -> f is FeedItem.Cell } }
-      rule.onNode(androidx.compose.ui.test.hasTestTag("bento-trigger")).performClick()
+      rule.mainClock.advanceTimeBy(300)
       rule.waitForIdle()
       save("$name-1b-photos")
+      rule.onNode(androidx.compose.ui.test.hasTestTag("pill-expand-trigger")).performClick()
+      rule.mainClock.advanceTimeBy(300)
+      rule.waitForIdle()
     }
     rule.onNode(hasContentDescription("Search your files by", substring = true)).performTextInput(query)
     if (keyboard) setIme(true)

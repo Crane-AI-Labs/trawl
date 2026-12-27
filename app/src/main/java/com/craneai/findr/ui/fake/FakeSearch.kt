@@ -1,5 +1,6 @@
 package com.craneai.findr.ui.fake
 
+import com.craneai.findr.core.HighlightMarkers
 import com.craneai.findr.core.FileKind
 import com.craneai.findr.core.KindFilter
 import com.craneai.findr.core.Locator
@@ -50,15 +51,15 @@ internal object FakeSearch {
     return textWords.any { w -> family.any { f -> wordMatches(f, w) } }
   }
 
-  /** Wraps every token match in « ». */
+  /** Wraps every token match in [HighlightMarkers.OPEN] / [HighlightMarkers.CLOSE]. */
   private fun mark(text: String, tokens: List<String>): String {
     val sb = StringBuilder()
     var i = 0
-    val m = Regex("[\\p{L}\\p{N}]+").findAll(text).toList()
+    val m = Regex("[\\p{L}\\p{M}\\p{N}]+").findAll(text).toList()
     for (match in m) {
       sb.append(text, i, match.range.first)
-      val hit = tokens.any { wordMatches(it, match.value.lowercase()) }
-      if (hit) sb.append('«').append(match.value).append('»') else sb.append(match.value)
+      val hit = tokens.any { wordMatches(it, match.value.lowercase(java.util.Locale.ROOT)) }
+      if (hit) sb.append(HighlightMarkers.OPEN).append(match.value).append(HighlightMarkers.CLOSE) else sb.append(match.value)
       i = match.range.last + 1
     }
     sb.append(text, i, text.length)
@@ -67,7 +68,7 @@ internal object FakeSearch {
 
   /** ~110 characters around the first marked word. */
   private fun window(marked: String): String {
-    val at = marked.indexOf('«').coerceAtLeast(0)
+    val at = marked.indexOf(HighlightMarkers.OPEN).coerceAtLeast(0)
     val from = (at - 40).coerceAtLeast(0)
     val to = (from + 120).coerceAtMost(marked.length)
     return SnippetEdges.window(marked, from, to)

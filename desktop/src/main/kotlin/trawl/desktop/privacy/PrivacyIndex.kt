@@ -29,6 +29,11 @@ interface PrivacyIndex {
   /** A picture's score, or null for "tried, cannot be read". */
   fun saveLooksPrivate(fileId: Long, score: Float?)
 
+  /** Saves a batch of picture scores in one transaction to avoid per-photo WAL commit churn. */
+  fun saveLooksPrivateBatch(entries: List<Pair<Long, Float?>>) {
+    for ((fileId, score) in entries) saveLooksPrivate(fileId, score)
+  }
+
   /** A different model clears every score so the pictures are scored again. */
   fun ensurePrivateModel(model: String): Boolean
 
@@ -49,6 +54,7 @@ class StorePrivacyIndex(private val store: IndexStore, private val access: Index
   override fun sensitiveCount() = read(0) { store.sensitiveCount() }
   override fun nextForPrivateScore(limit: Int, kinds: Set<FileKind>) = read(emptyList()) { store.nextForPrivateScore(limit, kinds) }
   override fun saveLooksPrivate(fileId: Long, score: Float?) = read(Unit) { store.saveLooksPrivate(fileId, score) }
+  override fun saveLooksPrivateBatch(entries: List<Pair<Long, Float?>>) = read(Unit) { store.saveLooksPrivateBatch(entries) }
   override fun ensurePrivateModel(model: String) = read(false) { store.ensurePrivateModel(model) }
   override fun clearLooksPrivate() = read(0) { store.clearLooksPrivate() }
   override fun privateScoreCounts() = read(0 to 0) { store.privateScoreCounts() }

@@ -78,17 +78,19 @@ class OrtPrivateScorer(private val modelFile: File, private val threads: Int = 2
     session = null
   }
 
-  private fun open(): OrtSession = OrtSession.SessionOptions().use { options ->
-    options.setIntraOpNumThreads(threads)
-    options.setInterOpNumThreads(1)
-    options.setExecutionMode(OrtSession.SessionOptions.ExecutionMode.SEQUENTIAL)
-    options.setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
-    options.addConfigEntry("session.intra_op.allow_spinning", "0")
-    // Lean memory, as on the phone: one fixed 384 px input, so an arena has nothing to reuse.
-    options.setCPUArenaAllocator(false)
-    options.setMemoryPatternOptimization(false)
-    options.addConfigEntry("session.use_device_allocator_for_initializers", "1")
-    env().createSession(modelFile.absolutePath, options)
+  private fun open(): OrtSession {
+    val options = OrtSession.SessionOptions().apply {
+      setIntraOpNumThreads(threads)
+      setInterOpNumThreads(1)
+      setExecutionMode(OrtSession.SessionOptions.ExecutionMode.SEQUENTIAL)
+      setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
+      addConfigEntry("session.intra_op.allow_spinning", "0")
+      // Lean memory, as on the phone: one fixed 384 px input, so an arena has nothing to reuse.
+      setCPUArenaAllocator(false)
+      setMemoryPatternOptimization(false)
+      addConfigEntry("session.use_device_allocator_for_initializers", "1")
+    }
+    return env().createSession(modelFile.absolutePath, options)
   }
 
   companion object {
@@ -128,6 +130,12 @@ class PrivacyPass(
   fun run(): Int {
     if (!scorer.available()) return 0
     index.ensurePrivateModel(PrivateLook.MODEL)
+    val pending = ArrayList<Pair<Long, Float?>>(BATCH)
+    fun flushPending() {
+      if (pending.isEmpty()) return
+      index.saveLooksPrivateBatch(pending)
+      pending.clear()
+    }
     try {
       while (!stopped()) {
         val batch = index.nextForPrivateScore(BATCH, kinds)
@@ -143,11 +151,13 @@ class PrivacyPass(
           } catch (_: Exception) {
             null   // this picture cannot be read: mark it, move on
           }
-          index.saveLooksPrivate(row.id, score)
+          pending += row.id to score
           done++
         }
+        flushPending()
       }
     } finally {
+      runCatching { flushPending() }
       scorer.release()
     }
     return done

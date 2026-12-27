@@ -1,16 +1,15 @@
 package com.craneai.findr.core
 
 /**
- * Single canonical source of truth for file/type filters across Quick Panel (`type:...`), Main UI, Desktop CLI
- * (`trawl search --kind ...`), and Local MCP (`trawl_search(kind=...)`).
+ * Canonical source of truth for file/type filters across Quick Panel, Main Search, and Semantic App Search.
  *
  * Accepts both singular and plural forms plus natural aliases case-insensitively so every Trawl surface behaves
  * identically (`photo`/`photos`/`img`/`image`/`picture`, `doc`/`docs`/`document`/`pdf`, `app`/`apps`, etc.).
  */
 enum class FileKindFilter(
-  /** Canonical lowercase wire value used in MCP JSON schemas and CLI flags. */
+  /** Canonical lowercase wire value. */
   val wireKey: String,
-  /** Human-readable pill / UI display label. */
+  /** Human-readable display label. */
   val displayLabel: String,
   /** Corresponding indexed-file [KindFilter], or `null` for [APPS] (which searches installed applications, not indexed files). */
   val kindFilter: KindFilter?,
@@ -31,7 +30,6 @@ enum class FileKindFilter(
   val isApps: Boolean get() = this == APPS
 
   companion object {
-    /** Canonical lookup table mapping every accepted lowercase alias to its [FileKindFilter]. */
     private val ALIASES: Map<String, FileKindFilter> = buildMap {
       fun add(target: FileKindFilter, vararg aliases: String) {
         for (a in aliases) put(a, target)

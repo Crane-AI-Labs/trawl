@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> заблокирован</string>
+  <string name="lock_body">Разблокируйте с помощью отпечатка пальца, лица, PIN-кода или графического ключа.</string>
+  <string name="lock_button">Разблокировать</string>
+  <string name="quick_device_locked">Разблокируйте телефон для поиска.</string>
+  <string name="lock_prompt_title">Разблокировать <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Используйте блокировку экрана телефона</string>
+  <string name="settings_section_privacy">Приватность</string>
+  <string name="privacy_lock_title">Блокировать <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Запрашивать отпечаток пальца, лицо, PIN-код или графический ключ перед показом результатов.</string>
+  <string name="privacy_lock_needs_screen_lock">Сначала настройте блокировку экрана телефона (Настройки, Безопасность). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> использует тот же способ разблокировки.</string>
+  <string name="privacy_lock_on_prompt">Включить блокировку <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Отключить блокировку <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Снова блокировать через</string>
+  <string name="privacy_lock_after_now">Каждый раз</string>
+  <string name="privacy_lock_after_minutes">%1$d мин</string>
+  <string name="privacy_lock_after_hint">Сколько времени <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> может находиться в фоне без повторного запроса. Также блокируется при выключении экрана.</string>
+  <string name="privacy_recents_title">Скрывать <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> в недавних приложениях</string>
+  <string name="privacy_recents_hint">Карточка <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> будет пустой в списке недавних приложений. Ограничение: скриншоты <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> также будут заблокированы.</string>
+  <string name="privacy_show_title">Показывать конфиденциальные результаты</string>
+  <string name="privacy_show_hint">Если выключено: файлы, помеченные вами как конфиденциальные, и файлы из приватных папок скрыты из результатов и панели быстрого поиска до разблокировки.</string>
+  <string name="privacy_show_prompt">Показать конфиденциальные результаты</string>
+  <string name="privacy_pin_note">Любой, кто знает PIN-код вашего телефона, сможет открыть конфиденциальные результаты. У <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> нет собственного PIN-кода.</string>
+  <string name="privacy_no_screen_lock_note">На телефоне нет блокировки экрана, поэтому любой человек с вашим телефоном сможет открыть <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> и увидеть всё. Включите блокировку экрана для защиты.</string>
+  <string name="privacy_folders_title">Приватные папки</string>
+  <string name="privacy_folders_hint">Всё в приватной папке считается конфиденциальным. В отличие от исключённых папок, файлы всё равно читаются, чтобы вы могли искать их после разблокировки.</string>
+  <string name="privacy_folders_empty">Приватных папок нет.</string>
+  <string name="privacy_folders_add">Добавить приватную папку</string>
+  <string name="privacy_folders_bad">Эту папку нельзя сделать приватной. Выберите папку в основной памяти телефона.</string>
+  <string name="privacy_folders_remove">Больше не считать %1$s приватной</string>
+  <string name="privacy_folders_remove_prompt">Сделать папку обычной</string>
+  <string name="onb_lock_title">Блокировать <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (необязательно)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> может запрашивать отпечаток пальца, лицо, PIN-код или графический ключ перед показом результатов, чтобы посторонний с вашим телефоном не мог искать в нём. Это можно изменить в Настройках.</string>
+  <string name="onb_lock_action">Включить блокировку</string>
+  <string name="onb_lock_on">Блокировка включена</string>
+  <string name="onb_lock_no_screen_lock">На телефоне ещё нет блокировки экрана. Настройте её в системных Настройках, чтобы использовать эту функцию.</string>
+  <string name="privacy_hidden_chip">Скрыто: %1$d</string>
+  <string name="privacy_hidden_action">Показать</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">Скрыт %1$d конфиденциальный результат. Дважды нажмите, чтобы разблокировать и показать его.</item>
+    <item quantity="few">Скрыто %1$d конфиденциальных результата. Дважды нажмите, чтобы разблокировать и показать их.</item>
+    <item quantity="many">Скрыто %1$d конфиденциальных результатов. Дважды нажмите, чтобы разблокировать и показать их.</item>
+    <item quantity="other">Скрыто %1$d конфиденциальных результата. Дважды нажмите, чтобы разблокировать и показать их.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Конфиденциальные результаты показаны</string>
+  <string name="privacy_shown_action">Скрыть</string>
+  <string name="privacy_reveal_title">Показать конфиденциальные результаты</string>
+  <string name="privacy_reveal_subtitle">Используйте блокировку экрана телефона</string>
+  <string name="action_mark_sensitive">Пометить как конфиденциальное</string>
+  <string name="action_unmark_sensitive">Не конфиденциальное</string>
+  <string name="snack_marked_sensitive">Помечено как конфиденциальное. Теперь скрыто из результатов.</string>
+  <string name="snack_unmarked_sensitive">Отметка конфиденциальности снята.</string>
+  <string name="sensitive_share_title">Поделиться конфиденциальным файлом?</string>
+  <string name="sensitive_share_body">Вы пометили этот файл как конфиденциальный. Получатель сможет сохранить его и передать дальше.</string>
+  <string name="sensitive_share_confirm">Поделиться</string>
+  <string name="sensitive_copy_title">Копировать конфиденциальный файл?</string>
+  <string name="sensitive_copy_body">Вы пометили этот файл как конфиденциальный. Приложение, куда вы его вставите, получит сам файл.</string>
+  <string name="sensitive_copy_confirm">Копировать</string>
+  <string name="sensitive_cancel">Отмена</string>
+</resources>

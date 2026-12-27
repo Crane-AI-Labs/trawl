@@ -191,8 +191,13 @@ class TranscriptMomentTest {
 
   @Test fun theMatchIsFoundFromTheSnippetOrTheQueryWords() {
     val body = "the cat sat on the mat while the budget committee argued about meetings"
+    val o = com.craneai.findr.core.HighlightMarkers.OPEN
+    val c = com.craneai.findr.core.HighlightMarkers.CLOSE
     // the quoted stretch carries the match: its place in the body, not the first "the"
-    assertEquals(body.indexOf("budget"), TranscriptMarks.matchOffset(body, "…while the «budget» committee argued about…", listOf("budget")))
+    assertEquals(body.indexOf("budget"), TranscriptMarks.matchOffset(body, "…while the ${o}budget${c} committee argued about…", listOf("budget")))
+    // semantic-only Russian snippet with literal guillemets and no control markers must NOT match the guillemet as a highlight
+    val ruBody = "Договор аренды ООО «Ромашка» подписан в декабре"
+    assertNull(TranscriptMarks.matchOffset(ruBody, ruBody, emptyList()))
     // no snippet from this piece: the first word that begins like a query word, with Porter's endings tolerated
     assertEquals(body.indexOf("meetings"), TranscriptMarks.matchOffset(body, null, listOf("meeting")))
     assertEquals(body.indexOf("cat"), TranscriptMarks.matchOffset(body, null, listOf("category", "cat")))

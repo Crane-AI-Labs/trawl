@@ -5,6 +5,8 @@ import org.junit.Test
 
 /** The two ends of a snippet never show half a word (see [SnippetEdges]). */
 class SnippetEdgesTest {
+  private val o = SnippetEdges.OPEN
+  private val c = SnippetEdges.CLOSE
   private fun tidy(s: String, before: String = "", after: String = "") = SnippetEdges.tidy(s, before, after)
 
   @Test fun aStartInsideAWordLosesTheHalfWord() {
@@ -21,18 +23,18 @@ class SnippetEdgesTest {
   }
 
   @Test fun theHighlightStaysOnTheSameWords() {
-    assertEquals("…«notice» in writing", tidy("ing «notice» in writing", before = "ow"))
-    assertEquals("…a «month's» «notice»…", tidy("th a «month's» «notice»…", before = "ul"))
+    assertEquals("…${o}notice${c} in writing", tidy("ing ${o}notice${c} in writing", before = "ow"))
+    assertEquals("…a ${o}month's${c} ${o}notice${c}…", tidy("th a ${o}month's${c} ${o}notice${c}…", before = "ul"))
   }
 
   @Test fun aHalfWordThatHoldsAMatchIsKept() {
-    assertEquals("«notice» in writing", tidy("«notice» in writing", before = "a"))
-    assertEquals("pre«fix» goes on", tidy("pre«fix» goes on", before = "a"))
+    assertEquals("${o}notice${c} in writing", tidy("${o}notice${c} in writing", before = "a"))
+    assertEquals("pre${o}fix${c} goes on", tidy("pre${o}fix${c} goes on", before = "a"))
   }
 
   @Test fun anEndInsideAWordLosesTheHalfWord() {
     assertEquals("one month's notice in…", tidy("one month's notice in wri", after = "ting"))
-    assertEquals("one «month's» notice in…", tidy("one «month's» notice in wri", after = "ting"))
+    assertEquals("one ${o}month's${c} notice in…", tidy("one ${o}month's${c} notice in wri", after = "ting"))
     assertEquals("a clean end", tidy("a clean end", after = " and more"))
     assertEquals("the end of the text", tidy("the end of the text"))
   }
@@ -106,8 +108,12 @@ class SnippetEdgesTest {
   }
 
   @Test fun aTidySnippetStaysAsItIs() {
-    val once = tidy("h's «notice» in wri", before = "nt", after = "ting")
-    assertEquals("…«notice» in…", once)
+    val once = tidy("h's ${o}notice${c} in wri", before = "nt", after = "ting")
+    assertEquals("…${o}notice${c} in…", once)
     assertEquals(once, tidy(once))
+  }
+
+  @Test fun semanticOnlyGuillemetsAreTreatedAsLiteralPunctuationNotHighlights() {
+    assertEquals("…ООО «Ромашка» в…", tidy("ор ООО «Ромашка» в дек", before = "ов", after = "абре"))
   }
 }

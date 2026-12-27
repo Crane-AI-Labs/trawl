@@ -157,26 +157,38 @@ class BentoLensChromeTest {
     rule.onNodeWithTag("bento-filter-sheet", useUnmergedTree = true).assertIsDisplayed()
     rule.onNodeWithTag("bento-kind-grid", useUnmergedTree = true).assertIsDisplayed()
 
-    // Pick Photos inside the 2x3 Bento sheet and verify real filter + Sort + View toggles work!
-    rule.onNodeWithTag("bento-card-photos", useUnmergedTree = true).performClick()
-    waitFor("photos filter", search) { it.filter == KindFilter.PHOTOS }
-    rule.waitForIdle()
-
-    // 3. State 3 — Rising 2x3 Bento Sheet (with Photos highlighted in Sun-Gold!)
+    // 3. State 3: Rising 2x3 Bento Sheet open before picking Photos
     save("$prefix-3-bento-sheet")
 
-    // Toggle List view & verify Back-press dismisses Rising 2x3 Bento Sheet cleanly
+    // Toggle List view inside the open Bento sheet, then verify Back-press dismisses Rising 2x3 Bento Sheet cleanly
     rule.onNodeWithTag("view-mode-list", useUnmergedTree = true).performClick()
     waitFor("list view", search) { it.viewMode == ResultViewMode.LIST }
     rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
     rule.waitForIdle()
     assertEquals(0, rule.onAllNodesWithTag("bento-filter-sheet", useUnmergedTree = true).fetchSemanticsNodes().size)
 
-    // Re-open Bento via dock trigger, reset to All + Grid, and verify scrim-tap above sheet dismisses it cleanly
+    // Re-open Bento via dock trigger, pick Photos: v1.3.2 immediately auto-dismisses Bento & morphs to DynamicLensPill!
     rule.onNodeWithTag("bento-trigger", useUnmergedTree = true).performClick()
     rule.waitForIdle()
-    rule.onNodeWithTag("bento-card-all", useUnmergedTree = true).performClick()
+    rule.onNodeWithTag("bento-card-photos", useUnmergedTree = true).performClick()
+    waitFor("photos filter", search) { it.filter == KindFilter.PHOTOS }
+    rule.mainClock.advanceTimeBy(300)
+    rule.waitForIdle()
+    assertEquals(0, rule.onAllNodesWithTag("bento-filter-sheet", useUnmergedTree = true).fetchSemanticsNodes().size)
+    rule.onNodeWithTag("dynamic-lens-pill", useUnmergedTree = true).assertIsDisplayed()
+
+    // Re-open Bento from the pill filter trigger, reset to All + Grid, and verify scrim-tap dismisses cleanly
+    rule.onNodeWithTag("pill-filter-trigger", useUnmergedTree = true).performClick()
+    rule.waitForIdle()
     rule.onNodeWithTag("view-mode-grid", useUnmergedTree = true).performClick()
+    rule.onNodeWithTag("bento-card-all", useUnmergedTree = true).performClick()
+    waitFor("all filter", search) { it.filter == KindFilter.ALL }
+    rule.mainClock.advanceTimeBy(300)
+    rule.waitForIdle()
+    assertEquals(0, rule.onAllNodesWithTag("bento-filter-sheet", useUnmergedTree = true).fetchSemanticsNodes().size)
+
+    // Re-open Bento and verify scrim-tap above sheet dismisses it cleanly
+    rule.onNodeWithTag("bento-trigger", useUnmergedTree = true).performClick()
     rule.waitForIdle()
     rule.onNodeWithTag("bento-scrim", useUnmergedTree = true).performTouchInput { click(Offset(width / 2f, 40f)) }
     rule.waitForIdle()
@@ -221,11 +233,13 @@ class BentoLensChromeTest {
         "Rising Bento sheet bottom (${sheetBounds.bottom}) must not overlap BottomMorphDock top (${dockBounds.top}) at 200% fontScale",
         sheetBounds.bottom <= dockBounds.top + 1f,
       )
-      // Select Screenshots so the long label is tested in the dock filter pill without crushing the search bar
+      // Select Screenshots: v1.3.2 auto-dismisses Bento cleanly and morphs straight to the compact DynamicLensPill at 200% fontScale!
       rule.onNodeWithTag("bento-card-screenshots", useUnmergedTree = true).performClick()
       waitFor("screenshots filter at 200% fontScale", search) { it.filter == KindFilter.SCREENSHOTS }
+      rule.mainClock.advanceTimeBy(300)
       rule.waitForIdle()
-      rule.onNodeWithTag("dock-filter-pill", useUnmergedTree = true).assertIsDisplayed()
+      assertEquals(0, rule.onAllNodesWithTag("bento-filter-sheet", useUnmergedTree = true).fetchSemanticsNodes().size)
+      rule.onNodeWithTag("dynamic-lens-pill", useUnmergedTree = true).assertIsDisplayed()
       save("concept2b-go360-200pct-bento")
     } finally {
       RuntimeEnvironment.setFontScale(1.0f)

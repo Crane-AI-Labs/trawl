@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Documento</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Foto</string>
+  <string name="kind_screenshot">Captura</string>
+  <string name="kind_video">Video</string>
+  <string name="kind_audio">Audio</string>
+  <string name="kind_other">Archivo</string>
+  <string name="filter_all">Todo</string>
+  <string name="filter_photos">Fotos</string>
+  <string name="filter_screenshots">Capturas</string>
+  <string name="filter_videos">Videos</string>
+  <string name="filter_documents">Documentos</string>
+  <string name="filter_audio">Audio</string>
+  <string name="kind_plural_screenshots">Capturas</string>
+  <string name="kind_plural_photos">Fotos</string>
+  <string name="kind_plural_documents">Documentos y PDF</string>
+  <string name="kind_plural_videos">Videos</string>
+  <string name="kind_plural_audio">Audio</string>
+  <string name="section_photos_videos">Fotos y videos</string>
+  <string name="section_documents_text">Documentos y texto</string>
+  <string name="section_recent_documents">Documentos recientes</string>
+  <string name="section_recent_photos_videos">Fotos y videos recientes</string>
+  <string name="badge_page">p. %1$d</string>
+  <string name="badge_at_time">en %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d página</item>
+    <item quantity="other">%d páginas</item>
+  </plurals>
+  <string name="action_open">Abrir</string>
+  <string name="action_share">Compartir</string>
+  <string name="action_copy">Copiar</string>
+  <string name="action_show_folder">Mostrar en carpeta</string>
+  <string name="action_more">Más acciones</string>
+  <string name="snack_copied">Copiado</string>
+  <string name="meter_title_not_started">Aún sin leer</string>
+  <string name="meter_title_scanning">Revisando tu teléfono</string>
+  <string name="meter_title_indexing">Aprendiendo tus archivos</string>
+  <string name="meter_title_needs_models">Esperando los modelos de búsqueda</string>
+  <string name="meter_title_up_to_date">Todo al día</string>
+  <string name="meter_title_error">Algo salió mal</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> empezará en cuanto pueda ver tus archivos.</string>
+  <string name="meter_sub_scanning">%1$s archivos encontrados hasta ahora.</string>
+  <string name="meter_sub_names_first">Primero nombres y palabras, para que ya puedas buscar.</string>
+  <string name="meter_sub_progress_eta">%1$s de %2$s comprendidos · queda aprox. %3$s</string>
+  <string name="meter_sub_progress_estimating">%1$s de %2$s comprendidos · calculando cuánto falta</string>
+  <string name="meter_sub_needs_charger">Nombres y palabras ahora. El significado empieza al cargar.</string>
+  <string name="meter_sub_needs_models">Los nombres y palabras ya funcionan. El significado empieza cuando los modelos estén en tu teléfono.</string>
+  <string name="meter_sub_reembed">Actualizando fotos para el nuevo modelo: %1$s de %2$s. La búsqueda sigue funcionando.</string>
+  <string name="meter_sub_reembed_eta">Actualizando fotos para el nuevo modelo: %1$s de %2$s · queda aprox. %3$s</string>
+  <string name="meter_sub_reembed_battery">Actualizando fotos para el nuevo modelo: %1$s de %2$s. El resto continúa cuando cargues.</string>
+  <string name="meter_sub_light_reading">Leyendo tus fotos para una búsqueda rápida. La calidad completa termina cuando cargues.</string>
+  <string name="meter_sub_light_done">Ya puedes buscar todo. La calidad completa termina cuando cargues.</string>
+  <string name="meter_sub_paused">%1$s de %2$s comprendidos. La búsqueda sigue funcionando.</string>
+  <string name="meter_sub_up_to_date">%1$s archivos listos para buscar.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">%1$s archivos listos para buscar. %2$d no se pudo leer, pero aún puedes encontrarlo por su nombre.</item>
+    <item quantity="other">%1$s archivos listos para buscar. %2$d no se pudieron leer, pero aún puedes encontrarlos por su nombre.</item>
+  </plurals>
+  <string name="meter_sub_error">Toca para ver detalles.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d por ciento comprendido.</string>
+  <string name="meter_open_details">Mostrar detalles de lectura</string>
+  <string name="pause_not_charging">Esperando el cargador</string>
+  <string name="pause_not_charging_detail">Leer todo en calidad completa consume mucha batería, así que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hace esa parte mientras el teléfono carga. Mientras tanto, la búsqueda funciona.</string>
+  <string name="pause_too_hot">Enfriándose</string>
+  <string name="pause_too_hot_detail">El teléfono está caliente, así que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hace una pausa para protegerlo. Continuará solo cuando se enfríe.</string>
+  <string name="pause_battery_low">Batería baja</string>
+  <string name="pause_battery_low_detail">La batería está por debajo del 30%%, así que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> solo lee nombres y palabras para ahorrar lo que queda. Continuará solo cuando cargues el teléfono.</string>
+  <string name="pause_user">Pausado por ti</string>
+  <string name="pause_user_detail">La lectura está en pausa. La búsqueda sigue funcionando con lo que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aprendió hasta ahora.</string>
+  <string name="pause_no_permission">Necesita acceso a tus archivos</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> no puede ver tus archivos hasta que concedas Acceso a todos los archivos. Solo los lee y nunca cambia nada.</string>
+  <string name="pause_storage_low">El almacenamiento del teléfono está casi lleno</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> necesita un poco de espacio para guardar su índice. Libera espacio y continuará.</string>
+  <string name="action_pause">Pausar</string>
+  <string name="action_resume">Reanudar</string>
+  <string name="action_read_on_battery">Leer con batería de todos modos</string>
+  <string name="action_allow_access">Permitir acceso</string>
+  <string name="action_free_space">Liberar espacio</string>
+  <string name="action_retry">Intentar de nuevo</string>
+  <string name="eta_under_minute">menos de un minuto</string>
+  <string name="eta_minutes">%d min</string>
+  <string name="eta_hours_single">%d h</string>
+  <string name="eta_hours_range">%1$d a %2$d h</string>
+  <string name="eta_while_charging">%1$s cargando</string>
+  <string name="sheet_title">Leyendo tus archivos</string>
+  <string name="sheet_detail_up_to_date">Todos los archivos que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> puede ver están listos. Los nuevos se incorporan en cuanto aparecen.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> está haciendo una lista de tus archivos. Esto toma uno o dos minutos.</string>
+  <string name="sheet_detail_light_on_battery">Los nombres y palabras se leen ahora y las fotos reciben una vista rápida, así que la búsqueda ya funciona. La calidad completa, que ofrece los mejores resultados, termina cuando el teléfono está cargando.</string>
+  <string name="sheet_detail_needs_charger">Los nombres y palabras se están leyendo ahora, así que la búsqueda ya funciona. Comprender de qué tratan tus fotos y documentos empieza cuando el teléfono está cargando.</string>
+  <string name="sheet_detail_needs_models">Los nombres y palabras se están leyendo ahora, así que la búsqueda ya funciona. Comprender de qué tratan tus fotos y documentos empieza cuando los modelos de búsqueda estén en el teléfono. Cargar el teléfono no lo iniciará antes.</string>
+  <string name="sheet_detail_indexing">Los nombres y palabras van primero, así que puedes buscar casi al instante. Comprender de qué tratan las fotos y los documentos toma más tiempo y conviene hacerlo durante la noche con el cargador conectado.</string>
+  <string name="sheet_detail_error">La lectura se detuvo de forma inesperada. Tus resultados anteriores están a salvo.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> todavía no ha empezado a leer.</string>
+  <string name="sheet_by_kind">Por tipo de archivo</string>
+  <string name="sheet_reading_now">Leyendo ahora</string>
+  <string name="sheet_resumes_by_itself">Continúa solo cuando esto se resuelva.</string>
+  <string name="level_searchable">Buscable por nombre y palabras</string>
+  <string name="level_searchable_hint">Rápido. Te permite encontrar un archivo por lo que está escrito en él.</string>
+  <string name="level_understood">Comprendido por significado</string>
+  <string name="level_understood_hint">Más lento. Te permite encontrar un archivo por aquello de lo que trata.</string>
+  <string name="level_quicklook">Vista rápida: fotos y videos</string>
+  <string name="level_quicklook_hint">Rápido. Un modelo más pequeño encuentra fotos por lo que muestran, en búsquedas en inglés. El detalle completo lo reemplaza a medida que se comprende cada foto.</string>
+  <string name="meter_quicklook">Vista rápida: %1$s de %3$s fotos · Detalle completo: %2$s de %3$s</string>
+  <string name="level_a11y">%1$s: %2$s de %3$s</string>
+  <string name="count_of">%1$s de %2$s</string>
+  <string name="stat_time_left">Tiempo restante</string>
+  <string name="stat_speed">Velocidad</string>
+  <string name="stat_index_size">Tamaño del índice</string>
+  <string name="stat_model_size">Tamaño del modelo</string>
+  <string name="stat_when_charging">Empieza al cargar</string>
+  <string name="stat_estimating">Calculando</string>
+  <string name="stat_measuring">Midiendo</string>
+  <string name="stat_done">Listo</string>
+  <string name="stat_rate_value">%1$s archivos/h</string>
+  <string name="onb_next">Siguiente</string>
+  <string name="onb_back">Atrás</string>
+  <string name="onb_start">Iniciar <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> necesita Acceso a todos los archivos para poder empezar</string>
+  <string name="onb_allow_access">Permitir acceso a archivos</string>
+  <string name="onb_page_of">Paso %1$d de %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> encuentra tus documentos, fotos y capturas por lo que dicen y muestran.</string>
+  <string name="welcome_point_ai_body">La IA que comprende tus archivos funciona en este teléfono. No se envía nada a ningún servidor.</string>
+  <string name="welcome_point_reads_title">Solo lee tus archivos</string>
+  <string name="welcome_point_reads_body">Nunca cambia, mueve ni elimina nada. Puedes borrar lo que aprendió en cualquier momento.</string>
+  <string name="onb_choose_folders">Elegir carpetas</string>
+  <string name="onb1_eyebrow">Privado por diseño</string>
+  <string name="onb1_title">Tus archivos nunca salen de este teléfono.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> encuentra documentos, PDF, capturas, fotos, memes y videos por lo que dicen y por lo que muestran. Todo ocurre aquí, en este teléfono.</string>
+  <string name="onb1_point_internet_title">Sin permiso de internet</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> no puede conectarse a internet en absoluto. El propio Android impide que envíe nada fuera.</string>
+  <string name="onb1_point_model_title">La IA vive en tu teléfono</string>
+  <string name="onb1_point_model_body">El modelo que comprende tus archivos, EmbeddingGemma 2 de Google, funciona en este teléfono. No se envía nada a un servidor para comprenderlo.</string>
+  <string name="onb1_point_delete_title">Tú tienes el control</string>
+  <string name="onb1_point_delete_body">Omite cualquier carpeta o borra todo lo que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aprendió, cuando quieras.</string>
+  <string name="onb2_eyebrow">Qué pasa después</string>
+  <string name="onb2_title">La búsqueda funciona en minutos. Comprender lleva una noche.</string>
+  <string name="onb2_step1_title">En pocos minutos</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hace una lista de tus archivos y aprende sus nombres y las palabras que contienen. Puedes buscar de inmediato.</string>
+  <string name="onb2_step2_title">Durante las horas siguientes</string>
+  <string name="onb2_step2_body">Luego aprende de qué trata cada foto y documento, para que una búsqueda como “recibo de matrícula escolar” encuentre el correcto incluso si esas palabras no aparecen en él. Es un trabajo lento para un teléfono.</string>
+  <string name="onb2_step3_title">Sobre todo al cargar</string>
+  <string name="onb2_step3_body">Para cuidar tu batería, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hace la parte lenta con el cargador conectado. Déjalo enchufado una noche. Puedes ver el progreso, pausar o cambiar esto cuando quieras.</string>
+  <string name="onb3_eyebrow">Dos permisos</string>
+  <string name="onb3_title">Deja que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vea tus archivos</string>
+  <string name="onb3_files_title">Acceso a todos los archivos</string>
+  <string name="onb3_files_body">Necesario para ver archivos en todas las carpetas, como los documentos de WhatsApp. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> solo lee. Nunca cambia, mueve ni elimina nada.</string>
+  <string name="onb3_files_action">Abrir ajustes</string>
+  <string name="onb3_files_granted">Permitido</string>
+  <string name="onb3_files_hint">En la lista que se abre, activa “Permitir acceso para administrar todos los archivos” y luego vuelve aquí.</string>
+  <string name="onb3_notif_title">Notificaciones (opcional)</string>
+  <string name="onb3_notif_body">Solo para que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> te avise cuando haya terminado de leer. Nada más.</string>
+  <string name="onb3_notif_action">Permitir</string>
+  <string name="onb3_notif_granted">Permitido</string>
+  <string name="onb4_eyebrow">Extras opcionales</string>
+  <string name="onb4_title">¿Añadir extras?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> funciona sin ellos. Cada uno mejora una función. Cada uno es un archivo que copias en Descargas, porque <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nunca se conecta a internet.</string>
+  <string name="onb4_add">Añadir</string>
+  <string name="onb4_not_now">Ahora no</string>
+  <string name="onb4_added">Añadido</string>
+  <string name="onb4_skipped">Omitido. Puedes añadirlo más tarde.</string>
+  <string name="onb4_footer">Puedes cambiar esto más tarde en Ajustes → Complementos.</string>
+  <string name="search_hint">Busca tus archivos</string>
+  <string name="search_hint_a11y">Busca tus archivos por lo que dicen o muestran</string>
+  <string name="search_clear">Borrar búsqueda</string>
+  <string name="search_searching">Buscando</string>
+  <string name="search_settings">Ajustes</string>
+  <string name="search_nothing_title">No se encontró nada</string>
+  <string name="search_nothing_body">Ningún archivo coincide con “%1$s”.</string>
+  <string name="search_nothing_try_all">Prueba con menos palabras o distintas, o busca en Todo.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sigue aprendiendo tus archivos, así que esto puede cambiar. Inténtalo un poco más tarde.</string>
+  <string name="search_repairing_note">La búsqueda se está reparando sola. Los nombres y palabras siguen funcionando; la búsqueda por significado volverá en unos minutos.</string>
+  <string name="search_incomplete_note">Los nombres y palabras ya funcionan. La búsqueda por significado aún se está aprendiendo, así que pueden aparecer más resultados.</string>
+  <string name="search_incomplete_note_charger">Los nombres y palabras ya funcionan. La búsqueda por significado (como “boda” para una foto de moto) empieza cuando el teléfono está cargando.</string>
+  <string name="search_weak_toggle">Coincidencias débiles (%1$d)</string>
+  <string name="search_weak_only">No hay coincidencias fuertes. Estas son las más cercanas.</string>
+  <string name="search_weak_expand">Mostrar coincidencias débiles</string>
+  <string name="search_weak_collapse">Ocultar coincidencias débiles</string>
+  <string name="search_fresh_title">Aún no hay nada que mostrar</string>
+  <string name="search_fresh_body">En cuanto <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vea tus archivos, los más recientes aparecerán aquí. Escribe arriba para buscar.</string>
+  <string name="search_recent_empty_filter">Aún no hay archivos de este tipo.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aún no puede ver tus archivos</string>
+  <string name="access_banner_body">Permite el Acceso a todos los archivos para que pueda leerlos. Nunca cambia nada.</string>
+  <string name="snack_no_app">Ninguna aplicación en este teléfono puede abrir este archivo.</string>
+  <string name="snack_sample">Este es un archivo de muestra, así que no se puede abrir.</string>
+  <string name="settings_title">Ajustes</string>
+  <string name="settings_back">Atrás</string>
+  <string name="settings_section_reading">Lectura</string>
+  <string name="learn_speed_title">Velocidad de aprendizaje</string>
+  <string name="learn_gentle">Suave</string>
+  <string name="learn_gentle_hint">Lee solo mientras carga, con menos hilos. Menor consumo de batería y calor; lo nuevo espera al cargador.</string>
+  <string name="learn_balanced">Equilibrada</string>
+  <string name="learn_balanced_hint">El modo habitual. Con cargador lee toda tu galería; con batería solo lee archivos nuevos y vista rápida.</string>
+  <string name="learn_fast">Rápida</string>
+  <string name="learn_fast_hint">Lee todo también con batería y solo espera mientras usas otra aplicación. Termina antes, usa más batería y calienta más.</string>
+  <string name="settings_section_kinds">Qué leer</string>
+  <string name="settings_recordings">Notas de voz y grabaciones</string>
+  <string name="settings_recordings_hint">Lee lo que se dijo y lo que se escucha, para que puedas buscarlas.</string>
+  <string name="settings_deeper">Búsqueda profunda de sonido (lenta): música y otros sonidos</string>
+  <string name="settings_deeper_hint">Encuentra sonidos por cómo suenan, no solo por palabras. Toma unos 15 segundos de lectura por cada minuto de audio en un teléfono básico.</string>
+  <string name="settings_section_addons">Complementos</string>
+  <string name="addons_intro">Extras opcionales que mejoran la búsqueda. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nunca se conecta a internet, así que cada uno es un archivo que primero copias en Descargas. Todo se queda en este teléfono.</string>
+  <string name="addons_status_not_added">No añadido</string>
+  <string name="addons_status_adding">Añadiendo</string>
+  <string name="addons_status_added">Añadido</string>
+  <string name="addons_status_soon">Próximamente</string>
+  <string name="addons_size">Tamaño: %1$s</string>
+  <string name="addons_add">Añadir</string>
+  <string name="addons_add_with_size">Añadir (%1$s)</string>
+  <string name="addons_remove">Quitar, libera %1$s</string>
+  <string name="addons_on">Activado</string>
+  <string name="addons_off">Desactivado</string>
+  <string name="addons_adding_pct">Comprobando y añadiendo… %1$d%%</string>
+  <string name="addons_adding">Comprobando y añadiendo…</string>
+  <string name="addons_try_again">Intentar de nuevo</string>
+  <string name="addons_soon_hint">Todavía no está listo. Aparecerá aquí cuando lo esté.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> no encontró %1$s en Descargas. Cópialo allí e inténtalo de nuevo.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> necesita Acceso a todos los archivos para leer Descargas. Actívalo e inténtalo de nuevo.</string>
+  <string name="addons_problem_bad">El archivo en Descargas está dañado o no es el correcto, así que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> no lo usó. Cópialo otra vez e inténtalo de nuevo.</string>
+  <string name="addons_problem_unavailable">Este complemento aún no puede añadirse en esta versión.</string>
+  <string name="addons_add_title">Añadir %1$s</string>
+  <string name="addons_add_install">Instalar</string>
+  <string name="addons_download_browser">Descargar en el navegador</string>
+  <string name="addons_download_return_hint">Cuando el archivo termine de descargarse en Descargas, vuelve aquí y toca Instalar.</string>
+  <string name="addons_no_browser">No se encontró ningún navegador para abrir el enlace de descarga.</string>
+  <string name="addons_remove_title">¿Quitar %1$s?</string>
+  <string name="addons_remove_body">Esto libera %1$s y lo desactiva. Las palabras y significados que <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ya aprendió se mantienen hasta que esos archivos se vuelvan a leer. Puedes añadirlo de nuevo cuando quieras.</string>
+  <string name="addons_remove_confirm">Quitar</string>
+  <string name="settings_section_excluded">Carpetas omitidas</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> no leerá nada dentro de estas carpetas.</string>
+  <string name="settings_excluded_empty">Ninguna. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lee todas las carpetas que puede ver.</string>
+  <string name="settings_excluded_remove">Dejar de omitir %1$s</string>
+  <string name="settings_excluded_bad">Esa carpeta no puede elegirse desde aquí. Elige una en el almacenamiento principal del teléfono.</string>
+  <string name="onb_scope_eyebrow">Tu elección</string>
+  <string name="scope_title">¿En qué debe buscar <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="scope_intro">Desactiva lo que no quieras que se encuentre. Sus archivos desaparecen de la búsqueda al instante y vuelven si lo activas de nuevo.</string>
+  <string name="scope_counts_unknown">La cantidad de archivos aparecerá cuando <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pueda ver tus archivos.</string>
+  <string name="scope_private">Las carpetas ocultas, las marcadas con .nomedia y las carpetas privadas de otras aplicaciones nunca se leen.</string>
+  <string name="scope_added_title">Carpetas que añadiste</string>
+  <string name="scope_add">Añadir una carpeta</string>
+  <string name="scope_added_remove">Dejar de buscar en %1$s</string>
+  <string name="scope_exclude">Excluir una carpeta</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d archivo era demasiado grande para la memoria de este teléfono y se omitió. Todo lo demás se puede buscar.</item>
+    <item quantity="other">%1$d archivos eran demasiado grandes para la memoria de este teléfono y se omitieron. Todo lo demás se puede buscar.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d archivo no se pudo leer (dañado o en un formato que este teléfono no puede abrir). Aún puedes encontrarlo por su nombre.</item>
+    <item quantity="other">%1$d archivos no se pudieron leer (dañados o en un formato que este teléfono no puede abrir). Aún puedes encontrarlos por su nombre.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s archivo</item>
+    <item quantity="other">%1$s archivos</item>
+  </plurals>
+  <string name="scope_group_camera">Cámara</string>
+  <string name="scope_group_screenshots">Capturas de pantalla</string>
+  <string name="scope_group_whatsapp_images">Imágenes de WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Videos de WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Documentos de WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Notas de voz de WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Estados de WhatsApp</string>
+  <string name="scope_group_downloads">Descargas</string>
+  <string name="scope_group_documents">Documentos</string>
+  <string name="scope_group_music">Música y grabaciones</string>
+  <string name="scope_group_other">Otras carpetas</string>
+  <string name="settings_section_storage">Almacenamiento usado</string>
+  <string name="settings_storage_index">Índice de búsqueda</string>
+  <string name="settings_storage_model">Modelo de IA</string>
+  <string name="settings_delete">Borrar todo lo que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sabe</string>
+  <string name="settings_delete_hint">Borra lo que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leyó de tus archivos y sus archivos temporales. Tus propios archivos no se tocan.</string>
+  <string name="settings_delete_title">¿Borrar todo lo que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sabe?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> borrará ahora su índice de tus archivos: sus nombres, las palabras de tus documentos, el texto leído en fotos y capturas, la voz transcrita de videos y notas de voz, y lo que su IA anotó sobre cada archivo. También se borrarán sus archivos temporales y los informes de errores.\n\nTus propios archivos no se tocan. Tus ajustes se conservan, incluidas las carpetas omitidas.\n\nDespués, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dejará de leer. La búsqueda quedará vacía hasta que toques Reanudar.</string>
+  <string name="settings_delete_done">Se borraron %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> queda en pausa hasta que toques Reanudar.</string>
+  <string name="settings_storage_model_hint">Necesario para la búsqueda por significado.</string>
+  <string name="settings_storage_index_hint">La base de datos y su registro.</string>
+  <string name="settings_storage_estimate">Cuando todos los archivos estén leídos</string>
+  <string name="settings_storage_estimate_value">Aprox. %1$s</string>
+  <string name="settings_storage_memory">Memoria al buscar</string>
+  <string name="settings_storage_memory_hint">Solo se usa mientras <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> está abierto. Aprox. %1$s cuando todos los archivos estén leídos.</string>
+  <string name="settings_storage_remove">Quitar</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nunca usa datos móviles: no tiene acceso a internet.</string>
+  <string name="settings_delete_confirm">Borrar</string>
+  <string name="settings_cancel">Cancelar</string>
+  <string name="settings_section_appearance">Apariencia</string>
+  <string name="settings_theme_system">Sistema</string>
+  <string name="settings_theme_light">Claro</string>
+  <string name="settings_theme_dark">Oscuro</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> se detuvo inesperadamente. ¿Enviar un informe para ayudar a corregirlo?</string>
+  <string name="report_card_body">El informe no incluye nombres de archivos, búsquedas ni texto de tus archivos. Lo lees antes, y no se envía nada hasta que pulses Enviar en tu propia aplicación de correo.</string>
+  <string name="report_send">Enviar</string>
+  <string name="report_not_now">Ahora no</string>
+  <string name="report_view">Ver informe</string>
+  <string name="report_close">Cerrar</string>
+  <string name="report_send_email">Enviar por correo</string>
+  <string name="report_send_whatsapp">Enviar por WhatsApp</string>
+  <string name="report_send_whatsapp_file">Enviar el informe completo por WhatsApp</string>
+  <string name="report_no_email">No se encontró ninguna aplicación de correo en este teléfono. Usa Ver informe para leerlo o instala una aplicación de correo.</string>
+  <string name="report_no_whatsapp">No se pudo abrir WhatsApp.</string>
+  <string name="report_building">Preparando el informe…</string>
+  <string name="report_dialog_title">Informe de problema</string>
+  <string name="report_dialog_hint">Esto es todo lo que se enviaría. Tus archivos, carpetas y búsquedas no están incluidos.</string>
+  <string name="settings_section_report">Informar de un problema</string>
+  <string name="settings_report_hint">Abre tu aplicación de correo con un informe listo para enviar. Incluye el modelo del teléfono, la versión de <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> y los errores que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> detectó, sin nombres de archivos, búsquedas ni texto de tus archivos. Lo lees antes, y no se envía nada hasta que pulses Enviar allí.</string>
+  <string name="settings_report_note">¿Qué salió mal? (opcional)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> guarda como máximo 10 informes en este teléfono, unos 100 KB. “Borrar todo lo que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sabe” los elimina.</string>
+  <string name="settings_section_about">Acerca de</string>
+  <string name="settings_about_version">Versión %1$s</string>
+  <string name="settings_about_model">La búsqueda funciona con EmbeddingGemma 2 de Google (Apache 2.0), por completo en este teléfono.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> no tiene permiso de internet. Tus archivos y lo que aprende de ellos nunca salen del teléfono.</string>
+  <string name="settings_about_maker">Hecho por Crane AI Labs.</string>
+  <string name="settings_check_updates">Buscar actualizaciones</string>
+  <string name="settings_check_updates_hint">Abre la página de descargas en tu navegador.</string>
+  <string name="settings_licences">Licencias y créditos</string>
+  <string name="licences_title">Licencias y créditos</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> se basa en el trabajo indicado abajo. Estos avisos son exigidos por las licencias y también son nuestra forma de dar las gracias.</string>
+  <string name="licences_section_required">Avisos</string>
+  <string name="licences_section_components">Todo lo demás en <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Textos completos de licencias</string>
+  <string name="licences_show">Mostrar texto completo</string>
+  <string name="licences_hide">Ocultar texto completo</string>
+  <string name="settings_close">Cerrar</string>
+</resources>

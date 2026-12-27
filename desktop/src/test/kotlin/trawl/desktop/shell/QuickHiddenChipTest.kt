@@ -2,7 +2,7 @@ package trawl.desktop.shell
 
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithContentDescription
-import trawl.desktop.runComposeUiTest
+import androidx.compose.ui.test.runComposeUiTest
 import com.craneai.findr.core.FileKind
 import com.craneai.findr.core.IndexedFile
 import java.util.Locale
@@ -43,7 +43,6 @@ class QuickHiddenChipTest {
     try {
       setContent { SunlightTheme { QuickPanel(state, Os.WINDOWS, null, blurOn = blurOn) } }
       waitUntil(timeoutMillis = 3000) { state.hits.value.size == 4 }
-      state.expand()
       waitForIdle()
       body(state)
     } finally { scope.cancel() }

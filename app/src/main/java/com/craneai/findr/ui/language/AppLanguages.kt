@@ -51,6 +51,12 @@ object AppLanguages {
     AppLanguage("yo", "Yorùbá", "Yoruba"),
     AppLanguage("so", "Soomaali", "Somali"),
     AppLanguage("zu", "isiZulu", "isiZulu"),
+    AppLanguage("ru", "Русский", "Russian"),
+    AppLanguage("uk", "Українська", "Ukrainian"),
+    AppLanguage("es", "Español", "Spanish"),
+    AppLanguage("de", "Deutsch", "German"),
+    AppLanguage("hi", "हिन्दी", "Hindi"),
+    AppLanguage("zh", "中文", "Chinese"),
   )
 
   fun byTag(tag: String?): AppLanguage? = tag?.let { t -> shipped.firstOrNull { it.tag.equals(t, ignoreCase = true) } }

@@ -94,7 +94,9 @@ class SearcherTimingsTest {
     return fileId
   }
 
-  private fun ftsExecutions(): List<String> = driver.executions.filter { it.contains("FROM fts") }
+  private fun ftsExecutions(): List<String> = driver.executions.filter {
+    it.contains("FROM fts ") || it.contains("FROM fts\n") || it.endsWith("FROM fts")
+  }
 
   @Test fun singleTermExactMatchSkipsRedundantCoverageQueryAndPreservesParity() {
     add("receipt_jan.pdf", "supermarket receipt total forty thousand", FileKind.PDF)

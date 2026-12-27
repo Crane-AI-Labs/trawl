@@ -36,6 +36,12 @@ object Fusion {
   /** A file whose words cover at least this share of the query's words qualifies even with no meaning match. */
   const val MIN_COVERAGE = 0.5
   const val STRONG_RATIO = 0.5
+  /**
+   * Exact-form minimal-pair tie-breaker: added when a query has both exact lossless (`fts`) and folded-only
+   * (`fts_fold`) candidates so exact forms (`всё`, `café`, `ọmọ`, `كِتَابٌ`) always outrank folded counterparts
+   * (`все`, `cafe`, `omo`, `كتاب`) even under term-frequency inversion.
+   */
+  const val EXACT_FORM_BONUS = 0.35
 
   /** Fewer vectors than this in a modality and its own average is too noisy: the overall average stands in. */
   internal const val MIN_GROUP = 20
@@ -98,13 +104,20 @@ object Fusion {
     return out.toList()
   }
 
-  /** [text] lower-cased and split on anything that is not a letter or digit: every word, stopwords included, in order. */
+  /** [text] lower-cased (Locale.ROOT) and split on anything that is not a letter, combining mark, or digit: every word, stopwords included, in order. */
   fun words(text: String): List<String> {
     val out = ArrayList<String>()
     val sb = StringBuilder()
-    for (ch in QueryNumbers.normalise(text).lowercase()) {
-      if (Character.isLetterOrDigit(ch)) sb.append(ch)
+    val norm = QueryNumbers.normalise(text).lowercase(java.util.Locale.ROOT)
+    var i = 0
+    while (i < norm.length) {
+      val cp = norm.codePointAt(i)
+      val type = Character.getType(cp)
+      val keep = Character.isLetterOrDigit(cp) ||
+        (sb.isNotEmpty() && (type == Character.NON_SPACING_MARK.toInt() || type == Character.COMBINING_SPACING_MARK.toInt()))
+      if (keep) sb.appendCodePoint(cp)
       else if (sb.isNotEmpty()) { out += sb.toString(); sb.setLength(0) }
+      i += Character.charCount(cp)
     }
     if (sb.isNotEmpty()) out += sb.toString()
     return out
@@ -245,12 +258,12 @@ object Fusion {
    */
   fun score(
     z: Double?, coverage: Double, lookup: Boolean, hinted: Boolean, wordWeight: Double = WORD_WEIGHT, phrase: Boolean = false, pending: Boolean = false,
-    named: Boolean = false,
+    named: Boolean = false, exactBonus: Double = 0.0,
   ): Double {
     val (meaningWeight, wordsWeight) = if (lookup) 0.5 to wordWeight * 2 else 1.0 to wordWeight
     val wordsTerm = wordsWeight * coverage.pow(1.5)
     val pendingBonus = if (pending && z == null) wordsTerm else 0.0
-    return meaningWeight * maxOf(z ?: 0.0, 0.0) + wordsTerm + pendingBonus + (if (hinted) 1.0 else 0.0) + (if (phrase) PHRASE_BONUS else 0.0) + (if (named) NAME_BONUS else 0.0)
+    return meaningWeight * maxOf(z ?: 0.0, 0.0) + wordsTerm + pendingBonus + (if (hinted) 1.0 else 0.0) + (if (phrase) PHRASE_BONUS else 0.0) + (if (named) NAME_BONUS else 0.0) + exactBonus
   }
 
   /** How many of [scores] (best first) are strong: at least [ratio] times the top one. The rest go under "weaker matches". */

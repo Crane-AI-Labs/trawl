@@ -148,27 +148,17 @@ object PrivateThumbnails {
     override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, ImageBitmap>) = size > KEEP
   }
 
-  /** The picture if it is already decoded in the form asked for (no decoding, no waiting): lets a tile that scrolls back into view draw at once. Pass [modifiedMillis] from [IndexedFile] to avoid a UI-thread `stat()`. */
-  fun peek(file: File, side: Int, blurred: Boolean, modifiedMillis: Long? = null): ImageBitmap? =
-    if (!blurred) Thumbnails.peek(file, side, modifiedMillis)
-    else synchronized(this) { cache["${file.absolutePath}|${modifiedMillis ?: file.lastModified()}"] }
-
-  /** Cancellable LIFO load for Compose UI grids: drops scrolled-past tiles immediately before touching disk. */
-  suspend fun loadSuspend(file: File, side: Int, blurred: Boolean, modifiedMillis: Long? = null): ImageBitmap? {
-    if (!blurred) return Thumbnails.loadSuspend(file, side, modifiedMillis)
-    peek(file, side, blurred = true, modifiedMillis = modifiedMillis)?.let { return it }
-    return trawl.desktop.ThumbDecodeQueue.submit { load(file, side, blurred = true, modifiedMillis = modifiedMillis) }
-  }
+  /** The picture if it is already decoded in the form asked for (no decoding, no waiting): lets a tile that scrolls back into view draw at once. */
+  fun peek(file: File, side: Int, blurred: Boolean): ImageBitmap? =
+    if (!blurred) Thumbnails.peek(file, side) else synchronized(this) { cache["${file.absolutePath}|${file.lastModified()}"] }
 
   /** Blocking: call it off the UI thread. */
-  fun load(file: File, side: Int, blurred: Boolean, modifiedMillis: Long? = null): ImageBitmap? {
-    if (!blurred) return Thumbnails.load(file, side, modifiedMillis)
-    val key = "${file.absolutePath}|${modifiedMillis ?: file.lastModified()}"
+  fun load(file: File, side: Int, blurred: Boolean): ImageBitmap? {
+    if (!blurred) return Thumbnails.load(file, side)
+    val key = "${file.absolutePath}|${file.lastModified()}"
     synchronized(this) { cache[key] }?.let { return it }
-    if (Thread.currentThread().isInterrupted) return null
     // Decode small: the blur keeps 12 px of it anyway.
     val img = Thumbnails.decode(file, Blurred.SHOWN) ?: return null
-    if (Thread.currentThread().isInterrupted) return null
     val bmp = Blurred.of(img).toComposeImageBitmap()
     synchronized(this) { cache[key] = bmp }
     return bmp

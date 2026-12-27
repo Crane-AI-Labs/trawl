@@ -178,7 +178,7 @@ class SearcherTest {
     val r = search("TRX50", topic(20))   // no file is about topic 20, so meaning has nothing to say
     assertEquals(listOf("board-manual.pdf"), names(r))
     assertEquals(MatchReason.WORDS, r.hits[0].reason)
-    assertTrue(r.hits[0].snippet!!.contains("«TRX50»"))
+    assertTrue(r.hits[0].snippet!!.contains("${com.craneai.findr.core.HighlightMarkers.OPEN}TRX50${com.craneai.findr.core.HighlightMarkers.CLOSE}"))
   }
 
   @Test fun wordsAndMeaningTogetherOutrankEitherAlone() {

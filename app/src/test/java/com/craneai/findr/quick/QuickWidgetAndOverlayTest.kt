@@ -122,19 +122,19 @@ class QuickWidgetAndOverlayTest {
     SearchHit(
       file = IndexedFile(1L, "fake://1", "DCIM/Camera/IMG_20261128_EBB_NBO.png", "IMG_20261128_EBB_NBO.png", FileKind.IMAGE, null, 240_000L, 1_760_000_000_000L),
       score = 9.5,
-      snippet = "In photo: «Boarding Pass» · Gate 4B · Entebbe",
+      snippet = "In photo: \u0001Boarding Pass\u0002 · Gate 4B · Entebbe",
       reason = MatchReason.WORDS,
     ),
     SearchHit(
       file = IndexedFile(2L, "fake://2", "Download/UgandaAirlines_Ticket_481.pdf", "UgandaAirlines_Ticket_481.pdf", FileKind.PDF, null, 410_000L, 1_759_900_000_000L),
       score = 8.7,
-      snippet = "p. 1: Entebbe -> Nairobi · «Boarding» confirmation",
+      snippet = "p. 1: Entebbe -> Nairobi · \u0001Boarding\u0002 confirmation",
       reason = MatchReason.WORDS,
     ),
     SearchHit(
       file = IndexedFile(3L, "fake://3", "Recordings/Travel_Agent_Call.m4a", "Travel_Agent_Call.m4a", FileKind.AUDIO, null, 820_000L, 1_759_800_000_000L),
       score = 7.9,
-      snippet = "Spoken 0:18: your «boarding pass» is ready",
+      snippet = "Spoken 0:18: your \u0001boarding pass\u0002 is ready",
       reason = MatchReason.WORDS,
     ),
   )
@@ -184,7 +184,7 @@ class QuickWidgetAndOverlayTest {
     rule.onNodeWithTag("quick-kind-chips", useUnmergedTree = true).assertIsDisplayed()
     rule.onNodeWithTag("quick-chip-photos", useUnmergedTree = true).assertIsSelected()
     rule.onNodeWithTag("quick-overlay-footer", useUnmergedTree = true).assertIsDisplayed()
-    // Design invariant: strictly zero "Offline" badge inside the overlay footer
+    // Strictly zero "Offline" badge inside the overlay footer
     assertEquals(0, rule.onAllNodesWithText("Offline", substring = true, ignoreCase = true, useUnmergedTree = true).fetchSemanticsNodes().size)
 
     save(shotName)
@@ -252,7 +252,7 @@ class QuickWidgetAndOverlayTest {
     val hit = SearchHit(
       file = privatePhoto,
       score = 9.0,
-      snippet = "In photo: «Secret Receipt» 12345",
+      snippet = "In photo: \u0001Secret Receipt\u0002 12345",
       reason = MatchReason.WORDS,
     )
     var allowReveal = false

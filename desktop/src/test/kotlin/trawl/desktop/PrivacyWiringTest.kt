@@ -122,8 +122,7 @@ class PrivacyWiringTest {
       assertEquals(listOf("recipe.txt"), c.service.search("marmalade", KindFilter.ALL).hits.map { it.file.name }, "marked files stay out of search")
       assertEquals(listOf("recipe.txt"), c.service.recent(KindFilter.ALL).map { it.name }.filter { it.endsWith(".txt") }, "and out of the recent list")
 
-      // Shown by the person (no lock and OS prompt off, so no proof needed): the main list has it, flagged; the quick panel still does not.
-      c.privacy.setUseOsPrompt(false)
+      // Shown by the person (no lock, so no proof needed): the main list has it, flagged; the quick panel still does not.
       assertTrue(c.privacy.revealWithoutProof())
       val shown = c.service.search("marmalade", KindFilter.ALL).hits.map { it.file }
       assertEquals(setOf("recipe.txt", "diary.txt"), shown.map { it.name }.toSet())

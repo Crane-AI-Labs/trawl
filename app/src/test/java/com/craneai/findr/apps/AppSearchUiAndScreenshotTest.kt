@@ -155,7 +155,7 @@ class AppSearchUiAndScreenshotTest {
         modifiedMillis = 1_760_000_000_000L,
       ),
       score = 8.4,
-      snippet = "Recorded session: «music production» drum stem",
+      snippet = "Recorded session: \u0001music production\u0002 drum stem",
       reason = MatchReason.MEANING,
     )
     return QuickUiState(

@@ -46,7 +46,24 @@ class QueryLanguage(private val words: Lazy<EnglishWords?>) {
     /** Chosen on the D17 DEV half with the threshold (ww_gate.py), confirmed on TEST. */
     const val NON_ENGLISH_WORD_WEIGHT = 4.0
 
-    private val TOKEN = Regex("[A-Za-z]+(?:['’‘][A-Za-z]+)?")
+    private val TOKEN = Regex("""[\p{L}\p{M}]+(?:['’‘][\p{L}\p{M}]+)*""")
+
+    /** True when [text] contains any letter from a non-Latin script (Cyrillic, Arabic, CJK, Devanagari, Ethiopic, etc.). */
+    fun hasNonLatinScript(text: String): Boolean {
+      var i = 0
+      while (i < text.length) {
+        val cp = text.codePointAt(i)
+        if (Character.isLetter(cp)) {
+          val script = Character.UnicodeScript.of(cp)
+          if (script != Character.UnicodeScript.LATIN &&
+            script != Character.UnicodeScript.COMMON &&
+            script != Character.UnicodeScript.INHERITED
+          ) return true
+        }
+        i += Character.charCount(cp)
+      }
+      return false
+    }
 
     /** The rule, with the list passed in (null: no list, so English). */
     fun isNonEnglish(list: EnglishWords?, text: String): Boolean {
@@ -55,11 +72,14 @@ class QueryLanguage(private val words: Lazy<EnglishWords?>) {
       val kept = ArrayList<String>(tokens.size)
       for ((i, m) in tokens.withIndex()) {
         val t = m.value
-        if (i > 0 && t[0].isUpperCase()) continue   // a name: neutral
+        val firstCp = t.codePointAt(0)
+        val firstScript = Character.UnicodeScript.of(firstCp)
+        // Neutral proper-name skip applies only to capitalised Latin words after token 0; non-Latin words always count.
+        if (i > 0 && firstScript == Character.UnicodeScript.LATIN && Character.isUpperCase(firstCp)) continue
         kept += t.lowercase(java.util.Locale.ROOT).replace('’', '\'').replace('‘', '\'')
       }
       if (kept.isEmpty()) return tokens.isEmpty() && hasOtherScriptLetter(text)
-      return kept.count { list.isEnglish(it) }.toDouble() / kept.size < THRESHOLD
+      return kept.count { !hasNonLatinScript(it) && list.isEnglish(it) }.toDouble() / kept.size < THRESHOLD
     }
 
     private fun hasOtherScriptLetter(text: String) = text.codePoints().anyMatch { Character.isLetter(it) && it > 127 }

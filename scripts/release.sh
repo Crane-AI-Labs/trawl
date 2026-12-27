@@ -23,7 +23,7 @@
 #      (scripts/make-signing-key.sh; ~/.gradle/gradle.properties holds trawlKeystore and its passwords);
 #   2. builds the two signed release APKs (it fails rather than debug-sign):
 #        Trawl, 64-bit:     ./gradlew :app:assembleFullRelease -PtrawlPublish=true -> trawl-<version>.apk
-#        Trawl Go, 32-bit:  ./gradlew :app:assembleGoRelease -PtrawlPublish=true   -> trawl-go-<version>.apk (words only, no models)
+#        Trawl Go, 32-bit + 64-bit: ./gradlew :app:assembleGoRelease -PtrawlPublish=true -> trawl-go-<version>.apk (words only, no models)
 #   3. builds the two model bundles with scripts/pack-bundle.sh: standard and lite (LITE=1). They are signed in an Azure Key Vault
 #      over ssh, exactly as pack-bundle.sh does: set TRAWL_SIGN_SSH=user@host and TRAWL_VAULT=<vault name> (no defaults).
 #      Needs bench-data/models/ and models/private/;
@@ -33,7 +33,7 @@
 # Two releases, two tags, on purpose:
 #   v<version>   the app (trawl-<version>.apk and trawl-go-<version>.apk). One per app version.
 #   models-v<N>  the model bundles (trawl-models.zip, trawl-models-lite.zip), N = the bundle version in
-#                app/src/main/assets/models-known.json. The app downloads from
+#                app/src/full/assets/models-known.json. The app downloads from
 #                https://github.com/Crane-AI-Labs/trawl/releases/download/models-v1/ (MODELS_BASE_URL in app/build.gradle.kts),
 #                so that URL must never change under an installed app: a new app release does NOT re-upload the models. Raise N
 #                (and MODELS_BASE_URL with it) only with a release that ships better models.
@@ -59,7 +59,7 @@ if [ "$NO_MODELS" = 0 ] && [ "$PRINT_ONLY" = 0 ] && [ "$CHECK_APK_PATHS" = 0 ]; 
   : "${TRAWL_VAULT:?set TRAWL_VAULT=<Azure Key Vault name> (the vault that holds the bundle-signing key) or pass --no-models}"
 fi
 [ "$VERSION" = "$GRADLE_VERSION" ] || { echo "versionName in app/build.gradle.kts is $GRADLE_VERSION, not $VERSION. Raise it (and versionCode) first."; exit 1; }
-read -r STD LITE_V < <(python3 -c "import json;c=json.load(open('app/src/main/assets/models-known.json'))['classes'];print(c['standard']['version'],c['lite']['version'])")
+read -r STD LITE_V < <(python3 -c "import json;c=json.load(open('app/src/full/assets/models-known.json'))['classes'];print(c['standard']['version'],c['lite']['version'])")
 [ "$STD" = "$LITE_V" ] || { echo "standard bundle is version $STD and lite is $LITE_V; they ship under one models tag, so keep them equal."; exit 1; }
 MODELS_TAG="models-v$STD"
 BASE_URL=$(sed -n 's/.*"https:\/\/github.com\/\([^"]*\)\/releases\/download\/\([^/"]*\)\/".*/\2/p' app/build.gradle.kts | head -1)
@@ -106,7 +106,7 @@ if [ "$PRINT_ONLY" = 0 ]; then
       echo "== release APK paths (Trawl Full and Go; no publishing key)"
       ./gradlew :app:assembleFullRelease :app:assembleGoRelease -q
     else
-      echo "== signed release APKs (Trawl 64-bit, Trawl Go 32-bit)"
+      echo "== signed release APKs (Trawl 64-bit, Trawl Go 32-bit + 64-bit)"
       ./gradlew :app:assembleFullRelease :app:assembleGoRelease -PtrawlPublish=true -q
     fi
   else
@@ -199,10 +199,10 @@ permission, no account, nothing leaves the phone.
 
 Needs Android 11 or newer and a 64-bit phone (almost every phone sold since 2019).
 
-### Trawl Go, for 32-bit Android Go phones
-If Android says the app "isn't compatible with your phone", the phone is 32-bit: install \`trawl-go-$VERSION.apk\` (about ${GO_MB} MB)
-instead. Trawl Go needs no models download. It finds files by their names, the words in documents and the words in photos and
-screenshots; it does not search by meaning, and it does not listen to recordings.
+### Trawl Go, for 32-bit and 64-bit budget Android Go phones
+If you use a 32-bit phone, a small-memory 64-bit Android Go phone, or want the lightest install with no models download, install
+\`trawl-go-$VERSION.apk\` (about ${GO_MB} MB) instead. Trawl Go needs no models download. It finds files by their names, the words
+in documents and the words in photos and screenshots; it does not search by meaning, and it does not listen to recordings.
 
 ## What's new
 $(cat "docs/release-notes/$VERSION.md" 2>/dev/null || echo "TODO(release notes): write docs/release-notes/$VERSION.md (what changed, in plain words) before publishing.")

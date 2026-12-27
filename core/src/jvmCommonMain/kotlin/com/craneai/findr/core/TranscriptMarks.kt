@@ -64,12 +64,14 @@ object TranscriptMarks {
    */
   fun matchOffset(body: String, snippet: String?, terms: List<String>): Int? {
     if (snippet != null) {
-      val first = snippet.indexOf('«')
+      val first = snippet.indexOf(HighlightMarkers.OPEN)
       if (first >= 0) {
-        val plain = snippet.replace("«", "").replace("»", "")
+        val openStr = HighlightMarkers.OPEN.toString()
+        val closeStr = HighlightMarkers.CLOSE.toString()
+        val plain = snippet.replace(openStr, "").replace(closeStr, "")
         val lead = if (plain.startsWith("…")) 1 else 0
         val cut = plain.substring(lead).removeSuffix("…")
-        val before = snippet.substring(0, first).replace("«", "").replace("»", "").length - lead
+        val before = snippet.substring(0, first).replace(openStr, "").replace(closeStr, "").length - lead
         val at = if (cut.isEmpty()) -1 else body.indexOf(cut)
         if (at >= 0) return (at + before.coerceAtLeast(0)).coerceAtMost(body.length - 1)
       }

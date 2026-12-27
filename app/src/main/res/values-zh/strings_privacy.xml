@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>已锁定</string>
+  <string name="lock_body">请使用手机的指纹、面容、PIN 码或图案解锁。</string>
+  <string name="lock_button">解锁</string>
+  <string name="quick_device_locked">请先解锁手机以进行搜索。</string>
+  <string name="lock_prompt_title">解锁<xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">使用手机屏幕锁定方式</string>
+  <string name="settings_section_privacy">隐私</string>
+  <string name="privacy_lock_title">锁定<xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">显示任何内容前，需通过指纹、面容、PIN 码或图案验证。</string>
+  <string name="privacy_lock_needs_screen_lock">请先在手机上设置屏幕锁定（设置 → 安全）。<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>将使用相同的解锁方式。</string>
+  <string name="privacy_lock_on_prompt">开启<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>应用锁</string>
+  <string name="privacy_lock_off_prompt">关闭<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>应用锁</string>
+  <string name="privacy_lock_after_title">重新锁定延迟</string>
+  <string name="privacy_lock_after_now">每次退出后</string>
+  <string name="privacy_lock_after_minutes">%1$d 分钟</string>
+  <string name="privacy_lock_after_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>切至后台多久后再次要求解锁。屏幕关闭时也会自动锁定。</string>
+  <string name="privacy_recents_title">在最近任务中隐藏<xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_recents_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>在最近任务列表中会显示为空白。注意：同时也会阻止对<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>截屏。</string>
+  <string name="privacy_show_title">显示敏感结果</string>
+  <string name="privacy_show_hint">关闭时：你标记为敏感的文件及私密文件夹中的文件不会出现在搜索结果和快速搜索面板中，直到你解锁。</string>
+  <string name="privacy_show_prompt">显示敏感结果</string>
+  <string name="privacy_pin_note">知道你手机 PIN 码的人都可以查看敏感结果。<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>没有独立的 PIN 码。</string>
+  <string name="privacy_no_screen_lock_note">你的手机尚未设置屏幕锁定，拿到手机的人都能打开<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>并查看全部内容。请设置屏幕锁定以保护隐私。</string>
+  <string name="privacy_folders_title">私密文件夹</string>
+  <string name="privacy_folders_hint">私密文件夹中的所有文件都会被视为敏感内容。与排除的文件夹不同，它们仍会被读取，以便你在解锁后搜索。</string>
+  <string name="privacy_folders_empty">暂无私密文件夹。</string>
+  <string name="privacy_folders_add">添加私密文件夹</string>
+  <string name="privacy_folders_bad">该文件夹无法设为私密。请选择手机主存储中的文件夹。</string>
+  <string name="privacy_folders_remove">取消将 %1$s 设为私密</string>
+  <string name="privacy_folders_remove_prompt">取消私密文件夹</string>
+  <string name="onb_lock_title">锁定<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>（可选）</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>可在显示内容前要求通过指纹、面容、PIN 码或图案验证，防止旁人拿着你的手机随意搜索。你可在“设置”中随时更改。</string>
+  <string name="onb_lock_action">开启应用锁</string>
+  <string name="onb_lock_on">应用锁已开启</string>
+  <string name="onb_lock_no_screen_lock">你的手机尚未设置屏幕锁定。请先在手机“设置”中配置后再启用此功能。</string>
+  <string name="privacy_hidden_chip">已隐藏 %1$d 项</string>
+  <string name="privacy_hidden_action">显示</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">已隐藏 %1$d 条敏感结果。双击以解锁并显示。</item>
+    <item quantity="other">已隐藏 %1$d 条敏感结果。双击以解锁并显示。</item>
+  </plurals>
+  <string name="privacy_shown_chip">已显示敏感结果</string>
+  <string name="privacy_shown_action">隐藏</string>
+  <string name="privacy_reveal_title">显示敏感结果</string>
+  <string name="privacy_reveal_subtitle">使用手机屏幕锁定方式</string>
+  <string name="action_mark_sensitive">标记为敏感</string>
+  <string name="action_unmark_sensitive">取消敏感标记</string>
+  <string name="snack_marked_sensitive">已标记为敏感，现已从结果中隐藏。</string>
+  <string name="snack_unmarked_sensitive">已取消敏感标记。</string>
+  <string name="sensitive_share_title">分享敏感项目？</string>
+  <string name="sensitive_share_body">你已将此项标记为敏感。接收者可以保存并转发它。</string>
+  <string name="sensitive_share_confirm">分享</string>
+  <string name="sensitive_copy_title">复制敏感项目？</string>
+  <string name="sensitive_copy_body">你已将此项标记为敏感。粘贴目标应用将会收到原文件本身。</string>
+  <string name="sensitive_copy_confirm">复制</string>
+  <string name="sensitive_cancel">取消</string>
+</resources>

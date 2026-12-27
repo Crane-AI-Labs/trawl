@@ -189,7 +189,10 @@ class IndexScreensTest {
     assertEquals("lg", LanguagePage.selected("lg", Locale.FRANCE).tag, "the person's pick wins")
     assertEquals("fr", LanguagePage.selected(null, Locale.FRANCE).tag)
     assertEquals("en", LanguagePage.selected("zz", Locale.JAPAN).tag, "an unknown saved tag is ignored")
-    assertEquals(14, Languages.shipped.size)
+    assertEquals("ru", LanguagePage.preselect(Locale.forLanguageTag("ru-RU")).tag)
+    assertEquals("uk", LanguagePage.preselect(Locale.forLanguageTag("uk-UA")).tag)
+    assertEquals("zh", LanguagePage.preselect(Locale.SIMPLIFIED_CHINESE).tag)
+    assertEquals(20, Languages.shipped.size)
   }
 
   @Test fun onlyArabicOfTheShippedLanguagesReadsRightToLeft() {

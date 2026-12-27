@@ -242,7 +242,7 @@ class AndroidAppCatalog(
         Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com")).addCategory(Intent.CATEGORY_BROWSABLE),
         "Web browser",
       )
-      probe(Intent(Intent.ACTION_VIEW, Uri.parse("mailto:info@example.org")), "Email")
+      probe(Intent(Intent.ACTION_VIEW, Uri.parse("mailto:user@example.com")), "Email")
       probe(Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0")), "Maps")
 
       probe(sendMime("audio/*"), "Audio")

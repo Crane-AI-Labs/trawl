@@ -4,6 +4,7 @@ import androidx.sqlite.SQLiteDriver
 import com.craneai.findr.core.FindrLog
 import com.craneai.findr.diag.Diag
 import com.craneai.findr.diag.HandledKind
+import com.craneai.findr.lang.ScriptNormalizer
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
@@ -60,30 +61,33 @@ internal object IndexRecovery {
   // ---- the health check ---------------------------------------------------------------------------------------------------
 
   /**
-   * Checks the main tables, then the full-text index, and repairs the full-text index in place when that is all that is wrong.
-   * Throws [Damaged] (or SQLite's own CORRUPT) when a main table cannot be trusted.
+   * Checks the main tables, then (when [checkFts] is true) the full-text index, and repairs the full-text index in place
+   * when that is all that is wrong. Throws [Damaged] (or SQLite's own CORRUPT) when a main table cannot be trusted.
    *
    * `PRAGMA quick_check` used to do both in one go: since SQLite 3.44 it also runs the FTS5 integrity check, so a full-text
    * problem looked like a damaged index and the whole file was deleted. Naming the tables keeps the two apart.
+   * Passing `checkFts = false` is only valid when the caller has verified a clean shutdown with empty WAL and matching
+   * shadow-table structural fingerprint, avoiding a full FTS5 B-tree flash scan on every clean launch.
    */
-  fun check(db: Db, log: (String) -> Unit): Boolean {
+  fun check(db: Db, log: (String) -> Unit, checkFts: Boolean = true): Boolean {
     val tables = ArrayList<String>()
     db.query(
-      "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite\\_%' ESCAPE '\\' AND name != 'fts' AND name NOT LIKE 'fts\\_%' ESCAPE '\\'",
+      "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite\\_%' ESCAPE '\\' " +
+        "AND name != 'fts' AND name NOT LIKE 'fts\\_%' ESCAPE '\\' AND name != 'sees_fts' AND name NOT LIKE 'sees\\_fts\\_%' ESCAPE '\\'",
     ) { tables += it.getText(0) }
     for (table in tables) {
       val rows = ArrayList<String>()
       db.query("PRAGMA quick_check(\"$table\")") { rows += it.getText(0) }
       if (rows.firstOrNull() != "ok") throw Damaged("table $table failed its check: ${rows.firstOrNull() ?: "no answer"}")
     }
+    if (!checkFts) return false
     val problem = ftsFailure(db) ?: return false
-    val hasFtsContent = (db.long("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'fts_content'") ?: 0L) > 0L
-    if (!hasFtsContent) {
-      throw Damaged("contentless full-text index is inconsistent (${FindrLog.brief(problem)})", problem)
-    }
     log("full-text index is inconsistent (${FindrLog.brief(problem)}); rebuilding it from the stored words, files and vectors are kept")
     try {
-      db.transaction { db.run("INSERT INTO fts(fts) VALUES('rebuild')") }
+      db.transaction {
+        db.run("INSERT INTO fts(fts) VALUES('rebuild')")
+        rebuildFoldTable(db)
+      }
     } catch (t: Throwable) {
       if (isDamage(t)) throw Damaged("full-text rebuild failed (${FindrLog.brief(t)})", t)
       throw t
@@ -92,6 +96,21 @@ internal object IndexRecovery {
     log("full-text index rebuilt")
     Diag.handled(HandledKind.INDEX_REPAIRED, problem)
     return true
+  }
+
+  /** Rebuilds contentless `fts_fold` from `fts_content` when present (called inside a transaction). */
+  internal fun rebuildFoldTable(db: Db) {
+    val hasFold = (db.long("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'fts_fold'") ?: 0L) > 0L
+    if (!hasFold) return
+    db.run("INSERT INTO fts_fold(fts_fold) VALUES('delete-all')")
+    val rows = ArrayList<Triple<Long, String, String>>()
+    db.query("SELECT id, COALESCE(c0, ''), COALESCE(c1, '') FROM fts_content") {
+      rows += Triple(it.getLong(0), it.getText(1), it.getText(2))
+    }
+    for ((rowid, name, body) in rows) {
+      val fold = ScriptNormalizer.buildSparseFold(name, body)
+      if (fold.isNotEmpty()) db.run("INSERT INTO fts_fold(rowid, fold) VALUES(?, ?)", rowid, fold)
+    }
   }
 
   /** The FTS5 integrity check (it compares the inverted index with the stored text). Null: fine. A busy database is thrown, not reported. */
@@ -138,21 +157,9 @@ internal object IndexRecovery {
       val segments = copyRanges(db, "SELECT MIN(id), MAX(id) FROM old.segments", columnsOf(db, "segments")?.let { cols ->
         "INSERT OR IGNORE INTO main.segments($cols) SELECT $cols FROM old.segments WHERE id BETWEEN ? AND ? AND file IN (SELECT id FROM main.files)"
       })
-      // The words: copy fts_content when present, plus compression_dicts and segment_text tables when present.
+      // The words: the text lives only in fts_content (name and body as c0 and c1), so a word row that cannot be read is a segment without words.
       val words = copyRanges(db, "SELECT MIN(id), MAX(id) FROM old.fts_content",
         "INSERT OR IGNORE INTO main.fts(rowid, name, body) SELECT id, c0, c1 FROM old.fts_content WHERE id BETWEEN ? AND ? AND id IN (SELECT id FROM main.segments)")
-      runCatching {
-        if ((db.long("SELECT COUNT(*) FROM old.sqlite_master WHERE type = 'table' AND name = 'compression_dicts'") ?: 0L) > 0L) {
-          db.exec("INSERT OR IGNORE INTO main.compression_dicts(dict_id, created_at, sample_count, bytes) SELECT dict_id, created_at, sample_count, bytes FROM old.compression_dicts")
-        }
-        if ((db.long("SELECT COUNT(*) FROM old.sqlite_master WHERE type = 'table' AND name = 'segment_text'") ?: 0L) > 0L) {
-          copyRanges(
-            db,
-            "SELECT MIN(segment_id), MAX(segment_id) FROM old.segment_text",
-            "INSERT OR IGNORE INTO main.segment_text(segment_id, body_zstd) SELECT segment_id, body_zstd FROM old.segment_text WHERE segment_id BETWEEN ? AND ? AND segment_id IN (SELECT id FROM main.segments)",
-          )
-        }
-      }
       runCatching {
         db.exec(
           "INSERT OR REPLACE INTO meta(key, value) SELECT key, value FROM old.meta WHERE key NOT IN " +
@@ -169,6 +176,7 @@ internal object IndexRecovery {
       if (segments.blind || words.blind) db.exec("UPDATE files SET state = 'new', detail = NULL WHERE $READ_STATES")
       else if (lost.isNotEmpty()) requeueAround(db, lost)
       restoreNames(db)
+      rebuildFoldTable(db)
       db.exec("DETACH DATABASE old")
       if (files.copied == 0L) { log("nothing in the damaged index could be read"); return null }
       check(db, log)

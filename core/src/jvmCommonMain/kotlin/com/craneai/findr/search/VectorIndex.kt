@@ -144,6 +144,11 @@ class VectorIndex(
   /** True when the vectors are in a mapped file rather than on the heap. */
   val offHeap: Boolean get() = file != null
 
+  /** Diagnostic getters for hardware I/O regression ceilings (zero runtime cost). */
+  internal val fileHeaderWrites: Long get() = lock.read { file?.headerWrites ?: 0L }
+  internal val fileSettleBarriers: Long get() = lock.read { file?.settleBarriers ?: 0L }
+  internal val fileOpen: Boolean get() = lock.read { file?.open ?: false }
+
   /** What the index holds on the Java heap: the vectors only in heap mode, always the row facts and the file lookup. */
   fun heapBytes(): Long = lock.read { heapBytesLocked() }
 
@@ -185,18 +190,19 @@ class VectorIndex(
   }
 
   /** Runs [block] as a change: the lock held for writing, the file marked open before anything in it moves, a settle scheduled after. */
-  private inline fun <T> changing(block: () -> T): T = lock.write {
+  private inline fun <T> changing(block: () -> T): T = lock.write { changingLocked(block) }
+
+  /** Caller holds [lock.write]. Opens the backing file once, runs [block], then updates header count, stats, and settle once. */
+  private inline fun <T> changingLocked(block: () -> T): T {
     ensureFile()
     file?.markOpen()
-    try { block() } finally { invalidateSampleCache(); file?.setCount(count); publishStats(); scheduleSettle() }
+    return try { block() } finally { invalidateSampleCache(); file?.setCount(count); publishStats(); scheduleSettle() }
   }
 
   /** Like [changing], but skips [ensureFile] when the index is empty and unattached so removals/clears never clobber an existing file on disk. */
   private inline fun <T> changingIfPresent(default: T, block: () -> T): T = lock.write {
     if (file == null && count == 0) return@write default
-    ensureFile()
-    file?.markOpen()
-    try { block() } finally { invalidateSampleCache(); file?.setCount(count); publishStats(); scheduleSettle() }
+    changingLocked(block)
   }
 
   private inline fun addHalves(segmentId: Long, fileId: Long, kind: FileKind, modality: Modality, late: Byte, fill: (ShortArray) -> Unit) =
@@ -324,8 +330,11 @@ class VectorIndex(
     n
   }
 
-  /** Drops every vector of a file (it was deleted, or is about to be read again) in O(k) via [headOfFile]. Returns how many went. */
-  fun removeFile(fileId: Long): Int = changingIfPresent(0) { removeFileLocked(fileId) }
+  /** Drops every vector of a file (it was deleted, or is about to be read again) in O(k) via [headOfFile]. Skips markOpen/fsync when absent. */
+  fun removeFile(fileId: Long): Int = lock.write {
+    if (headOfFile.get(fileId) < 0) return@write 0
+    changingLocked { removeFileLocked(fileId) }
+  }
 
   private fun removeFileLocked(fileId: Long): Int {
     var removed = 0
@@ -343,20 +352,27 @@ class VectorIndex(
     val unique = fileIds.toLongArray().also { it.sort() }
     var uniqueCount = 0
     for (id in unique) if (uniqueCount == 0 || unique[uniqueCount - 1] != id) unique[uniqueCount++] = id
-    return changingIfPresent(0) {
-      // Removing the smallest matching row each iteration matches LegacyHeapVectorIndex's row order bit-for-bit.
-      var removed = 0
-      while (true) {
-        var best = Int.MAX_VALUE
-        for (i in 0 until uniqueCount) {
-          val r = minRowOfFile(unique[i])
-          if (r in 0 until best) best = r
-        }
-        if (best == Int.MAX_VALUE) break
-        removeRow(best)
-        removed++
+    return lock.write {
+      var anyPresent = false
+      for (i in 0 until uniqueCount) {
+        if (headOfFile.get(unique[i]) >= 0) { anyPresent = true; break }
       }
-      removed
+      if (!anyPresent) return@write 0
+      changingLocked {
+        // Removing the smallest matching row each iteration matches LegacyHeapVectorIndex's row order bit-for-bit.
+        var removed = 0
+        while (true) {
+          var best = Int.MAX_VALUE
+          for (i in 0 until uniqueCount) {
+            val r = minRowOfFile(unique[i])
+            if (r in 0 until best) best = r
+          }
+          if (best == Int.MAX_VALUE) break
+          removeRow(best)
+          removed++
+        }
+        removed
+      }
     }
   }
 
@@ -473,15 +489,21 @@ class VectorIndex(
 
   private val holdsOrdinals: Set<Int> = holds.map { it.ordinal }.toSet()
 
-  /** Adds the vectors of one file from the store (after the engine saved its segments). */
+  /** Adds the vectors of one file from the store (after the engine saved its segments). No-ops without markOpen/fsync when nothing changes. */
   fun loadFile(store: IndexStore, fileId: Long) {
     // Read first, then swap under one write lock and one settle: a search never sees the file between its old vectors and its new ones.
     class Row(val segment: Long, val kind: FileKind, val modality: Modality, val late: Int, val blob: ByteArray)
     val rows = ArrayList<Row>()
-    store.forEachVectorOfFile(fileId) { segment, _, kind, modality, late, blob -> rows += Row(segment, kind, modality, late, blob) }
-    changing {
-      removeFileLocked(fileId)
-      for (r in rows) addBlobLocked(r.segment, fileId, r.kind, r.modality, r.late, r.blob)
+    store.forEachVectorOfFile(fileId) { segment, _, kind, modality, late, blob ->
+      if (modality in holds && blob.size == dim * 2) rows += Row(segment, kind, modality, late, blob)
+    }
+    lock.write {
+      val hadRows = headOfFile.get(fileId) >= 0
+      if (!hadRows && rows.isEmpty()) return@write
+      changingLocked {
+        if (hadRows) removeFileLocked(fileId)
+        for (r in rows) addBlobLocked(r.segment, fileId, r.kind, r.modality, r.late, r.blob)
+      }
     }
   }
 
@@ -693,27 +715,6 @@ class VectorIndex(
     settleArmed.set(false)
     val settled = try { settleNow() } catch (e: Exception) { true }   // a store that went away is not worth retrying
     if (!settled) scheduleSettle()
-  }
-
-  /**
-   * Verifies per-chunk CRC32 checksums on the mapped `vectors.bin` file and returns the exact set of `fileId`s
-   * belonging to any corrupted chunks so Compact (SQ8-only) mode can trigger targeted background re-embedding of
-   * only affected files without rebuilding the entire index. Empty when healthy or heap-backed.
-   */
-  fun corruptedFileIds(): Set<Long> = lock.read {
-    val f = file ?: return@read emptySet()
-    val badChunks = f.verifyChunkCrcs()
-    if (badChunks.isEmpty()) return@read emptySet()
-    val affected = HashSet<Long>()
-    for (chunk in badChunks) {
-      val from = chunk * f.rowsPerChunk
-      val to = minOf(count, from + f.rowsPerChunk)
-      for (row in from until to) {
-        val fid = files[row]
-        if (fid > 0L) affected += fid
-      }
-    }
-    affected
   }
 
   /**

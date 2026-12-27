@@ -4,11 +4,17 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
+import com.craneai.findr.core.HighlightMarkers
 
-/** One run of a snippet; `matched` runs were wrapped in « » by the engine. */
+/** One run of a snippet; `matched` runs were wrapped in [HighlightMarkers.OPEN] / [HighlightMarkers.CLOSE]. */
 data class SnippetRun(val text: String, val matched: Boolean)
 
-/** Splits "pay «school» fees" into runs. Tolerates unbalanced markers: stray ones are dropped, text is kept. */
+/**
+ * Splits a highlighted snippet into runs.
+ * FTS5 snippets wrap matched terms in non-printable `\u0001` / `\u0002` control markers so literal
+ * Russian/French guillemets (`«` / `»`) in semantic-only or keyword snippets are never stripped or
+ * falsely highlighted.
+ */
 fun parseSnippet(snippet: String): List<SnippetRun> {
   val runs = ArrayList<SnippetRun>()
   val buf = StringBuilder()
@@ -19,8 +25,8 @@ fun parseSnippet(snippet: String): List<SnippetRun> {
   }
   for (c in snippet) {
     when (c) {
-      '«' -> { flush(); matched = true }
-      '»' -> { flush(); matched = false }
+      HighlightMarkers.OPEN -> { flush(); matched = true }
+      HighlightMarkers.CLOSE -> { flush(); matched = false }
       else -> buf.append(c)
     }
   }

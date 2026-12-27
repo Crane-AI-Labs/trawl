@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Документ</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Фото</string>
+  <string name="kind_screenshot">Знімок екрана</string>
+  <string name="kind_video">Відео</string>
+  <string name="kind_audio">Аудіо</string>
+  <string name="kind_other">Файл</string>
+  <string name="filter_all">Усі</string>
+  <string name="filter_photos">Фото</string>
+  <string name="filter_screenshots">Знімки екрана</string>
+  <string name="filter_videos">Відео</string>
+  <string name="filter_documents">Документи</string>
+  <string name="filter_audio">Аудіо</string>
+  <string name="kind_plural_screenshots">Знімки екрана</string>
+  <string name="kind_plural_photos">Фото</string>
+  <string name="kind_plural_documents">Документи та PDF</string>
+  <string name="kind_plural_videos">Відео</string>
+  <string name="kind_plural_audio">Аудіо</string>
+  <string name="section_photos_videos">Фото та відео</string>
+  <string name="section_documents_text">Документи й текст</string>
+  <string name="section_recent_documents">Нещодавні документи</string>
+  <string name="section_recent_photos_videos">Нещодавні фото та відео</string>
+  <string name="badge_page">с. %1$d</string>
+  <string name="badge_at_time">на %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d сторінка</item>
+    <item quantity="few">%d сторінки</item>
+    <item quantity="many">%d сторінок</item>
+    <item quantity="other">%d сторінок</item>
+  </plurals>
+  <string name="action_open">Відкрити</string>
+  <string name="action_share">Поділитися</string>
+  <string name="action_copy">Скопіювати</string>
+  <string name="action_show_folder">Показати в теці</string>
+  <string name="action_more">Більше дій</string>
+  <string name="snack_copied">Скопійовано</string>
+  <string name="meter_title_not_started">Читання ще не почалося</string>
+  <string name="meter_title_scanning">Перегляд файлів на телефоні</string>
+  <string name="meter_title_indexing">Вивчення ваших файлів</string>
+  <string name="meter_title_needs_models">Очікування моделей пошуку</string>
+  <string name="meter_title_up_to_date">Усе оновлено</string>
+  <string name="meter_title_error">Щось пішло не так</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> почне роботу, щойно отримає доступ до ваших файлів.</string>
+  <string name="meter_sub_scanning">Поки що знайдено %1$s файлів.</string>
+  <string name="meter_sub_names_first">Спершу назви й слова, тож ви вже можете шукати.</string>
+  <string name="meter_sub_progress_eta">Опрацьовано %1$s із %2$s · залишилося близько %3$s</string>
+  <string name="meter_sub_progress_estimating">Опрацьовано %1$s із %2$s · підрахунок часу</string>
+  <string name="meter_sub_needs_charger">Назви й слова вже доступні. Пошук за змістом почнеться під час заряджання.</string>
+  <string name="meter_sub_needs_models">Назви й слова вже працюють. Пошук за змістом почнеться, коли моделі будуть на телефоні.</string>
+  <string name="meter_sub_reembed">Оновлення фото для нової моделі: %1$s із %2$s. Пошук продовжує працювати.</string>
+  <string name="meter_sub_reembed_eta">Оновлення фото для нової моделі: %1$s із %2$s · залишилося близько %3$s</string>
+  <string name="meter_sub_reembed_battery">Оновлення фото для нової моделі: %1$s із %2$s. Решта продовжиться під час заряджання.</string>
+  <string name="meter_sub_light_reading">Швидкий перегляд фото для пошуку. Повна якість завершиться під час заряджання.</string>
+  <string name="meter_sub_light_done">Усе вже доступне для пошуку. Повна якість завершиться під час заряджання.</string>
+  <string name="meter_sub_paused">Опрацьовано %1$s із %2$s. Пошук і далі працює.</string>
+  <string name="meter_sub_up_to_date">%1$s файлів готові до пошуку.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">Готово до пошуку файлів: %1$s. %2$d не вдалося прочитати, але його все одно можна знайти за назвою.</item>
+    <item quantity="few">Готово до пошуку файлів: %1$s. %2$d не вдалося прочитати, але їх усе одно можна знайти за назвою.</item>
+    <item quantity="many">Готово до пошуку файлів: %1$s. %2$d не вдалося прочитати, але їх усе одно можна знайти за назвою.</item>
+    <item quantity="other">Готово до пошуку файлів: %1$s. %2$d не вдалося прочитати, але їх усе одно можна знайти за назвою.</item>
+  </plurals>
+  <string name="meter_sub_error">Торкніться, щоб дізнатися більше.</string>
+  <string name="meter_a11y">%1$s. %2$s. Опрацьовано %3$d відсотків.</string>
+  <string name="meter_open_details">Показати деталі читання</string>
+  <string name="pause_not_charging">Очікування зарядного пристрою</string>
+  <string name="pause_not_charging_detail">Читання всіх файлів у повній якості витрачає багато заряду, тому <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> виконує цю частину під час заряджання телефона. Пошук тим часом працює.</string>
+  <string name="pause_too_hot">Охолодження</string>
+  <string name="pause_too_hot_detail">Телефон нагрівся, тому <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> зробив паузу, щоб захистити його. Робота продовжиться автоматично після охолодження.</string>
+  <string name="pause_battery_low">Низький заряд батареї</string>
+  <string name="pause_battery_low_detail">Заряд батареї нижче 30%%, тому <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> читає лише назви й слова, щоб зберегти заряд. Робота продовжиться автоматично під час заряджання.</string>
+  <string name="pause_user">Призупинено вами</string>
+  <string name="pause_user_detail">Читання призупинено. Пошук і далі працює за тим, що <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> уже встиг вивчити.</string>
+  <string name="pause_no_permission">Потрібен доступ до ваших файлів</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> не бачить ваші файли, доки ви не надасте доступ до всіх файлів. Застосунок лише читає їх і ніколи нічого не змінює.</string>
+  <string name="pause_storage_low">Сховище телефона майже заповнене</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> потребує трохи місця для свого індексу. Звільніть трохи пам’яті, і робота продовжиться.</string>
+  <string name="action_pause">Призупинити</string>
+  <string name="action_resume">Продовжити</string>
+  <string name="action_read_on_battery">Усе одно читати від батареї</string>
+  <string name="action_allow_access">Надати доступ</string>
+  <string name="action_free_space">Звільнити місце</string>
+  <string name="action_retry">Спробувати знову</string>
+  <string name="eta_under_minute">менше хвилини</string>
+  <string name="eta_minutes">%d хв</string>
+  <string name="eta_hours_single">%d год</string>
+  <string name="eta_hours_range">від %1$d до %2$d год</string>
+  <string name="eta_while_charging">%1$s на зарядці</string>
+  <string name="sheet_title">Читання ваших файлів</string>
+  <string name="sheet_detail_up_to_date">Усі файли, які бачить <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, готові. Нові додаватимуться щойно з’являться.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> складає список ваших файлів. Це триває хвилину або дві.</string>
+  <string name="sheet_detail_light_on_battery">Назви й слова вже читаються, а фото проходять швидкий перегляд, тож пошук уже працює. Повна якість для найточніших збігів завершиться під час заряджання телефона.</string>
+  <string name="sheet_detail_needs_charger">Назви й слова читаються зараз, тож пошук уже працює. Розуміння змісту фото й документів почнеться, коли телефон буде на зарядці.</string>
+  <string name="sheet_detail_needs_models">Назви й слова читаються зараз, тож пошук уже працює. Розуміння змісту фото й документів почнеться, щойно моделі пошуку будуть на телефоні. Заряджання до того моменту його не запустить.</string>
+  <string name="sheet_detail_indexing">Спершу обробляються назви й слова, тому пошук працює майже одразу. Розуміння змісту фото й документів триває довше, і найкраще залишити його на ніч на зарядці.</string>
+  <string name="sheet_detail_error">Читання несподівано зупинилося. Ваші попередні результати в безпеці.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ще не почав читання.</string>
+  <string name="sheet_by_kind">За типом файлів</string>
+  <string name="sheet_reading_now">Читається зараз</string>
+  <string name="sheet_resumes_by_itself">Продовжиться автоматично, коли це буде виправлено.</string>
+  <string name="level_searchable">Пошук за назвою та словами</string>
+  <string name="level_searchable_hint">Швидко. Дає змогу знайти файл за текстом у ньому.</string>
+  <string name="level_understood">Зрозуміло за змістом</string>
+  <string name="level_understood_hint">Повільніше. Дає змогу знайти файл за тим, про що він.</string>
+  <string name="level_quicklook">Швидкий перегляд: фото та відео</string>
+  <string name="level_quicklook_hint">Швидко. Менша модель знаходить фото за їхнім змістом для запитів англійською. Повна деталізація замінює її в міру обробки кожного фото.</string>
+  <string name="meter_quicklook">Швидкий перегляд: %1$s із %3$s фото · Повна деталізація: %2$s із %3$s</string>
+  <string name="level_a11y">%1$s: %2$s із %3$s</string>
+  <string name="count_of">%1$s із %2$s</string>
+  <string name="stat_time_left">Залишилося часу</string>
+  <string name="stat_speed">Швидкість</string>
+  <string name="stat_index_size">Розмір індексу</string>
+  <string name="stat_model_size">Розмір моделі</string>
+  <string name="stat_when_charging">Почнеться на зарядці</string>
+  <string name="stat_estimating">Підрахунок</string>
+  <string name="stat_measuring">Вимірювання</string>
+  <string name="stat_done">Готово</string>
+  <string name="stat_rate_value">%1$s файлів/год</string>
+  <string name="onb_next">Далі</string>
+  <string name="onb_back">Назад</string>
+  <string name="onb_start">Запустити <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked">Щоб почати, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> потрібен доступ до всіх файлів</string>
+  <string name="onb_allow_access">Надати доступ до файлів</string>
+  <string name="onb_page_of">Крок %1$d із %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> знаходить ваші документи, фото та знімки екрана за їхнім текстом і змістом.</string>
+  <string name="welcome_point_ai_body">ШІ, який розуміє ваші файли, працює на цьому телефоні. Нічого не надсилається на сервер.</string>
+  <string name="welcome_point_reads_title">Лише читає ваші файли</string>
+  <string name="welcome_point_reads_body">Він ніколи нічого не змінює, не переміщує і не видаляє. Ви можете будь-коли видалити все, що він вивчив.</string>
+  <string name="onb_choose_folders">Вибрати теки</string>
+  <string name="onb1_eyebrow">Приватність від самого початку</string>
+  <string name="onb1_title">Ваші файли ніколи не покидають цей телефон.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> знаходить документи, PDF, знімки екрана, фото, меми та відео за тим, що в них написано й зображено. Усе відбувається тут, на цьому телефоні.</string>
+  <string name="onb1_point_internet_title">Без дозволу на інтернет</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> узагалі не може підключатися до інтернету. Сама система Android забороняє йому будь-що надсилати назовні.</string>
+  <string name="onb1_point_model_title">ШІ живе на вашому телефоні</string>
+  <string name="onb1_point_model_body">Модель EmbeddingGemma 2 від Google, яка розуміє ваші файли, працює на цьому телефоні. Нічого не надсилається на сервер для аналізу.</string>
+  <string name="onb1_point_delete_title">Усе під вашим контролем</string>
+  <string name="onb1_point_delete_body">Пропускайте будь-які теки або видаляйте все, що вивчив <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, коли забажаєте.</string>
+  <string name="onb2_eyebrow">Що буде далі</string>
+  <string name="onb2_title">Пошук запрацює за хвилини. Розуміння займе ніч.</string>
+  <string name="onb2_step1_title">За кілька хвилин</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> складає список ваших файлів і запам’ятовує їхні назви та слова всередині. Шукати можна одразу.</string>
+  <string name="onb2_step2_title">Протягом наступних годин</string>
+  <string name="onb2_step2_body">Потім він вивчає, про що кожне фото й документ, тож запит на кшталт «квитанція за навчання» знайде потрібний файл, навіть якщо цих слів у ньому немає. Для телефона це повільна робота.</string>
+  <string name="onb2_step3_title">Переважно під час заряджання</string>
+  <string name="onb2_step3_body">Щоб берегти батарею, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> виконує повільну частину на зарядці. Залиште телефон на зарядці на одну ніч. Ви можете будь-коли переглядати прогрес, ставити на паузу або змінювати це.</string>
+  <string name="onb3_eyebrow">Два дозволи</string>
+  <string name="onb3_title">Дозвольте <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> бачити ваші файли</string>
+  <string name="onb3_files_title">Доступ до всіх файлів</string>
+  <string name="onb3_files_body">Потрібен, щоб бачити файли в усіх теках, наприклад документи WhatsApp. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> лише читає. Він ніколи нічого не змінює, не переміщує і не видаляє.</string>
+  <string name="onb3_files_action">Відкрити налаштування</string>
+  <string name="onb3_files_granted">Дозволено</string>
+  <string name="onb3_files_hint">У списку, що відкриється, увімкніть «Дозволити керування всіма файлами», а потім поверніться сюди.</string>
+  <string name="onb3_notif_title">Сповіщення (необов’язково)</string>
+  <string name="onb3_notif_body">Лише для того, щоб <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> міг повідомити про завершення читання. Нічого зайвого.</string>
+  <string name="onb3_notif_action">Дозволити</string>
+  <string name="onb3_notif_granted">Дозволено</string>
+  <string name="onb4_eyebrow">Додаткові можливості</string>
+  <string name="onb4_title">Додати доповнення?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> працює і без них. Кожне покращує окрему функцію. Це файл, який потрібно скопіювати в Завантаження, оскільки <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ніколи не виходить в інтернет.</string>
+  <string name="onb4_add">Додати</string>
+  <string name="onb4_not_now">Не зараз</string>
+  <string name="onb4_added">Додано</string>
+  <string name="onb4_skipped">Пропущено. Ви зможете додати це пізніше.</string>
+  <string name="onb4_footer">Ви можете змінити це пізніше в розділі Налаштування → Доповнення.</string>
+  <string name="search_hint">Пошук у ваших файлах</string>
+  <string name="search_hint_a11y">Шукайте файли за тим, що в них написано або зображено</string>
+  <string name="search_clear">Очистити пошук</string>
+  <string name="search_searching">Пошук</string>
+  <string name="search_settings">Налаштування</string>
+  <string name="search_nothing_title">Нічого не знайдено</string>
+  <string name="search_nothing_body">Немає файлів за запитом «%1$s».</string>
+  <string name="search_nothing_try_all">Спробуйте менше слів, інші слова або пошук у розділі «Усі».</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ще вивчає ваші файли, тож результат може змінитися. Спробуйте трохи пізніше.</string>
+  <string name="search_repairing_note">Пошук відновлюється. Назви й слова вже працюють; пошук за змістом повернеться за кілька хвилин.</string>
+  <string name="search_incomplete_note">Назви й слова вже працюють. Пошук за змістом ще навчається, тож можуть з’явитися нові збіги.</string>
+  <string name="search_incomplete_note_charger">Назви й слова вже працюють. Пошук за змістом (наприклад, «мотоцикл» для фото мотоцикла) почнеться, щойно телефон буде на зарядці.</string>
+  <string name="search_weak_toggle">Слабші збіги (%1$d)</string>
+  <string name="search_weak_only">Точних збігів немає. Ось найближчі результати.</string>
+  <string name="search_weak_expand">Показати слабші збіги</string>
+  <string name="search_weak_collapse">Сховати слабші збіги</string>
+  <string name="search_fresh_title">Поки що нічого показувати</string>
+  <string name="search_fresh_body">Щойно <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> побачить ваші файли, найновіші з’являться тут. Введіть запит угорі для пошуку.</string>
+  <string name="search_recent_empty_filter">Файлів цього типу ще немає.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ще не бачить ваші файли</string>
+  <string name="access_banner_body">Надайте доступ до всіх файлів, щоб застосунок міг їх читати. Він ніколи нічого не змінює.</string>
+  <string name="snack_no_app">На цьому телефоні немає застосунку для відкриття цього файлу.</string>
+  <string name="snack_sample">Це зразковий файл, його не можна відкрити.</string>
+  <string name="settings_title">Налаштування</string>
+  <string name="settings_back">Назад</string>
+  <string name="settings_section_reading">Читання</string>
+  <string name="learn_speed_title">Швидкість вивчення</string>
+  <string name="learn_gentle">Щадний</string>
+  <string name="learn_gentle_hint">Читає лише під час заряджання з меншою кількістю потоків. Мінімум витрат батареї й нагрівання; нові файли чекають на зарядку.</string>
+  <string name="learn_balanced">Збалансований</string>
+  <string name="learn_balanced_hint">Звичайний режим. На зарядці читається вся галерея; від батареї працюють лише нові файли та швидкий перегляд.</string>
+  <string name="learn_fast">Швидкий</string>
+  <string name="learn_fast_hint">Читає все й від батареї, роблячи паузу лише коли ви користуєтеся іншим застосунком. Завершує швидше, але витрачає більше заряду й сильніше гріє телефон.</string>
+  <string name="settings_section_kinds">Що читати</string>
+  <string name="settings_recordings">Голосові нотатки та записи</string>
+  <string name="settings_recordings_hint">Читати сказане й почуте, щоб їх можна було знайти.</string>
+  <string name="settings_deeper">Глибший пошук звуку (повільний): музика й інші звуки</string>
+  <string name="settings_deeper_hint">Знаходить звуки за їхнім характером, а не лише за словами. Потребує близько 15 секунд читання на кожну хвилину аудіо на базовому телефоні.</string>
+  <string name="settings_section_addons">Доповнення</string>
+  <string name="addons_intro">Необов’язкові розширення, що покращують пошук. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ніколи не виходить в інтернет, тому кожне з них потрібно спершу скопіювати в Завантаження. Усе залишається на цьому телефоні.</string>
+  <string name="addons_status_not_added">Не додано</string>
+  <string name="addons_status_adding">Додавання</string>
+  <string name="addons_status_added">Додано</string>
+  <string name="addons_status_soon">Незабаром</string>
+  <string name="addons_size">Розмір: %1$s</string>
+  <string name="addons_add">Додати</string>
+  <string name="addons_add_with_size">Додати (%1$s)</string>
+  <string name="addons_remove">Видалити, звільнить %1$s</string>
+  <string name="addons_on">Увімк.</string>
+  <string name="addons_off">Вимк.</string>
+  <string name="addons_adding_pct">Перевірка та додавання… %1$d%%</string>
+  <string name="addons_adding">Перевірка та додавання…</string>
+  <string name="addons_try_again">Спробувати знову</string>
+  <string name="addons_soon_hint">Ще не готово. З’явиться тут, коли буде доступно.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> не знайшов %1$s у Завантаженнях. Скопіюйте файл туди й спробуйте знову.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> потрібен доступ до всіх файлів, щоб читати Завантаження. Увімкніть його й спробуйте знову.</string>
+  <string name="addons_problem_bad">Файл у Завантаженнях пошкоджений або непідходящий, тому <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> не використав його. Скопіюйте файл повторно й спробуйте знову.</string>
+  <string name="addons_problem_unavailable">Це доповнення ще не можна додати в цій версії.</string>
+  <string name="addons_add_title">Додати %1$s</string>
+  <string name="addons_add_install">Встановити</string>
+  <string name="addons_download_browser">Завантажити в браузері</string>
+  <string name="addons_download_return_hint">Коли файл завантажиться в теку Завантаження, поверніться сюди й торкніться «Встановити».</string>
+  <string name="addons_no_browser">Не знайдено браузера, щоб відкрити посилання для завантаження.</string>
+  <string name="addons_remove_title">Видалити %1$s?</string>
+  <string name="addons_remove_body">Це звільнить %1$s і вимкне доповнення. Слова та значення, які <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> уже вивчив, збережуться до повторного читання файлів. Ви можете додати його назад у будь-який момент.</string>
+  <string name="addons_remove_confirm">Видалити</string>
+  <string name="settings_section_excluded">Пропущені теки</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> не читатиме нічого всередині цих тек.</string>
+  <string name="settings_excluded_empty">Немає. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> читає кожну теку, яку бачить.</string>
+  <string name="settings_excluded_remove">Більше не пропускати %1$s</string>
+  <string name="settings_excluded_bad">Цю теку не можна вибрати звідси. Виберіть теку в основному сховищі телефона.</string>
+  <string name="onb_scope_eyebrow">Ваш вибір</string>
+  <string name="scope_title">Де <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> має шукати?</string>
+  <string name="scope_intro">Вимкніть усе, що не хочете знаходити. Ці файли одразу зникнуть із пошуку і повернуться, якщо ви знову увімкнете теку.</string>
+  <string name="scope_counts_unknown">Кількість файлів з’явиться, щойно <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> побачить ваші файли.</string>
+  <string name="scope_private">Приховані теки, теки з .nomedia та приватні теки інших застосунків ніколи не читаються.</string>
+  <string name="scope_added_title">Додані вами теки</string>
+  <string name="scope_add">Додати теку</string>
+  <string name="scope_added_remove">Припинити пошук у %1$s</string>
+  <string name="scope_exclude">Виключити теку</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d файл виявився завеликим для пам’яті цього телефона, тому його пропущено. Усе інше доступне для пошуку.</item>
+    <item quantity="few">%1$d файли виявилися завеликими для пам’яті цього телефона, тому їх пропущено. Усе інше доступне для пошуку.</item>
+    <item quantity="many">%1$d файлів виявилися завеликими для пам’яті цього телефона, тому їх пропущено. Усе інше доступне для пошуку.</item>
+    <item quantity="other">%1$d файлів виявилися завеликими для пам’яті цього телефона, тому їх пропущено. Усе інше доступне для пошуку.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d файл не вдалося прочитати (пошкоджений або формат не підтримується цим телефоном). Його все одно можна знайти за назвою.</item>
+    <item quantity="few">%1$d файли не вдалося прочитати (пошкоджені або формат не підтримується цим телефоном). Їх усе одно можна знайти за назвою.</item>
+    <item quantity="many">%1$d файлів не вдалося прочитати (пошкоджені або формат не підтримується цим телефоном). Їх усе одно можна знайти за назвою.</item>
+    <item quantity="other">%1$d файлів не вдалося прочитати (пошкоджені або формат не підтримується цим телефоном). Їх усе одно можна знайти за назвою.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s файл</item>
+    <item quantity="few">%1$s файли</item>
+    <item quantity="many">%1$s файлів</item>
+    <item quantity="other">%1$s файлів</item>
+  </plurals>
+  <string name="scope_group_camera">Камера</string>
+  <string name="scope_group_screenshots">Знімки екрана</string>
+  <string name="scope_group_whatsapp_images">Зображення WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Відео WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Документи WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Голосові повідомлення WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Статус WhatsApp</string>
+  <string name="scope_group_downloads">Завантаження</string>
+  <string name="scope_group_documents">Документи</string>
+  <string name="scope_group_music">Музика та записи</string>
+  <string name="scope_group_other">Інші теки</string>
+  <string name="settings_section_storage">Використане сховище</string>
+  <string name="settings_storage_index">Пошуковий індекс</string>
+  <string name="settings_storage_model">Модель ШІ</string>
+  <string name="settings_delete">Видалити все, що знає <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="settings_delete_hint">Видаляє все, що <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> прочитав із ваших файлів, а також тимчасові файли. Ваші власні файли залишаються недоторканими.</string>
+  <string name="settings_delete_title">Видалити все, що знає <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> зараз видалить індекс ваших файлів: їхні назви, слова в документах, текст, прочитаний на фото й знімках екрана, розшифроване мовлення з відео й голосових нотаток, а також те, що ШІ занотував про кожен файл. Тимчасові файли та звіти про помилки також буде видалено.\n\nВаші власні файли залишаються недоторканими. Ваші налаштування збережуться, включно з пропущеними теками.\n\nПісля цього <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> зупинить читання. Пошук залишатиметься порожнім, доки ви не торкнетеся «Продовжити».</string>
+  <string name="settings_delete_done">Видалено %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> на паузі, доки ви не торкнетеся «Продовжити».</string>
+  <string name="settings_storage_model_hint">Потрібна для пошуку за змістом.</string>
+  <string name="settings_storage_index_hint">База даних та її журнал.</string>
+  <string name="settings_storage_estimate">Коли прочитано всі файли</string>
+  <string name="settings_storage_estimate_value">Близько %1$s</string>
+  <string name="settings_storage_memory">Пам’ять під час пошуку</string>
+  <string name="settings_storage_memory_hint">Використовується лише поки відкрито <xliff:g id="app_name" example="Trawl">%2$s</xliff:g>. Близько %1$s, коли прочитано всі файли.</string>
+  <string name="settings_storage_remove">Видалити</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ніколи не використовує мобільні дані: він не має доступу до інтернету.</string>
+  <string name="settings_delete_confirm">Видалити</string>
+  <string name="settings_cancel">Скасувати</string>
+  <string name="settings_section_appearance">Оформлення</string>
+  <string name="settings_theme_system">Системне</string>
+  <string name="settings_theme_light">Світле</string>
+  <string name="settings_theme_dark">Темне</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> несподівано зупинився. Надіслати звіт, щоб допомогти це виправити?</string>
+  <string name="report_card_body">У звіті немає назв файлів, запитів чи тексту з ваших файлів. Ви спершу прочитаєте його, і нічого не буде надіслано, доки ви самі не натиснете «Надіслати» у своєму поштовому застосунку.</string>
+  <string name="report_send">Надіслати</string>
+  <string name="report_not_now">Не зараз</string>
+  <string name="report_view">Переглянути звіт</string>
+  <string name="report_close">Закрити</string>
+  <string name="report_send_email">Надіслати електронною поштою</string>
+  <string name="report_send_whatsapp">Надіслати у WhatsApp</string>
+  <string name="report_send_whatsapp_file">Надіслати повний звіт у WhatsApp</string>
+  <string name="report_no_email">На цьому телефоні не знайдено поштового застосунку. Натисніть «Переглянути звіт», щоб прочитати його, або встановіть поштовий застосунок.</string>
+  <string name="report_no_whatsapp">Не вдалося відкрити WhatsApp.</string>
+  <string name="report_building">Підготовка звіту…</string>
+  <string name="report_dialog_title">Звіт про проблему</string>
+  <string name="report_dialog_hint">Це все, що буде надіслано. Ваших файлів, тек і запитів тут немає.</string>
+  <string name="settings_section_report">Повідомити про проблему</string>
+  <string name="settings_report_hint">Відкриває ваш поштовий застосунок із готовим звітом. Він містить версію телефона та <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, а також помилки, які зафіксував <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, без назв файлів, пошукових запитів і тексту з файлів. Ви спершу його прочитаєте, і нічого не буде надіслано, доки ви не натиснете «Надіслати».</string>
+  <string name="settings_report_note">Що пішло не так? (необов’язково)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> зберігає на цьому телефоні щонайбільше 10 звітів, близько 100 КБ. Дія «Видалити все, що знає <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>» видаляє їх.</string>
+  <string name="settings_section_about">Про застосунок</string>
+  <string name="settings_about_version">Версія %1$s</string>
+  <string name="settings_about_model">Пошук працює на основі EmbeddingGemma 2 від Google (Apache 2.0), повністю на цьому телефоні.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> не має дозволу на інтернет. Ваші файли та все, що він із них дізнається, ніколи не покидають телефон.</string>
+  <string name="settings_about_maker">Створено Crane AI Labs.</string>
+  <string name="settings_check_updates">Перевірити оновлення</string>
+  <string name="settings_check_updates_hint">Відкриває сторінку завантажень у вашому браузері.</string>
+  <string name="settings_licences">Ліцензії та подяки</string>
+  <string name="licences_title">Ліцензії та подяки</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> створено на основі наведених нижче проєктів. Ці повідомлення вимагаються ліцензіями, а також є нашою подякою авторам.</string>
+  <string name="licences_section_required">Повідомлення</string>
+  <string name="licences_section_components">Усе інше в <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Повні тексти ліцензій</string>
+  <string name="licences_show">Показати повний текст</string>
+  <string name="licences_hide">Сховати повний текст</string>
+  <string name="settings_close">Закрити</string>
+</resources>

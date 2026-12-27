@@ -74,17 +74,17 @@ class MomentStripShotsTest {
   )
 
   private val staff = video(1, "staff_meeting.mp4")
-  private val staffHit = SearchHit(staff, 1.0, MatchReason.WORDS, snippet = "…we will review the «budget» for next term before…", locator = Locator.Time(41_000, 44_000))
+  private val staffHit = SearchHit(staff, 1.0, MatchReason.WORDS, snippet = "…we will review the \u0001budget\u0002 for next term before…", locator = Locator.Time(41_000, 44_000))
   private val voice = IndexedFile(
     id = 2, uri = "fake://voice2", relativePath = "Recordings/voice_note_0412.m4a", name = "voice_note_0412.m4a", kind = FileKind.AUDIO,
     mimeType = "audio/mp4", sizeBytes = 400_000, modifiedMillis = now - 86_400_000L, durationMs = 62_000,
   )
-  private val voiceHit = SearchHit(voice, 0.9, MatchReason.WORDS, snippet = "…the «budget» is ready, call me when you can…", locator = Locator.Time(17_000, 20_000))
+  private val voiceHit = SearchHit(voice, 0.9, MatchReason.WORDS, snippet = "…the \u0001budget\u0002 is ready, call me when you can…", locator = Locator.Time(17_000, 20_000))
   private val pdf = IndexedFile(
     id = 3, uri = "fake://doc3", relativePath = "Documents/school_fees_term2.pdf", name = "school_fees_term2.pdf", kind = FileKind.PDF,
     mimeType = "application/pdf", sizeBytes = 120_000, modifiedMillis = now - 5 * 86_400_000L, pageCount = 3,
   )
-  private val pdfHit = SearchHit(pdf, 0.8, MatchReason.WORDS, snippet = "Term 2 «budget» and fees for each class…", locator = Locator.Page(2))
+  private val pdfHit = SearchHit(pdf, 0.8, MatchReason.WORDS, snippet = "Term 2 \u0001budget\u0002 and fees for each class…", locator = Locator.Page(2))
   private val tile = video(4, "goal_celebration.mp4")
   private val tileHit = SearchHit(tile, 0.7, MatchReason.MEANING, locator = Locator.Time(23_000, null))
 

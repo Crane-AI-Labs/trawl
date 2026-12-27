@@ -93,6 +93,14 @@ class SpeechLanguageGate(val words: Lazy<EnglishWords?>, val common: Lazy<Englis
   }
 
   /**
+   * Returns a pack-aware [TranscriptQualityGate] that keeps this English common-word gate for English-only ASR
+   * (`activeAsrPack == null`) and switches to script-coherence validation when a Cyrillic or multilingual ASR
+   * pack is active so valid Russian and non-English transcripts are never dropped.
+   */
+  fun forAsrPack(activeAsrPack: com.craneai.findr.core.ScriptPack?): TranscriptQualityGate =
+    TranscriptQualityGate(this, activeAsrPack)
+
+  /**
    * Is a search query English enough for an English-only model (the quick-look pass's CLIP text tower)? True when at least
    * [QUERY_THRESHOLD] of its words are English. Measured with this word list (the research notes): 95% of the 324 English eval
    * queries pass (the rest are codes such as "KDC-260914-0072", where meaning search adds nothing), against 1% of Luganda and
@@ -100,8 +108,9 @@ class SpeechLanguageGate(val words: Lazy<EnglishWords?>, val common: Lazy<Englis
    * No list: true, English first.
    */
   fun isEnglishQuery(text: String): Boolean {
+    if (QueryLanguage.hasNonLatinScript(text)) return false
     val list = words.value ?: return true
-    val tokens = tokens(text)
+    val tokens = unicodeQueryTokens(text)
     if (tokens.isEmpty()) return false
     return tokens.count { list.isEnglish(it) }.toDouble() / tokens.size >= QUERY_THRESHOLD
   }
@@ -136,9 +145,13 @@ class SpeechLanguageGate(val words: Lazy<EnglishWords?>, val common: Lazy<Englis
     /** In the detail of a not-English window that a speech pack was asked to read again (LocalSpeech). */
     const val NOTE_LOCAL = "read again in its own language"
     private val TOKEN = Regex("[a-z]+(?:'[a-z]+)?")
+    private val UNICODE_TOKEN = Regex("""[\p{L}\p{M}]+(?:'[\p{L}\p{M}]+)*""")
 
     fun tokens(text: String): List<String> =
       TOKEN.findAll(text.lowercase(Locale.ROOT).replace('’', '\'').replace('‘', '\'')).map { it.value }.toList()
+
+    private fun unicodeQueryTokens(text: String): List<String> =
+      UNICODE_TOKEN.findAll(text.lowercase(Locale.ROOT).replace('’', '\'').replace('‘', '\'')).map { it.value }.toList()
 
     private fun load(assets: AssetSource, asset: String, what: String) = lazy {
       runCatching { BundledAssets.open(assets, asset).use { EnglishWords.fromGzip(it) } }

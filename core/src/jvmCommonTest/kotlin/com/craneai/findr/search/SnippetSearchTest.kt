@@ -1,6 +1,7 @@
 package com.craneai.findr.search
 
 import com.craneai.findr.core.FileKind
+import com.craneai.findr.core.HighlightMarkers
 import com.craneai.findr.core.KindFilter
 import com.craneai.findr.core.SearchResults
 import com.craneai.findr.index.CrawlRecord
@@ -88,7 +89,7 @@ class SnippetSearchTest {
 
   private fun snippetOf(r: SearchResults, file: Long) = r.hits.first { it.file.id == file }.snippet
 
-  private fun plain(snippet: String) = snippet.removePrefix("…").removeSuffix("…").replace("«", "").replace("»", "")
+  private fun plain(snippet: String) = HighlightMarkers.stripFromSnippet(snippet.removePrefix("…").removeSuffix("…"))
 
   /** The shown words begin and end on a word of [text]. */
   private fun assertWholeWords(text: String, snippet: String) {
@@ -134,9 +135,13 @@ class SnippetSearchTest {
     val file = save("lease-agreement.txt", pieces, hot = 1, k = 7)
     val s = snippetOf(searcher.search("landlord consent", null, KindFilter.ALL, 50), file)
     assertNotNull(s)
-    assertEquals(s, setOf("landlord's", "consent"), Regex("«([^»]+)»").findAll(s!!).map { it.groupValues[1].lowercase() }.toSet().let { found ->
-      if ("landlord" in found) found - "landlord" + "landlord's" else found
-    })
+    assertEquals(
+      s,
+      setOf("landlord's", "consent"),
+      Regex("${HighlightMarkers.OPEN}([^${HighlightMarkers.CLOSE}]+)${HighlightMarkers.CLOSE}").findAll(s!!).map { it.groupValues[1].lowercase() }.toSet().let { found ->
+        if ("landlord" in found) found - "landlord" + "landlord's" else found
+      },
+    )
     assertWholeWords(text, s)
   }
 
@@ -208,7 +213,7 @@ class SnippetSearchTest {
       val text = "context ".repeat(20) + word + " " + "ending ".repeat(20)
       val file = save("words-${nextId}.txt", listOf(text), 0, 6)
       val snippet = snippetOf(searcher.search(query, null, KindFilter.ALL, 50), file)!!
-      assertTrue(snippet, snippet.contains('«'))
+      assertTrue(snippet, HighlightMarkers.hasHighlight(snippet))
       assertTrue(snippet, plain(snippet).contains(word))
       assertWholeWords(text, snippet)
     }

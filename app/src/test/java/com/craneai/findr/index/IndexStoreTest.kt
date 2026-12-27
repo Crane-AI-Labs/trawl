@@ -64,9 +64,19 @@ class IndexStoreTest {
     val mode = store.read { it.text("PRAGMA journal_mode") }
     assertEquals("wal", mode)
     assertEquals(Schema.VERSION, store.read { it.long("PRAGMA user_version") })
-    // FTS5 with the porter tokenizer: "receipts" finds "receipt".
-    store.upsertFromCrawl(listOf(record("receipt_2026.pdf", FileKind.PDF)))
-    assertEquals(1, ftsHits("receipts").size)
+    // Schema v10 Dual-Layer FTS5: lossless `fts` preserves exact forms ("receipt"), while contentless
+    // `fts_fold` + ScriptNormalizer handles Porter stemming ("receipts" <-> "receipt").
+    store.upsertFromCrawl(listOf(record("receipt_2026.pdf", FileKind.PDF), record("receipts_2026.pdf", FileKind.PDF)))
+    assertEquals(1, ftsHits("receipt").size)
+    val foldHits = store.read { db ->
+      val out = ArrayList<Long>()
+      db.query("SELECT rowid FROM fts_fold WHERE fts_fold MATCH ?", "receipt") { out += it.getLong(0) }
+      out
+    }
+    assertEquals(1, foldHits.size)
+    val foldedStem = com.craneai.findr.lang.ScriptNormalizer.queryFoldTokens("receipts").first()
+    assertEquals("receipt", foldedStem)
+    assertEquals(1, ftsHits(foldedStem).size)
   }
 
   @Test fun upsertIsIdempotentAndNamesAreSearchableAtOnce() {

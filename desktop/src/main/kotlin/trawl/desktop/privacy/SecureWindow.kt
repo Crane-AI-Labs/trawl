@@ -75,35 +75,11 @@ object SecureWindow {
     fun objc_msgSend(receiver: Pointer, selector: Pointer, arg: Long): Pointer
   }
 
-  fun interface MainWork : com.sun.jna.Callback { fun invoke(context: Pointer?) }
-
-  private interface Dispatch : Library {
-    fun dispatch_async_f(queue: Pointer, context: Pointer?, work: MainWork)
-  }
-
   private val objc: ObjC by lazy { Native.load("objc", ObjC::class.java) }
-  private val dispatch: Dispatch by lazy { Native.load("System", Dispatch::class.java) }
-  private val mainQueue: Pointer by lazy { com.sun.jna.NativeLibrary.getInstance("System").getGlobalVariableAddress("_dispatch_main_q") }
-  private val inFlight: MutableSet<MainWork> = java.util.Collections.synchronizedSet(mutableSetOf())
 
   private fun mac(window: Window, on: Boolean): CaptureResult {
-    // Prefer libtrawl_mac.dylib (retains NSWindow under ARC and dispatches asynchronously onto the AppKit main queue).
-    if (trawl.desktop.shell.MacNative.setSharingType(window, allowCapture = !on)) return CaptureResult.APPLIED
     val ns = nsWindowOf(window) ?: return CaptureResult.FAILED
-    val sharing = if (on) NS_WINDOW_SHARING_NONE else NS_WINDOW_SHARING_READ_ONLY
-    val work = object : MainWork {
-      override fun invoke(context: Pointer?) {
-        try {
-          // Retain/send on AppKit main thread only (never off-main from Dispatchers.IO).
-          objc.objc_msgSend(ns, objc.sel_registerName("setSharingType:"), sharing) // garden-lint:allow
-        } catch (_: Throwable) {
-        } finally {
-          inFlight.remove(this)
-        }
-      }
-    }
-    inFlight += work
-    dispatch.dispatch_async_f(mainQueue, null, work)
+    objc.objc_msgSend(ns, objc.sel_registerName("setSharingType:"), if (on) NS_WINDOW_SHARING_NONE else NS_WINDOW_SHARING_READ_ONLY)
     return CaptureResult.APPLIED
   }
 

@@ -2,9 +2,13 @@ package com.craneai.findr.ui.search
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
@@ -43,6 +47,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
@@ -80,11 +85,18 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
@@ -94,12 +106,14 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag as semanticsTestTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -122,21 +136,56 @@ import com.craneai.findr.ui.theme.Sun
 import com.craneai.findr.ui.theme.SunType
 import com.craneai.findr.ui.theme.motionTween
 import com.craneai.findr.ui.theme.sunContentWidth
+import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import java.util.Locale
+
+/** Strong ease-out curve for crisp, zero-bounce Concept 2B transitions (140-160 ms). */
+internal val EaseOutFast = CubicBezierEasing(0.23f, 1f, 0.32f, 1f)
+
+internal const val FOCUS_ABSORB_MS = 150
+internal const val LOUPE_MS = 140
+internal const val MICRO_SCALE_CHARS = 29
+internal const val OVERFLOW_LOUPE_CHARS = 47
+
+private fun <T> fastEaseOut(reduce: Boolean, durationMs: Int = FOCUS_ABSORB_MS): FiniteAnimationSpec<T> =
+  if (reduce) snap() else tween(durationMs, easing = EaseOutFast)
+
+/** Pure optical micro-scaling rule: 16 sp at rest/short queries, gently tightening to 14 sp past 28 chars while focused. */
+internal fun searchInputFontSizeSp(focused: Boolean, queryLength: Int, fontScale: Float): Float =
+  if (focused && fontScale < 1.3f && queryLength >= MICRO_SCALE_CHARS) 14f else 16f
+
+/** Pure rule for the floating Full-Query preview ribbon: shown strictly while editing an overflowing >46-char query. */
+internal fun showQueryLoupe(focused: Boolean, query: CharSequence): Boolean =
+  focused && query.length >= OVERFLOW_LOUPE_CHARS
+
+/** Picking a media grid filter with an empty query morphs straight into the 48 dp DynamicLensPill for instant photo immersion. */
+internal fun shouldAutoCollapseOnKindPick(kind: KindFilter, query: String): Boolean =
+  query.isBlank() && (kind == KindFilter.PHOTOS || kind == KindFilter.SCREENSHOTS || kind == KindFilter.VIDEOS)
+
+/** Keeps natural-language queries free of literal line breaks inside the single-line elastic 56 dp bar. */
+private val SingleLineLensInput = InputTransformation {
+  val text = asCharSequence()
+  if (text.any { it == '\n' || it == '\r' }) {
+    replace(0, length, text.toString().replace('\r', ' ').replace('\n', ' '))
+  }
+}
 
 /**
  * Pure scroll-direction & hysteresis state machine for Concept 2B's Bottom Morphing Lens Pill.
  * Collapses the slim top strip and morphs the bottom search bar into a compact floating pill
- * after deliberate downward scrolling, and restores them on slight upward scroll or near top.
+ * after deliberate downward scrolling (24 px hair-trigger), and restores them on upward scroll or near top.
  */
 internal class ScrollMorphTracker(
-  private val collapseDeltaPx: Int = 48,
+  private val collapseDeltaPx: Int = 24,
   private val expandDeltaPx: Int = 28,
-  private val topUnlockOffsetPx: Int = 48,
-  private val minCollapseIndex: Int = 1,
+  private val topUnlockOffsetPx: Int = 24,
+  private val minCollapseIndex: Int = 0,
 ) {
   var collapsed: Boolean = false
     private set
+  private var pinnedAtTop: Boolean = false
   private var lastIndex: Int = 0
   private var lastOffset: Int = 0
   private var downAccum: Int = 0
@@ -145,6 +194,17 @@ internal class ScrollMorphTracker(
 
   fun reset() {
     collapsed = false
+    pinnedAtTop = false
+    lastIndex = 0
+    lastOffset = 0
+    downAccum = 0
+    upAccum = 0
+    initialized = false
+  }
+
+  fun forceCollapsed() {
+    collapsed = true
+    pinnedAtTop = true
     lastIndex = 0
     lastOffset = 0
     downAccum = 0
@@ -157,11 +217,13 @@ internal class ScrollMorphTracker(
       lastIndex = firstVisibleIndex
       lastOffset = firstVisibleOffsetPx
       initialized = true
-      collapsed = false
+      if (!pinnedAtTop) collapsed = false
       return collapsed
     }
     if (firstVisibleIndex == 0 && firstVisibleOffsetPx <= topUnlockOffsetPx) {
-      collapsed = false
+      if (!pinnedAtTop) {
+        collapsed = false
+      }
       downAccum = 0
       upAccum = 0
       lastIndex = firstVisibleIndex
@@ -178,7 +240,8 @@ internal class ScrollMorphTracker(
     if (deltaPx > 0) {
       downAccum += deltaPx
       upAccum = 0
-      if (allowNewCollapse && !collapsed && (firstVisibleIndex >= minCollapseIndex || firstVisibleOffsetPx > 140) && downAccum >= collapseDeltaPx) {
+      pinnedAtTop = false
+      if (allowNewCollapse && !collapsed && (firstVisibleIndex >= minCollapseIndex || firstVisibleOffsetPx > collapseDeltaPx) && downAccum >= collapseDeltaPx) {
         collapsed = true
         downAccum = 0
       }
@@ -187,6 +250,7 @@ internal class ScrollMorphTracker(
       downAccum = 0
       if (collapsed && upAccum >= expandDeltaPx) {
         collapsed = false
+        pinnedAtTop = false
         upAccum = 0
       }
     }
@@ -196,8 +260,8 @@ internal class ScrollMorphTracker(
 
 /**
  * Synchronized holder for Concept 2B's scroll-collapsed state + [ScrollMorphTracker].
- * Every imperative [expand] resets [tracker] alongside the UI state so the tracker can never
- * stay stale at `collapsed == true` and snap back on the very next scroll event.
+ * Every imperative [expand] or [collapse] resets [tracker] alongside the UI state so the tracker can never
+ * stay stale and snap unexpectedly on the next scroll event.
  */
 internal class MorphChromeState(
   private val tracker: ScrollMorphTracker = ScrollMorphTracker(),
@@ -211,6 +275,11 @@ internal class MorphChromeState(
     _collapsed.value = false
   }
 
+  fun collapse() {
+    tracker.forceCollapsed()
+    _collapsed.value = true
+  }
+
   internal fun onScroll(index: Int, offset: Int, hasScrollSlack: Boolean) {
     _collapsed.value = tracker.update(index, offset, allowNewCollapse = hasScrollSlack)
   }
@@ -222,10 +291,15 @@ internal fun rememberMorphChromeState(
   gridState: LazyGridState,
   allowCollapse: Boolean,
   resetKey: Any?,
+  autoCollapseOnReset: Boolean = false,
 ): MorphChromeState {
   val state = remember { MorphChromeState() }
   LaunchedEffect(resetKey) {
-    state.expand()
+    if (autoCollapseOnReset && allowCollapse) {
+      state.collapse()
+    } else {
+      state.expand()
+    }
   }
   LaunchedEffect(allowCollapse) {
     if (!allowCollapse) {
@@ -235,9 +309,7 @@ internal fun rememberMorphChromeState(
   LaunchedEffect(gridState, allowCollapse) {
     if (!allowCollapse) return@LaunchedEffect
     snapshotFlow {
-      val info = gridState.layoutInfo
-      val slack = info.totalItemsCount > info.visibleItemsInfo.size + 4 &&
-        (gridState.canScrollForward || gridState.firstVisibleItemIndex >= 3)
+      val slack = gridState.canScrollForward || gridState.firstVisibleItemIndex > 0
       Triple(gridState.firstVisibleItemIndex, gridState.firstVisibleItemScrollOffset, slack)
     }.collect { (index, offset, slack) ->
       state.onScroll(index, offset, hasScrollSlack = slack)
@@ -442,9 +514,9 @@ internal fun ActiveContextChipsRow(
 }
 
 /**
- * Bottom-anchored Concept 2B dock: full thumb-zone search bar with inline active-filter pill
- * and Sun-Gold filter-lens trigger at rest, smoothly morphing into a centered Sun-Gold-rimmed
- * Dynamic Lens Pill when scrolling down through results.
+ * Bottom-anchored Concept 2B dock: full thumb-zone 56 dp Elastic Lens bar with inline active-filter pill
+ * and Sun-Gold filter-lens trigger at rest, smoothly absorbing static chrome on focus for 2.36x text width,
+ * and morphing into a centered Sun-Gold-rimmed 48 dp Dynamic Lens Pill on scroll or 1-tap Photos immersion.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -463,11 +535,12 @@ internal fun BottomMorphDock(
   focusRequester: FocusRequester,
   modifier: Modifier = Modifier,
   applyInsets: Boolean = true,
-  learning: @Composable () -> Unit = {},
+  learningHairline: @Composable (Modifier) -> Unit = {},
 ) {
   val reduce = LocalReduceMotion.current
   val typing = fieldFocused.value && WindowInsets.isImeVisible
   val showPill = collapsed && !bentoOpen && !typing
+  val showLoupe = !showPill && !bentoOpen && showQueryLoupe(fieldFocused.value, textState.text)
   val swipeUpModifier = Modifier.pointerInput(bentoOpen) {
     var dragY = 0f
     detectVerticalDragGestures(
@@ -479,23 +552,34 @@ internal fun BottomMorphDock(
     )
   }
 
+  val t = LocalSunlight.current
   Column(
     modifier
       .fillMaxWidth()
+      .then(if (typing || showLoupe) Modifier.background(t.paper) else Modifier)
       .then(if (applyInsets) Modifier.navigationBarsPadding().imePadding() else Modifier)
       .then(swipeUpModifier),
     horizontalAlignment = Alignment.CenterHorizontally,
   ) {
-    if (typing) {
-      Box(Modifier.sunContentWidth().padding(horizontal = Sun.Gutter, vertical = 2.dp)) {
-        learning()
-      }
+    // Featherlight full-query preview ribbon strictly on >46-char overflow while editing; vanishes to 0 dp on blur/search.
+    AnimatedVisibility(
+      visible = showLoupe,
+      enter = if (reduce) fadeIn(snap()) else fadeIn(fastEaseOut(false, LOUPE_MS)) + expandVertically(fastEaseOut(false, LOUPE_MS)),
+      exit = if (reduce) fadeOut(snap()) else fadeOut(fastEaseOut(false, LOUPE_MS)) + shrinkVertically(fastEaseOut(false, LOUPE_MS)),
+      modifier = Modifier
+        .sunContentWidth()
+        .padding(start = 12.dp, end = 12.dp, top = 6.dp),
+    ) {
+      QueryLoupeRibbon(
+        query = textState.text.toString(),
+        modifier = Modifier.padding(bottom = 0.dp),
+      )
     }
     AnimatedContent(
       targetState = showPill,
       transitionSpec = {
         val dur = if (reduce) 0 else Motion.Quick
-        (fadeIn(motionTween(reduce, dur)) togetherWith fadeOut(motionTween(reduce, dur)))
+        (fadeIn(fastEaseOut(reduce, dur)) togetherWith fadeOut(fastEaseOut(reduce, dur)))
       },
       label = "bottomMorphDock",
     ) { isPill ->
@@ -519,10 +603,40 @@ internal fun BottomMorphDock(
           onFocusLost = onFocusLost,
           focusHold = focusHold,
           focusRequester = focusRequester,
+          learningHairline = learningHairline,
           modifier = Modifier.sunContentWidth().padding(horizontal = 12.dp, vertical = 8.dp),
         )
       }
     }
+  }
+}
+
+@Composable
+private fun QueryLoupeRibbon(
+  query: String,
+  modifier: Modifier = Modifier,
+) {
+  val t = LocalSunlight.current
+  val shape = RoundedCornerShape(13.dp)
+  Surface(
+    modifier = modifier
+      .fillMaxWidth()
+      .clearAndSetSemantics { semanticsTestTag = "query-loupe-ribbon" },
+    shape = shape,
+    color = t.paper2,
+    contentColor = t.ink,
+    tonalElevation = 0.dp,
+    shadowElevation = 0.dp,
+    border = BorderStroke(1.5.dp, t.line),
+  ) {
+    Text(
+      text = query,
+      style = SunType.Caption,
+      color = t.ink,
+      maxLines = 3,
+      overflow = TextOverflow.Ellipsis,
+      modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+    )
   }
 }
 
@@ -581,7 +695,7 @@ private fun DynamicLensPill(
           color = if (query.isBlank()) t.ink2 else t.ink,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
-          modifier = Modifier.widthIn(max = 156.dp),
+          modifier = Modifier.widthIn(max = 204.dp),
         )
       }
       Spacer(Modifier.width(4.dp))
@@ -624,9 +738,11 @@ private fun ExpandedBottomSearchBar(
   onFocusLost: () -> Unit,
   focusHold: MutableState<Boolean>,
   focusRequester: FocusRequester,
+  learningHairline: @Composable (Modifier) -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val focus = LocalFocusManager.current
+  val reduce = LocalReduceMotion.current
   val t = LocalSunlight.current
   val fontScale = LocalDensity.current.fontScale
   val screenWidthDp = LocalConfiguration.current.screenWidthDp
@@ -642,111 +758,202 @@ private fun ExpandedBottomSearchBar(
   } else filterWord
   val triggerDesc = stringResource(if (bentoOpen) R.string.bento_close_filters else R.string.bento_open_filters)
   var focused by remember { mutableStateOf(false) }
+  val filterActive = filter != KindFilter.ALL
+  val showCollapsedEllipsis = !focused && textState.text.isNotEmpty()
+  val fadeLeftEdge = focused && textState.text.length >= OVERFLOW_LOUPE_CHARS
+  val inputFontSp by animateFloatAsState(
+    targetValue = searchInputFontSizeSp(focused, textState.text.length, fontScale),
+    animationSpec = fastEaseOut(reduce, LOUPE_MS),
+    label = "searchInputFontSp",
+  )
 
-  Row(
+  Box(
     modifier
       .fillMaxWidth()
       .heightIn(min = 56.dp)
       .clip(shape)
       .background(t.paper2)
       .border(if (focused) Sun.FocusRing else Sun.Border, if (focused) t.focus else t.line, shape)
-      .padding(start = 10.dp, end = 8.dp, top = 6.dp, bottom = 6.dp)
       .testTag("bottom-search-dock"),
-    verticalAlignment = Alignment.CenterVertically,
   ) {
-    if (!compactBar) {
-      BrandMark(30.dp)
-      Spacer(Modifier.width(10.dp))
-    }
-    BasicTextField(
-      state = textState,
-      modifier = Modifier
-        .weight(1f)
-        .widthIn(min = 64.dp)
-        .heightIn(min = 40.dp)
-        .focusRequester(focusRequester)
-        .refuseFocusWhile(focusHold)
-        .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocused() else onFocusLost() }
-        .semantics { contentDescription = hintA11y },
-      textStyle = SunType.Body.copy(color = t.ink),
-      cursorBrush = SolidColor(t.ink),
-      lineLimits = TextFieldLineLimits.SingleLine,
-      keyboardOptions = KeyboardOptions(
-        capitalization = KeyboardCapitalization.None,
-        autoCorrectEnabled = false,
-        imeAction = ImeAction.Search,
-      ),
-      onKeyboardAction = KeyboardActionHandler { focus.clearFocus() },
-      decorator = { inner ->
-        Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.CenterStart) {
-          if (textState.text.isEmpty()) {
-            Text(hint, style = SunType.Body, color = t.ink2, maxLines = 1, overflow = TextOverflow.Ellipsis)
-          }
-          inner()
-        }
-      },
-    )
-    if (textState.text.isNotEmpty()) {
-      Box(
-        Modifier
-          .minimumInteractiveComponentSize()
-          .size(34.dp)
-          .clip(CircleShape)
-          .clickable(role = Role.Button, onClick = { textState.clearText() })
-          .semantics { contentDescription = clearLabel },
-        contentAlignment = Alignment.Center,
-      ) {
-        Icon(Icons.Rounded.Close, contentDescription = null, tint = t.ink2, modifier = Modifier.size(18.dp))
-      }
-      Spacer(Modifier.width(4.dp))
-    }
-    // Inline active-filter pill (highlighted in Sun-Gold when narrowed to a kind).
-    val filterActive = filter != KindFilter.ALL
+    // 2 dp Sun-Gold ambient indexing progress hairline inside the top inner edge (0 dp added height, 0 ms IME linger).
+    learningHairline(Modifier.align(Alignment.TopStart).fillMaxWidth())
     Row(
       Modifier
-        .minimumInteractiveComponentSize()
-        .heightIn(min = 34.dp)
-        .clip(CircleShape)
-        .background(if (filterActive) t.marker else t.paper)
-        .border(if (filterActive) Sun.Border else 1.dp, if (filterActive) t.onMarker else t.line2.copy(alpha = 0.65f), CircleShape)
-        .clickable(role = Role.Button, onClick = onToggleBento)
-        .padding(horizontal = 10.dp, vertical = 5.dp)
-        .testTag("dock-filter-pill"),
+        .fillMaxWidth()
+        .heightIn(min = 56.dp)
+        .padding(start = 10.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
       verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-      if (filterActive) {
-        Icon(filter.icon(), contentDescription = null, tint = t.onMarker, modifier = Modifier.size(15.dp))
+      AnimatedVisibility(
+        visible = !focused && !compactBar,
+        enter = if (reduce) fadeIn(snap()) else fadeIn(fastEaseOut(false, 120)) + expandHorizontally(fastEaseOut(false, FOCUS_ABSORB_MS)),
+        exit = if (reduce) fadeOut(snap()) else fadeOut(fastEaseOut(false, 100)) + shrinkHorizontally(fastEaseOut(false, FOCUS_ABSORB_MS)),
+      ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+          BrandMark(30.dp)
+          Spacer(Modifier.width(10.dp))
+        }
       }
-      Text(
-        text = filterPillText,
-        style = SunType.CaptionBold,
-        color = if (filterActive) t.onMarker else t.ink,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.widthIn(max = if (fontScale >= 1.3f) 76.dp else 96.dp),
+      BasicTextField(
+        state = textState,
+        modifier = Modifier
+          .weight(1f)
+          .widthIn(min = 64.dp)
+          .heightIn(min = 40.dp)
+          .testTag("search-input-field")
+          .focusRequester(focusRequester)
+          .refuseFocusWhile(focusHold)
+          .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocused() else onFocusLost() }
+          .semantics { contentDescription = hintA11y },
+        textStyle = SunType.Body.copy(fontSize = inputFontSp.sp, color = t.ink),
+        cursorBrush = SolidColor(t.ink),
+        inputTransformation = SingleLineLensInput,
+        lineLimits = TextFieldLineLimits.SingleLine,
+        keyboardOptions = KeyboardOptions(
+          capitalization = KeyboardCapitalization.None,
+          autoCorrectEnabled = false,
+          imeAction = ImeAction.Search,
+        ),
+        onKeyboardAction = KeyboardActionHandler { focus.clearFocus() },
+        decorator = { inner ->
+          Box(
+            Modifier
+              .fillMaxWidth()
+              .padding(vertical = 8.dp)
+              .then(
+                if (fadeLeftEdge) {
+                  Modifier
+                    .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                    .drawWithContent {
+                      drawContent()
+                      val fadeW = 24.dp.toPx().coerceAtMost(size.width * 0.25f)
+                      drawRect(
+                        brush = Brush.horizontalGradient(
+                          colors = listOf(Color.Transparent, Color.Black),
+                          startX = 0f,
+                          endX = fadeW,
+                        ),
+                        topLeft = Offset.Zero,
+                        size = Size(fadeW, size.height),
+                        blendMode = BlendMode.DstIn,
+                      )
+                    }
+                } else Modifier,
+              ),
+            contentAlignment = Alignment.CenterStart,
+          ) {
+            if (textState.text.isEmpty()) {
+              Text(hint, style = SunType.Body, color = t.ink2, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            Box(Modifier.graphicsLayer { alpha = if (showCollapsedEllipsis) 0f else 1f }) {
+              inner()
+            }
+            if (showCollapsedEllipsis) {
+              Text(
+                text = textState.text.toString(),
+                style = SunType.Body,
+                color = t.ink,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.clearAndSetSemantics {},
+              )
+            }
+          }
+        },
       )
-    }
-    Spacer(Modifier.width(6.dp))
-    // Tactile Sun-Gold filter-lens trigger button (flips to dark X while Bento sheet is open).
-    Box(
-      Modifier
-        .minimumInteractiveComponentSize()
-        .size(38.dp)
-        .clip(RoundedCornerShape(11.dp))
-        .background(if (bentoOpen) t.action else t.marker)
-        .border(Sun.Border, if (bentoOpen) t.action else t.onMarker, RoundedCornerShape(11.dp))
-        .clickable(role = Role.Button, onClick = onToggleBento)
-        .semantics { contentDescription = triggerDesc }
-        .testTag("bento-trigger"),
-      contentAlignment = Alignment.Center,
-    ) {
-      Icon(
-        imageVector = if (bentoOpen) Icons.Rounded.Close else Icons.Rounded.Tune,
-        contentDescription = null,
-        tint = if (bentoOpen) t.onAction else t.onMarker,
-        modifier = Modifier.size(20.dp),
-      )
+      if (textState.text.isNotEmpty()) {
+        Box(
+          Modifier
+            .minimumInteractiveComponentSize()
+            .size(34.dp)
+            .clip(CircleShape)
+            .clickable(role = Role.Button, onClick = { textState.clearText() })
+            .semantics { contentDescription = clearLabel },
+          contentAlignment = Alignment.Center,
+        ) {
+          Icon(Icons.Rounded.Close, contentDescription = null, tint = t.ink2, modifier = Modifier.size(18.dp))
+        }
+      }
+      // Compact Sun-Gold active-filter badge ONLY when focused with a narrowed kind filter (keeps active filter 1-tap visible).
+      AnimatedVisibility(
+        visible = focused && filterActive,
+        enter = if (reduce) fadeIn(snap()) else fadeIn(fastEaseOut(false, 120)) + expandHorizontally(fastEaseOut(false, FOCUS_ABSORB_MS)),
+        exit = if (reduce) fadeOut(snap()) else fadeOut(fastEaseOut(false, 100)) + shrinkHorizontally(fastEaseOut(false, FOCUS_ABSORB_MS)),
+      ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+          Spacer(Modifier.width(4.dp))
+          Box(
+            Modifier
+              .minimumInteractiveComponentSize()
+              .size(28.dp)
+              .clip(CircleShape)
+              .background(t.marker)
+              .border(1.5.dp, t.onMarker, CircleShape)
+              .clickable(role = Role.Button, onClick = onToggleBento)
+              .semantics { contentDescription = triggerDesc }
+              .testTag("focused-filter-badge"),
+            contentAlignment = Alignment.Center,
+          ) {
+            Icon(filter.icon(), contentDescription = null, tint = t.onMarker, modifier = Modifier.size(15.dp))
+          }
+        }
+      }
+      // Resting chrome (active filter pill + Sun-Gold Tune trigger): absorbs smoothly on focus to give 2.36x wider text runway.
+      AnimatedVisibility(
+        visible = !focused,
+        enter = if (reduce) fadeIn(snap()) else fadeIn(fastEaseOut(false, 120)) + expandHorizontally(fastEaseOut(false, FOCUS_ABSORB_MS)),
+        exit = if (reduce) fadeOut(snap()) else fadeOut(fastEaseOut(false, 100)) + shrinkHorizontally(fastEaseOut(false, FOCUS_ABSORB_MS)),
+      ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+          Spacer(Modifier.width(4.dp))
+          Row(
+            Modifier
+              .minimumInteractiveComponentSize()
+              .heightIn(min = 34.dp)
+              .clip(CircleShape)
+              .background(if (filterActive) t.marker else t.paper)
+              .border(if (filterActive) Sun.Border else 1.dp, if (filterActive) t.onMarker else t.line2.copy(alpha = 0.65f), CircleShape)
+              .clickable(role = Role.Button, onClick = onToggleBento)
+              .padding(horizontal = 10.dp, vertical = 5.dp)
+              .testTag("dock-filter-pill"),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+          ) {
+            if (filterActive) {
+              Icon(filter.icon(), contentDescription = null, tint = t.onMarker, modifier = Modifier.size(15.dp))
+            }
+            Text(
+              text = filterPillText,
+              style = SunType.CaptionBold,
+              color = if (filterActive) t.onMarker else t.ink,
+              maxLines = 1,
+              overflow = TextOverflow.Ellipsis,
+              modifier = Modifier.widthIn(max = if (fontScale >= 1.3f) 76.dp else 96.dp),
+            )
+          }
+          Spacer(Modifier.width(6.dp))
+          Box(
+            Modifier
+              .minimumInteractiveComponentSize()
+              .size(38.dp)
+              .clip(RoundedCornerShape(11.dp))
+              .background(if (bentoOpen) t.action else t.marker)
+              .border(Sun.Border, if (bentoOpen) t.action else t.onMarker, RoundedCornerShape(11.dp))
+              .clickable(role = Role.Button, onClick = onToggleBento)
+              .semantics { contentDescription = triggerDesc }
+              .testTag("bento-trigger"),
+            contentAlignment = Alignment.Center,
+          ) {
+            Icon(
+              imageVector = if (bentoOpen) Icons.Rounded.Close else Icons.Rounded.Tune,
+              contentDescription = null,
+              tint = if (bentoOpen) t.onAction else t.onMarker,
+              modifier = Modifier.size(20.dp),
+            )
+          }
+        }
+      }
     }
   }
 }
@@ -905,7 +1112,7 @@ internal fun RisingBentoFilterSheetCard(
                   count = kindCounts[k],
                   selected = k == filter,
                   compactPadding = screenWidthDp <= 360 && columns == 3,
-                  onClick = { onFilter(k) },
+                  onClick = { onFilter(k); onDismiss() },
                   modifier = Modifier.weight(1f),
                 )
               }

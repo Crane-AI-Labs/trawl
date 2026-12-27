@@ -24,6 +24,33 @@ class DependencyFoldersTest {
     r.deleteRecursively()
   }
 
+  @Test fun lockFilesAreSkippedByTheirExactNames() {
+    val lockNames = listOf(
+      "package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb", "Cargo.lock", "poetry.lock", "Pipfile.lock",
+      "uv.lock", "composer.lock", "Gemfile.lock", "go.sum", "gradle.lockfile", "flake.lock", "mix.lock", "pubspec.lock", "Podfile.lock",
+      "packages.lock.json",
+    )
+    for (lockName in lockNames) assertTrue(DependencyFolders.isLockFile(lockName), lockName)
+    val keptNames = listOf(
+      "budget.json", "package.json", "notes.lock.txt", "Lock.txt", "Package-lock.json", "cargo.lock", "package-lock.json.txt",
+      "backup-package-lock.json", "nested/package-lock.json",
+    )
+    for (keptName in keptNames) assertFalse(DependencyFolders.isLockFile(keptName), keptName)
+  }
+
+  @Test fun theWalkLeavesLockFilesOutAndKeepsTheRest() {
+    val root = tmp()
+    file(root, "app/package-lock.json", "{}"); file(root, "app/npm-shrinkwrap.json", "{}"); file(root, "app/packages.lock.json", "{}")
+    file(root, "app/README.md", "# App"); file(root, "app/package.json", "{}"); file(root, "app/package-lock.json.txt", "a note")
+    file(root, "notes/package-lock.json/inside.txt", "a person's document")
+    val seen = ArrayList<String>()
+    val result = Crawler.walk(root.toPath(), root.toPath(), recursive = true) { seen += it.rel + it.name }
+    assertEquals(setOf("app/README.md", "app/package.json", "app/package-lock.json.txt", "notes/package-lock.json/inside.txt"), seen.toSet(), "$seen")
+    assertTrue(result.complete)
+    assertEquals(emptyList(), result.unreadable)
+    root.deleteRecursively()
+  }
+
   @Test fun aVirtualEnvironmentIsSkippedOnlyWhenItHoldsPyvenvCfg() {
     val r = tmp()
     file(r, "proj/.venv/pyvenv.cfg"); file(r, "proj/venv/pyvenv.cfg")

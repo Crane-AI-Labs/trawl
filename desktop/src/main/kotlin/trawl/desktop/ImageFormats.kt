@@ -26,8 +26,7 @@ object ImageFormats {
   /** One way of turning [src] into a JPEG at [dst]. Returns whether it wrote one. A test swaps in a fake. */
   fun interface Converter { fun convert(src: File, dst: File): Boolean }
 
-  private val initialConverters: List<Converter> = defaultConverters(Platform.os)
-  @Volatile internal var converters: List<Converter> = initialConverters
+  @Volatile internal var converters: List<Converter> = defaultConverters(Platform.os)
 
   /** The picture, turned upright, or null when no route can open it. Blocking. */
   fun readUpright(file: File): BufferedImage? {
@@ -39,12 +38,6 @@ object ImageFormats {
   /** A preview at about [side] px on the short side, for the result grid, from a format only the computer can open. */
   fun thumbnail(file: File, side: Int): BufferedImage? {
     if (file.extension.lowercase() !in OS_ROUTE) return null
-    // Fast macOS thumbnail path: ask `sips -Z` to downscale directly during HEIC->JPEG conversion (5-10x faster and tiny temp file).
-    if (Platform.os == Os.MAC && converters === initialConverters) {
-      val maxPx = (side * 2).coerceIn(256, 1024)
-      val fast = listOf(Converter { s, d -> run(sipsThumbnailCommand(s, d, maxPx)) })
-      return viaConverter(file, fast) { tmp -> Thumbnails.decode(tmp, side) }
-    }
     return viaConverter(file) { tmp -> Thumbnails.decode(tmp, side) }
   }
 
@@ -52,13 +45,11 @@ object ImageFormats {
     ImageIO.read(file)?.let { Exif.upright(it, Exif.orientation(file)) }   // the phone's decoder turns a photo upright; ImageIO does not
   } catch (_: Throwable) { null }
 
-  private fun <T> viaConverter(file: File, active: List<Converter> = converters, use: (File) -> T?): T? {
-    if (Thread.currentThread().isInterrupted) return null
+  private fun <T> viaConverter(file: File, use: (File) -> T?): T? {
     val tmp = Files.createTempFile("trawl-img-", ".jpg").toFile()
     val extra = File(tmp.path.removeSuffix(".jpg") + "-1.jpg")   // heif-convert numbers the pictures of a multi-image file
     try {
-      for (c in active) {
-        if (Thread.currentThread().isInterrupted) return null
+      for (c in converters) {
         val wrote = try { c.convert(file, tmp) } catch (_: Throwable) { false }
         val out = listOf(tmp, extra).firstOrNull { wrote && it.length() > 0 } ?: continue
         use(out)?.let { return it }
@@ -70,9 +61,6 @@ object ImageFormats {
   // ---- the commands (pure: a list of words in, a list of words out, tested on any machine) -------------------------------------
 
   fun sipsCommand(src: File, dst: File): List<String> = listOf("sips", "-s", "format", "jpeg", src.absolutePath, "--out", dst.absolutePath)
-
-  fun sipsThumbnailCommand(src: File, dst: File, maxSide: Int): List<String> =
-    listOf("sips", "-Z", maxSide.coerceAtLeast(64).toString(), "-s", "format", "jpeg", "-s", "formatOptions", "75", src.absolutePath, "--out", dst.absolutePath)
 
   fun heifConvertCommand(src: File, dst: File): List<String> = listOf("heif-convert", "-q", "92", src.absolutePath, dst.absolutePath)
 
@@ -98,18 +86,11 @@ object ImageFormats {
   }
 
   private fun run(cmd: List<String>, env: Map<String, String> = emptyMap(), timeoutS: Long = 60): Boolean {
-    if (Thread.currentThread().isInterrupted) return false
     val p = try {
-      HelperProcs.started(ProcessBuilder(cmd).apply { environment().putAll(env); redirectErrorStream(true); redirectOutput(ProcessBuilder.Redirect.DISCARD) }.start())
+      ProcessBuilder(cmd).apply { environment().putAll(env); redirectErrorStream(true); redirectOutput(ProcessBuilder.Redirect.DISCARD) }.start()
     } catch (_: java.io.IOException) { return false }   // the program is not installed
-    return try {
-      if (!p.waitFor(timeoutS, TimeUnit.SECONDS)) { p.destroyForcibly(); false }
-      else p.exitValue() == 0
-    } catch (_: InterruptedException) {
-      p.destroyForcibly()
-      Thread.currentThread().interrupt()
-      false
-    }
+    if (!p.waitFor(timeoutS, TimeUnit.SECONDS)) { p.destroyForcibly(); return false }
+    return p.exitValue() == 0
   }
 }
 
@@ -148,7 +129,7 @@ object HeicRoute {
   fun present(): Boolean = answer
 
   private fun probe(cmd: List<String>): String? {
-    val p = Politeness.Cpu.track(ProcessBuilder(cmd).redirectErrorStream(true).start())
+    val p = ProcessBuilder(cmd).redirectErrorStream(true).start()
     val text = p.inputStream.bufferedReader().readText()
     return if (p.waitFor(20, TimeUnit.SECONDS) && p.exitValue() == 0) text else { p.destroyForcibly(); null }
   }
