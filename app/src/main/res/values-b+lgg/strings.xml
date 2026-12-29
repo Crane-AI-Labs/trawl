@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Waraga</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Pica</string>
+  <string name="kind_screenshot">Pica sikirini ni</string>
+  <string name="kind_video">Vidio</string>
+  <string name="kind_audio">Odiyo</string>
+  <string name="kind_other">Faili</string>
+  <string name="filter_all">Dria</string>
+  <string name="filter_photos">Pica \'diyi</string>
+  <string name="filter_screenshots">Pica sikirini ni \'diyi</string>
+  <string name="filter_videos">Vidio \'diyi</string>
+  <string name="filter_documents">Waraga \'diyi</string>
+  <string name="filter_audio">Odiyo</string>
+  <string name="kind_plural_screenshots">Pica sikirini ni \'diyi</string>
+  <string name="kind_plural_photos">Pica \'diyi</string>
+  <string name="kind_plural_documents">Waraga \'diyi pi PDF \'diyi be</string>
+  <string name="kind_plural_videos">Vidio \'diyi</string>
+  <string name="kind_plural_audio">Odiyo</string>
+  <string name="section_photos_videos">Pica \'diyi pi vidio \'diyi be</string>
+  <string name="section_documents_text">Waraga \'diyi pi e\'yo siza be</string>
+  <string name="section_recent_documents">Waraga \'diyi ci \'di</string>
+  <string name="section_recent_photos_videos">Pica pi vidio ci \'di</string>
+  <string name="badge_page">ap. %1$d</string>
+  <string name="badge_at_time">ma %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">apapula %d</item>
+    <item quantity="other">apapula %d</item>
+  </plurals>
+  <string name="action_open">Aga</string>
+  <string name="action_share">Ga</string>
+  <string name="action_copy">Kopi</string>
+  <string name="action_show_folder">Eka folida ma alia</string>
+  <string name="action_more">Azi azi \'diyi</string>
+  <string name="snack_copied">Kopi \'yeza</string>
+  <string name="meter_title_not_started">Lazu eti ku ri</string>
+  <string name="meter_title_scanning">Mi ma simu ndrezu</string>
+  <string name="meter_title_indexing">Mi ma faili \'diyi onizu</string>
+  <string name="meter_title_needs_models">Modele ndazu ni \'diyi ko\'duzu</string>
+  <string name="meter_title_up_to_date">Dria ecaza</string>
+  <string name="meter_title_error">Afa azi \'ye ru onzi</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ra eti eri mi ma faili \'diyi ndrezu \'bo.</string>
+  <string name="meter_sub_scanning">Faili %1$s esuza tre.</string>
+  <string name="meter_sub_names_first">Ru \'diyi pi e\'yo \'diyi drinia, mi ma ndazu ci \'di.</string>
+  <string name="meter_sub_progress_eta">%1$s %2$s ma alia niza · cini %3$s ti</string>
+  <string name="meter_sub_progress_estimating">%1$s %2$s ma alia niza · saa ti \'di lazu</string>
+  <string name="meter_sub_needs_charger">Ru \'diyi pi e\'yo \'diyi ci \'di. E\'yo ma ti eti mi caja \'bazu \'bo.</string>
+  <string name="meter_sub_needs_models">Ru \'diyi pi e\'yo \'diyi azi \'ye ci \'di. E\'yo ma ti eti modele \'diyi mi ma simu ma alia ovuzu \'bo.</string>
+  <string name="meter_sub_reembed">Pica \'diyi a\'itazu modele o\'di ni: %1$s %2$s ma alia. Ndazu azi \'ye ti.</string>
+  <string name="meter_sub_reembed_eta">Pica \'diyi a\'itazu modele o\'di ni: %1$s %2$s ma alia · cini %3$s ti</string>
+  <string name="meter_sub_reembed_battery">Pica \'diyi a\'itazu modele o\'di ni: %1$s %2$s ma alia. Azi \'diyi aci mi caja \'bazu \'bo.</string>
+  <string name="meter_sub_light_reading">Mi ma pica \'diyi lazu ndazu okpo ni. Ndrera mukama eca mi caja \'bazu \'bo.</string>
+  <string name="meter_sub_light_done">Dria ndazu e\'yo ci \'di. Ndrera mukama eca mi caja \'bazu \'bo.</string>
+  <string name="meter_sub_paused">%1$s %2$s ma alia niza. Ndazu azi \'ye ti.</string>
+  <string name="meter_sub_up_to_date">Faili %1$s ovu ndazu ni.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">Faili %1$s ovu ndazu ni. %2$d lazu eco ku, te mi eco eri esuzu ru be ti.</item>
+    <item quantity="other">Faili %1$s ovu ndazu ni. %2$d lazu eco ku, te mi eco eyi esuzu ru be ti.</item>
+  </plurals>
+  <string name="meter_sub_error">Ti e\'yo azi \'diyi ni.</string>
+  <string name="meter_a11y">%1$s. %2$s. Pesenti %3$d niza.</string>
+  <string name="meter_open_details">Eka lazu ma e\'yo \'diyi</string>
+  <string name="pause_not_charging">Caja ko\'duzu</string>
+  <string name="pause_not_charging_detail">Afa dria lazu ndrera mukama be \'ba betiri ma okpo ga, \'dini <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> \'ye azi \'di simu caja ma alia ovuzu \'bo. Ndazu azi \'ye ti.</string>
+  <string name="pause_too_hot">A\'duzu ma dria</string>
+  <string name="pause_too_hot_detail">Simu o\'di atri, \'dini <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ci ma \'ye eri ovuzu muke. Eri ra aci ru ma ti simu a\'duzu \'bo.</string>
+  <string name="pause_battery_low">Betiri \'ba ga</string>
+  <string name="pause_battery_low_detail">Betiri ovu 30%% ma vule, \'dini <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> la ru \'diyi pi e\'yo \'diyi ma ti ku\'du betiri ti \'di \'bazu. Eri ra aci ru ma ti simu caja \'bazu \'bo.</string>
+  <string name="pause_user">Mi ci \'bo</string>
+  <string name="pause_user_detail">Lazu ciza. Ndazu azi \'ye ti afa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oniza tre \'diyi ma dria.</string>
+  <string name="pause_no_permission">Mi ma faili \'diyi ndrezu ma rukusa le</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> eco mi ma faili \'diyi ndrezu ku mi faili dria ma rukusa fezu ku \'bo. Eri la eyi ku\'du te eri \'ba afa azi ogazu ku.</string>
+  <string name="pause_storage_low">Simu ma a\'i \'ba ni ti</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> le a\'i \'di\'di eri ma indeksi \'bazu. Aga a\'i \'di\'di te eri ra aci.</string>
+  <string name="action_pause">Ci</string>
+  <string name="action_resume">Aci</string>
+  <string name="action_read_on_battery">La betiri be kani</string>
+  <string name="action_allow_access">Fe rukusa</string>
+  <string name="action_free_space">Aga a\'i</string>
+  <string name="action_retry">Nyaku \'ye</string>
+  <string name="eta_under_minute">dakika alu ma vule</string>
+  <string name="eta_minutes">dak %d</string>
+  <string name="eta_hours_single">saa %d</string>
+  <string name="eta_hours_range">saa %1$d ca %2$d</string>
+  <string name="eta_while_charging">%1$s caja ma dria</string>
+  <string name="sheet_title">Mi ma faili \'diyi lazu</string>
+  <string name="sheet_detail_up_to_date">Faili dria <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> eco ndrezu \'diyi ovu \'bo. O\'di \'diyi ra esuza eyi emuzu \'bo.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> \'ye mi ma faili \'diyi ma orodi. \'Di ra du dakika alu kani iri.</string>
+  <string name="sheet_detail_light_on_battery">Ru \'diyi pi e\'yo \'diyi laza ci \'di te pica \'diyi ndreza okpo, ndazu ma azi \'yezu ci \'di. Ndrera mukama, fezu afa esuza muke \'diyi, eca simu caja \'bazu \'bo.</string>
+  <string name="sheet_detail_needs_charger">Ru \'diyi pi e\'yo \'diyi laza ci \'di, ndazu ma azi \'yezu ci \'di. Pica pi waraga ma e\'yo nizu eti simu caja \'bazu \'bo.</string>
+  <string name="sheet_detail_needs_models">Ru \'diyi pi e\'yo \'diyi laza ci \'di, ndazu ma azi \'yezu ci \'di. Pica pi waraga ma e\'yo nizu eti modele ndazu ni \'diyi simu ma alia ovuzu \'bo. Caja \'bazu ra eti \'di drinia ku.</string>
+  <string name="sheet_detail_indexing">Ru \'diyi pi e\'yo \'diyi emu drinia, ndazu ma azi \'yezu okpo. Pica pi waraga ma e\'yo nizu du saa tu, te eri muke \'yezu ini caja ma dria.</string>
+  <string name="sheet_detail_error">Lazu ci ma ru okpo. Mi ma afa esuza drinia \'diyi ovu muke.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lazu eti ku ri.</string>
+  <string name="sheet_by_kind">Faili ma kabila be</string>
+  <string name="sheet_reading_now">Lazu ci \'di</string>
+  <string name="sheet_resumes_by_itself">Ra aci ru ma ti \'di a\'itaza \'bo.</string>
+  <string name="level_searchable">Ndazu e\'yo ru pi e\'yo be</string>
+  <string name="level_searchable_hint">Okpo. Fe mi faili esuzu afa siza eri ma alia \'di be.</string>
+  <string name="level_understood">Niza e\'yo ma ti be</string>
+  <string name="level_understood_hint">Aci ruru. Fe mi faili esuzu afa eri \'yo \'di be.</string>
+  <string name="level_quicklook">Ndrezu okpo: pica pi vidio \'diyi</string>
+  <string name="level_quicklook_hint">Okpo. Modele \'di\'di esu pica \'diyi afa eri ma alia \'di be, ndazu Kingereza ma alia ni. E\'yo mukama ra \'ba eri ma a\'i pica alu alu niza \'bo.</string>
+  <string name="meter_quicklook">Ndrezu okpo: pica %1$s %3$s ma alia · E\'yo mukama: %2$s %3$s ma alia</string>
+  <string name="level_a11y">%1$s: %2$s %3$s ma alia</string>
+  <string name="count_of">%1$s %2$s ma alia</string>
+  <string name="stat_time_left">Saa ti \'di</string>
+  <string name="stat_speed">Okpo</string>
+  <string name="stat_index_size">Indeksi ma ambo</string>
+  <string name="stat_model_size">Modele ma ambo</string>
+  <string name="stat_when_charging">Eti caja ma dria</string>
+  <string name="stat_estimating">Lazu ci \'di</string>
+  <string name="stat_measuring">Temazu ci \'di</string>
+  <string name="stat_done">Ecaza</string>
+  <string name="stat_rate_value">faili %1$s/saa</string>
+  <string name="onb_next">Vule ni</string>
+  <string name="onb_back">Vule</string>
+  <string name="onb_start">Eti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> le faili dria ma rukusa eri etizu drinia</string>
+  <string name="onb_allow_access">Fe faili ma rukusa</string>
+  <string name="onb_page_of">Aci %1$d %2$d ma alia</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> esu mi ma waraga \'diyi, pica \'diyi pi pica sikirini ni \'diyi afa eyi \'yo pi eyi eka \'di be.</string>
+  <string name="welcome_point_ai_body">AI nizu mi ma faili \'diyi azi \'ye simu \'di ma dria. Afa azi peza seva drinia ku.</string>
+  <string name="welcome_point_reads_title">La mi ma faili \'diyi ku\'du</string>
+  <string name="welcome_point_reads_body">Eri \'ba afa azi ogazu, \'duzu kani fuzu ku. Mi eco afa eri oniza \'di fuzu saa dria.</string>
+  <string name="onb_choose_folders">Pe folida \'diyi</string>
+  <string name="onb1_eyebrow">Ombaza etizu ma alia</string>
+  <string name="onb1_title">Mi ma faili \'diyi nga simu \'di ma alia ku.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> esu waraga \'diyi, PDF \'diyi, pica sikirini ni \'diyi, pica \'diyi, meme \'diyi pi vidio \'diyi afa eyi \'yo pi eyi eka \'di be. Dria \'ye ru nga \'di, simu \'di ma dria.</string>
+  <string name="onb1_point_internet_title">Intaneti ma rukusa yo</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> eco intaneti be omizu ku. Android ru ma ti si eri afa azi pezu nga vule.</string>
+  <string name="onb1_point_model_title">AI ri mi ma simu ma dria</string>
+  <string name="onb1_point_model_body">Modele nizu mi ma faili \'diyi, EmbeddingGemma 2 Google ni, azi \'ye simu \'di ma dria. Afa azi peza seva drinia nizu ni ku.</string>
+  <string name="onb1_point_delete_title">Mi ovu okpo be</string>
+  <string name="onb1_point_delete_body">Oka folida azi, kani fu afa dria <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oniza \'di, saa mi le \'di.</string>
+  <string name="onb2_eyebrow">Afa vule ni</string>
+  <string name="onb2_title">Ndazu azi \'ye dakika ma alia. Nizu du ini alu.</string>
+  <string name="onb2_step1_title">Dakika \'di\'di ma alia</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> \'ye mi ma faili \'diyi ma orodi te oni eyi ma ru \'diyi pi e\'yo eyi ma alia \'diyi. Mi eco ndazu ci \'di.</string>
+  <string name="onb2_step2_title">Saa vule ni \'diyi ma alia</string>
+  <string name="onb2_step2_body">\'Bo eri oni afa pica pi waraga alu alu \'yo \'di, ndazu cini “risiti sukulu ma fisi ni” ma esu alu muke \'di kani e\'yo \'diyi ovu eri ma alia ku. \'Di azi ruru simu ni.</string>
+  <string name="onb2_step3_title">Tu caja ma dria</string>
+  <string name="onb2_step3_body">Mi ma betiri \'bazu ni, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> \'ye azi ruru \'di caja ma dria. Ku eri caja ma dria ini alu. Mi eco aci ndrezu, cizu kani \'di ogazu saa dria.</string>
+  <string name="onb3_eyebrow">Rukusa iri</string>
+  <string name="onb3_title">Fe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mi ma faili \'diyi ndrezu</string>
+  <string name="onb3_files_title">Faili dria ma rukusa</string>
+  <string name="onb3_files_body">Leza faili \'diyi ndrezu folida dria ma alia, cini WhatsApp ma waraga \'diyi. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> la ku\'du. Eri \'ba afa azi ogazu, \'duzu kani fuzu ku.</string>
+  <string name="onb3_files_action">Aga a\'ita</string>
+  <string name="onb3_files_granted">Feza</string>
+  <string name="onb3_files_hint">Orodi agaza \'di ma alia, aga “Fe rukusa faili dria a\'itazu”, \'bo emu vule.</string>
+  <string name="onb3_notif_title">E\'yo ekazu (mi ma le)</string>
+  <string name="onb3_notif_body">Ku\'du <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ma \'yo mi dri eri lazu ecazu \'bo. Afa azi ku.</string>
+  <string name="onb3_notif_action">Fe</string>
+  <string name="onb3_notif_granted">Feza</string>
+  <string name="onb4_eyebrow">Nga rizu mi ma le ni</string>
+  <string name="onb4_title">\'Ba nga rizu \'diyi ya?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> azi \'ye \'diyi yo. Alu alu \'ye afa alu muke. Alu alu faili mi kopi Downloads ma alia \'di, a\'dule <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mu intaneti drinia ku.</string>
+  <string name="onb4_add">\'Ba</string>
+  <string name="onb4_not_now">Ci \'di ku</string>
+  <string name="onb4_added">\'Baza</string>
+  <string name="onb4_skipped">Okaza. Mi eco eri \'bazu vule.</string>
+  <string name="onb4_footer">Mi eco \'di ogazu vule A\'ita → Nga rizu ma alia.</string>
+  <string name="search_hint">Nda mi ma faili \'diyi</string>
+  <string name="search_hint_a11y">Nda mi ma faili \'diyi afa eyi \'yo kani eyi eka \'di be</string>
+  <string name="search_clear">Fu ndazu</string>
+  <string name="search_searching">Ndazu ci \'di</string>
+  <string name="search_settings">A\'ita</string>
+  <string name="search_nothing_title">Afa azi esuza ku</string>
+  <string name="search_nothing_body">Faili azi ovu “%1$s” be ku.</string>
+  <string name="search_nothing_try_all">Nyaku e\'yo \'di\'di kani azi \'diyi, kani nda Dria.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oni mi ma faili \'diyi ti, \'dini \'di eco ogazu. Nyaku \'ye vule \'di\'di.</string>
+  <string name="search_repairing_note">Ndazu a\'ita ru ma ti. Ru \'diyi pi e\'yo \'diyi azi \'ye ti; ndazu e\'yo ma ti be ra emu vule dakika \'di\'di ma alia.</string>
+  <string name="search_incomplete_note">Ru \'diyi pi e\'yo \'diyi azi \'ye ci \'di. Ndazu e\'yo ma ti be oniza ti, \'dini afa esuza azi \'diyi eco emuzu.</string>
+  <string name="search_incomplete_note_charger">Ru \'diyi pi e\'yo \'diyi azi \'ye ci \'di. Ndazu e\'yo ma ti be (cini “boda” pica pikpiki ni) eti simu caja \'bazu \'bo.</string>
+  <string name="search_weak_toggle">Afa esuza okpo yo (%1$d)</string>
+  <string name="search_weak_only">Afa esuza okpo be yo. \'Diyi ovu tisi tu.</string>
+  <string name="search_weak_expand">Eka afa esuza okpo yo \'diyi</string>
+  <string name="search_weak_collapse">Omba afa esuza okpo yo \'diyi</string>
+  <string name="search_fresh_title">Afa azi ekazu yo ri</string>
+  <string name="search_fresh_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mi ma faili \'diyi ndrezu \'bo, o\'di \'diyi ra emu nga \'di. Si drinia ndazu ni.</string>
+  <string name="search_recent_empty_filter">Faili kabila \'di ni yo ri.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> eco mi ma faili \'diyi ndrezu ku ri</string>
+  <string name="access_banner_body">Fe faili dria ma rukusa eri eyi lazu ni. Eri \'ba afa azi ogazu ku.</string>
+  <string name="snack_no_app">App azi simu \'di ma dria eco faili \'di agazu ku.</string>
+  <string name="snack_sample">\'Di faili ekazu ni, \'dini agazu eco ku.</string>
+  <string name="settings_title">A\'ita</string>
+  <string name="settings_back">Vule</string>
+  <string name="settings_section_reading">Lazu</string>
+  <string name="learn_speed_title">Onizu ma okpo</string>
+  <string name="learn_gentle">Ruru</string>
+  <string name="learn_gentle_hint">La caja ma dria ku\'du, azi \'di\'di be. Betiri pi atri \'di\'di tu; afa o\'di dria ko\'du caja.</string>
+  <string name="learn_balanced">Alu alu</string>
+  <string name="learn_balanced_hint">Aci eca \'di. Caja la mi ma galari dria; betiri ma dria faili o\'di \'diyi pi ndrezu okpo ku\'du azi \'ye.</string>
+  <string name="learn_fast">Okpo</string>
+  <string name="learn_fast_hint">La dria betiri ma dria ni te ko\'du mi app azi \'yezu \'bo ku\'du. Eca okpo, \'ba betiri tu te o\'di atri tu.</string>
+  <string name="settings_section_kinds">Afa lazu ni</string>
+  <string name="settings_recordings">E\'yo ti ni pi rekodi \'diyi</string>
+  <string name="settings_recordings_hint">La afa \'yoza pi eriza \'di, mi ma eco eyi ndazu ni.</string>
+  <string name="settings_deeper">Odiyo ndazu ma alia (ruru): ongo pi ko\'du azi \'diyi</string>
+  <string name="settings_deeper_hint">Esu ko\'du \'diyi eyi erizu ma aci be, e\'yo be ku\'du ku. Du cini sekonde 15 lazu ni dakika alu odiyo ni simu \'di\'di ma dria.</string>
+  <string name="settings_section_addons">Nga rizu \'diyi</string>
+  <string name="addons_intro">Nga rizu mi ma le ni \'yezu ndazu muke. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mu intaneti drinia ku, \'dini alu alu faili mi kopi Downloads ma alia drinia \'di. Dria ri simu \'di ma dria.</string>
+  <string name="addons_status_not_added">\'Baza ku</string>
+  <string name="addons_status_adding">\'Bazu ci \'di</string>
+  <string name="addons_status_added">\'Baza</string>
+  <string name="addons_status_soon">Ra emu ci \'di</string>
+  <string name="addons_size">Ambo: %1$s</string>
+  <string name="addons_add">\'Ba</string>
+  <string name="addons_add_with_size">\'Ba (%1$s)</string>
+  <string name="addons_remove">Fu, aga %1$s</string>
+  <string name="addons_on">Agaza</string>
+  <string name="addons_off">Aluza</string>
+  <string name="addons_adding_pct">Ndrezu pi \'bazu… %1$d%%</string>
+  <string name="addons_adding">Ndrezu pi \'bazu…</string>
+  <string name="addons_try_again">Nyaku \'ye</string>
+  <string name="addons_soon_hint">Ovu ku ri. Eri ra emu nga \'di eri ovuzu \'bo.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> eco %1$s esuzu Downloads ma alia ku. Kopi eri nga \'di, \'bo nyaku \'ye.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> le faili dria ma rukusa Downloads lazu ni. Aga eri, \'bo nyaku \'ye.</string>
+  <string name="addons_problem_bad">Faili Downloads ma alia \'di onzi kani eri alu muke ku, \'dini <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> \'ye eri ku. Kopi eri nyaku, \'bo nyaku \'ye.</string>
+  <string name="addons_problem_unavailable">Nga rizu \'di eco \'bazu a\'ita \'di ma alia ku ri.</string>
+  <string name="addons_add_title">\'Ba %1$s</string>
+  <string name="addons_add_install">\'Ba alia</string>
+  <string name="addons_download_browser">Du brauza ma alia</string>
+  <string name="addons_download_return_hint">Faili duzu Downloads ma alia ecazu \'bo, emu vule nga \'di te ti \'Ba alia.</string>
+  <string name="addons_no_browser">App brauza ni azi esuza ku linki duzu ni agazu.</string>
+  <string name="addons_remove_title">Fu %1$s ya?</string>
+  <string name="addons_remove_body">\'Di aga %1$s te alu eri. E\'yo pi e\'yo ma ti <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> oniza tre \'diyi ri tre faili \'diyi laza nyaku \'bo. Mi eco eri \'bazu nyaku saa dria.</string>
+  <string name="addons_remove_confirm">Fu</string>
+  <string name="settings_section_excluded">Folida okaza \'diyi</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ra afa azi lazu folida \'diyi ma alia ku.</string>
+  <string name="settings_excluded_empty">Azi yo. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> la folida dria eri eco ndrezu \'di.</string>
+  <string name="settings_excluded_remove">Ci %1$s okazu</string>
+  <string name="settings_excluded_bad">Folida \'di eco pezu nga \'di ku. Pe alu simu ma a\'i ambo ma dria.</string>
+  <string name="onb_scope_eyebrow">Mi ma peza</string>
+  <string name="scope_title">A\'du <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ma nda?</string>
+  <string name="scope_intro">Alu afa dria mi le esuzu ku \'di. Eri ma faili \'diyi nga ndazu ma alia okpo, te eyi emu vule mi eri agazu nyaku \'bo.</string>
+  <string name="scope_counts_unknown">Faili ma orodi emu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mi ma faili \'diyi ndrezu \'bo.</string>
+  <string name="scope_private">Folida ombaza \'diyi, folida .nomedia be \'diyi pi app azi \'diyi ma folida ombaza \'diyi laza ku.</string>
+  <string name="scope_added_title">Folida mi \'baza \'diyi</string>
+  <string name="scope_add">\'Ba folida</string>
+  <string name="scope_added_remove">Ci %1$s ndazu</string>
+  <string name="scope_exclude">Oka folida</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">Faili %1$d ovu ambo tu simu \'di ma memori ni, \'dini eri kuza. Afa azi dria ndazu e\'yo.</item>
+    <item quantity="other">Faili %1$d ovu ambo tu simu \'di ma memori ni, \'dini eyi kuza. Afa azi dria ndazu e\'yo.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">Faili %1$d lazu eco ku (onzi, kani kabila simu \'di eco agazu ku). Mi eco eri esuzu ru be ti.</item>
+    <item quantity="other">Faili %1$d lazu eco ku (onzi, kani kabila simu \'di eco agazu ku). Mi eco eyi esuzu ru be ti.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">faili %1$s</item>
+    <item quantity="other">faili %1$s</item>
+  </plurals>
+  <string name="scope_group_camera">Kamera</string>
+  <string name="scope_group_screenshots">Pica sikirini ni \'diyi</string>
+  <string name="scope_group_whatsapp_images">Pica WhatsApp ni \'diyi</string>
+  <string name="scope_group_whatsapp_video">Vidio WhatsApp ni \'diyi</string>
+  <string name="scope_group_whatsapp_documents">Waraga WhatsApp ni \'diyi</string>
+  <string name="scope_group_whatsapp_voice">E\'yo ti ni WhatsApp ni \'diyi</string>
+  <string name="scope_group_whatsapp_status">WhatsApp Status</string>
+  <string name="scope_group_downloads">Downloads</string>
+  <string name="scope_group_documents">Waraga \'diyi</string>
+  <string name="scope_group_music">Ongo pi rekodi \'diyi</string>
+  <string name="scope_group_other">Folida azi \'diyi</string>
+  <string name="settings_section_storage">A\'i \'yeza</string>
+  <string name="settings_storage_index">Ndazu ma indeksi</string>
+  <string name="settings_storage_model">AI ma modele</string>
+  <string name="settings_delete">Fu afa dria <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ni \'di</string>
+  <string name="settings_delete_hint">Fu afa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> laza mi ma faili \'diyi ma alia \'di, pi eri ma faili saa \'di\'di ni \'diyi. Mi ma faili \'diyi tiza ku.</string>
+  <string name="settings_delete_title">Fu afa dria <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ni \'di ya?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fu eri ma indeksi mi ma faili \'diyi ni ci \'di: eyi ma ru \'diyi, e\'yo mi ma waraga \'diyi ma alia, e\'yo siza eri laza pica pi pica sikirini ni \'diyi ma alia, e\'yo ti eri siza vidio pi e\'yo ti ni \'diyi ma alia, pi afa eri ma AI siza faili alu alu ni \'di. Eri ma faili saa \'di\'di ni \'diyi pi e\'yo onzi ma ripoti \'diyi mu ni.\n\nMi ma faili \'diyi tiza ku. Mi ma a\'ita \'diyi ri, folida mi okaza \'diyi be.\n\n<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> \'bo ci lazu. Ndazu ri nga yo tre mi ti Aci.</string>
+  <string name="settings_delete_done">%1$s fuza. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ciza tre mi ti Aci.</string>
+  <string name="settings_storage_model_hint">Leza ndazu e\'yo ma ti be ni.</string>
+  <string name="settings_storage_index_hint">Detabesi pi eri ma logi.</string>
+  <string name="settings_storage_estimate">Faili dria laza \'bo</string>
+  <string name="settings_storage_estimate_value">Cini %1$s</string>
+  <string name="settings_storage_memory">Memori ndazu ma alia</string>
+  <string name="settings_storage_memory_hint">\'Baza ku\'du <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> agaza ovuzu \'bo. Cini %1$s faili dria laza \'bo.</string>
+  <string name="settings_storage_remove">Fu</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> \'ye simu ma deta ku: eri ovu intaneti ma rukusa be ku.</string>
+  <string name="settings_delete_confirm">Fu</string>
+  <string name="settings_cancel">Oka</string>
+  <string name="settings_section_appearance">Ndrera</string>
+  <string name="settings_theme_system">Sisitemu</string>
+  <string name="settings_theme_light">Aca</string>
+  <string name="settings_theme_dark">Ini</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ci ma ru okpo. Pe ripoti eri a\'itazu kozu ni ya?</string>
+  <string name="report_card_body">Ripoti ovu faili ma ru \'diyi, ndazu kani e\'yo siza mi ma faili \'diyi ma alia be ku. Mi la eri drinia, te afa azi peza ku mi ti Pe mi ma imeili app ma alia \'bo.</string>
+  <string name="report_send">Pe</string>
+  <string name="report_not_now">Ci \'di ku</string>
+  <string name="report_view">Ndre ripoti</string>
+  <string name="report_close">Alu</string>
+  <string name="report_send_email">Pe imeili be</string>
+  <string name="report_send_whatsapp">Pe WhatsApp ma dria</string>
+  <string name="report_send_whatsapp_file">Pe ripoti mukama WhatsApp ma alia</string>
+  <string name="report_no_email">App imeili ni azi esuza simu \'di ma dria ku. \'Ye Ndre ripoti eri lazu ni, kani \'ba app imeili ni.</string>
+  <string name="report_no_whatsapp">WhatsApp eco agazu ku.</string>
+  <string name="report_building">Ripoti a\'itazu…</string>
+  <string name="report_dialog_title">E\'yo onzi ma ripoti</string>
+  <string name="report_dialog_hint">\'Di afa dria ra peza \'di. Mi ma faili \'diyi, folida \'diyi pi ndazu \'diyi ovu eri ma alia ku.</string>
+  <string name="settings_section_report">\'Yo e\'yo onzi</string>
+  <string name="settings_report_hint">Aga mi ma imeili app ripoti pezu ni be. Eri ovu simu pi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ma vesioni be, pi e\'yo onzi dria <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ndreza \'di, faili ma ru \'diyi, ndazu kani e\'yo siza mi ma faili \'diyi ma alia yo. Mi la eri drinia, te afa azi peza ku mi ti Pe nga \'di \'bo.</string>
+  <string name="settings_report_note">A\'du \'ye ru onzi? (mi ma le)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> \'ba ripoti mudri ku\'du simu \'di ma dria, cini 100 KB. “Fu afa dria <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ni \'di” fu eyi.</string>
+  <string name="settings_section_about">E\'yo eri ma dria</string>
+  <string name="settings_about_version">Vesioni %1$s</string>
+  <string name="settings_about_model">Ndazu azi \'ye EmbeddingGemma 2 Google ni (Apache 2.0) ma dria, dria simu \'di ma dria.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ovu intaneti ma rukusa be ku. Mi ma faili \'diyi pi afa eri oni eyi ma alia \'di nga simu ma alia ku.</string>
+  <string name="settings_about_maker">Crane AI Labs \'yeza.</string>
+  <string name="settings_check_updates">Ndre o\'di \'diyi</string>
+  <string name="settings_check_updates_hint">Aga duzu ma apapula mi ma brauza ma alia.</string>
+  <string name="settings_licences">Laisensi pi awa\'difo</string>
+  <string name="licences_title">Laisensi pi awa\'difo</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> \'yeza azi vule \'di ma dria. E\'yo ekazu \'diyi leza laisensi \'diyi be, te eyi aci ama awa\'difo \'yozu ni.</string>
+  <string name="licences_section_required">E\'yo ekazu \'diyi</string>
+  <string name="licences_section_components">Afa azi dria <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ma alia</string>
+  <string name="licences_section_texts">Laisensi ma e\'yo mukama \'diyi</string>
+  <string name="licences_show">Eka e\'yo mukama</string>
+  <string name="licences_hide">Omba e\'yo mukama</string>
+  <string name="settings_close">Alu</string>
+  <string name="section_apps">App \'diyi</string>
+  <string name="app_badge_label">App</string>
+  <string name="app_open_failed">Eco %1$s agazu ku.</string>
+  <string name="bg_title">Simu \'di ci app \'diyi</string>
+  <string name="bg_body">Simu azi \'diyi, \'di be, ci app \'diyi sikirini aluza ovuzu \'bo, \'dini <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oni eri agaza ovuzu \'bo. Galari ambo onizu ni, \'ye Aci onizu caja ma dria ini.</string>
+  <string name="bg_open">Aga simu ma a\'ita</string>
+  <string name="bg_settings_section">Simu \'di ma dria</string>
+  <string name="bg_settings_hint">Simu azi \'diyi, \'di be, ci app \'diyi sikirini aluza ovuzu \'bo, \'dini <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oni eri agaza ovuzu \'bo. Galari ambo ni, \'ye Aci onizu caja ma dria. Simu ma a\'ita vule \'di fe app etizu nyaku simu aluzu pi agazu vule ku\'du.</string>
+  <string name="bgs_title">Samsung eco app \'di cizu ini</string>
+  <string name="bgs_body">Simu Samsung ni \'diyi eco app \'diyi o\'duzu kani eyi aluzu ini, \'dini <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ci mi ma faili \'diyi onizu. Betiri ma alia, pe Unrestricted <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ni.</string>
+  <string name="bgs_open">Aga betiri ma a\'ita</string>
+  <string name="bgx_title">Fe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aci lazu mi eri \'yezu ku \'bo</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> la mi ma faili \'diyi vule ma alia te ci mi app azi \'yezu \'bo. \'Di fe Android eri o\'duzu ku ku\'du.</string>
+  <string name="bgx_allow">Fe vule lazu</string>
+  <string name="bgx_not_now">Ci \'di ku</string>
+  <string name="bgx_granted">Feza. Android ra eri o\'duzu ku.</string>
+  <string name="bgx_denied">Feza ku. Mi eco \'di ogazu vule A\'ita ma alia.</string>
+  <string name="bgx_page_hint">Apapula agaza \'di ma alia, pe “Unrestricted” (simu azi \'diyi ma dria “Not optimised”), \'bo emu vule.</string>
+  <string name="bento_offline_badge">INTANETI YO</string>
+  <string name="bento_filter_by_kind">PE KABILA BE</string>
+  <string name="bento_files_offline">FAILI %1$s INTANETI YO</string>
+  <string name="bento_total_files_compact">faili %1$s</string>
+  <string name="bento_open_filters">Aga pezu pi a\'itazu</string>
+  <string name="bento_close_filters">Alu pezu</string>
+  <string name="bento_expand_search">Ambo ndazu ma nga</string>
+  <string name="bento_search_placeholder_pill">Nda</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Ndazu ma nga \'di\'diza, %1$s, %2$s. Ti ambozu ni.</string>
+  <string name="bento_more_sorts">A\'itazu ma aci azi \'diyi</string>
+  <string name="bento_sheet_dismiss_desc">Alu pezu ma apapula</string>
+  <string name="topics_title">E\'yo ambo \'diyi</string>
+  <string name="topics_subtitle">Okoza ru ma ti mi ma folida \'diyi ma alia — faili azi \'duza ku</string>
+  <string name="topics_header_summary">e\'yo ambo %1$s · faili %2$s</string>
+  <string name="topics_card_meta">faili %1$s · folida %2$s</string>
+  <string name="topics_loading">E\'yo ambo \'diyi ndazu mi ma faili \'diyi ma alia…</string>
+  <string name="topics_refresh">Nyaku e\'yo ambo \'diyi</string>
+  <string name="topics_empty_title">E\'yo ambo yo ri</string>
+  <string name="topics_empty_body">Mi ma laibrari faili lazu ecazu \'bo, waraga pi pica aluni \'diyi emu nga \'di ru ma ti.</string>
+  <string name="clean_retry">Nyaku \'ye</string>
+  <string name="organize_title">A\'ita</string>
+  <string name="organize_subtitle">Ndre folida oniza \'diyi afa azi \'duzu drinia</string>
+  <string name="organize_storage_label">A\'i</string>
+  <string name="organize_strategy_smart">Folida oniza \'diyi</string>
+  <string name="organize_strategy_type">Faili ma kabila be</string>
+  <string name="organize_strategy_date">O\'du be</string>
+  <string name="organize_access_needed">Fe faili dria ma rukusa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ma eco faili \'diyi \'duzu folida ma alia muke.</string>
+  <string name="organize_allow_access">Fe rukusa</string>
+  <string name="organize_scanning">Folida ma e\'yo a\'itazu…</string>
+  <string name="organize_no_folders">Folida azi ovu a\'itazu ni yo ri.</string>
+  <string name="organize_nothing_to_move">Folida \'di ndre ru muke \'bo.</string>
+  <string name="organize_plan_summary">faili %1$s folida %2$s ma alia</string>
+  <string name="organize_badge_existing">Folida ci \'di</string>
+  <string name="organize_badge_new">Folida o\'di</string>
+  <string name="organize_folder_count">faili %1$s</string>
+  <string name="organize_apply_cta">A\'ita faili %1$s</string>
+  <string name="organize_applying">A\'itazu…</string>
+  <string name="organize_undo">Nyaku vule</string>
+  <string name="organize_applied_summary">Faili %1$s a\'itaza.</string>
+  <string name="organize_undone_summary">Faili %1$s nyakuza eyi ma nga drinia.</string>
+  <string name="datamap_title">Mi ma Deta Mapu</string>
+  <string name="datamap_counts">faili %1$s · bibi ma okoza %2$s</string>
+  <string name="datamap_controls_hint">Gbi cirizu · Cini ambozu · Ti bibi</string>
+  <string name="datamap_reset_view">Nyaku ndrezu</string>
+  <string name="datamap_close">Alu deta mapu</string>
+  <string name="datamap_loading">Mi ma laibrari sizu…</string>
+  <string name="datamap_empty_title">Mi ma bu ovu kiri ti</string>
+  <string name="datamap_empty_body">Faili ga laza \'bo, mi ma laibrari ma bibi ma okoza \'diyi ra emu nga \'di.</string>
+  <string name="datamap_open_file">Aga</string>
+  <string name="datamap_all_stars">Dria</string>
+  <string name="datamap_zoom_in">Ambo</string>
+  <string name="datamap_zoom_out">\'Di\'di</string>
+  <string name="bento_tools_heading">OKOZA &amp; ALIRU</string>
+  <string name="top_clean_action">Aliru</string>
+  <string name="clean_hub_title">Aliru</string>
+  <string name="clean_hub_tab_clean">Aliru</string>
+  <string name="clean_hub_tab_organize">A\'ita</string>
+  <string name="clean_hub_refresh">Ndre nyaku</string>
+  <string name="clean_scanning">A\'i mi eco agazu \'di ndazu…</string>
+  <string name="clean_hero_reclaim_title">Aga ca %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">kopi rizu %1$s &amp; pica sikirini ni zita \'diyi ovu ndrezu ni</string>
+  <string name="clean_hero_large_only_title">%1$s faili ambo \'diyi ma alia</string>
+  <string name="clean_hero_large_only_subtitle">Kopi aluni esuza ku — ndre faili ambo %1$s mi a\'i lezu \'bo</string>
+  <string name="clean_hero_tidy_title">Mi ma a\'i ndre ru muke</string>
+  <string name="clean_hero_tidy_subtitle">Kopi aluni, pica aluni ga kani pica sikirini ni zita esuza ku.</string>
+  <string name="clean_hero_cta_duplicates">Ndre aluni \'diyi</string>
+  <string name="clean_hero_cta_similar">Ndre pica aluni \'diyi</string>
+  <string name="clean_hero_cta_screenshots">Ndre pica sikirini ni zita \'diyi</string>
+  <string name="clean_hero_cta_large">Ndre faili ambo \'diyi</string>
+  <string name="clean_hero_cta_organize">A\'ita folida \'diyi</string>
+  <string name="clean_bucket_exact_title">Aluni tu \'diyi</string>
+  <string name="clean_bucket_exact_sub">Kopi aluni tu duzu a\'i rizu</string>
+  <string name="clean_bucket_similar_title">Pica aluni \'diyi</string>
+  <string name="clean_bucket_similar_sub">Pica duza okpo pi pica tisi aluni \'diyi</string>
+  <string name="clean_bucket_similar_go_note">Pica aluni ndrezu mi be ovu vesioni mukama ma alia</string>
+  <string name="clean_bucket_large_title">Faili ambo \'diyi</string>
+  <string name="clean_bucket_large_sub">Faili 25 MB kani ambo vule</string>
+  <string name="clean_bucket_screenshots_title">Pica sikirini ni zita \'diyi</string>
+  <string name="clean_bucket_screenshots_sub">Pica sikirini ni o\'du 30 vule \'diyi</string>
+  <string name="clean_bucket_groups_meta">okoza %1$s · %2$s</string>
+  <string name="clean_bucket_files_meta">faili %1$s · %2$s</string>
+  <string name="clean_bucket_empty">Azi esuza ku</string>
+  <string name="clean_bucket_detail_empty">Afa azi ti aliruzu nga \'di yo.</string>
+  <string name="clean_match_exact">Aluni tu</string>
+  <string name="clean_match_similar">aluni %1$s%%</string>
+  <string name="clean_reclaim_amount">Aga %1$s</string>
+  <string name="clean_keep_project">\'BA · Faili projekti ni</string>
+  <string name="clean_keep_quality">\'BA · Ndrera muke tu</string>
+  <string name="clean_keep_original">\'BA · Etizu ni</string>
+  <string name="clean_keep_folder">\'BA · Folida a\'itaza</string>
+  <string name="clean_keep_name">\'BA · Ru etizu ni</string>
+  <string name="clean_keep_larger">\'BA · Faili ambo</string>
+  <string name="clean_select_extras">Pe rizu \'diyi</string>
+  <string name="clean_clear_selection">Fu</string>
+  <string name="clean_trash_cta">\'Du %1$s Pipa ma alia (%2$s)</string>
+  <string name="clean_trashing">\'Duzu Pipa ma alia…</string>
+  <string name="clean_trash_confirm_title">\'Du faili %1$s Pipa ma alia ya?</string>
+  <string name="clean_trash_confirm_body">\'Di aga %1$s. Faili \'duza Pipa ma alia \'diyi eco nyakuzu mi ma simu ma Pipa ma alia o\'du 30.</string>
+  <string name="clean_trash_confirm_direct_body">\'Di fu eli dria %1$s faili eco sisitemu ma Pipa \'yezu ku \'diyi. Ndre mi ma peza acizu drinia.</string>
+  <string name="clean_trash_confirm_action">\'Du Pipa ma alia</string>
+  <string name="clean_trash_cancel">Oka</string>
+  <string name="clean_trash_done">Faili %1$s \'duza Pipa ma alia (%2$s agaza).</string>
+  <string name="clean_trash_partial_error">Eco faili %1$s \'duzu ku. Ndre a\'i ma rukusa te nyaku \'ye.</string>
+  <string name="organize_folder_label">Folida</string>
+  <string name="organize_choose_folder">Pe folida</string>
+  <string name="organize_strategy_short_smart">Oniza</string>
+  <string name="organize_strategy_short_type">Kabila</string>
+  <string name="organize_strategy_short_date">O\'du</string>
+  <string name="clean_preview_action">Ndre faili</string>
+  <string name="clean_preview_open_external">Aga app ma alia</string>
+  <string name="clean_preview_share">Ga</string>
+  <string name="clean_preview_close">Alu</string>
+  <string name="clean_preview_private_title">Pica ombaza ombaza</string>
+  <string name="clean_preview_private_reveal">Ti ekazu ni</string>
+  <string name="clean_preview_unavailable">Ndrezu drinia ovu faili kabila \'di ni ku.</string>
+  <string name="clean_bucket_one_group">okoza 1 · %1$s</string>
+  <string name="clean_bucket_one_file">faili 1 · %1$s</string>
+  <string name="clean_badge_keep_short">\'BA</string>
+  <string name="clean_reason_project_short">Faili projekti ni</string>
+  <string name="clean_reason_quality_short">Ndrera muke tu</string>
+  <string name="clean_reason_original_short">Etizu ni</string>
+  <string name="clean_reason_folder_short">Folida a\'itaza</string>
+  <string name="clean_reason_name_short">Ru etizu ni</string>
+  <string name="clean_reason_larger_short">Faili ambo</string>
+  <string name="clean_compare_action">Tema</string>
+  <string name="clean_compare_title">Tema pica \'diyi</string>
+  <string name="clean_compare_top_label">DRINIA</string>
+  <string name="clean_compare_bottom_label">VULE</string>
+  <string name="clean_compare_copy_of">Kopi %1$s %2$s ma alia</string>
+  <string name="clean_compare_pinch_hint">Cini ambozu alu</string>
+  <string name="clean_compare_keep_top">\'Ba Drinia Ni</string>
+  <string name="clean_compare_keep_bottom">\'Ba Vule Ni</string>
+  <string name="clean_compare_keep_both">\'Ba Dria Iri</string>
+  <string name="clean_compare_zoom_reset">Nyaku ambozu</string>
+  <string name="clean_tile_select_trash">Pe Pipa ni</string>
+  <string name="clean_tile_selected_trash">Peza Pipa ni</string>
+  <string name="clean_section_visual_media">Pica &amp; vidio \'diyi</string>
+  <string name="clean_section_other_files">Waraga &amp; faili azi \'diyi</string>
+  <string name="clean_deselect_all">Fu peza dria</string>
+  <string name="clean_select_duplicates">Pe aluni \'diyi</string>
+  <string name="clean_select_all">Pe dria</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> \'ye ndrezu drinia eco ovuzu ombaza \'diyi ovu kiri. Ti ekazu ni. Mi eco \'di aluzu A\'ita ma alia.</string>
+  <string name="models_eyebrow">Duzu alu</string>
+  <string name="models_title">Du modele ndazu ni \'diyi</string>
+  <string name="models_body">\'Ye Wi-Fi mi ecozu \'bo: faili alu %1$d MB ni, duza alu. Ru \'diyi pi e\'yo \'diyi azi \'ye ci \'di. Ndazu e\'yo ma ti be \'ye muke <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> onizu \'bo, muke tu ini alu caja ma dria vule.</string>
+  <string name="models_get">Du modele \'diyi (%1$d MB)</string>
+  <string name="models_search_installed">Modele ndazu ni \'baza.</string>
+  <string name="models_missing_packs">Modele ndazu ni \'baza. Paketi yo \'diyi: %1$s.</string>
+  <string name="models_missing_full_bundle">Duzu alu alu paketi \'diyi ni ovu nga \'di ku. Du bandolo mukama eyi \'bazu ni.</string>
+  <string name="models_get_full_bundle">Du bandolo mukama (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Faili duza \'di eco \'yezu ku. Mi ma modele ndazu ni \'baza \'di ovu nga ma alia ti.</string>
+  <string name="models_choose">Pe faili</string>
+  <string name="models_hint_choose">Mi ovu faili be tre ya? Pe eri mi ma simu ma alia.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> \'ba faili ru ma ti eri duzu ecazu \'bo, mi faili ma rukusa fezu \'bo. Kani \'ye Pe faili.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> \'ba faili ru ma ti duzu ecazu \'bo. Mi eco etizu ci \'di.</string>
+  <string name="models_no_browser">Brauza azi esuza simu \'di ma dria ku. Kopi faili eri ma dria aci azi be, \'bo pe eri nga \'di.</string>
+  <string name="models_downloading">Duzu… %1$s tre</string>
+  <string name="models_installing_pct">Ndrezu pi modele \'diyi \'bazu… %1$d%%</string>
+  <string name="models_installing">Ndrezu pi modele \'diyi \'bazu…</string>
+  <string name="models_cancel">Oka</string>
+  <string name="models_done">Modele \'diyi \'baza. Ndazu ovu \'bo.</string>
+  <string name="models_done_already">Modele \'diyi \'baza tre.</string>
+  <string name="models_ok">Muke</string>
+  <string name="models_free_question">Fu faili duza \'di %1$s agazu ni ya?</string>
+  <string name="models_free_yes">Ee, fu eri</string>
+  <string name="models_free_no">Yo, \'ba eri</string>
+  <string name="models_try_again">Nyaku \'ye</string>
+  <string name="models_refused_wrong_class">Faili \'di simu kabila azi ni. \'Ye Du modele \'diyi simu \'di ni duzu ni.</string>
+  <string name="models_refused_damaged">Faili duza \'di onzi, \'dini <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> \'ye eri ku. Du eri nyaku, \'bo nyaku \'ye.</string>
+  <string name="models_refused_incomplete">Duzu eca ku. Ti butoni duzu ni nyaku mi ma brauza eri acizu ni.</string>
+  <string name="models_refused_incomplete_progress">%1$d %2$d MB ma alia ecaza.</string>
+  <string name="models_refused_unreadable">Faili eco agazu ku. Ndre eri ovu mi ma simu ma dria ti, \'bo nyaku \'ye.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> eco cikakini faili \'di adaru ku, \'dini eri \'ye eri ku. \'Ye Du modele \'diyi eri duzu nyaku ni.</string>
+  <string name="models_refused_older">Faili \'di zita vule modele \'diyi simu \'di ma dria tre \'di, \'dini <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> \'ba o\'di \'diyi.</string>
+  <string name="models_refused_no_space">A\'i ecaza simu \'di ma dria yo. Aga cini %1$d MB, \'bo nyaku \'ye.</string>
+  <string name="models_refused_cancelled">Ciza. Afa azi ogaza ku.</string>
+  <string name="models_choice_title">Pe ambo duzu ni</string>
+  <string name="models_choice_standard">Standard: %1$d MB (leza muke)</string>
+  <string name="models_choice_standard_hint">Ndazu muke tu ti dria ma alia, e\'yo ti vidio pi e\'yo ti ni \'diyi ma alia.</string>
+  <string name="models_choice_save">\'Ba deta: %1$d MB</string>
+  <string name="models_choice_save_hint">Ndazu Kingereza ma alia muke alu; pica ndazu Luganda pi Kiswahili ma alia okpo yo; e\'yo ti vidio kani e\'yo ti ni ma alia yo. Mi eco azi \'diyi \'bazu vule.</string>
+  <string name="models_choice_switch_standard">\'Ye Standard (%1$d MB)</string>
+  <string name="models_choice_switch_save">\'Ye \'Ba deta (%1$d MB)</string>
+  <string name="models_pack_title">Mi ma modele paketi</string>
+  <string name="models_pack_save_body">Mi ovu \'Ba deta paketi be. Ndazu Kingereza ma alia muke alu; pica ndazu Luganda pi Kiswahili ma alia okpo yo, te vidio pi e\'yo ti ni \'diyi laza e\'yo ti ni ku.</string>
+  <string name="models_pack_standard_body">Mi ovu Standard paketi be: ndazu muke tu ti dria ma alia, pi e\'yo ti vidio pi e\'yo ti ni \'diyi ma alia.</string>
+  <string name="models_pack_upgrade_note">Standard paketi \'bazu \'ye <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mi ma faili \'diyi lazu nyaku modele muke be. Mi ma faili ma orodi ri: ndazu faili ma ru be pi pica esuzu ndrezu okpo be aci azi \'yezu. E\'yo waraga pi pica sikirini ni ma alia, pi ndazu e\'yo ma ti be, emu vule faili alu alu laza nyaku \'bo, muke tu simu caja ma dria ovuzu \'bo.</string>
+  <string name="models_pack_get_standard">Du Standard paketi (%1$d MB)</string>
+  <string name="models_pack_upgraded">Standard paketi \'baza. Alu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> te aga eri nyaku eri \'yezu etizu ni. Eri \'bo la mi ma faili \'diyi nyaku modele muke be. Faili ma ru \'diyi pi pica ndazu okpo aci azi \'yezu; e\'yo waraga pi pica sikirini ni ma alia emu vule faili \'diyi laza \'bo.</string>
+  <string name="models_update_title">Modele muke ovu \'bo</string>
+  <string name="models_update_body_reread">Eri \'bazu \'ye <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mi ma faili \'diyi lazu nyaku. \'Di \'ye ru simu caja ma dria ovuzu \'bo, te ndazu aci azi \'yezu.</string>
+  <string name="models_update_body_light">Eri \'bazu \'ye <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mi ma faili \'diyi lazu nyaku ku.</string>
+  <string name="models_update_get">Du o\'di (%1$d MB)</string>
+  <string name="models_update_not_now">Ci \'di ku</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ma memori \'ba ga azi \'di ni. Nyaku folida \'di\'di kani alu app azi \'diyi te nyaku \'ye.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ovu rukusa faili kani folida \'diyi ma alia alu agazu be ku.</string>
+  <string name="err_file_missing">Faili \'diyi ma alia alu \'duza kani fuza <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ecazu drinia.</string>
+  <string name="err_disk_full">A\'i \'di ni ti. Aga a\'i \'di\'di te nyaku \'ye.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ovu azi be mi ma laibrari a\'itazu. Ko\'du saa \'di\'di te nyaku \'ye.</string>
+  <string name="err_generic_action_failed">Afa azi \'ye ru onzi. Ko\'du saa \'di\'di te nyaku \'ye.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">E\'yo ti ndazu</string>
+  <string name="pack_speech_benefit">Esu afa \'yoza vidio pi e\'yo ti ni \'diyi ma alia: faili muke \'di drinia %1$d%% saa ma alia %2$d%% ma a\'i.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">\'Ba cini sekonde %1$d dakika alu vidio ni lazu ma alia. E\'yo ti Kingereza ni ku\'du ci \'di.</item>
+    <item quantity="other">\'Ba cini sekonde %1$d dakika alu vidio ni lazu ma alia. E\'yo ti Kingereza ni ku\'du ci \'di.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Ndrezu okpo pica \'diyi ni</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">\'Ye mi ma galari dria ndazu e\'yo ma ti be dakika ma alia saa ma a\'i: cini pica %1$s saa alu ma alia %2$d ma a\'i simu \'di\'di ma dria (ndazu Kingereza ni). E\'yo mukama ni ti eri ma vule.</item>
+    <item quantity="other">\'Ye mi ma galari dria ndazu e\'yo ma ti be dakika ma alia saa ma a\'i: cini pica %1$s saa alu ma alia %2$d ma a\'i simu \'di\'di ma dria (ndazu Kingereza ni). E\'yo mukama ni ti eri ma vule.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Ndazu Kingereza ni ku\'du: ndazu ti azi \'diyi ma alia ko\'du lazu mukama. Lazu mukama aci ruru cini %1$d%% eri azi \'yezu \'bo, te eri \'ye memori rizu \'di\'di lazu ma alia.</string>
+  <string name="pack_privacy_name">\'Ye ndrezu drinia ndre ru ombaza \'diyi ovu kiri</string>
+  <string name="pack_privacy_benefit">\'Ye pica ndre ru ombaza ma ndrezu \'di\'di ovu kiri (rua yo, bongo alia ni), sikirini ndreza mi ma vule ma eka \'di\'di. Ti ndrezu drinia eri ekazu ni. Eri \'ye kiri ku\'du: afa azi ombaza kani \'duza afa esuza ma alia ku.</string>
+  <string name="pack_privacy_cost">Eri eco onzi \'yezu aci iri dria be, te pica a\'diko ni (rua onzi, andri mva izu) eco \'yezu kiri. La pica \'diyi vule ma alia caja ma dria, te \'ye lazu mukama aci ruru cini %1$d%% eri azi \'yezu \'bo.</string>
+  <string name="pack_privacy_recommended">Leza muke mi paneli ndazu okpo ni \'yezu \'bo</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> mu intaneti drinia ku, \'dini eri eco \'di duzu ru ma ti ku. Du faili %1$s (%2$s) Crane AI Labs dri te kopi eri simu \'di ma Downloads folida ma alia. \'Bo ti \'Ba alia: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> ndre faili te \'ba eri. Mi eco .zip fuzu vule.</string>
+  <string name="pack_how_to_add_play">Play ra emu %1$s (%2$s) be mi ti \'Ba alia \'bo. Afa azi \'yezu yo.</string>
+  <string name="notif_channel_name">Mi ma simu onizu</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oni mi ma simu</string>
+  <string name="notif_getting_ready">A\'itazu…</string>
+  <string name="notif_reading_photo">Pica lazu</string>
+  <string name="notif_reading_screenshot">Pica sikirini ni lazu</string>
+  <string name="notif_reading_video">Vidio lazu</string>
+  <string name="notif_reading_document">Waraga lazu</string>
+  <string name="notif_reading_recording">Rekodi lazu</string>
+  <string name="notif_reading_file">Faili lazu</string>
+  <string name="notif_waiting_polite">Ko\'duzu mi mi ma simu \'yezu \'bo</string>
+  <string name="notif_waiting_other_app">Ko\'duzu mi app azi \'yezu \'bo</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Mi ma indeksi agazu</string>
+  <string name="index_opening_detail">Afa esuza \'diyi ra emu indeksi ovuzu \'bo.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> eco eri ma indeksi agazu ku; nyakuzu \'ye</string>
+  <string name="open_problem_busy">Azi azi \'ye eri. Eri ra nyaku \'ye ci \'di.</string>
+  <string name="open_problem_storage_full">Simu ma a\'i ni ti. Eri ra nyaku \'ye ci \'di.</string>
+  <string name="open_problem_io">Simu eco eri lazu ku. Eri ra nyaku \'ye ci \'di.</string>
+  <string name="open_problem_memory">Simu ma memori \'ba ga. Eri ra nyaku \'ye ci \'di.</string>
+  <string name="open_problem_other">Eri ra nyaku \'ye ci \'di.</string>
+  <string name="open_problem_detail">Mi ma afa esuza drinia \'diyi ovu muke te afa azi fuza ku. Eri nyaku \'ye ru ma ti, kani ti Nyaku \'ye.</string>
+  <string name="keep_action">Aci onizu ci \'di</string>
+  <string name="keep_action_hint">\'Ba sikirini agaza, aca \'di\'di, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ma eco onizu mi simu \'yezu ku \'bo. Muke tu caja ma dria. Simu ri agaza eri azi \'yezu \'bo, \'dini \'ye \'di nga mi a\'i \'di ma alia ku\'du.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oni mi ma faili \'diyi</string>
+  <string name="keep_counts">faili %1$s %2$s ma alia niza</string>
+  <string name="keep_time_left">Saa ti \'di: %1$s</string>
+  <string name="keep_time_unknown">Saa \'di duzu \'di lazu</string>
+  <string name="keep_charging">Caja ma dria</string>
+  <string name="keep_on_battery">Caja ma dria ku. Eri aci okpo caja ma dria.</string>
+  <string name="keep_unlocked">Sikirini ri agaza te simu ri kufuri yo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> onizu \'bo. Ku eri nga mi a\'i \'di ma alia ku\'du.</string>
+  <string name="keep_tap_to_stop">Ti nga dria cizu ni</string>
+  <string name="keep_stop_done_title">Dria ecaza</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oni mi ma faili dria \'bo. Ndazu ni eyi ci \'di.</string>
+  <string name="keep_stop_battery_title">Ciza: betiri \'ba ga</string>
+  <string name="keep_stop_battery">Betiri ovu pesenti 20 ma vule. \'Ba caja alia, \'bo eti nyaku aci ma sikirini ma alia.</string>
+  <string name="keep_stop_hot_title">Ciza: simu o\'di atri</string>
+  <string name="keep_stop_hot">Simu o\'di atri tu, \'dini <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ci eri a\'duzu ni. Mi eco etizu nyaku vule.</string>
+  <string name="keep_stop_unplugged_title">Ciza: caja \'duza vule</string>
+  <string name="keep_stop_unplugged">\'Ba caja alia nyaku, \'bo eti nyaku aci ma sikirini ma alia.</string>
+  <string name="keep_stop_charger_title">Caja ko\'duzu</string>
+  <string name="keep_stop_charger">Betiri ma dria, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> \'ye azi \'di\'di ku\'du, te \'di ecaza. \'Ba caja alia, \'bo eti nyaku.</string>
+  <string name="keep_stop_paused_title">Ciza: onizu ciza</string>
+  <string name="keep_stop_paused">Aga aci ma sikirini <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ma alia a\'duni ndrezu te acizu.</string>
+  <string name="keep_screen_will_sleep">Sikirini ra alu ru ma ti ci \'di cini eca.</string>
+  <string name="keep_close">Alu</string>
+  <string name="section_photos_videos_count">Pica pi vidio \'diyi (%1$d)</string>
+  <string name="scope_add_files">\'Ba faili \'diyi</string>
+  <string name="scope_added_files_one">Folida 1 \'baza faili peza \'diyi ma alia</string>
+  <string name="scope_added_files_many">Folida %1$d \'baza faili peza \'diyi ma alia</string>
+  <string name="scope_added_files_partial">Folida %1$d \'baza; faili kozu yo kani robua ni %2$d okaza.</string>
+  <string name="scope_add_files_bad">Eco faili \'diyi ma folida lazu ku. Pe faili \'baza afa \'di ma dria, robua ni ku\'du ku.</string>
+  <string name="action_more_for_file">Azi azi \'diyi %1$s ni</string>
+  <string name="action_open_containing_folder">Aga folida eri ma alia \'di</string>
+  <string name="action_copy_file_path">Kopi faili ma aci</string>
+  <string name="action_open_with">Aga be…</string>
+  <string name="snack_path_copied">Faili ma aci kopi \'yeza</string>
+  <string name="snack_no_folder_app">App faili a\'itazu ni azi esuza folida \'di agazu ku.</string>
+  <string name="report_copy">Kopi ripoti</string>
+  <string name="report_copied">Ripoti kopi \'yeza</string>
+  <string name="player_play">Bola</string>
+  <string name="player_pause">Ci</string>
+  <string name="player_rewind_10">Vule sekonde 10</string>
+  <string name="player_forward_10">Drinia sekonde 10</string>
+  <string name="player_jump_match">Ti ca %1$s</string>
+  <string name="player_open_external">Aga app ma alia</string>
+  <string name="player_error">Faili \'di eco bolazu nga \'di ku.</string>
+  <string name="player_loading">Bolazu a\'itazu…</string>
+  <string name="player_seek_position">Bolazu ma nga</string>
+  <string name="action_preview">Ndre drinia</string>
+  <string name="action_show_preview">Eka ndrezu drinia</string>
+  <string name="preview_loading">Ndrezu drinia a\'itazu…</string>
+  <string name="preview_unavailable">Ndrezu drinia ovu faili \'di ni ku.</string>
+  <string name="preview_empty">Faili \'di ovu nga yo.</string>
+  <string name="preview_truncated">Layini drinia ni %1$d ekazu</string>
+  <string name="preview_bytes_truncated">Faili \'di ma ti drinia ni ekazu</string>
+  <string name="preview_rows_cols">layini %1$d · safu %2$d</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aluza kufuri be</string>
+  <string name="lock_body">Aga mi ma simu ma dri, mile, PIN kani pateni be.</string>
+  <string name="lock_button">Aga</string>
+  <string name="quick_device_locked">Aga mi ma simu ndazu ni.</string>
+  <string name="lock_prompt_title">Aga <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">\'Ye mi ma simu ma sikirini kufuri</string>
+  <string name="settings_section_privacy">E\'yo ombazu</string>
+  <string name="privacy_lock_title">Alu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kufuri be</string>
+  <string name="privacy_lock_hint">Zi mi ma dri, mile, PIN kani pateni afa azi ekazu drinia.</string>
+  <string name="privacy_lock_needs_screen_lock">A\'ita sikirini kufuri mi ma simu ma dria drinia (A\'ita, Ayuwara). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> \'ye agazu alu \'di.</string>
+  <string name="privacy_lock_on_prompt">Aga <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ma kufuri</string>
+  <string name="privacy_lock_off_prompt">Alu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ma kufuri</string>
+  <string name="privacy_lock_after_title">Alu kufuri nyaku vule</string>
+  <string name="privacy_lock_after_now">Saa dria</string>
+  <string name="privacy_lock_after_minutes">dak %1$d</string>
+  <string name="privacy_lock_after_hint">Saa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> eco rizu vule ma alia eri zizu nyaku drinia. Eri alu kufuri ni sikirini aluzu \'bo.</string>
+  <string name="privacy_recents_title">Omba <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> app ci \'diyi ma alia</string>
+  <string name="privacy_recents_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ma kadi ovu nga yo app ci \'diyi ma orodi ma alia. Ogazu: pica sikirini ni <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ni siza ni.</string>
+  <string name="privacy_show_title">Eka afa esuza tiza \'diyi</string>
+  <string name="privacy_show_hint">Aluza: faili mi \'ba alama tiza \'diyi, pi faili folida ombaza ma alia \'diyi, ri afa esuza pi paneli okpo ma vule tre mi eyi agazu.</string>
+  <string name="privacy_show_prompt">Eka afa esuza tiza \'diyi</string>
+  <string name="privacy_pin_note">\'Ba dria ni mi ma simu ma PIN \'di eco afa esuza tiza \'diyi ekazu. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ovu PIN ru ma ti be ku.</string>
+  <string name="privacy_no_screen_lock_note">Mi ma simu ovu sikirini kufuri be ku, \'dini \'ba dria eri \'duzu \'di eco <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> agazu te afa dria ndrezu. A\'ita sikirini kufuri eri \'bazu muke ni.</string>
+  <string name="privacy_folders_title">Folida ombaza \'diyi</string>
+  <string name="privacy_folders_hint">Afa dria folida ombaza ma alia \'yeza cini tiza. Cini folida okaza \'diyi ku, eri laza ti, mi ma eco eri ndazu agazu vule.</string>
+  <string name="privacy_folders_empty">Folida ombaza yo.</string>
+  <string name="privacy_folders_add">\'Ba folida ombaza</string>
+  <string name="privacy_folders_bad">Folida \'di eco alama ombaza \'bazu ku. Pe folida simu ma a\'i ambo ma dria.</string>
+  <string name="privacy_folders_remove">Ci %1$s \'yezu cini ombaza</string>
+  <string name="privacy_folders_remove_prompt">\'Ye folida ovu ombaza ku</string>
+  <string name="onb_lock_title">Alu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kufuri be (mi ma le)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> eco mi ma simu ma dri, mile, PIN kani pateni zizu afa azi ekazu drinia, \'ba mi ma simu \'duzu \'di ma eco eri ndazu ku. Mi eco \'di ogazu A\'ita ma alia.</string>
+  <string name="onb_lock_action">Aga kufuri</string>
+  <string name="onb_lock_on">Kufuri agaza</string>
+  <string name="onb_lock_no_screen_lock">Mi ma simu ovu sikirini kufuri be ku ri. A\'ita alu simu ma A\'ita ma alia \'di \'yezu ni.</string>
+  <string name="privacy_hidden_chip">%1$d ombaza</string>
+  <string name="privacy_hidden_action">Eka</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">Afa esuza tiza %1$d ombaza. Ti iri eri agazu pi ekazu ni.</item>
+    <item quantity="other">Afa esuza tiza %1$d ombaza. Ti iri eyi agazu pi ekazu ni.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Afa esuza tiza \'diyi ekaza</string>
+  <string name="privacy_shown_action">Omba</string>
+  <string name="privacy_reveal_title">Eka afa esuza tiza \'diyi</string>
+  <string name="privacy_reveal_subtitle">\'Ye mi ma simu ma sikirini kufuri</string>
+  <string name="action_mark_sensitive">\'Ba alama tiza</string>
+  <string name="action_unmark_sensitive">Tiza ku</string>
+  <string name="snack_marked_sensitive">Alama tiza \'baza. Eri ombaza afa esuza ma alia ci \'di.</string>
+  <string name="snack_unmarked_sensitive">Tiza ku \'bo.</string>
+  <string name="sensitive_share_title">Ga afa tiza ya?</string>
+  <string name="sensitive_share_body">Mi \'ba alama tiza \'di ma dria. \'Ba dria eri duzu \'di eco eri \'bazu te eri fezu \'ba azi dri.</string>
+  <string name="sensitive_share_confirm">Ga</string>
+  <string name="sensitive_copy_title">Kopi afa tiza ya?</string>
+  <string name="sensitive_copy_body">Mi \'ba alama tiza \'di ma dria. Afa dria mi \'ba eri alia \'di du faili ru ma ti.</string>
+  <string name="sensitive_copy_confirm">Kopi</string>
+  <string name="sensitive_cancel">Oka</string>
+  <string name="settings_section_previews">Ndrezu drinia \'diyi</string>
+  <string name="settings_blur_title">\'Ye ndrezu drinia ndre ru ombaza \'diyi ovu kiri</string>
+  <string name="settings_blur_hint">\'Ye ru ma ti, \'dini eri eco onzi \'yezu. Pica \'di\'di ku\'du \'yeza kiri; faili esuza ti. Ti mi eri ekazu ni.</string>
+  <string name="settings_blur_panel_title">\'Ye kiri ndazu okpo ma alia</string>
+  <string name="settings_blur_panel_hint">\'Ye ru ma ti, \'dini eri eco onzi \'yezu. Agaza etizu ma alia nga \'di, a\'dule paneli aga app azi \'diyi ma dria. Pica ekazu le mi ma simu agaza.</string>
+  <string name="settings_blur_needs_pack">Le nga rizu \"\'Ye ndrezu drinia ndre ru ombaza \'diyi ovu kiri\" vule \'di. Tre eri \'bazu, afa azi \'yeza kiri ku.</string>
+  <string name="action_show_picture">Eka pica</string>
+  <string name="preview_hidden">ndrezu drinia ombaza, eri eco ovuzu ombaza</string>
+  <string name="preview_checking">ndrezu drinia ombaza tre ndrezu</string>
+  <string name="quick_unlock_to_show">Aga mi ma simu pica \'di ekazu ni.</string>
+  <string name="quick_name">Ndazu okpo</string>
+  <string name="quick_shortcut_long">Nda mi ma faili \'diyi okpo</string>
+  <string name="quick_widget_hint">Nda mi ma faili \'diyi</string>
+  <string name="quick_widget_description">Ndazu ma nga agazu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ma ndazu okpo app mi alia \'di ma dria.</string>
+  <string name="quick_hint">Nda mi ma faili \'diyi</string>
+  <string name="quick_close">Alu ndazu okpo</string>
+  <string name="quick_clear">Fu</string>
+  <string name="quick_nothing">Afa azi esuza “%1$s” ni ku.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oni mi ma faili \'diyi ti, \'dini \'di eco ogazu.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> la mi ma faili \'diyi ku ri. Aga <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> etizu ni.</string>
+  <string name="quick_open_findr">Aga <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">E\'yo ma ti ndazu…</string>
+  <string name="quick_copied">Kopi \'yeza. \'Ba eri e\'yo ma alia.</string>
+  <string name="quick_copy_failed">Eco faili \'di kopi \'yezu ku.</string>
+  <string name="quick_no_app">App azi eco faili \'di agazu ku.</string>
+  <string name="quick_add_tile_title">\'Ba Ndazu okpo mi ma a\'ita okpo ma alia ya?</string>
+  <string name="quick_add_tile_body">\'Bo mi eco mi ma faili \'diyi ndazu app dria ma alia gbizu iri be.</string>
+  <string name="quick_add_tile_yes">\'Ba tayili</string>
+  <string name="quick_add_tile_no">Ci \'di ku</string>
+  <string name="quick_widget_hint_expanded">Nda pica, PDF, e\'yo ti…</string>
+  <string name="quick_widget_chip_photos">Pica \'diyi</string>
+  <string name="quick_widget_chip_docs">PDF \'diyi</string>
+  <string name="quick_widget_chip_screens">Sikirini \'diyi</string>
+  <string name="quick_widget_chip_voice">E\'yo ti</string>
+  <string name="quick_widget_chip_video">Vidio</string>
+  <string name="quick_full_app">App mukama</string>
+  <string name="quick_settings_card_title">Nda mi ma jo sikirini ma alia</string>
+  <string name="quick_settings_card_body">\'Ba ndazu ma nga mi ma jo sikirini ma dria pica, risiti pi waraga esuzu app dria ma alia.</string>
+  <string name="quick_settings_add_widget">\'Ba Jo Sikirini ma dria</string>
+  <string name="quick_settings_add_tile">\'Ba A\'ita Okpo ma tayili</string>
+  <string name="quick_settings_pin_manual_hint">Ti zo mi ma jo sikirini ma dria, aga Widgets, te pe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Ndre mi ma jo sikirini ndazu ma nga \'bazu ni.</string>
+  <string name="quick_settings_tile_added">Ndazu okpo ma tayili \'baza.</string>
+  <string name="quick_share_action">Ga</string>
+  <string name="quick_calc_label">Afa esuza</string>
+  <string name="quick_calc_copy">Kopi</string>
+  <string name="quick_calc_copied">Kopi \'yeza</string>
+  <string name="settings_storage_remove_named">Fu <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Eka <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> ma e\'yo mukama</string>
+  <string name="licences_hide_named">Omba <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> ma e\'yo mukama</string>
+  <string name="sheet_error_word">E\'yo onzi</string>
+  <string name="action_find_similar">Esu aluni \'diyi</string>
+  <string name="action_find_similar_help">Esu aluni \'diyi eka pica ndre ru cini \'di \'diyi.</string>
+  <string name="similar_chip">Aluni %1$s be</string>
+  <string name="similar_remove">Ci aluni \'diyi esuzu</string>
+  <string name="similar_nothing_body">Afa azi mi ma faili \'diyi ma alia ndre ru cini %1$s ku ri.</string>
+  <string name="sort_best">Aluni muke tu</string>
+  <string name="sort_newest">O\'du ogaza (o\'di)</string>
+  <string name="sort_oldest">O\'du ogaza (zita)</string>
+  <string name="sort_created_newest">O\'du \'yeza (o\'di)</string>
+  <string name="sort_created_oldest">O\'du \'yeza (zita)</string>
+  <string name="sort_largest">Ambo tu</string>
+  <string name="sort_smallest">\'Di\'di tu</string>
+  <string name="sort_name">A ca Z</string>
+  <string name="sort_chip_best">Aluni</string>
+  <string name="sort_chip_newest">O\'di</string>
+  <string name="sort_chip_oldest">Zita</string>
+  <string name="sort_chip_created_newest">\'Yeza</string>
+  <string name="sort_chip_created_oldest">\'Yeza</string>
+  <string name="sort_chip_largest">Ambo</string>
+  <string name="sort_chip_smallest">\'Di\'di</string>
+  <string name="sort_chip_name">Ru</string>
+  <string name="sort_group">A\'ita be</string>
+  <string name="subtype_group">Faili ma kabila</string>
+  <string name="subtype_all">Kabila dria</string>
+  <string name="subtype_remove">Fu faili ma kabila pezu</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">E\'yo siza &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">E\'yo siza / MD</string>
+  <string name="subtype_code_menu">Kodi &amp; Deta (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Kodi / Deta</string>
+  <string name="view_mode_group">Ndrezu ma aci</string>
+  <string name="view_grid">Giridi</string>
+  <string name="view_list">Orodi</string>
+  <string name="label_modified_short">Oga %1$s</string>
+  <string name="label_created_short">\'Ye %1$s</string>
+  <string name="date_any_time">O\'du</string>
+  <string name="date_group">O\'du</string>
+  <string name="date_today">Andru</string>
+  <string name="date_yesterday">Azu</string>
+  <string name="date_this_week">Sabiiti \'di</string>
+  <string name="date_last_week">Sabiiti vule ni</string>
+  <string name="date_this_month">Mba \'di</string>
+  <string name="date_last_month">Mba vule ni</string>
+  <string name="date_this_year">Eli \'di</string>
+  <string name="date_last_year">Eli vule ni</string>
+  <string name="date_weekend">Wikendi vule ni</string>
+  <string name="date_last_night">Azu ini</string>
+  <string name="date_this_morning">Andru driza</string>
+  <string name="date_this_afternoon">Andru itu</string>
+  <string name="date_this_evening">Andru anya</string>
+  <string name="date_yesterday_morning">Azu driza</string>
+  <string name="date_yesterday_afternoon">Azu itu</string>
+  <string name="date_yesterday_evening">Azu anya</string>
+  <string name="date_pick_range">Pe o\'du \'diyi…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Fu o\'du pezu</string>
+  <string name="date_from_words">%1$s, mi ma e\'yo ndazu ni ma alia</string>
+  <string name="date_picker_title">Pe o\'du drinia pi vule ni</string>
+  <string name="date_picker_ok">\'Ye</string>
+  <plurals name="date_past_days">
+    <item quantity="one">O\'du %d vule ni</item>
+    <item quantity="other">O\'du %d vule ni</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Sabiiti %d vule ni</item>
+    <item quantity="other">Sabiiti %d vule ni</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Mba %d vule ni</item>
+    <item quantity="other">Mba %d vule ni</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Eli %d vule ni</item>
+    <item quantity="other">Eli %d vule ni</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">o\'du %d vule</item>
+    <item quantity="other">o\'du %d vule</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">sabiiti %d vule</item>
+    <item quantity="other">sabiiti %d vule</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">mba %d vule</item>
+    <item quantity="other">mba %d vule</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">eli %d vule</item>
+    <item quantity="other">eli %d vule</item>
+  </plurals>
+  <string name="action_select">Pe</string>
+  <plurals name="select_count">
+    <item quantity="one">%d peza</item>
+    <item quantity="other">%d peza</item>
+  </plurals>
+  <string name="select_all">Pe dria</string>
+  <string name="select_none">Pe azi ku</string>
+  <string name="select_exit">Ci pezu</string>
+  <string name="select_share_limit">Mi eco faili ca %d gazu saa alu ma alia.</string>
+  <string name="sensitive_share_body_many">\'Diyi ma alia azi ovu alama tiza be. \'Ba dria eyi duzu \'di eco eyi \'bazu te eyi fezu \'ba azi dri.</string>
+  <string name="sensitive_copy_body_many">\'Diyi ma alia azi ovu alama tiza be. Afa dria mi \'ba eyi alia \'di du faili \'diyi ru ma ti.</string>
+  <string name="snack_marked_sensitive_many">Alama tiza \'baza. Eyi ombaza afa esuza ma alia ci \'di.</string>
+  <string name="snack_unmarked_sensitive_many">Alama fuza. Eyi eco emuzu afa esuza ma alia nyaku.</string>
+  <string name="nothing_in_dates">Afa azi esuza %1$s ma alia ku. Nyaku o\'du azi.</string>
+  <string name="pack_speech_lg_name">E\'yo ti Luganda ma alia</string>
+  <string name="pack_speech_nyn_name">E\'yo ti Runyankole ma alia</string>
+  <string name="pack_speech_ach_name">E\'yo ti Acholi ma alia</string>
+  <string name="pack_speech_sw_name">E\'yo ti Kiswahili ma alia</string>
+  <string name="pack_speech_xog_name">E\'yo ti Lusoga ma alia (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Kiswahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Esu afa \'yoza e\'yo ti ni pi vidio %1$s ni \'diyi ma alia, ndazu e\'yo ti Kingereza ni eco lazu ku \'di. Ama ma temazu ma alia e\'yo ti ni muke \'di emu drinia %2$d%% saa ma alia, temaza %3$d%% eri yo be.</string>
+  <string name="pack_speech_language_cost">La e\'yo ti Kingereza ku \'di iri, \'dini faili \'diyi du saa tu lazu ni, te eri mukama tu ku: ko\'du e\'yo azi onzi \'diyi. E\'yo ti Kingereza ni laza cini drinia. E\'yo ti alu saa alu ma alia; eri le memori rizu ku\'du eri azi \'yezu \'bo.</string>
+  <string name="switch_on">Agaza</string>
+  <string name="switch_off">Aluza</string>
+  <string name="language_title">Pe mi ma ti</string>
+  <string name="language_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ma sikirini \'diyi ra ovu ti \'di ma alia. Mi eco eri ogazu vule A\'ita ma alia.</string>
+  <string name="language_system">Simu ma ti</string>
+  <string name="language_system_hint">Tupa mi ma simu ma a\'ita</string>
+  <string name="language_preview">Ndre drinia</string>
+  <string name="settings_language">Ti</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">%1$d tre · e\'yo ma ti saa \'di\'di ma alia</item>
+    <item quantity="other">%1$d tre · e\'yo ma ti saa \'di\'di ma alia</item>
+  </plurals>
+  <string name="search_status_words">E\'yo ci \'di · e\'yo ma ti saa \'di\'di ma alia</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d esuza</item>
+    <item quantity="other">%1$d esuza</item>
+  </plurals>
+  <string name="action_share_file">Ga %1$s</string>
+  <string name="action_copy_file">Kopi %1$s</string>
+  <string name="preview_hidden_words">Ndre ru ombaza · ti ndrezu ni</string>
+  <string name="preview_checking_words">Ndrezu · ti ndrezu ni</string>
+  <string name="filter_group">Eka faili ngo \'diyi</string>
+  <string name="typing_learning">Onizu ti: %1$s %2$s ma alia · afa esuza azi \'diyi eco emuzu</string>
+  <string name="typing_learning_charger">Onizu ti: %1$s %2$s ma alia · azi \'diyi mi caja \'bazu \'bo</string>
+  <string name="typing_learning_paused">%1$s %2$s ma alia oniza tre · afa esuza azi \'diyi eco emuzu</string>
+  <string name="settings_colours">Rangi \'diyi</string>
+  <string name="colours_sunlight">Itu ma aca</string>
+  <string name="colours_sunlight_hint">Waraga atri pi rangi afora alu, okpo lazu itu aca ma alia.</string>
+  <string name="colours_wallpaper">Pica sikirini ma rangi \'diyi</string>
+  <string name="colours_wallpaper_hint">Du eri ma rangi mi ma pica sikirini ma alia, te oga eri ogazu \'bo.</string>
+  <string name="settings_brightness">Aca kani ini</string>
+  <string name="strip_group">Pica vidio ma alia cini %1$s</string>
+  <string name="strip_open_at">Aga vidio ma %1$s</string>
+  <string name="strip_open_at_match">Aga vidio ma %1$s, saa aluni \'di</string>
+  <string name="strip_peek_label">Eka pica \'diyi saa \'di ma tisi</string>
+  <string name="strip_peek_around">Tisi %1$s</string>
+  <string name="strip_peek_hint">Ti pica vidio agazu nga \'di ma alia.</string>
+</resources>

@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Tsalwa</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Xifaniso</string>
+  <string name="kind_screenshot">Xifaniso xa xikirini</string>
+  <string name="kind_video">Vhidiyo</string>
+  <string name="kind_audio">Mpfumawulo</string>
+  <string name="kind_other">Fayili</string>
+  <string name="filter_all">Hinkwaswo</string>
+  <string name="filter_photos">Swifaniso</string>
+  <string name="filter_screenshots">Swifaniso swa xikirini</string>
+  <string name="filter_videos">Tivhidiyo</string>
+  <string name="filter_documents">Matsalwa</string>
+  <string name="filter_audio">Mimpfumawulo</string>
+  <string name="kind_plural_screenshots">Swifaniso swa xikirini</string>
+  <string name="kind_plural_photos">Swifaniso</string>
+  <string name="kind_plural_documents">Matsalwa na ti-PDF</string>
+  <string name="kind_plural_videos">Tivhidiyo</string>
+  <string name="kind_plural_audio">Mimpfumawulo</string>
+  <string name="section_photos_videos">Swifaniso na tivhidiyo</string>
+  <string name="section_documents_text">Matsalwa na marito</string>
+  <string name="section_recent_documents">Matsalwa ya sweswinyana</string>
+  <string name="section_recent_photos_videos">Swifaniso na tivhidiyo swa sweswinyana</string>
+  <string name="badge_page">tl. %1$d</string>
+  <string name="badge_at_time">hi %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">tluka %d</item>
+    <item quantity="other">matluka %d</item>
+  </plurals>
+  <string name="action_open">Pfula</string>
+  <string name="action_share">Avelana</string>
+  <string name="action_copy">Kopa</string>
+  <string name="action_show_folder">Kombisa eka folodara</string>
+  <string name="action_more">Swiendlo swin\'wana</string>
+  <string name="snack_copied">Swi kopiwile</string>
+  <string name="meter_title_not_started">A yi si sungula ku hlaya</string>
+  <string name="meter_title_scanning">Yi kambisisa foni ya wena</string>
+  <string name="meter_title_indexing">Yi dyondza tifayili ta wena</string>
+  <string name="meter_title_needs_models">Yi rindzile timodelo to lava</string>
+  <string name="meter_title_up_to_date">Hinkwaswo swi lulamile</string>
+  <string name="meter_title_error">Ku ve na xiphiqo</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi ta sungula loko yi kota ku vona tifayili ta wena.</string>
+  <string name="meter_sub_scanning">Ku kumiwile tifayili ta %1$s ku fikela sweswi.</string>
+  <string name="meter_sub_names_first">Mavito na marito ku sungula, leswaku u kota ku lava sweswi.</string>
+  <string name="meter_sub_progress_eta">%1$s eka %2$s swi twisisiwile · ku sale kwalomu ka %3$s</string>
+  <string name="meter_sub_progress_estimating">%1$s eka %2$s swi twisisiwile · yi hlayela nkarhi lowu saleke</string>
+  <string name="meter_sub_needs_charger">Mavito na marito sweswi. Nhlamuselo yi sungula loko u chaja.</string>
+  <string name="meter_sub_needs_models">Mavito na marito swa tirha sweswi. Nhlamuselo yi sungula loko timodelo ti ri eka foni ya wena.</string>
+  <string name="meter_sub_reembed">Yi pfuxeta swifaniso hi modelo leyintshwa: %1$s eka %2$s. Ku lava ku ya emahlweni ku tirha.</string>
+  <string name="meter_sub_reembed_eta">Yi pfuxeta swifaniso hi modelo leyintshwa: %1$s eka %2$s · ku sale kwalomu ka %3$s</string>
+  <string name="meter_sub_reembed_battery">Yi pfuxeta swifaniso hi modelo leyintshwa: %1$s eka %2$s. Leswi saleke swi ya emahlweni loko u chaja.</string>
+  <string name="meter_sub_light_reading">Yi hlaya swifaniso swa wena ku lava hi ku hatlisa. Khwalithi leyi heleleke yi hela loko u chaja.</string>
+  <string name="meter_sub_light_done">Hinkwaswo swa laveka sweswi. Khwalithi leyi heleleke yi hela loko u chaja.</string>
+  <string name="meter_sub_paused">%1$s eka %2$s swi twisisiwile. Ku lava ka ha tirha.</string>
+  <string name="meter_sub_up_to_date">Tifayili ta %1$s ti lunghekele ku laviwa.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">Tifayili ta %1$s ti lunghekele ku laviwa. %2$d a yi kotanga ku hlayiwa, kambe wa ha kota ku yi kuma hi vito.</item>
+    <item quantity="other">Tifayili ta %1$s ti lunghekele ku laviwa. %2$d a ti kotanga ku hlayiwa, kambe wa ha kota ku ti kuma hi vito.</item>
+  </plurals>
+  <string name="meter_sub_error">Tshikelela ku vona vuxokoxoko.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d eka dzana swi twisisiwile.</string>
+  <string name="meter_open_details">Kombisa vuxokoxoko bya ku hlaya</string>
+  <string name="pause_not_charging">Yi rindzile chaja</string>
+  <string name="pause_not_charging_detail">Ku hlaya hinkwaswo hi khwalithi leyi heleleke swi tirhisa betiri yo tala, kutani <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi endla xiphemu xexo loko foni yi chaja. Ku lava ka tirha hi nkarhi lowu.</string>
+  <string name="pause_too_hot">Yi hola</string>
+  <string name="pause_too_hot_detail">Foni ya hisa, kutani <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi wisa ku yi sirhelela. Yi ta ya emahlweni hi yoxe loko foni yi horile.</string>
+  <string name="pause_battery_low">Betiri yi le hansi</string>
+  <string name="pause_battery_low_detail">Betiri yi le hansi ka 30%%, kutani <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi hlaya mavito na marito ntsena ku hlayisa leyi saleke. Yi ta ya emahlweni hi yoxe loko foni yi chaja.</string>
+  <string name="pause_user">Yi yimisiwile hi wena</string>
+  <string name="pause_user_detail">Ku hlaya ku yimisiwile. Ku lava ka ha tirha eka leswi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi nga swi dyondza ku fikela sweswi.</string>
+  <string name="pause_no_permission">Yi lava mpfumelelo wa tifayili ta wena</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a yi koti ku vona tifayili ta wena kukondza u pfumelela Mpfumelelo wa tifayili hinkwato. Yi ti hlaya ntsena naswona a yi cinci nchumu.</string>
+  <string name="pause_storage_low">Vuhlayiselo bya foni byi lava ku tala</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi lava ndhawu leyitsongo ku hlayisa ndzandzelelano wa yona. Pfulela ndhawu kutani yi ta ya emahlweni.</string>
+  <string name="action_pause">Yimisa swa xinkarhana</string>
+  <string name="action_resume">Yisa emahlweni</string>
+  <string name="action_read_on_battery">Hlaya eka betiri hambiswiritano</string>
+  <string name="action_allow_access">Pfumelela ku nghena</string>
+  <string name="action_free_space">Pfulela ndhawu</string>
+  <string name="action_retry">Ringeta nakambe</string>
+  <string name="eta_under_minute">ehansi ka minete</string>
+  <string name="eta_minutes">min. %d</string>
+  <string name="eta_hours_single">awara %d</string>
+  <string name="eta_hours_range">tiawara %1$d ku ya eka %2$d</string>
+  <string name="eta_while_charging">%1$s eka chaja</string>
+  <string name="sheet_title">Yi hlaya tifayili ta wena</string>
+  <string name="sheet_detail_up_to_date">Fayili yin\'wana na yin\'wana leyi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi yi vonaka yi lulamile. Letintshwa ti kumiwa loko ti fika.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi endla nxaxamelo wa tifayili ta wena. Leswi swi teka minete yin\'we kumbe timbirhi.</string>
+  <string name="sheet_detail_light_on_battery">Mavito na marito swi hlayiwa sweswi naswona swifaniso swi langutiwa hi ku hatlisa, kutani ku lava se ka tirha. Khwalithi leyi heleleke, leyi nyikaka mbuyelo lowunene swinene, yi hela loko foni yi chaja.</string>
+  <string name="sheet_detail_needs_charger">Mavito na marito swi hlayiwa sweswi, kutani ku lava se ka tirha. Ku twisisa leswi swifaniso na matsalwa swi vulavulaka ha swona swi sungula loko foni yi chaja.</string>
+  <string name="sheet_detail_needs_models">Mavito na marito swi hlayiwa sweswi, kutani ku lava se ka tirha. Ku twisisa leswi swifaniso na matsalwa swi vulavulaka ha swona swi sungula loko timodelo to lava ti ri eka foni. Ku chaja a ku nga sunguli leswi swi nga si endleka.</string>
+  <string name="sheet_detail_indexing">Mavito na marito swi ta ku sungula, kutani ku lava ku tirha hi ku hatlisa. Ku twisisa leswi swifaniso na matsalwa swi vulavulaka ha swona swi teka nkarhi wo leha, naswona swi kahle swinene vusiku eka chaja.</string>
+  <string name="sheet_detail_error">Ku hlaya ku yimile hi xitshuketa. Mbuyelo wa wena wa khale wu hlayisekile.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a yi si sungula ku hlaya.</string>
+  <string name="sheet_by_kind">Hi muxaka wa fayili</string>
+  <string name="sheet_reading_now">Yi hlaya sweswi</string>
+  <string name="sheet_resumes_by_itself">Yi ta ya emahlweni hi yoxe loko leswi swi lunghisiwile.</string>
+  <string name="level_searchable">Swi laveka hi vito na marito</string>
+  <string name="level_searchable_hint">Hi ku hatlisa. Swi ku pfumelela ku kuma fayili hi leswi tsariweke eka yona.</string>
+  <string name="level_understood">Swi twisisiwile hi nhlamuselo</string>
+  <string name="level_understood_hint">Hi ku nonoka. Swi ku pfumelela ku kuma fayili hi leswi yi vulavulaka ha swona.</string>
+  <string name="level_quicklook">Ku languta hi ku hatlisa: swifaniso na tivhidiyo</string>
+  <string name="level_quicklook_hint">Hi ku hatlisa. Modelo leyitsongo yi kuma swifaniso hi leswi nga eka swona, eka ku lava ka Xinghezi. Vuxokoxoko lebyi heleleke byi yi siva loko xifaniso xin\'wana na xin\'wana xi twisisiwa.</string>
+  <string name="meter_quicklook">Ku languta hi ku hatlisa: swifaniso %1$s eka %3$s · Vuxokoxoko lebyi heleleke: %2$s eka %3$s</string>
+  <string name="level_a11y">%1$s: %2$s eka %3$s</string>
+  <string name="count_of">%1$s eka %2$s</string>
+  <string name="stat_time_left">Nkarhi lowu saleke</string>
+  <string name="stat_speed">Rivilo</string>
+  <string name="stat_index_size">Vukulu bya ndzandzelelano</string>
+  <string name="stat_model_size">Vukulu bya modelo</string>
+  <string name="stat_when_charging">Yi sungula eka chaja</string>
+  <string name="stat_estimating">Yi hlayela</string>
+  <string name="stat_measuring">Yi pima</string>
+  <string name="stat_done">Swi herile</string>
+  <string name="stat_rate_value">tifayili %1$s/awara</string>
+  <string name="onb_next">Leswi landzelaka</string>
+  <string name="onb_back">Endzhaku</string>
+  <string name="onb_start">Sungula <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi lava Mpfumelelo wa tifayili hinkwato yi nga si sungula</string>
+  <string name="onb_allow_access">Pfumelela tifayili</string>
+  <string name="onb_page_of">Goza %1$d eka %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi kuma matsalwa, swifaniso na swifaniso swa xikirini swa wena hi leswi swi swi vulaka na leswi swi swi kombisaka.</string>
+  <string name="welcome_point_ai_body">AI leyi twisisaka tifayili ta wena yi tirha eka foni leyi. A ku na nchumu lexi rhumeliwaka eka seva.</string>
+  <string name="welcome_point_reads_title">Yi hlaya tifayili ta wena ntsena</string>
+  <string name="welcome_point_reads_body">A yi tshuki yi cinca, yi susa kumbe yi sura nchumu. U nga sura leswi yi swi dyondzeke nkarhi wun\'wana na wun\'wana.</string>
+  <string name="onb_choose_folders">Hlawula tifolodara</string>
+  <string name="onb1_eyebrow">Xihundla hi ntumbuluko</string>
+  <string name="onb1_title">Tifayili ta wena a ti tshuki ti suka eka foni leyi.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi kuma matsalwa, ti-PDF, swifaniso swa xikirini, swifaniso, timimi na tivhidiyo hi leswi swi swi vulaka na leswi swi swi kombisaka. Hinkwaswo swi endleka laha, eka foni leyi.</string>
+  <string name="onb1_point_internet_title">A yi na mpfumelelo wa inthanete</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a yi koti ku tihlanganisa na inthanete nikatsongo. Android hi yoxe yi yi sivela ku rhumela nchumu ehandle.</string>
+  <string name="onb1_point_model_title">AI yi tshama eka foni ya wena</string>
+  <string name="onb1_point_model_body">Modelo leyi twisisaka tifayili ta wena, EmbeddingGemma 2 ya Google, yi tirha eka foni leyi. A ku na nchumu lexi rhumeliwaka eka seva ku twisisiwa.</string>
+  <string name="onb1_point_delete_title">Hi wena mufumi</string>
+  <string name="onb1_point_delete_body">Tlula folodara yin\'wana na yin\'wana, kumbe sura hinkwaswo leswi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi swi dyondzeke, nkarhi wun\'wana na wun\'wana loko u lava.</string>
+  <string name="onb2_eyebrow">Leswi landzelaka</string>
+  <string name="onb2_title">Ku lava ku tirha hi timinete. Ku twisisa swi teka vusiku byin\'we.</string>
+  <string name="onb2_step1_title">Hi timinete ti nga ri tingani</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi endla nxaxamelo wa tifayili ta wena kutani yi dyondza mavito ya tona na marito lama nga endzeni ka tona. U nga lava hi ku hatlisa.</string>
+  <string name="onb2_step2_title">Eka tiawara leti landzelaka</string>
+  <string name="onb2_step2_body">Endzhaku yi dyondza leswi xifaniso xin\'wana na xin\'wana na tsalwa swi vulavulaka ha swona, leswaku ku lava swo tanihi “rasiti ya mali ya xikolo” ku kuma leyi faneleke hambiloko marito wolawo ma nga ri kona eka yona. Lowu i ntirho lowu nonokaka eka foni.</string>
+  <string name="onb2_step3_title">Ngopfu-ngopfu loko yi chaja</string>
+  <string name="onb2_step3_body">Ku hlayisa betiri ya wena, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi endla xiphemu lexi nonokaka eka chaja. Yi tshike yi chaja vusiku byin\'we ntsena. U nga languta ku ya emahlweni, u yimisa, kumbe u cinca leswi nkarhi wun\'wana na wun\'wana.</string>
+  <string name="onb3_eyebrow">Mimpfumelelo yimbirhi</string>
+  <string name="onb3_title">Pfumelela <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi vona tifayili ta wena</string>
+  <string name="onb3_files_title">Mpfumelelo wa tifayili hinkwato</string>
+  <string name="onb3_files_body">Wu laveka ku vona tifayili eka folodara yin\'wana na yin\'wana, ku fana na matsalwa ya WhatsApp. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi hlaya ntsena. A yi tshuki yi cinca, yi susa kumbe yi sura nchumu.</string>
+  <string name="onb3_files_action">Pfula swiletelo</string>
+  <string name="onb3_files_granted">Swi pfumeleriwile</string>
+  <string name="onb3_files_hint">Eka nxaxamelo lowu pfulekaka, lumeka “Pfumelela ku nghena ku lawula tifayili hinkwato”, kutani u vuya.</string>
+  <string name="onb3_notif_title">Switiviso (ku tihlawulela)</string>
+  <string name="onb3_notif_body">Leswaku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi ku byela ntsena loko yi hetile ku hlaya. A ku na xin\'wana.</string>
+  <string name="onb3_notif_action">Pfumelela</string>
+  <string name="onb3_notif_granted">Swi pfumeleriwile</string>
+  <string name="onb4_eyebrow">Swiengetelo swo tihlawulela</string>
+  <string name="onb4_title">Engetela swiengetelo?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ya tirha handle ka leswi. Xin\'wana na xin\'wana xi antswisa nchumu wun\'we. Xin\'wana na xin\'wana i fayili leyi u yi kopelaka eka Downloads, hikuva <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a yi ngheni eka inthanete.</string>
+  <string name="onb4_add">Engetela</string>
+  <string name="onb4_not_now">Hayi sweswi</string>
+  <string name="onb4_added">Swi engeteriwile</string>
+  <string name="onb4_skipped">Swi tluriwile. U nga swi engetela endzhaku.</string>
+  <string name="onb4_footer">U nga cinca leswi endzhaku eka Swiletelo → Swiengetelo.</string>
+  <string name="search_hint">Lava tifayili ta wena</string>
+  <string name="search_hint_a11y">Lava tifayili ta wena hi leswi ti swi vulaka kumbe ku swi kombisa</string>
+  <string name="search_clear">Sura ku lava</string>
+  <string name="search_searching">Yi lava</string>
+  <string name="search_settings">Swiletelo</string>
+  <string name="search_nothing_title">A ku kumiwanga nchumu</string>
+  <string name="search_nothing_body">A ku na fayili leyi fambelanaka na “%1$s”.</string>
+  <string name="search_nothing_try_all">Ringeta marito matsongo kumbe man\'wana, kumbe u lava eka Hinkwaswo.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ya ha dyondza tifayili ta wena, kutani leswi swi nga cinca. Ringeta nakambe endzhakunyana.</string>
+  <string name="search_repairing_note">Ku lava ku tilunghisa hi koxe. Mavito na marito swa ha tirha; ku lava hi nhlamuselo ku vuya hi timinete ti nga ri tingani.</string>
+  <string name="search_incomplete_note">Mavito na marito swa tirha sweswi. Ku lava hi nhlamuselo ka ha dyondziwa, kutani mbuyelo wun\'wana wu nga humelela.</string>
+  <string name="search_incomplete_note_charger">Mavito na marito swa tirha sweswi. Ku lava hi nhlamuselo (ku fana na “boda” ya xifaniso xa xithuthuthu) swi sungula loko foni yi chaja.</string>
+  <string name="search_weak_toggle">Mbuyelo lowu tsaneke (%1$d)</string>
+  <string name="search_weak_only">A ku na mbuyelo lowu tiyeke. Lowu hi wona lowu nga ekusuhi swinene.</string>
+  <string name="search_weak_expand">Kombisa mbuyelo lowu tsaneke</string>
+  <string name="search_weak_collapse">Tumbeta mbuyelo lowu tsaneke</string>
+  <string name="search_fresh_title">A ku na nchumu wo wu kombisa sweswi</string>
+  <string name="search_fresh_body">Loko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi vona tifayili ta wena, letintshwa swinene ti ta humelela laha. Tsala laha henhla ku lava.</string>
+  <string name="search_recent_empty_filter">A ku na tifayili ta muxaka lowu sweswi.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a yi si kota ku vona tifayili ta wena</string>
+  <string name="access_banner_body">Pfumelela Mpfumelelo wa tifayili hinkwato leswaku yi ti hlaya. A yi tshuki yi cinca nchumu.</string>
+  <string name="snack_no_app">A ku na epu eka foni leyi leyi nga pfulaka fayili leyi.</string>
+  <string name="snack_sample">Leyi i fayili ya xikombiso, kutani a yi pfuleki.</string>
+  <string name="settings_title">Swiletelo</string>
+  <string name="settings_back">Endzhaku</string>
+  <string name="settings_section_reading">Ku hlaya</string>
+  <string name="learn_speed_title">Rivilo ra ku dyondza</string>
+  <string name="learn_gentle">Hi ku olova</string>
+  <string name="learn_gentle_hint">Yi hlaya loko yi chaja ntsena, hi tingoti titsongo. Betiri na ku hisa kutsongo; xin\'wana na xin\'wana lexintshwa xi rindza chaja.</string>
+  <string name="learn_balanced">Loku ringaneleke</string>
+  <string name="learn_balanced_hint">Ndlela leyi tolovelekeke. Chaja yi hlaya swifaniso swa wena hinkwaswo; eka betiri ku tirha tifayili letintshwa na ku languta hi ku hatlisa ntsena.</string>
+  <string name="learn_fast">Hi ku hatlisa</string>
+  <string name="learn_fast_hint">Yi hlaya hinkwaswo na le ka betiri naswona yi yima ntsena loko u tirhisa epu yin\'wana. Yi heta hi ku hatlisa, yi tirhisa betiri yo tala naswona ya hisa.</string>
+  <string name="settings_section_kinds">Leswi hlayiwaka</string>
+  <string name="settings_recordings">Marungula ya rito na minkandziyiso</string>
+  <string name="settings_recordings_hint">Hlaya leswi vuriweke na leswi twiweke, leswaku u kota ku swi lava.</string>
+  <string name="settings_deeper">Ku lava mpfumawulo loku enteke (ku nonoka): vuyimbeleri na mimpfumawulo yin\'wana</string>
+  <string name="settings_deeper_hint">Yi kuma mimpfumawulo hi ndlela leyi yi twalaka ha yona, ku nga ri hi marito ntsena. Swi teka kwalomu ka tisekende ta 15 ku hlaya minete yin\'wana na yin\'wana ya mpfumawulo eka foni leyi tolovelekeke.</string>
+  <string name="settings_section_addons">Swiengetelo</string>
+  <string name="addons_intro">Swiengetelo swo tihlawulela leswi antswisaka ku lava. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a yi ngheni eka inthanete, kutani xin\'wana na xin\'wana i fayili leyi u yi kopelaka eka Downloads ku sungula. Hinkwaswo swi tshama eka foni leyi.</string>
+  <string name="addons_status_not_added">A swi engeteriwanga</string>
+  <string name="addons_status_adding">Swa engeteriwa</string>
+  <string name="addons_status_added">Swi engeteriwile</string>
+  <string name="addons_status_soon">Swi ta fika ku nga ri khale</string>
+  <string name="addons_size">Vukulu: %1$s</string>
+  <string name="addons_add">Engetela</string>
+  <string name="addons_add_with_size">Engetela (%1$s)</string>
+  <string name="addons_remove">Susa, swi pfulela %1$s</string>
+  <string name="addons_on">Swi lumekile</string>
+  <string name="addons_off">Swi timiwile</string>
+  <string name="addons_adding_pct">Yi kambela no engetela… %1$d%%</string>
+  <string name="addons_adding">Yi kambela no engetela…</string>
+  <string name="addons_try_again">Ringeta nakambe</string>
+  <string name="addons_soon_hint">A swi si lungheka. Swi ta humelela laha loko swi lunghekile.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> a yi kotanga ku kuma %1$s eka Downloads. Yi kopele kwalaho, kutani u ringeta nakambe.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi lava Mpfumelelo wa tifayili hinkwato ku hlaya Downloads. Wu lumeke, kutani u ringeta nakambe.</string>
+  <string name="addons_problem_bad">Fayili leyi nga eka Downloads yi onhakile kumbe a hi yona, kutani <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a yi yi tirhisanga. Yi kope nakambe, kutani u ringeta nakambe.</string>
+  <string name="addons_problem_unavailable">Xiengetelo lexi a xi engeteleki eka muxaka lowu sweswi.</string>
+  <string name="addons_add_title">Engetela %1$s</string>
+  <string name="addons_add_install">Nghenisa</string>
+  <string name="addons_download_browser">Dawuniloda eka burawuza</string>
+  <string name="addons_download_return_hint">Loko fayili yi hetile ku dawunilodiwa eka Downloads, vuya laha u tshikelela Nghenisa.</string>
+  <string name="addons_no_browser">A ku na epu ya burawuza leyi kumiweke ku pfula linki yo dawuniloda.</string>
+  <string name="addons_remove_title">Susa %1$s?</string>
+  <string name="addons_remove_body">Leswi swi pfulela %1$s kutani swi yi tima. Marito na tinhlamuselo leti <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> yi nga swi dyondza swi tshama kukondza tifayili teto ti hlayiwa nakambe. U nga yi engetela nakambe nkarhi wun\'wana na wun\'wana.</string>
+  <string name="addons_remove_confirm">Susa</string>
+  <string name="settings_section_excluded">Tifolodara leti tluriweke</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a yi nga hlayi nchumu endzeni ka tifolodara leti.</string>
+  <string name="settings_excluded_empty">A ku na. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi hlaya folodara yin\'wana na yin\'wana leyi yi yi vonaka.</string>
+  <string name="settings_excluded_remove">Tshika ku tlula %1$s</string>
+  <string name="settings_excluded_bad">Folodara yoleyo a yi hlawuleki ku suka laha. Hlawula yin\'we eka vuhlayiselo lebyikulu bya foni.</string>
+  <string name="onb_scope_eyebrow">Ku hlawula ka wena</string>
+  <string name="scope_title">Xana <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi fanele ku lava yini?</string>
+  <string name="scope_intro">Tima xin\'wana na xin\'wana lexi u nga laviki xi kumiwa. Tifayili ta xona ti suka eka ku lava hi ku hatlisa, kutani ti vuya loko u xi lumeka nakambe.</string>
+  <string name="scope_counts_unknown">Nhlayo ya tifayili yi humelela loko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi kota ku vona tifayili ta wena.</string>
+  <string name="scope_private">Tifolodara leti tumbetiweke, tifolodara leti nga na .nomedia na tifolodara ta xihundla ta tiepu tin\'wana a ti tshuki ti hlayiwa.</string>
+  <string name="scope_added_title">Tifolodara leti u ti engeteleke</string>
+  <string name="scope_add">Engetela folodara</string>
+  <string name="scope_added_remove">Yimisa ku lava eka %1$s</string>
+  <string name="scope_exclude">Hambanisa folodara</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">Fayili ya %1$d a yi ri yikulu ngopfu eka memori ya foni leyi, kutani yi siyiwile. Hinkwaswo leswin\'wana swa laveka.</item>
+    <item quantity="other">Tifayili ta %1$d a ti ri tikulu ngopfu eka memori ya foni leyi, kutani ti siyiwile. Hinkwaswo leswin\'wana swa laveka.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">Fayili ya %1$d a yi kotanga ku hlayiwa (yi onhakile, kumbe i muxaka lowu foni leyi yi nga wu pfuliki). Wa ha kota ku yi kuma hi vito.</item>
+    <item quantity="other">Tifayili ta %1$d a ti kotanga ku hlayiwa (ti onhakile, kumbe i muxaka lowu foni leyi yi nga wu pfuliki). Wa ha kota ku ti kuma hi vito.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">fayili %1$s</item>
+    <item quantity="other">tifayili %1$s</item>
+  </plurals>
+  <string name="scope_group_camera">Khamera</string>
+  <string name="scope_group_screenshots">Swifaniso swa xikirini</string>
+  <string name="scope_group_whatsapp_images">Swifaniso swa WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Tivhidiyo ta WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Matsalwa ya WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Marungula ya rito ya WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Xiyimo xa WhatsApp</string>
+  <string name="scope_group_downloads">Leswi dawunilodiweke</string>
+  <string name="scope_group_documents">Matsalwa</string>
+  <string name="scope_group_music">Vuyimbeleri na minkandziyiso</string>
+  <string name="scope_group_other">Tifolodara tin\'wana</string>
+  <string name="settings_section_storage">Vuhlayiselo lebyi tirhisiweke</string>
+  <string name="settings_storage_index">Ndzandzelelano wo lava</string>
+  <string name="settings_storage_model">Modelo ya AI</string>
+  <string name="settings_delete">Sura hinkwaswo leswi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi swi tivaka</string>
+  <string name="settings_delete_hint">Yi sura leswi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi swi hlayeke eka tifayili ta wena, na tifayili ta yona ta xinkarhana. Tifayili ta wena a ti khumbiwi.</string>
+  <string name="settings_delete_title">Sura hinkwaswo leswi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi swi tivaka?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi sura ndzandzelelano wa yona wa tifayili ta wena sweswi: mavito ya tona, marito eka matsalwa ya wena, tsalwa leri yi ri hlayeke eka swifaniso na swifaniso swa xikirini, ku vulavula loku yi ku tsaleke ku suka eka tivhidiyo na marungula ya rito, na leswi AI ya yona yi swi tsaleke hi fayili yin\'wana na yin\'wana. Tifayili ta yona ta xinkarhana na swiviko swa swiphiqo na swona swa suka.\n\nTifayili ta wena a ti khumbiwi. Swiletelo swa wena swa tshama, ku katsa tifolodara leti u ti tluleke.\n\n<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kutani yi yima ku hlaya. Ku lava ku tshama ku nga ri na nchumu kukondza u tshikelela Yisa emahlweni.</string>
+  <string name="settings_delete_done">Ku suriwile %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> yi yimisiwile kukondza u tshikelela Yisa emahlweni.</string>
+  <string name="settings_storage_model_hint">Yi laveka ku lava hi nhlamuselo.</string>
+  <string name="settings_storage_index_hint">Vuhlayiselo bya datha na logi ya byona.</string>
+  <string name="settings_storage_estimate">Loko fayili yin\'wana na yin\'wana yi hlayiwile</string>
+  <string name="settings_storage_estimate_value">Kwalomu ka %1$s</string>
+  <string name="settings_storage_memory">Memori loko u lava</string>
+  <string name="settings_storage_memory_hint">Yi khomiwa ntsena loko <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> yi pfuriwile. Kwalomu ka %1$s loko fayili yin\'wana na yin\'wana yi hlayiwile.</string>
+  <string name="settings_storage_remove">Susa</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a yi tshuki yi tirhisa datha ya foni: a yi na ku nghena ka inthanete.</string>
+  <string name="settings_delete_confirm">Sura</string>
+  <string name="settings_cancel">Khansela</string>
+  <string name="settings_section_appearance">Xivumbeko</string>
+  <string name="settings_theme_system">Sisteme</string>
+  <string name="settings_theme_light">Ku vonakala</string>
+  <string name="settings_theme_dark">Munyama</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi yimile hi xitshuketa. Rhumela xiviko ku pfuna ku yi lunghisa?</string>
+  <string name="report_card_body">Xiviko a xi na mavito ya tifayili, ku lava kumbe marito ku suka eka tifayili ta wena. U xi hlaya ku sungula, naswona a ku na nchumu lexi rhumeliwaka kukondza u tshikelela Rhumela eka epu ya wena ya imeyili.</string>
+  <string name="report_send">Rhumela</string>
+  <string name="report_not_now">Hayi sweswi</string>
+  <string name="report_view">Vona xiviko</string>
+  <string name="report_close">Pfala</string>
+  <string name="report_send_email">Rhumela hi imeyili</string>
+  <string name="report_send_whatsapp">Rhumela eka WhatsApp</string>
+  <string name="report_send_whatsapp_file">Rhumela xiviko hinkwaxo eka WhatsApp</string>
+  <string name="report_no_email">A ku na epu ya imeyili leyi kumiweke eka foni leyi. Tirhisa Vona xiviko ku xi hlaya, kumbe nghenisa epu ya imeyili.</string>
+  <string name="report_no_whatsapp">WhatsApp a yi kotanga ku pfuleka.</string>
+  <string name="report_building">Yi lunghisa xiviko…</string>
+  <string name="report_dialog_title">Xiviko xa xiphiqo</string>
+  <string name="report_dialog_hint">Leswi hi swona hinkwaswo leswi nga rhumeliwaka. Tifayili, tifolodara na ku lava ka wena a swi kona eka xona.</string>
+  <string name="settings_section_report">Vika xiphiqo</string>
+  <string name="settings_report_hint">Yi pfula epu ya wena ya imeyili hi xiviko lexi lunghekeleke ku rhumeliwa. Xi na muxaka wa foni na wa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, na swihoxo leswi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi swi voneke, handle ka mavito ya tifayili, ku lava kumbe marito ku suka eka tifayili ta wena. U xi hlaya ku sungula, naswona a ku na nchumu lexi rhumeliwaka kukondza u tshikelela Rhumela kwalaho.</string>
+  <string name="settings_report_note">Ku humelele yini? (ku tihlawulela)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi hlayisa swiviko leswi nga hundziki 10 eka foni leyi, kwalomu ka 100 KB. “Sura hinkwaswo leswi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi swi tivaka” yi swi susa.</string>
+  <string name="settings_section_about">Hi ta yona</string>
+  <string name="settings_about_version">Muxaka %1$s</string>
+  <string name="settings_about_model">Ku lava ku tirha eka EmbeddingGemma 2 ya Google (Apache 2.0), hi ku helela eka foni leyi.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a yi na mpfumelelo wa inthanete. Tifayili ta wena na leswi yi swi dyondzaka eka tona a swi tshuki swi suka eka foni.</string>
+  <string name="settings_about_maker">Yi endliwile hi Crane AI Labs.</string>
+  <string name="settings_check_updates">Kambela swintshwa</string>
+  <string name="settings_check_updates_hint">Yi pfula tluka ro dawuniloda eka burawuza ya wena.</string>
+  <string name="settings_licences">Tilayisense na ku nkhensa</string>
+  <string name="licences_title">Tilayisense na ku nkhensa</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi akiwile eka ntirho lowu nga laha hansi. Switiviso leswi swi laveka hi tilayisense, naswona i ndlela ya hina yo nkhensa.</string>
+  <string name="licences_section_required">Switiviso</string>
+  <string name="licences_section_components">Hinkwaswo leswin\'wana eka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Matsalwa lama heleleke ya tilayisense</string>
+  <string name="licences_show">Kombisa tsalwa hinkwaro</string>
+  <string name="licences_hide">Tumbeta tsalwa hinkwaro</string>
+  <string name="settings_close">Pfala</string>
+  <string name="section_apps">Tiepu</string>
+  <string name="app_badge_label">Epu</string>
+  <string name="app_open_failed">A swi kotekanga ku pfula %1$s.</string>
+  <string name="bg_title">Foni leyi yi yimisa tiepu</string>
+  <string name="bg_body">Tifoni tin\'wana, ku katsa na leyi, ti yimisa tiepu loko xikirini xi timiwile, kutani <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi dyondza loko yi pfuriwile. Ku dyondza swifaniso swo tala, tirhisa Yisa emahlweni u dyondza eka chaja vusiku.</string>
+  <string name="bg_open">Pfula swiletelo swa foni</string>
+  <string name="bg_settings_section">Eka foni leyi</string>
+  <string name="bg_settings_hint">Tifoni tin\'wana, ku katsa na leyi, ti yimisa tiepu loko xikirini xi timiwile, kutani <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi dyondza loko yi pfuriwile. Eka swifaniso swo tala, tirhisa Yisa emahlweni u dyondza eka chaja. Xiletelo xa foni lexi nga laha hansi xi pfumelela epu ku sungula nakambe ntsena endzhaku ko pfuxa foni.</string>
+  <string name="bgs_title">Samsung yi nga yimisa epu leyi vusiku</string>
+  <string name="bgs_body">Tifoni ta Samsung ti nga etlerisa kumbe ti pfala tiepu vusiku, leswi endlaka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi yima ku dyondza tifayili ta wena. Eka Betiri, hlawula Yi nga pimiwangi (Unrestricted) eka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Pfula swiletelo swa betiri</string>
+  <string name="bgx_title">Pfumelela <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi ya emahlweni yi hlaya loko u nga yi tirhisi</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi hlaya tifayili ta wena endzhaku naswona yi yima nkarhi wun\'wana na wun\'wana loko u tirhisa epu yin\'wana. Leswi swi pfumelela Android ntsena ku tshika ku yi etlerisa.</string>
+  <string name="bgx_allow">Pfumelela ku hlaya endzhaku</string>
+  <string name="bgx_not_now">Hayi sweswi</string>
+  <string name="bgx_granted">Swi pfumeleriwile. Android a yi nga yi etlerisi.</string>
+  <string name="bgx_denied">A swi pfumeleriwanga. U nga cinca leswi endzhaku eka Swiletelo.</string>
+  <string name="bgx_page_hint">Eka tluka leri pfulekeke, hlawula “Unrestricted” (eka tifoni tin\'wana “Not optimised”), kutani u vuya.</string>
+  <string name="bento_offline_badge">HANDLE KA INTHANETE</string>
+  <string name="bento_filter_by_kind">SEFA HI MUXAKA</string>
+  <string name="bento_files_offline">TIFAYILI TA %1$s HANDLE KA INTHANETE</string>
+  <string name="bento_total_files_compact">tifayili %1$s</string>
+  <string name="bento_open_filters">Pfula tisefo na ku lulamisa</string>
+  <string name="bento_close_filters">Pfala tisefo</string>
+  <string name="bento_expand_search">Kudza bara yo lava</string>
+  <string name="bento_search_placeholder_pill">Lava</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Bara yo lava yi hungutiwile, %1$s, %2$s. Tshikelela ku yi kudza.</string>
+  <string name="bento_more_sorts">Tindlela tin\'wana to lulamisa</string>
+  <string name="bento_sheet_dismiss_desc">Pfala phepha ra tisefo</string>
+  <string name="topics_title">Tinhlokomhaka</string>
+  <string name="topics_subtitle">Tinhlengeleto to tiendlekela eka tifolodara ta wena — a ku na tifayili leti susiwaka</string>
+  <string name="topics_header_summary">tinhlokomhaka %1$s · tifayili %2$s</string>
+  <string name="topics_card_meta">tifayili %1$s · tifolodara %2$s</string>
+  <string name="topics_loading">Yi lava tinhlokomhaka eka tifayili ta wena…</string>
+  <string name="topics_refresh">Pfuxeta tinhlokomhaka</string>
+  <string name="topics_empty_title">A ku na tinhlokomhaka sweswi</string>
+  <string name="topics_empty_body">Loko layiburari ya wena yi heta ku hlaya tifayili, matsalwa na swifaniso leswi fambelanaka swi humelela laha hi swoxe.</string>
+  <string name="clean_retry">Ringeta nakambe</string>
+  <string name="organize_title">Lulamisa</string>
+  <string name="organize_subtitle">Languta tifolodara to tlhariha u nga si susa nchumu</string>
+  <string name="organize_storage_label">Vuhlayiselo</string>
+  <string name="organize_strategy_smart">Tifolodara to tlhariha</string>
+  <string name="organize_strategy_type">Hi muxaka wa fayili</string>
+  <string name="organize_strategy_date">Hi siku</string>
+  <string name="organize_access_needed">Pfumelela mpfumelelo wa tifayili hinkwato leswaku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi kota ku susa tifayili eka tifolodara kahle.</string>
+  <string name="organize_allow_access">Pfumelela ku nghena</string>
+  <string name="organize_scanning">Yi lunghisa swiringanyeto swa tifolodara…</string>
+  <string name="organize_no_folders">A ku na tifolodara leti lunghekeleke ku lulamisiwa sweswi.</string>
+  <string name="organize_nothing_to_move">Folodara leyi yi languteka yi lulamile sweswi.</string>
+  <string name="organize_plan_summary">tifayili %1$s eka tifolodara %2$s</string>
+  <string name="organize_badge_existing">Folodara leyi nga kona</string>
+  <string name="organize_badge_new">Folodara leyintshwa</string>
+  <string name="organize_folder_count">tifayili %1$s</string>
+  <string name="organize_apply_cta">Lulamisa tifayili %1$s</string>
+  <string name="organize_applying">Ya lulamisa…</string>
+  <string name="organize_undo">Vuyisa endzhaku</string>
+  <string name="organize_applied_summary">Ku lulamisiwile tifayili ta %1$s.</string>
+  <string name="organize_undone_summary">Ku vuyisiwile tifayili ta %1$s laha a ti ri kona.</string>
+  <string name="datamap_title">Mepe wa wena wa Datha</string>
+  <string name="datamap_counts">tifayili %1$s · mintlawa ya tinyeleti %2$s</string>
+  <string name="datamap_controls_hint">Koka ku rhendzeleka · Hlanganisa tintiho ku tshineta · Tshikelela nyeleti</string>
+  <string name="datamap_reset_view">Vuyisa xivono</string>
+  <string name="datamap_close">Pfala mepe wa datha</string>
+  <string name="datamap_loading">Yi dirowa layiburari ya wena…</string>
+  <string name="datamap_empty_title">Xibakabaka xa wena xa ha miyerile</string>
+  <string name="datamap_empty_body">Loko ku hlayiwile tifayili tin\'wana, mintlawa ya layiburari ya wena yi ta humelela laha.</string>
+  <string name="datamap_open_file">Pfula</string>
+  <string name="datamap_all_stars">Hinkwaswo</string>
+  <string name="datamap_zoom_in">Tshineta</string>
+  <string name="datamap_zoom_out">Vekela ekule</string>
+  <string name="bento_tools_heading">TINHLENGELETO &amp; KU LULAMISA</string>
+  <string name="top_clean_action">Basisa</string>
+  <string name="clean_hub_title">Basisa</string>
+  <string name="clean_hub_tab_clean">Basisa</string>
+  <string name="clean_hub_tab_organize">Lulamisa</string>
+  <string name="clean_hub_refresh">Kambisisa nakambe</string>
+  <string name="clean_scanning">Yi lava ndhawu leyi u nga yi pfulelaka…</string>
+  <string name="clean_hero_reclaim_title">Pfulela ku fikela eka %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">tikopi to engetela %1$s &amp; swifaniso swa xikirini swa khale swi lunghekele ku kamberiwa</string>
+  <string name="clean_hero_large_only_title">%1$s eka tifayili letikulu</string>
+  <string name="clean_hero_large_only_subtitle">A ku kumiwanga tikopi leti fanaka — kambela tifayili letikulu %1$s loko u lava ndhawu</string>
+  <string name="clean_hero_tidy_title">Vuhlayiselo bya wena byi languteka byi basile</string>
+  <string name="clean_hero_tidy_subtitle">A ku kumiwanga tikopi leti fanaka, swifaniso leswi tekiweke swi landzelelana, kumbe swifaniso swa xikirini swa khale.</string>
+  <string name="clean_hero_cta_duplicates">Kambela leti fanaka</string>
+  <string name="clean_hero_cta_similar">Kambela swifaniso leswi lavaka ku fana</string>
+  <string name="clean_hero_cta_screenshots">Kambela swifaniso swa xikirini swa khale</string>
+  <string name="clean_hero_cta_large">Kambela tifayili letikulu</string>
+  <string name="clean_hero_cta_organize">Lulamisa tifolodara</string>
+  <string name="clean_bucket_exact_title">Tikopi leti fanaka mpimo</string>
+  <string name="clean_bucket_exact_sub">Tikopi leti fanaka leti tekaka ndhawu yo engetela</string>
+  <string name="clean_bucket_similar_title">Swifaniso leswi lavaka ku fana</string>
+  <string name="clean_bucket_similar_sub">Swifaniso leswi tekiweke swi landzelelana na leswi lavaka ku fana</string>
+  <string name="clean_bucket_similar_go_note">Ku pimanisa swifaniso hi mahlo swi kumeka eka muxaka lowu heleleke</string>
+  <string name="clean_bucket_large_title">Tifayili letikulu</string>
+  <string name="clean_bucket_large_sub">Tifayili ta 25 MB kumbe ku tlula</string>
+  <string name="clean_bucket_screenshots_title">Swifaniso swa xikirini swa khale</string>
+  <string name="clean_bucket_screenshots_sub">Swifaniso swa xikirini leswi hundzeke masiku ya 30</string>
+  <string name="clean_bucket_groups_meta">mintlawa %1$s · %2$s</string>
+  <string name="clean_bucket_files_meta">tifayili %1$s · %2$s</string>
+  <string name="clean_bucket_empty">A ku kumiwanga nchumu</string>
+  <string name="clean_bucket_detail_empty">A ku na nchumu lowu saleke ku basisiwa laha.</string>
+  <string name="clean_match_exact">Swi fana mpimo</string>
+  <string name="clean_match_similar">Swi fana hi %1$s%%</string>
+  <string name="clean_reclaim_amount">Pfulela %1$s</string>
+  <string name="clean_keep_project">HLAYISA · Fayili ya phurojeke</string>
+  <string name="clean_keep_quality">HLAYISA · Khwalithi leyinene swinene</string>
+  <string name="clean_keep_original">HLAYISA · Yo sungula</string>
+  <string name="clean_keep_folder">HLAYISA · Folodara leyi lulamisiweke</string>
+  <string name="clean_keep_name">HLAYISA · Vito ro sungula</string>
+  <string name="clean_keep_larger">HLAYISA · Fayili leyikulu</string>
+  <string name="clean_select_extras">Hlawula to engetela</string>
+  <string name="clean_clear_selection">Sura</string>
+  <string name="clean_trash_cta">Yisa %1$s eka Thyaka (%2$s)</string>
+  <string name="clean_trashing">Yi yisa eka Thyaka…</string>
+  <string name="clean_trash_confirm_title">Yisa tifayili %1$s eka Thyaka?</string>
+  <string name="clean_trash_confirm_body">Leswi swi pfulela %1$s. Tifayili leti yisiweke eka Thyaka ti nga vuyisiwa ku suka eka Thyaka ra foni ya wena ku ringana masiku ya 30.</string>
+  <string name="clean_trash_confirm_direct_body">Leswi swi susa hi laha ku nga heriki %1$s ya tifayili leti nga kotiki ku tirhisa Thyaka ra sisteme. Kambela nhlawulo wa wena u nga si ya emahlweni.</string>
+  <string name="clean_trash_confirm_action">Yisa eka Thyaka</string>
+  <string name="clean_trash_cancel">Khansela</string>
+  <string name="clean_trash_done">Ku yisiwile tifayili %1$s eka Thyaka (%2$s yi pfuriwile).</string>
+  <string name="clean_trash_partial_error">A swi kotekanga ku susa tifayili %1$s. Kambela mpfumelelo wa vuhlayiselo u ringeta nakambe.</string>
+  <string name="organize_folder_label">Folodara</string>
+  <string name="organize_choose_folder">Hlawula folodara</string>
+  <string name="organize_strategy_short_smart">Tlhariha</string>
+  <string name="organize_strategy_short_type">Muxaka</string>
+  <string name="organize_strategy_short_date">Siku</string>
+  <string name="clean_preview_action">Languta fayili ku sungula</string>
+  <string name="clean_preview_open_external">Pfula eka epu</string>
+  <string name="clean_preview_share">Avelana</string>
+  <string name="clean_preview_close">Pfala</string>
+  <string name="clean_preview_private_title">Xifaniso xa xihundla xi tumbetiwile</string>
+  <string name="clean_preview_private_reveal">Tshikelela ku xi kombisa</string>
+  <string name="clean_preview_unavailable">Ku languta xifaniso a swi kona eka muxaka lowu wa fayili.</string>
+  <string name="clean_bucket_one_group">ntlawa 1 · %1$s</string>
+  <string name="clean_bucket_one_file">fayili 1 · %1$s</string>
+  <string name="clean_badge_keep_short">HLAYISA</string>
+  <string name="clean_reason_project_short">Fayili ya phurojeke</string>
+  <string name="clean_reason_quality_short">Khwalithi leyinene swinene</string>
+  <string name="clean_reason_original_short">Yo sungula</string>
+  <string name="clean_reason_folder_short">Folodara leyi lulamisiweke</string>
+  <string name="clean_reason_name_short">Vito ro sungula</string>
+  <string name="clean_reason_larger_short">Fayili leyikulu</string>
+  <string name="clean_compare_action">Pimanisa</string>
+  <string name="clean_compare_title">Pimanisa swifaniso</string>
+  <string name="clean_compare_top_label">HENHLA</string>
+  <string name="clean_compare_bottom_label">HANSI</string>
+  <string name="clean_compare_copy_of">Kopi %1$s eka %2$s</string>
+  <string name="clean_compare_pinch_hint">Hlanganisa tintiho ku tshineta swin\'we</string>
+  <string name="clean_compare_keep_top">Hlayisa xa le Henhla</string>
+  <string name="clean_compare_keep_bottom">Hlayisa xa le Hansi</string>
+  <string name="clean_compare_keep_both">Hlayisa Hinkwaswo</string>
+  <string name="clean_compare_zoom_reset">Vuyisa ku tshineta</string>
+  <string name="clean_tile_select_trash">Hlawula ku ya eka Thyaka</string>
+  <string name="clean_tile_selected_trash">Xi hlawuriwile ku ya eka Thyaka</string>
+  <string name="clean_section_visual_media">Swifaniso &amp; tivhidiyo</string>
+  <string name="clean_section_other_files">Matsalwa &amp; tifayili tin\'wana</string>
+  <string name="clean_deselect_all">Tshika hinkwaswo</string>
+  <string name="clean_select_duplicates">Hlawula leti fanaka</string>
+  <string name="clean_select_all">Hlawula hinkwaswo</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi phumisa swikombiso leswi nga vaka swa xihundla. Tshikelela ku kombisa. U nga tima leswi eka Swiletelo.</string>
+  <string name="models_eyebrow">Ku dawuniloda kan\'we</string>
+  <string name="models_title">Kuma timodelo to lava</string>
+  <string name="models_body">Tirhisa Wi-Fi loko u kota: fayili yin\'we ya %1$d MB, yi dawunilodiwa kan\'we ntsena. Mavito na marito swi tirha hi ku hatlisa. Ku lava hi nhlamuselo swi antswa loko <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> yi ya yi dyondza, ngopfu-ngopfu endzhaku ka vusiku eka chaja.</string>
+  <string name="models_get">Kuma timodelo (%1$d MB)</string>
+  <string name="models_search_installed">Modelo yo lava yi nghenisiwile.</string>
+  <string name="models_missing_packs">Modelo yo lava yi nghenisiwile. Tipaki leti kayivelaka: %1$s.</string>
+  <string name="models_missing_full_bundle">Ku dawuniloda loku hambaneke ka tipaki leti a ku kona laha. Kuma paki leyi heleleke ku ti engetela.</string>
+  <string name="models_get_full_bundle">Kuma paki leyi heleleke (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Fayili leyi dawunilodiweke a yi kotanga ku tirhisiwa. Modelo ya wena yo lava leyi nghenisiweke ya ha ri kona.</string>
+  <string name="models_choose">Hlawula fayili</string>
+  <string name="models_hint_choose">U na fayili yoleyo se? Yi hlawule eka foni ya wena.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi engetela fayili hi yoxe loko yi heta ku dawunilodiwa, loko u pfumelerile ku nghena eka tifayili ta wena. Kumbe tirhisa Hlawula fayili.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi engetela fayili hi yoxe loko ku dawuniloda ku hela. U nga sungula sweswi.</string>
+  <string name="models_no_browser">A ku na burawuza leyi kumiweke eka foni leyi. Kopela fayili eka yona hi ndlela yin\'wana, kutani u yi hlawula laha.</string>
+  <string name="models_downloading">Yi dawuniloda… %1$s ku fikela sweswi</string>
+  <string name="models_installing_pct">Yi kambela no engetela timodelo… %1$d%%</string>
+  <string name="models_installing">Yi kambela no engetela timodelo…</string>
+  <string name="models_cancel">Khansela</string>
+  <string name="models_done">Timodelo ti nghenisiwile. Ku lava ku lunghekile.</string>
+  <string name="models_done_already">Timodelo ti nghenisiwile khale.</string>
+  <string name="models_ok">Swi lulamile</string>
+  <string name="models_free_question">Susa fayili leyi dawunilodiweke ku pfulela %1$s?</string>
+  <string name="models_free_yes">Ina, yi suse</string>
+  <string name="models_free_no">E-e, yi hlayise</string>
+  <string name="models_try_again">Ringeta nakambe</string>
+  <string name="models_refused_wrong_class">Fayili leyi i ya muxaka wun\'wana wa foni. Tirhisa Kuma timodelo ku dawuniloda leyi ya foni leyi.</string>
+  <string name="models_refused_damaged">Fayili leyi dawunilodiweke yi onhakile, kutani <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a yi yi tirhisanga. Yi dawunilode nakambe, kutani u ringeta nakambe.</string>
+  <string name="models_refused_incomplete">Ku dawuniloda a ku helanga. Tshikelela batani yo dawuniloda nakambe leswaku burawuza ya wena yi ya emahlweni na swona.</string>
+  <string name="models_refused_incomplete_progress">%1$d eka %2$d MB ti fikile.</string>
+  <string name="models_refused_unreadable">Fayili a yi kotanga ku pfuleka. Kambela leswaku ya ha ri eka foni ya wena, kutani u ringeta nakambe.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a yi kotanga ku tiyisisa leswaku fayili leyi i ya ntiyiso, kutani a yi yi tirhisanga. Tirhisa Kuma timodelo ku yi dawuniloda nakambe.</string>
+  <string name="models_refused_older">Fayili leyi i ya khale ku tlula timodelo leti nga kona eka foni leyi, kutani <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi hlayisile letintshwa.</string>
+  <string name="models_refused_no_space">A ku na ndhawu leyi ringaneke eka foni leyi. Pfulela kwalomu ka %1$d MB, kutani u ringeta nakambe.</string>
+  <string name="models_refused_cancelled">Swi yimile. A ku cincanga nchumu.</string>
+  <string name="models_choice_title">Hlawula leswaku u dawuniloda swo tala ku fikela kwihi</string>
+  <string name="models_choice_standard">Leyo toloveleka: %1$d MB (yi bumabumeriwa)</string>
+  <string name="models_choice_standard_hint">Ku lava loku antswaka swinene hi ririmi rin\'wana na rin\'wana, na ku vulavula eka tivhidiyo na marungula ya rito.</string>
+  <string name="models_choice_save">Hlayisa datha: %1$d MB</string>
+  <string name="models_choice_save_hint">Ku lava ka Xinghezi ku kahle ku fana na leyi; ku lava swifaniso ka Luganda na Swahili ku tsanile; a ku na ku vulavula eka tivhidiyo kumbe marungula ya rito. U nga engetela leswi saleke endzhaku.</string>
+  <string name="models_choice_switch_standard">Tirhisa Leyo toloveleka (%1$d MB)</string>
+  <string name="models_choice_switch_save">Tirhisa Hlayisa datha (%1$d MB)</string>
+  <string name="models_pack_title">Paki ya wena ya timodelo</string>
+  <string name="models_pack_save_body">U na paki ya Hlayisa datha. Ku lava ka Xinghezi ku kahle ku fana na leyi; ku lava swifaniso ka Luganda na Swahili ku tsanile, naswona tivhidiyo na marungula ya rito a swi hlayiwi ku vulavula.</string>
+  <string name="models_pack_standard_body">U na paki Leyo toloveleka: ku lava loku antswaka swinene hi ririmi rin\'wana na rin\'wana, na ku vulavula eka tivhidiyo na marungula ya rito.</string>
+  <string name="models_pack_upgrade_note">Ku engetela paki Leyo toloveleka swi endla leswaku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi hlaya tifayili ta wena nakambe hi modelo leyi antswaka. Nxaxamelo wa wena wa tifayili wa tshama: ku lava hi vito ra fayili na ku kuma swifaniso hi ku languta hi ku hatlisa swa ya emahlweni swi tirha hi nkarhi lowu. Marito eka matsalwa na swifaniso swa xikirini, na ku lava hi nhlamuselo, swi vuya loko fayili yin\'wana na yin\'wana yi hlayiwa nakambe, ngopfu-ngopfu loko foni yi chaja.</string>
+  <string name="models_pack_get_standard">Kuma paki Leyo toloveleka (%1$d MB)</string>
+  <string name="models_pack_upgraded">Paki Leyo toloveleka yi nghenisiwile. Pfala <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> u yi pfula nakambe ku sungula ku yi tirhisa. Kutani yi hlaya tifayili ta wena nakambe hi modelo leyi antswaka. Mavito ya tifayili na ku lava swifaniso hi ku hatlisa swa ya emahlweni swi tirha hi nkarhi lowu; marito eka matsalwa na swifaniso swa xikirini swi vuya loko tifayili ti hlayiwa.</string>
+  <string name="models_update_title">Ku na modelo leyi antswaka</string>
+  <string name="models_update_body_reread">Ku yi engetela swi endla leswaku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi hlaya tifayili ta wena nakambe. Leswo swi endleka loko foni yi chaja, naswona ku lava ku ya emahlweni ku tirha hi nkarhi lowu.</string>
+  <string name="models_update_body_light">Ku yi engetela a swi endli leswaku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi hlaya tifayili ta wena nakambe.</string>
+  <string name="models_update_get">Kuma xintshwa (%1$d MB)</string>
+  <string name="models_update_not_now">Hayi sweswi</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi helelwile hi memori ku endla xiendlo lexi. Ringeta folodara leyitsongo kumbe pfala tiepu tin\'wana u ringeta nakambe.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a yi na mpfumelelo wo nghena eka yin\'wana ya tifayili kumbe tifolodara teto.</string>
+  <string name="err_file_missing">Yin\'wana ya tifayili teto yi susiwile kumbe yi humesiwile <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi nga si heta.</string>
+  <string name="err_disk_full">Vuhlayiselo lebyi byi tele. Pfulela ndhawu u ringeta nakambe.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi khomekile yi pfuxeta layiburari ya wena. Rindza xinkarhana u ringeta nakambe.</string>
+  <string name="err_generic_action_failed">Ku ve na xiphiqo. Rindza xinkarhana u ringeta nakambe.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Ku lava ku vulavula</string>
+  <string name="pack_speech_benefit">Yi kuma leswi vuriweke eka tivhidiyo na marungula ya rito: fayili leyi faneleke yi ta ku sungula %1$d%% ya nkarhi ematshan\'wini ya %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Yi engetela kwalomu ka sekende %1$d eka minete yin\'wana na yin\'wana ya vhidiyo loko yi hlaya. Ku vulavula ka Xinghezi ntsena sweswi.</item>
+    <item quantity="other">Yi engetela kwalomu ka tisekende ta %1$d eka minete yin\'wana na yin\'wana ya vhidiyo loko yi hlaya. Ku vulavula ka Xinghezi ntsena sweswi.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Ku languta swifaniso hi ku hatlisa</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Yi endla leswaku swifaniso swa wena hinkwaswo swi laveka hi nhlamuselo hi timinete ematshan\'wini ya tiawara: kwalomu ka xifaniso %1$s hi awara ematshan\'wini ya %2$d eka foni ya nxavo wa le hansi (ku lava ka Xinghezi). Vuxokoxoko lebyi heleleke byi ya emahlweni byi tatiwa endzhaku ka yona.</item>
+    <item quantity="other">Yi endla leswaku swifaniso swa wena hinkwaswo swi laveka hi nhlamuselo hi timinete ematshan\'wini ya tiawara: kwalomu ka swifaniso %1$s hi awara ematshan\'wini ya %2$d eka foni ya nxavo wa le hansi (ku lava ka Xinghezi). Vuxokoxoko lebyi heleleke byi ya emahlweni byi tatiwa endzhaku ka yona.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Ku lava ka Xinghezi ntsena: ku lava hi tindzimi tin\'wana ku rindza ku hlaya loku heleleke. Ku hlaya loku heleleke ku nonoka hi kwalomu ka %1$d%% loko yi tirha, naswona yi tirhisa memori yo engetela yitsongo loko yi hlaya.</string>
+  <string name="pack_privacy_name">Phumisa swikombiso leswi langutekaka swi ri swa xihundla</string>
+  <string name="pack_privacy_benefit">Yi phumisa xikombiso lexitsongo xa xifaniso lexi langutekaka xi ri xa xihundla (ku nga ambalanga, swiambalo swa le ndzeni), leswaku munhu loyi a langutaka xikirini ehenhla ka katla ra wena a vona switsongo. Tshikelela xikombiso ku xi kombisa. Yi phumisa ntsena: a ku na nchumu lexi tumbetiwaka kumbe ku susiwa eka mbuyelo.</string>
+  <string name="pack_privacy_cost">Yi nga hoxa hi tindlela hinkwato timbirhi, naswona swifaniso swa rihanyo (ku pfimba, manana loyi a mamisaka) swi nga phumisiwa. Yi hlaya swifaniso endzhaku loko yi chaja, naswona yi nonokisa ku hlaya loku heleleke hi kwalomu ka %1$d%% loko yi tirha.</string>
+  <string name="pack_privacy_recommended">Yi bumabumeriwa loko u tirhisa phanele yo lava hi ku hatlisa</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> a yi ngheni eka inthanete, kutani a yi koti ku dawuniloda leswi hi yoxe. Kuma fayili %1$s (%2$s) ku suka eka Crane AI Labs kutani u yi kopela eka folodara ya Downloads ya foni leyi. Kutani tshikelela Nghenisa: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> yi kambela fayili yi yi engetela. U nga sura .zip endzhaku ka sweswo.</string>
+  <string name="pack_how_to_add_play">Play yi ta tisa %1$s (%2$s) loko u tshikelela Nghenisa. A ku na xin\'wana xo endla.</string>
+  <string name="notif_channel_name">Yi dyondza foni ya wena</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi dyondza foni ya wena</string>
+  <string name="notif_getting_ready">Ya tilunghisa…</string>
+  <string name="notif_reading_photo">Yi hlaya xifaniso</string>
+  <string name="notif_reading_screenshot">Yi hlaya xifaniso xa xikirini</string>
+  <string name="notif_reading_video">Yi hlaya vhidiyo</string>
+  <string name="notif_reading_document">Yi hlaya tsalwa</string>
+  <string name="notif_reading_recording">Yi hlaya nkandziyiso</string>
+  <string name="notif_reading_file">Yi hlaya fayili</string>
+  <string name="notif_waiting_polite">Yi rindzile loko u ri karhi u tirhisa foni ya wena</string>
+  <string name="notif_waiting_other_app">Yi rindzile loko u ri karhi u tirhisa epu yin\'wana</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Yi pfula ndzandzelelano wa wena</string>
+  <string name="index_opening_detail">Mbuyelo wu ta humelela loko ndzandzelelano wu lunghekile.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a yi kotanga ku pfula ndzandzelelano wa yona; yi ringeta nakambe</string>
+  <string name="open_problem_busy">Ntirho wun\'wana wa wu tirhisa. Yi ta ringeta nakambe ku nga ri khale.</string>
+  <string name="open_problem_storage_full">Vuhlayiselo bya foni byi tele. Yi ta ringeta nakambe ku nga ri khale.</string>
+  <string name="open_problem_io">Foni a yi kotanga ku wu hlaya. Yi ta ringeta nakambe ku nga ri khale.</string>
+  <string name="open_problem_memory">Foni yi kayivela memori. Yi ta ringeta nakambe ku nga ri khale.</string>
+  <string name="open_problem_other">Yi ta ringeta nakambe ku nga ri khale.</string>
+  <string name="open_problem_detail">Mbuyelo wa wena wa khale wu hlayisekile naswona a ku suriwanga nchumu. Yi ringeta nakambe hi yoxe, kumbe tshikelela Ringeta nakambe.</string>
+  <string name="keep_action">Yisa emahlweni u dyondza sweswi</string>
+  <string name="keep_action_hint">Yi hlayisa xikirini xi lumekile, xi rhulisiwile ku vonakala, leswaku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi dyondza loko u nga tirhisi foni. Swi kahle swinene eka chaja. Foni yi tshama yi nga khiwangi loko yi tirha, kutani endla leswi ntsena laha u tshembaka kona.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi dyondza tifayili ta wena</string>
+  <string name="keep_counts">Tifayili %1$s eka %2$s ti twisisiwile</string>
+  <string name="keep_time_left">Nkarhi lowu saleke: %1$s</string>
+  <string name="keep_time_unknown">Yi hlayela leswaku leswi swi teka nkarhi wo tanihi kwihi</string>
+  <string name="keep_charging">Ya chaja</string>
+  <string name="keep_on_battery">A yi chaji. Yi hatlisa eka chaja.</string>
+  <string name="keep_unlocked">Xikirini xi tshama xi lumekile naswona foni yi tshama yi nga khiwangi loko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi dyondza. Yi tshike ntsena laha u tshembaka kona.</string>
+  <string name="keep_tap_to_stop">Tshikelela kun\'wana na kun\'wana ku yimisa</string>
+  <string name="keep_stop_done_title">Hinkwaswo swi herile</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi dyondzile tifayili ta wena hinkwato. Ku lava ku ti tiva sweswi.</string>
+  <string name="keep_stop_battery_title">Yi yimile: betiri yi le hansi</string>
+  <string name="keep_stop_battery">Betiri yi le hansi ka 20 eka dzana. Nghenisa chaja, kutani u sungula nakambe ku suka eka xikirini xa ku ya emahlweni.</string>
+  <string name="keep_stop_hot_title">Yi yimile: foni ya hisa</string>
+  <string name="keep_stop_hot">Foni yi hisile ngopfu, kutani <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi yimile ku yi pfumelela yi hola. U nga sungula nakambe endzhaku.</string>
+  <string name="keep_stop_unplugged_title">Yi yimile: chaja yi humesiwile</string>
+  <string name="keep_stop_unplugged">Nghenisa chaja nakambe, kutani u sungula nakambe ku suka eka xikirini xa ku ya emahlweni.</string>
+  <string name="keep_stop_charger_title">Yi rindzile chaja</string>
+  <string name="keep_stop_charger">Eka betiri, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi endla ntirho wo olova ntsena, naswona wolowo wu herile. Nghenisa chaja, kutani u sungula nakambe.</string>
+  <string name="keep_stop_paused_title">Yi yimile: ku dyondza ku yimisiwile</string>
+  <string name="keep_stop_paused">Pfula xikirini xa ku ya emahlweni eka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ku vona xivangelo no ya emahlweni.</string>
+  <string name="keep_screen_will_sleep">Xikirini xi ta tima hi xoxe tani hi ntolovelo.</string>
+  <string name="keep_close">Pfala</string>
+  <string name="section_photos_videos_count">Swifaniso na tivhidiyo (%1$d)</string>
+  <string name="scope_add_files">Engetela tifayili</string>
+  <string name="scope_added_files_one">Ku engeteriwile folodara 1 ku suka eka tifayili leti hlawuriweke</string>
+  <string name="scope_added_files_many">Ku engeteriwile tifolodara ta %1$d ku suka eka tifayili leti hlawuriweke</string>
+  <string name="scope_added_files_partial">Ku engeteriwile tifolodara ta %1$d; tifayili ta %2$d leti nga seketeriwiki kumbe ta le rifuweni ti tluriwile.</string>
+  <string name="scope_add_files_bad">A swi kotekanga ku hlaya folodara ya tifayili teto. Hlawula tifayili leti hlayisiweke eka xitirhisiwa lexi, ku nga ri swilo swa le rifuweni ntsena.</string>
+  <string name="action_more_for_file">Swiendlo swin\'wana swa %1$s</string>
+  <string name="action_open_containing_folder">Pfula folodara leyi nga na yona</string>
+  <string name="action_copy_file_path">Kopa ndlela ya fayili</string>
+  <string name="action_open_with">Pfula hi…</string>
+  <string name="snack_path_copied">Ndlela ya fayili yi kopiwile</string>
+  <string name="snack_no_folder_app">A ku na epu yo lawula tifayili leyi kumiweke ku pfula folodara leyi.</string>
+  <string name="report_copy">Kopa xiviko</string>
+  <string name="report_copied">Xiviko xi kopiwile</string>
+  <string name="player_play">Tlanga</string>
+  <string name="player_pause">Yimisa swa xinkarhana</string>
+  <string name="player_rewind_10">Endzhaku tisekende ta 10</string>
+  <string name="player_forward_10">Emahlweni tisekende ta 10</string>
+  <string name="player_jump_match">Tlulela eka %1$s</string>
+  <string name="player_open_external">Pfula eka epu</string>
+  <string name="player_error">Fayili leyi a yi kotanga ku tlangiwa laha.</string>
+  <string name="player_loading">Yi layicha ku tlanga…</string>
+  <string name="player_seek_position">Ndhawu yo tlanga</string>
+  <string name="action_preview">Languta ku sungula</string>
+  <string name="action_show_preview">Kombisa xikombiso</string>
+  <string name="preview_loading">Yi layicha xikombiso…</string>
+  <string name="preview_unavailable">Xikombiso a xi kona eka fayili leyi.</string>
+  <string name="preview_empty">Fayili leyi a yi na nchumu.</string>
+  <string name="preview_truncated">Yi kombisa mintila yo sungula ya %1$d</string>
+  <string name="preview_bytes_truncated">Yi kombisa xiphemu xo sungula xa fayili leyi</string>
+  <string name="preview_rows_cols">mintila %1$d · tikholomo %2$d</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi khiwile</string>
+  <string name="lock_body">Pfulela hi rintiho, xikandza, PIN kumbe phethene ya foni ya wena.</string>
+  <string name="lock_button">Pfulela</string>
+  <string name="quick_device_locked">Pfulela foni ya wena ku lava.</string>
+  <string name="lock_prompt_title">Pfulela <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Tirhisa xikhiya xa xikirini xa foni ya wena</string>
+  <string name="settings_section_privacy">Xihundla</string>
+  <string name="privacy_lock_title">Khiya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Kombela rintiho, xikandza, PIN kumbe phethene ya wena yi nga si kombisa nchumu.</string>
+  <string name="privacy_lock_needs_screen_lock">Veka xikhiya xa xikirini eka foni ya wena ku sungula (Swiletelo, Vuhlayiseki). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi tirhisa ku pfulela loku fanaka.</string>
+  <string name="privacy_lock_on_prompt">Lumeka xikhiya xa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Tima xikhiya xa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Khiya nakambe endzhaku ka</string>
+  <string name="privacy_lock_after_now">Nkarhi hinkwawo</string>
+  <string name="privacy_lock_after_minutes">min. %1$d</string>
+  <string name="privacy_lock_after_hint">Leswaku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi nga tshama nkarhi wo tanihi kwihi endzhaku yi nga si kombela nakambe. Yi khiya nakambe loko xikirini xi tima.</string>
+  <string name="privacy_recents_title">Tumbeta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> eka tiepu ta sweswinyana</string>
+  <string name="privacy_recents_hint">Khadi ra <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ri sala ri nga ri na nchumu eka nxaxamelo wa tiepu ta sweswinyana. Mbuyelo: swifaniso swa xikirini swa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na swona swa siveriwa.</string>
+  <string name="privacy_show_title">Kombisa mbuyelo wa xihundla</string>
+  <string name="privacy_show_hint">Swi timiwile: tifayili leti u ti funghaka ta xihundla, na tifayili eka tifolodara ta xihundla, ti tshama ehandle ka mbuyelo na phanele yo hatlisa kukondza u ti pfulela.</string>
+  <string name="privacy_show_prompt">Kombisa mbuyelo wa xihundla</string>
+  <string name="privacy_pin_note">Un\'wana na un\'wana loyi a tivaka PIN ya foni ya wena a nga kombisa mbuyelo wa xihundla. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a yi na PIN ya yona.</string>
+  <string name="privacy_no_screen_lock_note">Foni ya wena a yi na xikhiya xa xikirini, kutani un\'wana na un\'wana loyi a yi khomeke a nga pfula <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a vona hinkwaswo. Veka xikhiya xa xikirini ku yi sirhelela.</string>
+  <string name="privacy_folders_title">Tifolodara ta xihundla</string>
+  <string name="privacy_folders_hint">Hinkwaswo eka folodara ya xihundla swi tekiwa swi ri swa xihundla. Ku hambana na tifolodara leti tluriweke, ya ha hlayiwa, leswaku u kota ku yi lava endzhaku ko pfulela.</string>
+  <string name="privacy_folders_empty">A ku na tifolodara ta xihundla.</string>
+  <string name="privacy_folders_add">Engetela folodara ya xihundla</string>
+  <string name="privacy_folders_bad">Folodara yoleyo a yi fungeki yi ri ya xihundla. Hlawula folodara eka vuhlayiselo lebyikulu bya foni.</string>
+  <string name="privacy_folders_remove">Tshika ku teka %1$s yi ri ya xihundla</string>
+  <string name="privacy_folders_remove_prompt">Endla folodara yi nga vi ya xihundla</string>
+  <string name="onb_lock_title">Khiya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (ku tihlawulela)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yi nga kombela rintiho, xikandza, PIN kumbe phethene ya foni ya wena yi nga si kombisa nchumu, leswaku munhu loyi a khomeke foni ya wena a nga koti ku yi lava. U nga cinca leswi eka Swiletelo.</string>
+  <string name="onb_lock_action">Lumeka xikhiya</string>
+  <string name="onb_lock_on">Xikhiya xi lumekile</string>
+  <string name="onb_lock_no_screen_lock">Foni ya wena a yi si va na xikhiya xa xikirini. Veka xin\'we eka Swiletelo swa foni ku tirhisa leswi.</string>
+  <string name="privacy_hidden_chip">%1$d swi tumbetiwile</string>
+  <string name="privacy_hidden_action">Kombisa</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">Mbuyelo %1$d wa xihundla wu tumbetiwile. Tshikelela kambirhi ku pfulela no wu kombisa.</item>
+    <item quantity="other">Mbuyelo %1$d wa xihundla wu tumbetiwile. Tshikelela kambirhi ku pfulela no wu kombisa.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Mbuyelo wa xihundla wu kombisiwile</string>
+  <string name="privacy_shown_action">Tumbeta</string>
+  <string name="privacy_reveal_title">Kombisa mbuyelo wa xihundla</string>
+  <string name="privacy_reveal_subtitle">Tirhisa xikhiya xa xikirini xa foni ya wena</string>
+  <string name="action_mark_sensitive">Fungha xa xihundla</string>
+  <string name="action_unmark_sensitive">A hi xa xihundla</string>
+  <string name="snack_marked_sensitive">Xi funghiwile xa xihundla. Xi tumbetiwile eka mbuyelo sweswi.</string>
+  <string name="snack_unmarked_sensitive">A xa ha ri xa xihundla.</string>
+  <string name="sensitive_share_title">Avelana nchumu wa xihundla?</string>
+  <string name="sensitive_share_body">U funghile leswi swi ri swa xihundla. Loyi a swi amukelaka a nga swi hlayisa a tlhela a swi hundzisela eka van\'wana.</string>
+  <string name="sensitive_share_confirm">Avelana</string>
+  <string name="sensitive_copy_title">Kopa nchumu wa xihundla?</string>
+  <string name="sensitive_copy_body">U funghile leswi swi ri swa xihundla. Xin\'wana na xin\'wana lexi u swi namarhetaka eka xona xi amukela fayili hi yoxe.</string>
+  <string name="sensitive_copy_confirm">Kopa</string>
+  <string name="sensitive_cancel">Khansela</string>
+  <string name="settings_section_previews">Swikombiso</string>
+  <string name="settings_blur_title">Phumisa swikombiso leswi langutekaka swi ri swa xihundla</string>
+  <string name="settings_blur_hint">Hi koxe, kutani swi nga hoxa. Xifaniso lexitsongo ntsena hi xona xi phumisiwaka; fayili ya ha kumiwa. Tshikelela tihlo ku xi kombisa.</string>
+  <string name="settings_blur_panel_title">Phumisa eka ku lava hi ku hatlisa</string>
+  <string name="settings_blur_panel_hint">Hi koxe, kutani swi nga hoxa. Swi lumekile hi ntumbuluko laha, hikuva phanele yi pfula ehenhla ka tiepu tin\'wana. Ku kombisa xifaniso swi lava foni ya wena yi pfuriwile.</string>
+  <string name="settings_blur_needs_pack">Yi lava xiengetelo xa \"Phumisa swikombiso leswi langutekaka swi ri swa xihundla\", laha hansi. Kukondza xi engeteriwa, a ku na nchumu lexi phumisiwaka.</string>
+  <string name="action_show_picture">Kombisa xifaniso</string>
+  <string name="preview_hidden">xikombiso xi tumbetiwile, xi nga va xa xihundla</string>
+  <string name="preview_checking">xikombiso xi tumbetiwile kukondza xi kamberiwa</string>
+  <string name="quick_unlock_to_show">Pfulela foni ya wena ku kombisa xifaniso lexi.</string>
+  <string name="quick_name">Ku lava hi ku hatlisa</string>
+  <string name="quick_shortcut_long">Lava tifayili ta wena hi ku hatlisa</string>
+  <string name="quick_widget_hint">Lava tifayili ta wena</string>
+  <string name="quick_widget_description">Bara yo lava leyi pfulaka ku lava hi ku hatlisa ka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ehenhla ka epu leyi u nga eka yona.</string>
+  <string name="quick_hint">Lava tifayili ta wena</string>
+  <string name="quick_close">Pfala ku lava hi ku hatlisa</string>
+  <string name="quick_clear">Sura</string>
+  <string name="quick_nothing">A ku kumiwanga nchumu eka “%1$s”.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ya ha dyondza tifayili ta wena, kutani leswi swi nga cinca.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a yi si hlaya tifayili ta wena. Pfula <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ku sungula.</string>
+  <string name="quick_open_findr">Pfula <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Yi lava nhlamuselo…</string>
+  <string name="quick_copied">Swi kopiwile. Swi namarhete eka bulo.</string>
+  <string name="quick_copy_failed">A swi kotekanga ku kopa fayili leyi.</string>
+  <string name="quick_no_app">A ku na epu leyi nga pfulaka fayili leyi.</string>
+  <string name="quick_add_tile_title">Engetela Ku lava hi ku hatlisa eka swiletelo swa wena swo hatlisa?</string>
+  <string name="quick_add_tile_body">Kutani u nga lava tifayili ta wena ku suka eka epu yin\'wana na yin\'wana hi ku koka kambirhi.</string>
+  <string name="quick_add_tile_yes">Engetela thayili</string>
+  <string name="quick_add_tile_no">Hayi sweswi</string>
+  <string name="quick_widget_hint_expanded">Lava swifaniso, ti-PDF, rito…</string>
+  <string name="quick_widget_chip_photos">Swifaniso</string>
+  <string name="quick_widget_chip_docs">Ti-PDF</string>
+  <string name="quick_widget_chip_screens">Xikirini</string>
+  <string name="quick_widget_chip_voice">Rito</string>
+  <string name="quick_widget_chip_video">Vhidiyo</string>
+  <string name="quick_full_app">Epu hinkwayo</string>
+  <string name="quick_settings_card_title">Lava ku suka eka xikirini xa le kaya</string>
+  <string name="quick_settings_card_body">Engetela bara yo lava eka xikirini xa wena xa le kaya ku kuma swifaniso, tirasiti na tinotsi ku suka eka epu yin\'wana na yin\'wana.</string>
+  <string name="quick_settings_add_widget">Engetela eka Xikirini xa le Kaya</string>
+  <string name="quick_settings_add_tile">Engetela thayili ya Swiletelo swo Hatlisa</string>
+  <string name="quick_settings_pin_manual_hint">Tshikelela u khoma xikirini xa wena xa le kaya, pfula Tiwijete, kutani u hlawula <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Kambela xikirini xa wena xa le kaya ku veka bara yo lava.</string>
+  <string name="quick_settings_tile_added">Thayili yo lava hi ku hatlisa yi engeteriwile.</string>
+  <string name="quick_share_action">Avelana</string>
+  <string name="quick_calc_label">Mbuyelo</string>
+  <string name="quick_calc_copy">Kopa</string>
+  <string name="quick_calc_copied">Swi kopiwile</string>
+  <string name="settings_storage_remove_named">Susa <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Kombisa tsalwa hinkwaro ra <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Tumbeta tsalwa hinkwaro ra <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Xiphiqo</string>
+  <string name="action_find_similar">Kuma leswi fanaka</string>
+  <string name="action_find_similar_help">Kuma leswi fanaka yi kombisa swifaniso leswi langutekaka ku fana na lexi.</string>
+  <string name="similar_chip">Swi fana na %1$s</string>
+  <string name="similar_remove">Yimisa ku kuma leswi fanaka</string>
+  <string name="similar_nothing_body">A ku na nchumu eka tifayili ta wena lexi langutekaka ku fana na %1$s sweswi.</string>
+  <string name="sort_best">Leswi fambelanaka ngopfu</string>
+  <string name="sort_newest">Siku ro cinciwa (leswintshwa)</string>
+  <string name="sort_oldest">Siku ro cinciwa (swa khale)</string>
+  <string name="sort_created_newest">Siku ro tumbuluxiwa (leswintshwa)</string>
+  <string name="sort_created_oldest">Siku ro tumbuluxiwa (swa khale)</string>
+  <string name="sort_largest">Leswikulu</string>
+  <string name="sort_smallest">Leswitsongo</string>
+  <string name="sort_name">A ku ya eka Z</string>
+  <string name="sort_chip_best">Fambelana</string>
+  <string name="sort_chip_newest">Leswintshwa</string>
+  <string name="sort_chip_oldest">Swa khale</string>
+  <string name="sort_chip_created_newest">Swi endliwile</string>
+  <string name="sort_chip_created_oldest">Swi endliwile</string>
+  <string name="sort_chip_largest">Leswikulu</string>
+  <string name="sort_chip_smallest">Leswitsongo</string>
+  <string name="sort_chip_name">Vito</string>
+  <string name="sort_group">Lulamisa hi</string>
+  <string name="subtype_group">Muxaka wa fayili</string>
+  <string name="subtype_all">Mixaka hinkwayo</string>
+  <string name="subtype_remove">Susa xisefo xa muxaka wa fayili</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Tsalwa &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Tsalwa / MD</string>
+  <string name="subtype_code_menu">Khodi &amp; Datha (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Khodi / Datha</string>
+  <string name="view_mode_group">Ndlela yo vona</string>
+  <string name="view_grid">Giridi</string>
+  <string name="view_list">Nxaxamelo</string>
+  <string name="label_modified_short">Cinc. %1$s</string>
+  <string name="label_created_short">Endl. %1$s</string>
+  <string name="date_any_time">Siku</string>
+  <string name="date_group">Siku</string>
+  <string name="date_today">Namuntlha</string>
+  <string name="date_yesterday">Tolo</string>
+  <string name="date_this_week">Vhiki leri</string>
+  <string name="date_last_week">Vhiki leri nga hundza</string>
+  <string name="date_this_month">N\'hweti leyi</string>
+  <string name="date_last_month">N\'hweti leyi nga hundza</string>
+  <string name="date_this_year">Lembe leri</string>
+  <string name="date_last_year">Lembe leri nga hundza</string>
+  <string name="date_weekend">Mahelo ya vhiki lama nga hundza</string>
+  <string name="date_last_night">Tolo nivusiku</string>
+  <string name="date_this_morning">Namuntlha nimixo</string>
+  <string name="date_this_afternoon">Namuntlha ninhlikanhi</string>
+  <string name="date_this_evening">Namuntlha nimadyambu</string>
+  <string name="date_yesterday_morning">Tolo nimixo</string>
+  <string name="date_yesterday_afternoon">Tolo ninhlikanhi</string>
+  <string name="date_yesterday_evening">Tolo nimadyambu</string>
+  <string name="date_pick_range">Hlawula masiku…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Susa xisefo xa siku</string>
+  <string name="date_from_words">%1$s, ku suka eka marito ya wena yo lava</string>
+  <string name="date_picker_title">Hlawula siku ro sungula na ro hetelela</string>
+  <string name="date_picker_ok">Tirhisa</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Siku %d leri nga hundza</item>
+    <item quantity="other">Masiku %d lama nga hundza</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Vhiki %d leri nga hundza</item>
+    <item quantity="other">Mavhiki %d lama nga hundza</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">N\'hweti %d leyi nga hundza</item>
+    <item quantity="other">Tin\'hweti %d leti nga hundza</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Lembe %d leri nga hundza</item>
+    <item quantity="other">Malembe %d lama nga hundza</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">siku %d leri nga hundza</item>
+    <item quantity="other">masiku %d lama nga hundza</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">vhiki %d leri nga hundza</item>
+    <item quantity="other">mavhiki %d lama nga hundza</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">n\'hweti %d leyi nga hundza</item>
+    <item quantity="other">tin\'hweti %d leti nga hundza</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">lembe %d leri nga hundza</item>
+    <item quantity="other">malembe %d lama nga hundza</item>
+  </plurals>
+  <string name="action_select">Hlawula</string>
+  <plurals name="select_count">
+    <item quantity="one">%d xi hlawuriwile</item>
+    <item quantity="other">%d swi hlawuriwile</item>
+  </plurals>
+  <string name="select_all">Hlawula hinkwaswo</string>
+  <string name="select_none">U nga hlawuli nchumu</string>
+  <string name="select_exit">Yimisa ku hlawula</string>
+  <string name="select_share_limit">U nga avelana tifayili ku fikela eka %d hi nkarhi wun\'we.</string>
+  <string name="sensitive_share_body_many">Swin\'wana swa leswi swi funghiwile swi ri swa xihundla. Loyi a swi amukelaka a nga swi hlayisa a tlhela a swi hundzisela eka van\'wana.</string>
+  <string name="sensitive_copy_body_many">Swin\'wana swa leswi swi funghiwile swi ri swa xihundla. Xin\'wana na xin\'wana lexi u swi namarhetaka eka xona xi amukela tifayili hi toxe.</string>
+  <string name="snack_marked_sensitive_many">Swi funghiwile swa xihundla. Swi tumbetiwile eka mbuyelo sweswi.</string>
+  <string name="snack_unmarked_sensitive_many">Mfungho wu susiwile. Swi nga humelela eka mbuyelo nakambe.</string>
+  <string name="nothing_in_dates">A ku kumiwanga nchumu eka %1$s. Ringeta siku rin\'wana.</string>
+  <string name="pack_speech_lg_name">Ku vulavula hi Xiganda</string>
+  <string name="pack_speech_nyn_name">Ku vulavula hi Runyankole</string>
+  <string name="pack_speech_ach_name">Ku vulavula hi Acholi</string>
+  <string name="pack_speech_sw_name">Ku vulavula hi Xiswahili</string>
+  <string name="pack_speech_xog_name">Ku vulavula hi Lusoga (beta)</string>
+  <string name="speech_language_lg">Xiganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Xiswahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Yi kuma leswi vuriweke eka marungula ya rito na tivhidiyo ta %1$s, leswi ku lava ka ku vulavula ka Xinghezi ku nga kotiki ku swi hlaya. Eka swikambelo swa hina rungula ra rito leri faneleke ri tile ku sungula %2$d%% ya nkarhi, ku pimanisiwa na %3$d%% handle ka yona.</string>
+  <string name="pack_speech_language_cost">Yi hlaya ku vulavula loku nga riki ka Xinghezi ra vumbirhi, kutani tifayili teto ti teka nkarhi wo leha ku hlayiwa, naswona a yi hetisekanga: langutela marito man\'wana lama hoxeke. Ku vulavula ka Xinghezi ku hlayiwa ku fana na khale. Ririmi rin\'we ra ku vulavula hi nkarhi; yi lava memori yo engetela ntsena loko yi tirha.</string>
+  <string name="switch_on">Swi lumekile</string>
+  <string name="switch_off">Swi timiwile</string>
+  <string name="language_title">Hlawula ririmi ra wena</string>
+  <string name="language_intro">Swikirini swa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> swi ta va hi ririmi leri. U nga ri cinca endzhaku eka Swiletelo.</string>
+  <string name="language_system">Ririmi ra foni</string>
+  <string name="language_system_hint">Yi landzela swiletelo swa foni ya wena</string>
+  <string name="language_preview">Xikombiso</string>
+  <string name="settings_language">Ririmi</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">%1$d ku fikela sweswi · nhlamuselo yi ta fika sweswi</item>
+    <item quantity="other">%1$d ku fikela sweswi · nhlamuselo yi ta fika sweswi</item>
+  </plurals>
+  <string name="search_status_words">Marito sweswi · nhlamuselo yi ta fika sweswi</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d xi kumiwile</item>
+    <item quantity="other">%1$d swi kumiwile</item>
+  </plurals>
+  <string name="action_share_file">Avelana %1$s</string>
+  <string name="action_copy_file">Kopa %1$s</string>
+  <string name="preview_hidden_words">Swi languteka swi ri swa xihundla · tshikelela ku vona</string>
+  <string name="preview_checking_words">Ya kambela · tshikelela ku vona</string>
+  <string name="filter_group">Kombisa tifayili tihi</string>
+  <string name="typing_learning">Ya ha dyondza: %1$s eka %2$s · mbuyelo wun\'wana wu nga humelela</string>
+  <string name="typing_learning_charger">Ya ha dyondza: %1$s eka %2$s · leswi saleke loko u chaja</string>
+  <string name="typing_learning_paused">Yi dyondzile %1$s eka %2$s ku fikela sweswi · mbuyelo wun\'wana wu nga humelela</string>
+  <string name="settings_colours">Mihlovo</string>
+  <string name="colours_sunlight">Ku vonakala ka dyambu</string>
+  <string name="colours_sunlight_hint">Phepha leri kufumelaka na muhlovo wun\'we wa xitshopana, swi olova ku hlaya eka dyambu leri vangamaka.</string>
+  <string name="colours_wallpaper">Mihlovo ya xifaniso xa le ndzhaku</string>
+  <string name="colours_wallpaper_hint">Yi teka mihlovo ya yona eka xifaniso xa wena xa le ndzhaku, naswona yi cinca loko xi cinca.</string>
+  <string name="settings_brightness">Ku vonakala kumbe munyama</string>
+  <string name="strip_group">Swifaniso ku suka eka vhidiyo ekusuhi na %1$s</string>
+  <string name="strip_open_at">Pfula vhidiyo hi %1$s</string>
+  <string name="strip_open_at_match">Pfula vhidiyo hi %1$s, nkarhi lowu fambelanaka</string>
+  <string name="strip_peek_label">Kombisa swifaniso ekusuhi na nkarhi lowu</string>
+  <string name="strip_peek_around">Ekusuhi na %1$s</string>
+  <string name="strip_peek_hint">Tshikelela xifaniso ku pfula vhidiyo eka ndhawu yoleyo.</string>
+</resources>

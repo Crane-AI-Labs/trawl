@@ -18,6 +18,17 @@ CREATE INDEX segments_clip ON segments(file, vec IS NOT NULL) WHERE modality = '
 
 CREATE INDEX segments_file ON segments(file);
 
+CREATE TABLE clean_keep_prefs(file_id INTEGER PRIMARY KEY REFERENCES files(id) ON DELETE CASCADE, saved_at INTEGER NOT NULL);
+
+CREATE TABLE compression_dicts(
+  dict_id INTEGER PRIMARY KEY,
+  created_at INTEGER NOT NULL,
+  sample_count INTEGER NOT NULL,
+  bytes BLOB NOT NULL
+);
+
+CREATE TABLE file_hashes(file_id INTEGER PRIMARY KEY REFERENCES files(id) ON DELETE CASCADE, size INTEGER NOT NULL, mtime INTEGER NOT NULL, prehash BLOB, full_hash BLOB);
+
 CREATE TABLE files(
       id INTEGER PRIMARY KEY,
       volume TEXT NOT NULL,
@@ -51,7 +62,16 @@ CREATE TABLE meta(
       value TEXT NOT NULL
     );
 
+CREATE TABLE organization_batches(id TEXT PRIMARY KEY, created_at INTEGER NOT NULL, source_label TEXT NOT NULL, strategy TEXT NOT NULL, file_count INTEGER NOT NULL, folder_count INTEGER NOT NULL, undone_at INTEGER);
+
+CREATE TABLE organization_moves(id INTEGER PRIMARY KEY AUTOINCREMENT, batch_id TEXT NOT NULL REFERENCES organization_batches(id) ON DELETE CASCADE, file_id INTEGER NOT NULL, original_path TEXT NOT NULL, dest_path TEXT NOT NULL, created_dir TEXT);
+
 CREATE VIRTUAL TABLE sees_fts USING fts5(body, tokenize = 'porter unicode61 remove_diacritics 2');
+
+CREATE TABLE segment_text(
+  segment_id INTEGER PRIMARY KEY REFERENCES segments(id) ON DELETE CASCADE,
+  body_zstd BLOB NOT NULL
+);
 
 CREATE TABLE segments(
       id INTEGER PRIMARY KEY,

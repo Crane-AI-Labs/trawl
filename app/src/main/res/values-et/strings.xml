@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Dokument</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Foto</string>
+  <string name="kind_screenshot">Ekraanipilt</string>
+  <string name="kind_video">Video</string>
+  <string name="kind_audio">Heli</string>
+  <string name="kind_other">Fail</string>
+  <string name="filter_all">Kõik</string>
+  <string name="filter_photos">Fotod</string>
+  <string name="filter_screenshots">Ekraanipildid</string>
+  <string name="filter_videos">Videod</string>
+  <string name="filter_documents">Dokumendid</string>
+  <string name="filter_audio">Heli</string>
+  <string name="kind_plural_screenshots">Ekraanipildid</string>
+  <string name="kind_plural_photos">Fotod</string>
+  <string name="kind_plural_documents">Dokumendid ja PDF-id</string>
+  <string name="kind_plural_videos">Videod</string>
+  <string name="kind_plural_audio">Heli</string>
+  <string name="section_photos_videos">Fotod ja videod</string>
+  <string name="section_documents_text">Dokumendid ja tekst</string>
+  <string name="section_recent_documents">Hiljutised dokumendid</string>
+  <string name="section_recent_photos_videos">Hiljutised fotod ja videod</string>
+  <string name="badge_page">lk %1$d</string>
+  <string name="badge_at_time">ajal %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d lehekülg</item>
+    <item quantity="other">%d lehekülge</item>
+  </plurals>
+  <string name="action_open">Ava</string>
+  <string name="action_share">Jaga</string>
+  <string name="action_copy">Kopeeri</string>
+  <string name="action_show_folder">Näita kaustas</string>
+  <string name="action_more">Rohkem toiminguid</string>
+  <string name="snack_copied">Kopeeritud</string>
+  <string name="meter_title_not_started">Ei loe veel</string>
+  <string name="meter_title_scanning">Telefoni läbivaatus</string>
+  <string name="meter_title_indexing">Failide tundmaõppimine</string>
+  <string name="meter_title_needs_models">Otsingumudelite ootamine</string>
+  <string name="meter_title_up_to_date">Kõik on ajakohane</string>
+  <string name="meter_title_error">Midagi läks valesti</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> alustab kohe, kui saab sinu faile näha.</string>
+  <string name="meter_sub_scanning">Seni leitud faile: %1$s.</string>
+  <string name="meter_sub_names_first">Esmalt nimed ja sõnad, et saaksid juba otsida.</string>
+  <string name="meter_sub_progress_eta">Mõistetud %1$s / %2$s · umbes %3$s jäänud</string>
+  <string name="meter_sub_progress_estimating">Mõistetud %1$s / %2$s · aja arvutamine</string>
+  <string name="meter_sub_needs_charger">Nimed ja sõnad töötavad kohe. Tähenduse järgi otsing algab laadimisel.</string>
+  <string name="meter_sub_needs_models">Nimed ja sõnad töötavad kohe. Tähendus algab, kui mudelid on telefonis.</string>
+  <string name="meter_sub_reembed">Fotode uuendamine uuele mudelile: %1$s / %2$s. Otsing töötab edasi.</string>
+  <string name="meter_sub_reembed_eta">Fotode uuendamine uuele mudelile: %1$s / %2$s · umbes %3$s jäänud</string>
+  <string name="meter_sub_reembed_battery">Fotode uuendamine uuele mudelile: %1$s / %2$s. Ülejäänu jätkub laadimisel.</string>
+  <string name="meter_sub_light_reading">Fotode kiire läbivaatus otsinguks. Täiskvaliteet valmib laadimisel.</string>
+  <string name="meter_sub_light_done">Kõik on nüüd otsitav. Täiskvaliteet valmib laadimisel.</string>
+  <string name="meter_sub_paused">Mõistetud %1$s / %2$s. Otsing töötab endiselt.</string>
+  <string name="meter_sub_up_to_date">Otsinguks valmis faile: %1$s.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">Otsinguks valmis faile: %1$s. %2$d faili ei õnnestunud lugeda, kuid leiad selle siiski nime järgi.</item>
+    <item quantity="other">Otsinguks valmis faile: %1$s. %2$d faili ei õnnestunud lugeda, kuid leiad need siiski nime järgi.</item>
+  </plurals>
+  <string name="meter_sub_error">Puuduta üksikasjade nägemiseks.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d protsenti mõistetud.</string>
+  <string name="meter_open_details">Näita lugemise üksikasju</string>
+  <string name="pause_not_charging">Laadija ootamine</string>
+  <string name="pause_not_charging_detail">Kõige täiskvaliteedis lugemine kulutab palju akut, seega teeb <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> selle osa telefoni laadimise ajal. Otsing töötab samal ajal.</string>
+  <string name="pause_too_hot">Jahtumine</string>
+  <string name="pause_too_hot_detail">Telefon on soe, nii et <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> teeb selle kaitsmiseks pausi. See jätkab ise, kui telefon jahtub.</string>
+  <string name="pause_battery_low">Aku on tühi</string>
+  <string name="pause_battery_low_detail">Aku on alla 30%%, nii et <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> loeb allesjäänud energia säästmiseks ainult nimesid ja sõnu. See jätkab ise, kui telefon laadima panna.</string>
+  <string name="pause_user">Sinu peatatud</string>
+  <string name="pause_user_detail">Lugemine on peatatud. Otsing töötab endiselt kõigel, mida <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> on seni õppinud.</string>
+  <string name="pause_no_permission">Vajab juurdepääsu sinu failidele</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei näe sinu faile enne, kui lubad juurdepääsu kõigile failidele. See ainult loeb neid ega muuda kunagi midagi.</string>
+  <string name="pause_storage_low">Telefoni salvestusruum on peaaegu täis</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vajab oma indeksi jaoks natuke ruumi. Vabasta veidi ruumi ja see jätkab ise.</string>
+  <string name="action_pause">Peata</string>
+  <string name="action_resume">Jätka</string>
+  <string name="action_read_on_battery">Loe siiski akult</string>
+  <string name="action_allow_access">Luba juurdepääs</string>
+  <string name="action_free_space">Vabasta ruumi</string>
+  <string name="action_retry">Proovi uuesti</string>
+  <string name="eta_under_minute">alla minuti</string>
+  <string name="eta_minutes">%d min</string>
+  <string name="eta_hours_single">%d t</string>
+  <string name="eta_hours_range">%1$d–%2$d t</string>
+  <string name="eta_while_charging">%1$s laadija küljes</string>
+  <string name="sheet_title">Sinu failide lugemine</string>
+  <string name="sheet_detail_up_to_date">Iga fail, mida <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> näeb, on valmis. Uued lisatakse nende ilmumisel.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> koostab sinu failide loendit. See võtab minuti või paar.</string>
+  <string name="sheet_detail_light_on_battery">Nimesid ja sõnu loetakse kohe ning fotod saavad kiirvaate, nii et otsing juba töötab. Parimaid vasteid andev täiskvaliteet valmib telefoni laadimise ajal.</string>
+  <string name="sheet_detail_needs_charger">Nimesid ja sõnu loetakse kohe, nii et otsing juba töötab. Fotode ja dokumentide sisu mõistmine algab siis, kui telefon laeb.</string>
+  <string name="sheet_detail_needs_models">Nimesid ja sõnu loetakse kohe, nii et otsing juba töötab. Fotode ja dokumentide sisu mõistmine algab siis, kui otsingumudelid on telefonis. Laadimine ei käivita seda varem.</string>
+  <string name="sheet_detail_indexing">Esmalt tulevad nimed ja sõnad, nii et otsing töötab peaaegu kohe. Fotode ja dokumentide sisu mõistmine võtab kauem aega ja sobib kõige paremini ööseks laadija külge.</string>
+  <string name="sheet_detail_error">Lugemine peatus ootamatult. Sinu varasemad tulemused on alles.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pole veel lugemist alustanud.</string>
+  <string name="sheet_by_kind">Failitüübi järgi</string>
+  <string name="sheet_reading_now">Praegu loeb</string>
+  <string name="sheet_resumes_by_itself">Jätkab ise, kui see on lahendatud.</string>
+  <string name="level_searchable">Otsitav nime ja sõnade järgi</string>
+  <string name="level_searchable_hint">Kiire. Võimaldab leida faili selles kirjutatud teksti järgi.</string>
+  <string name="level_understood">Mõistetud tähenduse järgi</string>
+  <string name="level_understood_hint">Aeglasem. Võimaldab leida faili selle järgi, millest see räägib.</string>
+  <string name="level_quicklook">Kiirvaade: fotod ja videod</string>
+  <string name="level_quicklook_hint">Kiire. Väiksem mudel leiab fotod neil kujutatu järgi ingliskeelsete otsingute jaoks. Täiskvaliteet asendab selle iga foto töötlemisel.</string>
+  <string name="meter_quicklook">Kiirvaade: %1$s / %3$s fotost · Täiskvaliteet: %2$s / %3$s</string>
+  <string name="level_a11y">%1$s: %2$s / %3$s</string>
+  <string name="count_of">%1$s / %2$s</string>
+  <string name="stat_time_left">Jäänud aeg</string>
+  <string name="stat_speed">Kiirus</string>
+  <string name="stat_index_size">Indeksi suurus</string>
+  <string name="stat_model_size">Mudeli suurus</string>
+  <string name="stat_when_charging">Algab laadimisel</string>
+  <string name="stat_estimating">Arvutamine</string>
+  <string name="stat_measuring">Mõõtmine</string>
+  <string name="stat_done">Valmis</string>
+  <string name="stat_rate_value">%1$s faili/t</string>
+  <string name="onb_next">Edasi</string>
+  <string name="onb_back">Tagasi</string>
+  <string name="onb_start">Käivita <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vajab enne alustamist juurdepääsu kõigile failidele</string>
+  <string name="onb_allow_access">Luba juurdepääs failidele</string>
+  <string name="onb_page_of">Samm %1$d / %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leiab sinu dokumendid, fotod ja ekraanipildid selle järgi, mida neis öeldakse ja näidatakse.</string>
+  <string name="welcome_point_ai_body">Tehisintellekt, mis sinu faile mõistab, töötab selles telefonis. Serverisse ei saadeta midagi.</string>
+  <string name="welcome_point_reads_title">Ainult loeb sinu faile</string>
+  <string name="welcome_point_reads_body">See ei muuda, liiguta ega kustuta kunagi midagi. Saad igal ajal kustutada kõik, mida see on õppinud.</string>
+  <string name="onb_choose_folders">Vali kaustad</string>
+  <string name="onb1_eyebrow">Privaatne juba ülesehituselt</string>
+  <string name="onb1_title">Sinu failid ei lahku kunagi sellest telefonist.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leiab dokumendid, PDF-id, ekraanipildid, fotod, meemid ja videod selle järgi, mida neis öeldakse ja näidatakse. Kõik toimub siin, selles telefonis.</string>
+  <string name="onb1_point_internet_title">Interneti luba puudub</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei saa üldse internetiga ühenduda. Android ise takistab tal midagi välja saatmast.</string>
+  <string name="onb1_point_model_title">TI elab sinu telefonis</string>
+  <string name="onb1_point_model_body">Sinu faile mõistev mudel, Google\'i EmbeddingGemma 2, töötab selles telefonis. Töötlemiseks ei saadeta midagi serverisse.</string>
+  <string name="onb1_point_delete_title">Otsustad sina</string>
+  <string name="onb1_point_delete_body">Jäta vahele ükskõik milline kaust või kustuta kõik, mida <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> on õppinud, millal iganes soovid.</string>
+  <string name="onb2_eyebrow">Mis juhtub edasi</string>
+  <string name="onb2_title">Otsing töötab minutitega. Mõistmine võtab ühe öö.</string>
+  <string name="onb2_step1_title">Paari minutiga</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> koostab sinu failide loendi ning õpib ära nende nimed ja neis olevad sõnad. Saad kohe otsida.</string>
+  <string name="onb2_step2_title">Järgmiste tundide jooksul</string>
+  <string name="onb2_step2_body">Seejärel õpib see, millest iga foto ja dokument räägib, nii et otsing „õppemaksu kviitung“ leiab õige faili ka siis, kui neid sõnu selles pole. Telefoni jaoks on see aeglane töö.</string>
+  <string name="onb2_step3_title">Peamiselt laadimise ajal</string>
+  <string name="onb2_step3_body">Aku säästmiseks teeb <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aeglase osa laadija küljes. Jäta telefon üheks ööks laadima. Saad edenemist jälgida, peatada või seda igal ajal muuta.</string>
+  <string name="onb3_eyebrow">Kaks luba</string>
+  <string name="onb3_title">Luba rakendusel <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oma faile näha</string>
+  <string name="onb3_files_title">Juurdepääs kõigile failidele</string>
+  <string name="onb3_files_body">Vajalik failide nägemiseks igas kaustas, näiteks WhatsAppi dokumentides. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ainult loeb. See ei muuda, liiguta ega kustuta kunagi midagi.</string>
+  <string name="onb3_files_action">Ava seaded</string>
+  <string name="onb3_files_granted">Lubatud</string>
+  <string name="onb3_files_hint">Avanevas loendis lülita sisse „Luba juurdepääs kõigi failide haldamiseks“ ja tule tagasi.</string>
+  <string name="onb3_notif_title">Teavitused (valikuline)</string>
+  <string name="onb3_notif_body">Ainult selleks, et <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> saaks teatada, kui lugemine on valmis. Mitte millekski muuks.</string>
+  <string name="onb3_notif_action">Luba</string>
+  <string name="onb3_notif_granted">Lubatud</string>
+  <string name="onb4_eyebrow">Valikulised lisad</string>
+  <string name="onb4_title">Lisada lisasid?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> töötab ka ilma nendeta. Igaüks parandab üht osa. Igaüks on fail, mille kopeerid kausta Allalaadimised, sest <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei käi kunagi internetis.</string>
+  <string name="onb4_add">Lisa</string>
+  <string name="onb4_not_now">Mitte praegu</string>
+  <string name="onb4_added">Lisatud</string>
+  <string name="onb4_skipped">Vahele jäetud. Saad selle lisada hiljem.</string>
+  <string name="onb4_footer">Saad seda hiljem muuta jaotises Seaded → Lisad.</string>
+  <string name="search_hint">Otsi oma failidest</string>
+  <string name="search_hint_a11y">Otsi oma faile selle järgi, mida neis öeldakse või näidatakse</string>
+  <string name="search_clear">Tühjenda otsing</string>
+  <string name="search_searching">Otsimine</string>
+  <string name="search_settings">Seaded</string>
+  <string name="search_nothing_title">Midagi ei leitud</string>
+  <string name="search_nothing_body">Ükski fail ei vasta päringule „%1$s“.</string>
+  <string name="search_nothing_try_all">Proovi vähem või teisi sõnu või otsi jaotisest Kõik.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> õpib veel sinu faile, nii et see võib muutuda. Proovi veidi hiljem uuesti.</string>
+  <string name="search_repairing_note">Otsing parandab end ise. Nimed ja sõnad töötavad endiselt; tähenduse järgi otsing naaseb paari minuti pärast.</string>
+  <string name="search_incomplete_note">Nimed ja sõnad töötavad kohe. Tähenduse järgi otsingut õpitakse veel, nii et vasteid võib juurde tulla.</string>
+  <string name="search_incomplete_note_charger">Nimed ja sõnad töötavad kohe. Tähenduse järgi otsing (näiteks „mootorratas“ foto leidmiseks) algab, kui telefon laeb.</string>
+  <string name="search_weak_toggle">Nõrgemad vasted (%1$d)</string>
+  <string name="search_weak_only">Tugevaid vasteid pole. Need on kõige lähemad.</string>
+  <string name="search_weak_expand">Näita nõrgemaid vasteid</string>
+  <string name="search_weak_collapse">Peida nõrgemad vasted</string>
+  <string name="search_fresh_title">Pole veel midagi näidata</string>
+  <string name="search_fresh_body">Niipea kui <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> näeb sinu faile, ilmuvad uusimad siia. Otsimiseks kirjuta üles.</string>
+  <string name="search_recent_empty_filter">Seda tüüpi faile veel pole.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei näe veel sinu faile</string>
+  <string name="access_banner_body">Luba juurdepääs kõigile failidele, et see saaks neid lugeda. See ei muuda kunagi midagi.</string>
+  <string name="snack_no_app">Ükski rakendus selles telefonis ei saa seda faili avada.</string>
+  <string name="snack_sample">See on näidisfail, seega ei saa seda avada.</string>
+  <string name="settings_title">Seaded</string>
+  <string name="settings_back">Tagasi</string>
+  <string name="settings_section_reading">Lugemine</string>
+  <string name="learn_speed_title">Õppimiskiirus</string>
+  <string name="learn_gentle">Leebe</string>
+  <string name="learn_gentle_hint">Loeb ainult laadimise ajal vähemate lõimedega. Vähim akukulu ja kuumenemine; kõik uus ootab laadijat.</string>
+  <string name="learn_balanced">Tasakaalustatud</string>
+  <string name="learn_balanced_hint">Tavapärane viis. Laadija küljes loeb kogu galerii; akul töötavad ainult uued failid ja kiirvaade.</string>
+  <string name="learn_fast">Kiire</string>
+  <string name="learn_fast_hint">Loeb kõike ka akul ja ootab ainult siis, kui kasutad mõnda teist rakendust. Saab varem valmis, kulutab rohkem akut ja soojeneb rohkem.</string>
+  <string name="settings_section_kinds">Mida lugeda</string>
+  <string name="settings_recordings">Häälsõnumid ja salvestised</string>
+  <string name="settings_recordings_hint">Loeb öeldut ja helisid, et saaksid neist otsida.</string>
+  <string name="settings_deeper">Sügavam heliotsing (aeglane): muusika ja muud helid</string>
+  <string name="settings_deeper_hint">Leiab helid kõla, mitte ainult sõnade järgi. Lihtsamas telefonis kulub iga heliminuti lugemiseks umbes 15 sekundit.</string>
+  <string name="settings_section_addons">Lisad</string>
+  <string name="addons_intro">Valikulised lisad, mis muudavad otsingu paremaks. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei käi kunagi internetis, seega kopeeri igaüks esmalt kausta Allalaadimised. Kõik jääb sellesse telefoni.</string>
+  <string name="addons_status_not_added">Pole lisatud</string>
+  <string name="addons_status_adding">Lisamine</string>
+  <string name="addons_status_added">Lisatud</string>
+  <string name="addons_status_soon">Peagi tulekul</string>
+  <string name="addons_size">Suurus: %1$s</string>
+  <string name="addons_add">Lisa</string>
+  <string name="addons_add_with_size">Lisa (%1$s)</string>
+  <string name="addons_remove">Eemalda, vabastab %1$s</string>
+  <string name="addons_on">Sees</string>
+  <string name="addons_off">Väljas</string>
+  <string name="addons_adding_pct">Kontrollimine ja lisamine… %1$d%%</string>
+  <string name="addons_adding">Kontrollimine ja lisamine…</string>
+  <string name="addons_try_again">Proovi uuesti</string>
+  <string name="addons_soon_hint">Pole veel valmis. Ilmub siia, kui on.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ei leidnud kaustast Allalaadimised faili %1$s. Kopeeri see sinna ja proovi uuesti.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vajab kausta Allalaadimised lugemiseks juurdepääsu kõigile failidele. Lülita see sisse ja proovi uuesti.</string>
+  <string name="addons_problem_bad">Kaustas Allalaadimised olev fail on vigane või vale, seega <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei kasutanud seda. Kopeeri see uuesti ja proovi jälle.</string>
+  <string name="addons_problem_unavailable">Seda lisa ei saa selles versioonis veel lisada.</string>
+  <string name="addons_add_title">Lisa %1$s</string>
+  <string name="addons_add_install">Paigalda</string>
+  <string name="addons_download_browser">Laadi alla brauseris</string>
+  <string name="addons_download_return_hint">Kui fail on kausta Allalaadimised alla laaditud, tule siia tagasi ja puuduta Paigalda.</string>
+  <string name="addons_no_browser">Allalaadimislingi avamiseks ei leitud brauserit.</string>
+  <string name="addons_remove_title">Eemaldada %1$s?</string>
+  <string name="addons_remove_body">See vabastab %1$s ja lülitab selle välja. Sõnad ja tähendused, mille <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> juba õppis, jäävad alles kuni nende failide uuesti lugemiseni. Saad selle igal ajal tagasi lisada.</string>
+  <string name="addons_remove_confirm">Eemalda</string>
+  <string name="settings_section_excluded">Vahelejäetud kaustad</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei loe midagi nende kaustade seest.</string>
+  <string name="settings_excluded_empty">Puuduvad. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> loeb iga nähtavat kausta.</string>
+  <string name="settings_excluded_remove">Ära enam jäta vahele %1$s</string>
+  <string name="settings_excluded_bad">Seda kausta ei saa siit valida. Vali kaust telefoni põhimälust.</string>
+  <string name="onb_scope_eyebrow">Sinu valik</string>
+  <string name="scope_title">Mida peaks <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> otsima?</string>
+  <string name="scope_intro">Lülita välja kõik, mida sa ei soovi leida. Need failid kaovad otsingust kohe ja tulevad tagasi, kui selle uuesti sisse lülitad.</string>
+  <string name="scope_counts_unknown">Failide arv ilmub kohe, kui <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> näeb sinu faile.</string>
+  <string name="scope_private">Peidetud kaustu, .nomedia märgistusega kaustu ja teiste rakenduste privaatseid kaustu ei loeta kunagi.</string>
+  <string name="scope_added_title">Sinu lisatud kaustad</string>
+  <string name="scope_add">Lisa kaust</string>
+  <string name="scope_added_remove">Lõpeta otsimine kaustast %1$s</string>
+  <string name="scope_exclude">Välista kaust</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d fail oli selle telefoni mälu jaoks liiga suur ja jäeti välja. Kõik muu on otsitav.</item>
+    <item quantity="other">%1$d faili olid selle telefoni mälu jaoks liiga suured ja jäeti välja. Kõik muu on otsitav.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d faili ei õnnestunud lugeda (vigane või vorming, mida see telefon ei ava). Leiad selle siiski nime järgi.</item>
+    <item quantity="other">%1$d faili ei õnnestunud lugeda (vigased või vorming, mida see telefon ei ava). Leiad need siiski nime järgi.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s fail</item>
+    <item quantity="other">%1$s faili</item>
+  </plurals>
+  <string name="scope_group_camera">Kaamera</string>
+  <string name="scope_group_screenshots">Ekraanipildid</string>
+  <string name="scope_group_whatsapp_images">WhatsAppi pildid</string>
+  <string name="scope_group_whatsapp_video">WhatsAppi videod</string>
+  <string name="scope_group_whatsapp_documents">WhatsAppi dokumendid</string>
+  <string name="scope_group_whatsapp_voice">WhatsAppi häälsõnumid</string>
+  <string name="scope_group_whatsapp_status">WhatsAppi olek</string>
+  <string name="scope_group_downloads">Allalaadimised</string>
+  <string name="scope_group_documents">Dokumendid</string>
+  <string name="scope_group_music">Muusika ja salvestised</string>
+  <string name="scope_group_other">Muud kaustad</string>
+  <string name="settings_section_storage">Kasutatud salvestusruum</string>
+  <string name="settings_storage_index">Otsinguindeks</string>
+  <string name="settings_storage_model">TI-mudel</string>
+  <string name="settings_delete">Kustuta kõik, mida <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> teab</string>
+  <string name="settings_delete_hint">Kustutab kõik, mida <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> on sinu failidest lugenud, ja ajutised failid. Sinu enda faile ei puudutata.</string>
+  <string name="settings_delete_title">Kustutada kõik, mida <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> teab?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kustutab nüüd sinu failide indeksi: nende nimed, dokumentide sõnad, fotodelt ja ekraanipiltidelt loetud teksti, videotest ja häälsõnumitest kirja pandud kõne ning TI märkmed iga faili kohta. Kustutatakse ka ajutised failid ja tõrkearuanded.\n\nSinu enda faile ei puudutata. Seaded jäävad alles, sealhulgas vahelejäetud kaustad.\n\nSeejärel peatab <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lugemise. Otsing jääb tühjaks, kuni puudutad Jätka.</string>
+  <string name="settings_delete_done">Kustutatud %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> on peatatud, kuni puudutad Jätka.</string>
+  <string name="settings_storage_model_hint">Vajalik tähenduse järgi otsimiseks.</string>
+  <string name="settings_storage_index_hint">Andmebaas ja selle logi.</string>
+  <string name="settings_storage_estimate">Kui kõik failid on loetud</string>
+  <string name="settings_storage_estimate_value">Umbes %1$s</string>
+  <string name="settings_storage_memory">Mälu otsimise ajal</string>
+  <string name="settings_storage_memory_hint">Kasutusel ainult siis, kui <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> on avatud. Umbes %1$s, kui kõik failid on loetud.</string>
+  <string name="settings_storage_remove">Eemalda</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei kasuta kunagi mobiilset andmesidet: tal puudub internetiühendus.</string>
+  <string name="settings_delete_confirm">Kustuta</string>
+  <string name="settings_cancel">Tühista</string>
+  <string name="settings_section_appearance">Välimus</string>
+  <string name="settings_theme_system">Süsteemne</string>
+  <string name="settings_theme_light">Hele</string>
+  <string name="settings_theme_dark">Tume</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> peatus ootamatult. Saadame aruande parandamise abiks?</string>
+  <string name="report_card_body">Aruanne ei sisalda failinimesid, otsinguid ega sinu failide teksti. Saad selle enne üle lugeda ja midagi ei saadeta enne, kui vajutad oma meilirakenduses Saada.</string>
+  <string name="report_send">Saada</string>
+  <string name="report_not_now">Mitte praegu</string>
+  <string name="report_view">Vaata aruannet</string>
+  <string name="report_close">Sulge</string>
+  <string name="report_send_email">Saada e-postiga</string>
+  <string name="report_send_whatsapp">Saada WhatsAppis</string>
+  <string name="report_send_whatsapp_file">Saada täielik aruanne WhatsAppis</string>
+  <string name="report_no_email">Sellest telefonist ei leitud meilirakendust. Kasuta lugemiseks Vaata aruannet või paigalda meilirakendus.</string>
+  <string name="report_no_whatsapp">WhatsAppi ei õnnestunud avada.</string>
+  <string name="report_building">Aruande ettevalmistamine…</string>
+  <string name="report_dialog_title">Tõrkearuanne</string>
+  <string name="report_dialog_hint">See on kõik, mis saadetaks. Sinu faile, kaustu ja otsinguid selles ei ole.</string>
+  <string name="settings_section_report">Teata probleemist</string>
+  <string name="settings_report_hint">Avab sinu meilirakenduse valmis aruandega. See sisaldab telefoni ja <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> versiooni ning tõrkeid, mida <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nägi, ilma failinimede, otsingute ja sinu failide tekstita. Saad selle enne üle lugeda ja midagi ei saadeta enne, kui vajutad seal Saada.</string>
+  <string name="settings_report_note">Mis läks valesti? (valikuline)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hoiab selles telefonis kõige rohkem 10 aruannet, umbes 100 KB. „Kustuta kõik, mida <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> teab“ eemaldab need.</string>
+  <string name="settings_section_about">Teave</string>
+  <string name="settings_about_version">Versioon %1$s</string>
+  <string name="settings_about_model">Otsing töötab Google\'i mudelil EmbeddingGemma 2 (Apache 2.0), täielikult selles telefonis.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei oma interneti luba. Sinu failid ja kõik, mida ta neist õpib, ei lahku kunagi telefonist.</string>
+  <string name="settings_about_maker">Loonud Crane AI Labs.</string>
+  <string name="settings_check_updates">Kontrolli uuendusi</string>
+  <string name="settings_check_updates_hint">Avab brauseris allalaadimiste lehe.</string>
+  <string name="settings_licences">Litsentsid ja tänusõnad</string>
+  <string name="licences_title">Litsentsid ja tänusõnad</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tugineb allolevatele töödele. Neid teateid nõuavad litsentsid ning nii ütleme ka aitäh.</string>
+  <string name="licences_section_required">Teated</string>
+  <string name="licences_section_components">Kõik muu rakenduses <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Täielikud litsentsitekstid</string>
+  <string name="licences_show">Näita täisteksti</string>
+  <string name="licences_hide">Peida täistekst</string>
+  <string name="settings_close">Sulge</string>
+  <string name="section_apps">Rakendused</string>
+  <string name="app_badge_label">Rakendus</string>
+  <string name="app_open_failed">Ei õnnestunud avada %1$s.</string>
+  <string name="bg_title">See telefon peatab rakendusi</string>
+  <string name="bg_body">Mõned telefonid, sealhulgas see, peatavad ekraani väljalülitamisel rakendused, nii et <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> õpib ainult avatuna. Suure galerii jaoks kasuta öösel laadija küljes valikut Jätka õppimist.</string>
+  <string name="bg_open">Ava telefoni seaded</string>
+  <string name="bg_settings_section">Selles telefonis</string>
+  <string name="bg_settings_hint">Mõned telefonid, sealhulgas see, peatavad ekraani väljalülitamisel rakendused, nii et <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> õpib ainult avatuna. Suure galerii jaoks kasuta laadija küljes valikut Jätka õppimist. Allolev telefoni seade lubab rakendusel ainult pärast taaskäivitamist uuesti käivituda.</string>
+  <string name="bgs_title">Samsung võib selle rakenduse öösel peatada</string>
+  <string name="bgs_body">Samsungi telefonid võivad rakendused ööseks unerežiimi panna või sulgeda, mistõttu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lõpetab failide tundmaõppimise. Vali jaotises Aku rakendusele <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> Piiramatu.</string>
+  <string name="bgs_open">Ava aku seaded</string>
+  <string name="bgx_title">Luba rakendusel <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lugeda ka siis, kui sa seda ei kasuta</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> loeb sinu faile taustal ja peatub, kui kasutad mõnda teist rakendust. See takistab lihtsalt Androidil seda magama panna.</string>
+  <string name="bgx_allow">Luba taustal lugemine</string>
+  <string name="bgx_not_now">Mitte praegu</string>
+  <string name="bgx_granted">Lubatud. Android ei pane seda magama.</string>
+  <string name="bgx_denied">Pole lubatud. Saad seda hiljem Seadetes muuta.</string>
+  <string name="bgx_page_hint">Avaneval lehel vali „Piiramatu“ (mõnes telefonis „Optimeerimata“) ja tule tagasi.</string>
+  <string name="bento_offline_badge">VÕRGUÜHENDUSETA</string>
+  <string name="bento_filter_by_kind">FILTREERI TÜÜBI JÄRGI</string>
+  <string name="bento_files_offline">%1$s FAILI VÕRGUÜHENDUSETA</string>
+  <string name="bento_total_files_compact">%1$s faili</string>
+  <string name="bento_open_filters">Ava filtrid ja sortimine</string>
+  <string name="bento_close_filters">Sulge filtrid</string>
+  <string name="bento_expand_search">Laienda otsinguriba</string>
+  <string name="bento_search_placeholder_pill">Otsi</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Otsinguriba on minimeeritud, %1$s, %2$s. Laiendamiseks puuduta.</string>
+  <string name="bento_more_sorts">Rohkem sortimisviise</string>
+  <string name="bento_sheet_dismiss_desc">Sulge filtripaan</string>
+  <string name="topics_title">Teemad</string>
+  <string name="topics_subtitle">Automaatsed kogud üle sinu kaustade — faile liigutamata</string>
+  <string name="topics_header_summary">%1$s teemat · %2$s faili</string>
+  <string name="topics_card_meta">%1$s faili · %2$s kausta</string>
+  <string name="topics_loading">Teemade leidmine sinu failidest…</string>
+  <string name="topics_refresh">Värskenda teemasid</string>
+  <string name="topics_empty_title">Teemasid veel pole</string>
+  <string name="topics_empty_body">Kui sinu kogu lõpetab failide lugemise, ilmuvad seotud dokumendid ja fotod siia automaatselt.</string>
+  <string name="clean_retry">Proovi uuesti</string>
+  <string name="organize_title">Korrasta</string>
+  <string name="organize_subtitle">Vaata nutikaustade eelvaadet enne millegi liigutamist</string>
+  <string name="organize_storage_label">Salvestusruum</string>
+  <string name="organize_strategy_smart">Nutikaustad</string>
+  <string name="organize_strategy_type">Failitüübi järgi</string>
+  <string name="organize_strategy_date">Kuupäeva järgi</string>
+  <string name="organize_access_needed">Luba juurdepääs kõigile failidele, et <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> saaks failid kaustadesse korrastada.</string>
+  <string name="organize_allow_access">Luba juurdepääs</string>
+  <string name="organize_scanning">Kaustasoovituste ettevalmistamine…</string>
+  <string name="organize_no_folders">Korrastamiseks valmis kaustu veel pole.</string>
+  <string name="organize_nothing_to_move">See kaust paistab juba korras olevat.</string>
+  <string name="organize_plan_summary">%1$s faili %2$s kausta</string>
+  <string name="organize_badge_existing">Olemasolev kaust</string>
+  <string name="organize_badge_new">Uus kaust</string>
+  <string name="organize_folder_count">%1$s faili</string>
+  <string name="organize_apply_cta">Korrasta %1$s faili</string>
+  <string name="organize_applying">Korrastamine…</string>
+  <string name="organize_undo">Võta tagasi</string>
+  <string name="organize_applied_summary">Korrastatud %1$s faili.</string>
+  <string name="organize_undone_summary">Taastatud %1$s faili endisesse kohta.</string>
+  <string name="datamap_title">Sinu andmekaart</string>
+  <string name="datamap_counts">%1$s faili · %2$s tähtkuju</string>
+  <string name="datamap_controls_hint">Pööramiseks lohista · Suumimiseks näpista · Puuduta tähte</string>
+  <string name="datamap_reset_view">Lähtesta vaade</string>
+  <string name="datamap_close">Sulge andmekaart</string>
+  <string name="datamap_loading">Sinu kogu kaardistamine…</string>
+  <string name="datamap_empty_title">Sinu taevas on veel vaikne</string>
+  <string name="datamap_empty_body">Kui rohkem faile on loetud, ilmuvad siia sinu kogu tähtkujud.</string>
+  <string name="datamap_open_file">Ava</string>
+  <string name="datamap_all_stars">Kõik</string>
+  <string name="datamap_zoom_in">Suumi sisse</string>
+  <string name="datamap_zoom_out">Suumi välja</string>
+  <string name="bento_tools_heading">KOGUD JA KORRASTUS</string>
+  <string name="top_clean_action">Puhasta</string>
+  <string name="clean_hub_title">Puhasta</string>
+  <string name="clean_hub_tab_clean">Puhasta</string>
+  <string name="clean_hub_tab_organize">Korrasta</string>
+  <string name="clean_hub_refresh">Skanni uuesti</string>
+  <string name="clean_scanning">Vabastatava ruumi otsimine…</string>
+  <string name="clean_hero_reclaim_title">Vabasta kuni %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s lisakoopiat ja vana ekraanipilti ülevaatamiseks</string>
+  <string name="clean_hero_large_only_title">%1$s suurtes failides</string>
+  <string name="clean_hero_large_only_subtitle">Duplikaate ei leitud — kui vajad ruumi, vaata üle suured failid (%1$s)</string>
+  <string name="clean_hero_tidy_title">Sinu salvestusruum paistab korras</string>
+  <string name="clean_hero_tidy_subtitle">Duplikaate, sarivõtete ülejääke ega vanu ekraanipilte ei leitud.</string>
+  <string name="clean_hero_cta_duplicates">Vaata duplikaate</string>
+  <string name="clean_hero_cta_similar">Vaata sarnaseid fotosid</string>
+  <string name="clean_hero_cta_screenshots">Vaata vanu ekraanipilte</string>
+  <string name="clean_hero_cta_large">Vaata suuri faile</string>
+  <string name="clean_hero_cta_organize">Korrasta kaustu</string>
+  <string name="clean_bucket_exact_title">Täpsed duplikaadid</string>
+  <string name="clean_bucket_exact_sub">Identsed koopiad, mis võtavad lisaruumi</string>
+  <string name="clean_bucket_similar_title">Sarnased fotod</string>
+  <string name="clean_bucket_similar_sub">Sarivõtted ja peaaegu identsed fotod</string>
+  <string name="clean_bucket_similar_go_note">Fotode visuaalne võrdlemine on saadaval täisversioonis</string>
+  <string name="clean_bucket_large_title">Suured failid</string>
+  <string name="clean_bucket_large_sub">Failid alates 25 MB</string>
+  <string name="clean_bucket_screenshots_title">Vanad ekraanipildid</string>
+  <string name="clean_bucket_screenshots_sub">Üle 30 päeva vanad ekraanipildid</string>
+  <string name="clean_bucket_groups_meta">%1$s rühma · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s faili · %2$s</string>
+  <string name="clean_bucket_empty">Midagi ei leitud</string>
+  <string name="clean_bucket_detail_empty">Siin pole enam midagi puhastada.</string>
+  <string name="clean_match_exact">Täpne vaste</string>
+  <string name="clean_match_similar">%1$s%% sarnane</string>
+  <string name="clean_reclaim_amount">Vabasta %1$s</string>
+  <string name="clean_keep_project">HOIA · Projektifail</string>
+  <string name="clean_keep_quality">HOIA · Parim kvaliteet</string>
+  <string name="clean_keep_original">HOIA · Originaal</string>
+  <string name="clean_keep_folder">HOIA · Korrastatud kaust</string>
+  <string name="clean_keep_name">HOIA · Algne nimi</string>
+  <string name="clean_keep_larger">HOIA · Suurem fail</string>
+  <string name="clean_select_extras">Vali ülejäägid</string>
+  <string name="clean_clear_selection">Tühjenda</string>
+  <string name="clean_trash_cta">Teisalda Prügikasti: %1$s (%2$s)</string>
+  <string name="clean_trashing">Teisaldamine Prügikasti…</string>
+  <string name="clean_trash_confirm_title">Teisaldada %1$s faili Prügikasti?</string>
+  <string name="clean_trash_confirm_body">See vabastab %1$s. Prügikasti teisaldatud faile saab telefoni Prügikastist taastada 30 päeva jooksul.</string>
+  <string name="clean_trash_confirm_direct_body">See eemaldab jäädavalt %1$s faile, mis ei saa kasutada süsteemi Prügikasti. Kontrolli oma valikut enne jätkamist.</string>
+  <string name="clean_trash_confirm_action">Teisalda Prügikasti</string>
+  <string name="clean_trash_cancel">Tühista</string>
+  <string name="clean_trash_done">Teisaldatud Prügikasti %1$s faili (vabastatud %2$s).</string>
+  <string name="clean_trash_partial_error">Ei õnnestunud teisaldada %1$s faili. Kontrolli salvestusruumi luba ja proovi uuesti.</string>
+  <string name="organize_folder_label">Kaust</string>
+  <string name="organize_choose_folder">Vali kaust</string>
+  <string name="organize_strategy_short_smart">Nutikas</string>
+  <string name="organize_strategy_short_type">Tüüp</string>
+  <string name="organize_strategy_short_date">Kuupäev</string>
+  <string name="clean_preview_action">Faili eelvaade</string>
+  <string name="clean_preview_open_external">Ava rakenduses</string>
+  <string name="clean_preview_share">Jaga</string>
+  <string name="clean_preview_close">Sulge</string>
+  <string name="clean_preview_private_title">Privaatne foto on peidetud</string>
+  <string name="clean_preview_private_reveal">Puuduta näitamiseks</string>
+  <string name="clean_preview_unavailable">Selle failitüübi jaoks pole visuaalne eelvaade saadaval.</string>
+  <string name="clean_bucket_one_group">1 rühm · %1$s</string>
+  <string name="clean_bucket_one_file">1 fail · %1$s</string>
+  <string name="clean_badge_keep_short">HOIA</string>
+  <string name="clean_reason_project_short">Projektifail</string>
+  <string name="clean_reason_quality_short">Parim kvaliteet</string>
+  <string name="clean_reason_original_short">Originaal</string>
+  <string name="clean_reason_folder_short">Korrastatud kaust</string>
+  <string name="clean_reason_name_short">Algne nimi</string>
+  <string name="clean_reason_larger_short">Suurem fail</string>
+  <string name="clean_compare_action">Võrdle</string>
+  <string name="clean_compare_title">Võrdle fotosid</string>
+  <string name="clean_compare_top_label">ÜLAL</string>
+  <string name="clean_compare_bottom_label">ALL</string>
+  <string name="clean_compare_copy_of">Koopia %1$s / %2$s</string>
+  <string name="clean_compare_pinch_hint">Näpista sünkroonseks suumiks</string>
+  <string name="clean_compare_keep_top">Hoia ülemine</string>
+  <string name="clean_compare_keep_bottom">Hoia alumine</string>
+  <string name="clean_compare_keep_both">Hoia mõlemad</string>
+  <string name="clean_compare_zoom_reset">Lähtesta suum</string>
+  <string name="clean_tile_select_trash">Vali Prügikasti jaoks</string>
+  <string name="clean_tile_selected_trash">Valitud Prügikasti jaoks</string>
+  <string name="clean_section_visual_media">Fotod ja videod</string>
+  <string name="clean_section_other_files">Dokumendid ja muud failid</string>
+  <string name="clean_deselect_all">Tühista kogu valik</string>
+  <string name="clean_select_duplicates">Vali duplikaadid</string>
+  <string name="clean_select_all">Vali kõik</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hägustab eelvaated, mis võivad olla privaatsed. Puuduta näitamiseks. Saad selle Seadetes välja lülitada.</string>
+  <string name="models_eyebrow">Üks allalaadimine</string>
+  <string name="models_title">Hangi otsingumudelid</string>
+  <string name="models_body">Võimalusel kasuta Wi-Fit: üks %1$d MB fail, laaditakse alla ühe korra. Nimed ja sõnad töötavad kohe. Tähenduse järgi otsing paraneb, kui <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> õpib, ning on parim pärast üht ööd laadija küljes.</string>
+  <string name="models_get">Hangi mudelid (%1$d MB)</string>
+  <string name="models_search_installed">Otsingumudel on paigaldatud.</string>
+  <string name="models_missing_packs">Otsingumudel on paigaldatud. Puuduvad paketid: %1$s.</string>
+  <string name="models_missing_full_bundle">Nende pakettide eraldi allalaadimine pole siin saadaval. Nende lisamiseks hangi täispakett.</string>
+  <string name="models_get_full_bundle">Hangi täispakett (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Allalaaditud faili ei saanud kasutada. Sinu paigaldatud otsingumudel on endiselt alles.</string>
+  <string name="models_choose">Vali fail</string>
+  <string name="models_hint_choose">Fail on juba olemas? Vali see oma telefonist.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lisab faili ise, kui allalaadimine lõpeb ja oled lubanud juurdepääsu failidele. Või kasuta Vali fail.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lisab faili ise, kui allalaadimine lõpeb. Saad kohe alustada.</string>
+  <string name="models_no_browser">Sellest telefonist ei leitud brauserit. Kopeeri fail telefoni muul viisil ja vali see siit.</string>
+  <string name="models_downloading">Allalaadimine… seni %1$s</string>
+  <string name="models_installing_pct">Mudelite kontrollimine ja lisamine… %1$d%%</string>
+  <string name="models_installing">Mudelite kontrollimine ja lisamine…</string>
+  <string name="models_cancel">Tühista</string>
+  <string name="models_done">Mudelid on paigaldatud. Otsing on valmis.</string>
+  <string name="models_done_already">Mudelid on juba paigaldatud.</string>
+  <string name="models_ok">OK</string>
+  <string name="models_free_question">Eemaldada allalaaditud fail, et vabastada %1$s?</string>
+  <string name="models_free_yes">Jah, eemalda see</string>
+  <string name="models_free_no">Ei, jäta alles</string>
+  <string name="models_try_again">Proovi uuesti</string>
+  <string name="models_refused_wrong_class">See fail on teist tüüpi telefonile. Kasuta Hangi mudelid, et laadida alla selle telefoni fail.</string>
+  <string name="models_refused_damaged">Allalaaditud fail on vigane, seega <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei kasutanud seda. Laadi see uuesti alla ja proovi jälle.</string>
+  <string name="models_refused_incomplete">Allalaadimine ei jõudnud lõpule. Puuduta allalaadimise nuppu uuesti, et brauser seda jätkaks.</string>
+  <string name="models_refused_incomplete_progress">Kohale jõudis %1$d / %2$d MB.</string>
+  <string name="models_refused_unreadable">Faili ei saanud avada. Kontrolli, kas see on endiselt telefonis, ja proovi uuesti.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei saanud kinnitada selle faili ehtsust, seega ei kasutanud seda. Kasuta Hangi mudelid, et see uuesti alla laadida.</string>
+  <string name="models_refused_older">See fail on vanem kui telefonis juba olevad mudelid, seega jättis <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> alles uuemad.</string>
+  <string name="models_refused_no_space">Selles telefonis pole piisavalt vaba ruumi. Vabasta umbes %1$d MB ja proovi uuesti.</string>
+  <string name="models_refused_cancelled">Peatatud. Midagi ei muudetud.</string>
+  <string name="models_choice_title">Vali allalaadimise maht</string>
+  <string name="models_choice_standard">Standardne: %1$d MB (soovitatav)</string>
+  <string name="models_choice_standard_hint">Parim otsing igas keeles, kõne videotes ja häälsõnumites.</string>
+  <string name="models_choice_save">Säästa andmemahtu: %1$d MB</string>
+  <string name="models_choice_save_hint">Ingliskeelne otsing sama hea; luganda ja suahiili fotootsing nõrgem; videotes ja häälsõnumites pole kõnet. Ülejäänu saad lisada hiljem.</string>
+  <string name="models_choice_switch_standard">Kasuta Standardset (%1$d MB)</string>
+  <string name="models_choice_switch_save">Kasuta Andmemahu säästmist (%1$d MB)</string>
+  <string name="models_pack_title">Sinu mudelipakett</string>
+  <string name="models_pack_save_body">Sul on Andmemahu säästmise pakett. Ingliskeelne otsing on sama hea; luganda ja suahiili fotootsing on nõrgem ning videoid ja häälsõnumeid ei loeta kõne osas.</string>
+  <string name="models_pack_standard_body">Sul on Standardne pakett: parim otsing igas keeles ning kõne videotes ja häälsõnumites.</string>
+  <string name="models_pack_upgrade_note">Standardse paketi lisamine paneb <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sinu faile parema mudeliga uuesti lugema. Sinu failide loend jääb alles: failinime järgi otsing ja fotode kiirvaade töötavad samal ajal edasi. Sõnad dokumentides ja ekraanipiltidel ning tähenduse järgi otsing naasevad iga faili uuesti lugemisel, kõige paremini laadimise ajal.</string>
+  <string name="models_pack_get_standard">Hangi Standardne pakett (%1$d MB)</string>
+  <string name="models_pack_upgraded">Standardne pakett on paigaldatud. Sulge <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ja ava see uuesti, et seda kasutama hakata. Seejärel loeb see sinu failid parema mudeliga uuesti läbi. Failinimed ja kiire fotootsing töötavad samal ajal edasi; sõnad dokumentides ja ekraanipiltidel naasevad failide lugemisel.</string>
+  <string name="models_update_title">Saadaval on parem mudel</string>
+  <string name="models_update_body_reread">Selle lisamine paneb <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sinu faile uuesti lugema. See toimub laadimise ajal ja otsing töötab samal ajal edasi.</string>
+  <string name="models_update_body_light">Selle lisamine ei pane <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sinu faile uuesti lugema.</string>
+  <string name="models_update_get">Hangi uuendus (%1$d MB)</string>
+  <string name="models_update_not_now">Mitte praegu</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jäi selle toimingu jaoks mälust puudu. Proovi väiksemat kausta või sulge teised rakendused ja proovi uuesti.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei oma luba ühele neist failidest või kaustadest ligi pääseda.</string>
+  <string name="err_file_missing">Üks neist failidest liigutati või eemaldati enne, kui <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jõudis lõpetada.</string>
+  <string name="err_disk_full">See salvestusruum on täis. Vabasta ruumi ja proovi uuesti.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uuendab praegu sinu kogu. Oota hetk ja proovi uuesti.</string>
+  <string name="err_generic_action_failed">Midagi läks valesti. Oota hetk ja proovi uuesti.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Kõneotsing</string>
+  <string name="pack_speech_benefit">Leiab videotes ja häälsõnumites öeldu: õige fail tuleb esimesena %1$d%% juhtudest %2$d%% asemel.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Lisab lugemisel umbes %1$d sekundi iga videominuti kohta. Praegu ainult ingliskeelne kõne.</item>
+    <item quantity="other">Lisab lugemisel umbes %1$d sekundit iga videominuti kohta. Praegu ainult ingliskeelne kõne.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Fotode kiirvaade</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Muudab kogu galerii tähenduse järgi otsitavaks tundide asemel minutitega: umbes %1$s foto tunnis %2$d asemel soodsamal telefonil (ingliskeelsed otsingud). Täiskvaliteet lisandub taustal.</item>
+    <item quantity="other">Muudab kogu galerii tähenduse järgi otsitavaks tundide asemel minutitega: umbes %1$s fotot tunnis %2$d asemel soodsamal telefonil (ingliskeelsed otsingud). Täiskvaliteet lisandub taustal.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Ainult ingliskeelsed otsingud: muudes keeltes otsingud ootavad täielikku lugemist. Täielik lugemine on selle töötamise ajal umbes %1$d%% aeglasem ja kasutab veidi lisamälu.</string>
+  <string name="pack_privacy_name">Hägusta privaatsena tunduvad eelvaated</string>
+  <string name="pack_privacy_benefit">Hägustab väikese eelvaate fotol, mis tundub privaatne (alastus, aluspesu), nii et üle õla heidetud pilk näeb vähem. Puuduta eelvaadet selle näitamiseks. Ainult hägustab: tulemustes midagi ei peideta ega liigutata.</string>
+  <string name="pack_privacy_cost">Võib eksida mõlemas suunas ning hägustada ka tervisefotosid (lööve, imetav ema). Loeb fotosid taustal laadimise ajal ja aeglustab töötades täielikku lugemist umbes %1$d%%.</string>
+  <string name="pack_privacy_recommended">Soovitatav, kui kasutad kiirotsingu paneeli</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> ei käi kunagi internetis, nii et ta ei saa seda ise alla laadida. Hangi fail %1$s (%2$s) Crane AI Labsilt ja kopeeri see telefoni kausta Allalaadimised. Seejärel puuduta Paigalda: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> kontrollib faili ja lisab selle. Pärast võid .zip-faili kustutada.</string>
+  <string name="pack_how_to_add_play">Play toimetab faili %1$s (%2$s) kohale, kui puudutad Paigalda. Midagi muud pole vaja teha.</string>
+  <string name="notif_channel_name">Telefoni tundmaõppimine</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> õpib sinu telefoni tundma</string>
+  <string name="notif_getting_ready">Valmistumine…</string>
+  <string name="notif_reading_photo">Foto lugemine</string>
+  <string name="notif_reading_screenshot">Ekraanipildi lugemine</string>
+  <string name="notif_reading_video">Video lugemine</string>
+  <string name="notif_reading_document">Dokumendi lugemine</string>
+  <string name="notif_reading_recording">Salvestise lugemine</string>
+  <string name="notif_reading_file">Faili lugemine</string>
+  <string name="notif_waiting_polite">Ootab, kuni kasutad telefoni</string>
+  <string name="notif_waiting_other_app">Ootab, kuni kasutad teist rakendust</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Indeksi avamine</string>
+  <string name="index_opening_detail">Tulemused ilmuvad, kui indeks on valmis.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei saanud oma indeksit avada; proovib uuesti</string>
+  <string name="open_problem_busy">Teine toiming kasutab seda. Proovib peagi uuesti.</string>
+  <string name="open_problem_storage_full">Telefoni salvestusruum on täis. Proovib peagi uuesti.</string>
+  <string name="open_problem_io">Telefon ei saanud seda lugeda. Proovib peagi uuesti.</string>
+  <string name="open_problem_memory">Telefonil napib mälu. Proovib peagi uuesti.</string>
+  <string name="open_problem_other">Proovib peagi uuesti.</string>
+  <string name="open_problem_detail">Sinu varasemad tulemused on alles ja midagi ei kustutatud. See proovib ise uuesti või puuduta Proovi uuesti.</string>
+  <string name="keep_action">Jätka õppimist kohe</string>
+  <string name="keep_action_hint">Hoiab ekraani tuhmilt sees, et <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> saaks õppida, kui sa telefoni ei kasuta. Parim laadija küljes. Telefon jääb töötamise ajal lukust lahti, nii et kasuta seda ainult turvalises kohas.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> õpib sinu faile</string>
+  <string name="keep_counts">Mõistetud %1$s / %2$s failist</string>
+  <string name="keep_time_left">Jäänud aeg: %1$s</string>
+  <string name="keep_time_unknown">Aja arvutamine</string>
+  <string name="keep_charging">Laeb</string>
+  <string name="keep_on_battery">Ei lae. Laadija küljes läheb kiiremini.</string>
+  <string name="keep_unlocked">Ekraan jääb sisse ja telefon jääb lukust lahti, kuni <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> õpib. Jäta see ainult usaldusväärsesse kohta.</string>
+  <string name="keep_tap_to_stop">Peatamiseks puuduta ükskõik kuhu</string>
+  <string name="keep_stop_done_title">Kõik valmis</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> õppis ära kõik sinu failid. Otsing tunneb neid nüüd.</string>
+  <string name="keep_stop_battery_title">Peatatud: aku on tühi</string>
+  <string name="keep_stop_battery">Aku on alla 20 protsendi. Ühenda laadija ja alusta uuesti edenemise kuvalt.</string>
+  <string name="keep_stop_hot_title">Peatatud: telefon on soe</string>
+  <string name="keep_stop_hot">Telefon läks liiga soojaks, nii et <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> peatus jahtumiseks. Saad hiljem uuesti alustada.</string>
+  <string name="keep_stop_unplugged_title">Peatatud: laadija ühendati lahti</string>
+  <string name="keep_stop_unplugged">Ühenda laadija tagasi ja alusta uuesti edenemise kuvalt.</string>
+  <string name="keep_stop_charger_title">Laadija ootamine</string>
+  <string name="keep_stop_charger">Akul teeb <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ainult kerge töö ja see on tehtud. Ühenda laadija ja alusta uuesti.</string>
+  <string name="keep_stop_paused_title">Peatatud: õppimine on pausil</string>
+  <string name="keep_stop_paused">Ava rakenduses <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> edenemise kuva, et näha põhjust ja jätkata.</string>
+  <string name="keep_screen_will_sleep">Ekraan lülitub nüüd tavapäraselt ise välja.</string>
+  <string name="keep_close">Sulge</string>
+  <string name="section_photos_videos_count">Fotod ja videod (%1$d)</string>
+  <string name="scope_add_files">Lisa failid</string>
+  <string name="scope_added_files_one">Lisati 1 kaust valitud failidest</string>
+  <string name="scope_added_files_many">Lisati %1$d kausta valitud failidest</string>
+  <string name="scope_added_files_partial">Lisati %1$d kausta; jäeti vahele %2$d toetamata või pilvefaili.</string>
+  <string name="scope_add_files_bad">Nende failide kausta ei õnnestunud lugeda. Vali selles seadmes salvestatud failid, mitte ainult pilves olevad üksused.</string>
+  <string name="action_more_for_file">Rohkem toiminguid failile %1$s</string>
+  <string name="action_open_containing_folder">Ava sisaldav kaust</string>
+  <string name="action_copy_file_path">Kopeeri failitee</string>
+  <string name="action_open_with">Ava rakendusega…</string>
+  <string name="snack_path_copied">Failitee kopeeritud</string>
+  <string name="snack_no_folder_app">Selle kausta avamiseks ei leitud failihaldurit.</string>
+  <string name="report_copy">Kopeeri aruanne</string>
+  <string name="report_copied">Aruanne kopeeritud</string>
+  <string name="player_play">Esita</string>
+  <string name="player_pause">Peata</string>
+  <string name="player_rewind_10">10 sekundit tagasi</string>
+  <string name="player_forward_10">10 sekundit edasi</string>
+  <string name="player_jump_match">Hüppa kohta %1$s</string>
+  <string name="player_open_external">Ava rakenduses</string>
+  <string name="player_error">Seda faili ei saanud siin esitada.</string>
+  <string name="player_loading">Esituse laadimine…</string>
+  <string name="player_seek_position">Esituse asukoht</string>
+  <string name="action_preview">Eelvaade</string>
+  <string name="action_show_preview">Näita eelvaadet</string>
+  <string name="preview_loading">Eelvaate laadimine…</string>
+  <string name="preview_unavailable">Selle faili eelvaade pole saadaval.</string>
+  <string name="preview_empty">See fail on tühi.</string>
+  <string name="preview_truncated">Kuvatakse esimesed %1$d rida</string>
+  <string name="preview_bytes_truncated">Kuvatakse selle faili algusosa</string>
+  <string name="preview_rows_cols">%1$d rida · %2$d veergu</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> on lukus</string>
+  <string name="lock_body">Ava telefoni sõrmejälje, näo, PIN-koodi või mustriga.</string>
+  <string name="lock_button">Ava lukust</string>
+  <string name="quick_device_locked">Otsimiseks ava telefoni lukk.</string>
+  <string name="lock_prompt_title">Ava <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lukust</string>
+  <string name="lock_prompt_subtitle">Kasuta telefoni ekraanilukku</string>
+  <string name="settings_section_privacy">Privaatsus</string>
+  <string name="privacy_lock_title">Lukusta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Küsi enne millegi näitamist sõrmejälge, nägu, PIN-koodi või mustrit.</string>
+  <string name="privacy_lock_needs_screen_lock">Määra esmalt telefoni ekraanilukk (Seaded, Turvalisus). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kasutab sama avamist.</string>
+  <string name="privacy_lock_on_prompt">Lülita <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lukk sisse</string>
+  <string name="privacy_lock_off_prompt">Lülita <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lukk välja</string>
+  <string name="privacy_lock_after_title">Lukusta uuesti pärast</string>
+  <string name="privacy_lock_after_now">Iga kord</string>
+  <string name="privacy_lock_after_minutes">%1$d min</string>
+  <string name="privacy_lock_after_hint">Kui kaua võib <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> taustal olla enne uuesti küsimist. Lukustub ka ekraani väljalülitamisel.</string>
+  <string name="privacy_recents_title">Peida <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hiljutistes rakendustes</string>
+  <string name="privacy_recents_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kaart on hiljutiste rakenduste loendis tühi. Miinus: ka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ekraanipildid on blokeeritud.</string>
+  <string name="privacy_show_title">Näita tundlikke tulemusi</string>
+  <string name="privacy_show_hint">Väljas: tundlikuks märgitud failid ja privaatsetes kaustades olevad failid jäävad tulemustest ja kiirpaneelist välja kuni avamiseni.</string>
+  <string name="privacy_show_prompt">Näita tundlikke tulemusi</string>
+  <string name="privacy_pin_note">Igaüks, kes teab sinu telefoni PIN-koodi, saab tundlikud tulemused avada. Rakendusel <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pole oma eraldi PIN-koodi.</string>
+  <string name="privacy_no_screen_lock_note">Sinu telefonil pole ekraanilukku, nii et igaüks, kes seda hoiab, saab avada <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ja kõike näha. Kaitseks määra ekraanilukk.</string>
+  <string name="privacy_folders_title">Privaatsed kaustad</string>
+  <string name="privacy_folders_hint">Kõike privaatses kaustas käsitletakse tundlikuna. Erinevalt välistatud kaustadest loetakse seda siiski, et saaksid pärast avamist otsida.</string>
+  <string name="privacy_folders_empty">Privaatseid kaustu pole.</string>
+  <string name="privacy_folders_add">Lisa privaatne kaust</string>
+  <string name="privacy_folders_bad">Seda kausta ei saa privaatseks märkida. Vali kaust telefoni põhimälust.</string>
+  <string name="privacy_folders_remove">Ära käsitle kausta %1$s enam privaatsena</string>
+  <string name="privacy_folders_remove_prompt">Eemalda kaust privaatsetest</string>
+  <string name="onb_lock_title">Lukusta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (valikuline)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> võib enne millegi näitamist küsida telefoni sõrmejälge, nägu, PIN-koodi või mustrit, et keegi sinu telefoniga otsida ei saaks. Saad seda Seadetes muuta.</string>
+  <string name="onb_lock_action">Lülita lukk sisse</string>
+  <string name="onb_lock_on">Lukk on sees</string>
+  <string name="onb_lock_no_screen_lock">Sinu telefonil pole veel ekraanilukku. Selle kasutamiseks määra see telefoni seadetes.</string>
+  <string name="privacy_hidden_chip">%1$d peidetud</string>
+  <string name="privacy_hidden_action">Näita</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">%1$d tundlik tulemus on peidetud. Topeltpuuduta avamiseks ja näitamiseks.</item>
+    <item quantity="other">%1$d tundlikku tulemust on peidetud. Topeltpuuduta avamiseks ja näitamiseks.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Tundlikud tulemused on nähtaval</string>
+  <string name="privacy_shown_action">Peida</string>
+  <string name="privacy_reveal_title">Näita tundlikke tulemusi</string>
+  <string name="privacy_reveal_subtitle">Kasuta telefoni ekraanilukku</string>
+  <string name="action_mark_sensitive">Märgi tundlikuks</string>
+  <string name="action_unmark_sensitive">Pole tundlik</string>
+  <string name="snack_marked_sensitive">Märgitud tundlikuks. Nüüd on see tulemustest peidetud.</string>
+  <string name="snack_unmarked_sensitive">Pole enam tundlik.</string>
+  <string name="sensitive_share_title">Jagada tundlikku üksust?</string>
+  <string name="sensitive_share_body">Märkisid selle tundlikuks. Saaja võib selle alles hoida ja edasi saata.</string>
+  <string name="sensitive_share_confirm">Jaga</string>
+  <string name="sensitive_copy_title">Kopeerida tundlikku üksust?</string>
+  <string name="sensitive_copy_body">Märkisid selle tundlikuks. Kõik, kuhu selle kleebid, saab faili enda.</string>
+  <string name="sensitive_copy_confirm">Kopeeri</string>
+  <string name="sensitive_cancel">Tühista</string>
+  <string name="settings_section_previews">Eelvaated</string>
+  <string name="settings_blur_title">Hägusta privaatsena tunduvad eelvaated</string>
+  <string name="settings_blur_hint">Automaatne, seega võib eksida. Hägustatakse ainult väike pilt; fail leitakse siiski üles. Puuduta silma selle näitamiseks.</string>
+  <string name="settings_blur_panel_title">Hägusta kiirotsingus</string>
+  <string name="settings_blur_panel_hint">Automaatne, seega võib eksida. Siin vaikimisi sees, sest paneel avaneb teiste rakenduste peal. Pildi näitamiseks peab telefon olema lukust lahti.</string>
+  <string name="settings_blur_needs_pack">Vajab allolevat lisa „Hägusta privaatsena tunduvad eelvaated“. Kuni seda pole lisatud, ei hägustata midagi.</string>
+  <string name="action_show_picture">Näita pilti</string>
+  <string name="preview_hidden">eelvaade peidetud, võib olla privaatne</string>
+  <string name="preview_checking">eelvaade peidetud kontrollimise ajaks</string>
+  <string name="quick_unlock_to_show">Selle pildi näitamiseks ava telefoni lukk.</string>
+  <string name="quick_name">Kiirotsing</string>
+  <string name="quick_shortcut_long">Kiirotsing sinu failidest</string>
+  <string name="quick_widget_hint">Otsi oma failidest</string>
+  <string name="quick_widget_description">Otsinguriba, mis avab <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kiirotsingu parajasti avatud rakenduse peal.</string>
+  <string name="quick_hint">Otsi oma failidest</string>
+  <string name="quick_close">Sulge kiirotsing</string>
+  <string name="quick_clear">Tühjenda</string>
+  <string name="quick_nothing">Päringule „%1$s“ ei leitud midagi.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> õpib veel sinu faile, nii et see võib muutuda.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pole veel sinu faile lugenud. Alustamiseks ava <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_open_findr">Ava <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Tähenduse otsimine…</string>
+  <string name="quick_copied">Kopeeritud. Kleebi see vestlusesse.</string>
+  <string name="quick_copy_failed">Seda faili ei saanud kopeerida.</string>
+  <string name="quick_no_app">Ükski rakendus ei saa seda faili avada.</string>
+  <string name="quick_add_tile_title">Lisada Kiirotsing kiirseadetesse?</string>
+  <string name="quick_add_tile_body">Siis saad oma faile otsida igast rakendusest kahe viipega.</string>
+  <string name="quick_add_tile_yes">Lisa paan</string>
+  <string name="quick_add_tile_no">Mitte praegu</string>
+  <string name="quick_widget_hint_expanded">Otsi fotosid, PDF-e, häält…</string>
+  <string name="quick_widget_chip_photos">Fotod</string>
+  <string name="quick_widget_chip_docs">PDF-id</string>
+  <string name="quick_widget_chip_screens">Ekraan</string>
+  <string name="quick_widget_chip_voice">Hääl</string>
+  <string name="quick_widget_chip_video">Video</string>
+  <string name="quick_full_app">Täisrakendus</string>
+  <string name="quick_settings_card_title">Otsi avaekraanilt</string>
+  <string name="quick_settings_card_body">Lisa avaekraanile otsinguriba, et leida fotosid, kviitungeid ja märkmeid igast rakendusest.</string>
+  <string name="quick_settings_add_widget">Lisa avaekraanile</string>
+  <string name="quick_settings_add_tile">Lisa kiirseadete paan</string>
+  <string name="quick_settings_pin_manual_hint">Hoia avaekraanil pikalt all, ava Vidinad ja vali <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Otsinguriba paigutamiseks vaata avaekraani.</string>
+  <string name="quick_settings_tile_added">Kiirotsingu paan lisatud.</string>
+  <string name="quick_share_action">Jaga</string>
+  <string name="quick_calc_label">Tulemus</string>
+  <string name="quick_calc_copy">Kopeeri</string>
+  <string name="quick_calc_copied">Kopeeritud</string>
+  <string name="settings_storage_remove_named">Eemalda <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Näita <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> täisteksti</string>
+  <string name="licences_hide_named">Peida <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> täistekst</string>
+  <string name="sheet_error_word">Probleem</string>
+  <string name="action_find_similar">Leia sarnased</string>
+  <string name="action_find_similar_help">Leia sarnased näitab fotosid, mis sarnanevad sellega.</string>
+  <string name="similar_chip">Sarnane failiga %1$s</string>
+  <string name="similar_remove">Lõpeta sarnaste otsimine</string>
+  <string name="similar_nothing_body">Miski sinu failides ei sarnane veel failiga %1$s.</string>
+  <string name="sort_best">Parim vaste</string>
+  <string name="sort_newest">Muutmiskuupäev (uusimad)</string>
+  <string name="sort_oldest">Muutmiskuupäev (vanimad)</string>
+  <string name="sort_created_newest">Loomiskuupäev (uusimad)</string>
+  <string name="sort_created_oldest">Loomiskuupäev (vanimad)</string>
+  <string name="sort_largest">Suurimad</string>
+  <string name="sort_smallest">Väikseimad</string>
+  <string name="sort_name">A–Ü</string>
+  <string name="sort_chip_best">Vaste</string>
+  <string name="sort_chip_newest">Uusimad</string>
+  <string name="sort_chip_oldest">Vanimad</string>
+  <string name="sort_chip_created_newest">Loodud</string>
+  <string name="sort_chip_created_oldest">Loodud</string>
+  <string name="sort_chip_largest">Suurimad</string>
+  <string name="sort_chip_smallest">Väikseimad</string>
+  <string name="sort_chip_name">Nimi</string>
+  <string name="sort_group">Sordi</string>
+  <string name="subtype_group">Failitüüp</string>
+  <string name="subtype_all">Kõik tüübid</string>
+  <string name="subtype_remove">Eemalda failitüübi filter</string>
+  <string name="subtype_spreadsheet_menu">Excel ja CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Tekst ja Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Tekst / MD</string>
+  <string name="subtype_code_menu">Kood ja andmed (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Kood / andmed</string>
+  <string name="view_mode_group">Vaaterežiim</string>
+  <string name="view_grid">Ruudustik</string>
+  <string name="view_list">Loend</string>
+  <string name="label_modified_short">Muud. %1$s</string>
+  <string name="label_created_short">Lood. %1$s</string>
+  <string name="date_any_time">Kuupäev</string>
+  <string name="date_group">Kuupäev</string>
+  <string name="date_today">Täna</string>
+  <string name="date_yesterday">Eile</string>
+  <string name="date_this_week">Sel nädalal</string>
+  <string name="date_last_week">Eelmisel nädalal</string>
+  <string name="date_this_month">Sel kuul</string>
+  <string name="date_last_month">Eelmisel kuul</string>
+  <string name="date_this_year">Sel aastal</string>
+  <string name="date_last_year">Eelmisel aastal</string>
+  <string name="date_weekend">Eelmisel nädalavahetusel</string>
+  <string name="date_last_night">Eile öösel</string>
+  <string name="date_this_morning">Täna hommikul</string>
+  <string name="date_this_afternoon">Täna pärastlõunal</string>
+  <string name="date_this_evening">Täna õhtul</string>
+  <string name="date_yesterday_morning">Eile hommikul</string>
+  <string name="date_yesterday_afternoon">Eile pärastlõunal</string>
+  <string name="date_yesterday_evening">Eile õhtul</string>
+  <string name="date_pick_range">Vali kuupäevad…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Eemalda kuupäevafilter</string>
+  <string name="date_from_words">%1$s, sinu otsingusõnadest</string>
+  <string name="date_picker_title">Vali esimene ja viimane päev</string>
+  <string name="date_picker_ok">Rakenda</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Viimane %d päev</item>
+    <item quantity="other">Viimased %d päeva</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Viimane %d nädal</item>
+    <item quantity="other">Viimased %d nädalat</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Viimane %d kuu</item>
+    <item quantity="other">Viimased %d kuud</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Viimane %d aasta</item>
+    <item quantity="other">Viimased %d aastat</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">%d päev tagasi</item>
+    <item quantity="other">%d päeva tagasi</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">%d nädal tagasi</item>
+    <item quantity="other">%d nädalat tagasi</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">%d kuu tagasi</item>
+    <item quantity="other">%d kuud tagasi</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">%d aasta tagasi</item>
+    <item quantity="other">%d aastat tagasi</item>
+  </plurals>
+  <string name="action_select">Vali</string>
+  <plurals name="select_count">
+    <item quantity="one">%d valitud</item>
+    <item quantity="other">%d valitud</item>
+  </plurals>
+  <string name="select_all">Vali kõik</string>
+  <string name="select_none">Ära vali midagi</string>
+  <string name="select_exit">Lõpeta valimine</string>
+  <string name="select_share_limit">Korraga saad jagada kuni %d faili.</string>
+  <string name="sensitive_share_body_many">Mõned neist on märgitud tundlikuks. Saaja võib need alles hoida ja edasi saata.</string>
+  <string name="sensitive_copy_body_many">Mõned neist on märgitud tundlikuks. Kõik, kuhu need kleebid, saab failid endid.</string>
+  <string name="snack_marked_sensitive_many">Märgitud tundlikuks. Nüüd on need tulemustest peidetud.</string>
+  <string name="snack_unmarked_sensitive_many">Märgistus eemaldatud. Need võivad jälle tulemustes ilmuda.</string>
+  <string name="nothing_in_dates">Ajavahemikus %1$s ei leitud midagi. Proovi muud kuupäeva.</string>
+  <string name="pack_speech_lg_name">Kõne luganda keeles</string>
+  <string name="pack_speech_nyn_name">Kõne njankole keeles</string>
+  <string name="pack_speech_ach_name">Kõne atšoli keeles</string>
+  <string name="pack_speech_sw_name">Kõne suahiili keeles</string>
+  <string name="pack_speech_xog_name">Kõne soga keeles (beeta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Njankole</string>
+  <string name="speech_language_ach">Atšoli</string>
+  <string name="speech_language_sw">Suahiili</string>
+  <string name="speech_language_xog">Soga</string>
+  <string name="pack_speech_language_benefit">Leiab öeldu %1$s keeles häälsõnumites ja videotes, mida inglise kõneotsing ei suuda lugeda. Meie testides tuli õige häälsõnum esimesena %2$d%% juhtudest, võrreldes %3$d%% ilma selleta.</string>
+  <string name="pack_speech_language_cost">Loeb muukeelse kõne teist korda läbi, seega võtavad need failid lugemisel rohkem aega, ja tulemus pole täiuslik: esineb üksikuid valesid sõnu. Ingliskeelset kõnet loetakse täpselt samamoodi nagu varem. Korraga üks kõnekeel; lisamälu kasutab ainult töötades.</string>
+  <string name="switch_on">Sees</string>
+  <string name="switch_off">Väljas</string>
+  <string name="language_title">Vali oma keel</string>
+  <string name="language_intro">Rakenduse <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ekraanid on selles keeles. Saad seda hiljem Seadetes muuta.</string>
+  <string name="language_system">Telefoni keel</string>
+  <string name="language_system_hint">Järgib sinu telefoni seadeid</string>
+  <string name="language_preview">Eelvaade</string>
+  <string name="settings_language">Keel</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">Seni %1$d · tähendus hetke pärast</item>
+    <item quantity="other">Seni %1$d · tähendus hetke pärast</item>
+  </plurals>
+  <string name="search_status_words">Sõnad kohe · tähendus hetke pärast</string>
+  <plurals name="search_status_found">
+    <item quantity="one">Leitud %1$d</item>
+    <item quantity="other">Leitud %1$d</item>
+  </plurals>
+  <string name="action_share_file">Jaga faili %1$s</string>
+  <string name="action_copy_file">Kopeeri fail %1$s</string>
+  <string name="preview_hidden_words">Tundub privaatne · puuduta nägemiseks</string>
+  <string name="preview_checking_words">Kontrollimine · puuduta nägemiseks</string>
+  <string name="filter_group">Milliseid faile näidata</string>
+  <string name="typing_learning">Õpib veel: %1$s / %2$s · tulemusi võib lisanduda</string>
+  <string name="typing_learning_charger">Õpib veel: %1$s / %2$s · ülejäänu laadimisel</string>
+  <string name="typing_learning_paused">Seni õpitud %1$s / %2$s · tulemusi võib lisanduda</string>
+  <string name="settings_colours">Värvid</string>
+  <string name="colours_sunlight">Päikesevalgus</string>
+  <string name="colours_sunlight_hint">Soe paber ja üks kollane, hästi loetav eredas päikeses.</string>
+  <string name="colours_wallpaper">Taustapildi värvid</string>
+  <string name="colours_wallpaper_hint">Võtab värvid sinu taustapildilt ja muutub koos sellega.</string>
+  <string name="settings_brightness">Hele või tume</string>
+  <string name="strip_group">Pildid videost umbes %1$s juures</string>
+  <string name="strip_open_at">Ava video kohast %1$s</string>
+  <string name="strip_open_at_match">Ava video kohast %1$s, vaste kohalt</string>
+  <string name="strip_peek_label">Näita pilte selle hetke ümbert</string>
+  <string name="strip_peek_around">Umbes %1$s</string>
+  <string name="strip_peek_hint">Puuduta pilti, et avada video sellest kohast.</string>
+</resources>

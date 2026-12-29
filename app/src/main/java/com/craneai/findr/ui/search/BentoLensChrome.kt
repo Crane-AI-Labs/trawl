@@ -178,8 +178,8 @@ private val SingleLineLensInput = InputTransformation {
  * after deliberate downward scrolling (24 px hair-trigger), and restores them on upward scroll or near top.
  */
 internal class ScrollMorphTracker(
-  private val collapseDeltaPx: Int = 24,
-  private val expandDeltaPx: Int = 28,
+  private val collapseDeltaPx: Int = 48,
+  private val expandDeltaPx: Int = 44,
   private val topUnlockOffsetPx: Int = 24,
   private val minCollapseIndex: Int = 0,
 ) {
@@ -308,10 +308,34 @@ internal fun rememberMorphChromeState(
   }
   LaunchedEffect(gridState, allowCollapse) {
     if (!allowCollapse) return@LaunchedEffect
+    var lastTotalItems = -1
     snapshotFlow {
-      val slack = gridState.canScrollForward || gridState.firstVisibleItemIndex > 0
-      Triple(gridState.firstVisibleItemIndex, gridState.firstVisibleItemScrollOffset, slack)
-    }.collect { (index, offset, slack) ->
+      val info = gridState.layoutInfo
+      val totalItems = info.totalItemsCount
+      val visibleItems = info.visibleItemsInfo
+      // Require genuine overflow beyond the viewport before collapsing so short lists ("Find similar", few hits +
+      // "Weaker matches") never collapse/re-expand at the bottom edge.
+      val hasMeaningfulSlack = gridState.canScrollForward &&
+        (visibleItems.size < totalItems ||
+          (visibleItems.lastOrNull()?.let { it.offset.y + it.size.height > info.viewportEndOffset + 48 } == true))
+      intArrayOf(
+        gridState.firstVisibleItemIndex,
+        gridState.firstVisibleItemScrollOffset,
+        if (hasMeaningfulSlack || gridState.firstVisibleItemIndex >= 2) 1 else 0,
+        totalItems,
+      )
+    }.collect { snap ->
+      val index = snap[0]
+      val offset = snap[1]
+      val slack = snap[2] == 1
+      val totalItems = snap[3]
+      // When the feed length changes (e.g., tapping "Show weaker matches"), re-anchor the tracker without toggling
+      // collapsed state so newly appended items never trigger a spurious layout/chrome jolt.
+      if (lastTotalItems >= 0 && totalItems != lastTotalItems) {
+        lastTotalItems = totalItems
+        return@collect
+      }
+      lastTotalItems = totalItems
       state.onScroll(index, offset, hasScrollSlack = slack)
     }
   }
@@ -370,8 +394,8 @@ internal fun SlimTopStrip(
   var logoTapWindowStart by remember { mutableStateOf(0L) }
   AnimatedVisibility(
     visible = visible,
-    enter = if (reduce) fadeIn(motionTween(true, 0)) else expandVertically(motionTween(false, Motion.Quick)) + fadeIn(motionTween(false, Motion.Quick)),
-    exit = if (reduce) fadeOut(motionTween(true, 0)) else shrinkVertically(motionTween(false, Motion.Quick)) + fadeOut(motionTween(false, Motion.Quick)),
+    enter = if (reduce) fadeIn(motionTween(true, 0)) else slideInVertically(motionTween(false, Motion.Quick)) { -it } + fadeIn(motionTween(false, Motion.Quick)),
+    exit = if (reduce) fadeOut(motionTween(true, 0)) else slideOutVertically(motionTween(false, Motion.Quick)) { -it } + fadeOut(motionTween(false, Motion.Quick)),
     modifier = modifier.fillMaxWidth(),
   ) {
     Row(

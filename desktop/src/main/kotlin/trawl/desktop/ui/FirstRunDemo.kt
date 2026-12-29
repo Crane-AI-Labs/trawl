@@ -57,7 +57,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import trawl.desktop.Platform
-import com.craneai.findr.core.HighlightMarkers
 import trawl.desktop.t
 
 /** Test and screenshot hooks for the first-screen demo. */
@@ -221,11 +220,11 @@ private fun DemoScene(scene: Int, art: DemoArt) {
       }
       DemoPlan.Scene.WIFI -> {
         Text(t("demo_head_screenshots"), style = SunType.CaptionBold, color = tk.ink2)
-        DemoFile(Icons.Phone, "Screenshot_20260912.png", t("demo_meta_wifi"), demoMarked("demo_snip_wifi"), null)
+        DemoFile(Icons.Phone, "Screenshot_20260912.png", t("demo_meta_wifi"), t("demo_snip_wifi"), null)
       }
       DemoPlan.Scene.RECEIPT -> {
         Text(t("demo_head_docs"), style = SunType.CaptionBold, color = tk.ink2)
-        DemoFile(Icons.Pdf, "Receipt_0412.pdf", t("demo_meta_receipt"), demoMarked("demo_snip_receipt"), null)
+        DemoFile(Icons.Pdf, "Receipt_0412.pdf", t("demo_meta_receipt"), t("demo_snip_receipt"), null)
       }
       DemoPlan.Scene.DOGS -> {
         Text(t("demo_head_photos"), style = SunType.CaptionBold, color = tk.ink2)
@@ -236,15 +235,11 @@ private fun DemoScene(scene: Int, art: DemoArt) {
       }
       DemoPlan.Scene.VOICE -> {
         Text(t("demo_head_voice"), style = SunType.CaptionBold, color = tk.ink2)
-        DemoFile(Icons.Mic, "PTT-20261003-WA0007.opus", t("demo_meta_voice"), demoMarked("demo_snip_voice"), t("demo_at", "0:42"))
+        DemoFile(Icons.Mic, "PTT-20261003-WA0007.opus", t("demo_meta_voice"), t("demo_snip_voice"), t("demo_at", "0:42"))
       }
     }
   }
 }
-
-/** Localized demo resource strings use translator-friendly « » markers; convert only those static demo strings to control markers. */
-private fun demoMarked(key: String): String =
-  t(key).replace('«', HighlightMarkers.OPEN).replace('»', HighlightMarkers.CLOSE)
 
 @Composable
 private fun Still(bitmap: ImageBitmap?, modifier: Modifier, time: String? = null) {

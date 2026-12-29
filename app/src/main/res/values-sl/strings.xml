@@ -1,0 +1,939 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Dokument</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Fotografija</string>
+  <string name="kind_screenshot">Posnetek zaslona</string>
+  <string name="kind_video">Video</string>
+  <string name="kind_audio">Zvok</string>
+  <string name="kind_other">Datoteka</string>
+  <string name="filter_all">Vse</string>
+  <string name="filter_photos">Fotografije</string>
+  <string name="filter_screenshots">Posnetki zaslona</string>
+  <string name="filter_videos">Videoposnetki</string>
+  <string name="filter_documents">Dokumenti</string>
+  <string name="filter_audio">Zvok</string>
+  <string name="kind_plural_screenshots">Posnetki zaslona</string>
+  <string name="kind_plural_photos">Fotografije</string>
+  <string name="kind_plural_documents">Dokumenti in PDF-ji</string>
+  <string name="kind_plural_videos">Videoposnetki</string>
+  <string name="kind_plural_audio">Zvok</string>
+  <string name="section_photos_videos">Fotografije in videoposnetki</string>
+  <string name="section_documents_text">Dokumenti in besedilo</string>
+  <string name="section_recent_documents">Nedavni dokumenti</string>
+  <string name="section_recent_photos_videos">Nedavne fotografije in videoposnetki</string>
+  <string name="badge_page">str. %1$d</string>
+  <string name="badge_at_time">ob %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d stran</item>
+    <item quantity="two">%d strani</item>
+    <item quantity="few">%d strani</item>
+    <item quantity="other">%d strani</item>
+  </plurals>
+  <string name="action_open">Odpri</string>
+  <string name="action_share">Deli</string>
+  <string name="action_copy">Kopiraj</string>
+  <string name="action_show_folder">Prikaži v mapi</string>
+  <string name="action_more">Več dejanj</string>
+  <string name="snack_copied">Kopirano</string>
+  <string name="meter_title_not_started">Branje se še ni začelo</string>
+  <string name="meter_title_scanning">Pregledovanje telefona</string>
+  <string name="meter_title_indexing">Spoznavanje datotek</string>
+  <string name="meter_title_needs_models">Čakanje na iskalne modele</string>
+  <string name="meter_title_up_to_date">Vse je posodobljeno</string>
+  <string name="meter_title_error">Nekaj je šlo narobe</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bo začel takoj, ko bo lahko videl vaše datoteke.</string>
+  <string name="meter_sub_scanning">Do zdaj najdenih datotek: %1$s.</string>
+  <string name="meter_sub_names_first">Najprej imena in besede, da lahko že iščete.</string>
+  <string name="meter_sub_progress_eta">Razumljenih %1$s od %2$s · še približno %3$s</string>
+  <string name="meter_sub_progress_estimating">Razumljenih %1$s od %2$s · ocenjevanje časa</string>
+  <string name="meter_sub_needs_charger">Zdaj delujejo imena in besede. Iskanje po pomenu se začne med polnjenjem.</string>
+  <string name="meter_sub_needs_models">Imena in besede že delujejo. Iskanje po pomenu se začne, ko bodo modeli na telefonu.</string>
+  <string name="meter_sub_reembed">Posodabljanje fotografij za novi model: %1$s od %2$s. Iskanje deluje naprej.</string>
+  <string name="meter_sub_reembed_eta">Posodabljanje fotografij za novi model: %1$s od %2$s · še približno %3$s</string>
+  <string name="meter_sub_reembed_battery">Posodabljanje fotografij za novi model: %1$s od %2$s. Preostalo se nadaljuje med polnjenjem.</string>
+  <string name="meter_sub_light_reading">Hiter pregled fotografij za iskanje. Polna kakovost se dokonča med polnjenjem.</string>
+  <string name="meter_sub_light_done">Vse je zdaj mogoče iskati. Polna kakovost se dokonča med polnjenjem.</string>
+  <string name="meter_sub_paused">Razumljenih %1$s od %2$s. Iskanje še vedno deluje.</string>
+  <string name="meter_sub_up_to_date">Datotek, pripravljenih za iskanje: %1$s.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">Datotek, pripravljenih za iskanje: %1$s. %2$d datoteke ni bilo mogoče prebrati, vendar jo še vedno najdete po imenu.</item>
+    <item quantity="two">Datotek, pripravljenih za iskanje: %1$s. %2$d datotek ni bilo mogoče prebrati, vendar ju še vedno najdete po imenu.</item>
+    <item quantity="few">Datotek, pripravljenih za iskanje: %1$s. %2$d datotek ni bilo mogoče prebrati, vendar jih še vedno najdete po imenu.</item>
+    <item quantity="other">Datotek, pripravljenih za iskanje: %1$s. %2$d datotek ni bilo mogoče prebrati, vendar jih še vedno najdete po imenu.</item>
+  </plurals>
+  <string name="meter_sub_error">Tapnite za podrobnosti.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d odstotkov razumljenih.</string>
+  <string name="meter_open_details">Prikaži podrobnosti branja</string>
+  <string name="pause_not_charging">Čakanje na polnilnik</string>
+  <string name="pause_not_charging_detail">Branje vsega v polni kakovosti porabi veliko baterije, zato <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ta del opravi med polnjenjem telefona. Iskanje medtem deluje.</string>
+  <string name="pause_too_hot">Ohlajanje</string>
+  <string name="pause_too_hot_detail">Telefon je topel, zato <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> naredi premor, da ga zaščiti. Sam bo nadaljeval, ko se telefon ohladi.</string>
+  <string name="pause_battery_low">Baterija je skoraj prazna</string>
+  <string name="pause_battery_low_detail">Baterija je pod 30 %%, zato <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bere le imena in besede, da prihrani preostanek. Sam bo nadaljeval, ko se telefon priključi na polnilnik.</string>
+  <string name="pause_user">Začasno ustavljeno</string>
+  <string name="pause_user_detail">Branje je začasno ustavljeno. Iskanje še vedno deluje za vse, kar se je <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> že naučil.</string>
+  <string name="pause_no_permission">Potreben je dostop do datotek</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ne vidi vaših datotek, dokler ne dovolite dostopa do vseh datotek. Samo jih bere in nikoli ničesar ne spreminja.</string>
+  <string name="pause_storage_low">Shramba telefona je skoraj polna</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> potrebuje nekaj prostora za svoj indeks. Sprostite nekaj prostora in nadaljeval bo sam.</string>
+  <string name="action_pause">Premor</string>
+  <string name="action_resume">Nadaljuj</string>
+  <string name="action_read_on_battery">Vseeno beri na bateriji</string>
+  <string name="action_allow_access">Dovoli dostop</string>
+  <string name="action_free_space">Sprosti prostor</string>
+  <string name="action_retry">Poskusi znova</string>
+  <string name="eta_under_minute">manj kot minuta</string>
+  <string name="eta_minutes">%d min</string>
+  <string name="eta_hours_single">%d h</string>
+  <string name="eta_hours_range">%1$d do %2$d h</string>
+  <string name="eta_while_charging">%1$s na polnilniku</string>
+  <string name="sheet_title">Branje vaših datotek</string>
+  <string name="sheet_detail_up_to_date">Vsaka datoteka, ki jo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vidi, je pripravljena. Nove se dodajo samodejno, ko se pojavijo.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pripravlja seznam vaših datotek. To traja minuto ali dve.</string>
+  <string name="sheet_detail_light_on_battery">Imena in besede se berejo zdaj, fotografije pa dobijo hiter pregled, zato iskanje že deluje. Polna kakovost, ki daje najboljše zadetke, se dokonča med polnjenjem telefona.</string>
+  <string name="sheet_detail_needs_charger">Imena in besede se berejo zdaj, zato iskanje že deluje. Razumevanje vsebine fotografij in dokumentov se začne, ko se telefon polni.</string>
+  <string name="sheet_detail_needs_models">Imena in besede se berejo zdaj, zato iskanje že deluje. Razumevanje vsebine fotografij in dokumentov se začne, ko bodo iskalni modeli na telefonu. Polnjenje tega prej ne bo zagnalo.</string>
+  <string name="sheet_detail_indexing">Najprej pridejo imena in besede, zato iskanje deluje skoraj takoj. Razumevanje vsebine fotografij in dokumentov traja dlje in se najbolje opravi čez noč na polnilniku.</string>
+  <string name="sheet_detail_error">Branje se je nepričakovano ustavilo. Vaši prejšnji rezultati so varni.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> še ni začel brati.</string>
+  <string name="sheet_by_kind">Po vrsti datoteke</string>
+  <string name="sheet_reading_now">Zdaj bere</string>
+  <string name="sheet_resumes_by_itself">Samodejno se nadaljuje, ko je to odpravljeno.</string>
+  <string name="level_searchable">Iskanje po imenu in besedah</string>
+  <string name="level_searchable_hint">Hitro. Omogoča iskanje datoteke po tem, kar piše v njej.</string>
+  <string name="level_understood">Razumljeno po pomenu</string>
+  <string name="level_understood_hint">Počasneje. Omogoča iskanje datoteke po tem, o čem govori.</string>
+  <string name="level_quicklook">Hiter pregled: fotografije in videoposnetki</string>
+  <string name="level_quicklook_hint">Hitro. Manjši model najde fotografije po tem, kar je na njih, pri iskanju v angleščini. Polne podrobnosti ga nadomestijo, ko je vsaka fotografija obdelana.</string>
+  <string name="meter_quicklook">Hiter pregled: %1$s od %3$s fotografij · Polne podrobnosti: %2$s od %3$s</string>
+  <string name="level_a11y">%1$s: %2$s od %3$s</string>
+  <string name="count_of">%1$s od %2$s</string>
+  <string name="stat_time_left">Preostali čas</string>
+  <string name="stat_speed">Hitrost</string>
+  <string name="stat_index_size">Velikost indeksa</string>
+  <string name="stat_model_size">Velikost modela</string>
+  <string name="stat_when_charging">Začne se na polnilniku</string>
+  <string name="stat_estimating">Ocenjevanje</string>
+  <string name="stat_measuring">Merjenje</string>
+  <string name="stat_done">Končano</string>
+  <string name="stat_rate_value">%1$s dat./h</string>
+  <string name="onb_next">Naprej</string>
+  <string name="onb_back">Nazaj</string>
+  <string name="onb_start">Zaženi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> potrebuje dostop do vseh datotek, preden lahko začne</string>
+  <string name="onb_allow_access">Dovoli dostop do datotek</string>
+  <string name="onb_page_of">Korak %1$d od %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> najde vaše dokumente, fotografije in posnetke zaslona po tem, kaj piše in kaj prikazujejo.</string>
+  <string name="welcome_point_ai_body">Umetna inteligenca, ki razume vaše datoteke, teče na tem telefonu. Nič se ne pošilja na strežnik.</string>
+  <string name="welcome_point_reads_title">Vaše datoteke samo bere</string>
+  <string name="welcome_point_reads_body">Nikoli ničesar ne spreminja, premika ali briše. Kadar koli lahko izbrišete vse, kar se je naučil.</string>
+  <string name="onb_choose_folders">Izberi mape</string>
+  <string name="onb1_eyebrow">Zasebno v zasnovi</string>
+  <string name="onb1_title">Vaše datoteke nikoli ne zapustijo tega telefona.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> najde dokumente, PDF-je, posnetke zaslona, fotografije, meme in videoposnetke po tem, kaj pišejo in kaj prikazujejo. Vse se dogaja tukaj, na tem telefonu.</string>
+  <string name="onb1_point_internet_title">Brez dovoljenja za internet</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> se sploh ne more povezati z internetom. Že sam Android mu preprečuje pošiljanje česar koli navzven.</string>
+  <string name="onb1_point_model_title">UI živi na vašem telefonu</string>
+  <string name="onb1_point_model_body">Model, ki razume vaše datoteke, EmbeddingGemma 2 podjetja Google, deluje na tem telefonu. Nič se ne pošilja na strežnik v obdelavo.</string>
+  <string name="onb1_point_delete_title">Vi imate nadzor</string>
+  <string name="onb1_point_delete_body">Preskočite katero koli mapo ali izbrišite vse, kar se je <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> naučil, kadar koli želite.</string>
+  <string name="onb2_eyebrow">Kaj se zgodi naprej</string>
+  <string name="onb2_title">Iskanje deluje v nekaj minutah. Razumevanje traja eno noč.</string>
+  <string name="onb2_step1_title">V nekaj minutah</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pripravi seznam vaših datotek ter prebere njihova imena in besede v njih. Iščete lahko takoj.</string>
+  <string name="onb2_step2_title">V naslednjih urah</string>
+  <string name="onb2_step2_body">Nato se nauči, o čem je vsaka fotografija in dokument, tako da iskanje, kot je „potrdilo za šolnino“, najde pravega, tudi če teh besed ni v njem. Za telefon je to počasno delo.</string>
+  <string name="onb2_step3_title">Večinoma med polnjenjem</string>
+  <string name="onb2_step3_body">Da prihrani baterijo, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> počasni del opravlja na polnilniku. Enkrat ga pustite priključenega čez noč. Napredek lahko spremljate, začasno ustavite ali kadar koli spremenite.</string>
+  <string name="onb3_eyebrow">Dve dovoljenji</string>
+  <string name="onb3_title">Dovolite aplikaciji <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ogled datotek</string>
+  <string name="onb3_files_title">Dostop do vseh datotek</string>
+  <string name="onb3_files_body">Potrebno za ogled datotek v vseh mapah, na primer dokumentov WhatsApp. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> samo bere. Nikoli ničesar ne spreminja, premika ali briše.</string>
+  <string name="onb3_files_action">Odpri nastavitve</string>
+  <string name="onb3_files_granted">Dovoljeno</string>
+  <string name="onb3_files_hint">Na seznamu, ki se odpre, vklopite „Dovoli dostop za upravljanje vseh datotek“ in se vrnite.</string>
+  <string name="onb3_notif_title">Obvestila (izbirno)</string>
+  <string name="onb3_notif_body">Samo zato, da vam <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sporoči, ko konča branje. Nič drugega.</string>
+  <string name="onb3_notif_action">Dovoli</string>
+  <string name="onb3_notif_granted">Dovoljeno</string>
+  <string name="onb4_eyebrow">Izbirni dodatki</string>
+  <string name="onb4_title">Dodati dodatke?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> deluje tudi brez njih. Vsak izboljša eno stvar. Vsak je datoteka, ki jo skopirate v Prenose, ker <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nikoli ne gre na splet.</string>
+  <string name="onb4_add">Dodaj</string>
+  <string name="onb4_not_now">Ne zdaj</string>
+  <string name="onb4_added">Dodano</string>
+  <string name="onb4_skipped">Preskočeno. Dodate ga lahko pozneje.</string>
+  <string name="onb4_footer">To lahko pozneje spremenite v Nastavitve → Dodatki.</string>
+  <string name="search_hint">Iščite po svojih datotekah</string>
+  <string name="search_hint_a11y">Iščite datoteke po tem, kar pišejo ali prikazujejo</string>
+  <string name="search_clear">Počisti iskanje</string>
+  <string name="search_searching">Iskanje</string>
+  <string name="search_settings">Nastavitve</string>
+  <string name="search_nothing_title">Ni zadetkov</string>
+  <string name="search_nothing_body">Nobena datoteka se ne ujema z „%1$s“.</string>
+  <string name="search_nothing_try_all">Poskusite z manj ali drugimi besedami ali iščite v Vse.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> še vedno spoznava vaše datoteke, zato se to lahko spremeni. Poskusite znova malo pozneje.</string>
+  <string name="search_repairing_note">Iskanje se samo popravlja. Imena in besede še vedno delujejo; iskanje po pomenu se vrne čez nekaj minut.</string>
+  <string name="search_incomplete_note">Imena in besede že delujejo. Iskanje po pomenu se še uči, zato se lahko pojavi še več zadetkov.</string>
+  <string name="search_incomplete_note_charger">Imena in besede že delujejo. Iskanje po pomenu (na primer „motor“ za fotografijo motorja) se začne, ko se telefon polni.</string>
+  <string name="search_weak_toggle">Šibkejši zadetki (%1$d)</string>
+  <string name="search_weak_only">Ni močnih zadetkov. To so najbližji.</string>
+  <string name="search_weak_expand">Prikaži šibkejše zadetke</string>
+  <string name="search_weak_collapse">Skrij šibkejše zadetke</string>
+  <string name="search_fresh_title">Še ni ničesar za prikaz</string>
+  <string name="search_fresh_body">Takoj ko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vidi vaše datoteke, se tukaj prikažejo najnovejše. Za iskanje tipkajte zgoraj.</string>
+  <string name="search_recent_empty_filter">Še ni datotek te vrste.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> še ne vidi vaših datotek</string>
+  <string name="access_banner_body">Dovolite dostop do vseh datotek, da jih lahko bere. Nikoli ničesar ne spreminja.</string>
+  <string name="snack_no_app">Nobena aplikacija na tem telefonu ne more odpreti te datoteke.</string>
+  <string name="snack_sample">To je vzorčna datoteka, zato je ni mogoče odpreti.</string>
+  <string name="settings_title">Nastavitve</string>
+  <string name="settings_back">Nazaj</string>
+  <string name="settings_section_reading">Branje</string>
+  <string name="learn_speed_title">Hitrost učenja</string>
+  <string name="learn_gentle">Nežno</string>
+  <string name="learn_gentle_hint">Bere samo med polnjenjem z manj nitmi. Najmanjša poraba baterije in segrevanje; vse novo počaka na polnilnik.</string>
+  <string name="learn_balanced">Uravnoteženo</string>
+  <string name="learn_balanced_hint">Običajen način. Na polnilniku prebere celotno galerijo; na bateriji delujejo samo nove datoteke in hiter pregled.</string>
+  <string name="learn_fast">Hitro</string>
+  <string name="learn_fast_hint">Bere vse tudi na bateriji in počaka le, ko uporabljate drugo aplikacijo. Konča hitreje, porabi več baterije in bolj segreva telefon.</string>
+  <string name="settings_section_kinds">Kaj brati</string>
+  <string name="settings_recordings">Glasovna sporočila in posnetki</string>
+  <string name="settings_recordings_hint">Prebere izgovorjeno in zvoke, da jih lahko iščete.</string>
+  <string name="settings_deeper">Globlje iskanje zvoka (počasno): glasba in drugi zvoki</string>
+  <string name="settings_deeper_hint">Najde zvoke po tem, kako zvenijo, ne le po besedah. Na osnovnem telefonu porabi približno 15 sekund obdelave na minuto zvoka.</string>
+  <string name="settings_section_addons">Dodatki</string>
+  <string name="addons_intro">Izbirni dodatki, ki izboljšajo iskanje. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nikoli ne gre na splet, zato vsakega najprej skopirate v Prenose. Vse ostane na tem telefonu.</string>
+  <string name="addons_status_not_added">Ni dodano</string>
+  <string name="addons_status_adding">Dodajanje</string>
+  <string name="addons_status_added">Dodano</string>
+  <string name="addons_status_soon">Kmalu</string>
+  <string name="addons_size">Velikost: %1$s</string>
+  <string name="addons_add">Dodaj</string>
+  <string name="addons_add_with_size">Dodaj (%1$s)</string>
+  <string name="addons_remove">Odstrani, sprosti %1$s</string>
+  <string name="addons_on">Vklopljeno</string>
+  <string name="addons_off">Izklopljeno</string>
+  <string name="addons_adding_pct">Preverjanje in dodajanje… %1$d%%</string>
+  <string name="addons_adding">Preverjanje in dodajanje…</string>
+  <string name="addons_try_again">Poskusi znova</string>
+  <string name="addons_soon_hint">Še ni pripravljeno. Tukaj se bo prikazalo, ko bo.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ni našel %1$s v Prenosih. Skopirajte datoteko tja in poskusite znova.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> potrebuje dostop do vseh datotek za branje Prenosov. Vklopite ga in poskusite znova.</string>
+  <string name="addons_problem_bad">Datoteka v Prenosih je poškodovana ali napačna, zato je <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ni uporabil. Skopirajte jo znova in poskusite še enkrat.</string>
+  <string name="addons_problem_unavailable">Tega dodatka v tej različici še ni mogoče dodati.</string>
+  <string name="addons_add_title">Dodaj %1$s</string>
+  <string name="addons_add_install">Namesti</string>
+  <string name="addons_download_browser">Prenesi v brskalniku</string>
+  <string name="addons_download_return_hint">Ko se datoteka prenese v Prenose, se vrnite sem in tapnite Namesti.</string>
+  <string name="addons_no_browser">Ni najdenega brskalnika za odpiranje povezave za prenos.</string>
+  <string name="addons_remove_title">Odstraniti %1$s?</string>
+  <string name="addons_remove_body">S tem sprostite %1$s in ga izklopite. Besede in pomeni, ki se jih je <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> že naučil, ostanejo, dokler se te datoteke znova ne preberejo. Kadar koli ga lahko znova dodate.</string>
+  <string name="addons_remove_confirm">Odstrani</string>
+  <string name="settings_section_excluded">Preskočene mape</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ne bo bral ničesar v teh mapah.</string>
+  <string name="settings_excluded_empty">Nobene. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bere vsako mapo, ki jo vidi.</string>
+  <string name="settings_excluded_remove">Ne preskakuj več %1$s</string>
+  <string name="settings_excluded_bad">Te mape ni mogoče izbrati tukaj. Izberite mapo v glavni shrambi telefona.</string>
+  <string name="onb_scope_eyebrow">Vaša izbira</string>
+  <string name="scope_title">Kaj naj <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> išče?</string>
+  <string name="scope_intro">Izklopite vse, česar ne želite v rezultatih. Te datoteke takoj izginejo iz iskanja in se vrnejo, če jih znova vklopite.</string>
+  <string name="scope_counts_unknown">Število datotek se prikaže, ko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vidi vaše datoteke.</string>
+  <string name="scope_private">Skrite mape, mape z oznako .nomedia in zasebne mape drugih aplikacij se nikoli ne berejo.</string>
+  <string name="scope_added_title">Mape, ki ste jih dodali</string>
+  <string name="scope_add">Dodaj mapo</string>
+  <string name="scope_added_remove">Nehaj iskati v %1$s</string>
+  <string name="scope_exclude">Izključi mapo</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d datoteka je bila prevelika za pomnilnik tega telefona, zato je bila izpuščena. Vse drugo je mogoče iskati.</item>
+    <item quantity="two">%1$d datoteki sta bili preveliki za pomnilnik tega telefona, zato sta bili izpuščeni. Vse drugo je mogoče iskati.</item>
+    <item quantity="few">%1$d datoteke so bile prevelike za pomnilnik tega telefona, zato so bile izpuščene. Vse drugo je mogoče iskati.</item>
+    <item quantity="other">%1$d datotek je bilo prevelikih za pomnilnik tega telefona, zato so bile izpuščene. Vse drugo je mogoče iskati.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d datoteke ni bilo mogoče prebrati (poškodovana ali zapis, ki ga ta telefon ne more odpreti). Še vedno jo lahko najdete po imenu.</item>
+    <item quantity="two">%1$d datotek ni bilo mogoče prebrati (poškodovani ali zapis, ki ga ta telefon ne more odpreti). Še vedno ju lahko najdete po imenu.</item>
+    <item quantity="few">%1$d datotek ni bilo mogoče prebrati (poškodovane ali zapis, ki ga ta telefon ne more odpreti). Še vedno jih lahko najdete po imenu.</item>
+    <item quantity="other">%1$d datotek ni bilo mogoče prebrati (poškodovane ali zapis, ki ga ta telefon ne more odpreti). Še vedno jih lahko najdete po imenu.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s datoteka</item>
+    <item quantity="two">%1$s datoteki</item>
+    <item quantity="few">%1$s datoteke</item>
+    <item quantity="other">%1$s datotek</item>
+  </plurals>
+  <string name="scope_group_camera">Kamera</string>
+  <string name="scope_group_screenshots">Posnetki zaslona</string>
+  <string name="scope_group_whatsapp_images">Slike WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Videoposnetki WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Dokumenti WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Glasovna sporočila WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Stanje WhatsApp</string>
+  <string name="scope_group_downloads">Prenosi</string>
+  <string name="scope_group_documents">Dokumenti</string>
+  <string name="scope_group_music">Glasba in posnetki</string>
+  <string name="scope_group_other">Druge mape</string>
+  <string name="settings_section_storage">Porabljena shramba</string>
+  <string name="settings_storage_index">Iskalni indeks</string>
+  <string name="settings_storage_model">Model UI</string>
+  <string name="settings_delete">Izbriši vse, kar <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ve</string>
+  <string name="settings_delete_hint">Izbriše vse, kar je <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> prebral iz vaših datotek, ter začasne datoteke. Vaše datoteke ostanejo nedotaknjene.</string>
+  <string name="settings_delete_title">Izbrisati vse, kar <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ve?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zdaj izbriše svoj indeks vaših datotek: njihova imena, besede v dokumentih, besedilo, prebrano s fotografij in posnetkov zaslona, govor, zapisan iz videoposnetkov in glasovnih sporočil, ter opombe UI o posamezni datoteki. Izbrišejo se tudi začasne datoteke in poročila o težavah.\n\nVaše datoteke ostanejo nedotaknjene. Nastavitve ostanejo, vključno s preskočenimi mapami.\n\n<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nato preneha brati. Iskanje ostane prazno, dokler ne tapnete Nadaljuj.</string>
+  <string name="settings_delete_done">Izbrisano %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> je začasno ustavljen, dokler ne tapnete Nadaljuj.</string>
+  <string name="settings_storage_model_hint">Potrebno za iskanje po pomenu.</string>
+  <string name="settings_storage_index_hint">Podatkovna zbirka in njen dnevnik.</string>
+  <string name="settings_storage_estimate">Ko so prebrane vse datoteke</string>
+  <string name="settings_storage_estimate_value">Približno %1$s</string>
+  <string name="settings_storage_memory">Pomnilnik med iskanjem</string>
+  <string name="settings_storage_memory_hint">Zaseden le, ko je <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> odprt. Približno %1$s, ko so prebrane vse datoteke.</string>
+  <string name="settings_storage_remove">Odstrani</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nikoli ne porablja mobilnih podatkov: nima dostopa do interneta.</string>
+  <string name="settings_delete_confirm">Izbriši</string>
+  <string name="settings_cancel">Prekliči</string>
+  <string name="settings_section_appearance">Videz</string>
+  <string name="settings_theme_system">Sistemski</string>
+  <string name="settings_theme_light">Svetel</string>
+  <string name="settings_theme_dark">Temen</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> se je nepričakovano ustavil. Pošljete poročilo za pomoč pri odpravi?</string>
+  <string name="report_card_body">Poročilo ne vsebuje imen datotek, iskanj ali besedila iz vaših datotek. Najprej ga preberete, nič pa se ne pošlje, dokler ne pritisnete Pošlji v svoji e-poštni aplikaciji.</string>
+  <string name="report_send">Pošlji</string>
+  <string name="report_not_now">Ne zdaj</string>
+  <string name="report_view">Ogled poročila</string>
+  <string name="report_close">Zapri</string>
+  <string name="report_send_email">Pošlji po e-pošti</string>
+  <string name="report_send_whatsapp">Pošlji prek WhatsAppa</string>
+  <string name="report_send_whatsapp_file">Pošlji celotno poročilo v WhatsAppu</string>
+  <string name="report_no_email">Na tem telefonu ni e-poštne aplikacije. Za branje uporabite Ogled poročila ali namestite e-poštno aplikacijo.</string>
+  <string name="report_no_whatsapp">WhatsAppa ni bilo mogoče odpreti.</string>
+  <string name="report_building">Priprava poročila…</string>
+  <string name="report_dialog_title">Poročilo o težavi</string>
+  <string name="report_dialog_hint">To je vse, kar bi bilo poslano. Vaše datoteke, mape in iskanja niso vključeni.</string>
+  <string name="settings_section_report">Prijavi težavo</string>
+  <string name="settings_report_hint">Odpre vašo e-poštno aplikacijo s pripravljenim poročilom. Vsebuje podatke o telefonu, različico aplikacije <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> in napake, ki jih je <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zaznal, brez imen datotek, iskanj ali besedila iz datotek. Najprej ga pregledate in nič se ne pošlje, dokler tam ne pritisnete Pošlji.</string>
+  <string name="settings_report_note">Kaj je šlo narobe? (izbirno)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na tem telefonu hrani največ 10 poročil, približno 100 KB. Možnost „Izbriši vse, kar <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ve“ jih odstrani.</string>
+  <string name="settings_section_about">O aplikaciji</string>
+  <string name="settings_about_version">Različica %1$s</string>
+  <string name="settings_about_model">Iskanje poganja EmbeddingGemma 2 podjetja Google (Apache 2.0), v celoti na tem telefonu.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nima dovoljenja za internet. Vaše datoteke in vse, kar se nauči iz njih, nikoli ne zapustijo telefona.</string>
+  <string name="settings_about_maker">Ustvaril Crane AI Labs.</string>
+  <string name="settings_check_updates">Preveri posodobitve</string>
+  <string name="settings_check_updates_hint">Odpre stran za prenose v brskalniku.</string>
+  <string name="settings_licences">Licence in zahvale</string>
+  <string name="licences_title">Licence in zahvale</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> temelji na spodnjih projektih. Ta obvestila zahtevajo licence, z njimi pa se tudi zahvaljujemo.</string>
+  <string name="licences_section_required">Obvestila</string>
+  <string name="licences_section_components">Vse ostalo v aplikaciji <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Celotna besedila licenc</string>
+  <string name="licences_show">Prikaži celotno besedilo</string>
+  <string name="licences_hide">Skrij celotno besedilo</string>
+  <string name="settings_close">Zapri</string>
+  <string name="section_apps">Aplikacije</string>
+  <string name="app_badge_label">Aplikacija</string>
+  <string name="app_open_failed">Ni bilo mogoče odpreti %1$s.</string>
+  <string name="bg_title">Ta telefon začasno ustavlja aplikacije</string>
+  <string name="bg_body">Nekateri telefoni, vključno s tem, ustavijo aplikacije pri izklopljenem zaslonu, zato se <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uči, ko je odprt. Za veliko galerijo uporabite Nadaljuj učenje čez noč na polnilniku.</string>
+  <string name="bg_open">Odpri nastavitve telefona</string>
+  <string name="bg_settings_section">Na tem telefonu</string>
+  <string name="bg_settings_hint">Nekateri telefoni, vključno s tem, ustavijo aplikacije pri izklopljenem zaslonu, zato se <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uči, ko je odprt. Za veliko galerijo uporabite Nadaljuj učenje na polnilniku. Spodnja nastavitev telefona le omogoči ponovni zagon aplikacije po vnovičnem zagonu.</string>
+  <string name="bgs_title">Samsung lahko ponoči ustavi to aplikacijo</string>
+  <string name="bgs_body">Telefoni Samsung lahko ponoči uspavajo ali zaprejo aplikacije, zato <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> preneha spoznavati vaše datoteke. V razdelku Baterija za <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> izberite Neomejeno.</string>
+  <string name="bgs_open">Odpri nastavitve baterije</string>
+  <string name="bgx_title">Dovolite aplikaciji <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> branje, ko je ne uporabljate</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bere vaše datoteke v ozadju in se ustavi, kadar uporabljate drugo aplikacijo. To le prepreči Androidu, da bi jo uspaval.</string>
+  <string name="bgx_allow">Dovoli branje v ozadju</string>
+  <string name="bgx_not_now">Ne zdaj</string>
+  <string name="bgx_granted">Dovoljeno. Android je ne bo uspaval.</string>
+  <string name="bgx_denied">Ni dovoljeno. To lahko pozneje spremenite v Nastavitvah.</string>
+  <string name="bgx_page_hint">Na strani, ki se odpre, izberite „Neomejeno“ (na nekaterih telefonih „Ni optimizirano“) in se vrnite.</string>
+  <string name="bento_offline_badge">BREZ POVEZAVE</string>
+  <string name="bento_filter_by_kind">FILTRIRAJ PO VRSTI</string>
+  <string name="bento_files_offline">%1$s DATOTEK BREZ POVEZAVE</string>
+  <string name="bento_total_files_compact">%1$s dat.</string>
+  <string name="bento_open_filters">Odpri filtre in razvrščanje</string>
+  <string name="bento_close_filters">Zapri filtre</string>
+  <string name="bento_expand_search">Razširi iskalno vrstico</string>
+  <string name="bento_search_placeholder_pill">Iskanje</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Iskalna vrstica je pomanjšana, %1$s, %2$s. Tapnite za razširitev.</string>
+  <string name="bento_more_sorts">Več načinov razvrščanja</string>
+  <string name="bento_sheet_dismiss_desc">Zapri ploščo filtrov</string>
+  <string name="topics_title">Teme</string>
+  <string name="topics_subtitle">Samodejne zbirke po vaših mapah — brez premikanja datotek</string>
+  <string name="topics_header_summary">Teme: %1$s · Datoteke: %2$s</string>
+  <string name="topics_card_meta">Datoteke: %1$s · Mape: %2$s</string>
+  <string name="topics_loading">Iskanje tem med vašimi datotekami…</string>
+  <string name="topics_refresh">Osveži teme</string>
+  <string name="topics_empty_title">Še ni tem</string>
+  <string name="topics_empty_body">Ko vaša knjižnica dokonča branje datotek, se sorodni dokumenti in fotografije samodejno prikažejo tukaj.</string>
+  <string name="clean_retry">Poskusi znova</string>
+  <string name="organize_title">Uredi</string>
+  <string name="organize_subtitle">Pred premikanjem si oglejte predogled pametnih map</string>
+  <string name="organize_storage_label">Shramba</string>
+  <string name="organize_strategy_smart">Pametne mape</string>
+  <string name="organize_strategy_type">Po vrsti datoteke</string>
+  <string name="organize_strategy_date">Po datumu</string>
+  <string name="organize_access_needed">Dovolite dostop do vseh datotek, da lahko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> urejeno premika datoteke v mape.</string>
+  <string name="organize_allow_access">Dovoli dostop</string>
+  <string name="organize_scanning">Priprava predlogov map…</string>
+  <string name="organize_no_folders">Nobena mapa še ni pripravljena za urejanje.</string>
+  <string name="organize_nothing_to_move">Ta mapa je že videti urejena.</string>
+  <string name="organize_plan_summary">%1$s datotek v %2$s map</string>
+  <string name="organize_badge_existing">Obstoječa mapa</string>
+  <string name="organize_badge_new">Nova mapa</string>
+  <string name="organize_folder_count">Datotek: %1$s</string>
+  <string name="organize_apply_cta">Uredi datoteke (%1$s)</string>
+  <string name="organize_applying">Urejanje…</string>
+  <string name="organize_undo">Razveljavi</string>
+  <string name="organize_applied_summary">Urejenih datotek: %1$s.</string>
+  <string name="organize_undone_summary">Obnovljenih datotek na prvotno mesto: %1$s.</string>
+  <string name="datamap_title">Vaš zemljevid podatkov</string>
+  <string name="datamap_counts">Datoteke: %1$s · Ozvezdja: %2$s</string>
+  <string name="datamap_controls_hint">Povlecite za vrtenje · Stisnite za povečavo · Tapnite zvezdo</string>
+  <string name="datamap_reset_view">Ponastavi pogled</string>
+  <string name="datamap_close">Zapri zemljevid podatkov</string>
+  <string name="datamap_loading">Izrisovanje vaše knjižnice…</string>
+  <string name="datamap_empty_title">Vaše nebo je še tiho</string>
+  <string name="datamap_empty_body">Ko bo prebranih več datotek, se bodo tukaj pojavila ozvezdja vaše knjižnice.</string>
+  <string name="datamap_open_file">Odpri</string>
+  <string name="datamap_all_stars">Vse</string>
+  <string name="datamap_zoom_in">Povečaj</string>
+  <string name="datamap_zoom_out">Pomanjšaj</string>
+  <string name="bento_tools_heading">ZBIRKE IN UREJANJE</string>
+  <string name="top_clean_action">Počisti</string>
+  <string name="clean_hub_title">Počisti</string>
+  <string name="clean_hub_tab_clean">Počisti</string>
+  <string name="clean_hub_tab_organize">Uredi</string>
+  <string name="clean_hub_refresh">Znova preglej</string>
+  <string name="clean_scanning">Iskanje prostora, ki ga lahko sprostite…</string>
+  <string name="clean_hero_reclaim_title">Sprostite do %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">Dodatne kopije in stari posnetki zaslona za pregled: %1$s</string>
+  <string name="clean_hero_large_only_title">%1$s v velikih datotekah</string>
+  <string name="clean_hero_large_only_subtitle">Podvojitev ni — če potrebujete prostor, preglejte velike datoteke (%1$s)</string>
+  <string name="clean_hero_tidy_title">Vaša shramba je videti urejena</string>
+  <string name="clean_hero_tidy_subtitle">Ni najdenih dvojnikov, zaporednih posnetkov ali starih posnetkov zaslona.</string>
+  <string name="clean_hero_cta_duplicates">Preglej dvojnike</string>
+  <string name="clean_hero_cta_similar">Preglej podobne fotografije</string>
+  <string name="clean_hero_cta_screenshots">Preglej stare posnetke zaslona</string>
+  <string name="clean_hero_cta_large">Preglej velike datoteke</string>
+  <string name="clean_hero_cta_organize">Uredi mape</string>
+  <string name="clean_bucket_exact_title">Natančni dvojniki</string>
+  <string name="clean_bucket_exact_sub">Enake kopije, ki zasedajo dodaten prostor</string>
+  <string name="clean_bucket_similar_title">Podobne fotografije</string>
+  <string name="clean_bucket_similar_sub">Zaporedni posnetki in skoraj enake fotografije</string>
+  <string name="clean_bucket_similar_go_note">Vizualno primerjanje fotografij je na voljo v polni različici</string>
+  <string name="clean_bucket_large_title">Velike datoteke</string>
+  <string name="clean_bucket_large_sub">Datoteke, velike 25 MB ali več</string>
+  <string name="clean_bucket_screenshots_title">Stari posnetki zaslona</string>
+  <string name="clean_bucket_screenshots_sub">Posnetki zaslona, starejši od 30 dni</string>
+  <string name="clean_bucket_groups_meta">Skupine: %1$s · %2$s</string>
+  <string name="clean_bucket_files_meta">Datoteke: %1$s · %2$s</string>
+  <string name="clean_bucket_empty">Ni zadetkov</string>
+  <string name="clean_bucket_detail_empty">Tukaj ni več ničesar za čiščenje.</string>
+  <string name="clean_match_exact">Natančno ujemanje</string>
+  <string name="clean_match_similar">%1$s %% podobno</string>
+  <string name="clean_reclaim_amount">Sprosti %1$s</string>
+  <string name="clean_keep_project">OBDRŽI · Projektna datoteka</string>
+  <string name="clean_keep_quality">OBDRŽI · Najboljša kakovost</string>
+  <string name="clean_keep_original">OBDRŽI · Izvirnik</string>
+  <string name="clean_keep_folder">OBDRŽI · Urejen imenik</string>
+  <string name="clean_keep_name">OBDRŽI · Izvirno ime</string>
+  <string name="clean_keep_larger">OBDRŽI · Večja datoteka</string>
+  <string name="clean_select_extras">Izberi odvečne</string>
+  <string name="clean_clear_selection">Počisti</string>
+  <string name="clean_trash_cta">Premakni v Smetnjak: %1$s (%2$s)</string>
+  <string name="clean_trashing">Premikanje v Smetnjak…</string>
+  <string name="clean_trash_confirm_title">Premakniti %1$s datotek v Smetnjak?</string>
+  <string name="clean_trash_confirm_body">To sprosti %1$s. Datoteke v Smetnjaku lahko iz Smetnjaka telefona obnovite v 30 dneh.</string>
+  <string name="clean_trash_confirm_direct_body">To trajno odstrani %1$s datotek, ki ne morejo uporabiti sistemskega Smetnjaka. Pred nadaljevanjem preverite izbor.</string>
+  <string name="clean_trash_confirm_action">Premakni v Smetnjak</string>
+  <string name="clean_trash_cancel">Prekliči</string>
+  <string name="clean_trash_done">Premaknjenih datotek v Smetnjak: %1$s (sproščenih %2$s).</string>
+  <string name="clean_trash_partial_error">Ni bilo mogoče premakniti %1$s datotek. Preverite dostop do shrambe in poskusite znova.</string>
+  <string name="organize_folder_label">Mapa</string>
+  <string name="organize_choose_folder">Izberi mapo</string>
+  <string name="organize_strategy_short_smart">Pametno</string>
+  <string name="organize_strategy_short_type">Vrsta</string>
+  <string name="organize_strategy_short_date">Datum</string>
+  <string name="clean_preview_action">Predogled datoteke</string>
+  <string name="clean_preview_open_external">Odpri v aplikaciji</string>
+  <string name="clean_preview_share">Deli</string>
+  <string name="clean_preview_close">Zapri</string>
+  <string name="clean_preview_private_title">Zasebna fotografija je skrita</string>
+  <string name="clean_preview_private_reveal">Tapnite za prikaz</string>
+  <string name="clean_preview_unavailable">Vizualni predogled za to vrsto datoteke ni na voljo.</string>
+  <string name="clean_bucket_one_group">1 skupina · %1$s</string>
+  <string name="clean_bucket_one_file">1 datoteka · %1$s</string>
+  <string name="clean_badge_keep_short">OBDRŽI</string>
+  <string name="clean_reason_project_short">Projektna datoteka</string>
+  <string name="clean_reason_quality_short">Najboljša kakovost</string>
+  <string name="clean_reason_original_short">Izvirnik</string>
+  <string name="clean_reason_folder_short">Urejena mapa</string>
+  <string name="clean_reason_name_short">Izvirno ime</string>
+  <string name="clean_reason_larger_short">Večja datoteka</string>
+  <string name="clean_compare_action">Primerjaj</string>
+  <string name="clean_compare_title">Primerjaj fotografije</string>
+  <string name="clean_compare_top_label">ZGORAJ</string>
+  <string name="clean_compare_bottom_label">SPODAJ</string>
+  <string name="clean_compare_copy_of">Kopija %1$s od %2$s</string>
+  <string name="clean_compare_pinch_hint">Stisnite za sinhronizirano povečavo</string>
+  <string name="clean_compare_keep_top">Obdrži zgornjo</string>
+  <string name="clean_compare_keep_bottom">Obdrži spodnjo</string>
+  <string name="clean_compare_keep_both">Obdrži obe</string>
+  <string name="clean_compare_zoom_reset">Ponastavi povečavo</string>
+  <string name="clean_tile_select_trash">Izberi za Smetnjak</string>
+  <string name="clean_tile_selected_trash">Izbrano za Smetnjak</string>
+  <string name="clean_section_visual_media">Fotografije in videoposnetki</string>
+  <string name="clean_section_other_files">Dokumenti in druge datoteke</string>
+  <string name="clean_deselect_all">Prekliči ves izbor</string>
+  <string name="clean_select_duplicates">Izberi dvojnike</string>
+  <string name="clean_select_all">Izberi vse</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zamegli predoglede, ki so morda zasebni. Tapnite za prikaz. To lahko izklopite v Nastavitvah.</string>
+  <string name="models_eyebrow">En prenos</string>
+  <string name="models_title">Pridobite iskalne modele</string>
+  <string name="models_body">Če lahko, uporabite Wi-Fi: ena datoteka velikosti %1$d MB, prenesena enkrat. Imena in besede delujejo takoj. Iskanje po pomenu je boljše, ko se <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> uči, najboljše pa po eni noči na polnilniku.</string>
+  <string name="models_get">Pridobi modele (%1$d MB)</string>
+  <string name="models_search_installed">Iskalni model je nameščen.</string>
+  <string name="models_missing_packs">Iskalni model je nameščen. Manjkajoči paketi: %1$s.</string>
+  <string name="models_missing_full_bundle">Ločeni prenosi za te pakete tukaj niso na voljo. Če jih želite dodati, pridobite celoten sveženj.</string>
+  <string name="models_get_full_bundle">Pridobi celoten sveženj (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Prenesene datoteke ni bilo mogoče uporabiti. Vaš nameščeni iskalni model ostaja na mestu.</string>
+  <string name="models_choose">Izberi datoteko</string>
+  <string name="models_hint_choose">Datoteko že imate? Izberite jo s telefona.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> datoteko doda sam, ko se prenos konča, takoj ko dovolite dostop do datotek. Ali pa uporabite Izberi datoteko.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> datoteko doda sam, ko se prenos konča. Začnete lahko takoj.</string>
+  <string name="models_no_browser">Na tem telefonu ni brskalnika. Datoteko prenesite na telefon na drug način, nato jo izberite tukaj.</string>
+  <string name="models_downloading">Prenašanje… do zdaj %1$s</string>
+  <string name="models_installing_pct">Preverjanje in dodajanje modelov… %1$d%%</string>
+  <string name="models_installing">Preverjanje in dodajanje modelov…</string>
+  <string name="models_cancel">Prekliči</string>
+  <string name="models_done">Modeli so nameščeni. Iskanje je pripravljeno.</string>
+  <string name="models_done_already">Modeli so že nameščeni.</string>
+  <string name="models_ok">V redu</string>
+  <string name="models_free_question">Odstraniti preneseno datoteko in sprostiti %1$s?</string>
+  <string name="models_free_yes">Da, odstrani jo</string>
+  <string name="models_free_no">Ne, obdrži jo</string>
+  <string name="models_try_again">Poskusi znova</string>
+  <string name="models_refused_wrong_class">Ta datoteka je za drugačno vrsto telefona. Uporabite Pridobi modele za prenos datoteke za ta telefon.</string>
+  <string name="models_refused_damaged">Prenesena datoteka je poškodovana, zato je <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ni uporabil. Prenesite jo znova in poskusite še enkrat.</string>
+  <string name="models_refused_incomplete">Prenos se ni dokončal. Znova tapnite gumb za prenos, da ga brskalnik nadaljuje.</string>
+  <string name="models_refused_incomplete_progress">Prispelo %1$d od %2$d MB.</string>
+  <string name="models_refused_unreadable">Datoteke ni bilo mogoče odpreti. Preverite, ali je še na telefonu, in poskusite znova.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ni mogel potrditi pristnosti te datoteke, zato je ni uporabil. Uporabite Pridobi modele za ponovni prenos.</string>
+  <string name="models_refused_older">Ta datoteka je starejša od modelov, ki so že na telefonu, zato je <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> obdržal novejše.</string>
+  <string name="models_refused_no_space">Na tem telefonu ni dovolj prostega prostora. Sprostite približno %1$d MB in poskusite znova.</string>
+  <string name="models_refused_cancelled">Ustavljeno. Nič se ni spremenilo.</string>
+  <string name="models_choice_title">Izberite, koliko želite prenesti</string>
+  <string name="models_choice_standard">Standardni: %1$d MB (priporočeno)</string>
+  <string name="models_choice_standard_hint">Najboljše iskanje v vseh jezikih, govor v videoposnetkih in glasovnih sporočilih.</string>
+  <string name="models_choice_save">Prihranek podatkov: %1$d MB</string>
+  <string name="models_choice_save_hint">Iskanje v angleščini enako dobro; iskanje fotografij v lugandi in svahiliju šibkejše; brez govora v videoposnetkih in glasovnih sporočilih. Preostalo lahko dodate pozneje.</string>
+  <string name="models_choice_switch_standard">Uporabi Standardni (%1$d MB)</string>
+  <string name="models_choice_switch_save">Uporabi Prihranek podatkov (%1$d MB)</string>
+  <string name="models_pack_title">Vaš paket modelov</string>
+  <string name="models_pack_save_body">Imate paket Prihranek podatkov. Iskanje v angleščini je enako dobro; iskanje fotografij v lugandi in svahiliju je šibkejše, videoposnetki in glasovna sporočila pa se ne berejo za govor.</string>
+  <string name="models_pack_standard_body">Imate Standardni paket: najboljše iskanje v vseh jezikih ter govor v videoposnetkih in glasovnih sporočilih.</string>
+  <string name="models_pack_upgrade_note">Z dodajanjem Standardnega paketa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> znova prebere vaše datoteke z boljšim modelom. Seznam datotek ostane: iskanje po imenu datoteke in hiter pregled fotografij medtem še delujeta. Besede v dokumentih in posnetkih zaslona ter iskanje po pomenu se vrnejo, ko se vsaka datoteka znova prebere, najbolje med polnjenjem telefona.</string>
+  <string name="models_pack_get_standard">Pridobi Standardni paket (%1$d MB)</string>
+  <string name="models_pack_upgraded">Standardni paket je nameščen. Zaprite <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> in ga znova odprite, da ga začnete uporabljati. Nato bo znova prebral vaše datoteke z boljšim modelom. Imena datotek in hitro iskanje fotografij medtem še delujeta; besede v dokumentih in posnetkih zaslona se vrnejo med branjem datotek.</string>
+  <string name="models_update_title">Na voljo je boljši model</string>
+  <string name="models_update_body_reread">Z dodajanjem tega modela <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> znova prebere vaše datoteke. To poteka med polnjenjem telefona, iskanje pa medtem deluje.</string>
+  <string name="models_update_body_light">Dodajanje tega modela ne zahteva, da <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> znova prebere vaše datoteke.</string>
+  <string name="models_update_get">Pridobi posodobitev (%1$d MB)</string>
+  <string name="models_update_not_now">Ne zdaj</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> je za to dejanje zmanjkalo pomnilnika. Poskusite z manjšo mapo ali zaprite druge aplikacije in poskusite znova.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nima dovoljenja za dostop do ene od teh datotek ali map.</string>
+  <string name="err_file_missing">Ena od teh datotek je bila premaknjena ali odstranjena, preden je <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> končal.</string>
+  <string name="err_disk_full">Ta shramba je polna. Sprostite nekaj prostora in poskusite znova.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> trenutno posodablja vašo knjižnico. Počakajte trenutek in poskusite znova.</string>
+  <string name="err_generic_action_failed">Nekaj je šlo narobe. Počakajte trenutek in poskusite znova.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Iskanje govora</string>
+  <string name="pack_speech_benefit">Najde izgovorjeno v videoposnetkih in glasovnih sporočilih: prava datoteka je prva v %1$d %% primerov namesto %2$d %%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Pri branju doda približno %1$d sekundo na minuto videa. Za zdaj samo angleški govor.</item>
+    <item quantity="two">Pri branju doda približno %1$d sekundi na minuto videa. Za zdaj samo angleški govor.</item>
+    <item quantity="few">Pri branju doda približno %1$d sekunde na minuto videa. Za zdaj samo angleški govor.</item>
+    <item quantity="other">Pri branju doda približno %1$d sekund na minuto videa. Za zdaj samo angleški govor.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Hiter pregled za fotografije</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Omogoči iskanje celotne galerije po pomenu v nekaj minutah namesto urah: približno %1$s fotografija na uro namesto %2$d na osnovnem telefonu (iskanje v angleščini). Polne podrobnosti se dopolnjujejo v ozadju.</item>
+    <item quantity="two">Omogoči iskanje celotne galerije po pomenu v nekaj minutah namesto urah: približno %1$s fotografiji na uro namesto %2$d na osnovnem telefonu (iskanje v angleščini). Polne podrobnosti se dopolnjujejo v ozadju.</item>
+    <item quantity="few">Omogoči iskanje celotne galerije po pomenu v nekaj minutah namesto urah: približno %1$s fotografije na uro namesto %2$d na osnovnem telefonu (iskanje v angleščini). Polne podrobnosti se dopolnjujejo v ozadju.</item>
+    <item quantity="other">Omogoči iskanje celotne galerije po pomenu v nekaj minutah namesto urah: približno %1$s fotografij na uro namesto %2$d na osnovnem telefonu (iskanje v angleščini). Polne podrobnosti se dopolnjujejo v ozadju.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Samo iskanje v angleščini: iskanje v drugih jezikih počaka na polno branje. Polno branje medtem teče približno %1$d %% počasneje in porabi malo dodatnega pomnilnika.</string>
+  <string name="pack_privacy_name">Zamegli morda zasebne predoglede</string>
+  <string name="pack_privacy_benefit">Zamegli majhen predogled fotografije, ki deluje zasebno (golota, spodnje perilo), tako da pogled čez ramo pokaže manj. Tapnite predogled, da ga razkrijete. Samo zamegli: nič se ne skrije ali premakne v rezultatih.</string>
+  <string name="pack_privacy_cost">Lahko se zmoti v obe smeri, zato so lahko zamegljene tudi zdravstvene fotografije (izpuščaj, doječa mati). Fotografije bere v ozadju med polnjenjem in med delovanjem upočasni polno branje za približno %1$d %%.</string>
+  <string name="pack_privacy_recommended">Priporočeno, če uporabljate ploščo za hitro iskanje</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> nikoli ne gre na splet, zato tega ne more prenesti sam. Pridobite datoteko %1$s (%2$s) pri Crane AI Labs in jo skopirajte v mapo Prenosi na tem telefonu. Nato tapnite Namesti: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> datoteko preveri in jo doda. Datoteko .zip lahko nato izbrišete.</string>
+  <string name="pack_how_to_add_play">Play bo dostavil %1$s (%2$s), ko tapnete Namesti. Nič drugega ni treba storiti.</string>
+  <string name="notif_channel_name">Spoznavanje telefona</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> spoznava vaš telefon</string>
+  <string name="notif_getting_ready">Priprava…</string>
+  <string name="notif_reading_photo">Branje fotografije</string>
+  <string name="notif_reading_screenshot">Branje posnetka zaslona</string>
+  <string name="notif_reading_video">Branje videoposnetka</string>
+  <string name="notif_reading_document">Branje dokumenta</string>
+  <string name="notif_reading_recording">Branje posnetka</string>
+  <string name="notif_reading_file">Branje datoteke</string>
+  <string name="notif_waiting_polite">Čaka, medtem ko uporabljate telefon</string>
+  <string name="notif_waiting_other_app">Čaka, medtem ko uporabljate drugo aplikacijo</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Odpiranje indeksa</string>
+  <string name="index_opening_detail">Rezultati se bodo prikazali, ko bo indeks pripravljen.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ni mogel odpreti indeksa; ponovni poskus</string>
+  <string name="open_problem_busy">Uporablja ga drugo opravilo. Kmalu bo poskusil znova.</string>
+  <string name="open_problem_storage_full">Shramba telefona je polna. Kmalu bo poskusil znova.</string>
+  <string name="open_problem_io">Telefon je ni mogel prebrati. Kmalu bo poskusil znova.</string>
+  <string name="open_problem_memory">Telefonu primanjkuje pomnilnika. Kmalu bo poskusil znova.</string>
+  <string name="open_problem_other">Kmalu bo poskusil znova.</string>
+  <string name="open_problem_detail">Vaši prejšnji rezultati so varni in nič ni bilo izbrisano. Sam bo poskusil znova, lahko pa tapnete Poskusi znova.</string>
+  <string name="keep_action">Nadaljuj učenje zdaj</string>
+  <string name="keep_action_hint">Ohranja zaslon vklopljen in zatemnjen, da se <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lahko uči, ko telefona ne uporabljate. Najbolje na polnilniku. Telefon medtem ostane odklenjen, zato to uporabljajte le na varnem mestu.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> spoznava vaše datoteke</string>
+  <string name="keep_counts">Razumljenih %1$s od %2$s datotek</string>
+  <string name="keep_time_left">Preostali čas: %1$s</string>
+  <string name="keep_time_unknown">Ocenjevanje trajanja</string>
+  <string name="keep_charging">Polnjenje</string>
+  <string name="keep_on_battery">Se ne polni. Na polnilniku gre hitreje.</string>
+  <string name="keep_unlocked">Zaslon ostane vklopljen in telefon ostane odklenjen, dokler se <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uči. Pustite ga le na mestu, ki mu zaupate.</string>
+  <string name="keep_tap_to_stop">Tapnite kjer koli za ustavitev</string>
+  <string name="keep_stop_done_title">Vse končano</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> je spoznal vse vaše datoteke. Iskanje jih zdaj pozna.</string>
+  <string name="keep_stop_battery_title">Ustavljeno: baterija je skoraj prazna</string>
+  <string name="keep_stop_battery">Baterija je pod 20 odstotki. Priključite polnilnik in znova zaženite z zaslona napredka.</string>
+  <string name="keep_stop_hot_title">Ustavljeno: telefon je topel</string>
+  <string name="keep_stop_hot">Telefon se je preveč ogrel, zato se je <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ustavil, da se ohladi. Pozneje lahko znova začnete.</string>
+  <string name="keep_stop_unplugged_title">Ustavljeno: polnilnik je bil izključen</string>
+  <string name="keep_stop_unplugged">Znova priključite polnilnik in zaženite z zaslona napredka.</string>
+  <string name="keep_stop_charger_title">Čakanje na polnilnik</string>
+  <string name="keep_stop_charger">Na bateriji <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> opravi le lažji del, ki je že končan. Priključite polnilnik in začnite znova.</string>
+  <string name="keep_stop_paused_title">Ustavljeno: učenje je v premoru</string>
+  <string name="keep_stop_paused">Odprite zaslon napredka v aplikaciji <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, da vidite razlog in nadaljujete.</string>
+  <string name="keep_screen_will_sleep">Zaslon se bo zdaj samodejno izklopil kot običajno.</string>
+  <string name="keep_close">Zapri</string>
+  <string name="section_photos_videos_count">Fotografije in videoposnetki (%1$d)</string>
+  <string name="scope_add_files">Dodaj datoteke</string>
+  <string name="scope_added_files_one">Dodana 1 mapa iz izbranih datotek</string>
+  <string name="scope_added_files_many">Dodanih map iz izbranih datotek: %1$d</string>
+  <string name="scope_added_files_partial">Dodanih map: %1$d; preskočenih nepodprtih ali oblačnih datotek: %2$d.</string>
+  <string name="scope_add_files_bad">Mape za te datoteke ni bilo mogoče prebrati. Izberite datoteke, shranjene v tej napravi, ne samo v oblaku.</string>
+  <string name="action_more_for_file">Več dejanj za %1$s</string>
+  <string name="action_open_containing_folder">Odpri vsebujočo mapo</string>
+  <string name="action_copy_file_path">Kopiraj pot datoteke</string>
+  <string name="action_open_with">Odpri z…</string>
+  <string name="snack_path_copied">Pot datoteke kopirana</string>
+  <string name="snack_no_folder_app">Ni najdenega upravitelja datotek za odpiranje te mape.</string>
+  <string name="report_copy">Kopiraj poročilo</string>
+  <string name="report_copied">Poročilo kopirano</string>
+  <string name="player_play">Predvajaj</string>
+  <string name="player_pause">Premor</string>
+  <string name="player_rewind_10">Nazaj 10 sekund</string>
+  <string name="player_forward_10">Naprej 10 sekund</string>
+  <string name="player_jump_match">Skoči na %1$s</string>
+  <string name="player_open_external">Odpri v aplikaciji</string>
+  <string name="player_error">Te datoteke tukaj ni mogoče predvajati.</string>
+  <string name="player_loading">Nalaganje predvajanja…</string>
+  <string name="player_seek_position">Položaj predvajanja</string>
+  <string name="action_preview">Predogled</string>
+  <string name="action_show_preview">Prikaži predogled</string>
+  <string name="preview_loading">Nalaganje predogleda…</string>
+  <string name="preview_unavailable">Predogled za to datoteko ni na voljo.</string>
+  <string name="preview_empty">Ta datoteka je prazna.</string>
+  <string name="preview_truncated">Prikazanih prvih %1$d vrstic</string>
+  <string name="preview_bytes_truncated">Prikazan je začetni del te datoteke</string>
+  <string name="preview_rows_cols">Vrstice: %1$d · Stolpci: %2$d</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> je zaklenjen</string>
+  <string name="lock_body">Odklenite s prstnim odtisom, obrazom, kodo PIN ali vzorcem telefona.</string>
+  <string name="lock_button">Odkleni</string>
+  <string name="quick_device_locked">Za iskanje odklenite telefon.</string>
+  <string name="lock_prompt_title">Odkleni <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Uporabite zaklepanje zaslona telefona</string>
+  <string name="settings_section_privacy">Zasebnost</string>
+  <string name="privacy_lock_title">Zakleni <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Pred prikazom česar koli zahteva prstni odtis, obraz, kodo PIN ali vzorec.</string>
+  <string name="privacy_lock_needs_screen_lock">Najprej nastavite zaklepanje zaslona telefona (Nastavitve, Varnost). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uporablja isto odklepanje.</string>
+  <string name="privacy_lock_on_prompt">Vklopi zaklepanje <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Izklopi zaklepanje <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Znova zakleni po</string>
+  <string name="privacy_lock_after_now">Vsakič</string>
+  <string name="privacy_lock_after_minutes">%1$d min</string>
+  <string name="privacy_lock_after_hint">Kako dolgo lahko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ostane v ozadju, preden znova zahteva odklepanje. Zaklene se tudi, ko se zaslon izklopi.</string>
+  <string name="privacy_recents_title">Skrij <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> v nedavnih aplikacijah</string>
+  <string name="privacy_recents_hint">Kartica aplikacije <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> je na seznamu nedavnih aplikacij prazna. Kompromis: blokirani so tudi posnetki zaslona aplikacije <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="privacy_show_title">Prikaži občutljive rezultate</string>
+  <string name="privacy_show_hint">Izklopljeno: datoteke, ki jih označite kot občutljive, in datoteke v zasebnih mapah ostanejo skrite v rezultatih in hitri plošči, dokler jih ne odklenete.</string>
+  <string name="privacy_show_prompt">Prikaži občutljive rezultate</string>
+  <string name="privacy_pin_note">Vsak, ki pozna PIN vašega telefona, lahko prikaže občutljive rezultate. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nima lastne kode PIN.</string>
+  <string name="privacy_no_screen_lock_note">Vaš telefon nima zaklepanja zaslona, zato lahko vsak, ki ga drži, odpre <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> in vidi vse. Nastavite zaklepanje zaslona, da ga zaščitite.</string>
+  <string name="privacy_folders_title">Zasebne mape</string>
+  <string name="privacy_folders_hint">Vse v zasebni mapi se obravnava kot občutljivo. Za razliko od izključenih map se še vedno bere, tako da jo lahko iščete po odklepanju.</string>
+  <string name="privacy_folders_empty">Ni zasebnih map.</string>
+  <string name="privacy_folders_add">Dodaj zasebno mapo</string>
+  <string name="privacy_folders_bad">Te mape ni mogoče označiti kot zasebne. Izberite mapo v glavni shrambi telefona.</string>
+  <string name="privacy_folders_remove">Ne obravnavaj več %1$s kot zasebne</string>
+  <string name="privacy_folders_remove_prompt">Mapa naj ne bo več zasebna</string>
+  <string name="onb_lock_title">Zakleni <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (izbirno)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lahko pred prikazom česar koli zahteva prstni odtis, obraz, kodo PIN ali vzorec telefona, da nekdo z vašim telefonom ne more iskati po njem. To lahko spremenite v Nastavitvah.</string>
+  <string name="onb_lock_action">Vklopi zaklepanje</string>
+  <string name="onb_lock_on">Zaklepanje je vklopljeno</string>
+  <string name="onb_lock_no_screen_lock">Vaš telefon še nima zaklepanja zaslona. Če želite to uporabiti, ga nastavite v nastavitvah telefona.</string>
+  <string name="privacy_hidden_chip">Skrito: %1$d</string>
+  <string name="privacy_hidden_action">Prikaži</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">%1$d občutljiv rezultat je skrit. Dvokliknite za odklep in prikaz.</item>
+    <item quantity="two">%1$d občutljiva rezultata sta skrita. Dvokliknite za odklep in prikaz.</item>
+    <item quantity="few">%1$d občutljivi rezultati so skriti. Dvokliknite za odklep in prikaz.</item>
+    <item quantity="other">%1$d občutljivih rezultatov je skritih. Dvokliknite za odklep in prikaz.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Občutljivi rezultati so prikazani</string>
+  <string name="privacy_shown_action">Skrij</string>
+  <string name="privacy_reveal_title">Prikaži občutljive rezultate</string>
+  <string name="privacy_reveal_subtitle">Uporabite zaklepanje zaslona telefona</string>
+  <string name="action_mark_sensitive">Označi kot občutljivo</string>
+  <string name="action_unmark_sensitive">Ni občutljivo</string>
+  <string name="snack_marked_sensitive">Označeno kot občutljivo. Zdaj je skrito iz rezultatov.</string>
+  <string name="snack_unmarked_sensitive">Ni več občutljivo.</string>
+  <string name="sensitive_share_title">Deliti občutljivo datoteko?</string>
+  <string name="sensitive_share_body">To ste označili kot občutljivo. Prejemnik jo lahko obdrži in posreduje naprej.</string>
+  <string name="sensitive_share_confirm">Deli</string>
+  <string name="sensitive_copy_title">Kopirati občutljivo datoteko?</string>
+  <string name="sensitive_copy_body">To ste označili kot občutljivo. Vse, kamor jo prilepite, prejme samo datoteko.</string>
+  <string name="sensitive_copy_confirm">Kopiraj</string>
+  <string name="sensitive_cancel">Prekliči</string>
+  <string name="settings_section_previews">Predogledi</string>
+  <string name="settings_blur_title">Zamegli morda zasebne predoglede</string>
+  <string name="settings_blur_hint">Samodejno, zato se lahko zmoti. Zamegljena je le mala sličica; datoteka je še vedno najdena. Tapnite oko za prikaz.</string>
+  <string name="settings_blur_panel_title">Zamegli v hitrem iskanju</string>
+  <string name="settings_blur_panel_hint">Samodejno, zato se lahko zmoti. Tukaj je privzeto vklopljeno, ker se plošča odpre čez druge aplikacije. Za prikaz slike mora biti telefon odklenjen.</string>
+  <string name="settings_blur_needs_pack">Potrebuje spodnji dodatek „Zamegli morda zasebne predoglede“. Dokler ni dodan, nič ni zamegljeno.</string>
+  <string name="action_show_picture">Prikaži sliko</string>
+  <string name="preview_hidden">predogled skrit, morda je zasebno</string>
+  <string name="preview_checking">predogled skrit, dokler ni preverjeno</string>
+  <string name="quick_unlock_to_show">Odklenite telefon za prikaz te slike.</string>
+  <string name="quick_name">Hitro iskanje</string>
+  <string name="quick_shortcut_long">Hitro iskanje po vaših datotekah</string>
+  <string name="quick_widget_hint">Iščite po datotekah</string>
+  <string name="quick_widget_description">Iskalna vrstica, ki odpre hitro iskanje aplikacije <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> čez aplikacijo, v kateri ste.</string>
+  <string name="quick_hint">Iščite po datotekah</string>
+  <string name="quick_close">Zapri hitro iskanje</string>
+  <string name="quick_clear">Počisti</string>
+  <string name="quick_nothing">Ni zadetkov za „%1$s“.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> še spoznava vaše datoteke, zato se to lahko spremeni.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> še ni prebral vaših datotek. Odprite <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> za začetek.</string>
+  <string name="quick_open_findr">Odpri <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Iskanje po pomenu…</string>
+  <string name="quick_copied">Kopirano. Prilepite v klepet.</string>
+  <string name="quick_copy_failed">Te datoteke ni bilo mogoče kopirati.</string>
+  <string name="quick_no_app">Nobena aplikacija ne more odpreti te datoteke.</string>
+  <string name="quick_add_tile_title">Dodati Hitro iskanje v hitre nastavitve?</string>
+  <string name="quick_add_tile_body">Potem lahko datoteke iščete iz katere koli aplikacije z dvema potegoma.</string>
+  <string name="quick_add_tile_yes">Dodaj ploščico</string>
+  <string name="quick_add_tile_no">Ne zdaj</string>
+  <string name="quick_widget_hint_expanded">Išči slike, PDF, glas…</string>
+  <string name="quick_widget_chip_photos">Slike</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Zaslon</string>
+  <string name="quick_widget_chip_voice">Glas</string>
+  <string name="quick_widget_chip_video">Video</string>
+  <string name="quick_full_app">Celotna aplikacija</string>
+  <string name="quick_settings_card_title">Iščite z začetnega zaslona</string>
+  <string name="quick_settings_card_body">Dodajte iskalno vrstico na začetni zaslon, da iz katere koli aplikacije najdete fotografije, račune in zapiske.</string>
+  <string name="quick_settings_add_widget">Dodaj na začetni zaslon</string>
+  <string name="quick_settings_add_tile">Dodaj ploščico hitrih nastavitev</string>
+  <string name="quick_settings_pin_manual_hint">Dolgo pritisnite začetni zaslon, odprite Pripomočki in izberite <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Preverite začetni zaslon, da postavite iskalno vrstico.</string>
+  <string name="quick_settings_tile_added">Ploščica za hitro iskanje je dodana.</string>
+  <string name="quick_share_action">Deli</string>
+  <string name="quick_calc_label">Rezultat</string>
+  <string name="quick_calc_copy">Kopiraj</string>
+  <string name="quick_calc_copied">Kopirano</string>
+  <string name="settings_storage_remove_named">Odstrani <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Prikaži celotno besedilo za <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Skrij celotno besedilo za <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Težava</string>
+  <string name="action_find_similar">Najdi podobne</string>
+  <string name="action_find_similar_help">Najdi podobne prikaže fotografije, ki so videti kot ta.</string>
+  <string name="similar_chip">Podobno kot %1$s</string>
+  <string name="similar_remove">Nehaj iskati podobne</string>
+  <string name="similar_nothing_body">Nič v vaših datotekah še ni podobno %1$s.</string>
+  <string name="sort_best">Najboljše ujemanje</string>
+  <string name="sort_newest">Datum spremembe (najnovejše)</string>
+  <string name="sort_oldest">Datum spremembe (najstarejše)</string>
+  <string name="sort_created_newest">Datum nastanka (najnovejše)</string>
+  <string name="sort_created_oldest">Datum nastanka (najstarejše)</string>
+  <string name="sort_largest">Največje</string>
+  <string name="sort_smallest">Najmanjše</string>
+  <string name="sort_name">Od A do Ž</string>
+  <string name="sort_chip_best">Ujemanje</string>
+  <string name="sort_chip_newest">Najnovejše</string>
+  <string name="sort_chip_oldest">Najstarejše</string>
+  <string name="sort_chip_created_newest">Ustvarjeno</string>
+  <string name="sort_chip_created_oldest">Ustvarjeno</string>
+  <string name="sort_chip_largest">Največje</string>
+  <string name="sort_chip_smallest">Najmanjše</string>
+  <string name="sort_chip_name">Ime</string>
+  <string name="sort_group">Razvrsti po</string>
+  <string name="subtype_group">Vrsta datoteke</string>
+  <string name="subtype_all">Vse vrste</string>
+  <string name="subtype_remove">Odstrani filter vrste datoteke</string>
+  <string name="subtype_spreadsheet_menu">Excel in CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Besedilo in Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Besedilo / MD</string>
+  <string name="subtype_code_menu">Koda in podatki (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Koda / podatki</string>
+  <string name="view_mode_group">Način prikaza</string>
+  <string name="view_grid">Mreža</string>
+  <string name="view_list">Seznam</string>
+  <string name="label_modified_short">Sprem. %1$s</string>
+  <string name="label_created_short">Ustv. %1$s</string>
+  <string name="date_any_time">Datum</string>
+  <string name="date_group">Datum</string>
+  <string name="date_today">Danes</string>
+  <string name="date_yesterday">Včeraj</string>
+  <string name="date_this_week">Ta teden</string>
+  <string name="date_last_week">Prejšnji teden</string>
+  <string name="date_this_month">Ta mesec</string>
+  <string name="date_last_month">Prejšnji mesec</string>
+  <string name="date_this_year">Letos</string>
+  <string name="date_last_year">Lani</string>
+  <string name="date_weekend">Prejšnji vikend</string>
+  <string name="date_last_night">Sinoči</string>
+  <string name="date_this_morning">Danes zjutraj</string>
+  <string name="date_this_afternoon">Danes popoldne</string>
+  <string name="date_this_evening">Danes zvečer</string>
+  <string name="date_yesterday_morning">Včeraj zjutraj</string>
+  <string name="date_yesterday_afternoon">Včeraj popoldne</string>
+  <string name="date_yesterday_evening">Včeraj zvečer</string>
+  <string name="date_pick_range">Izberi datume…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Odstrani datumski filter</string>
+  <string name="date_from_words">%1$s, iz vaših iskalnih besed</string>
+  <string name="date_picker_title">Izberite prvi in zadnji dan</string>
+  <string name="date_picker_ok">Uporabi</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Zadnji %d dan</item>
+    <item quantity="two">Zadnja %d dneva</item>
+    <item quantity="few">Zadnji %d dnevi</item>
+    <item quantity="other">Zadnjih %d dni</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Zadnji %d teden</item>
+    <item quantity="two">Zadnja %d tedna</item>
+    <item quantity="few">Zadnji %d tedni</item>
+    <item quantity="other">Zadnjih %d tednov</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Zadnji %d mesec</item>
+    <item quantity="two">Zadnja %d meseca</item>
+    <item quantity="few">Zadnji %d meseci</item>
+    <item quantity="other">Zadnjih %d mesecev</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Zadnje %d leto</item>
+    <item quantity="two">Zadnji %d leti</item>
+    <item quantity="few">Zadnja %d leta</item>
+    <item quantity="other">Zadnjih %d let</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">Pred %d dnevom</item>
+    <item quantity="two">Pred %d dnevoma</item>
+    <item quantity="few">Pred %d dnevi</item>
+    <item quantity="other">Pred %d dnevi</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">Pred %d tednom</item>
+    <item quantity="two">Pred %d tednoma</item>
+    <item quantity="few">Pred %d tedni</item>
+    <item quantity="other">Pred %d tedni</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">Pred %d mesecem</item>
+    <item quantity="two">Pred %d mesecema</item>
+    <item quantity="few">Pred %d meseci</item>
+    <item quantity="other">Pred %d meseci</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">Pred %d letom</item>
+    <item quantity="two">Pred %d letoma</item>
+    <item quantity="few">Pred %d leti</item>
+    <item quantity="other">Pred %d leti</item>
+  </plurals>
+  <string name="action_select">Izberi</string>
+  <plurals name="select_count">
+    <item quantity="one">Izbrano: %d</item>
+    <item quantity="two">Izbrano: %d</item>
+    <item quantity="few">Izbrano: %d</item>
+    <item quantity="other">Izbrano: %d</item>
+  </plurals>
+  <string name="select_all">Izberi vse</string>
+  <string name="select_none">Ne izberi ničesar</string>
+  <string name="select_exit">Končaj izbor</string>
+  <string name="select_share_limit">Naenkrat lahko delite največ %d datotek.</string>
+  <string name="sensitive_share_body_many">Nekateri od teh so označeni kot občutljivi. Prejemnik jih lahko obdrži in posreduje naprej.</string>
+  <string name="sensitive_copy_body_many">Nekateri od teh so označeni kot občutljivi. Vse, kamor jih prilepite, prejme same datoteke.</string>
+  <string name="snack_marked_sensitive_many">Označeno kot občutljivo. Zdaj so skriti iz rezultatov.</string>
+  <string name="snack_unmarked_sensitive_many">Oznaka odstranjena. Spet se lahko prikažejo v rezultatih.</string>
+  <string name="nothing_in_dates">V obdobju %1$s ni bilo ničesar najdenega. Poskusite drug datum.</string>
+  <string name="pack_speech_lg_name">Govor v lugandi</string>
+  <string name="pack_speech_nyn_name">Govor v runjankoleju</string>
+  <string name="pack_speech_ach_name">Govor v ačoliju</string>
+  <string name="pack_speech_sw_name">Govor v svahiliju</string>
+  <string name="pack_speech_xog_name">Govor v lusogi (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runjankole</string>
+  <string name="speech_language_ach">Ačoli</string>
+  <string name="speech_language_sw">Svahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Najde izgovorjeno v glasovnih sporočilih in videoposnetkih v jeziku %1$s, česar angleško iskanje govora ne more prebrati. Na naših preizkusih je bilo pravo glasovno sporočilo prvo v %2$d %% primerov, v primerjavi s %3$d %% brez tega.</string>
+  <string name="pack_speech_language_cost">Neangleški govor prebere še enkrat, zato branje teh datotek traja dlje in ni popolno: pričakujte nekaj napačnih besed. Angleški govor se bere popolnoma enako kot prej. En jezik govora naenkrat; dodaten pomnilnik porabi le med delovanjem.</string>
+  <string name="switch_on">Vklopljeno</string>
+  <string name="switch_off">Izklopljeno</string>
+  <string name="language_title">Izberite svoj jezik</string>
+  <string name="language_intro">Zasloni aplikacije <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bodo v tem jeziku. To lahko pozneje spremenite v Nastavitvah.</string>
+  <string name="language_system">Jezik telefona</string>
+  <string name="language_system_hint">Sledi nastavitvam vašega telefona</string>
+  <string name="language_preview">Predogled</string>
+  <string name="settings_language">Jezik</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">Do zdaj %1$d · pomen čez trenutek</item>
+    <item quantity="two">Do zdaj %1$d · pomen čez trenutek</item>
+    <item quantity="few">Do zdaj %1$d · pomen čez trenutek</item>
+    <item quantity="other">Do zdaj %1$d · pomen čez trenutek</item>
+  </plurals>
+  <string name="search_status_words">Besede zdaj · pomen čez trenutek</string>
+  <plurals name="search_status_found">
+    <item quantity="one">Najdeno: %1$d</item>
+    <item quantity="two">Najdeno: %1$d</item>
+    <item quantity="few">Najdeno: %1$d</item>
+    <item quantity="other">Najdeno: %1$d</item>
+  </plurals>
+  <string name="action_share_file">Deli %1$s</string>
+  <string name="action_copy_file">Kopiraj %1$s</string>
+  <string name="preview_hidden_words">Videti je zasebno · tapnite za ogled</string>
+  <string name="preview_checking_words">Preverjanje · tapnite za ogled</string>
+  <string name="filter_group">Katere datoteke prikazati</string>
+  <string name="typing_learning">Še se uči: %1$s od %2$s · pojavi se lahko še več rezultatov</string>
+  <string name="typing_learning_charger">Še se uči: %1$s od %2$s · preostalo med polnjenjem</string>
+  <string name="typing_learning_paused">Do zdaj naučenih %1$s od %2$s · pojavi se lahko še več rezultatov</string>
+  <string name="settings_colours">Barve</string>
+  <string name="colours_sunlight">Sončna svetloba</string>
+  <string name="colours_sunlight_hint">Topel papir in ena rumena, berljivo na močnem soncu.</string>
+  <string name="colours_wallpaper">Barve ozadja</string>
+  <string name="colours_wallpaper_hint">Prevzame barve iz vašega ozadja in se spremeni skupaj z njim.</string>
+  <string name="settings_brightness">Svetlo ali temno</string>
+  <string name="strip_group">Slike iz videa okoli %1$s</string>
+  <string name="strip_open_at">Odpri video ob %1$s</string>
+  <string name="strip_open_at_match">Odpri video ob %1$s, na mestu ujemanja</string>
+  <string name="strip_peek_label">Prikaži slike okoli tega trenutka</string>
+  <string name="strip_peek_around">Okoli %1$s</string>
+  <string name="strip_peek_hint">Tapnite sliko, da odprete video na tem mestu.</string>
+</resources>

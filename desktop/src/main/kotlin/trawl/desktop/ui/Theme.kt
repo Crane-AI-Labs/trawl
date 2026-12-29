@@ -100,26 +100,26 @@ object Sun {
  * [SunType.Caption] in `ink2`, no "Documents" label), the marker only for the match, and the same [sunFocus] ring on every control.
  */
 object SunPanel {
-  val Corner = 14.dp
+  val Corner = 16.dp
   val Edge = Sun.Hairline
-  val Elevation = 20.dp
+  val Elevation = 22.dp
   /** The shadow's two lights, strong enough to read over a light desktop (the stock 12% / 25% black was faint at 24 dp). */
   val ShadowAmbient = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.45f)
-  val ShadowSpot = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.70f)
+  val ShadowSpot = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.72f)
   /** The margin around the panel is painted this nearly-invisible black, so a click there lands on the window (a fully clear pixel lets the click through on Windows and the Mac) and closes it. */
   val MarginScrim = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.012f)
   val ShadowInset = 28.dp
-  /** The list-only panel's width (a laptop screen is 1280 to 1512 wide); [trawl.desktop.shell.QuickPanelSizing] narrows it on a small screen and widens it for a preview. */
-  val Width = 760.dp
-  val MaxHeight = 560.dp
+  /** The list-only panel's width; [trawl.desktop.shell.QuickPanelSizing] narrows it on a small screen and widens it for the unified split frame. */
+  val Width = 720.dp
+  val MaxHeight = 600.dp
   val Pad = Sun.S12
-  val Row = 64.dp
-  /** The search field: Spotlight-tall, with a [SunType.Query] query inside. */
-  val Field = 60.dp
-  val Thumb = 52.dp
+  val Row = 60.dp
+  /** The frameless hero search bar height. */
+  val Field = 70.dp
+  val Thumb = 42.dp
   val ThumbRadius = 10.dp
-  /** The result list's width beside an open preview. */
-  val ListBesidePreview = 340.dp
+  /** The result list's width beside the live inline preview. */
+  val ListBesidePreview = 440.dp
 }
 
 private val SunlightShapes = Shapes(

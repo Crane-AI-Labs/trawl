@@ -1,0 +1,958 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Cáipéis</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Grianghraf</string>
+  <string name="kind_screenshot">Gabháil scáileáin</string>
+  <string name="kind_video">Físeán</string>
+  <string name="kind_audio">Fuaim</string>
+  <string name="kind_other">Comhad</string>
+  <string name="filter_all">Uile</string>
+  <string name="filter_photos">Grianghraif</string>
+  <string name="filter_screenshots">Gabhálacha</string>
+  <string name="filter_videos">Físeáin</string>
+  <string name="filter_documents">Cáipéisí</string>
+  <string name="filter_audio">Fuaim</string>
+  <string name="kind_plural_screenshots">Gabhálacha scáileáin</string>
+  <string name="kind_plural_photos">Grianghraif</string>
+  <string name="kind_plural_documents">Cáipéisí agus PDFanna</string>
+  <string name="kind_plural_videos">Físeáin</string>
+  <string name="kind_plural_audio">Fuaim</string>
+  <string name="section_photos_videos">Grianghraif agus físeáin</string>
+  <string name="section_documents_text">Cáipéisí agus téacs</string>
+  <string name="section_recent_documents">Cáipéisí le déanaí</string>
+  <string name="section_recent_photos_videos">Grianghraif agus físeáin le déanaí</string>
+  <string name="badge_page">lch. %1$d</string>
+  <string name="badge_at_time">ag %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d leathanach</item>
+    <item quantity="two">%d leathanach</item>
+    <item quantity="few">%d leathanach</item>
+    <item quantity="many">%d leathanach</item>
+    <item quantity="other">%d leathanach</item>
+  </plurals>
+  <string name="action_open">Oscail</string>
+  <string name="action_share">Roinn</string>
+  <string name="action_copy">Cóipeáil</string>
+  <string name="action_show_folder">Taispeáin san fhillteán</string>
+  <string name="action_more">Tuilleadh gníomhartha</string>
+  <string name="snack_copied">Cóipeáilte</string>
+  <string name="meter_title_not_started">Níl ag léamh fós</string>
+  <string name="meter_title_scanning">Ag féachaint tríd d\'fhón</string>
+  <string name="meter_title_indexing">Ag foghlaim do chuid comhad</string>
+  <string name="meter_title_needs_models">Ag fanacht ar na samhlacha cuardaigh</string>
+  <string name="meter_title_up_to_date">Gach rud cothrom le dáta</string>
+  <string name="meter_title_error">Chuaigh rud éigin amú</string>
+  <string name="meter_sub_not_started">Tosóidh <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> chomh luath agus is féidir leis do chuid comhad a fheiceáil.</string>
+  <string name="meter_sub_scanning">Fuarthas %1$s comhad go dtí seo.</string>
+  <string name="meter_sub_names_first">Ainmneacha agus focail ar dtús, ionas go bhféadfaidh tú cuardach cheana féin.</string>
+  <string name="meter_sub_progress_eta">%1$s as %2$s tuigthe · thart ar %3$s fágtha</string>
+  <string name="meter_sub_progress_estimating">%1$s as %2$s tuigthe · ag ríomh an ama</string>
+  <string name="meter_sub_needs_charger">Ainmneacha agus focail anois. Tosóidh brí nuair a bheidh tú ag luchtú.</string>
+  <string name="meter_sub_needs_models">Oibríonn ainmneacha agus focail anois. Tosóidh brí chomh luath agus a bheidh na samhlacha ar d\'fhón.</string>
+  <string name="meter_sub_reembed">Ag nuashonrú grianghraf don tsamhail nua: %1$s as %2$s. Leanann cuardach ag obair.</string>
+  <string name="meter_sub_reembed_eta">Ag nuashonrú grianghraf don tsamhail nua: %1$s as %2$s · thart ar %3$s fágtha</string>
+  <string name="meter_sub_reembed_battery">Ag nuashonrú grianghraf don tsamhail nua: %1$s as %2$s. Leanfaidh an chuid eile ar aghaidh nuair a bheidh tú ag luchtú.</string>
+  <string name="meter_sub_light_reading">Ag léamh do ghrianghraf le haghaidh cuardaigh thapa. Críochnóidh cáilíocht iomlán nuair a bheidh tú ag luchtú.</string>
+  <string name="meter_sub_light_done">Is féidir gach rud a chuardach anois. Críochnóidh cáilíocht iomlán nuair a bheidh tú ag luchtú.</string>
+  <string name="meter_sub_paused">%1$s as %2$s tuigthe. Oibríonn cuardach fós.</string>
+  <string name="meter_sub_up_to_date">Tá %1$s comhad réidh le cuardach.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">Tá %1$s comhad réidh le cuardach. Níorbh fhéidir %2$d chomhad a léamh, ach is féidir leat é a aimsiú de réir ainm fós.</item>
+    <item quantity="two">Tá %1$s comhad réidh le cuardach. Níorbh fhéidir %2$d chomhad a léamh, ach is féidir leat iad a aimsiú de réir ainm fós.</item>
+    <item quantity="few">Tá %1$s comhad réidh le cuardach. Níorbh fhéidir %2$d chomhad a léamh, ach is féidir leat iad a aimsiú de réir ainm fós.</item>
+    <item quantity="many">Tá %1$s comhad réidh le cuardach. Níorbh fhéidir %2$d gcomhad a léamh, ach is féidir leat iad a aimsiú de réir ainm fós.</item>
+    <item quantity="other">Tá %1$s comhad réidh le cuardach. Níorbh fhéidir %2$d comhad a léamh, ach is féidir leat iad a aimsiú de réir ainm fós.</item>
+  </plurals>
+  <string name="meter_sub_error">Tapáil le haghaidh sonraí.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d faoin gcéad tuigthe.</string>
+  <string name="meter_open_details">Taispeáin sonraí léitheoireachta</string>
+  <string name="pause_not_charging">Ag fanacht ar an luchtaire</string>
+  <string name="pause_not_charging_detail">Úsáideann léamh iomlán ardcháilíochta go leor ceallraí, mar sin déanann <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> an chuid sin nuair a bhíonn an fón ag luchtú. Oibríonn cuardach idir an dá linn.</string>
+  <string name="pause_too_hot">Ag fuarú</string>
+  <string name="pause_too_hot_detail">Tá an fón te, mar sin tá <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ag glacadh sosa chun é a chosaint. Leanfaidh sé leis féin nuair a fhuaróidh an fón.</string>
+  <string name="pause_battery_low">Tá an cheallraí íseal</string>
+  <string name="pause_battery_low_detail">Tá an cheallraí faoi bhun 30%%, mar sin ní léann <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ach ainmneacha agus focail chun an fuinneamh atá fágtha a shábháil. Leanfaidh sé leis féin nuair a luchtóidh an fón.</string>
+  <string name="pause_user">Curtha ar sos agat</string>
+  <string name="pause_user_detail">Tá léamh curtha ar sos. Oibríonn cuardach fós ar a bhfuil foghlamtha ag <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> go dtí seo.</string>
+  <string name="pause_no_permission">Rochtain ar do chuid comhad ag teastáil</string>
+  <string name="pause_no_permission_detail">Ní féidir le <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> do chuid comhad a fheiceáil go dtí go gceadóidh tú rochtain ar gach comhad. Ní dhéanann sé ach iad a léamh agus ní athraíonn sé aon rud.</string>
+  <string name="pause_storage_low">Tá stóras an fhóin beagnach lán</string>
+  <string name="pause_storage_low_detail">Teastaíonn beagán spáis ó <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> chun a innéacs a choinneáil. Saor roinnt spáis agus leanfaidh sé ar aghaidh.</string>
+  <string name="action_pause">Cuir ar sos</string>
+  <string name="action_resume">Lean ar aghaidh</string>
+  <string name="action_read_on_battery">Léigh ar cheallraí ar aon nós</string>
+  <string name="action_allow_access">Ceadaigh rochtain</string>
+  <string name="action_free_space">Saor spás</string>
+  <string name="action_retry">Bain triail eile as</string>
+  <string name="eta_under_minute">faoi bhun nóiméid</string>
+  <string name="eta_minutes">%d nóim</string>
+  <string name="eta_hours_single">%d u</string>
+  <string name="eta_hours_range">%1$d go %2$d u</string>
+  <string name="eta_while_charging">%1$s ar an luchtaire</string>
+  <string name="sheet_title">Ag léamh do chuid comhad</string>
+  <string name="sheet_detail_up_to_date">Tá gach comhad a fheiceann <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> réidh. Tógtar cinn nua isteach de réir mar a thagann siad.</string>
+  <string name="sheet_detail_scanning">Tá <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ag déanamh liosta de do chuid comhad. Tógann sé seo nóiméad nó dhó.</string>
+  <string name="sheet_detail_light_on_battery">Léitear ainmneacha agus focail anois agus faigheann grianghraif sracfhéachaint thapa, ionas go n-oibríonn cuardach cheana féin. Críochnóidh cáilíocht iomlán, a thugann na torthaí is fearr, nuair a bheidh an fón ag luchtú.</string>
+  <string name="sheet_detail_needs_charger">Tá ainmneacha agus focail á léamh anois, ionas go n-oibríonn cuardach cheana féin. Tosóidh tuiscint ar ábhar grianghraf agus cáipéisí nuair a bheidh an fón ag luchtú.</string>
+  <string name="sheet_detail_needs_models">Tá ainmneacha agus focail á léamh anois, ionas go n-oibríonn cuardach cheana féin. Tosóidh tuiscint ar ábhar grianghraf agus cáipéisí nuair a bheidh na samhlacha cuardaigh ar an bhfón. Ní chuirfidh luchtú tús leis roimhe sin.</string>
+  <string name="sheet_detail_indexing">Tagann ainmneacha agus focail ar dtús, ionas go n-oibríonn cuardach láithreach nach mór. Tógann sé níos faide tuiscint a fháil ar ghrianghraif agus cáipéisí, agus is fearr é sin a dhéanamh thar oíche ar an luchtaire.</string>
+  <string name="sheet_detail_error">Stop an léamh gan choinne. Tá do thorthaí roimhe seo slán.</string>
+  <string name="sheet_detail_not_started">Níl tús curtha ag <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leis an léamh fós.</string>
+  <string name="sheet_by_kind">De réir cineál comhaid</string>
+  <string name="sheet_reading_now">Ag léamh anois</string>
+  <string name="sheet_resumes_by_itself">Leanann sé leis féin nuair a shocraítear é seo.</string>
+  <string name="level_searchable">Inchurtha le cuardach de réir ainm agus focal</string>
+  <string name="level_searchable_hint">Tapa. Ligeann duit comhad a aimsiú de réir a bhfuil scríofa ann.</string>
+  <string name="level_understood">Tuigthe de réir brí</string>
+  <string name="level_understood_hint">Níos moille. Ligeann duit comhad a aimsiú de réir a ábhair.</string>
+  <string name="level_quicklook">Sracfhéachaint: grianghraif agus físeáin</string>
+  <string name="level_quicklook_hint">Tapa. Aimsíonn samhail níos lú grianghraif de réir a bhfuil iontu, do chuardaigh i mBéarla. Tagann mionsonraí iomlána ina áit de réir mar a thuigtear gach grianghraf.</string>
+  <string name="meter_quicklook">Sracfhéachaint: %1$s as %3$s grianghraf · Mionsonraí iomlána: %2$s as %3$s</string>
+  <string name="level_a11y">%1$s: %2$s as %3$s</string>
+  <string name="count_of">%1$s as %2$s</string>
+  <string name="stat_time_left">Am fágtha</string>
+  <string name="stat_speed">Luas</string>
+  <string name="stat_index_size">Méid an innéacs</string>
+  <string name="stat_model_size">Méid na samhla</string>
+  <string name="stat_when_charging">Tosaíonn ar an luchtaire</string>
+  <string name="stat_estimating">Á ríomh</string>
+  <string name="stat_measuring">Á thomhas</string>
+  <string name="stat_done">Críochnaithe</string>
+  <string name="stat_rate_value">%1$s comhad/u</string>
+  <string name="onb_next">Ar aghaidh</string>
+  <string name="onb_back">Siar</string>
+  <string name="onb_start">Tosaigh <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked">Teastaíonn rochtain ar gach comhad ó <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sula bhféadfaidh sé tosú</string>
+  <string name="onb_allow_access">Ceadaigh rochtain ar chomhaid</string>
+  <string name="onb_page_of">Céim %1$d as %2$d</string>
+  <string name="welcome_line">Aimsíonn <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> do cháipéisí, grianghraif agus gabhálacha scáileáin de réir a bhfuil iontu agus le feiceáil iontu.</string>
+  <string name="welcome_point_ai_body">Ritheann an IS a thuigeann do chuid comhad ar an bhfón seo. Ní sheoltar aon rud chuig freastalaí.</string>
+  <string name="welcome_point_reads_title">Ní dhéanann sé ach do chomhaid a léamh</string>
+  <string name="welcome_point_reads_body">Ní athraíonn, ní bhogann agus ní scriosann sé aon rud choíche. Is féidir leat a bhfuil foghlamtha aige a scriosadh am ar bith.</string>
+  <string name="onb_choose_folders">Roghnaigh fillteáin</string>
+  <string name="onb1_eyebrow">Príobháideach ó bhunús</string>
+  <string name="onb1_title">Ní fhágann do chomhaid an fón seo riamh.</string>
+  <string name="onb1_body">Aimsíonn <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> cáipéisí, PDFanna, gabhálacha scáileáin, grianghraif, méimeanna agus físeáin de réir a ndeir siad agus a thaispeánann siad. Tarlaíonn sé ar fad anseo, ar an bhfón seo.</string>
+  <string name="onb1_point_internet_title">Gan cead idirlín</string>
+  <string name="onb1_point_internet_body">Ní féidir le <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ceangal leis an idirlíon ar chor ar bith. Coisceann Android féin é ar aon rud a sheoladh amach.</string>
+  <string name="onb1_point_model_title">Cónaíonn an IS ar d\'fhón</string>
+  <string name="onb1_point_model_body">Ritheann an tsamhail a thuigeann do chomhaid, EmbeddingGemma 2 ó Google, ar an bhfón seo. Ní sheoltar aon rud chuig freastalaí lena thuiscint.</string>
+  <string name="onb1_point_delete_title">Is tusa atá i gceannas</string>
+  <string name="onb1_point_delete_body">Fág aon fhillteán ar lár, nó scrios gach a bhfuil foghlamtha ag <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, cathain ar bith is mian leat.</string>
+  <string name="onb2_eyebrow">Cad a tharlóidh anois</string>
+  <string name="onb2_title">Oibríonn cuardach i gceann cúpla nóiméad. Tógann tuiscint oíche.</string>
+  <string name="onb2_step1_title">I gceann cúpla nóiméad</string>
+  <string name="onb2_step1_body">Déanann <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> liosta de do chomhaid agus foghlaimíonn sé a n-ainmneacha agus na focail iontu. Is féidir leat cuardach láithreach.</string>
+  <string name="onb2_step2_title">Thar na huaireanta atá romhainn</string>
+  <string name="onb2_step2_body">Ansin foghlaimíonn sé cad faoi atá gach grianghraf agus cáipéis, ionas go n-aimsíonn cuardach mar “admháil táillí scoile” an ceann ceart fiú mura bhfuil na focail sin ann. Obair mhall d\'fhón is ea é seo.</string>
+  <string name="onb2_step3_title">Den chuid is mó ag luchtú</string>
+  <string name="onb2_step3_body">Chun do cheallraí a shábháil, déanann <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> an chuid mhall ar an luchtaire. Fág plugáilte isteach thar oíche uair amháin é. Is féidir leat breathnú ar dhul chun cinn, cur ar sos, nó é seo a athrú am ar bith.</string>
+  <string name="onb3_eyebrow">Dhá chead</string>
+  <string name="onb3_title">Lig do <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> do chomhaid a fheiceáil</string>
+  <string name="onb3_files_title">Rochtain ar gach comhad</string>
+  <string name="onb3_files_body">Ag teastáil chun comhaid i ngach fillteán a fheiceáil, mar cháipéisí WhatsApp. Ní dhéanann <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ach léamh. Ní athraíonn, ní bhogann agus ní scriosann sé aon rud.</string>
+  <string name="onb3_files_action">Oscail socruithe</string>
+  <string name="onb3_files_granted">Ceadaithe</string>
+  <string name="onb3_files_hint">Sa liosta a osclaíonn, cuir ar siúl “Ceadaigh rochtain chun gach comhad a bhainistiú”, ansin tar ar ais.</string>
+  <string name="onb3_notif_title">Fógraí (roghnach)</string>
+  <string name="onb3_notif_body">Chun go bhféadfaidh <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a rá leat nuair a bhíonn sé críochnaithe ag léamh amháin. Ní haon rud eile.</string>
+  <string name="onb3_notif_action">Ceadaigh</string>
+  <string name="onb3_notif_granted">Ceadaithe</string>
+  <string name="onb4_eyebrow">Breiseáin roghnacha</string>
+  <string name="onb4_title">Breiseáin a chur leis?</string>
+  <string name="onb4_body">Oibríonn <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gan iad seo. Déanann gach ceann rud amháin níos fearr. Comhad a chóipeálann tú isteach in Íoslódálacha is ea gach ceann, toisc nach dtéann <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ar líne riamh.</string>
+  <string name="onb4_add">Cuir leis</string>
+  <string name="onb4_not_now">Ní anois</string>
+  <string name="onb4_added">Curtha leis</string>
+  <string name="onb4_skipped">Fágtha ar lár. Is féidir leat é a chur leis níos déanaí.</string>
+  <string name="onb4_footer">Is féidir leat é seo a athrú níos déanaí i Socruithe → Breiseáin.</string>
+  <string name="search_hint">Cuardaigh do chuid comhad</string>
+  <string name="search_hint_a11y">Cuardaigh do chuid comhad de réir a bhfuil iontu nó le feiceáil iontu</string>
+  <string name="search_clear">Glan cuardach</string>
+  <string name="search_searching">Ag cuardach</string>
+  <string name="search_settings">Socruithe</string>
+  <string name="search_nothing_title">Níor aimsíodh aon rud</string>
+  <string name="search_nothing_body">Ní mheaitseálann aon chomhad “%1$s”.</string>
+  <string name="search_nothing_try_all">Bain triail as níos lú focal nó focail éagsúla, nó cuardaigh in Uile.</string>
+  <string name="search_nothing_incomplete">Tá <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fós ag foghlaim do chomhad, mar sin d\'fhéadfadh sé seo athrú. Bain triail eile as ar ball.</string>
+  <string name="search_repairing_note">Tá an cuardach á dheisiú féin. Oibríonn ainmneacha agus focail fós; tiocfaidh cuardach de réir brí ar ais i gceann cúpla nóiméad.</string>
+  <string name="search_incomplete_note">Oibríonn ainmneacha agus focail anois. Tá cuardach de réir brí fós á fhoghlaim, mar sin d\'fhéadfadh tuilleadh torthaí teacht chun solais.</string>
+  <string name="search_incomplete_note_charger">Oibríonn ainmneacha agus focail anois. Tosaíonn cuardach de réir brí (cosúil le “gluaisrothar” do ghrianghraf de ghluaisrothar) nuair a bhíonn an fón ag luchtú.</string>
+  <string name="search_weak_toggle">Torthaí níos laige (%1$d)</string>
+  <string name="search_weak_only">Gan aon toradh láidir. Seo iad na cinn is gaire.</string>
+  <string name="search_weak_expand">Taispeáin torthaí níos laige</string>
+  <string name="search_weak_collapse">Folaigh torthaí níos laige</string>
+  <string name="search_fresh_title">Níl aon rud le taispeáint fós</string>
+  <string name="search_fresh_body">Chomh luath agus a fheiceann <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> do chomhaid, beidh na cinn is nuaí le feiceáil anseo. Clóscríobh thuas chun cuardach.</string>
+  <string name="search_recent_empty_filter">Níl aon chomhad den chineál seo ann fós.</string>
+  <string name="access_banner_title">Ní féidir le <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> do chomhaid a fheiceáil fós</string>
+  <string name="access_banner_body">Ceadaigh rochtain ar gach comhad ionas go bhféadfaidh sé iad a léamh. Ní athraíonn sé aon rud riamh.</string>
+  <string name="snack_no_app">Níl aon aip ar an bhfón seo a fhéadann an comhad seo a oscailt.</string>
+  <string name="snack_sample">Comhad samplach is ea é seo, mar sin ní féidir é a oscailt.</string>
+  <string name="settings_title">Socruithe</string>
+  <string name="settings_back">Siar</string>
+  <string name="settings_section_reading">Léamh</string>
+  <string name="learn_speed_title">Luas foghlama</string>
+  <string name="learn_gentle">Séimh</string>
+  <string name="learn_gentle_hint">Ní léann ach le linn luchtú, le níos lú snáitheanna. An ceallraí agus an teas is lú; fanann aon rud nua ar an luchtaire.</string>
+  <string name="learn_balanced">Cothrom</string>
+  <string name="learn_balanced_hint">An gnáthbhealach. Léann an luchtaire do ghailearaí ar fad; ar cheallraí ní ritheann ach comhaid nua agus sracfhéachaint.</string>
+  <string name="learn_fast">Tapa</string>
+  <string name="learn_fast_hint">Léann gach rud ar cheallraí freisin agus ní fhanann ach nuair a bhíonn aip eile in úsáid agat. Críochnaíonn níos luaithe, úsáideann níos mó ceallraí agus bíonn níos teo.</string>
+  <string name="settings_section_kinds">Cad le léamh</string>
+  <string name="settings_recordings">Nótaí gutha agus taifeadtaí</string>
+  <string name="settings_recordings_hint">Léigh an méid a dúradh agus a chloistear, ionas go bhféadfaidh tú iad a chuardach.</string>
+  <string name="settings_deeper">Cuardach fuaime níos doimhne (mall): ceol agus fuaimeanna eile</string>
+  <string name="settings_deeper_hint">Aimsíonn fuaimeanna de réir a gcineáil, ní hamháin de réir focal. Tógann sé thart ar 15 soicind léitheoireachta do gach nóiméad fuaime ar bhunfón.</string>
+  <string name="settings_section_addons">Breiseáin</string>
+  <string name="addons_intro">Breiseáin roghnacha a chuireann feabhas ar chuardach. Ní théann <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ar líne riamh, mar sin comhad a chóipeálann tú isteach in Íoslódálacha ar dtús is ea gach ceann. Fanann gach rud ar an bhfón seo.</string>
+  <string name="addons_status_not_added">Gan cur leis</string>
+  <string name="addons_status_adding">Á chur leis</string>
+  <string name="addons_status_added">Curtha leis</string>
+  <string name="addons_status_soon">Ag teacht go luath</string>
+  <string name="addons_size">Méid: %1$s</string>
+  <string name="addons_add">Cuir leis</string>
+  <string name="addons_add_with_size">Cuir leis (%1$s)</string>
+  <string name="addons_remove">Bain, saorann %1$s</string>
+  <string name="addons_on">Ar siúl</string>
+  <string name="addons_off">As</string>
+  <string name="addons_adding_pct">Ag seiceáil agus ag cur leis… %1$d%%</string>
+  <string name="addons_adding">Ag seiceáil agus ag cur leis…</string>
+  <string name="addons_try_again">Bain triail eile as</string>
+  <string name="addons_soon_hint">Níl sé réidh fós. Beidh sé le feiceáil anseo nuair a bheidh.</string>
+  <string name="addons_problem_not_found">Níorbh fhéidir le <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> %1$s a aimsiú in Íoslódálacha. Cóipeáil ann é, ansin bain triail eile as.</string>
+  <string name="addons_problem_access">Teastaíonn rochtain ar gach comhad ó <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> chun Íoslódálacha a léamh. Cuir ar siúl í, ansin bain triail eile as.</string>
+  <string name="addons_problem_bad">Tá an comhad in Íoslódálacha damáistithe nó is é an ceann mícheart é, mar sin níor úsáid <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> é. Cóipeáil arís é, ansin bain triail eile as.</string>
+  <string name="addons_problem_unavailable">Ní féidir an breiseán seo a chur leis sa leagan seo fós.</string>
+  <string name="addons_add_title">Cuir %1$s leis</string>
+  <string name="addons_add_install">Suiteáil</string>
+  <string name="addons_download_browser">Íoslódáil sa bhrabhsálaí</string>
+  <string name="addons_download_return_hint">Nuair a bheidh an comhad íoslódáilte in Íoslódálacha, tar ar ais anseo agus tapáil Suiteáil.</string>
+  <string name="addons_no_browser">Níor aimsíodh aip bhrabhsálaí chun an nasc íoslódála a oscailt.</string>
+  <string name="addons_remove_title">Bain %1$s?</string>
+  <string name="addons_remove_body">Saorann sé seo %1$s agus múchann sé é. Fanfaidh na focail agus na bríonna atá foghlamtha ag <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> cheana go dtí go léifear na comhaid sin arís. Is féidir leat é a chur ar ais am ar bith.</string>
+  <string name="addons_remove_confirm">Bain</string>
+  <string name="settings_section_excluded">Fillteáin fágtha ar lár</string>
+  <string name="settings_excluded_hint">Ní léifidh <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aon rud laistigh de na fillteáin seo.</string>
+  <string name="settings_excluded_empty">Ceann ar bith. Léann <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gach fillteán a fheiceann sé.</string>
+  <string name="settings_excluded_remove">Ná fág %1$s ar lár a thuilleadh</string>
+  <string name="settings_excluded_bad">Ní féidir an fillteán sin a roghnú as seo. Roghnaigh ceann ar phríomhstóras an fhóin.</string>
+  <string name="onb_scope_eyebrow">Do rogha</string>
+  <string name="scope_title">Cad ba chóir do <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a chuardach?</string>
+  <string name="scope_intro">Múch aon rud nach mian leat a bheith le fáil. Fágann a chuid comhad an cuardach láithreach, agus tagann siad ar ais má chuireann tú ar siúl arís é.</string>
+  <string name="scope_counts_unknown">Beidh líon na gcomhad le feiceáil chomh luath agus a fheicfidh <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> do chuid comhad.</string>
+  <string name="scope_private">Ní léitear fillteáin fholaithe, fillteáin marcáilte le .nomedia ná fillteáin phríobháideacha aipeanna eile choíche.</string>
+  <string name="scope_added_title">Fillteáin a chuir tú leis</string>
+  <string name="scope_add">Cuir fillteán leis</string>
+  <string name="scope_added_remove">Stop ag cuardach %1$s</string>
+  <string name="scope_exclude">Fág fillteán ar lár</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">Bhí %1$d chomhad ró-mhór do chuimhne an fhóin seo, mar sin fágadh ar lár é. Tá gach rud eile inchuardaithe.</item>
+    <item quantity="two">Bhí %1$d chomhad ró-mhór do chuimhne an fhóin seo, mar sin fágadh ar lár iad. Tá gach rud eile inchuardaithe.</item>
+    <item quantity="few">Bhí %1$d chomhad ró-mhór do chuimhne an fhóin seo, mar sin fágadh ar lár iad. Tá gach rud eile inchuardaithe.</item>
+    <item quantity="many">Bhí %1$d gcomhad ró-mhór do chuimhne an fhóin seo, mar sin fágadh ar lár iad. Tá gach rud eile inchuardaithe.</item>
+    <item quantity="other">Bhí %1$d comhad ró-mhór do chuimhne an fhóin seo, mar sin fágadh ar lár iad. Tá gach rud eile inchuardaithe.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">Níorbh fhéidir %1$d chomhad a léamh (damáistithe, nó formáid nach féidir leis an bhfón seo a oscailt). Is féidir leat é a aimsiú de réir ainm fós.</item>
+    <item quantity="two">Níorbh fhéidir %1$d chomhad a léamh (damáistithe, nó formáid nach féidir leis an bhfón seo a oscailt). Is féidir leat iad a aimsiú de réir ainm fós.</item>
+    <item quantity="few">Níorbh fhéidir %1$d chomhad a léamh (damáistithe, nó formáid nach féidir leis an bhfón seo a oscailt). Is féidir leat iad a aimsiú de réir ainm fós.</item>
+    <item quantity="many">Níorbh fhéidir %1$d gcomhad a léamh (damáistithe, nó formáid nach féidir leis an bhfón seo a oscailt). Is féidir leat iad a aimsiú de réir ainm fós.</item>
+    <item quantity="other">Níorbh fhéidir %1$d comhad a léamh (damáistithe, nó formáid nach féidir leis an bhfón seo a oscailt). Is féidir leat iad a aimsiú de réir ainm fós.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s chomhad</item>
+    <item quantity="two">%1$s chomhad</item>
+    <item quantity="few">%1$s chomhad</item>
+    <item quantity="many">%1$s gcomhad</item>
+    <item quantity="other">%1$s comhad</item>
+  </plurals>
+  <string name="scope_group_camera">Ceamara</string>
+  <string name="scope_group_screenshots">Gabhálacha scáileáin</string>
+  <string name="scope_group_whatsapp_images">Íomhánna WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Físeáin WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Cáipéisí WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Nótaí gutha WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Stádas WhatsApp</string>
+  <string name="scope_group_downloads">Íoslódálacha</string>
+  <string name="scope_group_documents">Cáipéisí</string>
+  <string name="scope_group_music">Ceol agus taifeadtaí</string>
+  <string name="scope_group_other">Fillteáin eile</string>
+  <string name="settings_section_storage">Stóras in úsáid</string>
+  <string name="settings_storage_index">Innéacs cuardaigh</string>
+  <string name="settings_storage_model">Samhail IS</string>
+  <string name="settings_delete">Scrios gach a bhfuil ar eolas ag <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="settings_delete_hint">Scriosann an méid a léigh <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ó do chomhaid, agus a chomhaid shealadacha. Ní bhaintear le do chuid comhad féin.</string>
+  <string name="settings_delete_title">Scrios gach a bhfuil ar eolas ag <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="settings_delete_body">Scriosann <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a innéacs de do chomhaid anois: a n-ainmneacha, na focail i do cháipéisí, an téacs a léigh sé i ngrianghraif agus gabhálacha scáileáin, an chaint a scríobh sé síos ó fhíseáin agus nótaí gutha, agus a ndearna a IS nóta faoi gach comhad. Imíonn a chomhaid shealadacha agus aon tuairiscí fadhbanna freisin.\n\nNí bhaintear le do chuid comhad féin. Fanann do shocruithe, na fillteáin a d\'fhág tú ar lár san áireamh.\n\nStopann <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ag léamh ansin. Fanann cuardach folamh go dtí go dtapálfaidh tú Lean ar aghaidh.</string>
+  <string name="settings_delete_done">Scriosadh %1$s. Tá <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ar sos go dtí go dtapálfaidh tú Lean ar aghaidh.</string>
+  <string name="settings_storage_model_hint">Ag teastáil do chuardach de réir brí.</string>
+  <string name="settings_storage_index_hint">An bunachar sonraí agus a logchomhad.</string>
+  <string name="settings_storage_estimate">Nuair a bheidh gach comhad léite</string>
+  <string name="settings_storage_estimate_value">Thart ar %1$s</string>
+  <string name="settings_storage_memory">Cuimhne le linn cuardaigh</string>
+  <string name="settings_storage_memory_hint">Ní choinnítear ach nuair a bhíonn <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> oscailte. Thart ar %1$s nuair a bheidh gach comhad léite.</string>
+  <string name="settings_storage_remove">Bain</string>
+  <string name="settings_storage_no_data">Ní úsáideann <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sonraí soghluaiste riamh: níl aon rochtain idirlín aige.</string>
+  <string name="settings_delete_confirm">Scrios</string>
+  <string name="settings_cancel">Cealaigh</string>
+  <string name="settings_section_appearance">Cuma</string>
+  <string name="settings_theme_system">Córas</string>
+  <string name="settings_theme_light">Geal</string>
+  <string name="settings_theme_dark">Dorcha</string>
+  <string name="report_card_title">Stop <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gan choinne. An seolfaidh tú tuairisc chun cabhrú é a dheisiú?</string>
+  <string name="report_card_body">Níl aon ainmneacha comhad, cuardaigh ná téacs ó do chomhaid sa tuairisc. Léann tú ar dtús í, agus ní sheoltar aon rud go dtí go mbrúnn tú Seol i d\'aip ríomhphoist féin.</string>
+  <string name="report_send">Seol</string>
+  <string name="report_not_now">Ní anois</string>
+  <string name="report_view">Féach ar an tuairisc</string>
+  <string name="report_close">Dún</string>
+  <string name="report_send_email">Seol ar ríomhphost</string>
+  <string name="report_send_whatsapp">Seol ar WhatsApp</string>
+  <string name="report_send_whatsapp_file">Seol an tuairisc iomlán ar WhatsApp</string>
+  <string name="report_no_email">Níor aimsíodh aip ríomhphoist ar an bhfón seo. Úsáid Féach ar an tuairisc chun í a léamh, nó suiteáil aip ríomhphoist.</string>
+  <string name="report_no_whatsapp">Níorbh fhéidir WhatsApp a oscailt.</string>
+  <string name="report_building">Ag ullmhú na tuairisce…</string>
+  <string name="report_dialog_title">Tuairisc fhadhbe</string>
+  <string name="report_dialog_hint">Seo gach a sheolfaí. Níl do chomhaid, fillteáin ná cuardaigh ann.</string>
+  <string name="settings_section_report">Tuairiscigh fadhb</string>
+  <string name="settings_report_hint">Osclaíonn sé d\'aip ríomhphoist le tuairisc réidh le seoladh. Tá leagan an fhóin agus <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, agus aon earráidí a chonaic <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inti, gan ainmneacha comhad, cuardaigh ná téacs ó do chomhaid. Léann tú ar dtús í, agus ní sheoltar aon rud go dtí go mbrúnn tú Seol ansin.</string>
+  <string name="settings_report_note">Cad a chuaigh amú? (roghnach)</string>
+  <string name="settings_report_kept">Coinníonn <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> 10 dtuairisc ar a mhéad ar an bhfón seo, thart ar 100 KB. Baineann “Scrios gach a bhfuil ar eolas ag <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>” iad.</string>
+  <string name="settings_section_about">Maidir leis</string>
+  <string name="settings_about_version">Leagan %1$s</string>
+  <string name="settings_about_model">Ritheann cuardach ar EmbeddingGemma 2 ó Google (Apache 2.0), go hiomlán ar an bhfón seo.</string>
+  <string name="settings_about_private">Níl aon chead idirlín ag <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Ní fhágann do chomhaid ná a bhfoghlaimíonn sé uathu an fón choíche.</string>
+  <string name="settings_about_maker">Déanta ag Crane AI Labs.</string>
+  <string name="settings_check_updates">Lorg nuashonruithe</string>
+  <string name="settings_check_updates_hint">Osclaíonn sé an leathanach íoslódála i do bhrabhsálaí.</string>
+  <string name="settings_licences">Ceadúnais agus creidiúintí</string>
+  <string name="licences_title">Ceadúnais agus creidiúintí</string>
+  <string name="licences_intro">Tá <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tógtha ar an obair thíos. Tá na fógraí seo riachtanach de réir na gceadúnas, agus is mar sin a deirimid go raibh maith agaibh freisin.</string>
+  <string name="licences_section_required">Fógraí</string>
+  <string name="licences_section_components">Gach rud eile i <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Téacsanna iomlána ceadúnas</string>
+  <string name="licences_show">Taispeáin téacs iomlán</string>
+  <string name="licences_hide">Folaigh téacs iomlán</string>
+  <string name="settings_close">Dún</string>
+  <string name="section_apps">Aipeanna</string>
+  <string name="app_badge_label">Aip</string>
+  <string name="app_open_failed">Níorbh fhéidir %1$s a oscailt.</string>
+  <string name="bg_title">Cuireann an fón seo aipeanna ar sos</string>
+  <string name="bg_body">Cuireann roinnt fón, an ceann seo san áireamh, aipeanna ar sos nuair a bhíonn an scáileán múchta, mar sin foghlaimíonn <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fad is a bhíonn sé oscailte. Chun gailearaí mór a fhoghlaim, úsáid Coinnigh ag foghlaim ar an luchtaire thar oíche.</string>
+  <string name="bg_open">Oscail socruithe an fhóin</string>
+  <string name="bg_settings_section">Ar an bhfón seo</string>
+  <string name="bg_settings_hint">Cuireann roinnt fón, an ceann seo san áireamh, aipeanna ar sos nuair a bhíonn an scáileán múchta, mar sin foghlaimíonn <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fad is a bhíonn sé oscailte. Do ghailearaí mór, úsáid Coinnigh ag foghlaim ar an luchtaire. Ní ligeann an socrú fóin thíos don aip ach atosú tar éis atosaigh.</string>
+  <string name="bgs_title">D\'fhéadfadh Samsung an aip seo a stopadh san oíche</string>
+  <string name="bgs_body">Is féidir le fóin Samsung aipeanna a chur a chodladh nó a dhúnadh thar oíche, rud a chuireann stop le <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> do chomhaid a fhoghlaim. I gCeallraí, roghnaigh Neamhshrianta do <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Oscail socruithe ceallraí</string>
+  <string name="bgx_title">Lig do <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leanúint ag léamh nuair nach bhfuil sé in úsáid agat</string>
+  <string name="bgx_body">Léann <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> do chomhaid sa chúlra agus stopann sé aon uair a úsáideann tú aip eile. Ní dhéanann sé seo ach stop a chur le Android é a chur a chodladh.</string>
+  <string name="bgx_allow">Ceadaigh léamh sa chúlra</string>
+  <string name="bgx_not_now">Ní anois</string>
+  <string name="bgx_granted">Ceadaithe. Ní chuirfidh Android a chodladh é.</string>
+  <string name="bgx_denied">Níor ceadaíodh. Is féidir leat é seo a athrú níos déanaí i Socruithe.</string>
+  <string name="bgx_page_hint">Ar an leathanach a d\'oscail, roghnaigh “Neamhshrianta” (ar roinnt fón “Gan optamú”), ansin tar ar ais.</string>
+  <string name="bento_offline_badge">AS LÍNE</string>
+  <string name="bento_filter_by_kind">SCAG DE RÉIR CINEÁIL</string>
+  <string name="bento_files_offline">%1$s COMHAD AS LÍNE</string>
+  <string name="bento_total_files_compact">%1$s comhad</string>
+  <string name="bento_open_filters">Oscail scagairí agus sórtáil</string>
+  <string name="bento_close_filters">Dún scagairí</string>
+  <string name="bento_expand_search">Leathnaigh an barra cuardaigh</string>
+  <string name="bento_search_placeholder_pill">Cuardaigh</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Barra cuardaigh íoslaghdaithe, %1$s, %2$s. Tapáil chun leathnú.</string>
+  <string name="bento_more_sorts">Tuilleadh orduithe sórtála</string>
+  <string name="bento_sheet_dismiss_desc">Dún bileog na scagairí</string>
+  <string name="topics_title">Ábhair</string>
+  <string name="topics_subtitle">Bailiúcháin uathoibríocha thar do chuid fillteán — gan aon chomhad a bhogadh</string>
+  <string name="topics_header_summary">%1$s ábhar · %2$s comhad</string>
+  <string name="topics_card_meta">%1$s comhad · %2$s fillteán</string>
+  <string name="topics_loading">Ag aimsiú ábhar i do chuid comhad…</string>
+  <string name="topics_refresh">Athnuaigh ábhair</string>
+  <string name="topics_empty_title">Níl aon ábhar ann fós</string>
+  <string name="topics_empty_body">De réir mar a chríochnaíonn do leabharlann ag léamh comhad, beidh cáipéisí agus grianghraif ghaolmhara le feiceáil anseo go huathoibríoch.</string>
+  <string name="clean_retry">Bain triail eile as</string>
+  <string name="organize_title">Eagraigh</string>
+  <string name="organize_subtitle">Réamhamharc ar fhillteáin chliste sula mbogfar aon rud</string>
+  <string name="organize_storage_label">Stóras</string>
+  <string name="organize_strategy_smart">Fillteáin chliste</string>
+  <string name="organize_strategy_type">De réir cineál comhaid</string>
+  <string name="organize_strategy_date">De réir dáta</string>
+  <string name="organize_access_needed">Ceadaigh rochtain ar gach comhad ionas go bhféadfaidh <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> comhaid a bhogadh isteach i bhfillteáin go slachtmhar.</string>
+  <string name="organize_allow_access">Ceadaigh rochtain</string>
+  <string name="organize_scanning">Ag ullmhú moltaí fillteán…</string>
+  <string name="organize_no_folders">Níl aon fhillteán réidh le heagrú fós.</string>
+  <string name="organize_nothing_to_move">Tá cuma shlachtmhar ar an bhfillteán seo cheana féin.</string>
+  <string name="organize_plan_summary">%1$s comhad i %2$s fillteán</string>
+  <string name="organize_badge_existing">Fillteán atá ann cheana</string>
+  <string name="organize_badge_new">Fillteán nua</string>
+  <string name="organize_folder_count">%1$s comhad</string>
+  <string name="organize_apply_cta">Eagraigh %1$s comhad</string>
+  <string name="organize_applying">Ag eagrú…</string>
+  <string name="organize_undo">Cealaigh</string>
+  <string name="organize_applied_summary">Eagraíodh %1$s comhad.</string>
+  <string name="organize_undone_summary">Cuireadh %1$s comhad ar ais san áit a raibh siad.</string>
+  <string name="datamap_title">Do Léarscáil Sonraí</string>
+  <string name="datamap_counts">%1$s comhad · %2$s réaltbhuíon</string>
+  <string name="datamap_controls_hint">Tarraing chun rothlú · Pionáil chun zúmáil · Tapáil réalta</string>
+  <string name="datamap_reset_view">Athshocraigh amharc</string>
+  <string name="datamap_close">Dún léarscáil sonraí</string>
+  <string name="datamap_loading">Ag mapáil do leabharlainne…</string>
+  <string name="datamap_empty_title">Tá do spéir ciúin fós</string>
+  <string name="datamap_empty_body">Nuair a bheidh níos mó comhad léite, beidh réaltbhuíonta do leabharlainne le feiceáil anseo.</string>
+  <string name="datamap_open_file">Oscail</string>
+  <string name="datamap_all_stars">Uile</string>
+  <string name="datamap_zoom_in">Zúmáil isteach</string>
+  <string name="datamap_zoom_out">Zúmáil amach</string>
+  <string name="bento_tools_heading">BAILIÚCHÁIN AGUS SLACHT</string>
+  <string name="top_clean_action">Glan</string>
+  <string name="clean_hub_title">Glan</string>
+  <string name="clean_hub_tab_clean">Glan</string>
+  <string name="clean_hub_tab_organize">Eagraigh</string>
+  <string name="clean_hub_refresh">Scan arís</string>
+  <string name="clean_scanning">Ag cuardach spáis is féidir leat a shaoradh…</string>
+  <string name="clean_hero_reclaim_title">Saor suas le %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s cóip bhreise agus seanghabhálacha scáileáin réidh le hathbhreithniú</string>
+  <string name="clean_hero_large_only_title">%1$s i gcomhaid mhóra</string>
+  <string name="clean_hero_large_only_subtitle">Níor aimsíodh dúbláil — athbhreithnigh %1$s comhad mór má theastaíonn spás uait</string>
+  <string name="clean_hero_tidy_title">Tá cuma shlachtmhar ar do stóras</string>
+  <string name="clean_hero_tidy_subtitle">Níor aimsíodh cóipeanna dúblacha, pléasc-ghrianghraif ná seanghabhálacha scáileáin.</string>
+  <string name="clean_hero_cta_duplicates">Athbhreithnigh dúblaigh</string>
+  <string name="clean_hero_cta_similar">Athbhreithnigh grianghraif chosúla</string>
+  <string name="clean_hero_cta_screenshots">Athbhreithnigh seanghabhálacha</string>
+  <string name="clean_hero_cta_large">Athbhreithnigh comhaid mhóra</string>
+  <string name="clean_hero_cta_organize">Eagraigh fillteáin</string>
+  <string name="clean_bucket_exact_title">Dúblaigh chruinne</string>
+  <string name="clean_bucket_exact_sub">Cóipeanna comhionanna ag tógáil spáis bhreise</string>
+  <string name="clean_bucket_similar_title">Grianghraif chosúla</string>
+  <string name="clean_bucket_similar_sub">Pléasc-ghrianghraif agus grianghraif beagnach comhionann</string>
+  <string name="clean_bucket_similar_go_note">Tá meaitseáil amhairc grianghraf ar fáil san eagrán iomlán</string>
+  <string name="clean_bucket_large_title">Comhaid mhóra</string>
+  <string name="clean_bucket_large_sub">Comhaid 25 MB nó níos mó</string>
+  <string name="clean_bucket_screenshots_title">Seanghabhálacha scáileáin</string>
+  <string name="clean_bucket_screenshots_sub">Gabhálacha scáileáin níos sine ná 30 lá</string>
+  <string name="clean_bucket_groups_meta">%1$s grúpa · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s comhad · %2$s</string>
+  <string name="clean_bucket_empty">Níor aimsíodh aon cheann</string>
+  <string name="clean_bucket_detail_empty">Níl aon rud fágtha le glanadh anseo.</string>
+  <string name="clean_match_exact">Meaitseáil chruinn</string>
+  <string name="clean_match_similar">%1$s%% cosúil</string>
+  <string name="clean_reclaim_amount">Saor %1$s</string>
+  <string name="clean_keep_project">COIMEÁD · Comhad tionscadail</string>
+  <string name="clean_keep_quality">COIMEÁD · Cáilíocht is fearr</string>
+  <string name="clean_keep_original">COIMEÁD · Buneiseamláir</string>
+  <string name="clean_keep_folder">COIMEÁD · Fillteán eagraithe</string>
+  <string name="clean_keep_name">COIMEÁD · Bunainm</string>
+  <string name="clean_keep_larger">COIMEÁD · Comhad níos mó</string>
+  <string name="clean_select_extras">Roghnaigh cóipeanna breise</string>
+  <string name="clean_clear_selection">Glan</string>
+  <string name="clean_trash_cta">Bog %1$s go dtí an Bruscar (%2$s)</string>
+  <string name="clean_trashing">Ag bogadh go dtí an Bruscar…</string>
+  <string name="clean_trash_confirm_title">Bog %1$s comhad go dtí an Bruscar?</string>
+  <string name="clean_trash_confirm_body">Saorann sé seo %1$s. Is féidir comhaid a bogadh go dtí an Bruscar a athchóiriú ó Bhruscar d\'fhóin ar feadh 30 lá.</string>
+  <string name="clean_trash_confirm_direct_body">Baineann sé seo %1$s de chomhaid nach féidir leo Bruscar an chórais a úsáid go buan. Seiceáil do roghnú sula leanfaidh tú ar aghaidh.</string>
+  <string name="clean_trash_confirm_action">Bog go dtí an Bruscar</string>
+  <string name="clean_trash_cancel">Cealaigh</string>
+  <string name="clean_trash_done">Bogadh %1$s comhad go dtí an Bruscar (%2$s saortha).</string>
+  <string name="clean_trash_partial_error">Níorbh fhéidir %1$s comhad a bhogadh. Seiceáil rochtain stórais agus bain triail eile as.</string>
+  <string name="organize_folder_label">Fillteán</string>
+  <string name="organize_choose_folder">Roghnaigh fillteán</string>
+  <string name="organize_strategy_short_smart">Cliste</string>
+  <string name="organize_strategy_short_type">Cineál</string>
+  <string name="organize_strategy_short_date">Dáta</string>
+  <string name="clean_preview_action">Réamhamharc ar chomhad</string>
+  <string name="clean_preview_open_external">Oscail san aip</string>
+  <string name="clean_preview_share">Roinn</string>
+  <string name="clean_preview_close">Dún</string>
+  <string name="clean_preview_private_title">Grianghraf príobháideach i bhfolach</string>
+  <string name="clean_preview_private_reveal">Tapáil chun nochtadh</string>
+  <string name="clean_preview_unavailable">Níl réamhamharc amhairc ar fáil don chineál comhaid seo.</string>
+  <string name="clean_bucket_one_group">1 ghrúpa · %1$s</string>
+  <string name="clean_bucket_one_file">1 chomhad · %1$s</string>
+  <string name="clean_badge_keep_short">COIMEÁD</string>
+  <string name="clean_reason_project_short">Comhad tionscadail</string>
+  <string name="clean_reason_quality_short">Cáilíocht is fearr</string>
+  <string name="clean_reason_original_short">Buneiseamláir</string>
+  <string name="clean_reason_folder_short">Fillteán eagraithe</string>
+  <string name="clean_reason_name_short">Bunainm</string>
+  <string name="clean_reason_larger_short">Comhad níos mó</string>
+  <string name="clean_compare_action">Cuir i gcomparáid</string>
+  <string name="clean_compare_title">Cuir grianghraif i gcomparáid</string>
+  <string name="clean_compare_top_label">BARR</string>
+  <string name="clean_compare_bottom_label">BUN</string>
+  <string name="clean_compare_copy_of">Cóip %1$s as %2$s</string>
+  <string name="clean_compare_pinch_hint">Pionáil le haghaidh zúmáil shioncronaithe</string>
+  <string name="clean_compare_keep_top">Coimeád an barr</string>
+  <string name="clean_compare_keep_bottom">Coimeád an bun</string>
+  <string name="clean_compare_keep_both">Coimeád araon</string>
+  <string name="clean_compare_zoom_reset">Athshocraigh zúmáil</string>
+  <string name="clean_tile_select_trash">Roghnaigh don Bhruscar</string>
+  <string name="clean_tile_selected_trash">Roghnaithe don Bhruscar</string>
+  <string name="clean_section_visual_media">Grianghraif &amp; físeáin</string>
+  <string name="clean_section_other_files">Cáipéisí &amp; comhaid eile</string>
+  <string name="clean_deselect_all">Díroghnaigh uile</string>
+  <string name="clean_select_duplicates">Roghnaigh dúblaigh</string>
+  <string name="clean_select_all">Roghnaigh uile</string>
+  <string name="blur_first_hint">Doiléiríonn <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> réamhamhairc a d\'fhéadfadh a bheith príobháideach. Tapáil chun taispeáint. Is féidir leat é seo a mhúchadh i Socruithe.</string>
+  <string name="models_eyebrow">Íoslódáil amháin</string>
+  <string name="models_title">Faigh na samhlacha cuardaigh</string>
+  <string name="models_body">Úsáid Wi-Fi más féidir leat: comhad amháin de %1$d MB, íoslódáilte uair amháin. Oibríonn ainmneacha agus focail láithreach. Éiríonn cuardach de réir brí níos fearr de réir mar a fhoghlaimíonn <xliff:g id="app_name" example="Trawl">%2$s</xliff:g>, is fearr tar éis oíche ar an luchtaire.</string>
+  <string name="models_get">Faigh na samhlacha (%1$d MB)</string>
+  <string name="models_search_installed">Tá an tsamhail chuardaigh suiteáilte.</string>
+  <string name="models_missing_packs">Tá an tsamhail chuardaigh suiteáilte. Pacáistí ar iarraidh: %1$s.</string>
+  <string name="models_missing_full_bundle">Níl íoslódálacha ar leith do na pacáistí seo ar fáil anseo. Faigh an pacáiste iomlán chun iad a chur leis.</string>
+  <string name="models_get_full_bundle">Faigh an pacáiste iomlán (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Níorbh fhéidir an comhad íoslódáilte a úsáid. Tá do shamhail chuardaigh shuiteáilte fós i bhfeidhm.</string>
+  <string name="models_choose">Roghnaigh an comhad</string>
+  <string name="models_hint_choose">An bhfuil an comhad agat cheana? Roghnaigh ó d\'fhón é.</string>
+  <string name="models_hint_access">Cuireann <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> an comhad leis féin nuair a chríochnaíonn sé ag íoslódáil, chomh luath agus a cheadaíonn tú rochtain ar do chomhaid. Nó úsáid Roghnaigh an comhad.</string>
+  <string name="models_hint_wait">Cuireann <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> an comhad leis féin nuair a chríochnaíonn an íoslódáil. Is féidir leat tosú anois.</string>
+  <string name="models_no_browser">Níor aimsíodh brabhsálaí ar an bhfón seo. Cóipeáil an comhad air ar bhealach eile, ansin roghnaigh anseo é.</string>
+  <string name="models_downloading">Ag íoslódáil… %1$s go dtí seo</string>
+  <string name="models_installing_pct">Ag seiceáil agus ag cur na samhlacha leis… %1$d%%</string>
+  <string name="models_installing">Ag seiceáil agus ag cur na samhlacha leis…</string>
+  <string name="models_cancel">Cealaigh</string>
+  <string name="models_done">Tá na samhlacha suiteáilte. Tá cuardach réidh.</string>
+  <string name="models_done_already">Tá na samhlacha suiteáilte cheana féin.</string>
+  <string name="models_ok">Ceart go leor</string>
+  <string name="models_free_question">Bain an comhad íoslódáilte chun %1$s a shaoradh?</string>
+  <string name="models_free_yes">Sea, bain é</string>
+  <string name="models_free_no">Ní hea, coimeád é</string>
+  <string name="models_try_again">Bain triail eile as</string>
+  <string name="models_refused_wrong_class">Tá an comhad seo le haghaidh cineál eile fóin. Úsáid Faigh na samhlacha chun an ceann don fhón seo a íoslódáil.</string>
+  <string name="models_refused_damaged">Tá an comhad íoslódáilte damáistithe, mar sin níor úsáid <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> é. Íoslódáil arís é, ansin bain triail eile as.</string>
+  <string name="models_refused_incomplete">Níor chríochnaigh an íoslódáil. Tapáil an cnaipe íoslódála arís chun ligean do do bhrabhsálaí leanúint léi.</string>
+  <string name="models_refused_incomplete_progress">Shroich %1$d as %2$d MB.</string>
+  <string name="models_refused_unreadable">Níorbh fhéidir an comhad a oscailt. Seiceáil go bhfuil sé fós ar d\'fhón, ansin bain triail eile as.</string>
+  <string name="models_refused_not_signed">Níorbh fhéidir le <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a dheimhniú go bhfuil an comhad seo fíor, mar sin níor úsáid sé é. Úsáid Faigh na samhlacha chun é a íoslódáil arís.</string>
+  <string name="models_refused_older">Tá an comhad seo níos sine ná na samhlacha atá ar an bhfón seo cheana, mar sin choimeád <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na cinn is nuaí.</string>
+  <string name="models_refused_no_space">Níl go leor spáis shaor ar an bhfón seo. Saor thart ar %1$d MB, ansin bain triail eile as.</string>
+  <string name="models_refused_cancelled">Stoptha. Níor athraíodh aon rud.</string>
+  <string name="models_choice_title">Roghnaigh cé mhéad le híoslódáil</string>
+  <string name="models_choice_standard">Caighdeánach: %1$d MB (molta)</string>
+  <string name="models_choice_standard_hint">An cuardach is fearr i ngach teanga, caint i bhfíseáin agus nótaí gutha.</string>
+  <string name="models_choice_save">Sábháil sonraí: %1$d MB</string>
+  <string name="models_choice_save_hint">Cuardach Béarla chomh maith céanna; cuardach grianghraf i Luganda agus Svahaílis níos laige; gan caint i bhfíseáin ná nótaí gutha. Is féidir leat an chuid eile a chur leis níos déanaí.</string>
+  <string name="models_choice_switch_standard">Úsáid Caighdeánach (%1$d MB)</string>
+  <string name="models_choice_switch_save">Úsáid Sábháil sonraí (%1$d MB)</string>
+  <string name="models_pack_title">Do phacáiste samhlacha</string>
+  <string name="models_pack_save_body">Tá an pacáiste Sábháil sonraí agat. Tá cuardach Béarla chomh maith céanna; tá cuardach grianghraf i Luganda agus Svahaílis níos laige, agus ní léitear físeáin ná nótaí gutha le haghaidh cainte.</string>
+  <string name="models_pack_standard_body">Tá an pacáiste Caighdeánach agat: an cuardach is fearr i ngach teanga, agus caint i bhfíseáin agus nótaí gutha.</string>
+  <string name="models_pack_upgrade_note">Tríd an bpacáiste Caighdeánach a chur leis léann <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> do chomhaid arís leis an tsamhail níos fearr. Fanann do liosta comhad: leanann cuardach de réir ainm comhaid agus sracfhéachaint ar ghrianghraif ag obair idir an dá linn. Tagann focail i gcáipéisí agus gabhálacha scáileáin, agus cuardach de réir brí, ar ais de réir mar a léitear gach comhad arís, is fearr le linn don fhón a bheith ag luchtú.</string>
+  <string name="models_pack_get_standard">Faigh an pacáiste Caighdeánach (%1$d MB)</string>
+  <string name="models_pack_upgraded">Tá an pacáiste Caighdeánach suiteáilte. Dún <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> agus oscail arís é chun tosú á úsáid. Léifidh sé do chomhaid arís leis an tsamhail níos fearr ansin. Leanann ainmneacha comhad agus cuardach tapa grianghraf ag obair idir an dá linn; tagann focail i gcáipéisí agus gabhálacha scáileáin ar ais de réir mar a léitear comhaid.</string>
+  <string name="models_update_title">Tá samhail níos fearr ar fáil</string>
+  <string name="models_update_body_reread">Trí í a chur leis léann <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> do chomhaid arís. Tarlaíonn sé sin le linn don fhón a bheith ag luchtú, agus leanann cuardach ag obair idir an dá linn.</string>
+  <string name="models_update_body_light">Ní chuireann a cur leis ar <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> do chomhaid a léamh arís.</string>
+  <string name="models_update_get">Faigh an nuashonrú (%1$d MB)</string>
+  <string name="models_update_not_now">Ní anois</string>
+  <string name="err_out_of_memory">Bhí <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> íseal ar chuimhne don ghníomh seo. Bain triail as fillteán níos lú nó dún aipeanna eile agus bain triail eile as.</string>
+  <string name="err_permission_denied">Níl cead ag <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> rochtain a fháil ar cheann de na comhaid nó fillteáin sin.</string>
+  <string name="err_file_missing">Bogadh nó baineadh ceann de na comhaid sin sula bhféadfadh <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> críochnú.</string>
+  <string name="err_disk_full">Tá an stóras seo lán. Saor roinnt spáis agus bain triail eile as.</string>
+  <string name="err_index_busy">Tá <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gnóthach ag nuashonrú do leabharlainne. Fan nóiméad agus bain triail eile as.</string>
+  <string name="err_generic_action_failed">Chuaigh rud éigin amú. Fan nóiméad agus bain triail eile as.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Cuardach cainte</string>
+  <string name="pack_speech_benefit">Aimsíonn an méid a dúradh i bhfíseáin agus nótaí gutha: an comhad ceart ar dtús %1$d%% den am in ionad %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Cuireann thart ar %1$d soicind in aghaidh an nóiméid físeáin leis le linn léitheoireachta. Caint Bhéarla amháin faoi láthair.</item>
+    <item quantity="two">Cuireann thart ar %1$d shoicind in aghaidh an nóiméid físeáin leis le linn léitheoireachta. Caint Bhéarla amháin faoi láthair.</item>
+    <item quantity="few">Cuireann thart ar %1$d shoicind in aghaidh an nóiméid físeáin leis le linn léitheoireachta. Caint Bhéarla amháin faoi láthair.</item>
+    <item quantity="many">Cuireann thart ar %1$d soicind in aghaidh an nóiméid físeáin leis le linn léitheoireachta. Caint Bhéarla amháin faoi láthair.</item>
+    <item quantity="other">Cuireann thart ar %1$d soicind in aghaidh an nóiméid físeáin leis le linn léitheoireachta. Caint Bhéarla amháin faoi láthair.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Sracfhéachaint ar ghrianghraif</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Déanann sé do ghailearaí ar fad inchuardaithe de réir brí i gceann nóiméad in ionad uaireanta: thart ar %1$s ghrianghraf san uair in ionad %2$d ar bhunfón (cuardaigh i mBéarla). Líonann mionsonraí iomlána isteach taobh thiar de fós.</item>
+    <item quantity="two">Déanann sé do ghailearaí ar fad inchuardaithe de réir brí i gceann nóiméad in ionad uaireanta: thart ar %1$s ghrianghraf san uair in ionad %2$d ar bhunfón (cuardaigh i mBéarla). Líonann mionsonraí iomlána isteach taobh thiar de fós.</item>
+    <item quantity="few">Déanann sé do ghailearaí ar fad inchuardaithe de réir brí i gceann nóiméad in ionad uaireanta: thart ar %1$s ghrianghraf san uair in ionad %2$d ar bhunfón (cuardaigh i mBéarla). Líonann mionsonraí iomlána isteach taobh thiar de fós.</item>
+    <item quantity="many">Déanann sé do ghailearaí ar fad inchuardaithe de réir brí i gceann nóiméad in ionad uaireanta: thart ar %1$s ngrianghraf san uair in ionad %2$d ar bhunfón (cuardaigh i mBéarla). Líonann mionsonraí iomlána isteach taobh thiar de fós.</item>
+    <item quantity="other">Déanann sé do ghailearaí ar fad inchuardaithe de réir brí i gceann nóiméad in ionad uaireanta: thart ar %1$s grianghraf san uair in ionad %2$d ar bhunfón (cuardaigh i mBéarla). Líonann mionsonraí iomlána isteach taobh thiar de fós.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Cuardaigh Bhéarla amháin: fanann cuardaigh i dteangacha eile ar an léamh iomlán. Ritheann léamh iomlán thart ar %1$d%% níos moille fad is a bhíonn sé ag obair, agus úsáideann sé beagán cuimhne breise le linn léitheoireachta.</string>
+  <string name="pack_privacy_name">Doiléirigh réamhamhairc phríobháideacha</string>
+  <string name="pack_privacy_benefit">Doiléiríonn sé réamhamharc beag grianghraif a bhfuil cuma phríobháideach air (nochtacht, fo-éadaí), ionas go dtaispeánann spléachadh thar do ghualainn níos lú. Tapáil réamhamharc chun é a nochtadh. Ní dhéanann sé ach doiléiriú: ní cheiltear ná ní bhogtar aon rud sna torthaí.</string>
+  <string name="pack_privacy_cost">Is féidir leis dul amú ar an dá thaobh, agus d\'fhéadfadh grianghraif sláinte (gríos, máthair ag cothú cíche) a bheith doiléirithe. Léann sé grianghraif sa chúlra le linn luchtú, agus moillíonn sé léamh iomlán thart ar %1$d%% fad is a bhíonn sé ag obair.</string>
+  <string name="pack_privacy_recommended">Molta má úsáideann tú an painéal mearchuardaigh</string>
+  <string name="pack_how_to_add_downloads">Ní théann <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> ar líne riamh, mar sin ní féidir leis é seo a íoslódáil leis féin. Faigh an comhad %1$s (%2$s) ó Crane AI Labs agus cóipeáil isteach i bhfillteán Íoslódálacha an fhóin seo é. Ansin tapáil Suiteáil: seiceálann <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> an comhad agus cuireann leis é. Is féidir leat an .zip a scriosadh ina dhiaidh sin.</string>
+  <string name="pack_how_to_add_play">Seachadfaidh Play %1$s (%2$s) nuair a thapálfaidh tú Suiteáil. Níl aon rud eile le déanamh.</string>
+  <string name="notif_channel_name">Ag foghlaim d\'fhóin</string>
+  <string name="notif_title">Tá <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ag foghlaim d\'fhóin</string>
+  <string name="notif_getting_ready">Ag ullmhú…</string>
+  <string name="notif_reading_photo">Ag léamh grianghraif</string>
+  <string name="notif_reading_screenshot">Ag léamh gabhála scáileáin</string>
+  <string name="notif_reading_video">Ag léamh físeáin</string>
+  <string name="notif_reading_document">Ag léamh cáipéise</string>
+  <string name="notif_reading_recording">Ag léamh taifeadta</string>
+  <string name="notif_reading_file">Ag léamh comhaid</string>
+  <string name="notif_waiting_polite">Ag fanacht fad is a úsáideann tú d\'fhón</string>
+  <string name="notif_waiting_other_app">Ag fanacht fad is a úsáideann tú aip eile</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Ag oscailt d\'innéacs</string>
+  <string name="index_opening_detail">Beidh torthaí le feiceáil nuair a bheidh an t-innéacs réidh.</string>
+  <string name="open_problem_title">Níorbh fhéidir le <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a innéacs a oscailt; ag triail arís</string>
+  <string name="open_problem_busy">Tá tasc eile á úsáid. Bainfidh sé triail eile as go luath.</string>
+  <string name="open_problem_storage_full">Tá stóras an fhóin lán. Bainfidh sé triail eile as go luath.</string>
+  <string name="open_problem_io">Níorbh fhéidir leis an bhfón é a léamh. Bainfidh sé triail eile as go luath.</string>
+  <string name="open_problem_memory">Tá an fón gann ar chuimhne. Bainfidh sé triail eile as go luath.</string>
+  <string name="open_problem_other">Bainfidh sé triail eile as go luath.</string>
+  <string name="open_problem_detail">Tá do thorthaí roimhe seo slán agus níor scriosadh aon rud. Baineann sé triail eile as leis féin, nó tapáil Bain triail eile as.</string>
+  <string name="keep_action">Coinnigh ag foghlaim anois</string>
+  <string name="keep_action_hint">Coinníonn an scáileán ar siúl, maolaithe, ionas go bhféadfaidh <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> foghlaim nuair nach bhfuil an fón in úsáid agat. Is fearr ar an luchtaire. Fanann an fón díghlasáilte fad is a ritheann sé, mar sin ná déan é seo ach in áit a bhfuil muinín agat aisti.</string>
+  <string name="keep_heading">Tá <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ag foghlaim do chomhad</string>
+  <string name="keep_counts">%1$s as %2$s comhad tuigthe</string>
+  <string name="keep_time_left">Am fágtha: %1$s</string>
+  <string name="keep_time_unknown">Ag ríomh cé chomh fada a thógann sé seo</string>
+  <string name="keep_charging">Ag luchtú</string>
+  <string name="keep_on_battery">Níl ag luchtú. Téann sé níos tapúla ar an luchtaire.</string>
+  <string name="keep_unlocked">Fanann an scáileán ar siúl agus an fón díghlasáilte fad is a fhoghlaimíonn <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Ná fág é ach in áit a bhfuil muinín agat aisti.</string>
+  <string name="keep_tap_to_stop">Tapáil áit ar bith chun stopadh</string>
+  <string name="keep_stop_done_title">Gach rud déanta</string>
+  <string name="keep_stop_done">Tá do chomhaid ar fad foghlamtha ag <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Tá aithne ag cuardach orthu anois.</string>
+  <string name="keep_stop_battery_title">Stoptha: tá an cheallraí íseal</string>
+  <string name="keep_stop_battery">Tá an cheallraí faoi bhun 20 faoin gcéad. Plugáil isteach an luchtaire, ansin tosaigh arís ón scáileán dul chun cinn.</string>
+  <string name="keep_stop_hot_title">Stoptha: tá an fón te</string>
+  <string name="keep_stop_hot">D\'éirigh an fón ró-the, mar sin stop <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> chun ligean dó fuarú. Is féidir leat tosú arís níos déanaí.</string>
+  <string name="keep_stop_unplugged_title">Stoptha: díphlugáladh an luchtaire</string>
+  <string name="keep_stop_unplugged">Plugáil an luchtaire ar ais isteach, ansin tosaigh arís ón scáileán dul chun cinn.</string>
+  <string name="keep_stop_charger_title">Ag fanacht ar an luchtaire</string>
+  <string name="keep_stop_charger">Ar cheallraí, ní dhéanann <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ach an obair éadrom, agus tá sé sin déanta. Plugáil isteach an luchtaire, ansin tosaigh arís.</string>
+  <string name="keep_stop_paused_title">Stoptha: tá foghlaim ar sos</string>
+  <string name="keep_stop_paused">Oscail an scáileán dul chun cinn i <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> chun a fheiceáil cén fáth agus lean ar aghaidh.</string>
+  <string name="keep_screen_will_sleep">Múchfaidh an scáileán leis féin anois mar is gnáth.</string>
+  <string name="keep_close">Dún</string>
+  <string name="section_photos_videos_count">Grianghraif agus físeáin (%1$d)</string>
+  <string name="scope_add_files">Cuir comhaid leis</string>
+  <string name="scope_added_files_one">Cuireadh 1 fhillteán leis ó na comhaid roghnaithe</string>
+  <string name="scope_added_files_many">Cuireadh %1$d fillteán leis ó na comhaid roghnaithe</string>
+  <string name="scope_added_files_partial">Cuireadh %1$d fillteán leis; fágadh %2$d comhad gan tacaíocht nó scamall ar lár.</string>
+  <string name="scope_add_files_bad">Níorbh fhéidir an fillteán do na comhaid sin a léamh. Roghnaigh comhaid atá stóráilte ar an ngléas seo, ní míreanna néal-amháin.</string>
+  <string name="action_more_for_file">Tuilleadh gníomhartha do %1$s</string>
+  <string name="action_open_containing_folder">Oscail an fillteán coinneála</string>
+  <string name="action_copy_file_path">Cóipeáil cosán an chomhaid</string>
+  <string name="action_open_with">Oscail le…</string>
+  <string name="snack_path_copied">Cosán an chomhaid cóipeáilte</string>
+  <string name="snack_no_folder_app">Níor aimsíodh aip bainisteora comhad chun an fillteán seo a oscailt.</string>
+  <string name="report_copy">Cóipeáil tuairisc</string>
+  <string name="report_copied">Tuairisc cóipeáilte</string>
+  <string name="player_play">Seinn</string>
+  <string name="player_pause">Cuir ar sos</string>
+  <string name="player_rewind_10">Siar 10 soicind</string>
+  <string name="player_forward_10">Ar aghaidh 10 soicind</string>
+  <string name="player_jump_match">Léim go %1$s</string>
+  <string name="player_open_external">Oscail san aip</string>
+  <string name="player_error">Níorbh fhéidir an comhad seo a sheinm anseo.</string>
+  <string name="player_loading">Ag lódáil athsheinm…</string>
+  <string name="player_seek_position">Suíomh athsheinm</string>
+  <string name="action_preview">Réamhamharc</string>
+  <string name="action_show_preview">Taispeáin réamhamharc</string>
+  <string name="preview_loading">Ag lódáil réamhamhairc…</string>
+  <string name="preview_unavailable">Níl réamhamharc ar fáil don chomhad seo.</string>
+  <string name="preview_empty">Tá an comhad seo folamh.</string>
+  <string name="preview_truncated">Ag taispeáint na chéad %1$d ró</string>
+  <string name="preview_bytes_truncated">Ag taispeáint an chéad chuid den chomhad seo</string>
+  <string name="preview_rows_cols">%1$d ró · %2$d colún</string>
+  <string name="lock_title">Tá <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> faoi ghlas</string>
+  <string name="lock_body">Díghlasáil le méarlorg, aghaidh, PIN nó patrún d\'fhóin.</string>
+  <string name="lock_button">Díghlasáil</string>
+  <string name="quick_device_locked">Díghlasáil d\'fhón chun cuardach.</string>
+  <string name="lock_prompt_title">Díghlasáil <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Úsáid glas scáileáin d\'fhóin</string>
+  <string name="settings_section_privacy">Príobháideachas</string>
+  <string name="privacy_lock_title">Cuir <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> faoi ghlas</string>
+  <string name="privacy_lock_hint">Iarr do mhéarlorg, aghaidh, PIN nó patrún sula dtaispeánfar aon rud.</string>
+  <string name="privacy_lock_needs_screen_lock">Socraigh glas scáileáin ar d\'fhón ar dtús (Socruithe, Slándáil). Úsáideann <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> an díghlasáil chéanna.</string>
+  <string name="privacy_lock_on_prompt">Cuir glas <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ar siúl</string>
+  <string name="privacy_lock_off_prompt">Múch glas <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Cuir faoi ghlas arís tar éis</string>
+  <string name="privacy_lock_after_now">Gach uair</string>
+  <string name="privacy_lock_after_minutes">%1$d nóim</string>
+  <string name="privacy_lock_after_hint">Cé chomh fada is féidir le <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fanacht sa chúlra sula n-iarrfaidh sé arís. Cuirtear faoi ghlas é nuair a mhúchann an scáileán freisin.</string>
+  <string name="privacy_recents_title">Folaigh <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> in aipeanna le déanaí</string>
+  <string name="privacy_recents_hint">Bíonn cárta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bán i liosta na n-aipeanna le déanaí. Comhbhabhtáil: cuirtear bac ar ghabhálacha scáileáin de <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> freisin.</string>
+  <string name="privacy_show_title">Taispeáin torthaí íogaire</string>
+  <string name="privacy_show_hint">As: fanann comhaid a mharcálann tú mar íogair, agus comhaid i bhfillteáin phríobháideacha, lasmuigh de thorthaí agus den mhearpainéal go dtí go ndíghlasálfaidh tú iad.</string>
+  <string name="privacy_show_prompt">Taispeáin torthaí íogaire</string>
+  <string name="privacy_pin_note">Is féidir le haon duine a bhfuil PIN d\'fhóin aige torthaí íogaire a nochtadh. Níl aon PIN dá chuid féin ag <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="privacy_no_screen_lock_note">Níl aon ghlas scáileáin ar d\'fhón, mar sin is féidir le haon duine a bhfuil sé ina láimh aige <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a oscailt agus gach rud a fheiceáil. Socraigh glas scáileáin chun é a chosaint.</string>
+  <string name="privacy_folders_title">Fillteáin phríobháideacha</string>
+  <string name="privacy_folders_hint">Caitear le gach rud i bhfillteán príobháideach mar rud íogair. Murab ionann agus fillteáin fágtha ar lár, léitear fós é, ionas go bhféadfaidh tú é a chuardach tar éis díghlasála.</string>
+  <string name="privacy_folders_empty">Níl aon fhillteán príobháideach ann.</string>
+  <string name="privacy_folders_add">Cuir fillteán príobháideach leis</string>
+  <string name="privacy_folders_bad">Ní féidir an fillteán sin a mharcáil mar phríobháideach. Roghnaigh fillteán ar phríomhstóras an fhóin.</string>
+  <string name="privacy_folders_remove">Stop ag caitheamh le %1$s mar phríobháideach</string>
+  <string name="privacy_folders_remove_prompt">Bain stádas príobháideach den fhillteán</string>
+  <string name="onb_lock_title">Cuir <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> faoi ghlas (roghnach)</string>
+  <string name="onb_lock_body">Is féidir le <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> méarlorg, aghaidh, PIN nó patrún d\'fhóin a iarraidh sula dtaispeánfaidh sé aon rud, ionas nach féidir le duine eile a bhfuil d\'fhón aige cuardach ann. Is féidir leat é seo a athrú i Socruithe.</string>
+  <string name="onb_lock_action">Cuir glas ar siúl</string>
+  <string name="onb_lock_on">Tá glas ar siúl</string>
+  <string name="onb_lock_no_screen_lock">Níl aon ghlas scáileáin ar d\'fhón fós. Socraigh ceann i Socruithe an fhóin chun é seo a úsáid.</string>
+  <string name="privacy_hidden_chip">%1$d i bhfolach</string>
+  <string name="privacy_hidden_action">Taispeáin</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">Tá %1$d toradh íogair i bhfolach. Tapáil faoi dhó chun díghlasáil agus é a thaispeáint.</item>
+    <item quantity="two">Tá %1$d thoradh íogaire i bhfolach. Tapáil faoi dhó chun díghlasáil agus iad a thaispeáint.</item>
+    <item quantity="few">Tá %1$d thoradh íogaire i bhfolach. Tapáil faoi dhó chun díghlasáil agus iad a thaispeáint.</item>
+    <item quantity="many">Tá %1$d dtoradh íogaire i bhfolach. Tapáil faoi dhó chun díghlasáil agus iad a thaispeáint.</item>
+    <item quantity="other">Tá %1$d toradh íogair i bhfolach. Tapáil faoi dhó chun díghlasáil agus iad a thaispeáint.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Torthaí íogaire le feiceáil</string>
+  <string name="privacy_shown_action">Folaigh</string>
+  <string name="privacy_reveal_title">Taispeáin torthaí íogaire</string>
+  <string name="privacy_reveal_subtitle">Úsáid glas scáileáin d\'fhóin</string>
+  <string name="action_mark_sensitive">Marcáil mar íogair</string>
+  <string name="action_unmark_sensitive">Níl sé íogair</string>
+  <string name="snack_marked_sensitive">Marcáilte mar íogair. Tá sé i bhfolach ó thorthaí anois.</string>
+  <string name="snack_unmarked_sensitive">Níl sé íogair a thuilleadh.</string>
+  <string name="sensitive_share_title">Roinn mír íogair?</string>
+  <string name="sensitive_share_body">Mharcáil tú é seo mar íogair. Is féidir le cibé duine a gheobhaidh é é a choinneáil agus a sheoladh ar aghaidh.</string>
+  <string name="sensitive_share_confirm">Roinn</string>
+  <string name="sensitive_copy_title">Cóipeáil mír íogair?</string>
+  <string name="sensitive_copy_body">Mharcáil tú é seo mar íogair. Gheobhaidh aon aip ina ngreamóidh tú é an comhad féin.</string>
+  <string name="sensitive_copy_confirm">Cóipeáil</string>
+  <string name="sensitive_cancel">Cealaigh</string>
+  <string name="settings_section_previews">Réamhamhairc</string>
+  <string name="settings_blur_title">Doiléirigh réamhamhairc phríobháideacha</string>
+  <string name="settings_blur_hint">Uathoibríoch, mar sin is féidir leis dul amú. Ní dhoiléirítear ach an pictiúr beag; aimsítear an comhad fós. Tapáil an tsúil chun é a thaispeáint.</string>
+  <string name="settings_blur_panel_title">Doiléirigh i mearchuardach</string>
+  <string name="settings_blur_panel_hint">Uathoibríoch, mar sin is féidir leis dul amú. Ar siúl mar réamhshocrú anseo, mar osclaíonn an painéal thar aipeanna eile. Teastaíonn d\'fhón díghlasáilte chun pictiúr a thaispeáint.</string>
+  <string name="settings_blur_needs_pack">Teastaíonn an breiseán \"Doiléirigh réamhamhairc phríobháideacha\" thíos. Go dtí go gcuirtear leis é, ní dhoiléirítear aon rud.</string>
+  <string name="action_show_picture">Taispeáin pictiúr</string>
+  <string name="preview_hidden">réamhamharc i bhfolach, d\'fhéadfadh sé a bheith príobháideach</string>
+  <string name="preview_checking">réamhamharc i bhfolach go dtí go seiceálfar é</string>
+  <string name="quick_unlock_to_show">Díghlasáil d\'fhón chun an pictiúr seo a thaispeáint.</string>
+  <string name="quick_name">Mearchuardach</string>
+  <string name="quick_shortcut_long">Mearchuardach ar do chomhaid</string>
+  <string name="quick_widget_hint">Cuardaigh do chuid comhad</string>
+  <string name="quick_widget_description">Barra cuardaigh a osclaíonn mearchuardach <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> thar an aip ina bhfuil tú.</string>
+  <string name="quick_hint">Cuardaigh do chuid comhad</string>
+  <string name="quick_close">Dún mearchuardach</string>
+  <string name="quick_clear">Glan</string>
+  <string name="quick_nothing">Níor aimsíodh aon rud do “%1$s”.</string>
+  <string name="quick_nothing_incomplete">Tá <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fós ag foghlaim do chomhad, mar sin d\'fhéadfadh sé seo athrú.</string>
+  <string name="quick_not_set_up">Níor léigh <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> do chomhaid fós. Oscail <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> chun tosú.</string>
+  <string name="quick_open_findr">Oscail <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Ag cuardach de réir brí…</string>
+  <string name="quick_copied">Cóipeáilte. Greamaigh sa chomhrá é.</string>
+  <string name="quick_copy_failed">Níorbh fhéidir an comhad seo a chóipeáil.</string>
+  <string name="quick_no_app">Níl aon aip a fhéadann an comhad seo a oscailt.</string>
+  <string name="quick_add_tile_title">Cuir Mearchuardach le do mhearsocruithe?</string>
+  <string name="quick_add_tile_body">Ansin is féidir leat do chomhaid a chuardach ó aon aip le dhá svaidhpeáil.</string>
+  <string name="quick_add_tile_yes">Cuir tíl leis</string>
+  <string name="quick_add_tile_no">Ní anois</string>
+  <string name="quick_widget_hint_expanded">Cuardaigh grianghraif, PDFanna, guth…</string>
+  <string name="quick_widget_chip_photos">Grianghraif</string>
+  <string name="quick_widget_chip_docs">PDFanna</string>
+  <string name="quick_widget_chip_screens">Gabhálacha</string>
+  <string name="quick_widget_chip_voice">Guth</string>
+  <string name="quick_widget_chip_video">Físeán</string>
+  <string name="quick_full_app">Aip iomlán</string>
+  <string name="quick_settings_card_title">Cuardaigh ón scáileán baile</string>
+  <string name="quick_settings_card_body">Cuir barra cuardaigh le do scáileán baile chun grianghraif, admhálacha agus nótaí a aimsiú ó aon aip.</string>
+  <string name="quick_settings_add_widget">Cuir leis an scáileán baile</string>
+  <string name="quick_settings_add_tile">Cuir tíl mearsocruithe leis</string>
+  <string name="quick_settings_pin_manual_hint">Fadbhrúigh do scáileán baile, oscail Giuirléidí, agus roghnaigh <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Seiceáil do scáileán baile chun an barra cuardaigh a chur ann.</string>
+  <string name="quick_settings_tile_added">Tíl mearchuardaigh curtha leis.</string>
+  <string name="quick_share_action">Roinn</string>
+  <string name="quick_calc_label">Toradh</string>
+  <string name="quick_calc_copy">Cóipeáil</string>
+  <string name="quick_calc_copied">Cóipeáilte</string>
+  <string name="settings_storage_remove_named">Bain <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Taispeáin téacs iomlán <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Folaigh téacs iomlán <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Fadhb</string>
+  <string name="action_find_similar">Aimsigh cinn chosúla</string>
+  <string name="action_find_similar_help">Taispeánann Aimsigh cinn chosúla grianghraif a bhfuil cuma cosúil leis an gceann seo orthu.</string>
+  <string name="similar_chip">Cosúil le %1$s</string>
+  <string name="similar_remove">Stop ag cuardach cinn chosúla</string>
+  <string name="similar_nothing_body">Níl aon rud i do chomhaid cosúil le %1$s fós.</string>
+  <string name="sort_best">An mheaitseáil is fearr</string>
+  <string name="sort_newest">Dáta athraithe (is nuaí)</string>
+  <string name="sort_oldest">Dáta athraithe (is sine)</string>
+  <string name="sort_created_newest">Dáta cruthaithe (is nuaí)</string>
+  <string name="sort_created_oldest">Dáta cruthaithe (is sine)</string>
+  <string name="sort_largest">Is mó</string>
+  <string name="sort_smallest">Is lú</string>
+  <string name="sort_name">A go Z</string>
+  <string name="sort_chip_best">Meaitseáil</string>
+  <string name="sort_chip_newest">Is nuaí</string>
+  <string name="sort_chip_oldest">Is sine</string>
+  <string name="sort_chip_created_newest">Cruthaithe</string>
+  <string name="sort_chip_created_oldest">Cruthaithe</string>
+  <string name="sort_chip_largest">Is mó</string>
+  <string name="sort_chip_smallest">Is lú</string>
+  <string name="sort_chip_name">Ainm</string>
+  <string name="sort_group">Sórtáil de réir</string>
+  <string name="subtype_group">Cineál comhaid</string>
+  <string name="subtype_all">Gach cineál</string>
+  <string name="subtype_remove">Bain scagaire cineáil comhaid</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Téacs &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Téacs / MD</string>
+  <string name="subtype_code_menu">Cód &amp; Sonraí (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Cód / Sonraí</string>
+  <string name="view_mode_group">Mód amhairc</string>
+  <string name="view_grid">Greille</string>
+  <string name="view_list">Liosta</string>
+  <string name="label_modified_short">Ath. %1$s</string>
+  <string name="label_created_short">Cruth. %1$s</string>
+  <string name="date_any_time">Dáta</string>
+  <string name="date_group">Dáta</string>
+  <string name="date_today">Inniu</string>
+  <string name="date_yesterday">Inné</string>
+  <string name="date_this_week">An tseachtain seo</string>
+  <string name="date_last_week">An tseachtain seo caite</string>
+  <string name="date_this_month">An mhí seo</string>
+  <string name="date_last_month">An mhí seo caite</string>
+  <string name="date_this_year">I mbliana</string>
+  <string name="date_last_year">Anuraidh</string>
+  <string name="date_weekend">An deireadh seachtaine seo caite</string>
+  <string name="date_last_night">Aréir</string>
+  <string name="date_this_morning">Ar maidin</string>
+  <string name="date_this_afternoon">Tráthnóna inniu</string>
+  <string name="date_this_evening">Tráthnóna inniu</string>
+  <string name="date_yesterday_morning">Maidin inné</string>
+  <string name="date_yesterday_afternoon">Tráthnóna inné</string>
+  <string name="date_yesterday_evening">Um thráthnóna inné</string>
+  <string name="date_pick_range">Roghnaigh dátaí…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Bain scagaire dáta</string>
+  <string name="date_from_words">%1$s, ó do chuid focal cuardaigh</string>
+  <string name="date_picker_title">Roghnaigh an chéad lá agus an lá deireanach</string>
+  <string name="date_picker_ok">Cuir i bhfeidhm</string>
+  <plurals name="date_past_days">
+    <item quantity="one">An %d lá seo caite</item>
+    <item quantity="two">Na %d lá seo caite</item>
+    <item quantity="few">Na %d lá seo caite</item>
+    <item quantity="many">Na %d lá seo caite</item>
+    <item quantity="other">Na %d lá seo caite</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">An %d tseachtain seo caite</item>
+    <item quantity="two">An %d sheachtain seo caite</item>
+    <item quantity="few">Na %d seachtaine seo caite</item>
+    <item quantity="many">Na %d seachtaine seo caite</item>
+    <item quantity="other">Na %d seachtain seo caite</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">An %d mhí seo caite</item>
+    <item quantity="two">An %d mhí seo caite</item>
+    <item quantity="few">Na %d mhí seo caite</item>
+    <item quantity="many">Na %d mí seo caite</item>
+    <item quantity="other">Na %d mí seo caite</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">An %d bhliain seo caite</item>
+    <item quantity="two">An %d bhliain seo caite</item>
+    <item quantity="few">Na %d bliana seo caite</item>
+    <item quantity="many">Na %d mbliana seo caite</item>
+    <item quantity="other">Na %d bliain seo caite</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">%d lá ó shin</item>
+    <item quantity="two">%d lá ó shin</item>
+    <item quantity="few">%d lá ó shin</item>
+    <item quantity="many">%d lá ó shin</item>
+    <item quantity="other">%d lá ó shin</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">%d seachtain ó shin</item>
+    <item quantity="two">%d sheachtain ó shin</item>
+    <item quantity="few">%d seachtaine ó shin</item>
+    <item quantity="many">%d seachtaine ó shin</item>
+    <item quantity="other">%d seachtain ó shin</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">%d mhí ó shin</item>
+    <item quantity="two">%d mhí ó shin</item>
+    <item quantity="few">%d mhí ó shin</item>
+    <item quantity="many">%d mí ó shin</item>
+    <item quantity="other">%d mí ó shin</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">%d bhliain ó shin</item>
+    <item quantity="two">%d bhliain ó shin</item>
+    <item quantity="few">%d bliana ó shin</item>
+    <item quantity="many">%d mbliana ó shin</item>
+    <item quantity="other">%d bliain ó shin</item>
+  </plurals>
+  <string name="action_select">Roghnaigh</string>
+  <plurals name="select_count">
+    <item quantity="one">%d roghnaithe</item>
+    <item quantity="two">%d roghnaithe</item>
+    <item quantity="few">%d roghnaithe</item>
+    <item quantity="many">%d roghnaithe</item>
+    <item quantity="other">%d roghnaithe</item>
+  </plurals>
+  <string name="select_all">Roghnaigh uile</string>
+  <string name="select_none">Ná roghnaigh aon cheann</string>
+  <string name="select_exit">Stop ag roghnú</string>
+  <string name="select_share_limit">Is féidir leat suas le %d comhad a roinnt ag an am céanna.</string>
+  <string name="sensitive_share_body_many">Tá cuid díobh seo marcáilte mar íogair. Is féidir le cibé duine a gheobhaidh iad iad a choinneáil agus a sheoladh ar aghaidh.</string>
+  <string name="sensitive_copy_body_many">Tá cuid díobh seo marcáilte mar íogair. Gheobhaidh aon aip ina ngreamóidh tú iad na comhaid féin.</string>
+  <string name="snack_marked_sensitive_many">Marcáilte mar íogair. Tá siad i bhfolach ó thorthaí anois.</string>
+  <string name="snack_unmarked_sensitive_many">Dímharcáilte. Is féidir leo bheith le feiceáil sna torthaí arís.</string>
+  <string name="nothing_in_dates">Níor aimsíodh aon rud i %1$s. Bain triail as dáta eile.</string>
+  <string name="pack_speech_lg_name">Caint i Luganda</string>
+  <string name="pack_speech_nyn_name">Caint i Runyankole</string>
+  <string name="pack_speech_ach_name">Caint in Acholi</string>
+  <string name="pack_speech_sw_name">Caint i Svahaílis</string>
+  <string name="pack_speech_xog_name">Caint i Lusoga (béite)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Svahaílis</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Aimsíonn an méid a dúradh i nótaí gutha agus físeáin i %1$s, nach féidir leis an gcuardach cainte Béarla a léamh. Inár dtástálacha tháinig an nóta gutha ceart ar dtús %2$d%% den am, i gcomparáid le %3$d%% gan é.</string>
+  <string name="pack_speech_language_cost">Léann sé caint nach Béarla í an dara huair, mar sin tógann na comhaid sin níos faide le léamh, agus níl sé foirfe: bí ag súil le roinnt focal mícheart. Léitear caint Bhéarla go díreach mar a bhí roimhe. Teanga cainte amháin ag an am; ní theastaíonn cuimhne bhreise uaidh ach fad is a bhíonn sé ag obair.</string>
+  <string name="switch_on">Ar siúl</string>
+  <string name="switch_off">As</string>
+  <string name="language_title">Roghnaigh do theanga</string>
+  <string name="language_intro">Beidh scáileáin <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sa teanga seo. Is féidir leat í a athrú níos déanaí i Socruithe.</string>
+  <string name="language_system">Teanga an fhóin</string>
+  <string name="language_system_hint">Leanann socruithe d\'fhóin</string>
+  <string name="language_preview">Réamhamharc</string>
+  <string name="settings_language">Teanga</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">%1$d go dtí seo · brí ar ball</item>
+    <item quantity="two">%1$d go dtí seo · brí ar ball</item>
+    <item quantity="few">%1$d go dtí seo · brí ar ball</item>
+    <item quantity="many">%1$d go dtí seo · brí ar ball</item>
+    <item quantity="other">%1$d go dtí seo · brí ar ball</item>
+  </plurals>
+  <string name="search_status_words">Focail anois · brí ar ball</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d aimsithe</item>
+    <item quantity="two">%1$d aimsithe</item>
+    <item quantity="few">%1$d aimsithe</item>
+    <item quantity="many">%1$d aimsithe</item>
+    <item quantity="other">%1$d aimsithe</item>
+  </plurals>
+  <string name="action_share_file">Roinn %1$s</string>
+  <string name="action_copy_file">Cóipeáil %1$s</string>
+  <string name="preview_hidden_words">Cuma phríobháideach air · tapáil chun féachaint air</string>
+  <string name="preview_checking_words">Ag seiceáil · tapáil chun féachaint air</string>
+  <string name="filter_group">Cé na comhaid le taispeáint</string>
+  <string name="typing_learning">Fós ag foghlaim: %1$s as %2$s · d\'fhéadfadh tuilleadh torthaí teacht</string>
+  <string name="typing_learning_charger">Fós ag foghlaim: %1$s as %2$s · an chuid eile ar an luchtaire</string>
+  <string name="typing_learning_paused">Foghlamtha %1$s as %2$s go dtí seo · d\'fhéadfadh tuilleadh torthaí teacht</string>
+  <string name="settings_colours">Dathanna</string>
+  <string name="colours_sunlight">Solas na gréine</string>
+  <string name="colours_sunlight_hint">Páipéar te agus buí amháin, éasca le léamh i solas geal na gréine.</string>
+  <string name="colours_wallpaper">Dathanna an chúlra</string>
+  <string name="colours_wallpaper_hint">Tógann a dhathanna ó do chúlra scáileáin, agus athraíonn nuair a athraíonn sé.</string>
+  <string name="settings_brightness">Geal nó dorcha</string>
+  <string name="strip_group">Pictiúir ón bhfíseán thart ar %1$s</string>
+  <string name="strip_open_at">Oscail an físeán ag %1$s</string>
+  <string name="strip_open_at_match">Oscail an físeán ag %1$s, an nóiméad meaitseáilte</string>
+  <string name="strip_peek_label">Taispeáin pictiúir thart ar an nóiméad seo</string>
+  <string name="strip_peek_around">Thart ar %1$s</string>
+  <string name="strip_peek_hint">Tapáil pictiúr chun an físeán a oscailt ag an áit sin.</string>
+</resources>

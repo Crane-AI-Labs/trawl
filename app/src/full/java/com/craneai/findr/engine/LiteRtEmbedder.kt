@@ -101,13 +101,16 @@ class LiteRtEmbedder(private val context: Context, override val profile: MemoryP
   /** The text model alone (IndexStore.ensureTextFingerprint): when only this changes, text is re-embedded, not images. */
   override val textFingerprint: String? get() = modelFile?.name
 
-  override suspend fun query(text: String): FloatArray = embedText(QUERY_PREFIX + text, forIndexing = false)
+  override suspend fun query(text: String): FloatArray =
+    embedText(QUERY_PREFIX + Embedder.normalizeForEmbedding(text), forIndexing = false)
 
   /** Loads the text engine if nothing is loaded yet; no-op otherwise. For search-box focus (prewarm). */
   override suspend fun warm() { guard.serial { ensure(Level.TEXT) } }
 
-  override suspend fun document(text: String, title: String?): FloatArray =
-    embedText("title: ${title?.takeIf { it.isNotBlank() } ?: "none"} | text: $text")
+  override suspend fun document(text: String, title: String?): FloatArray {
+    val cleanTitle = title?.takeIf { it.isNotBlank() }?.let(Embedder::normalizeForEmbedding) ?: "none"
+    return embedText("title: $cleanTitle | text: ${Embedder.normalizeForEmbedding(text)}")
+  }
 
   override suspend fun image(jpeg: ByteArray): FloatArray = run(Level.VISION, listOf(InputData.Image(jpeg)), forIndexing = true)
 

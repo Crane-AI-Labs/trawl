@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Dokument</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Foto</string>
+  <string name="kind_screenshot">Skermskoot</string>
+  <string name="kind_video">Video</string>
+  <string name="kind_audio">Oudio</string>
+  <string name="kind_other">Lêer</string>
+  <string name="filter_all">Alles</string>
+  <string name="filter_photos">Foto\'s</string>
+  <string name="filter_screenshots">Skermskote</string>
+  <string name="filter_videos">Video\'s</string>
+  <string name="filter_documents">Dokumente</string>
+  <string name="filter_audio">Oudio</string>
+  <string name="kind_plural_screenshots">Skermskote</string>
+  <string name="kind_plural_photos">Foto\'s</string>
+  <string name="kind_plural_documents">Dokumente en PDF\'s</string>
+  <string name="kind_plural_videos">Video\'s</string>
+  <string name="kind_plural_audio">Oudio</string>
+  <string name="section_photos_videos">Foto\'s en video\'s</string>
+  <string name="section_documents_text">Dokumente en teks</string>
+  <string name="section_recent_documents">Onlangse dokumente</string>
+  <string name="section_recent_photos_videos">Onlangse foto\'s en video\'s</string>
+  <string name="badge_page">bl. %1$d</string>
+  <string name="badge_at_time">by %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d bladsy</item>
+    <item quantity="other">%d bladsye</item>
+  </plurals>
+  <string name="action_open">Maak oop</string>
+  <string name="action_share">Deel</string>
+  <string name="action_copy">Kopieer</string>
+  <string name="action_show_folder">Wys in vouer</string>
+  <string name="action_more">Meer aksies</string>
+  <string name="snack_copied">Gekopieer</string>
+  <string name="meter_title_not_started">Lees nog nie</string>
+  <string name="meter_title_scanning">Kyk deur jou foon</string>
+  <string name="meter_title_indexing">Leer jou lêers ken</string>
+  <string name="meter_title_needs_models">Wag vir die soekmodelle</string>
+  <string name="meter_title_up_to_date">Alles op datum</string>
+  <string name="meter_title_error">Iets het verkeerd geloop</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sal begin sodra dit jou lêers kan sien.</string>
+  <string name="meter_sub_scanning">%1$s lêers tot dusver gevind.</string>
+  <string name="meter_sub_names_first">Name en woorde eerste, sodat jy reeds kan soek.</string>
+  <string name="meter_sub_progress_eta">%1$s van %2$s verstaan · omtrent %3$s oor</string>
+  <string name="meter_sub_progress_estimating">%1$s van %2$s verstaan · bereken hoe lank</string>
+  <string name="meter_sub_needs_charger">Name en woorde nou. Betekenis begin wanneer jy laai.</string>
+  <string name="meter_sub_needs_models">Name en woorde werk nou. Betekenis begin sodra die modelle op jou foon is.</string>
+  <string name="meter_sub_reembed">Dateer foto\'s op vir die nuwe model: %1$s van %2$s. Soek bly werk.</string>
+  <string name="meter_sub_reembed_eta">Dateer foto\'s op vir die nuwe model: %1$s van %2$s · omtrent %3$s oor</string>
+  <string name="meter_sub_reembed_battery">Dateer foto\'s op vir die nuwe model: %1$s van %2$s. Die res gaan voort wanneer jy laai.</string>
+  <string name="meter_sub_light_reading">Lees jou foto\'s vir \'n vinnige soektog. Volle gehalte word voltooi wanneer jy laai.</string>
+  <string name="meter_sub_light_done">Alles is nou soekbaar. Volle gehalte word voltooi wanneer jy laai.</string>
+  <string name="meter_sub_paused">%1$s van %2$s verstaan. Soek werk steeds.</string>
+  <string name="meter_sub_up_to_date">%1$s lêers is gereed om te soek.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">%1$s lêers is gereed om te soek. %2$d kon nie gelees word nie, maar jy kan dit steeds op naam vind.</item>
+    <item quantity="other">%1$s lêers is gereed om te soek. %2$d kon nie gelees word nie, maar jy kan hulle steeds op naam vind.</item>
+  </plurals>
+  <string name="meter_sub_error">Tik vir besonderhede.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d persent verstaan.</string>
+  <string name="meter_open_details">Wys leesbesonderhede</string>
+  <string name="pause_not_charging">Wag vir die laaier</string>
+  <string name="pause_not_charging_detail">Om alles in volle gehalte te lees gebruik baie battery, daarom doen <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> daardie deel wanneer die foon laai. Soek werk intussen.</string>
+  <string name="pause_too_hot">Koel af</string>
+  <string name="pause_too_hot_detail">Die foon is warm, so <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vat \'n blaaskans om dit te beskerm. Dit gaan self voort sodra die foon afkoel.</string>
+  <string name="pause_battery_low">Battery is laag</string>
+  <string name="pause_battery_low_detail">Die battery is onder 30%%, so <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lees net name en woorde om te spaar wat oor is. Dit gaan self voort sodra die foon laai.</string>
+  <string name="pause_user">Deur jou gepouseer</string>
+  <string name="pause_user_detail">Lees is gepouseer. Soek werk steeds met wat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tot dusver geleer het.</string>
+  <string name="pause_no_permission">Benodig toegang tot jou lêers</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan nie jou lêers sien voordat jy toegang tot alle lêers toelaat nie. Dit lees hulle net en verander nooit iets nie.</string>
+  <string name="pause_storage_low">Foonberging is amper vol</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> benodig \'n bietjie spasie vir sy indeks. Maak \'n bietjie spasie vry en dit gaan voort.</string>
+  <string name="action_pause">Pouseer</string>
+  <string name="action_resume">Hervat</string>
+  <string name="action_read_on_battery">Lees tog op battery</string>
+  <string name="action_allow_access">Laat toegang toe</string>
+  <string name="action_free_space">Maak spasie vry</string>
+  <string name="action_retry">Probeer weer</string>
+  <string name="eta_under_minute">onder \'n minuut</string>
+  <string name="eta_minutes">%d min</string>
+  <string name="eta_hours_single">%d u</string>
+  <string name="eta_hours_range">%1$d tot %2$d u</string>
+  <string name="eta_while_charging">%1$s op die laaier</string>
+  <string name="sheet_title">Lees jou lêers</string>
+  <string name="sheet_detail_up_to_date">Elke lêer wat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan sien is gereed. Nuwes word opgetel soos hulle verskyn.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> maak \'n lys van jou lêers. Dit neem \'n minuut of twee.</string>
+  <string name="sheet_detail_light_on_battery">Name en woorde word nou gelees en foto\'s kry \'n vinnige kykie, sodat soek reeds werk. Volle gehalte, wat die beste passings gee, word voltooi wanneer die foon laai.</string>
+  <string name="sheet_detail_needs_charger">Name en woorde word nou gelees, sodat soek reeds werk. Om te verstaan waaroor foto\'s en dokumente gaan, begin wanneer die foon laai.</string>
+  <string name="sheet_detail_needs_models">Name en woorde word nou gelees, sodat soek reeds werk. Om te verstaan waaroor foto\'s en dokumente gaan, begin sodra die soekmodelle op die foon is. Laai sal dit nie voor dan begin nie.</string>
+  <string name="sheet_detail_indexing">Name en woorde kom eerste, sodat soek amper dadelik werk. Om te verstaan waaroor foto\'s en dokumente gaan neem langer, en word die beste oornag op die laaier gedoen.</string>
+  <string name="sheet_detail_error">Lees het onverwags gestop. Jou vroeëre resultate is veilig.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> het nog nie begin lees nie.</string>
+  <string name="sheet_by_kind">Volgens tipe lêer</string>
+  <string name="sheet_reading_now">Lees nou</string>
+  <string name="sheet_resumes_by_itself">Gaan self voort wanneer dit reggestel is.</string>
+  <string name="level_searchable">Soekbaar op naam en woorde</string>
+  <string name="level_searchable_hint">Vinnig. Laat jou \'n lêer vind volgens wat daarin geskryf staan.</string>
+  <string name="level_understood">Verstaan volgens betekenis</string>
+  <string name="level_understood_hint">Stadiger. Laat jou \'n lêer vind volgens waaroor dit gaan.</string>
+  <string name="level_quicklook">Vinnige kykie: foto\'s en video\'s</string>
+  <string name="level_quicklook_hint">Vinnig. \'n Kleiner model vind foto\'s volgens wat daarin is, vir soektogte in Engels. Volle detail vervang dit soos elke foto verstaan word.</string>
+  <string name="meter_quicklook">Vinnige kykie: %1$s van %3$s foto\'s · Volle detail: %2$s van %3$s</string>
+  <string name="level_a11y">%1$s: %2$s van %3$s</string>
+  <string name="count_of">%1$s van %2$s</string>
+  <string name="stat_time_left">Tyd oor</string>
+  <string name="stat_speed">Spoed</string>
+  <string name="stat_index_size">Indeksgrootte</string>
+  <string name="stat_model_size">Modelgrootte</string>
+  <string name="stat_when_charging">Begin op die laaier</string>
+  <string name="stat_estimating">Bereken dit</string>
+  <string name="stat_measuring">Meet tans</string>
+  <string name="stat_done">Klaar</string>
+  <string name="stat_rate_value">%1$s lêers/u</string>
+  <string name="onb_next">Volgende</string>
+  <string name="onb_back">Terug</string>
+  <string name="onb_start">Begin <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> benodig toegang tot alle lêers voordat dit kan begin</string>
+  <string name="onb_allow_access">Laat lêertoegang toe</string>
+  <string name="onb_page_of">Stap %1$d van %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vind jou dokumente, foto\'s en skermskote volgens wat hulle sê en wys.</string>
+  <string name="welcome_point_ai_body">Die KI wat jou lêers verstaan werk op hierdie foon. Niks word na \'n bediener gestuur nie.</string>
+  <string name="welcome_point_reads_title">Lees net jou lêers</string>
+  <string name="welcome_point_reads_body">Dit verander, skuif of vee nooit iets uit nie. Jy kan enige tyd uitvee wat dit geleer het.</string>
+  <string name="onb_choose_folders">Kies vouers</string>
+  <string name="onb1_eyebrow">Privaat deur ontwerp</string>
+  <string name="onb1_title">Jou lêers verlaat nooit hierdie foon nie.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vind dokumente, PDF\'s, skermskote, foto\'s, memes en video\'s volgens wat hulle sê en wys. Alles gebeur hier, op hierdie foon.</string>
+  <string name="onb1_point_internet_title">Geen internettoestemming</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan glad nie aan die internet koppel nie. Android self keer dat dit enigiets uitstuur.</string>
+  <string name="onb1_point_model_title">Die KI bly op jou foon</string>
+  <string name="onb1_point_model_body">Die model wat jou lêers verstaan, EmbeddingGemma 2 deur Google, werk op hierdie foon. Niks word na \'n bediener gestuur om verstaan te word nie.</string>
+  <string name="onb1_point_delete_title">Jy is in beheer</string>
+  <string name="onb1_point_delete_body">Slaan enige vouer oor, of vee alles uit wat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> geleer het, wanneer jy wil.</string>
+  <string name="onb2_eyebrow">Wat volgende gebeur</string>
+  <string name="onb2_title">Soek werk binne minute. Verstaan neem \'n nag.</string>
+  <string name="onb2_step1_title">Binne \'n paar minute</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> maak \'n lys van jou lêers en leer hul name en die woorde daarin. Jy kan dadelik soek.</string>
+  <string name="onb2_step2_title">Oor die volgende ure</string>
+  <string name="onb2_step2_body">Dan leer dit waaroor elke foto en dokument gaan, sodat \'n soektog soos “skoolgeld kwitansie” die regte een vind selfs al is daardie woorde nie daarin nie. Dit is stadige werk vir \'n foon.</string>
+  <string name="onb2_step3_title">Meesal tydens laai</string>
+  <string name="onb2_step3_body">Om jou battery te spaar, doen <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> die stadige deel op die laaier. Los dit een keer oornag ingeprop. Jy kan enige tyd vordering dophou, pouseer of dit verander.</string>
+  <string name="onb3_eyebrow">Twee toestemmings</string>
+  <string name="onb3_title">Laat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jou lêers sien</string>
+  <string name="onb3_files_title">Toegang tot alle lêers</string>
+  <string name="onb3_files_body">Nodig om lêers in elke vouer te sien, soos WhatsApp-dokumente. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lees net. Dit verander, skuif of vee nooit iets uit nie.</string>
+  <string name="onb3_files_action">Maak instellings oop</string>
+  <string name="onb3_files_granted">Toegelaat</string>
+  <string name="onb3_files_hint">In die lys wat oopmaak, skakel “Laat toegang toe om alle lêers te bestuur” aan, en kom dan terug.</string>
+  <string name="onb3_notif_title">Kennisgewings (opsioneel)</string>
+  <string name="onb3_notif_body">Net sodat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jou kan laat weet wanneer dit klaar gelees het. Niks anders nie.</string>
+  <string name="onb3_notif_action">Laat toe</string>
+  <string name="onb3_notif_granted">Toegelaat</string>
+  <string name="onb4_eyebrow">Opsionele byvoegings</string>
+  <string name="onb4_title">Voeg ekstras by?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> werk sonder hierdie. Elkeen maak een ding beter. Elkeen is \'n lêer wat jy na Aflaaie kopieer, want <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gaan nooit aanlyn nie.</string>
+  <string name="onb4_add">Voeg by</string>
+  <string name="onb4_not_now">Nie nou nie</string>
+  <string name="onb4_added">Bygevoeg</string>
+  <string name="onb4_skipped">Oorgeslaan. Jy kan dit later byvoeg.</string>
+  <string name="onb4_footer">Jy kan dit later verander in Instellings → Byvoegings.</string>
+  <string name="search_hint">Soek deur jou lêers</string>
+  <string name="search_hint_a11y">Soek deur jou lêers volgens wat hulle sê of wys</string>
+  <string name="search_clear">Maak soektog skoon</string>
+  <string name="search_searching">Soek tans</string>
+  <string name="search_settings">Instellings</string>
+  <string name="search_nothing_title">Niks gevind nie</string>
+  <string name="search_nothing_body">Geen lêer pas by “%1$s” nie.</string>
+  <string name="search_nothing_try_all">Probeer minder of ander woorde, of soek Alles.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leer nog jou lêers ken, so dit kan verander. Probeer \'n bietjie later weer.</string>
+  <string name="search_repairing_note">Soek herstel homself. Name en woorde werk steeds; soek volgens betekenis kom binne \'n paar minute terug.</string>
+  <string name="search_incomplete_note">Name en woorde werk nou. Betekenissoektog word nog geleer, so meer passings kan verskyn.</string>
+  <string name="search_incomplete_note_charger">Name en woorde werk nou. Soek volgens betekenis (soos “motorfiets” vir \'n foto) begin sodra die foon laai.</string>
+  <string name="search_weak_toggle">Swakker passings (%1$d)</string>
+  <string name="search_weak_only">Geen sterk passings nie. Hierdie is die naaste.</string>
+  <string name="search_weak_expand">Wys swakker passings</string>
+  <string name="search_weak_collapse">Versteek swakker passings</string>
+  <string name="search_fresh_title">Nog niks om te wys nie</string>
+  <string name="search_fresh_body">Sodra <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jou lêers sien, verskyn die nuutstes hier. Tik bo om te soek.</string>
+  <string name="search_recent_empty_filter">Nog geen lêers van hierdie tipe nie.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan nog nie jou lêers sien nie</string>
+  <string name="access_banner_body">Laat toegang tot alle lêers toe sodat dit hulle kan lees. Dit verander nooit iets nie.</string>
+  <string name="snack_no_app">Geen app op hierdie foon kan hierdie lêer oopmaak nie.</string>
+  <string name="snack_sample">Hierdie is \'n voorbeeldlêer en kan nie oopgemaak word nie.</string>
+  <string name="settings_title">Instellings</string>
+  <string name="settings_back">Terug</string>
+  <string name="settings_section_reading">Lees</string>
+  <string name="learn_speed_title">Leerspoed</string>
+  <string name="learn_gentle">Sagkens</string>
+  <string name="learn_gentle_hint">Lees net tydens laai, met minder drade. Minste battery en hitte; enigiets nuuts wag vir die laaier.</string>
+  <string name="learn_balanced">Gebalanseerd</string>
+  <string name="learn_balanced_hint">Die gewone manier. Die laaier lees jou hele galery; op battery loop net nuwe lêers en vinnige kykie.</string>
+  <string name="learn_fast">Vinnig</string>
+  <string name="learn_fast_hint">Lees alles ook op battery en wag net terwyl jy \'n ander app gebruik. Maak vinniger klaar, gebruik meer battery en word warmer.</string>
+  <string name="settings_section_kinds">Wat om te lees</string>
+  <string name="settings_recordings">Stemnotas en opnames</string>
+  <string name="settings_recordings_hint">Lees wat gesê en gehoor is, sodat jy hulle kan soek.</string>
+  <string name="settings_deeper">Dieper klanksoektog (stadig): musiek en ander klanke</string>
+  <string name="settings_deeper_hint">Vind klanke volgens hoe hulle klink, nie net op woorde nie. Neem omtrent 15 sekondes leestyd per minuut klank op \'n basiese foon.</string>
+  <string name="settings_section_addons">Byvoegings</string>
+  <string name="addons_intro">Opsionele ekstras wat soek beter maak. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gaan nooit aanlyn nie, so elkeen is \'n lêer wat jy eers na Aflaaie kopieer. Alles bly op hierdie foon.</string>
+  <string name="addons_status_not_added">Nie bygevoeg nie</string>
+  <string name="addons_status_adding">Voeg by</string>
+  <string name="addons_status_added">Bygevoeg</string>
+  <string name="addons_status_soon">Binnekort</string>
+  <string name="addons_size">Grootte: %1$s</string>
+  <string name="addons_add">Voeg by</string>
+  <string name="addons_add_with_size">Voeg by (%1$s)</string>
+  <string name="addons_remove">Verwyder, maak %1$s vry</string>
+  <string name="addons_on">Aan</string>
+  <string name="addons_off">Af</string>
+  <string name="addons_adding_pct">Kontroleer en voeg by… %1$d%%</string>
+  <string name="addons_adding">Kontroleer en voeg by…</string>
+  <string name="addons_try_again">Probeer weer</string>
+  <string name="addons_soon_hint">Nog nie gereed nie. Dit sal hier verskyn wanneer dit is.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> kon nie %1$s in Aflaaie vind nie. Kopieer dit soontoe en probeer weer.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> benodig toegang tot alle lêers om Aflaaie te lees. Skakel dit aan en probeer weer.</string>
+  <string name="addons_problem_bad">Die lêer in Aflaaie is beskadig of is die verkeerde een, so <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> het dit nie gebruik nie. Kopieer dit weer en probeer weer.</string>
+  <string name="addons_problem_unavailable">Hierdie byvoeging kan nog nie in hierdie weergawe bygevoeg word nie.</string>
+  <string name="addons_add_title">Voeg %1$s by</string>
+  <string name="addons_add_install">Installeer</string>
+  <string name="addons_download_browser">Laai af in blaaier</string>
+  <string name="addons_download_return_hint">Nadat die lêer klaar in Aflaaie afgelaai het, keer hierheen terug en tik op Installeer.</string>
+  <string name="addons_no_browser">Geen blaaier-app gevind om die aflaaiskakel oop te maak nie.</string>
+  <string name="addons_remove_title">Verwyder %1$s?</string>
+  <string name="addons_remove_body">Dit maak %1$s vry en skakel dit af. Woorde en betekenisse wat <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> reeds geleer het bly totdat daardie lêers weer gelees word. Jy kan dit enige tyd weer byvoeg.</string>
+  <string name="addons_remove_confirm">Verwyder</string>
+  <string name="settings_section_excluded">Oorgeslane vouers</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sal niks binne hierdie vouers lees nie.</string>
+  <string name="settings_excluded_empty">Geen. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lees elke vouer wat dit kan sien.</string>
+  <string name="settings_excluded_remove">Hou op om %1$s oor te slaan</string>
+  <string name="settings_excluded_bad">Daardie vouer kan nie van hier af gekies word nie. Kies een op die foon se hoofberging.</string>
+  <string name="onb_scope_eyebrow">Jou keuse</string>
+  <string name="scope_title">Wat moet <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> soek?</string>
+  <string name="scope_intro">Skakel enigiets af wat jy nie wil vind nie. Sy lêers verlaat soek dadelik, en kom terug as jy dit weer aanskakel.</string>
+  <string name="scope_counts_unknown">Lêertellings verskyn sodra <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jou lêers kan sien.</string>
+  <string name="scope_private">Versteekte vouers, vouers gemerk .nomedia en ander apps se privaat vouers word nooit gelees nie.</string>
+  <string name="scope_added_title">Vouers wat jy bygevoeg het</string>
+  <string name="scope_add">Voeg \'n vouer by</string>
+  <string name="scope_added_remove">Hou op om %1$s te soek</string>
+  <string name="scope_exclude">Sluit \'n vouer uit</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d lêer was te groot vir hierdie foon se geheue en is uitgelaat. Alles anders is soekbaar.</item>
+    <item quantity="other">%1$d lêers was te groot vir hierdie foon se geheue en is uitgelaat. Alles anders is soekbaar.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d lêer kon nie gelees word nie (beskadig, of \'n formaat wat hierdie foon nie kan oopmaak nie). Jy kan dit steeds op naam vind.</item>
+    <item quantity="other">%1$d lêers kon nie gelees word nie (beskadig, of \'n formaat wat hierdie foon nie kan oopmaak nie). Jy kan hulle steeds op naam vind.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s lêer</item>
+    <item quantity="other">%1$s lêers</item>
+  </plurals>
+  <string name="scope_group_camera">Kamera</string>
+  <string name="scope_group_screenshots">Skermskote</string>
+  <string name="scope_group_whatsapp_images">WhatsApp-beelde</string>
+  <string name="scope_group_whatsapp_video">WhatsApp-video\'s</string>
+  <string name="scope_group_whatsapp_documents">WhatsApp-dokumente</string>
+  <string name="scope_group_whatsapp_voice">WhatsApp-stemnotas</string>
+  <string name="scope_group_whatsapp_status">WhatsApp-status</string>
+  <string name="scope_group_downloads">Aflaaie</string>
+  <string name="scope_group_documents">Dokumente</string>
+  <string name="scope_group_music">Musiek en opnames</string>
+  <string name="scope_group_other">Ander vouers</string>
+  <string name="settings_section_storage">Berging gebruik</string>
+  <string name="settings_storage_index">Soekindeks</string>
+  <string name="settings_storage_model">KI-model</string>
+  <string name="settings_delete">Vee alles uit wat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> weet</string>
+  <string name="settings_delete_hint">Vee uit wat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uit jou lêers gelees het, asook sy tydelike lêers. Jou eie lêers word nie aangeraak nie.</string>
+  <string name="settings_delete_title">Vee alles uit wat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> weet?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vee nou sy indeks van jou lêers uit: hul name, die woorde in jou dokumente, die teks wat in foto\'s en skermskote gelees is, die spraak wat uit video\'s en stemnotas neergeskryf is, en wat sy KI oor elke lêer aangeteken het. Sy tydelike lêers en enige probleemverslae gaan ook.\n\nJou eie lêers word nie aangeraak nie. Jou instellings bly, insluitend die vouers wat jy oorgeslaan het.\n\n<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hou dan op lees. Soek bly leeg totdat jy op Hervat tik.</string>
+  <string name="settings_delete_done">%1$s uitgevee. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> is gepouseer totdat jy op Hervat tik.</string>
+  <string name="settings_storage_model_hint">Nodig vir soek volgens betekenis.</string>
+  <string name="settings_storage_index_hint">Die databasis en sy log.</string>
+  <string name="settings_storage_estimate">Wanneer elke lêer gelees is</string>
+  <string name="settings_storage_estimate_value">Omtrent %1$s</string>
+  <string name="settings_storage_memory">Geheue tydens soek</string>
+  <string name="settings_storage_memory_hint">Word net gehou terwyl <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> oop is. Omtrent %1$s wanneer elke lêer gelees is.</string>
+  <string name="settings_storage_remove">Verwyder</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gebruik nooit mobiele data nie: dit het geen internettoegang nie.</string>
+  <string name="settings_delete_confirm">Vee uit</string>
+  <string name="settings_cancel">Kanselleer</string>
+  <string name="settings_section_appearance">Voorkoms</string>
+  <string name="settings_theme_system">Stelsel</string>
+  <string name="settings_theme_light">Lig</string>
+  <string name="settings_theme_dark">Donker</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> het onverwags gestop. Stuur \'n verslag om dit te help regmaak?</string>
+  <string name="report_card_body">Die verslag bevat geen lêername, soektogte of teks uit jou lêers nie. Jy lees dit eers, en niks word gestuur voordat jy op Stuur in jou eie e-pos-app druk nie.</string>
+  <string name="report_send">Stuur</string>
+  <string name="report_not_now">Nie nou nie</string>
+  <string name="report_view">Bekyk verslag</string>
+  <string name="report_close">Maak toe</string>
+  <string name="report_send_email">Stuur per e-pos</string>
+  <string name="report_send_whatsapp">Stuur op WhatsApp</string>
+  <string name="report_send_whatsapp_file">Stuur die volle verslag op WhatsApp</string>
+  <string name="report_no_email">Geen e-pos-app op hierdie foon gevind nie. Gebruik Bekyk verslag om dit te lees, of installeer \'n e-pos-app.</string>
+  <string name="report_no_whatsapp">WhatsApp kon nie oopgemaak word nie.</string>
+  <string name="report_building">Berei die verslag voor…</string>
+  <string name="report_dialog_title">Probleemverslag</string>
+  <string name="report_dialog_hint">Dit is alles wat gestuur sal word. Jou lêers, vouers en soektogte is nie daarin nie.</string>
+  <string name="settings_section_report">Rapporteer \'n probleem</string>
+  <string name="settings_report_hint">Maak jou e-pos-app oop met \'n verslag gereed om te stuur. Dit bevat die foon- en <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-weergawe, en enige foute wat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gesien het, sonder lêername, soektogte of teks uit jou lêers. Jy lees dit eers, en niks word gestuur voordat jy daar op Stuur druk nie.</string>
+  <string name="settings_report_note">Wat het verkeerd geloop? (opsioneel)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hou hoogstens 10 verslae op hierdie foon, omtrent 100 KB. “Vee alles uit wat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> weet” verwyder hulle.</string>
+  <string name="settings_section_about">Oor</string>
+  <string name="settings_about_version">Weergawe %1$s</string>
+  <string name="settings_about_model">Soek werk op EmbeddingGemma 2 deur Google (Apache 2.0), geheel en al op hierdie foon.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> het geen internettoestemming nie. Jou lêers en wat dit daaruit leer verlaat nooit die foon nie.</string>
+  <string name="settings_about_maker">Gemaak deur Crane AI Labs.</string>
+  <string name="settings_check_updates">Kyk vir opdaterings</string>
+  <string name="settings_check_updates_hint">Maak die aflaaibladsy in jou blaaier oop.</string>
+  <string name="settings_licences">Lisensies en erkennings</string>
+  <string name="licences_title">Lisensies en erkennings</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> is gebou op die werk hieronder. Hierdie kennisgewings word deur die lisensies vereis, en dit is ook hoe ons dankie sê.</string>
+  <string name="licences_section_required">Kennisgewings</string>
+  <string name="licences_section_components">Alles anders in <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Volle lisensietekste</string>
+  <string name="licences_show">Wys volle teks</string>
+  <string name="licences_hide">Versteek volle teks</string>
+  <string name="settings_close">Maak toe</string>
+  <string name="section_apps">Apps</string>
+  <string name="app_badge_label">App</string>
+  <string name="app_open_failed">Kon nie %1$s oopmaak nie.</string>
+  <string name="bg_title">Hierdie foon pouseer apps</string>
+  <string name="bg_body">Sommige fone, insluitend hierdie een, pouseer apps wanneer die skerm af is, so <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leer terwyl dit oop is. Om \'n groot galery te leer, gebruik Hou aan leer oornag op die laaier.</string>
+  <string name="bg_open">Maak fooninstellings oop</string>
+  <string name="bg_settings_section">Op hierdie foon</string>
+  <string name="bg_settings_hint">Sommige fone, insluitend hierdie een, pouseer apps wanneer die skerm af is, so <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leer terwyl dit oop is. Vir \'n groot galery, gebruik Hou aan leer op die laaier. Die fooninstelling hieronder laat die app net weer begin na \'n herbegin.</string>
+  <string name="bgs_title">Samsung kan hierdie app snags stop</string>
+  <string name="bgs_body">Samsung-fone kan apps laat slaap of oornag toemaak, sodat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ophou om jou lêers te leer. Onder Battery, kies Onbeperk vir <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Maak battery-instellings oop</string>
+  <string name="bgx_title">Laat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aanhou lees wanneer jy dit nie gebruik nie</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lees jou lêers in die agtergrond en stop wanneer jy \'n ander app gebruik. Dit keer net dat Android dit laat slaap.</string>
+  <string name="bgx_allow">Laat agtergrondlees toe</string>
+  <string name="bgx_not_now">Nie nou nie</string>
+  <string name="bgx_granted">Toegelaat. Android sal dit nie laat slaap nie.</string>
+  <string name="bgx_denied">Nie toegelaat nie. Jy kan dit later in Instellings verander.</string>
+  <string name="bgx_page_hint">Op die bladsy wat oopgemaak het, kies “Onbeperk” (op sommige fone “Nie geoptimaliseer nie”), en kom dan terug.</string>
+  <string name="bento_offline_badge">VANLYN</string>
+  <string name="bento_filter_by_kind">FILTREER VOLGENS TIPE</string>
+  <string name="bento_files_offline">%1$s LÊERS VANLYN</string>
+  <string name="bento_total_files_compact">%1$s lêers</string>
+  <string name="bento_open_filters">Maak filters en sortering oop</string>
+  <string name="bento_close_filters">Maak filters toe</string>
+  <string name="bento_expand_search">Vergroot soekbalk</string>
+  <string name="bento_search_placeholder_pill">Soek</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Soekbalk verklein, %1$s, %2$s. Tik om te vergroot.</string>
+  <string name="bento_more_sorts">Meer sorteervolgordes</string>
+  <string name="bento_sheet_dismiss_desc">Maak filterblad toe</string>
+  <string name="topics_title">Onderwerpe</string>
+  <string name="topics_subtitle">Outomatiese versamelings oor jou vouers — geen lêers geskuif nie</string>
+  <string name="topics_header_summary">%1$s onderwerpe · %2$s lêers</string>
+  <string name="topics_card_meta">%1$s lêers · %2$s vouers</string>
+  <string name="topics_loading">Vind onderwerpe oor jou lêers…</string>
+  <string name="topics_refresh">Verfris onderwerpe</string>
+  <string name="topics_empty_title">Nog geen onderwerpe nie</string>
+  <string name="topics_empty_body">Soos jou biblioteek klaar lêers lees, verskyn verwante dokumente en foto\'s outomaties hier.</string>
+  <string name="clean_retry">Probeer weer</string>
+  <string name="organize_title">Organiseer</string>
+  <string name="organize_subtitle">Voorskou slim vouers voordat enigiets geskuif word</string>
+  <string name="organize_storage_label">Berging</string>
+  <string name="organize_strategy_smart">Slim vouers</string>
+  <string name="organize_strategy_type">Volgens lêertipe</string>
+  <string name="organize_strategy_date">Volgens datum</string>
+  <string name="organize_access_needed">Laat toegang tot alle lêers toe sodat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lêers netjies in vouers kan skuif.</string>
+  <string name="organize_allow_access">Laat toegang toe</string>
+  <string name="organize_scanning">Berei vouervoorstelle voor…</string>
+  <string name="organize_no_folders">Nog geen vouers gereed om te organiseer nie.</string>
+  <string name="organize_nothing_to_move">Hierdie vouer lyk reeds netjies.</string>
+  <string name="organize_plan_summary">%1$s lêers in %2$s vouers</string>
+  <string name="organize_badge_existing">Bestaande vouer</string>
+  <string name="organize_badge_new">Nuwe vouer</string>
+  <string name="organize_folder_count">%1$s lêers</string>
+  <string name="organize_apply_cta">Organiseer %1$s lêers</string>
+  <string name="organize_applying">Organiseer tans…</string>
+  <string name="organize_undo">Ontdoen</string>
+  <string name="organize_applied_summary">%1$s lêers georganiseer.</string>
+  <string name="organize_undone_summary">%1$s lêers teruggestel na waar hulle was.</string>
+  <string name="datamap_title">Jou Datakaart</string>
+  <string name="datamap_counts">%1$s lêers · %2$s sterrebeelde</string>
+  <string name="datamap_controls_hint">Sleep om te draai · Knyp om te zoem · Tik \'n ster</string>
+  <string name="datamap_reset_view">Herstel aansig</string>
+  <string name="datamap_close">Maak datakaart toe</string>
+  <string name="datamap_loading">Kartering van jou biblioteek…</string>
+  <string name="datamap_empty_title">Jou lug is nog stil</string>
+  <string name="datamap_empty_body">Sodra meer lêers gelees is, sal jou biblioteek se sterrebeelde hier verskyn.</string>
+  <string name="datamap_open_file">Maak oop</string>
+  <string name="datamap_all_stars">Alles</string>
+  <string name="datamap_zoom_in">Zoem in</string>
+  <string name="datamap_zoom_out">Zoem uit</string>
+  <string name="bento_tools_heading">VERSAMELINGS &amp; SKOONMAAK</string>
+  <string name="top_clean_action">Maak skoon</string>
+  <string name="clean_hub_title">Maak skoon</string>
+  <string name="clean_hub_tab_clean">Maak skoon</string>
+  <string name="clean_hub_tab_organize">Organiseer</string>
+  <string name="clean_hub_refresh">Skandeer weer</string>
+  <string name="clean_scanning">Soek vir spasie wat jy kan vrymaak…</string>
+  <string name="clean_hero_reclaim_title">Win tot %1$s terug</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s ekstra kopieë &amp; ou skermskote gereed om na te gaan</string>
+  <string name="clean_hero_large_only_title">%1$s in groot lêers</string>
+  <string name="clean_hero_large_only_subtitle">Geen duplikaat-rommel gevind nie — gaan %1$s groot lêers na as jy spasie nodig het</string>
+  <string name="clean_hero_tidy_title">Jou berging lyk netjies</string>
+  <string name="clean_hero_tidy_subtitle">Geen duplikaatkopieë, reeksfoto-rommel of ou skermskote gevind nie.</string>
+  <string name="clean_hero_cta_duplicates">Gaan duplikate na</string>
+  <string name="clean_hero_cta_similar">Gaan soortgelyke foto\'s na</string>
+  <string name="clean_hero_cta_screenshots">Gaan ou skermskote na</string>
+  <string name="clean_hero_cta_large">Gaan groot lêers na</string>
+  <string name="clean_hero_cta_organize">Organiseer vouers</string>
+  <string name="clean_bucket_exact_title">Presiese duplikate</string>
+  <string name="clean_bucket_exact_sub">Identiese kopieë wat ekstra spasie opneem</string>
+  <string name="clean_bucket_similar_title">Soortgelyke foto\'s</string>
+  <string name="clean_bucket_similar_sub">Reeksopnames en byna identiese foto\'s</string>
+  <string name="clean_bucket_similar_go_note">Visuele fotopassing is op die volle uitgawe beskikbaar</string>
+  <string name="clean_bucket_large_title">Groot lêers</string>
+  <string name="clean_bucket_large_sub">Lêers van 25 MB of groter</string>
+  <string name="clean_bucket_screenshots_title">Ou skermskote</string>
+  <string name="clean_bucket_screenshots_sub">Skermskote ouer as 30 dae</string>
+  <string name="clean_bucket_groups_meta">%1$s groepe · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s lêers · %2$s</string>
+  <string name="clean_bucket_empty">Geen gevind nie</string>
+  <string name="clean_bucket_detail_empty">Niks oor om hier skoon te maak nie.</string>
+  <string name="clean_match_exact">Presiese passing</string>
+  <string name="clean_match_similar">%1$s%% soortgelyk</string>
+  <string name="clean_reclaim_amount">Maak %1$s vry</string>
+  <string name="clean_keep_project">HOU · Projeklêer</string>
+  <string name="clean_keep_quality">HOU · Beste gehalte</string>
+  <string name="clean_keep_original">HOU · Oorspronklik</string>
+  <string name="clean_keep_folder">HOU · Georganiseerde vouer</string>
+  <string name="clean_keep_name">HOU · Oorspronklike naam</string>
+  <string name="clean_keep_larger">HOU · Groter lêer</string>
+  <string name="clean_select_extras">Kies ekstras</string>
+  <string name="clean_clear_selection">Maak skoon</string>
+  <string name="clean_trash_cta">Skuif %1$s na Asblik (%2$s)</string>
+  <string name="clean_trashing">Skuif na Asblik…</string>
+  <string name="clean_trash_confirm_title">Skuif %1$s lêers na Asblik?</string>
+  <string name="clean_trash_confirm_body">Dit maak %1$s vry. Lêers wat na die Asblik geskuif is kan vir 30 dae uit jou foon se Asblik herstel word.</string>
+  <string name="clean_trash_confirm_direct_body">Dit verwyder %1$s lêers permanent wat nie die stelsel-Asblik kan gebruik nie. Gaan jou keuse na voordat jy voortgaan.</string>
+  <string name="clean_trash_confirm_action">Skuif na Asblik</string>
+  <string name="clean_trash_cancel">Kanselleer</string>
+  <string name="clean_trash_done">%1$s lêers na Asblik geskuif (%2$s vrygemaak).</string>
+  <string name="clean_trash_partial_error">Kon nie %1$s lêers skuif nie. Kontroleer bergingtoegang en probeer weer.</string>
+  <string name="organize_folder_label">Vouer</string>
+  <string name="organize_choose_folder">Kies vouer</string>
+  <string name="organize_strategy_short_smart">Slim</string>
+  <string name="organize_strategy_short_type">Tipe</string>
+  <string name="organize_strategy_short_date">Datum</string>
+  <string name="clean_preview_action">Voorskou lêer</string>
+  <string name="clean_preview_open_external">Maak in app oop</string>
+  <string name="clean_preview_share">Deel</string>
+  <string name="clean_preview_close">Maak toe</string>
+  <string name="clean_preview_private_title">Privaat foto versteek</string>
+  <string name="clean_preview_private_reveal">Tik om te wys</string>
+  <string name="clean_preview_unavailable">Visuele voorskou is nie vir hierdie lêertipe beskikbaar nie.</string>
+  <string name="clean_bucket_one_group">1 groep · %1$s</string>
+  <string name="clean_bucket_one_file">1 lêer · %1$s</string>
+  <string name="clean_badge_keep_short">HOU</string>
+  <string name="clean_reason_project_short">Projeklêer</string>
+  <string name="clean_reason_quality_short">Beste gehalte</string>
+  <string name="clean_reason_original_short">Oorspronklik</string>
+  <string name="clean_reason_folder_short">Georganiseerde vouer</string>
+  <string name="clean_reason_name_short">Oorspronklike naam</string>
+  <string name="clean_reason_larger_short">Groter lêer</string>
+  <string name="clean_compare_action">Vergelyk</string>
+  <string name="clean_compare_title">Vergelyk foto\'s</string>
+  <string name="clean_compare_top_label">BO</string>
+  <string name="clean_compare_bottom_label">ONDER</string>
+  <string name="clean_compare_copy_of">Kopie %1$s van %2$s</string>
+  <string name="clean_compare_pinch_hint">Knyp om saam te zoem</string>
+  <string name="clean_compare_keep_top">Hou Boonste</string>
+  <string name="clean_compare_keep_bottom">Hou Onderste</string>
+  <string name="clean_compare_keep_both">Hou Albei</string>
+  <string name="clean_compare_zoom_reset">Herstel zoem</string>
+  <string name="clean_tile_select_trash">Kies vir Asblik</string>
+  <string name="clean_tile_selected_trash">Gekies vir Asblik</string>
+  <string name="clean_section_visual_media">Foto\'s &amp; video\'s</string>
+  <string name="clean_section_other_files">Dokumente &amp; ander lêers</string>
+  <string name="clean_deselect_all">Ontkies alles</string>
+  <string name="clean_select_duplicates">Kies duplikate</string>
+  <string name="clean_select_all">Kies alles</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vervaag voorskoue wat dalk privaat is. Tik om te wys. Jy kan dit in Instellings afskakel.</string>
+  <string name="models_eyebrow">Een aflaai</string>
+  <string name="models_title">Kry die soekmodelle</string>
+  <string name="models_body">Gebruik Wi-Fi as jy kan: een lêer van %1$d MB, een keer afgelaai. Name en woorde werk dadelik. Betekenissoektog word beter soos <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> leer, die beste ná \'n nag op die laaier.</string>
+  <string name="models_get">Kry die modelle (%1$d MB)</string>
+  <string name="models_search_installed">Die soekmodel is geïnstalleer.</string>
+  <string name="models_missing_packs">Die soekmodel is geïnstalleer. Ontbrekende pakkette: %1$s.</string>
+  <string name="models_missing_full_bundle">Afsonderlike aflaaie vir hierdie pakkette is nie hier beskikbaar nie. Kry die volle bundel om hulle by te voeg.</string>
+  <string name="models_get_full_bundle">Kry die volle bundel (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Die afgelaaide lêer kon nie gebruik word nie. Jou geïnstalleerde soekmodel is steeds in plek.</string>
+  <string name="models_choose">Kies die lêer</string>
+  <string name="models_hint_choose">Het jy reeds die lêer? Kies dit op jou foon.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> voeg die lêer self by wanneer die aflaai klaar is, sodra jy toegang tot jou lêers toelaat. Of gebruik Kies die lêer.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> voeg die lêer self by wanneer die aflaai klaar is. Jy kan nou begin.</string>
+  <string name="models_no_browser">Geen blaaier is op hierdie foon gevind nie. Kopieer die lêer op \'n ander manier soontoe en kies dit dan hier.</string>
+  <string name="models_downloading">Laai af… %1$s tot dusver</string>
+  <string name="models_installing_pct">Kontroleer en voeg die modelle by… %1$d%%</string>
+  <string name="models_installing">Kontroleer en voeg die modelle by…</string>
+  <string name="models_cancel">Kanselleer</string>
+  <string name="models_done">Die modelle is geïnstalleer. Soek is gereed.</string>
+  <string name="models_done_already">Die modelle is reeds geïnstalleer.</string>
+  <string name="models_ok">Goed</string>
+  <string name="models_free_question">Verwyder die afgelaaide lêer om %1$s vry te maak?</string>
+  <string name="models_free_yes">Ja, verwyder dit</string>
+  <string name="models_free_no">Nee, hou dit</string>
+  <string name="models_try_again">Probeer weer</string>
+  <string name="models_refused_wrong_class">Hierdie lêer is vir \'n ander soort foon. Gebruik Kry die modelle om die een vir hierdie foon af te laai.</string>
+  <string name="models_refused_damaged">Die afgelaaide lêer is beskadig, so <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> het dit nie gebruik nie. Laai dit weer af en probeer weer.</string>
+  <string name="models_refused_incomplete">Die aflaai is nie voltooi nie. Tik weer op die aflaaiknoppie sodat jou blaaier daarmee kan voortgaan.</string>
+  <string name="models_refused_incomplete_progress">%1$d van %2$d MB ontvang.</string>
+  <string name="models_refused_unreadable">Die lêer kon nie oopgemaak word nie. Maak seker dit is steeds op jou foon en probeer weer.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kon nie bevestig dat hierdie lêer eg is nie, so dit is nie gebruik nie. Gebruik Kry die modelle om dit weer af te laai.</string>
+  <string name="models_refused_older">Hierdie lêer is ouer as die modelle wat reeds op hierdie foon is, so <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> het die nuweres gehou.</string>
+  <string name="models_refused_no_space">Daar is nie genoeg vrye spasie op hierdie foon nie. Maak omtrent %1$d MB vry en probeer weer.</string>
+  <string name="models_refused_cancelled">Gestop. Niks is verander nie.</string>
+  <string name="models_choice_title">Kies hoeveel om af te laai</string>
+  <string name="models_choice_standard">Standaard: %1$d MB (aanbeveel)</string>
+  <string name="models_choice_standard_hint">Beste soektog in elke taal, spraak in video\'s en stemnotas.</string>
+  <string name="models_choice_save">Spaar data: %1$d MB</string>
+  <string name="models_choice_save_hint">Engelse soektog net so goed; foto-soektog in Luganda en Swahili swakker; geen spraak in video\'s of stemnotas nie. Jy kan die res later byvoeg.</string>
+  <string name="models_choice_switch_standard">Gebruik Standaard (%1$d MB)</string>
+  <string name="models_choice_switch_save">Gebruik Spaar data (%1$d MB)</string>
+  <string name="models_pack_title">Jou modelpakket</string>
+  <string name="models_pack_save_body">Jy het die Spaar data-pakket. Engelse soektog is net so goed; foto-soektog in Luganda en Swahili is swakker, en video\'s en stemnotas word nie vir spraak gelees nie.</string>
+  <string name="models_pack_standard_body">Jy het die Standaard-pakket: die beste soektog in elke taal, en spraak in video\'s en stemnotas.</string>
+  <string name="models_pack_upgrade_note">As jy die Standaard-pakket byvoeg, lees <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jou lêers weer met die beter model. Jou lys lêers bly: soek op lêernaam en foto\'s vind met vinnige kykie bly intussen werk. Woorde binne dokumente en skermskote, en soek volgens betekenis, kom terug soos elke lêer weer gelees word, die beste terwyl die foon laai.</string>
+  <string name="models_pack_get_standard">Kry die Standaard-pakket (%1$d MB)</string>
+  <string name="models_pack_upgraded">Die Standaard-pakket is geïnstalleer. Maak <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> toe en weer oop om dit te begin gebruik. Dit lees dan jou lêers weer met die beter model. Lêername en vinnige foto-soektog bly intussen werk; woorde binne dokumente en skermskote kom terug soos lêers gelees word.</string>
+  <string name="models_update_title">\'n Beter model is beskikbaar</string>
+  <string name="models_update_body_reread">As jy dit byvoeg, lees <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jou lêers weer. Dit gebeur terwyl die foon laai, en soek werk intussen voort.</string>
+  <string name="models_update_body_light">As jy dit byvoeg, lees <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nie jou lêers weer nie.</string>
+  <string name="models_update_get">Kry die opdatering (%1$d MB)</string>
+  <string name="models_update_not_now">Nie nou nie</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> het min geheue oor vir hierdie aksie. Probeer \'n kleiner vouer of maak ander apps toe en probeer weer.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> het nie toestemming om toegang tot een van daardie lêers of vouers te kry nie.</string>
+  <string name="err_file_missing">Een van daardie lêers is geskuif of verwyder voordat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kon klaarmaak.</string>
+  <string name="err_disk_full">Hierdie berging is vol. Maak \'n bietjie spasie vry en probeer weer.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> is besig om jou biblioteek op te dateer. Wag \'n oomblik en probeer weer.</string>
+  <string name="err_generic_action_failed">Iets het verkeerd geloop. Wag \'n oomblik en probeer weer.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Spraaksoektog</string>
+  <string name="pack_speech_benefit">Vind wat in video\'s en stemnotas gesê is: die regte lêer eerste %1$d%% van die tyd in plaas van %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Voeg omtrent %1$d sekonde per minuut video by tydens lees. Vir eers net Engelse spraak.</item>
+    <item quantity="other">Voeg omtrent %1$d sekondes per minuut video by tydens lees. Vir eers net Engelse spraak.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Vinnige kykie vir foto\'s</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Maak jou hele galery binne minute in plaas van ure volgens betekenis soekbaar: omtrent %1$s foto per uur in plaas van %2$d op \'n begrotingsfoon (Engelse soektogte). Volle detail vul steeds agterna in.</item>
+    <item quantity="other">Maak jou hele galery binne minute in plaas van ure volgens betekenis soekbaar: omtrent %1$s foto\'s per uur in plaas van %2$d op \'n begrotingsfoon (Engelse soektogte). Volle detail vul steeds agterna in.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Net Engelse soektogte: soektogte in ander tale wag vir die volle lees. Volle lees loop omtrent %1$d%% stadiger terwyl dit werk, en gebruik \'n bietjie ekstra geheue tydens lees.</string>
+  <string name="pack_privacy_name">Vervaag privaat voorskoue</string>
+  <string name="pack_privacy_benefit">Vervaag die klein voorskou van \'n foto wat privaat lyk (naaktheid, onderklere), sodat iemand wat oor jou skouer loer minder sien. Tik \'n voorskou om dit te wys. Dit vervaag net: niks word in die resultate versteek of geskuif nie.</string>
+  <string name="pack_privacy_cost">Dit kan albei kante toe verkeerd wees, en gesondheidsfoto\'s (\'n uitslag, \'n borsvoedende ma) kan vervaag word. Lees foto\'s in die agtergrond tydens laai, en vertraag volle lees met omtrent %1$d%% terwyl dit werk.</string>
+  <string name="pack_privacy_recommended">Aanbeveel as jy die vinnige soekpaneel gebruik</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> gaan nooit aanlyn nie, so dit kan dit nie self aflaai nie. Kry die lêer %1$s (%2$s) by Crane AI Labs en kopieer dit in hierdie foon se Aflaaie-vouer. Tik dan op Installeer: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> kontroleer die lêer en voeg dit by. Jy kan die .zip daarna uitvee.</string>
+  <string name="pack_how_to_add_play">Play sal %1$s (%2$s) aflewer wanneer jy op Installeer tik. Niks anders om te doen nie.</string>
+  <string name="notif_channel_name">Leer jou foon ken</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leer jou foon ken</string>
+  <string name="notif_getting_ready">Maak gereed…</string>
+  <string name="notif_reading_photo">Lees \'n foto</string>
+  <string name="notif_reading_screenshot">Lees \'n skermskoot</string>
+  <string name="notif_reading_video">Lees \'n video</string>
+  <string name="notif_reading_document">Lees \'n dokument</string>
+  <string name="notif_reading_recording">Lees \'n opname</string>
+  <string name="notif_reading_file">Lees \'n lêer</string>
+  <string name="notif_waiting_polite">Wag terwyl jy jou foon gebruik</string>
+  <string name="notif_waiting_other_app">Wag terwyl jy \'n ander app gebruik</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Maak jou indeks oop</string>
+  <string name="index_opening_detail">Resultate sal verskyn wanneer die indeks gereed is.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kon nie sy indeks oopmaak nie; probeer weer</string>
+  <string name="open_problem_busy">\'n Ander taak gebruik dit. Dit sal binnekort weer probeer.</string>
+  <string name="open_problem_storage_full">Die foon se berging is vol. Dit sal binnekort weer probeer.</string>
+  <string name="open_problem_io">Die foon kon dit nie lees nie. Dit sal binnekort weer probeer.</string>
+  <string name="open_problem_memory">Die foon het min geheue. Dit sal binnekort weer probeer.</string>
+  <string name="open_problem_other">Dit sal binnekort weer probeer.</string>
+  <string name="open_problem_detail">Jou vroeëre resultate is veilig en niks is uitgevee nie. Dit probeer self weer, of tik Probeer weer.</string>
+  <string name="keep_action">Hou nou aan leer</string>
+  <string name="keep_action_hint">Hou die skerm aan, gedemp, sodat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan leer terwyl jy nie die foon gebruik nie. Beste op die laaier. Die foon bly ontsluit terwyl dit loop, so doen dit net op \'n plek wat jy vertrou.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leer jou lêers ken</string>
+  <string name="keep_counts">%1$s van %2$s lêers verstaan</string>
+  <string name="keep_time_left">Tyd oor: %1$s</string>
+  <string name="keep_time_unknown">Bereken hoe lank dit neem</string>
+  <string name="keep_charging">Laai tans</string>
+  <string name="keep_on_battery">Laai nie. Dit gaan vinniger op die laaier.</string>
+  <string name="keep_unlocked">Die skerm bly aan en die foon bly ontsluit terwyl <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leer. Los dit net op \'n plek wat jy vertrou.</string>
+  <string name="keep_tap_to_stop">Tik enige plek om te stop</string>
+  <string name="keep_stop_done_title">Alles klaar</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> het al jou lêers geleer. Soek ken hulle nou.</string>
+  <string name="keep_stop_battery_title">Gestop: die battery is laag</string>
+  <string name="keep_stop_battery">Die battery is onder 20 persent. Prop die laaier in en begin dan weer vanaf die vorderingskerm.</string>
+  <string name="keep_stop_hot_title">Gestop: die foon is warm</string>
+  <string name="keep_stop_hot">Die foon het te warm geword, so <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> het gestop om dit te laat afkoel. Jy kan later weer begin.</string>
+  <string name="keep_stop_unplugged_title">Gestop: die laaier is uitgeprop</string>
+  <string name="keep_stop_unplugged">Prop die laaier weer in en begin dan weer vanaf die vorderingskerm.</string>
+  <string name="keep_stop_charger_title">Wag vir die laaier</string>
+  <string name="keep_stop_charger">Op battery doen <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> net die ligte werk, en dit is klaar. Prop die laaier in en begin dan weer.</string>
+  <string name="keep_stop_paused_title">Gestop: leer is gepouseer</string>
+  <string name="keep_stop_paused">Maak die vorderingskerm in <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oop om te sien hoekom en aan te gaan.</string>
+  <string name="keep_screen_will_sleep">Die skerm sal nou weer soos gewoonlik self afskakel.</string>
+  <string name="keep_close">Maak toe</string>
+  <string name="section_photos_videos_count">Foto\'s en video\'s (%1$d)</string>
+  <string name="scope_add_files">Voeg lêers by</string>
+  <string name="scope_added_files_one">1 vouer vanaf gekose lêers bygevoeg</string>
+  <string name="scope_added_files_many">%1$d vouers vanaf gekose lêers bygevoeg</string>
+  <string name="scope_added_files_partial">%1$d vouer(s) bygevoeg; %2$d nie-ondersteunde of wolklêer(s) oorgeslaan.</string>
+  <string name="scope_add_files_bad">Kon nie die vouer vir daardie lêers lees nie. Kies lêers wat op hierdie toestel gestoor is, nie net in die wolk nie.</string>
+  <string name="action_more_for_file">Meer aksies vir %1$s</string>
+  <string name="action_open_containing_folder">Maak bevattende vouer oop</string>
+  <string name="action_copy_file_path">Kopieer lêerpad</string>
+  <string name="action_open_with">Maak oop met…</string>
+  <string name="snack_path_copied">Lêerpad gekopieer</string>
+  <string name="snack_no_folder_app">Geen lêerbestuurder-app gevind om hierdie vouer oop te maak nie.</string>
+  <string name="report_copy">Kopieer verslag</string>
+  <string name="report_copied">Verslag gekopieer</string>
+  <string name="player_play">Speel</string>
+  <string name="player_pause">Pouseer</string>
+  <string name="player_rewind_10">10 sekondes terug</string>
+  <string name="player_forward_10">10 sekondes vorentoe</string>
+  <string name="player_jump_match">Spring na %1$s</string>
+  <string name="player_open_external">Maak in app oop</string>
+  <string name="player_error">Hierdie lêer kon nie hier gespeel word nie.</string>
+  <string name="player_loading">Laai terugspeel…</string>
+  <string name="player_seek_position">Terugspeelposisie</string>
+  <string name="action_preview">Voorskou</string>
+  <string name="action_show_preview">Wys voorskou</string>
+  <string name="preview_loading">Laai voorskou…</string>
+  <string name="preview_unavailable">Voorskou is nie vir hierdie lêer beskikbaar nie.</string>
+  <string name="preview_empty">Hierdie lêer is leeg.</string>
+  <string name="preview_truncated">Wys die eerste %1$d rye</string>
+  <string name="preview_bytes_truncated">Wys die eerste deel van hierdie lêer</string>
+  <string name="preview_rows_cols">%1$d rye · %2$d kolomme</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> is gesluit</string>
+  <string name="lock_body">Ontsluit met jou foon se vingerafdruk, gesig, PIN of patroon.</string>
+  <string name="lock_button">Ontsluit</string>
+  <string name="quick_device_locked">Ontsluit jou foon om te soek.</string>
+  <string name="lock_prompt_title">Ontsluit <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Gebruik jou foon se skermslot</string>
+  <string name="settings_section_privacy">Privaatheid</string>
+  <string name="privacy_lock_title">Sluit <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Vra vir jou vingerafdruk, gesig, PIN of patroon voordat enigiets gewys word.</string>
+  <string name="privacy_lock_needs_screen_lock">Stel eers \'n skermslot op jou foon op (Instellings, Sekuriteit). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gebruik dieselfde ontsluiting.</string>
+  <string name="privacy_lock_on_prompt">Skakel <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-slot aan</string>
+  <string name="privacy_lock_off_prompt">Skakel <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-slot af</string>
+  <string name="privacy_lock_after_title">Sluit weer ná</string>
+  <string name="privacy_lock_after_now">Elke keer</string>
+  <string name="privacy_lock_after_minutes">%1$d min</string>
+  <string name="privacy_lock_after_hint">Hoe lank <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> in die agtergrond kan bly voordat dit weer vra. Dit sluit ook wanneer die skerm afskakel.</string>
+  <string name="privacy_recents_title">Versteek <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> in onlangse apps</string>
+  <string name="privacy_recents_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> se kaart word leeg in die onlangse apps-lys. Nadeel: skermskote van <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> word ook geblokkeer.</string>
+  <string name="privacy_show_title">Wys sensitiewe resultate</string>
+  <string name="privacy_show_hint">Af: lêers wat jy as sensitief merk, en lêers in privaat vouers, bly uit resultate en die vinnige paneel totdat jy hulle ontsluit.</string>
+  <string name="privacy_show_prompt">Wys sensitiewe resultate</string>
+  <string name="privacy_pin_note">Enigiemand wat jou foon se PIN ken kan sensitiewe resultate wys. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> het geen eie PIN nie.</string>
+  <string name="privacy_no_screen_lock_note">Jou foon het geen skermslot nie, so enigiemand wat dit vashou kan <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oopmaak en alles sien. Stel \'n skermslot op om dit te beskerm.</string>
+  <string name="privacy_folders_title">Privaat vouers</string>
+  <string name="privacy_folders_hint">Alles in \'n privaat vouer word as sensitief hanteer. Anders as uitgeslote vouers word dit steeds gelees, sodat jy dit kan soek nadat jy ontsluit het.</string>
+  <string name="privacy_folders_empty">Geen privaat vouers nie.</string>
+  <string name="privacy_folders_add">Voeg privaat vouer by</string>
+  <string name="privacy_folders_bad">Daardie vouer kan nie as privaat gemerk word nie. Kies \'n vouer op die foon se hoofberging.</string>
+  <string name="privacy_folders_remove">Hou op om %1$s as privaat te hanteer</string>
+  <string name="privacy_folders_remove_prompt">Maak vouer nie privaat nie</string>
+  <string name="onb_lock_title">Sluit <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (opsioneel)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan vir jou foon se vingerafdruk, gesig, PIN of patroon vra voordat dit enigiets wys, sodat iemand wat jou foon vashou nie daardeur kan soek nie. Jy kan dit in Instellings verander.</string>
+  <string name="onb_lock_action">Skakel slot aan</string>
+  <string name="onb_lock_on">Slot is aan</string>
+  <string name="onb_lock_no_screen_lock">Jou foon het nog geen skermslot nie. Stel een in die foon se Instellings op om dit te gebruik.</string>
+  <string name="privacy_hidden_chip">%1$d versteek</string>
+  <string name="privacy_hidden_action">Wys</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">%1$d sensitiewe resultaat is versteek. Dubbeltik om te ontsluit en dit te wys.</item>
+    <item quantity="other">%1$d sensitiewe resultate is versteek. Dubbeltik om te ontsluit en hulle te wys.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Sensitiewe resultate gewys</string>
+  <string name="privacy_shown_action">Versteek</string>
+  <string name="privacy_reveal_title">Wys sensitiewe resultate</string>
+  <string name="privacy_reveal_subtitle">Gebruik jou foon se skermslot</string>
+  <string name="action_mark_sensitive">Merk sensitief</string>
+  <string name="action_unmark_sensitive">Nie sensitief nie</string>
+  <string name="snack_marked_sensitive">As sensitief gemerk. Dit is nou uit resultate versteek.</string>
+  <string name="snack_unmarked_sensitive">Nie meer sensitief nie.</string>
+  <string name="sensitive_share_title">Deel \'n sensitiewe item?</string>
+  <string name="sensitive_share_body">Jy het dit as sensitief gemerk. Wie dit ontvang kan dit hou en aanstuur.</string>
+  <string name="sensitive_share_confirm">Deel</string>
+  <string name="sensitive_copy_title">Kopieer \'n sensitiewe item?</string>
+  <string name="sensitive_copy_body">Jy het dit as sensitief gemerk. Enigiets waarin jy dit plak ontvang die lêer self.</string>
+  <string name="sensitive_copy_confirm">Kopieer</string>
+  <string name="sensitive_cancel">Kanselleer</string>
+  <string name="settings_section_previews">Voorskoue</string>
+  <string name="settings_blur_title">Vervaag privaat voorskoue</string>
+  <string name="settings_blur_hint">Outomaties, so dit kan verkeerd wees. Net die klein prentjie word vervaag; die lêer word steeds gevind. Tik die oog om dit te wys.</string>
+  <string name="settings_blur_panel_title">Vervaag in vinnige soektog</string>
+  <string name="settings_blur_panel_hint">Outomaties, so dit kan verkeerd wees. Standaard aan hier, omdat die paneel oor ander apps oopmaak. Om \'n prent te wys moet jou foon ontsluit wees.</string>
+  <string name="settings_blur_needs_pack">Benodig die \"Vervaag privaat voorskoue\"-byvoeging hieronder. Totdat dit bygevoeg is, word niks vervaag nie.</string>
+  <string name="action_show_picture">Wys prent</string>
+  <string name="preview_hidden">voorskou versteek, dit is dalk privaat</string>
+  <string name="preview_checking">voorskou versteek totdat dit nagegaan is</string>
+  <string name="quick_unlock_to_show">Ontsluit jou foon om hierdie prent te wys.</string>
+  <string name="quick_name">Vinnige soektog</string>
+  <string name="quick_shortcut_long">Soek vinnig deur jou lêers</string>
+  <string name="quick_widget_hint">Soek deur jou lêers</string>
+  <string name="quick_widget_description">\'n Soekbalk wat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> se vinnige soektog oor die app waarin jy is oopmaak.</string>
+  <string name="quick_hint">Soek deur jou lêers</string>
+  <string name="quick_close">Maak vinnige soektog toe</string>
+  <string name="quick_clear">Maak skoon</string>
+  <string name="quick_nothing">Niks gevind vir “%1$s” nie.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leer nog jou lêers ken, so dit kan verander.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> het nog nie jou lêers gelees nie. Maak <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oop om te begin.</string>
+  <string name="quick_open_findr">Maak <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oop</string>
+  <string name="quick_still_meaning">Soek na betekenis…</string>
+  <string name="quick_copied">Gekopieer. Plak dit in die klets.</string>
+  <string name="quick_copy_failed">Kon nie hierdie lêer kopieer nie.</string>
+  <string name="quick_no_app">Geen app kan hierdie lêer oopmaak nie.</string>
+  <string name="quick_add_tile_title">Voeg Vinnige soektog by jou vinnige instellings?</string>
+  <string name="quick_add_tile_body">Dan kan jy vanuit enige app met twee vee-bewegings deur jou lêers soek.</string>
+  <string name="quick_add_tile_yes">Voeg teël by</string>
+  <string name="quick_add_tile_no">Nie nou nie</string>
+  <string name="quick_widget_hint_expanded">Soek foto\'s, PDF\'s, stem…</string>
+  <string name="quick_widget_chip_photos">Foto\'s</string>
+  <string name="quick_widget_chip_docs">PDF\'s</string>
+  <string name="quick_widget_chip_screens">Skerms</string>
+  <string name="quick_widget_chip_voice">Stem</string>
+  <string name="quick_widget_chip_video">Video</string>
+  <string name="quick_full_app">Volle app</string>
+  <string name="quick_settings_card_title">Soek vanaf jou tuisskerm</string>
+  <string name="quick_settings_card_body">Voeg \'n soekbalk by jou tuisskerm om foto\'s, kwitansies en notas vanuit enige app te vind.</string>
+  <string name="quick_settings_add_widget">Voeg by tuisskerm</string>
+  <string name="quick_settings_add_tile">Voeg Vinnige instellings-teël by</string>
+  <string name="quick_settings_pin_manual_hint">Druk lank op jou tuisskerm, maak Legstukke oop en kies <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Kyk op jou tuisskerm om die soekbalk te plaas.</string>
+  <string name="quick_settings_tile_added">Vinnige soektog-teël bygevoeg.</string>
+  <string name="quick_share_action">Deel</string>
+  <string name="quick_calc_label">Resultaat</string>
+  <string name="quick_calc_copy">Kopieer</string>
+  <string name="quick_calc_copied">Gekopieer</string>
+  <string name="settings_storage_remove_named">Verwyder <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Wys volle teks van <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Versteek volle teks van <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Probleem</string>
+  <string name="action_find_similar">Vind soortgelyke</string>
+  <string name="action_find_similar_help">Vind soortgelyke wys foto\'s wat soos hierdie een lyk.</string>
+  <string name="similar_chip">Soortgelyk aan %1$s</string>
+  <string name="similar_remove">Hou op om soortgelyke te vind</string>
+  <string name="similar_nothing_body">Niks in jou lêers lyk nog soos %1$s nie.</string>
+  <string name="sort_best">Beste passing</string>
+  <string name="sort_newest">Datum gewysig (nuutste)</string>
+  <string name="sort_oldest">Datum gewysig (oudste)</string>
+  <string name="sort_created_newest">Datum geskep (nuutste)</string>
+  <string name="sort_created_oldest">Datum geskep (oudste)</string>
+  <string name="sort_largest">Grootste</string>
+  <string name="sort_smallest">Kleinste</string>
+  <string name="sort_name">A tot Z</string>
+  <string name="sort_chip_best">Passing</string>
+  <string name="sort_chip_newest">Nuutste</string>
+  <string name="sort_chip_oldest">Oudste</string>
+  <string name="sort_chip_created_newest">Geskep</string>
+  <string name="sort_chip_created_oldest">Geskep</string>
+  <string name="sort_chip_largest">Grootste</string>
+  <string name="sort_chip_smallest">Kleinste</string>
+  <string name="sort_chip_name">Naam</string>
+  <string name="sort_group">Sorteer volgens</string>
+  <string name="subtype_group">Lêertipe</string>
+  <string name="subtype_all">Alle tipes</string>
+  <string name="subtype_remove">Verwyder lêertipefilter</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Teks &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Teks / MD</string>
+  <string name="subtype_code_menu">Kode &amp; Data (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Kode / Data</string>
+  <string name="view_mode_group">Aansigmodus</string>
+  <string name="view_grid">Rooster</string>
+  <string name="view_list">Lys</string>
+  <string name="label_modified_short">Gewysig %1$s</string>
+  <string name="label_created_short">Geskep %1$s</string>
+  <string name="date_any_time">Datum</string>
+  <string name="date_group">Datum</string>
+  <string name="date_today">Vandag</string>
+  <string name="date_yesterday">Gister</string>
+  <string name="date_this_week">Hierdie week</string>
+  <string name="date_last_week">Verlede week</string>
+  <string name="date_this_month">Hierdie maand</string>
+  <string name="date_last_month">Verlede maand</string>
+  <string name="date_this_year">Hierdie jaar</string>
+  <string name="date_last_year">Verlede jaar</string>
+  <string name="date_weekend">Verlede naweek</string>
+  <string name="date_last_night">Gisteraand</string>
+  <string name="date_this_morning">Vanoggend</string>
+  <string name="date_this_afternoon">Vanmiddag</string>
+  <string name="date_this_evening">Vanaand</string>
+  <string name="date_yesterday_morning">Gisteroggend</string>
+  <string name="date_yesterday_afternoon">Gistermiddag</string>
+  <string name="date_yesterday_evening">Gisteraand</string>
+  <string name="date_pick_range">Kies datums…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Verwyder datumfilter</string>
+  <string name="date_from_words">%1$s, uit jou soekwoorde</string>
+  <string name="date_picker_title">Kies die eerste en laaste dag</string>
+  <string name="date_picker_ok">Pas toe</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Laaste %d dag</item>
+    <item quantity="other">Laaste %d dae</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Laaste %d week</item>
+    <item quantity="other">Laaste %d weke</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Laaste %d maand</item>
+    <item quantity="other">Laaste %d maande</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Laaste %d jaar</item>
+    <item quantity="other">Laaste %d jaar</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">%d dag gelede</item>
+    <item quantity="other">%d dae gelede</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">%d week gelede</item>
+    <item quantity="other">%d weke gelede</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">%d maand gelede</item>
+    <item quantity="other">%d maande gelede</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">%d jaar gelede</item>
+    <item quantity="other">%d jaar gelede</item>
+  </plurals>
+  <string name="action_select">Kies</string>
+  <plurals name="select_count">
+    <item quantity="one">%d gekies</item>
+    <item quantity="other">%d gekies</item>
+  </plurals>
+  <string name="select_all">Kies alles</string>
+  <string name="select_none">Kies niks</string>
+  <string name="select_exit">Hou op kies</string>
+  <string name="select_share_limit">Jy kan tot %d lêers op een slag deel.</string>
+  <string name="sensitive_share_body_many">Sommige hiervan is as sensitief gemerk. Wie dit ontvang kan dit hou en aanstuur.</string>
+  <string name="sensitive_copy_body_many">Sommige hiervan is as sensitief gemerk. Enigiets waarin jy dit plak ontvang die lêers self.</string>
+  <string name="snack_marked_sensitive_many">As sensitief gemerk. Hulle is nou uit resultate versteek.</string>
+  <string name="snack_unmarked_sensitive_many">Merk verwyder. Hulle kan weer in resultate wys.</string>
+  <string name="nothing_in_dates">Niks in %1$s gevind nie. Probeer \'n ander datum.</string>
+  <string name="pack_speech_lg_name">Spraak in Luganda</string>
+  <string name="pack_speech_nyn_name">Spraak in Runyankole</string>
+  <string name="pack_speech_ach_name">Spraak in Acholi</string>
+  <string name="pack_speech_sw_name">Spraak in Swahili</string>
+  <string name="pack_speech_xog_name">Spraak in Lusoga (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Swahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Vind wat in %1$s-stemnotas en -video\'s gesê is, wat die Engelse spraaksoektog nie kan lees nie. In ons toetse het die regte stemnota %2$d%% van die tyd eerste gekom, teenoor %3$d%% daarsonder.</string>
+  <string name="pack_speech_language_cost">Lees spraak wat nie Engels is nie \'n tweede keer, so daardie lêers neem langer om te lees, en dit is nie perfek nie: verwag \'n paar verkeerde woorde. Engelse spraak word presies soos voorheen gelees. Een spraaktaal op \'n slag; dit gebruik net ekstra geheue terwyl dit werk.</string>
+  <string name="switch_on">Aan</string>
+  <string name="switch_off">Af</string>
+  <string name="language_title">Kies jou taal</string>
+  <string name="language_intro">Die skerms van <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sal in hierdie taal wees. Jy kan dit later in Instellings verander.</string>
+  <string name="language_system">Die foon se taal</string>
+  <string name="language_system_hint">Volg jou foon se instellings</string>
+  <string name="language_preview">Voorskou</string>
+  <string name="settings_language">Taal</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">%1$d tot dusver · betekenis oor \'n oomblik</item>
+    <item quantity="other">%1$d tot dusver · betekenis oor \'n oomblik</item>
+  </plurals>
+  <string name="search_status_words">Woorde nou · betekenis oor \'n oomblik</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d gevind</item>
+    <item quantity="other">%1$d gevind</item>
+  </plurals>
+  <string name="action_share_file">Deel %1$s</string>
+  <string name="action_copy_file">Kopieer %1$s</string>
+  <string name="preview_hidden_words">Lyk privaat · tik om te sien</string>
+  <string name="preview_checking_words">Kontroleer · tik om te sien</string>
+  <string name="filter_group">Wys watter lêers</string>
+  <string name="typing_learning">Leer nog: %1$s van %2$s · meer resultate kan verskyn</string>
+  <string name="typing_learning_charger">Leer nog: %1$s van %2$s · die res wanneer jy laai</string>
+  <string name="typing_learning_paused">%1$s van %2$s tot dusver geleer · meer resultate kan verskyn</string>
+  <string name="settings_colours">Kleure</string>
+  <string name="colours_sunlight">Sonlig</string>
+  <string name="colours_sunlight_hint">Warm papier en een geel, maklik om in helder son te lees.</string>
+  <string name="colours_wallpaper">Muurpapierkleure</string>
+  <string name="colours_wallpaper_hint">Neem sy kleure van jou muurpapier, en verander wanneer dit verander.</string>
+  <string name="settings_brightness">Lig of donker</string>
+  <string name="strip_group">Prente uit die video rondom %1$s</string>
+  <string name="strip_open_at">Maak die video oop by %1$s</string>
+  <string name="strip_open_at_match">Maak die video oop by %1$s, die gepaste oomblik</string>
+  <string name="strip_peek_label">Wys prente rondom hierdie oomblik</string>
+  <string name="strip_peek_around">Rondom %1$s</string>
+  <string name="strip_peek_hint">Tik \'n prent om die video op daardie punt oop te maak.</string>
+</resources>

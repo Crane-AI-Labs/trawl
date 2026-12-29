@@ -432,8 +432,9 @@ object ScriptNormalizer {
     val marked = sb.toString().replace(Regex("\\s+"), " ").trim()
     if (marked.length <= maxLen) return marked
     val firstMark = marked.indexOf(HighlightMarkers.OPEN).coerceAtLeast(0)
-    val winStart = (firstMark - maxLen / 3).coerceAtLeast(0)
-    return SnippetEdges.window(marked, winStart, maxLen, highlights = true)
+    val winStart = (firstMark - maxLen / 3).coerceAtLeast(0).coerceAtMost(marked.length)
+    val winEnd = (winStart + maxLen).coerceAtMost(marked.length)
+    return SnippetEdges.window(marked, winStart, winEnd, highlights = true)
   }
 
   // ---- Pure-Kotlin BSD-3 Snowball Russian Stemmer ----

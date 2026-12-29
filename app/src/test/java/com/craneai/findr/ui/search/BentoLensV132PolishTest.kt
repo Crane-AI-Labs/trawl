@@ -150,10 +150,11 @@ class BentoLensV132PolishTest {
     assertFalse(showLearningFooter(SearchMode.RECENT, indexIncomplete = true, nothingFound = false, hasItems = true))
     assertFalse(showLearningFooter(SearchMode.RESULTS, indexIncomplete = true, nothingFound = true, hasItems = true))
 
-    // Hair-trigger 24 px scroll morph from index 0
+    // Calm 48 px scroll morph from index 0 (ignores <48 px micro-jitter near top/bottom)
     val tracker = ScrollMorphTracker()
     assertFalse(tracker.update(0, 0))
-    assertTrue(tracker.update(0, 30))
+    assertFalse(tracker.update(0, 30))
+    assertTrue(tracker.update(0, 60))
     // Force collapsed stays pinned at (0, 0) for 1-tap Photos immersion
     tracker.forceCollapsed()
     assertTrue(tracker.update(0, 0))

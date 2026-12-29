@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Belge</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Fotoğraf</string>
+  <string name="kind_screenshot">Ekran görüntüsü</string>
+  <string name="kind_video">Video</string>
+  <string name="kind_audio">Ses</string>
+  <string name="kind_other">Dosya</string>
+  <string name="filter_all">Tümü</string>
+  <string name="filter_photos">Fotoğraflar</string>
+  <string name="filter_screenshots">Ekran görüntüleri</string>
+  <string name="filter_videos">Videolar</string>
+  <string name="filter_documents">Belgeler</string>
+  <string name="filter_audio">Ses</string>
+  <string name="kind_plural_screenshots">Ekran görüntüleri</string>
+  <string name="kind_plural_photos">Fotoğraflar</string>
+  <string name="kind_plural_documents">Belgeler ve PDF\'ler</string>
+  <string name="kind_plural_videos">Videolar</string>
+  <string name="kind_plural_audio">Ses</string>
+  <string name="section_photos_videos">Fotoğraflar ve videolar</string>
+  <string name="section_documents_text">Belgeler ve metinler</string>
+  <string name="section_recent_documents">Son belgeler</string>
+  <string name="section_recent_photos_videos">Son fotoğraflar ve videolar</string>
+  <string name="badge_page">s. %1$d</string>
+  <string name="badge_at_time">%1$s anında</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d sayfa</item>
+    <item quantity="other">%d sayfa</item>
+  </plurals>
+  <string name="action_open">Aç</string>
+  <string name="action_share">Paylaş</string>
+  <string name="action_copy">Kopyala</string>
+  <string name="action_show_folder">Klasörde göster</string>
+  <string name="action_more">Diğer işlemler</string>
+  <string name="snack_copied">Kopyalandı</string>
+  <string name="meter_title_not_started">Henüz okunmuyor</string>
+  <string name="meter_title_scanning">Telefonunuz taranıyor</string>
+  <string name="meter_title_indexing">Dosyalarınız öğreniliyor</string>
+  <string name="meter_title_needs_models">Arama modelleri bekleniyor</string>
+  <string name="meter_title_up_to_date">Her şey güncel</string>
+  <string name="meter_title_error">Bir sorun oluştu</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, dosyalarınızı görebildiğinde başlayacak.</string>
+  <string name="meter_sub_scanning">Şimdiye kadar %1$s dosya bulundu.</string>
+  <string name="meter_sub_names_first">Önce adlar ve sözcükler okunur, böylece hemen arayabilirsiniz.</string>
+  <string name="meter_sub_progress_eta">%2$s dosyadan %1$s kadarı anlaşıldı · yaklaşık %3$s kaldı</string>
+  <string name="meter_sub_progress_estimating">%2$s dosyadan %1$s kadarı anlaşıldı · kalan süre hesaplanıyor</string>
+  <string name="meter_sub_needs_charger">Adlar ve sözcükler şimdi hazır. Anlamlandırma şarj olurken başlar.</string>
+  <string name="meter_sub_needs_models">Adlar ve sözcükler şimdi çalışır. Anlamlandırma, modeller telefonunuza yüklendiğinde başlar.</string>
+  <string name="meter_sub_reembed">Fotoğraflar yeni model için güncelleniyor: %1$s / %2$s. Arama çalışmaya devam eder.</string>
+  <string name="meter_sub_reembed_eta">Fotoğraflar yeni model için güncelleniyor: %1$s / %2$s · yaklaşık %3$s kaldı</string>
+  <string name="meter_sub_reembed_battery">Fotoğraflar yeni model için güncelleniyor: %1$s / %2$s. Kalanlar şarj olurken devam eder.</string>
+  <string name="meter_sub_light_reading">Hızlı arama için fotoğraflarınız okunuyor. Tam kalite şarj olurken tamamlanır.</string>
+  <string name="meter_sub_light_done">Artık her şey aranabilir. Tam kalite şarj olurken tamamlanır.</string>
+  <string name="meter_sub_paused">%2$s dosyadan %1$s kadarı anlaşıldı. Arama yine de çalışır.</string>
+  <string name="meter_sub_up_to_date">%1$s dosya aramaya hazır.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">%1$s dosya aramaya hazır. %2$d dosya okunamadı, ancak yine de adıyla bulabilirsiniz.</item>
+    <item quantity="other">%1$s dosya aramaya hazır. %2$d dosya okunamadı, ancak yine de adlarıyla bulabilirsiniz.</item>
+  </plurals>
+  <string name="meter_sub_error">Ayrıntılar için dokunun.</string>
+  <string name="meter_a11y">%1$s. %2$s. Yüzde %3$d anlaşıldı.</string>
+  <string name="meter_open_details">Okuma ayrıntılarını göster</string>
+  <string name="pause_not_charging">Şarj cihazı bekleniyor</string>
+  <string name="pause_not_charging_detail">Her şeyi tam kalitede okumak çok pil harcar; bu yüzden <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bu kısmı telefon şarj olurken yapar. Bu sırada arama çalışır.</string>
+  <string name="pause_too_hot">Soğutuluyor</string>
+  <string name="pause_too_hot_detail">Telefon ısındı; bu yüzden <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> onu korumak için ara veriyor. Telefon soğuyunca kendiliğinden devam eder.</string>
+  <string name="pause_battery_low">Pil düşük</string>
+  <string name="pause_battery_low_detail">Pil %%30\'un altında olduğu için <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kalan şarjı korumak adına yalnızca adları ve sözcükleri okur. Telefon şarj olunca kendiliğinden devam eder.</string>
+  <string name="pause_user">Sizin tarafınızdan duraklatıldı</string>
+  <string name="pause_user_detail">Okuma duraklatıldı. Arama, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uygulamasının şimdiye kadar öğrendikleriyle çalışmaya devam eder.</string>
+  <string name="pause_no_permission">Dosyalarınıza erişim gerekiyor</string>
+  <string name="pause_no_permission_detail">Tüm dosyalara erişim izni verene kadar <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dosyalarınızı göremez. Yalnızca okur, hiçbir şeyi değiştirmez.</string>
+  <string name="pause_storage_low">Telefon depolama alanı neredeyse dolu</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dizinini saklamak için biraz alana ihtiyaç duyar. Biraz yer açtığınızda kendiliğinden devam eder.</string>
+  <string name="action_pause">Duraklat</string>
+  <string name="action_resume">Devam et</string>
+  <string name="action_read_on_battery">Yine de pildeyken oku</string>
+  <string name="action_allow_access">Erişime izin ver</string>
+  <string name="action_free_space">Yer aç</string>
+  <string name="action_retry">Tekrar dene</string>
+  <string name="eta_under_minute">bir dakikadan az</string>
+  <string name="eta_minutes">%d dk</string>
+  <string name="eta_hours_single">%d sa</string>
+  <string name="eta_hours_range">%1$d–%2$d sa</string>
+  <string name="eta_while_charging">şarjda %1$s</string>
+  <string name="sheet_title">Dosyalarınız okunuyor</string>
+  <string name="sheet_detail_up_to_date"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uygulamasının görebildiği her dosya hazır. Yeni dosyalar geldikçe otomatik eklenir.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dosyalarınızın listesini çıkarıyor. Bu bir iki dakika sürer.</string>
+  <string name="sheet_detail_light_on_battery">Adlar ve sözcükler şimdi okunur, fotoğraflara da hızlıca bakılır; böylece arama hemen çalışır. En iyi eşleşmeleri veren tam kalite, telefon şarj olurken tamamlanır.</string>
+  <string name="sheet_detail_needs_charger">Adlar ve sözcükler şimdi okunuyor, yani arama şimdiden çalışır. Fotoğrafların ve belgelerin ne hakkında olduğunu anlamak telefon şarj olurken başlar.</string>
+  <string name="sheet_detail_needs_models">Adlar ve sözcükler şimdi okunuyor, yani arama şimdiden çalışır. Fotoğrafların ve belgelerin ne hakkında olduğunu anlamak, arama modelleri telefona yüklendiğinde başlar. Ondan önce şarj etmek bunu başlatmaz.</string>
+  <string name="sheet_detail_indexing">Önce adlar ve sözcükler gelir, bu yüzden arama neredeyse anında çalışır. Fotoğrafların ve belgelerin ne hakkında olduğunu anlamak daha uzun sürer ve en iyi gece şarjda yapılır.</string>
+  <string name="sheet_detail_error">Okuma beklenmedik şekilde durdu. Önceki sonuçlarınız güvende.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> henüz okumaya başlamadı.</string>
+  <string name="sheet_by_kind">Dosya türüne göre</string>
+  <string name="sheet_reading_now">Şimdi okunuyor</string>
+  <string name="sheet_resumes_by_itself">Bu durum düzeldiğinde kendiliğinden devam eder.</string>
+  <string name="level_searchable">Ad ve sözcüklerle aranabilir</string>
+  <string name="level_searchable_hint">Hızlı. Bir dosyayı içinde yazanlara göre bulmanızı sağlar.</string>
+  <string name="level_understood">Anlamına göre anlaşıldı</string>
+  <string name="level_understood_hint">Daha yavaş. Bir dosyayı ne hakkında olduğuna göre bulmanızı sağlar.</string>
+  <string name="level_quicklook">Hızlı bakış: fotoğraflar ve videolar</string>
+  <string name="level_quicklook_hint">Hızlı. Daha küçük bir model, İngilizce aramalarda fotoğrafları içindekilere göre bulur. Her fotoğraf anlaşıldıkça tam ayrıntı bunun yerini alır.</string>
+  <string name="meter_quicklook">Hızlı bakış: %1$s / %3$s fotoğraf · Tam ayrıntı: %2$s / %3$s</string>
+  <string name="level_a11y">%1$s: %2$s / %3$s</string>
+  <string name="count_of">%1$s / %2$s</string>
+  <string name="stat_time_left">Kalan süre</string>
+  <string name="stat_speed">Hız</string>
+  <string name="stat_index_size">Dizin boyutu</string>
+  <string name="stat_model_size">Model boyutu</string>
+  <string name="stat_when_charging">Şarjda başlar</string>
+  <string name="stat_estimating">Hesaplanıyor</string>
+  <string name="stat_measuring">Ölçülüyor</string>
+  <string name="stat_done">Tamamlandı</string>
+  <string name="stat_rate_value">%1$s dosya/sa</string>
+  <string name="onb_next">İleri</string>
+  <string name="onb_back">Geri</string>
+  <string name="onb_start"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uygulamasını başlat</string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> başlamak için Tüm dosyalara erişim iznine ihtiyaç duyar</string>
+  <string name="onb_allow_access">Dosyalara erişime izin ver</string>
+  <string name="onb_page_of">Adım %1$d / %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> belgelerinizi, fotoğraflarınızı ve ekran görüntülerinizi içindekilere ve gösterdiklerine göre bulur.</string>
+  <string name="welcome_point_ai_body">Dosyalarınızı anlayan yapay zekâ bu telefonda çalışır. Hiçbir sunucuya veri gönderilmez.</string>
+  <string name="welcome_point_reads_title">Dosyalarınızı yalnızca okur</string>
+  <string name="welcome_point_reads_body">Hiçbir şeyi değiştirmez, taşımaz veya silmez. Öğrendiklerini istediğiniz zaman silebilirsiniz.</string>
+  <string name="onb_choose_folders">Klasör seç</string>
+  <string name="onb1_eyebrow">Tasarım gereği gizli</string>
+  <string name="onb1_title">Dosyalarınız bu telefondan asla çıkmaz.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> belgeleri, PDF\'leri, ekran görüntülerini, fotoğrafları, memleri ve videoları söylediklerine ve gösterdiklerine göre bulur. Hepsi burada, bu telefonda gerçekleşir.</string>
+  <string name="onb1_point_internet_title">İnternet izni yok</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> internete hiç bağlanamaz. Android\'in kendisi dışarıya herhangi bir veri göndermesini engeller.</string>
+  <string name="onb1_point_model_title">Yapay zekâ telefonunuzda yaşar</string>
+  <string name="onb1_point_model_body">Dosyalarınızı anlayan model olan Google EmbeddingGemma 2 bu telefonda çalışır. Anlaşılması için hiçbir sunucuya bir şey gönderilmez.</string>
+  <string name="onb1_point_delete_title">Kontrol sizde</string>
+  <string name="onb1_point_delete_body">İstediğiniz klasörü atlayın veya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uygulamasının öğrendiği her şeyi dilediğiniz zaman silin.</string>
+  <string name="onb2_eyebrow">Sonra ne olur</string>
+  <string name="onb2_title">Arama dakikalar içinde çalışır. Anlama bir gece sürer.</string>
+  <string name="onb2_step1_title">Birkaç dakika içinde</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dosyalarınızın listesini çıkarır, adlarını ve içindeki sözcükleri öğrenir. Hemen arama yapabilirsiniz.</string>
+  <string name="onb2_step2_title">Sonraki saatlerde</string>
+  <string name="onb2_step2_body">Ardından her fotoğrafın ve belgenin ne hakkında olduğunu öğrenir; böylece “okul ücreti makbuzu” gibi bir arama, bu sözcükler içinde geçmese bile doğru dosyayı bulur. Bu, bir telefon için yavaş bir iştir.</string>
+  <string name="onb2_step3_title">Çoğunlukla şarj olurken</string>
+  <string name="onb2_step3_body">Pilinizi korumak için <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yavaş kısmı şarjda yapar. Bir gece şarja takılı bırakın. İlerlemeyi izleyebilir, duraklatabilir veya bunu istediğiniz zaman değiştirebilirsiniz.</string>
+  <string name="onb3_eyebrow">İki izin</string>
+  <string name="onb3_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dosyalarınızı görsün</string>
+  <string name="onb3_files_title">Tüm dosyalara erişim</string>
+  <string name="onb3_files_body">WhatsApp belgeleri gibi her klasördeki dosyaları görmek için gereklidir. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yalnızca okur. Hiçbir şeyi değiştirmez, taşımaz veya silmez.</string>
+  <string name="onb3_files_action">Ayarları aç</string>
+  <string name="onb3_files_granted">İzin verildi</string>
+  <string name="onb3_files_hint">Açılan listede “Tüm dosyaları yönetme erişimine izin ver” seçeneğini açıp geri dönün.</string>
+  <string name="onb3_notif_title">Bildirimler (isteğe bağlı)</string>
+  <string name="onb3_notif_body">Yalnızca <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> okumayı bitirdiğinde size haber verebilsin diye. Başka hiçbir şey için değil.</string>
+  <string name="onb3_notif_action">İzin ver</string>
+  <string name="onb3_notif_granted">İzin verildi</string>
+  <string name="onb4_eyebrow">İsteğe bağlı ekstralar</string>
+  <string name="onb4_title">Ekstralar eklensin mi?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bunlar olmadan da çalışır. Her biri belirli bir özelliği iyileştirir. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hiç internete bağlanmadığı için her biri İndirilenler klasörüne kopyalayacağınız bir dosyadır.</string>
+  <string name="onb4_add">Ekle</string>
+  <string name="onb4_not_now">Şimdi değil</string>
+  <string name="onb4_added">Eklendi</string>
+  <string name="onb4_skipped">Atlandı. Daha sonra ekleyebilirsiniz.</string>
+  <string name="onb4_footer">Bunu daha sonra Ayarlar → Eklentiler bölümünden değiştirebilirsiniz.</string>
+  <string name="search_hint">Dosyalarınızda arayın</string>
+  <string name="search_hint_a11y">Dosyalarınızı söylediklerine veya gösterdiklerine göre arayın</string>
+  <string name="search_clear">Aramayı temizle</string>
+  <string name="search_searching">Aranıyor</string>
+  <string name="search_settings">Ayarlar</string>
+  <string name="search_nothing_title">Hiçbir şey bulunamadı</string>
+  <string name="search_nothing_body">“%1$s” ile eşleşen dosya yok.</string>
+  <string name="search_nothing_try_all">Daha az veya farklı sözcükler deneyin ya da Tümü içinde arayın.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dosyalarınızı hâlâ öğreniyor, bu yüzden sonuçlar değişebilir. Biraz sonra tekrar deneyin.</string>
+  <string name="search_repairing_note">Arama kendini onarıyor. Adlar ve sözcükler çalışmaya devam eder; anlamla arama birkaç dakika içinde geri gelir.</string>
+  <string name="search_incomplete_note">Adlar ve sözcükler şimdi çalışıyor. Anlam araması hâlâ öğreniliyor, bu yüzden daha fazla eşleşme çıkabilir.</string>
+  <string name="search_incomplete_note_charger">Adlar ve sözcükler şimdi çalışıyor. Anlamla arama (örneğin bir motosiklet fotoğrafı için “motor”) telefon şarj olurken başlar.</string>
+  <string name="search_weak_toggle">Zayıf eşleşmeler (%1$d)</string>
+  <string name="search_weak_only">Güçlü eşleşme yok. En yakın sonuçlar bunlar.</string>
+  <string name="search_weak_expand">Zayıf eşleşmeleri göster</string>
+  <string name="search_weak_collapse">Zayıf eşleşmeleri gizle</string>
+  <string name="search_fresh_title">Henüz gösterilecek bir şey yok</string>
+  <string name="search_fresh_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dosyalarınızı görür görmez en yenileri burada belirir. Aramak için yukarıya yazın.</string>
+  <string name="search_recent_empty_filter">Henüz bu türde dosya yok.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dosyalarınızı henüz göremiyor</string>
+  <string name="access_banner_body">Dosyaları okuyabilmesi için Tüm dosyalara erişim izni verin. Hiçbir şeyi değiştirmez.</string>
+  <string name="snack_no_app">Bu telefonda bu dosyayı açabilecek bir uygulama yok.</string>
+  <string name="snack_sample">Bu bir örnek dosya olduğu için açılamaz.</string>
+  <string name="settings_title">Ayarlar</string>
+  <string name="settings_back">Geri</string>
+  <string name="settings_section_reading">Okuma</string>
+  <string name="learn_speed_title">Öğrenme hızı</string>
+  <string name="learn_gentle">Yavaş</string>
+  <string name="learn_gentle_hint">Yalnızca şarj olurken, daha az iş parçacığıyla okur. En az pil ve ısınma; yeni eklenenler şarjı bekler.</string>
+  <string name="learn_balanced">Dengeli</string>
+  <string name="learn_balanced_hint">Olağan yöntem. Şarjdayken tüm galeriniz okunur; pildeyken yalnızca yeni dosyalar ve hızlı bakış çalışır.</string>
+  <string name="learn_fast">Hızlı</string>
+  <string name="learn_fast_hint">Pildeyken de her şeyi okur ve yalnızca siz başka bir uygulama kullanırken bekler. Daha çabuk biter, daha fazla pil harcar ve daha çok ısınır.</string>
+  <string name="settings_section_kinds">Ne okunacak</string>
+  <string name="settings_recordings">Sesli notlar ve kayıtlar</string>
+  <string name="settings_recordings_hint">Arayabilmeniz için söylenenleri ve duyulanları okur.</string>
+  <string name="settings_deeper">Daha derin ses araması (yavaş): müzik ve diğer sesler</string>
+  <string name="settings_deeper_hint">Sesleri yalnızca sözcüklerle değil, nasıl duyulduklarına göre de bulur. Giriş seviyesi bir telefonda her bir dakikalık ses için yaklaşık 15 saniye okuma sürer.</string>
+  <string name="settings_section_addons">Eklentiler</string>
+  <string name="addons_intro">Aramayı iyileştiren isteğe bağlı ekstralar. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hiç internete bağlanmadığı için her biri önce İndirilenler klasörüne kopyalayacağınız bir dosyadır. Her şey bu telefonda kalır.</string>
+  <string name="addons_status_not_added">Eklenmedi</string>
+  <string name="addons_status_adding">Ekleniyor</string>
+  <string name="addons_status_added">Eklendi</string>
+  <string name="addons_status_soon">Yakında</string>
+  <string name="addons_size">Boyut: %1$s</string>
+  <string name="addons_add">Ekle</string>
+  <string name="addons_add_with_size">Ekle (%1$s)</string>
+  <string name="addons_remove">Kaldır, %1$s yer açar</string>
+  <string name="addons_on">Açık</string>
+  <string name="addons_off">Kapalı</string>
+  <string name="addons_adding_pct">Denetleniyor ve ekleniyor… %%%1$d</string>
+  <string name="addons_adding">Denetleniyor ve ekleniyor…</string>
+  <string name="addons_try_again">Tekrar dene</string>
+  <string name="addons_soon_hint">Henüz hazır değil. Hazır olduğunda burada görünecek.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> İndirilenler içinde %1$s dosyasını bulamadı. Dosyayı oraya kopyalayıp tekrar deneyin.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> İndirilenler klasörünü okumak için Tüm dosyalara erişim iznine ihtiyaç duyar. İzni açıp tekrar deneyin.</string>
+  <string name="addons_problem_bad">İndirilenler içindeki dosya bozuk veya yanlış dosya; bu yüzden <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kullanmadı. Tekrar kopyalayıp yeniden deneyin.</string>
+  <string name="addons_problem_unavailable">Bu eklenti bu sürümde henüz eklenemiyor.</string>
+  <string name="addons_add_title">%1$s ekle</string>
+  <string name="addons_add_install">Yükle</string>
+  <string name="addons_download_browser">Tarayıcıda indir</string>
+  <string name="addons_download_return_hint">Dosya İndirilenler klasörüne indikten sonra buraya dönüp Yükle\'ye dokunun.</string>
+  <string name="addons_no_browser">İndirme bağlantısını açacak tarayıcı uygulaması bulunamadı.</string>
+  <string name="addons_remove_title">%1$s kaldırılsın mı?</string>
+  <string name="addons_remove_body">Bu işlem %1$s yer açar ve eklentiyi kapatır. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> tarafından önceden öğrenilmiş sözcükler ve anlamlar, o dosyalar yeniden okunana kadar kalır. İstediğiniz zaman tekrar ekleyebilirsiniz.</string>
+  <string name="addons_remove_confirm">Kaldır</string>
+  <string name="settings_section_excluded">Atlanan klasörler</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bu klasörlerin içindeki hiçbir şeyi okumaz.</string>
+  <string name="settings_excluded_empty">Yok. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> görebildiği her klasörü okur.</string>
+  <string name="settings_excluded_remove">%1$s klasörünü atlamayı durdur</string>
+  <string name="settings_excluded_bad">Bu klasör buradan seçilemez. Telefonun ana depolama alanından bir klasör seçin.</string>
+  <string name="onb_scope_eyebrow">Sizin seçiminiz</string>
+  <string name="scope_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> neleri arasın?</string>
+  <string name="scope_intro">Bulunmasını istemediklerinizi kapatın. Bunların dosyaları aramadan hemen çıkarılır, tekrar açarsanız geri gelir.</string>
+  <string name="scope_counts_unknown"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dosyalarınızı görebildiğinde dosya sayıları burada görünür.</string>
+  <string name="scope_private">Gizli klasörler, .nomedia işaretli klasörler ve diğer uygulamaların özel klasörleri asla okunmaz.</string>
+  <string name="scope_added_title">Eklediğiniz klasörler</string>
+  <string name="scope_add">Klasör ekle</string>
+  <string name="scope_added_remove">%1$s aramasını durdur</string>
+  <string name="scope_exclude">Klasör hariç tut</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d dosya bu telefonun belleği için fazla büyüktü, bu yüzden atlandı. Diğer her şey aranabilir.</item>
+    <item quantity="other">%1$d dosya bu telefonun belleği için fazla büyüktü, bu yüzden atlandı. Diğer her şey aranabilir.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d dosya okunamadı (bozuk veya bu telefonun açamadığı bir biçim). Yine de adıyla bulabilirsiniz.</item>
+    <item quantity="other">%1$d dosya okunamadı (bozuk veya bu telefonun açamadığı bir biçim). Yine de adlarıyla bulabilirsiniz.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s dosya</item>
+    <item quantity="other">%1$s dosya</item>
+  </plurals>
+  <string name="scope_group_camera">Kamera</string>
+  <string name="scope_group_screenshots">Ekran görüntüleri</string>
+  <string name="scope_group_whatsapp_images">WhatsApp görselleri</string>
+  <string name="scope_group_whatsapp_video">WhatsApp videoları</string>
+  <string name="scope_group_whatsapp_documents">WhatsApp belgeleri</string>
+  <string name="scope_group_whatsapp_voice">WhatsApp sesli notları</string>
+  <string name="scope_group_whatsapp_status">WhatsApp Durumu</string>
+  <string name="scope_group_downloads">İndirilenler</string>
+  <string name="scope_group_documents">Belgeler</string>
+  <string name="scope_group_music">Müzik ve kayıtlar</string>
+  <string name="scope_group_other">Diğer klasörler</string>
+  <string name="settings_section_storage">Kullanılan depolama</string>
+  <string name="settings_storage_index">Arama dizini</string>
+  <string name="settings_storage_model">Yapay zekâ modeli</string>
+  <string name="settings_delete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bildiği her şeyi sil</string>
+  <string name="settings_delete_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uygulamasının dosyalarınızdan okuduklarını ve geçici dosyalarını siler. Kendi dosyalarınıza dokunulmaz.</string>
+  <string name="settings_delete_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bildiği her şey silinsin mi?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dosyalarınızın dizinini hemen siler: adlarını, belgelerinizdeki sözcükleri, fotoğraflarda ve ekran görüntülerinde okuduğu metinleri, videolardan ve sesli notlardan yazıya döktüğü konuşmaları ve yapay zekânın her dosya hakkında aldığını notları. Geçici dosyaları ve sorun raporları da silinir.\n\nKendi dosyalarınıza dokunulmaz. Atladığınız klasörler dahil ayarlarınız kalır.\n\n<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ardından okumayı durdurur. Siz Devam et\'e dokunana kadar arama boş kalır.</string>
+  <string name="settings_delete_done">%1$s silindi. Siz Devam et\'e dokunana kadar <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> duraklatıldı.</string>
+  <string name="settings_storage_model_hint">Anlamla arama için gereklidir.</string>
+  <string name="settings_storage_index_hint">Veritabanı ve günlüğü.</string>
+  <string name="settings_storage_estimate">Tüm dosyalar okunduğunda</string>
+  <string name="settings_storage_estimate_value">Yaklaşık %1$s</string>
+  <string name="settings_storage_memory">Arama sırasında bellek</string>
+  <string name="settings_storage_memory_hint">Yalnızca <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> açıkken tutulur. Tüm dosyalar okunduğunda yaklaşık %1$s.</string>
+  <string name="settings_storage_remove">Kaldır</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> asla mobil veri kullanmaz: internet erişimi yoktur.</string>
+  <string name="settings_delete_confirm">Sil</string>
+  <string name="settings_cancel">İptal</string>
+  <string name="settings_section_appearance">Görünüm</string>
+  <string name="settings_theme_system">Sistem</string>
+  <string name="settings_theme_light">Açık</string>
+  <string name="settings_theme_dark">Koyu</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> beklenmedik şekilde durdu. Düzeltmemize yardımcı olmak için rapor gönderilsin mi?</string>
+  <string name="report_card_body">Raporda dosya adları, aramalarınız veya dosyalarınızdaki metinler bulunmaz. Önce siz okursunuz ve kendi e-posta uygulamanızda Gönder\'e basana kadar hiçbir şey gönderilmez.</string>
+  <string name="report_send">Gönder</string>
+  <string name="report_not_now">Şimdi değil</string>
+  <string name="report_view">Raporu görüntüle</string>
+  <string name="report_close">Kapat</string>
+  <string name="report_send_email">E-posta ile gönder</string>
+  <string name="report_send_whatsapp">WhatsApp ile gönder</string>
+  <string name="report_send_whatsapp_file">Tam raporu WhatsApp\'ta gönder</string>
+  <string name="report_no_email">Bu telefonda e-posta uygulaması bulunamadı. Okumak için Raporu görüntüle\'yi kullanın veya bir e-posta uygulaması yükleyin.</string>
+  <string name="report_no_whatsapp">WhatsApp açılamadı.</string>
+  <string name="report_building">Rapor hazırlanıyor…</string>
+  <string name="report_dialog_title">Sorun raporu</string>
+  <string name="report_dialog_hint">Gönderilecek her şey bundan ibarettir. Dosyalarınız, klasörleriniz ve aramalarınız içinde yoktur.</string>
+  <string name="settings_section_report">Sorun bildir</string>
+  <string name="settings_report_hint">Gönderilmeye hazır bir raporla e-posta uygulamanızı açar. Telefon ve <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sürümünü ve <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uygulamasının gördüğü hataları içerir; dosya adları, aramalar veya dosyalarınızdaki metinler yer almaz. Önce siz okursunuz ve orada Gönder\'e basana kadar hiçbir şey gönderilmez.</string>
+  <string name="settings_report_note">Ne yanlış gitti? (isteğe bağlı)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bu telefonda en fazla 10 rapor tutar, yaklaşık 100 KB. “<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bildiği her şeyi sil” bunları kaldırır.</string>
+  <string name="settings_section_about">Hakkında</string>
+  <string name="settings_about_version">Sürüm %1$s</string>
+  <string name="settings_about_model">Arama, tamamen bu telefonda çalışan Google EmbeddingGemma 2 (Apache 2.0) ile çalışır.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> internet iznine sahip değildir. Dosyalarınız ve onlardan öğrendikleri telefondan asla çıkmaz.</string>
+  <string name="settings_about_maker">Crane AI Labs tarafından yapıldı.</string>
+  <string name="settings_check_updates">Güncellemeleri denetle</string>
+  <string name="settings_check_updates_hint">İndirme sayfasını tarayıcınızda açar.</string>
+  <string name="settings_licences">Lisanslar ve katkılar</string>
+  <string name="licences_title">Lisanslar ve katkılar</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aşağıdaki çalışmalar üzerine kuruludur. Bu bildirimler lisanslar gereği zorunludur ve aynı zamanda teşekkür etme şeklimizdir.</string>
+  <string name="licences_section_required">Bildirimler</string>
+  <string name="licences_section_components"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> içindeki diğer her şey</string>
+  <string name="licences_section_texts">Tam lisans metinleri</string>
+  <string name="licences_show">Tam metni göster</string>
+  <string name="licences_hide">Tam metni gizle</string>
+  <string name="settings_close">Kapat</string>
+  <string name="section_apps">Uygulamalar</string>
+  <string name="app_badge_label">Uygulama</string>
+  <string name="app_open_failed">%1$s açılamadı.</string>
+  <string name="bg_title">Bu telefon uygulamaları duraklatıyor</string>
+  <string name="bg_body">Bu telefon dahil bazı telefonlar ekran kapalıyken uygulamaları duraklatır; bu yüzden <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> açıkken öğrenir. Büyük bir galeriyi öğrenmek için gece şarjda Şimdi öğrenmeye devam et\'i kullanın.</string>
+  <string name="bg_open">Telefon ayarlarını aç</string>
+  <string name="bg_settings_section">Bu telefonda</string>
+  <string name="bg_settings_hint">Bu telefon dahil bazı telefonlar ekran kapalıyken uygulamaları duraklatır; bu yüzden <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> açıkken öğrenir. Büyük bir galeri için şarjda Şimdi öğrenmeye devam et\'i kullanın. Aşağıdaki telefon ayarı yalnızca yeniden başlatmadan sonra uygulamanın tekrar başlamasını sağlar.</string>
+  <string name="bgs_title">Samsung bu uygulamayı gece durdurabilir</string>
+  <string name="bgs_body">Samsung telefonlar gece uygulamaları uyku moduna alabilir veya kapatabilir; bu da <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uygulamasının dosyalarınızı öğrenmesini durdurur. Pil bölümünde <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> için Kısıtlanmamış seçeneğini seçin.</string>
+  <string name="bgs_open">Pil ayarlarını aç</string>
+  <string name="bgx_title">Kullanmadığınızda da <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> okumaya devam etsin</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dosyalarınızı arka planda okur ve başka bir uygulama kullandığınızda durur. Bu ayar yalnızca Android\'in onu uyku moduna almasını engeller.</string>
+  <string name="bgx_allow">Arka planda okumaya izin ver</string>
+  <string name="bgx_not_now">Şimdi değil</string>
+  <string name="bgx_granted">İzin verildi. Android uygulamayı uyku moduna almayacak.</string>
+  <string name="bgx_denied">İzin verilmedi. Bunu daha sonra Ayarlar\'dan değiştirebilirsiniz.</string>
+  <string name="bgx_page_hint">Açılan sayfada “Kısıtlanmamış” (bazı telefonlarda “Optimize edilmemiş”) seçeneğini seçip geri dönün.</string>
+  <string name="bento_offline_badge">ÇEVRİMDIŞI</string>
+  <string name="bento_filter_by_kind">TÜRE GÖRE FİLTRELE</string>
+  <string name="bento_files_offline">%1$s DOSYA ÇEVRİMDIŞI</string>
+  <string name="bento_total_files_compact">%1$s dosya</string>
+  <string name="bento_open_filters">Filtreleri ve sıralamayı aç</string>
+  <string name="bento_close_filters">Filtreleri kapat</string>
+  <string name="bento_expand_search">Arama çubuğunu genişlet</string>
+  <string name="bento_search_placeholder_pill">Ara</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Arama çubuğu küçültüldü, %1$s, %2$s. Genişletmek için dokunun.</string>
+  <string name="bento_more_sorts">Diğer sıralama düzenleri</string>
+  <string name="bento_sheet_dismiss_desc">Filtre sayfasını kapat</string>
+  <string name="topics_title">Konular</string>
+  <string name="topics_subtitle">Klasörleriniz genelinde otomatik koleksiyonlar — hiçbir dosya taşınmaz</string>
+  <string name="topics_header_summary">%1$s konu · %2$s dosya</string>
+  <string name="topics_card_meta">%1$s dosya · %2$s klasör</string>
+  <string name="topics_loading">Dosyalarınızda konular bulunuyor…</string>
+  <string name="topics_refresh">Konuları yenile</string>
+  <string name="topics_empty_title">Henüz konu yok</string>
+  <string name="topics_empty_body">Kitaplığınız dosyaları okumayı tamamladıkça ilgili belgeler ve fotoğraflar burada otomatik olarak görünür.</string>
+  <string name="clean_retry">Tekrar dene</string>
+  <string name="organize_title">Düzenle</string>
+  <string name="organize_subtitle">Hiçbir şeyi taşımadan önce akıllı klasörleri önizleyin</string>
+  <string name="organize_storage_label">Depolama</string>
+  <string name="organize_strategy_smart">Akıllı klasörler</string>
+  <string name="organize_strategy_type">Dosya türüne göre</string>
+  <string name="organize_strategy_date">Tarihe göre</string>
+  <string name="organize_access_needed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dosyaları klasörlere düzgünce taşıyabilsin diye tüm dosyalara erişim izni verin.</string>
+  <string name="organize_allow_access">Erişime izin ver</string>
+  <string name="organize_scanning">Klasör önerileri hazırlanıyor…</string>
+  <string name="organize_no_folders">Henüz düzenlenmeye hazır klasör yok.</string>
+  <string name="organize_nothing_to_move">Bu klasör zaten düzenli görünüyor.</string>
+  <string name="organize_plan_summary">%1$s dosya, %2$s klasöre</string>
+  <string name="organize_badge_existing">Mevcut klasör</string>
+  <string name="organize_badge_new">Yeni klasör</string>
+  <string name="organize_folder_count">%1$s dosya</string>
+  <string name="organize_apply_cta">%1$s dosyayı düzenle</string>
+  <string name="organize_applying">Düzenleniyor…</string>
+  <string name="organize_undo">Geri al</string>
+  <string name="organize_applied_summary">%1$s dosya düzenlendi.</string>
+  <string name="organize_undone_summary">%1$s dosya eski yerine geri alındı.</string>
+  <string name="datamap_title">Veri Haritanız</string>
+  <string name="datamap_counts">%1$s dosya · %2$s takımyıldız</string>
+  <string name="datamap_controls_hint">Döndürmek için sürükleyin · Yakınlaştırmak için sıkıştırın · Bir yıldıza dokunun</string>
+  <string name="datamap_reset_view">Görünümü sıfırla</string>
+  <string name="datamap_close">Veri haritasını kapat</string>
+  <string name="datamap_loading">Kitaplığınız haritalanıyor…</string>
+  <string name="datamap_empty_title">Gökyüzünüz hâlâ sakin</string>
+  <string name="datamap_empty_body">Daha fazla dosya okunduğunda kitaplık takımyıldızlarınız burada belirecek.</string>
+  <string name="datamap_open_file">Aç</string>
+  <string name="datamap_all_stars">Tümü</string>
+  <string name="datamap_zoom_in">Yakınlaştır</string>
+  <string name="datamap_zoom_out">Uzaklaştır</string>
+  <string name="bento_tools_heading">KOLEKSİYONLAR VE DÜZEN</string>
+  <string name="top_clean_action">Temizle</string>
+  <string name="clean_hub_title">Temizle</string>
+  <string name="clean_hub_tab_clean">Temizle</string>
+  <string name="clean_hub_tab_organize">Düzenle</string>
+  <string name="clean_hub_refresh">Tekrar tara</string>
+  <string name="clean_scanning">Açılabilecek alan taranıyor…</string>
+  <string name="clean_hero_reclaim_title">%1$s kadar yer açın</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s fazladan kopya ve eski ekran görüntüsü incelemeye hazır</string>
+  <string name="clean_hero_large_only_title">Büyük dosyalarda %1$s</string>
+  <string name="clean_hero_large_only_subtitle">Yinelenen dosya karmaşası yok — yer gerekiyorsa %1$s büyük dosyayı inceleyin</string>
+  <string name="clean_hero_tidy_title">Depolamanız düzenli görünüyor</string>
+  <string name="clean_hero_tidy_subtitle">Yinelenen kopya, seri çekim kalabalığı veya eski ekran görüntüsü bulunmadı.</string>
+  <string name="clean_hero_cta_duplicates">Yinelemeleri incele</string>
+  <string name="clean_hero_cta_similar">Benzer fotoğrafları incele</string>
+  <string name="clean_hero_cta_screenshots">Eski ekran görüntülerini incele</string>
+  <string name="clean_hero_cta_large">Büyük dosyaları incele</string>
+  <string name="clean_hero_cta_organize">Klasörleri düzenle</string>
+  <string name="clean_bucket_exact_title">Birebir kopyalar</string>
+  <string name="clean_bucket_exact_sub">Fazladan yer kaplayan aynı kopyalar</string>
+  <string name="clean_bucket_similar_title">Benzer fotoğraflar</string>
+  <string name="clean_bucket_similar_sub">Seri çekimler ve neredeyse aynı fotoğraflar</string>
+  <string name="clean_bucket_similar_go_note">Görsel fotoğraf eşleştirme tam sürümde bulunur</string>
+  <string name="clean_bucket_large_title">Büyük dosyalar</string>
+  <string name="clean_bucket_large_sub">25 MB veya daha büyük dosyalar</string>
+  <string name="clean_bucket_screenshots_title">Eski ekran görüntüleri</string>
+  <string name="clean_bucket_screenshots_sub">30 günden eski ekran görüntüleri</string>
+  <string name="clean_bucket_groups_meta">%1$s grup · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s dosya · %2$s</string>
+  <string name="clean_bucket_empty">Bulunamadı</string>
+  <string name="clean_bucket_detail_empty">Burada temizlenecek bir şey kalmadı.</string>
+  <string name="clean_match_exact">Tam eşleşme</string>
+  <string name="clean_match_similar">%%%1$s benzer</string>
+  <string name="clean_reclaim_amount">%1$s aç</string>
+  <string name="clean_keep_project">TUT · Proje dosyası</string>
+  <string name="clean_keep_quality">TUT · En iyi kalite</string>
+  <string name="clean_keep_original">TUT · Orijinal</string>
+  <string name="clean_keep_folder">TUT · Düzenli klasör</string>
+  <string name="clean_keep_name">TUT · Orijinal ad</string>
+  <string name="clean_keep_larger">TUT · Daha büyük dosya</string>
+  <string name="clean_select_extras">Fazlalıkları seç</string>
+  <string name="clean_clear_selection">Temizle</string>
+  <string name="clean_trash_cta">%1$s öğeyi Çöp Kutusuna taşı (%2$s)</string>
+  <string name="clean_trashing">Çöp Kutusuna taşınıyor…</string>
+  <string name="clean_trash_confirm_title">%1$s dosya Çöp Kutusuna taşınsın mı?</string>
+  <string name="clean_trash_confirm_body">Bu işlem %1$s yer açar. Çöp Kutusuna taşınan dosyalar 30 gün boyunca telefonunuzun Çöp Kutusundan geri yüklenebilir.</string>
+  <string name="clean_trash_confirm_direct_body">Bu işlem, sistem Çöp Kutusunu kullanamayan %1$s boyutundaki dosyaları kalıcı olarak siler. Devam etmeden önce seçiminizi kontrol edin.</string>
+  <string name="clean_trash_confirm_action">Çöp Kutusuna taşı</string>
+  <string name="clean_trash_cancel">İptal</string>
+  <string name="clean_trash_done">%1$s dosya Çöp Kutusuna taşındı (%2$s yer açıldı).</string>
+  <string name="clean_trash_partial_error">%1$s dosya taşınamadı. Depolama erişimini kontrol edip tekrar deneyin.</string>
+  <string name="organize_folder_label">Klasör</string>
+  <string name="organize_choose_folder">Klasör seç</string>
+  <string name="organize_strategy_short_smart">Akıllı</string>
+  <string name="organize_strategy_short_type">Tür</string>
+  <string name="organize_strategy_short_date">Tarih</string>
+  <string name="clean_preview_action">Dosyayı önizle</string>
+  <string name="clean_preview_open_external">Uygulamada aç</string>
+  <string name="clean_preview_share">Paylaş</string>
+  <string name="clean_preview_close">Kapat</string>
+  <string name="clean_preview_private_title">Özel fotoğraf gizlendi</string>
+  <string name="clean_preview_private_reveal">Göstermek için dokunun</string>
+  <string name="clean_preview_unavailable">Bu dosya türü için görsel önizleme yok.</string>
+  <string name="clean_bucket_one_group">1 grup · %1$s</string>
+  <string name="clean_bucket_one_file">1 dosya · %1$s</string>
+  <string name="clean_badge_keep_short">TUT</string>
+  <string name="clean_reason_project_short">Proje dosyası</string>
+  <string name="clean_reason_quality_short">En iyi kalite</string>
+  <string name="clean_reason_original_short">Orijinal</string>
+  <string name="clean_reason_folder_short">Düzenli klasör</string>
+  <string name="clean_reason_name_short">Orijinal ad</string>
+  <string name="clean_reason_larger_short">Daha büyük dosya</string>
+  <string name="clean_compare_action">Karşılaştır</string>
+  <string name="clean_compare_title">Fotoğrafları karşılaştır</string>
+  <string name="clean_compare_top_label">ÜST</string>
+  <string name="clean_compare_bottom_label">ALT</string>
+  <string name="clean_compare_copy_of">Kopya %1$s / %2$s</string>
+  <string name="clean_compare_pinch_hint">Eşzamanlı yakınlaştırmak için sıkıştırın</string>
+  <string name="clean_compare_keep_top">Üsttekini tut</string>
+  <string name="clean_compare_keep_bottom">Alttakini tut</string>
+  <string name="clean_compare_keep_both">İkisini de tut</string>
+  <string name="clean_compare_zoom_reset">Yakınlaştırmayı sıfırla</string>
+  <string name="clean_tile_select_trash">Çöp Kutusu için seç</string>
+  <string name="clean_tile_selected_trash">Çöp Kutusu için seçildi</string>
+  <string name="clean_section_visual_media">Fotoğraflar ve videolar</string>
+  <string name="clean_section_other_files">Belgeler ve diğer dosyalar</string>
+  <string name="clean_deselect_all">Seçimi kaldır</string>
+  <string name="clean_select_duplicates">Yinelemeleri seç</string>
+  <string name="clean_select_all">Tümünü seç</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> özel olabilecek önizlemeleri bulanıklaştırır. Göstermek için dokunun. Bunu Ayarlar\'dan kapatabilirsiniz.</string>
+  <string name="models_eyebrow">Tek indirme</string>
+  <string name="models_title">Arama modellerini alın</string>
+  <string name="models_body">Mümkünse Wi-Fi kullanın: bir kez indirilen %1$d MB boyutunda tek bir dosya. Adlar ve sözcükler hemen çalışır. Anlam araması <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> öğrendikçe iyileşir, en iyi bir gece şarjda kalınca olur.</string>
+  <string name="models_get">Modelleri al (%1$d MB)</string>
+  <string name="models_search_installed">Arama modeli yüklendi.</string>
+  <string name="models_missing_packs">Arama modeli yüklü. Eksik paketler: %1$s.</string>
+  <string name="models_missing_full_bundle">Bu paketler için ayrı indirme burada yok. Eklemek için tam paketi alın.</string>
+  <string name="models_get_full_bundle">Tam paketi al (%1$d MB)</string>
+  <string name="models_refused_installed_safe">İndirilen dosya kullanılamadı. Yüklü arama modeliniz olduğu gibi duruyor.</string>
+  <string name="models_choose">Dosyayı seç</string>
+  <string name="models_hint_choose">Dosya zaten sizde mi? Telefonunuzdan seçin.</string>
+  <string name="models_hint_access">Dosyalarınıza erişime izin verdiğinizde <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> indirme bitince dosyayı kendiliğinden ekler. Ya da Dosyayı seç\'i kullanın.</string>
+  <string name="models_hint_wait">İndirme bittiğinde <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dosyayı kendiliğinden ekler. Şimdi başlayabilirsiniz.</string>
+  <string name="models_no_browser">Bu telefonda tarayıcı bulunamadı. Dosyayı başka bir yolla telefona kopyalayın, sonra buradan seçin.</string>
+  <string name="models_downloading">İndiriliyor… şimdiye kadar %1$s</string>
+  <string name="models_installing_pct">Modeller denetleniyor ve ekleniyor… %%%1$d</string>
+  <string name="models_installing">Modeller denetleniyor ve ekleniyor…</string>
+  <string name="models_cancel">İptal</string>
+  <string name="models_done">Modeller yüklendi. Arama hazır.</string>
+  <string name="models_done_already">Modeller zaten yüklü.</string>
+  <string name="models_ok">Tamam</string>
+  <string name="models_free_question">%1$s yer açmak için indirilen dosya kaldırılsın mı?</string>
+  <string name="models_free_yes">Evet, kaldır</string>
+  <string name="models_free_no">Hayır, kalsın</string>
+  <string name="models_try_again">Tekrar dene</string>
+  <string name="models_refused_wrong_class">Bu dosya farklı türde bir telefon içindir. Bu telefon için olanı indirmek üzere Modelleri al\'ı kullanın.</string>
+  <string name="models_refused_damaged">İndirilen dosya bozuk olduğu için <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> onu kullanmadı. Tekrar indirip yeniden deneyin.</string>
+  <string name="models_refused_incomplete">İndirme tamamlanmadı. Tarayıcınızın devam etmesi için indirme düğmesine tekrar dokunun.</string>
+  <string name="models_refused_incomplete_progress">%2$d MB\'den %1$d MB indi.</string>
+  <string name="models_refused_unreadable">Dosya açılamadı. Hâlâ telefonunuzda olup olmadığını kontrol edip tekrar deneyin.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bu dosyanın özgün olduğunu doğrulayamadığı için kullanmadı. Tekrar indirmek için Modelleri al\'ı kullanın.</string>
+  <string name="models_refused_older">Bu dosya telefondaki modellerden daha eski, bu yüzden <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> daha yenilerini korudu.</string>
+  <string name="models_refused_no_space">Bu telefonda yeterli boş alan yok. Yaklaşık %1$d MB yer açıp tekrar deneyin.</string>
+  <string name="models_refused_cancelled">Durduruldu. Hiçbir şey değiştirilmedi.</string>
+  <string name="models_choice_title">Ne kadar indirileceğini seçin</string>
+  <string name="models_choice_standard">Standart: %1$d MB (önerilen)</string>
+  <string name="models_choice_standard_hint">Her dilde en iyi arama, videolarda ve sesli notlarda konuşma araması.</string>
+  <string name="models_choice_save">Veri tasarrufu: %1$d MB</string>
+  <string name="models_choice_save_hint">İngilizce arama aynı derecede iyi; Luganda ve Svahili fotoğraf araması daha zayıf; video ve sesli notlarda konuşma yok. Kalanını sonra ekleyebilirsiniz.</string>
+  <string name="models_choice_switch_standard">Standart kullan (%1$d MB)</string>
+  <string name="models_choice_switch_save">Veri tasarrufu kullan (%1$d MB)</string>
+  <string name="models_pack_title">Model paketiniz</string>
+  <string name="models_pack_save_body">Veri tasarrufu paketine sahipsiniz. İngilizce arama aynı derecede iyi; Luganda ve Svahili fotoğraf araması daha zayıf ve videolar ile sesli notlar konuşma için okunmaz.</string>
+  <string name="models_pack_standard_body">Standart pakete sahipsiniz: her dilde en iyi arama ve videolarda ile sesli notlarda konuşma araması.</string>
+  <string name="models_pack_upgrade_note">Standart paketi eklemek, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uygulamasının dosyalarınızı daha iyi modelle yeniden okumasını sağlar. Dosya listeniz kalır: dosya adıyla arama ve hızlı bakışla fotoğraf bulma bu sırada çalışmaya devam eder. Belgelerdeki ve ekran görüntülerindeki sözcükler ile anlamla arama her dosya yeniden okundukça geri gelir; en iyisi telefon şarj olurken yapılmasıdır.</string>
+  <string name="models_pack_get_standard">Standart paketi al (%1$d MB)</string>
+  <string name="models_pack_upgraded">Standart paket yüklendi. Kullanmaya başlamak için <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uygulamasını kapatıp yeniden açın. Ardından dosyalarınızı daha iyi modelle tekrar okur. Dosya adları ve hızlı fotoğraf araması bu sırada çalışmaya devam eder; belgelerdeki ve ekran görüntülerindeki sözcükler dosyalar okundukça geri gelir.</string>
+  <string name="models_update_title">Daha iyi bir model var</string>
+  <string name="models_update_body_reread">Eklemek, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uygulamasının dosyalarınızı yeniden okumasını sağlar. Bu işlem telefon şarj olurken yapılır ve arama çalışmaya devam eder.</string>
+  <string name="models_update_body_light">Eklemek, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uygulamasının dosyalarınızı yeniden okumasını gerektirmez.</string>
+  <string name="models_update_get">Güncellemeyi al (%1$d MB)</string>
+  <string name="models_update_not_now">Şimdi değil</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bu işlem için yeterli bellek bulamadı. Daha küçük bir klasör deneyin veya diğer uygulamaları kapatıp tekrar deneyin.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bu dosya veya klasörlerden birine erişim iznine sahip değil.</string>
+  <string name="err_file_missing"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bitiremeden bu dosyalardan biri taşındı veya silindi.</string>
+  <string name="err_disk_full">Bu depolama alanı dolu. Biraz yer açıp tekrar deneyin.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kitaplığınızı güncellemekle meşgul. Biraz bekleyip tekrar deneyin.</string>
+  <string name="err_generic_action_failed">Bir sorun oluştu. Biraz bekleyip tekrar deneyin.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Konuşma araması</string>
+  <string name="pack_speech_benefit">Videolarda ve sesli notlarda söylenenleri bulur: doğru dosya %%%2$d yerine %%%1$d oranında ilk sırada gelir.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Okuma sırasında her bir dakikalık video için yaklaşık %1$d saniye ekler. Şimdilik yalnızca İngilizce konuşma.</item>
+    <item quantity="other">Okuma sırasında her bir dakikalık video için yaklaşık %1$d saniye ekler. Şimdilik yalnızca İngilizce konuşma.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Fotoğraflar için hızlı bakış</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Tüm galerinizin saatler yerine dakikalar içinde anlamla aranabilmesini sağlar: giriş seviyesi bir telefonda saatte %2$d yerine yaklaşık %1$s fotoğraf (İngilizce aramalar). Tam ayrıntı yine arkadan tamamlanır.</item>
+    <item quantity="other">Tüm galerinizin saatler yerine dakikalar içinde anlamla aranabilmesini sağlar: giriş seviyesi bir telefonda saatte %2$d yerine yaklaşık %1$s fotoğraf (İngilizce aramalar). Tam ayrıntı yine arkadan tamamlanır.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Yalnızca İngilizce aramalar: diğer dillerdeki aramalar tam okumayı bekler. Çalışırken tam okumayı yaklaşık %%%1$d yavaşlatır ve okuma sırasında biraz fazladan bellek kullanır.</string>
+  <string name="pack_privacy_name">Özel görünen önizlemeleri bulanıklaştır</string>
+  <string name="pack_privacy_benefit">Özel görünen fotoğrafların (çıplaklık, iç çamaşırı) küçük önizlemesini bulanıklaştırır; böylece omzunuzun üstünden ekrana bakan biri daha az şey görür. Görmek için önizlemeye dokunun. Yalnızca bulanıklaştırır: sonuçlarda hiçbir şey gizlenmez veya taşınmaz.</string>
+  <string name="pack_privacy_cost">İki yönde de yanılabilir ve sağlık fotoğrafları (döküntü, emziren anne) bulanıklaştırılabilir. Fotoğrafları şarj olurken arka planda okur ve çalışırken tam okumayı yaklaşık %%%1$d yavaşlatır.</string>
+  <string name="pack_privacy_recommended">Hızlı arama panelini kullanıyorsanız önerilir</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> hiç internete bağlanmadığı için bunu kendisi indiremez. %1$s (%2$s) dosyasını Crane AI Labs\'tan alıp bu telefonun İndirilenler klasörüne kopyalayın. Sonra Yükle\'ye dokunun: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> dosyayı denetleyip ekler. Ardından .zip dosyasını silebilirsiniz.</string>
+  <string name="pack_how_to_add_play">Yükle\'ye dokunduğunuzda Play, %1$s (%2$s) dosyasını teslim eder. Başka bir şey yapmanız gerekmez.</string>
+  <string name="notif_channel_name">Telefonunuz öğreniliyor</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> telefonunuzu öğreniyor</string>
+  <string name="notif_getting_ready">Hazırlanıyor…</string>
+  <string name="notif_reading_photo">Fotoğraf okunuyor</string>
+  <string name="notif_reading_screenshot">Ekran görüntüsü okunuyor</string>
+  <string name="notif_reading_video">Video okunuyor</string>
+  <string name="notif_reading_document">Belge okunuyor</string>
+  <string name="notif_reading_recording">Kayıt okunuyor</string>
+  <string name="notif_reading_file">Dosya okunuyor</string>
+  <string name="notif_waiting_polite">Telefonunuzu kullanırken bekliyor</string>
+  <string name="notif_waiting_other_app">Başka bir uygulama kullanırken bekliyor</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Dizininiz açılıyor</string>
+  <string name="index_opening_detail">Dizin hazır olduğunda sonuçlar görünecek.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dizinini açamadı; yeniden deneniyor</string>
+  <string name="open_problem_busy">Başka bir görev kullanıyor. Birazdan tekrar denenecek.</string>
+  <string name="open_problem_storage_full">Telefonun depolama alanı dolu. Birazdan tekrar denenecek.</string>
+  <string name="open_problem_io">Telefon okuyamadı. Birazdan tekrar denenecek.</string>
+  <string name="open_problem_memory">Telefonun belleği yetersiz. Birazdan tekrar denenecek.</string>
+  <string name="open_problem_other">Birazdan tekrar denenecek.</string>
+  <string name="open_problem_detail">Önceki sonuçlarınız güvende ve hiçbir şey silinmedi. Kendiliğinden tekrar dener veya Tekrar dene\'ye dokunabilirsiniz.</string>
+  <string name="keep_action">Şimdi öğrenmeye devam et</string>
+  <string name="keep_action_hint">Siz telefonu kullanmazken <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> öğrenebilsin diye ekranı kısık biçimde açık tutar. En iyisi şarjda kullanmaktır. Çalışırken telefonun kilidi açık kalır, bu yüzden yalnızca güvendiğiniz bir yerde kullanın.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dosyalarınızı öğreniyor</string>
+  <string name="keep_counts">%2$s dosyadan %1$s kadarı anlaşıldı</string>
+  <string name="keep_time_left">Kalan süre: %1$s</string>
+  <string name="keep_time_unknown">Ne kadar süreceği hesaplanıyor</string>
+  <string name="keep_charging">Şarj oluyor</string>
+  <string name="keep_on_battery">Şarj olmuyor. Şarjda daha hızlı gider.</string>
+  <string name="keep_unlocked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> öğrenirken ekran açık ve telefon kilitsiz kalır. Yalnızca güvendiğiniz bir yerde bırakın.</string>
+  <string name="keep_tap_to_stop">Durdurmak için herhangi bir yere dokunun</string>
+  <string name="keep_stop_done_title">Hepsi tamam</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tüm dosyalarınızı öğrendi. Artık arama hepsini biliyor.</string>
+  <string name="keep_stop_battery_title">Durdu: pil düşük</string>
+  <string name="keep_stop_battery">Pil yüzde 20\'nin altında. Şarj cihazını takın, sonra ilerleme ekranından yeniden başlatın.</string>
+  <string name="keep_stop_hot_title">Durdu: telefon ısındı</string>
+  <string name="keep_stop_hot">Telefon fazla ısındı; bu yüzden <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> soğuması için durdu. Daha sonra yeniden başlatabilirsiniz.</string>
+  <string name="keep_stop_unplugged_title">Durdu: şarj cihazı çıkarıldı</string>
+  <string name="keep_stop_unplugged">Şarj cihazını geri takın, sonra ilerleme ekranından yeniden başlatın.</string>
+  <string name="keep_stop_charger_title">Şarj cihazı bekleniyor</string>
+  <string name="keep_stop_charger">Pildeyken <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yalnızca hafif işleri yapar ve onlar bitti. Şarj cihazını takıp yeniden başlatın.</string>
+  <string name="keep_stop_paused_title">Durdu: öğrenme duraklatıldı</string>
+  <string name="keep_stop_paused">Nedenini görmek ve devam etmek için <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> içindeki ilerleme ekranını açın.</string>
+  <string name="keep_screen_will_sleep">Ekran artık her zamanki gibi kendiliğinden kapanacak.</string>
+  <string name="keep_close">Kapat</string>
+  <string name="section_photos_videos_count">Fotoğraflar ve videolar (%1$d)</string>
+  <string name="scope_add_files">Dosya ekle</string>
+  <string name="scope_added_files_one">Seçilen dosyalardan 1 klasör eklendi</string>
+  <string name="scope_added_files_many">Seçilen dosyalardan %1$d klasör eklendi</string>
+  <string name="scope_added_files_partial">%1$d klasör eklendi; %2$d desteklenmeyen veya bulut dosyası atlandı.</string>
+  <string name="scope_add_files_bad">Bu dosyaların klasörü okunamadı. Yalnızca bulutta olanları değil, bu cihazda saklanan dosyaları seçin.</string>
+  <string name="action_more_for_file">%1$s için diğer işlemler</string>
+  <string name="action_open_containing_folder">Bulunduğu klasörü aç</string>
+  <string name="action_copy_file_path">Dosya yolunu kopyala</string>
+  <string name="action_open_with">Birlikte aç…</string>
+  <string name="snack_path_copied">Dosya yolu kopyalandı</string>
+  <string name="snack_no_folder_app">Bu klasörü açacak dosya yöneticisi uygulaması bulunamadı.</string>
+  <string name="report_copy">Raporu kopyala</string>
+  <string name="report_copied">Rapor kopyalandı</string>
+  <string name="player_play">Oynat</string>
+  <string name="player_pause">Duraklat</string>
+  <string name="player_rewind_10">10 saniye geri</string>
+  <string name="player_forward_10">10 saniye ileri</string>
+  <string name="player_jump_match">%1$s anına atla</string>
+  <string name="player_open_external">Uygulamada aç</string>
+  <string name="player_error">Bu dosya burada oynatılamadı.</string>
+  <string name="player_loading">Oynatma yükleniyor…</string>
+  <string name="player_seek_position">Oynatma konumu</string>
+  <string name="action_preview">Önizle</string>
+  <string name="action_show_preview">Önizlemeyi göster</string>
+  <string name="preview_loading">Önizleme yükleniyor…</string>
+  <string name="preview_unavailable">Bu dosya için önizleme yok.</string>
+  <string name="preview_empty">Bu dosya boş.</string>
+  <string name="preview_truncated">İlk %1$d satır gösteriliyor</string>
+  <string name="preview_bytes_truncated">Bu dosyanın ilk bölümü gösteriliyor</string>
+  <string name="preview_rows_cols">%1$d satır · %2$d sütun</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kilitli</string>
+  <string name="lock_body">Telefonunuzun parmak izi, yüz, PIN veya deseniyle kilidi açın.</string>
+  <string name="lock_button">Kilidi aç</string>
+  <string name="quick_device_locked">Aramak için telefonunuzun kilidini açın.</string>
+  <string name="lock_prompt_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kilidini aç</string>
+  <string name="lock_prompt_subtitle">Telefonunuzun ekran kilidini kullanın</string>
+  <string name="settings_section_privacy">Gizlilik</string>
+  <string name="privacy_lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kilitle</string>
+  <string name="privacy_lock_hint">Herhangi bir şey göstermeden önce parmak izi, yüz, PIN veya desen sorar.</string>
+  <string name="privacy_lock_needs_screen_lock">Önce telefonunuzda bir ekran kilidi ayarlayın (Ayarlar, Güvenlik). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aynı kilidi kullanır.</string>
+  <string name="privacy_lock_on_prompt"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kilidini aç</string>
+  <string name="privacy_lock_off_prompt"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kilidini kapat</string>
+  <string name="privacy_lock_after_title">Şu süreden sonra tekrar kilitle</string>
+  <string name="privacy_lock_after_now">Her seferinde</string>
+  <string name="privacy_lock_after_minutes">%1$d dk</string>
+  <string name="privacy_lock_after_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tekrar sormadan önce arka planda ne kadar kalabilir. Ekran kapandığında da kilitlenir.</string>
+  <string name="privacy_recents_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uygulamasını son uygulamalarda gizle</string>
+  <string name="privacy_recents_hint">Son uygulamalar listesinde <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kartı boş görünür. Ödün: <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ekran görüntüleri de engellenir.</string>
+  <string name="privacy_show_title">Hassas sonuçları göster</string>
+  <string name="privacy_show_hint">Kapalı: hassas işaretlediğiniz dosyalar ve özel klasörlerdeki dosyalar siz kilidi açana kadar sonuçlardan ve hızlı panelden gizlenir.</string>
+  <string name="privacy_show_prompt">Hassas sonuçları göster</string>
+  <string name="privacy_pin_note">Telefonunuzun PIN\'ini bilen herkes hassas sonuçları gösterebilir. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uygulamasının ayrı bir PIN\'i yoktur.</string>
+  <string name="privacy_no_screen_lock_note">Telefonunuzda ekran kilidi yok; bu yüzden telefonu eline alan herkes <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uygulamasını açıp her şeyi görebilir. Korumak için bir ekran kilidi ayarlayın.</string>
+  <string name="privacy_folders_title">Özel klasörler</string>
+  <string name="privacy_folders_hint">Özel bir klasördeki her şey hassas sayılır. Hariç tutulan klasörlerin aksine yine de okunur, böylece kilidi açtıktan sonra arayabilirsiniz.</string>
+  <string name="privacy_folders_empty">Özel klasör yok.</string>
+  <string name="privacy_folders_add">Özel klasör ekle</string>
+  <string name="privacy_folders_bad">Bu klasör özel olarak işaretlenemez. Telefonun ana depolama alanından bir klasör seçin.</string>
+  <string name="privacy_folders_remove">%1$s klasörünü özel saymayı bırak</string>
+  <string name="privacy_folders_remove_prompt">Klasörü özel olmaktan çıkar</string>
+  <string name="onb_lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kilitle (isteğe bağlı)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> herhangi bir şey göstermeden önce telefonunuzun parmak izi, yüz, PIN veya desenini isteyebilir; böylece telefonunuzu eline alan biri arama yapamaz. Bunu Ayarlar\'dan değiştirebilirsiniz.</string>
+  <string name="onb_lock_action">Kilidi aç</string>
+  <string name="onb_lock_on">Kilit açık</string>
+  <string name="onb_lock_no_screen_lock">Telefonunuzda henüz ekran kilidi yok. Bunu kullanmak için telefonun Ayarlar\'ından bir kilit ayarlayın.</string>
+  <string name="privacy_hidden_chip">%1$d gizli</string>
+  <string name="privacy_hidden_action">Göster</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">%1$d hassas sonuç gizlendi. Kilidi açıp göstermek için çift dokunun.</item>
+    <item quantity="other">%1$d hassas sonuç gizlendi. Kilidi açıp göstermek için çift dokunun.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Hassas sonuçlar gösteriliyor</string>
+  <string name="privacy_shown_action">Gizle</string>
+  <string name="privacy_reveal_title">Hassas sonuçları göster</string>
+  <string name="privacy_reveal_subtitle">Telefonunuzun ekran kilidini kullanın</string>
+  <string name="action_mark_sensitive">Hassas işaretle</string>
+  <string name="action_unmark_sensitive">Hassas değil</string>
+  <string name="snack_marked_sensitive">Hassas işaretlendi. Artık sonuçlarda gizli.</string>
+  <string name="snack_unmarked_sensitive">Artık hassas değil.</string>
+  <string name="sensitive_share_title">Hassas bir öğe paylaşılsın mı?</string>
+  <string name="sensitive_share_body">Bunu hassas olarak işaretlediniz. Alan kişi bunu saklayabilir ve başkalarına iletebilir.</string>
+  <string name="sensitive_share_confirm">Paylaş</string>
+  <string name="sensitive_copy_title">Hassas bir öğe kopyalansın mı?</string>
+  <string name="sensitive_copy_body">Bunu hassas olarak işaretlediniz. Yapıştırdığınız her yer dosyanın kendisini alır.</string>
+  <string name="sensitive_copy_confirm">Kopyala</string>
+  <string name="sensitive_cancel">İptal</string>
+  <string name="settings_section_previews">Önizlemeler</string>
+  <string name="settings_blur_title">Özel görünen önizlemeleri bulanıklaştır</string>
+  <string name="settings_blur_hint">Otomatiktir, bu yüzden yanılabilir. Yalnızca küçük görsel bulanıklaşır; dosya yine bulunur. Göstermek için göz simgesine dokunun.</string>
+  <string name="settings_blur_panel_title">Hızlı aramada bulanıklaştır</string>
+  <string name="settings_blur_panel_hint">Otomatiktir, bu yüzden yanılabilir. Panel diğer uygulamaların üstünde açıldığı için burada varsayılan olarak açıktır. Görseli göstermek telefonunuzun kilidini açmayı gerektirir.</string>
+  <string name="settings_blur_needs_pack">Aşağıdaki \"Özel görünen önizlemeleri bulanıklaştır\" eklentisi gerekir. Eklenene kadar hiçbir şey bulanıklaştırılmaz.</string>
+  <string name="action_show_picture">Görseli göster</string>
+  <string name="preview_hidden">önizleme gizli, özel olabilir</string>
+  <string name="preview_checking">denetlenene kadar önizleme gizli</string>
+  <string name="quick_unlock_to_show">Bu görseli göstermek için telefonunuzun kilidini açın.</string>
+  <string name="quick_name">Hızlı arama</string>
+  <string name="quick_shortcut_long">Dosyalarınızda hızlı arayın</string>
+  <string name="quick_widget_hint">Dosyalarınızda arayın</string>
+  <string name="quick_widget_description">İçinde olduğunuz uygulamanın üstünde <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hızlı aramasını açan arama çubuğu.</string>
+  <string name="quick_hint">Dosyalarınızda arayın</string>
+  <string name="quick_close">Hızlı aramayı kapat</string>
+  <string name="quick_clear">Temizle</string>
+  <string name="quick_nothing">“%1$s” için hiçbir şey bulunamadı.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dosyalarınızı hâlâ öğreniyor, bu yüzden sonuçlar değişebilir.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dosyalarınızı henüz okumadı. Başlamak için <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uygulamasını açın.</string>
+  <string name="quick_open_findr"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uygulamasını aç</string>
+  <string name="quick_still_meaning">Anlam aranıyor…</string>
+  <string name="quick_copied">Kopyalandı. Sohbete yapıştırın.</string>
+  <string name="quick_copy_failed">Bu dosya kopyalanamadı.</string>
+  <string name="quick_no_app">Bu dosyayı açabilecek uygulama yok.</string>
+  <string name="quick_add_tile_title">Hızlı arama hızlı ayarlarınıza eklensin mi?</string>
+  <string name="quick_add_tile_body">Böylece herhangi bir uygulamadan iki kaydırmayla dosyalarınızı arayabilirsiniz.</string>
+  <string name="quick_add_tile_yes">Karo ekle</string>
+  <string name="quick_add_tile_no">Şimdi değil</string>
+  <string name="quick_widget_hint_expanded">Fotoğraf, PDF, ses ara…</string>
+  <string name="quick_widget_chip_photos">Fotoğraf</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Ekran</string>
+  <string name="quick_widget_chip_voice">Ses</string>
+  <string name="quick_widget_chip_video">Video</string>
+  <string name="quick_full_app">Tam uygulama</string>
+  <string name="quick_settings_card_title">Ana ekranınızdan arayın</string>
+  <string name="quick_settings_card_body">Herhangi bir uygulamadan fotoğraf, makbuz ve not bulmak için ana ekranınıza bir arama çubuğu ekleyin.</string>
+  <string name="quick_settings_add_widget">Ana Ekrana Ekle</string>
+  <string name="quick_settings_add_tile">Hızlı Ayarlar karosu ekle</string>
+  <string name="quick_settings_pin_manual_hint">Ana ekranınıza uzun basın, Widget\'ları açın ve <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uygulamasını seçin.</string>
+  <string name="quick_settings_widget_requested">Arama çubuğunu yerleştirmek için ana ekranınızı kontrol edin.</string>
+  <string name="quick_settings_tile_added">Hızlı arama karosu eklendi.</string>
+  <string name="quick_share_action">Paylaş</string>
+  <string name="quick_calc_label">Sonuç</string>
+  <string name="quick_calc_copy">Kopyala</string>
+  <string name="quick_calc_copied">Kopyalandı</string>
+  <string name="settings_storage_remove_named"><xliff:g id="item" example="Speech pack">%1$s</xliff:g> kaldır</string>
+  <string name="licences_show_named"><xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> tam metnini göster</string>
+  <string name="licences_hide_named"><xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> tam metnini gizle</string>
+  <string name="sheet_error_word">Sorun</string>
+  <string name="action_find_similar">Benzerlerini bul</string>
+  <string name="action_find_similar_help">Benzerlerini bul, buna benzeyen fotoğrafları gösterir.</string>
+  <string name="similar_chip">%1$s benzeri</string>
+  <string name="similar_remove">Benzer aramayı durdur</string>
+  <string name="similar_nothing_body">Dosyalarınızda henüz %1$s benzeri bir şey yok.</string>
+  <string name="sort_best">En iyi eşleşme</string>
+  <string name="sort_newest">Değiştirme tarihi (en yeni)</string>
+  <string name="sort_oldest">Değiştirme tarihi (en eski)</string>
+  <string name="sort_created_newest">Oluşturma tarihi (en yeni)</string>
+  <string name="sort_created_oldest">Oluşturma tarihi (en eski)</string>
+  <string name="sort_largest">En büyük</string>
+  <string name="sort_smallest">En küçük</string>
+  <string name="sort_name">A\'dan Z\'ye</string>
+  <string name="sort_chip_best">Eşleşme</string>
+  <string name="sort_chip_newest">En yeni</string>
+  <string name="sort_chip_oldest">En eski</string>
+  <string name="sort_chip_created_newest">Oluşturma</string>
+  <string name="sort_chip_created_oldest">Oluşturma</string>
+  <string name="sort_chip_largest">En büyük</string>
+  <string name="sort_chip_smallest">En küçük</string>
+  <string name="sort_chip_name">Ad</string>
+  <string name="sort_group">Sırala</string>
+  <string name="subtype_group">Dosya türü</string>
+  <string name="subtype_all">Tüm türler</string>
+  <string name="subtype_remove">Dosya türü filtresini kaldır</string>
+  <string name="subtype_spreadsheet_menu">Excel ve CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Metin ve Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Metin / MD</string>
+  <string name="subtype_code_menu">Kod ve Veri (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Kod / Veri</string>
+  <string name="view_mode_group">Görünüm modu</string>
+  <string name="view_grid">Izgara</string>
+  <string name="view_list">Liste</string>
+  <string name="label_modified_short">Değ %1$s</string>
+  <string name="label_created_short">Oluş %1$s</string>
+  <string name="date_any_time">Tarih</string>
+  <string name="date_group">Tarih</string>
+  <string name="date_today">Bugün</string>
+  <string name="date_yesterday">Dün</string>
+  <string name="date_this_week">Bu hafta</string>
+  <string name="date_last_week">Geçen hafta</string>
+  <string name="date_this_month">Bu ay</string>
+  <string name="date_last_month">Geçen ay</string>
+  <string name="date_this_year">Bu yıl</string>
+  <string name="date_last_year">Geçen yıl</string>
+  <string name="date_weekend">Geçen hafta sonu</string>
+  <string name="date_last_night">Dün gece</string>
+  <string name="date_this_morning">Bu sabah</string>
+  <string name="date_this_afternoon">Bu öğleden sonra</string>
+  <string name="date_this_evening">Bu akşam</string>
+  <string name="date_yesterday_morning">Dün sabah</string>
+  <string name="date_yesterday_afternoon">Dün öğleden sonra</string>
+  <string name="date_yesterday_evening">Dün akşam</string>
+  <string name="date_pick_range">Tarih seç…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Tarih filtresini kaldır</string>
+  <string name="date_from_words">%1$s, arama sözcüklerinizden</string>
+  <string name="date_picker_title">İlk ve son günü seçin</string>
+  <string name="date_picker_ok">Uygula</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Son %d gün</item>
+    <item quantity="other">Son %d gün</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Son %d hafta</item>
+    <item quantity="other">Son %d hafta</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Son %d ay</item>
+    <item quantity="other">Son %d ay</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Son %d yıl</item>
+    <item quantity="other">Son %d yıl</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">%d gün önce</item>
+    <item quantity="other">%d gün önce</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">%d hafta önce</item>
+    <item quantity="other">%d hafta önce</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">%d ay önce</item>
+    <item quantity="other">%d ay önce</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">%d yıl önce</item>
+    <item quantity="other">%d yıl önce</item>
+  </plurals>
+  <string name="action_select">Seç</string>
+  <plurals name="select_count">
+    <item quantity="one">%d seçili</item>
+    <item quantity="other">%d seçili</item>
+  </plurals>
+  <string name="select_all">Tümünü seç</string>
+  <string name="select_none">Seçimi kaldır</string>
+  <string name="select_exit">Seçmeyi bırak</string>
+  <string name="select_share_limit">Tek seferde en fazla %d dosya paylaşabilirsiniz.</string>
+  <string name="sensitive_share_body_many">Bunlardan bazıları hassas olarak işaretli. Alan kişi bunları saklayabilir ve başkalarına iletebilir.</string>
+  <string name="sensitive_copy_body_many">Bunlardan bazıları hassas olarak işaretli. Yapıştırdığınız her yer dosyaların kendisini alır.</string>
+  <string name="snack_marked_sensitive_many">Hassas işaretlendi. Artık sonuçlarda gizliler.</string>
+  <string name="snack_unmarked_sensitive_many">İşaret kaldırıldı. Tekrar sonuçlarda görünebilirler.</string>
+  <string name="nothing_in_dates">%1$s aralığında hiçbir şey bulunamadı. Başka bir tarih deneyin.</string>
+  <string name="pack_speech_lg_name">Luganda konuşma</string>
+  <string name="pack_speech_nyn_name">Runyankole konuşma</string>
+  <string name="pack_speech_ach_name">Acholi konuşma</string>
+  <string name="pack_speech_sw_name">Svahili konuşma</string>
+  <string name="pack_speech_xog_name">Lusoga konuşma (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Svahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">İngilizce konuşma aramasının okuyamadığı %1$s sesli notlarında ve videolarında söylenenleri bulur. Testlerimizde doğru sesli not, bu paket olmadan %%%3$d iken paketle %%%2$d oranında ilk sırada geldi.</string>
+  <string name="pack_speech_language_cost">İngilizce olmayan konuşmaları ikinci kez okur; bu yüzden o dosyaların okunması daha uzun sürer ve kusursuz değildir: bazı yanlış sözcükler olabilir. İngilizce konuşmalar eskisi gibi okunur. Aynı anda tek konuşma dili; yalnızca çalışırken ek bellek gerektirir.</string>
+  <string name="switch_on">Açık</string>
+  <string name="switch_off">Kapalı</string>
+  <string name="language_title">Dilinizi seçin</string>
+  <string name="language_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ekranları bu dilde olacak. Bunu daha sonra Ayarlar\'dan değiştirebilirsiniz.</string>
+  <string name="language_system">Telefonun dili</string>
+  <string name="language_system_hint">Telefonunuzun ayarlarını izler</string>
+  <string name="language_preview">Önizleme</string>
+  <string name="settings_language">Dil</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">Şimdiye kadar %1$d · anlam birazdan</item>
+    <item quantity="other">Şimdiye kadar %1$d · anlam birazdan</item>
+  </plurals>
+  <string name="search_status_words">Önce sözcükler · anlam birazdan</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d bulundu</item>
+    <item quantity="other">%1$d bulundu</item>
+  </plurals>
+  <string name="action_share_file">%1$s paylaş</string>
+  <string name="action_copy_file">%1$s kopyala</string>
+  <string name="preview_hidden_words">Özel görünüyor · görmek için dokunun</string>
+  <string name="preview_checking_words">Denetleniyor · görmek için dokunun</string>
+  <string name="filter_group">Hangi dosyalar gösterilsin</string>
+  <string name="typing_learning">Hâlâ öğreniliyor: %1$s / %2$s · daha fazla sonuç çıkabilir</string>
+  <string name="typing_learning_charger">Hâlâ öğreniliyor: %1$s / %2$s · kalanı şarjdayken</string>
+  <string name="typing_learning_paused">Şimdiye kadar %1$s / %2$s öğrenildi · daha fazla sonuç çıkabilir</string>
+  <string name="settings_colours">Renkler</string>
+  <string name="colours_sunlight">Gün ışığı</string>
+  <string name="colours_sunlight_hint">Sıcak kâğıt tonu ve tek bir sarı; parlak güneşte kolay okunur.</string>
+  <string name="colours_wallpaper">Duvar kâğıdı renkleri</string>
+  <string name="colours_wallpaper_hint">Renklerini duvar kâğıdınızdan alır ve o değiştiğinde değişir.</string>
+  <string name="settings_brightness">Açık veya koyu</string>
+  <string name="strip_group">%1$s civarındaki video kareleri</string>
+  <string name="strip_open_at">Videoyu %1$s anında aç</string>
+  <string name="strip_open_at_match">Videoyu eşleşen an olan %1$s noktasında aç</string>
+  <string name="strip_peek_label">Bu anın civarındaki kareleri göster</string>
+  <string name="strip_peek_around">%1$s civarı</string>
+  <string name="strip_peek_hint">Videoyu o noktadan açmak için bir kareye dokunun.</string>
+</resources>

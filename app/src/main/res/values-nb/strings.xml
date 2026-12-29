@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Dokument</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Bilde</string>
+  <string name="kind_screenshot">Skjermbilde</string>
+  <string name="kind_video">Video</string>
+  <string name="kind_audio">Lyd</string>
+  <string name="kind_other">Fil</string>
+  <string name="filter_all">Alle</string>
+  <string name="filter_photos">Bilder</string>
+  <string name="filter_screenshots">Skjermbilder</string>
+  <string name="filter_videos">Videoer</string>
+  <string name="filter_documents">Dokumenter</string>
+  <string name="filter_audio">Lyd</string>
+  <string name="kind_plural_screenshots">Skjermbilder</string>
+  <string name="kind_plural_photos">Bilder</string>
+  <string name="kind_plural_documents">Dokumenter og PDF-er</string>
+  <string name="kind_plural_videos">Videoer</string>
+  <string name="kind_plural_audio">Lyd</string>
+  <string name="section_photos_videos">Bilder og videoer</string>
+  <string name="section_documents_text">Dokumenter og tekst</string>
+  <string name="section_recent_documents">Nylige dokumenter</string>
+  <string name="section_recent_photos_videos">Nylige bilder og videoer</string>
+  <string name="badge_page">s. %1$d</string>
+  <string name="badge_at_time">ved %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d side</item>
+    <item quantity="other">%d sider</item>
+  </plurals>
+  <string name="action_open">Åpne</string>
+  <string name="action_share">Del</string>
+  <string name="action_copy">Kopier</string>
+  <string name="action_show_folder">Vis i mappe</string>
+  <string name="action_more">Flere handlinger</string>
+  <string name="snack_copied">Kopiert</string>
+  <string name="meter_title_not_started">Leser ikke ennå</string>
+  <string name="meter_title_scanning">Ser gjennom telefonen din</string>
+  <string name="meter_title_indexing">Lærer filene dine</string>
+  <string name="meter_title_needs_models">Venter på søkemodellene</string>
+  <string name="meter_title_up_to_date">Helt oppdatert</string>
+  <string name="meter_title_error">Noe gikk galt</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> starter så snart den kan se filene dine.</string>
+  <string name="meter_sub_scanning">Fant %1$s filer så langt.</string>
+  <string name="meter_sub_names_first">Navn og ord først, så du kan allerede søke.</string>
+  <string name="meter_sub_progress_eta">%1$s av %2$s forstått · omtrent %3$s igjen</string>
+  <string name="meter_sub_progress_estimating">%1$s av %2$s forstått · regner ut hvor lang tid</string>
+  <string name="meter_sub_needs_charger">Navn og ord nå. Betydning starter når du lader.</string>
+  <string name="meter_sub_needs_models">Navn og ord fungerer nå. Betydning starter når modellene er på telefonen.</string>
+  <string name="meter_sub_reembed">Oppdaterer bilder for den nye modellen: %1$s av %2$s. Søk fortsetter å virke.</string>
+  <string name="meter_sub_reembed_eta">Oppdaterer bilder for den nye modellen: %1$s av %2$s · omtrent %3$s igjen</string>
+  <string name="meter_sub_reembed_battery">Oppdaterer bilder for den nye modellen: %1$s av %2$s. Resten fortsetter når du lader.</string>
+  <string name="meter_sub_light_reading">Leser bildene dine for raskt søk. Full kvalitet fullføres når du lader.</string>
+  <string name="meter_sub_light_done">Alt kan søkes i nå. Full kvalitet fullføres når du lader.</string>
+  <string name="meter_sub_paused">%1$s av %2$s forstått. Søk virker fortsatt.</string>
+  <string name="meter_sub_up_to_date">%1$s filer er klare for søk.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">%1$s filer er klare for søk. %2$d kunne ikke leses, men du kan fortsatt finne den på navn.</item>
+    <item quantity="other">%1$s filer er klare for søk. %2$d kunne ikke leses, men du kan fortsatt finne dem på navn.</item>
+  </plurals>
+  <string name="meter_sub_error">Trykk for detaljer.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d prosent forstått.</string>
+  <string name="meter_open_details">Vis lesedetaljer</string>
+  <string name="pause_not_charging">Venter på laderen</string>
+  <string name="pause_not_charging_detail">Å lese alt i full kvalitet bruker mye batteri, så <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gjør den delen når telefonen lader. Søk virker imens.</string>
+  <string name="pause_too_hot">Kjøler ned</string>
+  <string name="pause_too_hot_detail">Telefonen er varm, så <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tar en pause for å beskytte den. Den fortsetter av seg selv når telefonen kjøles ned.</string>
+  <string name="pause_battery_low">Lavt batterinivå</string>
+  <string name="pause_battery_low_detail">Batteriet er under 30%%, så <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leser bare navn og ord for å spare strøm. Den fortsetter av seg selv når telefonen lader.</string>
+  <string name="pause_user">Satt på pause av deg</string>
+  <string name="pause_user_detail">Lesing er satt på pause. Søk virker fortsatt på det <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> har lært så langt.</string>
+  <string name="pause_no_permission">Trenger tilgang til filene dine</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan ikke se filene dine før du tillater tilgang til alle filer. Den leser dem bare og endrer aldri noe.</string>
+  <string name="pause_storage_low">Lagringsplassen er nesten full</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> trenger litt plass til indeksen sin. Frigjør litt plass, så fortsetter den.</string>
+  <string name="action_pause">Pause</string>
+  <string name="action_resume">Fortsett</string>
+  <string name="action_read_on_battery">Les på batteri likevel</string>
+  <string name="action_allow_access">Gi tilgang</string>
+  <string name="action_free_space">Frigjør plass</string>
+  <string name="action_retry">Prøv igjen</string>
+  <string name="eta_under_minute">under et minutt</string>
+  <string name="eta_minutes">%d min</string>
+  <string name="eta_hours_single">%d t</string>
+  <string name="eta_hours_range">%1$d til %2$d t</string>
+  <string name="eta_while_charging">%1$s på laderen</string>
+  <string name="sheet_title">Leser filene dine</string>
+  <string name="sheet_detail_up_to_date">Alle filer <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan se er klare. Nye filer plukkes opp etter hvert som de kommer til.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lager en liste over filene dine. Dette tar et minutt eller to.</string>
+  <string name="sheet_detail_light_on_battery">Navn og ord leses nå og bilder får en rask gjennomgang, så søk virker allerede. Full kvalitet, som gir de beste treffene, fullføres når telefonen lader.</string>
+  <string name="sheet_detail_needs_charger">Navn og ord leses nå, så søk virker allerede. Å forstå hva bilder og dokumenter handler om starter når telefonen lader.</string>
+  <string name="sheet_detail_needs_models">Navn og ord leses nå, så søk virker allerede. Å forstå hva bilder og dokumenter handler om starter når søkemodellene er på telefonen. Lading starter det ikke før det.</string>
+  <string name="sheet_detail_indexing">Navn og ord kommer først, så søk virker nesten med én gang. Å forstå hva bilder og dokumenter handler om tar lengre tid, og gjøres best over natten på laderen.</string>
+  <string name="sheet_detail_error">Lesingen stoppet uventet. De tidligere resultatene dine er trygge.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> har ikke startet lesingen ennå.</string>
+  <string name="sheet_by_kind">Etter filtype</string>
+  <string name="sheet_reading_now">Leser nå</string>
+  <string name="sheet_resumes_by_itself">Fortsetter av seg selv når dette er løst.</string>
+  <string name="level_searchable">Søkbar på navn og ord</string>
+  <string name="level_searchable_hint">Raskt. Lar deg finne en fil ut fra hva som står skrevet i den.</string>
+  <string name="level_understood">Forstått etter betydning</string>
+  <string name="level_understood_hint">Tregere. Lar deg finne en fil ut fra hva den handler om.</string>
+  <string name="level_quicklook">Hurtigblikk: bilder og videoer</string>
+  <string name="level_quicklook_hint">Raskt. En mindre modell finner bilder ut fra hva som er i dem, for søk på engelsk. Full detalj erstatter den etter hvert som hvert bilde forstås.</string>
+  <string name="meter_quicklook">Hurtigblikk: %1$s av %3$s bilder · Full detalj: %2$s av %3$s</string>
+  <string name="level_a11y">%1$s: %2$s av %3$s</string>
+  <string name="count_of">%1$s av %2$s</string>
+  <string name="stat_time_left">Tid igjen</string>
+  <string name="stat_speed">Hastighet</string>
+  <string name="stat_index_size">Indeksstørrelse</string>
+  <string name="stat_model_size">Modellstørrelse</string>
+  <string name="stat_when_charging">Starter på laderen</string>
+  <string name="stat_estimating">Regner ut</string>
+  <string name="stat_measuring">Måler</string>
+  <string name="stat_done">Ferdig</string>
+  <string name="stat_rate_value">%1$s filer/t</string>
+  <string name="onb_next">Neste</string>
+  <string name="onb_back">Tilbake</string>
+  <string name="onb_start">Start <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> trenger tilgang til alle filer før den kan starte</string>
+  <string name="onb_allow_access">Tillat filtilgang</string>
+  <string name="onb_page_of">Steg %1$d av %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> finner dokumenter, bilder og skjermbilder ut fra hva de sier og viser.</string>
+  <string name="welcome_point_ai_body">KI-en som forstår filene dine kjører på denne telefonen. Ingenting sendes til en server.</string>
+  <string name="welcome_point_reads_title">Leser bare filene dine</string>
+  <string name="welcome_point_reads_body">Den endrer, flytter eller sletter aldri noe. Du kan slette det den har lært når som helst.</string>
+  <string name="onb_choose_folders">Velg mapper</string>
+  <string name="onb1_eyebrow">Privat fra grunnen av</string>
+  <string name="onb1_title">Filene dine forlater aldri denne telefonen.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> finner dokumenter, PDF-er, skjermbilder, bilder, memer og videoer ut fra hva de sier og hva de viser. Alt skjer her, på denne telefonen.</string>
+  <string name="onb1_point_internet_title">Ingen internettilgang</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan ikke koble til internett i det hele tatt. Android selv hindrer den i å sende noe ut.</string>
+  <string name="onb1_point_model_title">KI-en bor på telefonen din</string>
+  <string name="onb1_point_model_body">Modellen som forstår filene dine, EmbeddingGemma 2 fra Google, kjører på denne telefonen. Ingenting sendes til en server for å bli forstått.</string>
+  <string name="onb1_point_delete_title">Du bestemmer</string>
+  <string name="onb1_point_delete_body">Hopp over hvilken som helst mappe, eller slett alt <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> har lært, når du vil.</string>
+  <string name="onb2_eyebrow">Hva som skjer videre</string>
+  <string name="onb2_title">Søk virker på minutter. Forståelse tar en natt.</string>
+  <string name="onb2_step1_title">På noen minutter</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lager en liste over filene dine og lærer navnene og ordene inni dem. Du kan søke med én gang.</string>
+  <string name="onb2_step2_title">I løpet av de neste timene</string>
+  <string name="onb2_step2_body">Deretter lærer den hva hvert bilde og dokument handler om, så et søk som «kvittering skolepenger» finner den riktige selv om disse ordene ikke står i den. Dette er tungt arbeid for en telefon.</string>
+  <string name="onb2_step3_title">Mest under lading</string>
+  <string name="onb2_step3_body">For å spare batteri gjør <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> den tunge delen på laderen. La den stå tilkoblet over natten én gang. Du kan følge fremdriften, pause eller endre dette når som helst.</string>
+  <string name="onb3_eyebrow">To tillatelser</string>
+  <string name="onb3_title">La <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> se filene dine</string>
+  <string name="onb3_files_title">Tilgang til alle filer</string>
+  <string name="onb3_files_body">Trengs for å se filer i alle mapper, som WhatsApp-dokumenter. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leser bare. Den endrer, flytter eller sletter aldri noe.</string>
+  <string name="onb3_files_action">Åpne innstillinger</string>
+  <string name="onb3_files_granted">Tillatt</string>
+  <string name="onb3_files_hint">I listen som åpnes slår du på «Gi tilgang til å administrere alle filer», og går så tilbake.</string>
+  <string name="onb3_notif_title">Varsler (valgfritt)</string>
+  <string name="onb3_notif_body">Bare så <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan gi deg beskjed når den er ferdig med å lese. Ingenting annet.</string>
+  <string name="onb3_notif_action">Tillat</string>
+  <string name="onb3_notif_granted">Tillatt</string>
+  <string name="onb4_eyebrow">Valgfrie tillegg</string>
+  <string name="onb4_title">Legge til tillegg?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fungerer uten disse. Hvert tillegg gjør én ting bedre. Hvert av dem er en fil du kopierer til Nedlastinger, fordi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aldri går på nett.</string>
+  <string name="onb4_add">Legg til</string>
+  <string name="onb4_not_now">Ikke nå</string>
+  <string name="onb4_added">Lagt til</string>
+  <string name="onb4_skipped">Hoppet over. Du kan legge det til senere.</string>
+  <string name="onb4_footer">Du kan endre dette senere i Innstillinger → Tillegg.</string>
+  <string name="search_hint">Søk i filene dine</string>
+  <string name="search_hint_a11y">Søk i filene dine etter hva de sier eller viser</string>
+  <string name="search_clear">Tøm søk</string>
+  <string name="search_searching">Søker</string>
+  <string name="search_settings">Innstillinger</string>
+  <string name="search_nothing_title">Ingenting funnet</string>
+  <string name="search_nothing_body">Ingen filer samsvarer med «%1$s».</string>
+  <string name="search_nothing_try_all">Prøv færre eller andre ord, eller søk i Alle.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lærer fortsatt filene dine, så dette kan endre seg. Prøv igjen litt senere.</string>
+  <string name="search_repairing_note">Søket reparerer seg selv. Navn og ord virker fortsatt; søk etter betydning kommer tilbake om noen minutter.</string>
+  <string name="search_incomplete_note">Navn og ord virker nå. Betydningssøk læres fortsatt, så flere treff kan dukke opp.</string>
+  <string name="search_incomplete_note_charger">Navn og ord virker nå. Søk etter betydning (som «motorsykkel» for et bilde av en sykkel) starter når telefonen lader.</string>
+  <string name="search_weak_toggle">Svakere treff (%1$d)</string>
+  <string name="search_weak_only">Ingen sterke treff. Disse er nærmest.</string>
+  <string name="search_weak_expand">Vis svakere treff</string>
+  <string name="search_weak_collapse">Skjul svakere treff</string>
+  <string name="search_fresh_title">Ingenting å vise ennå</string>
+  <string name="search_fresh_body">Så snart <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ser filene dine, dukker de nyeste opp her. Skriv over for å søke.</string>
+  <string name="search_recent_empty_filter">Ingen filer av denne typen ennå.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan ikke se filene dine ennå</string>
+  <string name="access_banner_body">Tillat tilgang til alle filer slik at den kan lese dem. Den endrer aldri noe.</string>
+  <string name="snack_no_app">Ingen app på denne telefonen kan åpne denne filen.</string>
+  <string name="snack_sample">Dette er en eksempelfil og kan ikke åpnes.</string>
+  <string name="settings_title">Innstillinger</string>
+  <string name="settings_back">Tilbake</string>
+  <string name="settings_section_reading">Lesing</string>
+  <string name="learn_speed_title">Læringshastighet</string>
+  <string name="learn_gentle">Skånsom</string>
+  <string name="learn_gentle_hint">Leser bare under lading, med færre tråder. Minst batteri og varme; alt nytt venter på laderen.</string>
+  <string name="learn_balanced">Balansert</string>
+  <string name="learn_balanced_hint">Vanlig måte. Laderen leser hele galleriet ditt; på batteri kjøres bare nye filer og hurtigblikk.</string>
+  <string name="learn_fast">Rask</string>
+  <string name="learn_fast_hint">Leser alt også på batteri og venter bare mens du bruker en annen app. Blir raskere ferdig, bruker mer batteri og blir varmere.</string>
+  <string name="settings_section_kinds">Hva som skal leses</string>
+  <string name="settings_recordings">Talemeldinger og opptak</string>
+  <string name="settings_recordings_hint">Leser hva som ble sagt og hva som høres, så du kan søke i dem.</string>
+  <string name="settings_deeper">Dypere lydsøk (tregt): musikk og andre lyder</string>
+  <string name="settings_deeper_hint">Finner lyder etter hvordan de høres ut, ikke bare ord. Tar omtrent 15 sekunder lesing per minutt lyd på en enkel telefon.</string>
+  <string name="settings_section_addons">Tillegg</string>
+  <string name="addons_intro">Valgfrie tillegg som gjør søket bedre. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> går aldri på nett, så hvert tillegg er en fil du kopierer til Nedlastinger først. Alt forblir på denne telefonen.</string>
+  <string name="addons_status_not_added">Ikke lagt til</string>
+  <string name="addons_status_adding">Legger til</string>
+  <string name="addons_status_added">Lagt til</string>
+  <string name="addons_status_soon">Kommer snart</string>
+  <string name="addons_size">Størrelse: %1$s</string>
+  <string name="addons_add">Legg til</string>
+  <string name="addons_add_with_size">Legg til (%1$s)</string>
+  <string name="addons_remove">Fjern, frigjør %1$s</string>
+  <string name="addons_on">På</string>
+  <string name="addons_off">Av</string>
+  <string name="addons_adding_pct">Kontrollerer og legger til… %1$d%%</string>
+  <string name="addons_adding">Kontrollerer og legger til…</string>
+  <string name="addons_try_again">Prøv igjen</string>
+  <string name="addons_soon_hint">Ikke klar ennå. Den dukker opp her når den er klar.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> fant ikke %1$s i Nedlastinger. Kopier den dit, og prøv igjen.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> trenger tilgang til alle filer for å lese Nedlastinger. Slå det på, og prøv igjen.</string>
+  <string name="addons_problem_bad">Filen i Nedlastinger er skadet eller feil fil, så <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> brukte den ikke. Kopier den på nytt, og prøv igjen.</string>
+  <string name="addons_problem_unavailable">Dette tillegget kan ikke legges til i denne versjonen ennå.</string>
+  <string name="addons_add_title">Legg til %1$s</string>
+  <string name="addons_add_install">Installer</string>
+  <string name="addons_download_browser">Last ned i nettleseren</string>
+  <string name="addons_download_return_hint">Når filen er ferdig lastet ned til Nedlastinger, kom tilbake hit og trykk på Installer.</string>
+  <string name="addons_no_browser">Ingen nettleserapp funnet for å åpne nedlastingslenken.</string>
+  <string name="addons_remove_title">Fjerne %1$s?</string>
+  <string name="addons_remove_body">Dette frigjør %1$s og slår den av. Ord og betydninger <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> allerede har lært beholdes til filene leses igjen. Du kan legge den til igjen når som helst.</string>
+  <string name="addons_remove_confirm">Fjern</string>
+  <string name="settings_section_excluded">Utelatte mapper</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leser ingenting inni disse mappene.</string>
+  <string name="settings_excluded_empty">Ingen. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leser alle mapper den kan se.</string>
+  <string name="settings_excluded_remove">Slutt å utelate %1$s</string>
+  <string name="settings_excluded_bad">Den mappen kan ikke velges herfra. Velg en på telefonens hovedlagring.</string>
+  <string name="onb_scope_eyebrow">Ditt valg</string>
+  <string name="scope_title">Hva skal <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> søke i?</string>
+  <string name="scope_intro">Slå av alt du ikke vil finne. Filene forsvinner fra søk med én gang, og kommer tilbake hvis du slår det på igjen.</string>
+  <string name="scope_counts_unknown">Antall filer vises så snart <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan se filene dine.</string>
+  <string name="scope_private">Skjulte mapper, mapper merket .nomedia og andre appers private mapper leses aldri.</string>
+  <string name="scope_added_title">Mapper du la til</string>
+  <string name="scope_add">Legg til en mappe</string>
+  <string name="scope_added_remove">Slutt å søke i %1$s</string>
+  <string name="scope_exclude">Utelat en mappe</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d fil var for stor for denne telefonens minne, og ble utelatt. Alt annet kan søkes i.</item>
+    <item quantity="other">%1$d filer var for store for denne telefonens minne, og ble utelatt. Alt annet kan søkes i.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d fil kunne ikke leses (skadet, eller et format denne telefonen ikke kan åpne). Du kan fortsatt finne den på navn.</item>
+    <item quantity="other">%1$d filer kunne ikke leses (skadet, eller et format denne telefonen ikke kan åpne). Du kan fortsatt finne dem på navn.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s fil</item>
+    <item quantity="other">%1$s filer</item>
+  </plurals>
+  <string name="scope_group_camera">Kamera</string>
+  <string name="scope_group_screenshots">Skjermbilder</string>
+  <string name="scope_group_whatsapp_images">WhatsApp-bilder</string>
+  <string name="scope_group_whatsapp_video">WhatsApp-videoer</string>
+  <string name="scope_group_whatsapp_documents">WhatsApp-dokumenter</string>
+  <string name="scope_group_whatsapp_voice">WhatsApp-talemeldinger</string>
+  <string name="scope_group_whatsapp_status">WhatsApp-status</string>
+  <string name="scope_group_downloads">Nedlastinger</string>
+  <string name="scope_group_documents">Dokumenter</string>
+  <string name="scope_group_music">Musikk og opptak</string>
+  <string name="scope_group_other">Andre mapper</string>
+  <string name="settings_section_storage">Brukt lagringsplass</string>
+  <string name="settings_storage_index">Søkeindeks</string>
+  <string name="settings_storage_model">KI-modell</string>
+  <string name="settings_delete">Slett alt <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vet</string>
+  <string name="settings_delete_hint">Sletter det <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> har lest fra filene dine, og midlertidige filer. Dine egne filer røres ikke.</string>
+  <string name="settings_delete_title">Slette alt <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vet?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sletter indeksen over filene dine nå: navnene deres, ordene i dokumentene dine, teksten den leste i bilder og skjermbilder, talen den skrev ned fra videoer og talemeldinger, og det KI-en noterte om hver fil. Midlertidige filer og feilrapporter forsvinner også.\n\nDine egne filer røres ikke. Innstillingene dine beholdes, inkludert mappene du utelot.\n\n<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> slutter da å lese. Søket forblir tomt til du trykker på Fortsett.</string>
+  <string name="settings_delete_done">Slettet %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> er satt på pause til du trykker på Fortsett.</string>
+  <string name="settings_storage_model_hint">Trengs for søk etter betydning.</string>
+  <string name="settings_storage_index_hint">Databasen og loggen dens.</string>
+  <string name="settings_storage_estimate">Når alle filer er lest</string>
+  <string name="settings_storage_estimate_value">Omtrent %1$s</string>
+  <string name="settings_storage_memory">Minne under søk</string>
+  <string name="settings_storage_memory_hint">Brukes bare mens <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> er åpen. Omtrent %1$s når alle filer er lest.</string>
+  <string name="settings_storage_remove">Fjern</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bruker aldri mobildata: den har ingen internettilgang.</string>
+  <string name="settings_delete_confirm">Slett</string>
+  <string name="settings_cancel">Avbryt</string>
+  <string name="settings_section_appearance">Utseende</string>
+  <string name="settings_theme_system">System</string>
+  <string name="settings_theme_light">Lys</string>
+  <string name="settings_theme_dark">Mørk</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> stoppet uventet. Sende en rapport for å hjelpe til med å fikse det?</string>
+  <string name="report_card_body">Rapporten inneholder ingen filnavn, søk eller tekst fra filene dine. Du leser den først, og ingenting sendes før du trykker på Send i din egen e-postapp.</string>
+  <string name="report_send">Send</string>
+  <string name="report_not_now">Ikke nå</string>
+  <string name="report_view">Vis rapport</string>
+  <string name="report_close">Lukk</string>
+  <string name="report_send_email">Send på e-post</string>
+  <string name="report_send_whatsapp">Send på WhatsApp</string>
+  <string name="report_send_whatsapp_file">Send hele rapporten i WhatsApp</string>
+  <string name="report_no_email">Fant ingen e-postapp på denne telefonen. Bruk Vis rapport for å lese den, eller installer en e-postapp.</string>
+  <string name="report_no_whatsapp">Kunne ikke åpne WhatsApp.</string>
+  <string name="report_building">Forbereder rapporten…</string>
+  <string name="report_dialog_title">Problemrapport</string>
+  <string name="report_dialog_hint">Dette er alt som vil bli sendt. Filene, mappene og søkene dine er ikke med.</string>
+  <string name="settings_section_report">Rapporter et problem</string>
+  <string name="settings_report_hint">Åpner e-postappen din med en rapport klar til sending. Den inneholder telefon- og <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-versjon, samt eventuelle feil <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> har sett, uten filnavn, søk eller tekst fra filene dine. Du leser den først, og ingenting sendes før du trykker på Send der.</string>
+  <string name="settings_report_note">Hva gikk galt? (valgfritt)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> beholder maksimalt 10 rapporter på denne telefonen, omtrent 100 KB. «Slett alt <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vet» fjerner dem.</string>
+  <string name="settings_section_about">Om</string>
+  <string name="settings_about_version">Versjon %1$s</string>
+  <string name="settings_about_model">Søket kjører på EmbeddingGemma 2 fra Google (Apache 2.0), helt lokalt på denne telefonen.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> har ingen internettilgang. Filene dine og det den lærer av dem forlater aldri telefonen.</string>
+  <string name="settings_about_maker">Laget av Crane AI Labs.</string>
+  <string name="settings_check_updates">Se etter oppdateringer</string>
+  <string name="settings_check_updates_hint">Åpner nedlastingssiden i nettleseren din.</string>
+  <string name="settings_licences">Lisenser og bidragsytere</string>
+  <string name="licences_title">Lisenser og bidragsytere</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bygger på arbeidet nedenfor. Disse merknadene kreves av lisensene, og er også vår måte å si takk på.</string>
+  <string name="licences_section_required">Merknader</string>
+  <string name="licences_section_components">Alt annet i <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Fullstendige lisenstekster</string>
+  <string name="licences_show">Vis hele teksten</string>
+  <string name="licences_hide">Skjul hele teksten</string>
+  <string name="settings_close">Lukk</string>
+  <string name="section_apps">Apper</string>
+  <string name="app_badge_label">App</string>
+  <string name="app_open_failed">Kunne ikke åpne %1$s.</string>
+  <string name="bg_title">Denne telefonen pauser apper</string>
+  <string name="bg_body">Noen telefoner, inkludert denne, pauser apper når skjermen er av, så <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lærer mens den er åpen. For å lære et stort galleri, bruk Fortsett å lære på laderen over natten.</string>
+  <string name="bg_open">Åpne telefoninnstillinger</string>
+  <string name="bg_settings_section">På denne telefonen</string>
+  <string name="bg_settings_hint">Noen telefoner, inkludert denne, pauser apper når skjermen er av, så <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lærer mens den er åpen. For et stort galleri, bruk Fortsett å lære på laderen. Telefoninnstillingen nedenfor lar bare appen starte igjen etter en omstart.</string>
+  <string name="bgs_title">Samsung kan stoppe denne appen om natten</string>
+  <string name="bgs_body">Samsung-telefoner kan sette apper i dvale eller lukke dem om natten, slik at <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> slutter å lære filene dine. Under Batteri, velg Ubegrenset for <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Åpne batteriinnstillinger</string>
+  <string name="bgx_title">La <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fortsette å lese når du ikke bruker den</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leser filene dine i bakgrunnen og stopper hver gang du bruker en annen app. Dette hindrer bare Android i å sette den i dvale.</string>
+  <string name="bgx_allow">Tillat bakgrunnslesing</string>
+  <string name="bgx_not_now">Ikke nå</string>
+  <string name="bgx_granted">Tillatt. Android vil ikke sette den i dvale.</string>
+  <string name="bgx_denied">Ikke tillatt. Du kan endre dette senere i Innstillinger.</string>
+  <string name="bgx_page_hint">På siden som åpnet seg, velg «Ubegrenset» (på noen telefoner «Ikke optimalisert»), og gå så tilbake.</string>
+  <string name="bento_offline_badge">FRAKOBLET</string>
+  <string name="bento_filter_by_kind">FILTRER ETTER TYPE</string>
+  <string name="bento_files_offline">%1$s FILER LOKALT</string>
+  <string name="bento_total_files_compact">%1$s filer</string>
+  <string name="bento_open_filters">Åpne filtre og sortering</string>
+  <string name="bento_close_filters">Lukk filtre</string>
+  <string name="bento_expand_search">Utvid søkefeltet</string>
+  <string name="bento_search_placeholder_pill">Søk</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Søkefelt minimert, %1$s, %2$s. Trykk for å utvide.</string>
+  <string name="bento_more_sorts">Flere sorteringsvalg</string>
+  <string name="bento_sheet_dismiss_desc">Lukk filterark</string>
+  <string name="topics_title">Emner</string>
+  <string name="topics_subtitle">Automatiske samlinger på tvers av mappene dine — ingen filer flyttes</string>
+  <string name="topics_header_summary">%1$s emner · %2$s filer</string>
+  <string name="topics_card_meta">%1$s filer · %2$s mapper</string>
+  <string name="topics_loading">Finner emner på tvers av filene dine…</string>
+  <string name="topics_refresh">Oppdater emner</string>
+  <string name="topics_empty_title">Ingen emner ennå</string>
+  <string name="topics_empty_body">Etter hvert som biblioteket blir ferdig med å lese filer, dukker relaterte dokumenter og bilder opp her automatisk.</string>
+  <string name="clean_retry">Prøv igjen</string>
+  <string name="organize_title">Organiser</string>
+  <string name="organize_subtitle">Forhåndsvis smarte mapper før noe flyttes</string>
+  <string name="organize_storage_label">Lagring</string>
+  <string name="organize_strategy_smart">Smarte mapper</string>
+  <string name="organize_strategy_type">Etter filtype</string>
+  <string name="organize_strategy_date">Etter dato</string>
+  <string name="organize_access_needed">Tillat tilgang til alle filer slik at <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan flytte filer ryddig inn i mapper.</string>
+  <string name="organize_allow_access">Gi tilgang</string>
+  <string name="organize_scanning">Forbereder mappeforslag…</string>
+  <string name="organize_no_folders">Ingen mapper klare til å organiseres ennå.</string>
+  <string name="organize_nothing_to_move">Denne mappen ser allerede ryddig ut.</string>
+  <string name="organize_plan_summary">%1$s filer i %2$s mapper</string>
+  <string name="organize_badge_existing">Eksisterende mappe</string>
+  <string name="organize_badge_new">Ny mappe</string>
+  <string name="organize_folder_count">%1$s filer</string>
+  <string name="organize_apply_cta">Organiser %1$s filer</string>
+  <string name="organize_applying">Organiserer…</string>
+  <string name="organize_undo">Angre</string>
+  <string name="organize_applied_summary">Organiserte %1$s filer.</string>
+  <string name="organize_undone_summary">Gjenopprettet %1$s filer tilbake dit de var.</string>
+  <string name="datamap_title">Ditt datakart</string>
+  <string name="datamap_counts">%1$s filer · %2$s stjernebilder</string>
+  <string name="datamap_controls_hint">Dra for å rotere · Knip for å zoome · Trykk på en stjerne</string>
+  <string name="datamap_reset_view">Tilbakestill visning</string>
+  <string name="datamap_close">Lukk datakart</string>
+  <string name="datamap_loading">Kartlegger biblioteket ditt…</string>
+  <string name="datamap_empty_title">Himmelen din er fortsatt stille</string>
+  <string name="datamap_empty_body">Når flere filer er lest, dukker stjernebildene i biblioteket ditt opp her.</string>
+  <string name="datamap_open_file">Åpne</string>
+  <string name="datamap_all_stars">Alle</string>
+  <string name="datamap_zoom_in">Zoom inn</string>
+  <string name="datamap_zoom_out">Zoom ut</string>
+  <string name="bento_tools_heading">SAMLINGER &amp; RYDDING</string>
+  <string name="top_clean_action">Rydd</string>
+  <string name="clean_hub_title">Rydd</string>
+  <string name="clean_hub_tab_clean">Rydd</string>
+  <string name="clean_hub_tab_organize">Organiser</string>
+  <string name="clean_hub_refresh">Skann igjen</string>
+  <string name="clean_scanning">Skanner etter plass du kan frigjøre…</string>
+  <string name="clean_hero_reclaim_title">Frigjør opptil %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s ekstra kopier &amp; gamle skjermbilder klare til gjennomgang</string>
+  <string name="clean_hero_large_only_title">%1$s i store filer</string>
+  <string name="clean_hero_large_only_subtitle">Ingen duplikater funnet — se gjennom %1$s store filer hvis du trenger plass</string>
+  <string name="clean_hero_tidy_title">Lagringen din ser ryddig ut</string>
+  <string name="clean_hero_tidy_subtitle">Ingen duplikater, bildeserier eller gamle skjermbilder funnet.</string>
+  <string name="clean_hero_cta_duplicates">Se gjennom duplikater</string>
+  <string name="clean_hero_cta_similar">Se gjennom lignende bilder</string>
+  <string name="clean_hero_cta_screenshots">Se gjennom gamle skjermbilder</string>
+  <string name="clean_hero_cta_large">Se gjennom store filer</string>
+  <string name="clean_hero_cta_organize">Organiser mapper</string>
+  <string name="clean_bucket_exact_title">Eksakte duplikater</string>
+  <string name="clean_bucket_exact_sub">Identiske kopier som tar ekstra plass</string>
+  <string name="clean_bucket_similar_title">Lignende bilder</string>
+  <string name="clean_bucket_similar_sub">Bildeserier og nesten like bilder</string>
+  <string name="clean_bucket_similar_go_note">Visuell bildegjenkjenning er tilgjengelig i fullversjonen</string>
+  <string name="clean_bucket_large_title">Store filer</string>
+  <string name="clean_bucket_large_sub">Filer på 25 MB eller større</string>
+  <string name="clean_bucket_screenshots_title">Gamle skjermbilder</string>
+  <string name="clean_bucket_screenshots_sub">Skjermbilder eldre enn 30 dager</string>
+  <string name="clean_bucket_groups_meta">%1$s grupper · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s filer · %2$s</string>
+  <string name="clean_bucket_empty">Ingen funnet</string>
+  <string name="clean_bucket_detail_empty">Ingenting igjen å rydde her.</string>
+  <string name="clean_match_exact">Eksakt treff</string>
+  <string name="clean_match_similar">%1$s%% lik</string>
+  <string name="clean_reclaim_amount">Frigjør %1$s</string>
+  <string name="clean_keep_project">BEHOLD · Prosjektfil</string>
+  <string name="clean_keep_quality">BEHOLD · Beste kvalitet</string>
+  <string name="clean_keep_original">BEHOLD · Original</string>
+  <string name="clean_keep_folder">BEHOLD · Organisert mappe</string>
+  <string name="clean_keep_name">BEHOLD · Originalnavn</string>
+  <string name="clean_keep_larger">BEHOLD · Større fil</string>
+  <string name="clean_select_extras">Velg ekstra kopier</string>
+  <string name="clean_clear_selection">Fjern valg</string>
+  <string name="clean_trash_cta">Flytt %1$s til papirkurven (%2$s)</string>
+  <string name="clean_trashing">Flytter til papirkurven…</string>
+  <string name="clean_trash_confirm_title">Flytte %1$s filer til papirkurven?</string>
+  <string name="clean_trash_confirm_body">Dette frigjør %1$s. Filer som flyttes til papirkurven kan gjenopprettes fra telefonens papirkurv i 30 dager.</string>
+  <string name="clean_trash_confirm_direct_body">Dette sletter %1$s med filer permanent fordi de ikke kan bruke systemets papirkurv. Sjekk utvalget ditt før du fortsetter.</string>
+  <string name="clean_trash_confirm_action">Flytt til papirkurven</string>
+  <string name="clean_trash_cancel">Avbryt</string>
+  <string name="clean_trash_done">Flyttet %1$s filer til papirkurven (%2$s frigjort).</string>
+  <string name="clean_trash_partial_error">Kunne ikke flytte %1$s filer. Sjekk lagringstilgangen og prøv igjen.</string>
+  <string name="organize_folder_label">Mappe</string>
+  <string name="organize_choose_folder">Velg mappe</string>
+  <string name="organize_strategy_short_smart">Smart</string>
+  <string name="organize_strategy_short_type">Type</string>
+  <string name="organize_strategy_short_date">Dato</string>
+  <string name="clean_preview_action">Forhåndsvis fil</string>
+  <string name="clean_preview_open_external">Åpne i app</string>
+  <string name="clean_preview_share">Del</string>
+  <string name="clean_preview_close">Lukk</string>
+  <string name="clean_preview_private_title">Privat bilde skjult</string>
+  <string name="clean_preview_private_reveal">Trykk for å vise</string>
+  <string name="clean_preview_unavailable">Visuell forhåndsvisning er ikke tilgjengelig for denne filtypen.</string>
+  <string name="clean_bucket_one_group">1 gruppe · %1$s</string>
+  <string name="clean_bucket_one_file">1 fil · %1$s</string>
+  <string name="clean_badge_keep_short">BEHOLD</string>
+  <string name="clean_reason_project_short">Prosjektfil</string>
+  <string name="clean_reason_quality_short">Beste kvalitet</string>
+  <string name="clean_reason_original_short">Original</string>
+  <string name="clean_reason_folder_short">Organisert mappe</string>
+  <string name="clean_reason_name_short">Originalnavn</string>
+  <string name="clean_reason_larger_short">Større fil</string>
+  <string name="clean_compare_action">Sammenlign</string>
+  <string name="clean_compare_title">Sammenlign bilder</string>
+  <string name="clean_compare_top_label">ØVERST</string>
+  <string name="clean_compare_bottom_label">NEDERST</string>
+  <string name="clean_compare_copy_of">Kopi %1$s av %2$s</string>
+  <string name="clean_compare_pinch_hint">Knip for å synkronisere zoom</string>
+  <string name="clean_compare_keep_top">Behold øverste</string>
+  <string name="clean_compare_keep_bottom">Behold nederste</string>
+  <string name="clean_compare_keep_both">Behold begge</string>
+  <string name="clean_compare_zoom_reset">Tilbakestill zoom</string>
+  <string name="clean_tile_select_trash">Velg til papirkurven</string>
+  <string name="clean_tile_selected_trash">Valgt til papirkurven</string>
+  <string name="clean_section_visual_media">Bilder &amp; videoer</string>
+  <string name="clean_section_other_files">Dokumenter &amp; andre filer</string>
+  <string name="clean_deselect_all">Fjern alle valg</string>
+  <string name="clean_select_duplicates">Velg duplikater</string>
+  <string name="clean_select_all">Velg alle</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> slører forhåndsvisninger som kan være private. Trykk for å vise. Du kan slå dette av i Innstillinger.</string>
+  <string name="models_eyebrow">Én nedlasting</string>
+  <string name="models_title">Hent søkemodellene</string>
+  <string name="models_body">Bruk Wi-Fi hvis du kan: én fil på %1$d MB, lastet ned én gang. Navn og ord virker med én gang. Betydningssøk blir bedre etter hvert som <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> lærer, best etter en natt på laderen.</string>
+  <string name="models_get">Hent modellene (%1$d MB)</string>
+  <string name="models_search_installed">Søkemodellen er installert.</string>
+  <string name="models_missing_packs">Søkemodellen er installert. Manglende pakker: %1$s.</string>
+  <string name="models_missing_full_bundle">Separate nedlastinger for disse pakkene er ikke tilgjengelige her. Hent hele pakken for å legge dem til.</string>
+  <string name="models_get_full_bundle">Hent hele pakken (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Den nedlastede filen kunne ikke brukes. Din installerte søkemodell er fortsatt på plass.</string>
+  <string name="models_choose">Velg filen</string>
+  <string name="models_hint_choose">Har du allerede filen? Velg den fra telefonen din.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> legger til filen av seg selv når nedlastingen er ferdig, så snart du gir tilgang til filene dine. Eller bruk Velg filen.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> legger til filen av seg selv når nedlastingen er ferdig. Du kan starte nå.</string>
+  <string name="models_no_browser">Fant ingen nettleser på denne telefonen. Kopier filen over på en annen måte, og velg den deretter her.</string>
+  <string name="models_downloading">Laster ned… %1$s så langt</string>
+  <string name="models_installing_pct">Kontrollerer og legger til modellene… %1$d%%</string>
+  <string name="models_installing">Kontrollerer og legger til modellene…</string>
+  <string name="models_cancel">Avbryt</string>
+  <string name="models_done">Modellene er installert. Søk er klart.</string>
+  <string name="models_done_already">Modellene er allerede installert.</string>
+  <string name="models_ok">OK</string>
+  <string name="models_free_question">Fjerne den nedlastede filen for å frigjøre %1$s?</string>
+  <string name="models_free_yes">Ja, fjern den</string>
+  <string name="models_free_no">Nei, behold den</string>
+  <string name="models_try_again">Prøv igjen</string>
+  <string name="models_refused_wrong_class">Denne filen er for en annen type telefon. Bruk Hent modellene for å laste ned riktig fil til denne telefonen.</string>
+  <string name="models_refused_damaged">Den nedlastede filen er skadet, så <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> brukte den ikke. Last den ned igjen, og prøv på nytt.</string>
+  <string name="models_refused_incomplete">Nedlastingen ble ikke ferdig. Trykk på nedlastingsknappen igjen for å la nettleseren fortsette.</string>
+  <string name="models_refused_incomplete_progress">%1$d av %2$d MB lastet ned.</string>
+  <string name="models_refused_unreadable">Filen kunne ikke åpnes. Sjekk at den fortsatt ligger på telefonen din, og prøv igjen.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kunne ikke bekrefte at denne filen er ekte, så den ble ikke brukt. Bruk Hent modellene for å laste den ned på nytt.</string>
+  <string name="models_refused_older">Denne filen er eldre enn modellene som allerede er på telefonen, så <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> beholdt de nyere.</string>
+  <string name="models_refused_no_space">Det er ikke nok ledig plass på denne telefonen. Frigjør omtrent %1$d MB, og prøv igjen.</string>
+  <string name="models_refused_cancelled">Stoppet. Ingenting ble endret.</string>
+  <string name="models_choice_title">Velg hvor mye som skal lastes ned</string>
+  <string name="models_choice_standard">Standard: %1$d MB (anbefalt)</string>
+  <string name="models_choice_standard_hint">Beste søk på alle språk, og tale i videoer og talemeldinger.</string>
+  <string name="models_choice_save">Spar data: %1$d MB</string>
+  <string name="models_choice_save_hint">Engelsk søk like bra; svakere bildesøk på luganda og swahili; ingen tale i videoer eller talemeldinger. Du kan legge til resten senere.</string>
+  <string name="models_choice_switch_standard">Bruk Standard (%1$d MB)</string>
+  <string name="models_choice_switch_save">Bruk Spar data (%1$d MB)</string>
+  <string name="models_pack_title">Din modellpakke</string>
+  <string name="models_pack_save_body">Du har Spar data-pakken. Engelsk søk er like bra; bildesøk på luganda og swahili er svakere, og videoer og talemeldinger leses ikke for tale.</string>
+  <string name="models_pack_standard_body">Du har Standard-pakken: beste søk på alle språk, og tale i videoer og talemeldinger.</string>
+  <string name="models_pack_upgrade_note">Når du legger til Standard-pakken, leser <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> filene dine på nytt med den bedre modellen. Fillisten din beholdes: søk på filnavn og hurtigblikk på bilder fortsetter å virke imens. Ord i dokumenter og skjermbilder, samt søk etter betydning, kommer tilbake etter hvert som filene leses igjen, best mens telefonen lader.</string>
+  <string name="models_pack_get_standard">Hent Standard-pakken (%1$d MB)</string>
+  <string name="models_pack_upgraded">Standard-pakken er installert. Lukk <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> og åpne den igjen for å ta den i bruk. Den leser da filene dine på nytt med den bedre modellen. Filnavn og hurtig bildesøk fortsetter å virke imens; ord i dokumenter og skjermbilder kommer tilbake etter hvert som filene leses.</string>
+  <string name="models_update_title">En bedre modell er tilgjengelig</string>
+  <string name="models_update_body_reread">Når du legger den til, leser <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> filene dine på nytt. Det skjer mens telefonen lader, og søk virker fortsatt imens.</string>
+  <string name="models_update_body_light">Å legge den til gjør ikke at <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> må lese filene dine på nytt.</string>
+  <string name="models_update_get">Hent oppdateringen (%1$d MB)</string>
+  <string name="models_update_not_now">Ikke nå</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gikk tom for minne under denne handlingen. Prøv en mindre mappe eller lukk andre apper og prøv igjen.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> har ikke tillatelse til å åpne en av disse filene eller mappene.</string>
+  <string name="err_file_missing">En av disse filene ble flyttet eller fjernet før <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> rakk å bli ferdig.</string>
+  <string name="err_disk_full">Lagringsplassen er full. Frigjør litt plass og prøv igjen.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> er opptatt med å oppdatere biblioteket ditt. Vent et øyeblikk og prøv igjen.</string>
+  <string name="err_generic_action_failed">Noe gikk galt. Vent et øyeblikk og prøv igjen.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Talesøk</string>
+  <string name="pack_speech_benefit">Finner hva som ble sagt i videoer og talemeldinger: riktig fil først %1$d%% av gangene i stedet for %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Legger til omtrent %1$d sekund per minutt med video under lesing. Kun engelsk tale foreløpig.</item>
+    <item quantity="other">Legger til omtrent %1$d sekunder per minutt med video under lesing. Kun engelsk tale foreløpig.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Hurtigblikk for bilder</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Gjør hele galleriet ditt søkbart etter betydning på minutter i stedet for timer: omtrent %1$s bilde i timen i stedet for %2$d på en rimelig telefon (søk på engelsk). Full detalj fylles fortsatt inn bak.</item>
+    <item quantity="other">Gjør hele galleriet ditt søkbart etter betydning på minutter i stedet for timer: omtrent %1$s bilder i timen i stedet for %2$d på en rimelig telefon (søk på engelsk). Full detalj fylles fortsatt inn bak.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Kun engelske søk: søk på andre språk venter på full lesing. Full lesing går omtrent %1$d%% saktere mens den jobber, og bruker litt ekstra minne under lesing.</string>
+  <string name="pack_privacy_name">Slør forhåndsvisninger som ser private ut</string>
+  <string name="pack_privacy_benefit">Slører den lille forhåndsvisningen av et bilde som ser privat ut (nakenhet, undertøy), så noen som kaster et blikk over skulderen din ser mindre. Trykk på forhåndsvisningen for å vise det. Det bare sløres: ingenting skjules eller flyttes i resultatene.</string>
+  <string name="pack_privacy_cost">Den kan ta feil begge veier, og helsebilder (utslett, en ammende mor) kan bli slørt. Leser bilder i bakgrunnen under lading, og gjør full lesing omtrent %1$d%% saktere mens den jobber.</string>
+  <string name="pack_privacy_recommended">Anbefalt hvis du bruker hurtigsøk-panelet</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> går aldri på nett, så den kan ikke laste ned dette selv. Hent filen %1$s (%2$s) fra Crane AI Labs og kopier den til Nedlastinger-mappen på denne telefonen. Trykk deretter på Installer: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> kontrollerer filen og legger den til. Du kan slette .zip-filen etterpå.</string>
+  <string name="pack_how_to_add_play">Play leverer %1$s (%2$s) når du trykker på Installer. Ingenting annet trengs.</string>
+  <string name="notif_channel_name">Lærer telefonen din</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lærer telefonen din</string>
+  <string name="notif_getting_ready">Gjør klar…</string>
+  <string name="notif_reading_photo">Leser et bilde</string>
+  <string name="notif_reading_screenshot">Leser et skjermbilde</string>
+  <string name="notif_reading_video">Leser en video</string>
+  <string name="notif_reading_document">Leser et dokument</string>
+  <string name="notif_reading_recording">Leser et opptak</string>
+  <string name="notif_reading_file">Leser en fil</string>
+  <string name="notif_waiting_polite">Venter mens du bruker telefonen</string>
+  <string name="notif_waiting_other_app">Venter mens du bruker en annen app</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Åpner indeksen din</string>
+  <string name="index_opening_detail">Resultater vises når indeksen er klar.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kunne ikke åpne indeksen sin; prøver igjen</string>
+  <string name="open_problem_busy">En annen oppgave bruker den. Prøver igjen straks.</string>
+  <string name="open_problem_storage_full">Telefonens lagringsplass er full. Prøver igjen straks.</string>
+  <string name="open_problem_io">Telefonen kunne ikke lese den. Prøver igjen straks.</string>
+  <string name="open_problem_memory">Telefonen har lite minne. Prøver igjen straks.</string>
+  <string name="open_problem_other">Prøver igjen straks.</string>
+  <string name="open_problem_detail">De tidligere resultatene dine er trygge og ingenting ble slettet. Den prøver igjen av seg selv, eller trykk på Prøv igjen.</string>
+  <string name="keep_action">Fortsett å lære nå</string>
+  <string name="keep_action_hint">Holder skjermen på, dempet, slik at <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan lære mens du ikke bruker telefonen. Best på laderen. Telefonen forblir ulåst mens den kjører, så gjør dette bare på et sted du stoler på.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lærer filene dine</string>
+  <string name="keep_counts">%1$s av %2$s filer forstått</string>
+  <string name="keep_time_left">Tid igjen: %1$s</string>
+  <string name="keep_time_unknown">Regner ut hvor lang tid dette tar</string>
+  <string name="keep_charging">Lader</string>
+  <string name="keep_on_battery">Lader ikke. Det går raskere på laderen.</string>
+  <string name="keep_unlocked">Skjermen forblir på og telefonen forblir ulåst mens <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lærer. La den bare ligge på et sted du stoler på.</string>
+  <string name="keep_tap_to_stop">Trykk hvor som helst for å stoppe</string>
+  <string name="keep_stop_done_title">Helt ferdig</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> har lært alle filene dine. Søket kjenner dem nå.</string>
+  <string name="keep_stop_battery_title">Stoppet: lavt batterinivå</string>
+  <string name="keep_stop_battery">Batteriet er under 20 prosent. Koble til laderen, og start igjen fra fremdriftsskjermen.</string>
+  <string name="keep_stop_hot_title">Stoppet: telefonen er varm</string>
+  <string name="keep_stop_hot">Telefonen ble for varm, så <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> stoppet for å la den kjøle seg ned. Du kan starte igjen senere.</string>
+  <string name="keep_stop_unplugged_title">Stoppet: laderen ble koblet fra</string>
+  <string name="keep_stop_unplugged">Koble til laderen igjen, og start på nytt fra fremdriftsskjermen.</string>
+  <string name="keep_stop_charger_title">Venter på laderen</string>
+  <string name="keep_stop_charger">På batteri gjør <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bare det lette arbeidet, og det er ferdig. Koble til laderen, og start igjen.</string>
+  <string name="keep_stop_paused_title">Stoppet: læring er satt på pause</string>
+  <string name="keep_stop_paused">Åpne fremdriftsskjermen i <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> for å se hvorfor og fortsette.</string>
+  <string name="keep_screen_will_sleep">Skjermen slår seg nå av av seg selv som vanlig.</string>
+  <string name="keep_close">Lukk</string>
+  <string name="section_photos_videos_count">Bilder og videoer (%1$d)</string>
+  <string name="scope_add_files">Legg til filer</string>
+  <string name="scope_added_files_one">La til 1 mappe fra valgte filer</string>
+  <string name="scope_added_files_many">La til %1$d mapper fra valgte filer</string>
+  <string name="scope_added_files_partial">La til %1$d mappe(r); hoppet over %2$d ikke-støttede eller skybaserte fil(er).</string>
+  <string name="scope_add_files_bad">Kunne ikke lese mappen for disse filene. Velg filer lagret på denne enheten, ikke rene skyelementer.</string>
+  <string name="action_more_for_file">Flere handlinger for %1$s</string>
+  <string name="action_open_containing_folder">Åpne overordnet mappe</string>
+  <string name="action_copy_file_path">Kopier filbane</string>
+  <string name="action_open_with">Åpne med…</string>
+  <string name="snack_path_copied">Filbane kopiert</string>
+  <string name="snack_no_folder_app">Fant ingen filbehandler for å åpne denne mappen.</string>
+  <string name="report_copy">Kopier rapport</string>
+  <string name="report_copied">Rapport kopiert</string>
+  <string name="player_play">Spill av</string>
+  <string name="player_pause">Pause</string>
+  <string name="player_rewind_10">10 sekunder tilbake</string>
+  <string name="player_forward_10">10 sekunder frem</string>
+  <string name="player_jump_match">Hopp til %1$s</string>
+  <string name="player_open_external">Åpne i app</string>
+  <string name="player_error">Denne filen kunne ikke spilles av her.</string>
+  <string name="player_loading">Laster avspilling…</string>
+  <string name="player_seek_position">Avspillingsposisjon</string>
+  <string name="action_preview">Forhåndsvis</string>
+  <string name="action_show_preview">Vis forhåndsvisning</string>
+  <string name="preview_loading">Laster forhåndsvisning…</string>
+  <string name="preview_unavailable">Forhåndsvisning er ikke tilgjengelig for denne filen.</string>
+  <string name="preview_empty">Denne filen er tom.</string>
+  <string name="preview_truncated">Viser de første %1$d radene</string>
+  <string name="preview_bytes_truncated">Viser den første delen av denne filen</string>
+  <string name="preview_rows_cols">%1$d rader · %2$d kolonner</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> er låst</string>
+  <string name="lock_body">Lås opp med telefonens fingeravtrykk, ansikt, PIN eller mønster.</string>
+  <string name="lock_button">Lås opp</string>
+  <string name="quick_device_locked">Lås opp telefonen for å søke.</string>
+  <string name="lock_prompt_title">Lås opp <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Bruk telefonens skjermlås</string>
+  <string name="settings_section_privacy">Personvern</string>
+  <string name="privacy_lock_title">Lås <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Be om fingeravtrykk, ansikt, PIN eller mønster før noe vises.</string>
+  <string name="privacy_lock_needs_screen_lock">Sett opp en skjermlås på telefonen først (Innstillinger, Sikkerhet). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bruker samme opplåsing.</string>
+  <string name="privacy_lock_on_prompt">Slå på lås for <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Slå av lås for <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Lås igjen etter</string>
+  <string name="privacy_lock_after_now">Hver gang</string>
+  <string name="privacy_lock_after_minutes">%1$d min</string>
+  <string name="privacy_lock_after_hint">Hvor lenge <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan ligge i bakgrunnen før den spør igjen. Den låses også når skjermen slås av.</string>
+  <string name="privacy_recents_title">Skjul <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> i nylige apper</string>
+  <string name="privacy_recents_hint">Kortet til <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> blir tomt i oversikten over nylige apper. Ulempe: skjermbilder av <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> blokkeres også.</string>
+  <string name="privacy_show_title">Vis sensitive resultater</string>
+  <string name="privacy_show_hint">Av: filer du merker som sensitive, og filer i private mapper, holdes utenfor resultater og hurtigpanelet til du låser dem opp.</string>
+  <string name="privacy_show_prompt">Vis sensitive resultater</string>
+  <string name="privacy_pin_note">Alle som kan telefonens PIN-kode kan vise sensitive resultater. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> har ingen egen PIN-kode.</string>
+  <string name="privacy_no_screen_lock_note">Telefonen din har ingen skjermlås, så alle som holder den kan åpne <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> og se alt. Sett opp en skjermlås for å beskytte den.</string>
+  <string name="privacy_folders_title">Private mapper</string>
+  <string name="privacy_folders_hint">Alt i en privat mappe behandles som sensitivt. I motsetning til utelatte mapper leses den fortsatt, så du kan søke i den etter opplåsing.</string>
+  <string name="privacy_folders_empty">Ingen private mapper.</string>
+  <string name="privacy_folders_add">Legg til privat mappe</string>
+  <string name="privacy_folders_bad">Den mappen kan ikke merkes som privat. Velg en mappe på telefonens hovedlagring.</string>
+  <string name="privacy_folders_remove">Slutt å behandle %1$s som privat</string>
+  <string name="privacy_folders_remove_prompt">Gjør mappen ikke-privat</string>
+  <string name="onb_lock_title">Lås <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (valgfritt)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan be om telefonens fingeravtrykk, ansikt, PIN eller mønster før noe vises, slik at ingen som låner telefonen kan søke i den. Du kan endre dette i Innstillinger.</string>
+  <string name="onb_lock_action">Slå på lås</string>
+  <string name="onb_lock_on">Låsen er på</string>
+  <string name="onb_lock_no_screen_lock">Telefonen din har ingen skjermlås ennå. Sett opp en i telefonens Innstillinger for å bruke dette.</string>
+  <string name="privacy_hidden_chip">%1$d skjult</string>
+  <string name="privacy_hidden_action">Vis</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">%1$d sensitivt resultat er skjult. Dobbelttrykk for å låse opp og vise det.</item>
+    <item quantity="other">%1$d sensitive resultater er skjult. Dobbelttrykk for å låse opp og vise dem.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Sensitive resultater vist</string>
+  <string name="privacy_shown_action">Skjul</string>
+  <string name="privacy_reveal_title">Vis sensitive resultater</string>
+  <string name="privacy_reveal_subtitle">Bruk telefonens skjermlås</string>
+  <string name="action_mark_sensitive">Merk som sensitiv</string>
+  <string name="action_unmark_sensitive">Ikke sensitiv</string>
+  <string name="snack_marked_sensitive">Merket som sensitiv. Den er nå skjult fra resultatene.</string>
+  <string name="snack_unmarked_sensitive">Ikke lenger sensitiv.</string>
+  <string name="sensitive_share_title">Dele et sensitivt element?</string>
+  <string name="sensitive_share_body">Du merket dette som sensitivt. Den som mottar det kan beholde det og sende det videre.</string>
+  <string name="sensitive_share_confirm">Del</string>
+  <string name="sensitive_copy_title">Kopiere et sensitivt element?</string>
+  <string name="sensitive_copy_body">Du merket dette som sensitivt. Alt du limer det inn i mottar selve filen.</string>
+  <string name="sensitive_copy_confirm">Kopier</string>
+  <string name="sensitive_cancel">Avbryt</string>
+  <string name="settings_section_previews">Forhåndsvisninger</string>
+  <string name="settings_blur_title">Slør forhåndsvisninger som ser private ut</string>
+  <string name="settings_blur_hint">Automatisk, så den kan ta feil. Bare det lille bildet sløres; filen finnes fortsatt. Trykk på øyet for å vise det.</string>
+  <string name="settings_blur_panel_title">Slør i hurtigsøk</string>
+  <string name="settings_blur_panel_hint">Automatisk, så den kan ta feil. På som standard her, fordi panelet åpnes over andre apper. Å vise et bilde krever at telefonen er låst opp.</string>
+  <string name="settings_blur_needs_pack">Krever tillegget «Slør forhåndsvisninger som ser private ut» nedenfor. Før det er lagt til, sløres ingenting.</string>
+  <string name="action_show_picture">Vis bilde</string>
+  <string name="preview_hidden">forhåndsvisning skjult, kan være privat</string>
+  <string name="preview_checking">forhåndsvisning skjult til den er sjekket</string>
+  <string name="quick_unlock_to_show">Lås opp telefonen for å vise dette bildet.</string>
+  <string name="quick_name">Hurtigsøk</string>
+  <string name="quick_shortcut_long">Hurtigsøk i filene dine</string>
+  <string name="quick_widget_hint">Søk i filene dine</string>
+  <string name="quick_widget_description">Et søkefelt som åpner hurtigsøket til <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> over appen du er i.</string>
+  <string name="quick_hint">Søk i filene dine</string>
+  <string name="quick_close">Lukk hurtigsøk</string>
+  <string name="quick_clear">Tøm</string>
+  <string name="quick_nothing">Ingenting funnet for «%1$s».</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lærer fortsatt filene dine, så dette kan endre seg.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> har ikke lest filene dine ennå. Åpne <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> for å starte.</string>
+  <string name="quick_open_findr">Åpne <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Ser etter betydning…</string>
+  <string name="quick_copied">Kopiert. Lim den inn i chatten.</string>
+  <string name="quick_copy_failed">Kunne ikke kopiere denne filen.</string>
+  <string name="quick_no_app">Ingen app kan åpne denne filen.</string>
+  <string name="quick_add_tile_title">Legge til Hurtigsøk i hurtiginnstillingene?</string>
+  <string name="quick_add_tile_body">Da kan du søke i filene dine fra hvilken som helst app med to sveip.</string>
+  <string name="quick_add_tile_yes">Legg til flis</string>
+  <string name="quick_add_tile_no">Ikke nå</string>
+  <string name="quick_widget_hint_expanded">Søk i bilder, PDF-er, tale…</string>
+  <string name="quick_widget_chip_photos">Bilder</string>
+  <string name="quick_widget_chip_docs">PDF-er</string>
+  <string name="quick_widget_chip_screens">Skjerm</string>
+  <string name="quick_widget_chip_voice">Tale</string>
+  <string name="quick_widget_chip_video">Video</string>
+  <string name="quick_full_app">Full app</string>
+  <string name="quick_settings_card_title">Søk fra startskjermen</string>
+  <string name="quick_settings_card_body">Legg til et søkefelt på startskjermen for å finne bilder, kvitteringer og notater fra hvilken som helst app.</string>
+  <string name="quick_settings_add_widget">Legg til på startskjermen</string>
+  <string name="quick_settings_add_tile">Legg til hurtiginnstillingsflis</string>
+  <string name="quick_settings_pin_manual_hint">Trykk og hold på startskjermen, åpne Widgeter og velg <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Sjekk startskjermen for å plassere søkefeltet.</string>
+  <string name="quick_settings_tile_added">Hurtigsøk-flis lagt til.</string>
+  <string name="quick_share_action">Del</string>
+  <string name="quick_calc_label">Resultat</string>
+  <string name="quick_calc_copy">Kopier</string>
+  <string name="quick_calc_copied">Kopiert</string>
+  <string name="settings_storage_remove_named">Fjern <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Vis hele teksten for <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Skjul hele teksten for <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Problem</string>
+  <string name="action_find_similar">Finn lignende</string>
+  <string name="action_find_similar_help">Finn lignende viser bilder som ser ut som dette.</string>
+  <string name="similar_chip">Ligner på %1$s</string>
+  <string name="similar_remove">Slutt å finne lignende</string>
+  <string name="similar_nothing_body">Ingenting i filene dine ligner på %1$s ennå.</string>
+  <string name="sort_best">Beste treff</string>
+  <string name="sort_newest">Endret dato (nyeste)</string>
+  <string name="sort_oldest">Endret dato (eldste)</string>
+  <string name="sort_created_newest">Opprettet dato (nyeste)</string>
+  <string name="sort_created_oldest">Opprettet dato (eldste)</string>
+  <string name="sort_largest">Største</string>
+  <string name="sort_smallest">Minste</string>
+  <string name="sort_name">A til Å</string>
+  <string name="sort_chip_best">Treff</string>
+  <string name="sort_chip_newest">Nyeste</string>
+  <string name="sort_chip_oldest">Eldste</string>
+  <string name="sort_chip_created_newest">Opprettet</string>
+  <string name="sort_chip_created_oldest">Opprettet</string>
+  <string name="sort_chip_largest">Største</string>
+  <string name="sort_chip_smallest">Minste</string>
+  <string name="sort_chip_name">Navn</string>
+  <string name="sort_group">Sorter etter</string>
+  <string name="subtype_group">Filtype</string>
+  <string name="subtype_all">Alle typer</string>
+  <string name="subtype_remove">Fjern filtypefilter</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Tekst &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Tekst / MD</string>
+  <string name="subtype_code_menu">Kode &amp; data (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Kode / data</string>
+  <string name="view_mode_group">Visningsmodus</string>
+  <string name="view_grid">Rutenett</string>
+  <string name="view_list">Liste</string>
+  <string name="label_modified_short">Endr. %1$s</string>
+  <string name="label_created_short">Oppr. %1$s</string>
+  <string name="date_any_time">Dato</string>
+  <string name="date_group">Dato</string>
+  <string name="date_today">I dag</string>
+  <string name="date_yesterday">I går</string>
+  <string name="date_this_week">Denne uken</string>
+  <string name="date_last_week">Forrige uke</string>
+  <string name="date_this_month">Denne måneden</string>
+  <string name="date_last_month">Forrige måned</string>
+  <string name="date_this_year">I år</string>
+  <string name="date_last_year">I fjor</string>
+  <string name="date_weekend">Forrige helg</string>
+  <string name="date_last_night">I går kveld</string>
+  <string name="date_this_morning">I morges</string>
+  <string name="date_this_afternoon">I ettermiddag</string>
+  <string name="date_this_evening">I kveld</string>
+  <string name="date_yesterday_morning">I går morges</string>
+  <string name="date_yesterday_afternoon">I går ettermiddag</string>
+  <string name="date_yesterday_evening">I går kveld</string>
+  <string name="date_pick_range">Velg datoer…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Fjern datofilter</string>
+  <string name="date_from_words">%1$s, fra søkeordene dine</string>
+  <string name="date_picker_title">Velg første og siste dag</string>
+  <string name="date_picker_ok">Bruk</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Siste %d dag</item>
+    <item quantity="other">Siste %d dager</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Siste %d uke</item>
+    <item quantity="other">Siste %d uker</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Siste %d måned</item>
+    <item quantity="other">Siste %d måneder</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Siste %d år</item>
+    <item quantity="other">Siste %d år</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">%d dag siden</item>
+    <item quantity="other">%d dager siden</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">%d uke siden</item>
+    <item quantity="other">%d uker siden</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">%d måned siden</item>
+    <item quantity="other">%d måneder siden</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">%d år siden</item>
+    <item quantity="other">%d år siden</item>
+  </plurals>
+  <string name="action_select">Velg</string>
+  <plurals name="select_count">
+    <item quantity="one">%d valgt</item>
+    <item quantity="other">%d valgt</item>
+  </plurals>
+  <string name="select_all">Velg alle</string>
+  <string name="select_none">Velg ingen</string>
+  <string name="select_exit">Avslutt valg</string>
+  <string name="select_share_limit">Du kan dele opptil %d filer om gangen.</string>
+  <string name="sensitive_share_body_many">Noen av disse er merket som sensitive. Den som mottar dem kan beholde dem og sende dem videre.</string>
+  <string name="sensitive_copy_body_many">Noen av disse er merket som sensitive. Alt du limer dem inn i mottar selve filene.</string>
+  <string name="snack_marked_sensitive_many">Merket som sensitive. De er nå skjult fra resultatene.</string>
+  <string name="snack_unmarked_sensitive_many">Merking fjernet. De kan vises i resultatene igjen.</string>
+  <string name="nothing_in_dates">Ingenting funnet i %1$s. Prøv en annen dato.</string>
+  <string name="pack_speech_lg_name">Tale på luganda</string>
+  <string name="pack_speech_nyn_name">Tale på runyankole</string>
+  <string name="pack_speech_ach_name">Tale på acholi</string>
+  <string name="pack_speech_sw_name">Tale på swahili</string>
+  <string name="pack_speech_xog_name">Tale på lusoga (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Swahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Finner hva som ble sagt i talemeldinger og videoer på %1$s, som engelsk talesøk ikke kan lese. I testene våre kom riktig talemelding først %2$d%% av gangene, mot %3$d%% uten.</string>
+  <string name="pack_speech_language_cost">Leser tale som ikke er på engelsk en gang til, så disse filene tar lengre tid å lese, og det er ikke perfekt: forvent noen feil ord. Engelsk tale leses akkurat som før. Ett talespråk om gangen; det trenger ekstra minne bare mens det jobber.</string>
+  <string name="switch_on">På</string>
+  <string name="switch_off">Av</string>
+  <string name="language_title">Velg språk</string>
+  <string name="language_intro">Skjermbildene i <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> blir på dette språket. Du kan endre det senere i Innstillinger.</string>
+  <string name="language_system">Telefonens språk</string>
+  <string name="language_system_hint">Følger telefonens innstillinger</string>
+  <string name="language_preview">Forhåndsvisning</string>
+  <string name="settings_language">Språk</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">%1$d så langt · betydning straks</item>
+    <item quantity="other">%1$d så langt · betydning straks</item>
+  </plurals>
+  <string name="search_status_words">Ord nå · betydning straks</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d funnet</item>
+    <item quantity="other">%1$d funnet</item>
+  </plurals>
+  <string name="action_share_file">Del %1$s</string>
+  <string name="action_copy_file">Kopier %1$s</string>
+  <string name="preview_hidden_words">Ser privat ut · trykk for å se</string>
+  <string name="preview_checking_words">Sjekker · trykk for å se</string>
+  <string name="filter_group">Vis hvilke filer</string>
+  <string name="typing_learning">Lærer fortsatt: %1$s av %2$s · flere resultater kan dukke opp</string>
+  <string name="typing_learning_charger">Lærer fortsatt: %1$s av %2$s · resten når du lader</string>
+  <string name="typing_learning_paused">Lært %1$s av %2$s så langt · flere resultater kan dukke opp</string>
+  <string name="settings_colours">Farger</string>
+  <string name="colours_sunlight">Sollys</string>
+  <string name="colours_sunlight_hint">Varmt papir og én gulfarge, lett å lese i sterkt sollys.</string>
+  <string name="colours_wallpaper">Bakgrunnsfarger</string>
+  <string name="colours_wallpaper_hint">Henter fargene fra bakgrunnsbildet ditt, og endres når det endres.</string>
+  <string name="settings_brightness">Lys eller mørk</string>
+  <string name="strip_group">Bilder fra videoen rundt %1$s</string>
+  <string name="strip_open_at">Åpne videoen ved %1$s</string>
+  <string name="strip_open_at_match">Åpne videoen ved %1$s, trefføyeblikket</string>
+  <string name="strip_peek_label">Vis bilder rundt dette øyeblikket</string>
+  <string name="strip_peek_around">Rundt %1$s</string>
+  <string name="strip_peek_hint">Trykk på et bilde for å åpne videoen på det stedet.</string>
+</resources>

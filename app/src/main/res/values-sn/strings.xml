@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Gwaro</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Mufananidzo</string>
+  <string name="kind_screenshot">Mufananidzo wesikirini</string>
+  <string name="kind_video">Vhidhiyo</string>
+  <string name="kind_audio">Odhiyo</string>
+  <string name="kind_other">Faira</string>
+  <string name="filter_all">Zvose</string>
+  <string name="filter_photos">Mifananidzo</string>
+  <string name="filter_screenshots">Mifananidzo yesikirini</string>
+  <string name="filter_videos">Mavhidhiyo</string>
+  <string name="filter_documents">Magwaro</string>
+  <string name="filter_audio">Odhiyo</string>
+  <string name="kind_plural_screenshots">Mifananidzo yesikirini</string>
+  <string name="kind_plural_photos">Mifananidzo</string>
+  <string name="kind_plural_documents">Magwaro nemaPDF</string>
+  <string name="kind_plural_videos">Mavhidhiyo</string>
+  <string name="kind_plural_audio">Odhiyo</string>
+  <string name="section_photos_videos">Mifananidzo nemavhidhiyo</string>
+  <string name="section_documents_text">Magwaro nemanyorwa</string>
+  <string name="section_recent_documents">Magwaro achangoburwa</string>
+  <string name="section_recent_photos_videos">Mifananidzo nemavhidhiyo achangoburwa</string>
+  <string name="badge_page">pj. %1$d</string>
+  <string name="badge_at_time">pa %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">peji %d</item>
+    <item quantity="other">mapeji %d</item>
+  </plurals>
+  <string name="action_open">Vhura</string>
+  <string name="action_share">Govera</string>
+  <string name="action_copy">Kopa</string>
+  <string name="action_show_folder">Ratidza muforodha</string>
+  <string name="action_more">Zvimwe zviito</string>
+  <string name="snack_copied">Zvakopwa</string>
+  <string name="meter_title_not_started">Haisati yatanga kuverenga</string>
+  <string name="meter_title_scanning">Iri kuongorora foni yako</string>
+  <string name="meter_title_indexing">Iri kudzidza mafaira ako</string>
+  <string name="meter_title_needs_models">Iri kumirira mamodheru ekutsvaga</string>
+  <string name="meter_title_up_to_date">Zvose zvakagadzirira</string>
+  <string name="meter_title_error">Pane chakanganisika</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ichatanga kana yava kukwanisa kuona mafaira ako.</string>
+  <string name="meter_sub_scanning">Mafaira %1$s awanikwa kusvika pari zvino.</string>
+  <string name="meter_sub_names_first">Mazita nemashoko kutanga, kuti ugone kutotanga kutsvaga.</string>
+  <string name="meter_sub_progress_eta">%1$s pa %2$s zvanzwisiswa · kwasara chingangoita %3$s</string>
+  <string name="meter_sub_progress_estimating">%1$s pa %2$s zvanzwisiswa · iri kuverenga nguva yasara</string>
+  <string name="meter_sub_needs_charger">Mazita nemashoko izvozvi. Kunzwisisa zvinoreva kunotanga paunochaja.</string>
+  <string name="meter_sub_needs_models">Mazita nemashoko zviri kushanda izvozvi. Kunzwisisa zvinoreva kunotanga kana mamodheru ari pafoni yako.</string>
+  <string name="meter_sub_reembed">Iri kuvandudza mifananidzo pamodheru itsva: %1$s pa %2$s. Kutsvaga kunoramba kuchishanda.</string>
+  <string name="meter_sub_reembed_eta">Iri kuvandudza mifananidzo pamodheru itsva: %1$s pa %2$s · kwasara chingangoita %3$s</string>
+  <string name="meter_sub_reembed_battery">Iri kuvandudza mifananidzo pamodheru itsva: %1$s pa %2$s. Zvasara zvinoenderera mberi paunochaja.</string>
+  <string name="meter_sub_light_reading">Iri kuverenga mifananidzo yako kuti utsvage nekukasika. Kunaka kwakazara kunopera paunochaja.</string>
+  <string name="meter_sub_light_done">Zvose zvava kutsvagika izvozvi. Kunaka kwakazara kunopera paunochaja.</string>
+  <string name="meter_sub_paused">%1$s pa %2$s zvanzwisiswa. Kutsvaga kuchiri kushanda.</string>
+  <string name="meter_sub_up_to_date">Mafaira %1$s akagadzirira kutsvagwa.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">Mafaira %1$s akagadzirira kutsvagwa. %2$d harina kukwanisa kuverengwa, asi uchiri kugona kuriwana nezita.</item>
+    <item quantity="other">Mafaira %1$s akagadzirira kutsvagwa. %2$d haana kukwanisa kuverengwa, asi uchiri kugona kuawana nezita.</item>
+  </plurals>
+  <string name="meter_sub_error">Baya kuti uone ruzivo.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d muzana zvanzwisiswa.</string>
+  <string name="meter_open_details">Ratidza ruzivo rwekuverenga</string>
+  <string name="pause_not_charging">Iri kumirira chaja</string>
+  <string name="pause_not_charging_detail">Kuverenga zvose zvakazara kunoshandisa bhatiri rakawanda, saka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inoita chikamu ichocho kana foni ichichaja. Kutsvaga kunoshanda panguva iyi.</string>
+  <string name="pause_too_hot">Iri kutonhorera</string>
+  <string name="pause_too_hot_detail">Foni iri kupisa, saka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iri kumbomira kuti iichengetedze. Inozoenderera mberi yoga kana foni yatonhora.</string>
+  <string name="pause_battery_low">Bhatiri rava pasi</string>
+  <string name="pause_battery_low_detail">Bhatiri riri pasi pe30%%, saka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inoverenga mazita nemashoko chete kuchengetedza rasara. Inozoenderera mberi yoga kana foni yachaja.</string>
+  <string name="pause_user">Zvambomiswa newe</string>
+  <string name="pause_user_detail">Kuverenga kwambomiswa. Kutsvaga kuchiri kushanda pane izvo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yatodzidza.</string>
+  <string name="pause_no_permission">Inoda mvumo yemafaira ako</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> haikwanisi kuona mafaira ako kusvikira wabvumira Mvumo yemafaira ose. Inoaverenga chete uye haimbochinji chinhu.</string>
+  <string name="pause_storage_low">Nzvimbo yekuchengetera yefoni yava kuda kuzara</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inoda nzvimbo shoma yekuchengetera indekisi yayo. Sunungura nzvimbo uye ichaenderera mberi.</string>
+  <string name="action_pause">Mbomira</string>
+  <string name="action_resume">Enderera mberi</string>
+  <string name="action_read_on_battery">Verenga nebhatiri zvisinei</string>
+  <string name="action_allow_access">Bvumira kupinda</string>
+  <string name="action_free_space">Sunungura nzvimbo</string>
+  <string name="action_retry">Edza zvakare</string>
+  <string name="eta_under_minute">pasi peminiti</string>
+  <string name="eta_minutes">mamin. %d</string>
+  <string name="eta_hours_single">maawa %d</string>
+  <string name="eta_hours_range">maawa %1$d kusvika %2$d</string>
+  <string name="eta_while_charging">%1$s pachaja</string>
+  <string name="sheet_title">Iri kuverenga mafaira ako</string>
+  <string name="sheet_detail_up_to_date">Faira rega rega rinoonekwa ne<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> rakagadzirira. Matsva anotorwa paanongosvika.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iri kugadzira rondedzero yemafaira ako. Izvi zvinotora miniti imwe kana maviri.</string>
+  <string name="sheet_detail_light_on_battery">Mazita nemashoko zviri kuverengwa izvozvi uye mifananidzo inoongororwa nekukasika, saka kutsvaga kwava kushanda. Kunaka kwakazara, kunopa mhinduro dzakanakisisa, kunopera kana foni ichichaja.</string>
+  <string name="sheet_detail_needs_charger">Mazita nemashoko zviri kuverengwa izvozvi, saka kutsvaga kwava kushanda. Kunzwisisa zviri mumifananidzo nemagwaro kunotanga kana foni ichichaja.</string>
+  <string name="sheet_detail_needs_models">Mazita nemashoko zviri kuverengwa izvozvi, saka kutsvaga kwava kushanda. Kunzwisisa zviri mumifananidzo nemagwaro kunotanga kana mamodheru ekutsvaga ari pafoni. Kuchaja hakutangisi izvi izvozvo zvisati zvaitika.</string>
+  <string name="sheet_detail_indexing">Mazita nemashoko zvinotanga, saka kutsvaga kunoshanda nekukasika. Kunzwisisa zviri mumifananidzo nemagwaro kunotora nguva yakareba, uye kwakanakisisa usiku pachaja.</string>
+  <string name="sheet_detail_error">Kuverenga kwamira zvisingatarisirwi. Mhinduro dzako dzekare dzakachengeteka.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> haisati yatanga kuverenga.</string>
+  <string name="sheet_by_kind">Nemhando yefaira</string>
+  <string name="sheet_reading_now">Iri kuverenga izvozvi</string>
+  <string name="sheet_resumes_by_itself">Inozoenderera mberi yoga kana izvi zvagadziriswa.</string>
+  <string name="level_searchable">Zvinotsvagika nezita nemashoko</string>
+  <string name="level_searchable_hint">Nekukasika. Zvinokuita kuti uwane faira nezvakanyorwa mariri.</string>
+  <string name="level_understood">Zvanwisisiwa nezvinoreva</string>
+  <string name="level_understood_hint">Zvishoma nezvishoma. Zvinokuita kuti uwane faira nezvarinotaura nezvazvo.</string>
+  <string name="level_quicklook">Kutarisa nekukasika: mifananidzo nemavhidhiyo</string>
+  <string name="level_quicklook_hint">Nekukasika. Modheru duku inowana mifananidzo nezviri mairi, pakutsvaga neChiRungu. Ruzivo rwakazara runoitsiva sezvo mufananidzo wega wega unonzwisiswa.</string>
+  <string name="meter_quicklook">Kutarisa nekukasika: mifananidzo %1$s pa %3$s · Ruzivo rwakazara: %2$s pa %3$s</string>
+  <string name="level_a11y">%1$s: %2$s pa %3$s</string>
+  <string name="count_of">%1$s pa %2$s</string>
+  <string name="stat_time_left">Nguva yasara</string>
+  <string name="stat_speed">Spidhi</string>
+  <string name="stat_index_size">Kukura kweindekisi</string>
+  <string name="stat_model_size">Kukura kwemodheru</string>
+  <string name="stat_when_charging">Inotanga pachaja</string>
+  <string name="stat_estimating">Iri kuverenga</string>
+  <string name="stat_measuring">Iri kuyera</string>
+  <string name="stat_done">Zvapera</string>
+  <string name="stat_rate_value">mafaira %1$s/awa</string>
+  <string name="onb_next">Zvinotevera</string>
+  <string name="onb_back">Dzoka</string>
+  <string name="onb_start">Tanga <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inoda Mvumo yemafaira ose isati yatanga</string>
+  <string name="onb_allow_access">Bvumira mvumo yemafaira</string>
+  <string name="onb_page_of">Nhanho %1$d pa %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inowana magwaro, mifananidzo nemifananidzo yako yesikirini nezvainotaura nezvainoratidza.</string>
+  <string name="welcome_point_ai_body">AI inonzwisisa mafaira ako inoshanda pafoni ino. Hapana chinotumirwa kusevha.</string>
+  <string name="welcome_point_reads_title">Inongoverenga mafaira ako chete</string>
+  <string name="welcome_point_reads_body">Haimbochinji, kufambisa kana kudzima chinhu. Unogona kudzima zvayadzidza chero nguva.</string>
+  <string name="onb_choose_folders">Sarudza maforodha</string>
+  <string name="onb1_eyebrow">Chakavanzika kubva pakugadzirwa</string>
+  <string name="onb1_title">Mafaira ako haambobudi mufoni ino.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inowana magwaro, maPDF, mifananidzo yesikirini, mifananidzo, mameme nemavhidhiyo nezvazvinotaura nezvazvinoratidza. Zvose izvi zvinoitika pano, pafoni ino.</string>
+  <string name="onb1_point_internet_title">Hapana mvumo yeindateneti</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> haikwanisi kubatana neindateneti zvachose. Android pachayo inoidzivirira kutumira chero chinhu kunze.</string>
+  <string name="onb1_point_model_title">AI inogara pafoni yako</string>
+  <string name="onb1_point_model_body">Modheru inonzwisisa mafaira ako, EmbeddingGemma 2 yeGoogle, inoshanda pafoni ino. Hapana chinotumirwa kusevha kuti chinzwisiswe.</string>
+  <string name="onb1_point_delete_title">Ndiwe unotonga</string>
+  <string name="onb1_point_delete_body">Svetuka chero forodha, kana kudzima zvose zvakadzidzwa ne<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, chero nguva yaunoda.</string>
+  <string name="onb2_eyebrow">Chinotevera</string>
+  <string name="onb2_title">Kutsvaga kunoshanda mumaminitsi. Kunzwisisa kunotora usiku humwe.</string>
+  <string name="onb2_step1_title">Mumaminitsi mashoma</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inogadzira rondedzero yemafaira ako uye inodzidza mazita awo nemashoko ari mukati mawo. Unogona kutsvaga ipapo ipapo.</string>
+  <string name="onb2_step2_title">Mumaawa anotevera</string>
+  <string name="onb2_step2_body">Zvadaro inodzidza zviri mumufananidzo wega wega negwaro, kuitira kuti kutsvaga sekuti “risiti remari yechikoro” kuwane chairo kunyangwe mashoko iwayo asimo mariri. Iri ibasa rinononoka pafoni.</string>
+  <string name="onb2_step3_title">Kunyanya pakuchaja</string>
+  <string name="onb2_step3_body">Kuchengetedza bhatiri rako, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inoita chikamu chinononoka iri pachaja. Isiye yakabatana nechaja usiku humwe chete. Unogona kutarisa mafambiro, kumbomisa, kana kuchinja izvi chero nguva.</string>
+  <string name="onb3_eyebrow">Mvumo mbiri</string>
+  <string name="onb3_title">Rega <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ione mafaira ako</string>
+  <string name="onb3_files_title">Mvumo yemafaira ose</string>
+  <string name="onb3_files_body">Inodiwa kuona mafaira mumaforodha ose, semagwaro eWhatsApp. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inongoverenga chete. Haimbochinji, kufambisa kana kudzima chinhu.</string>
+  <string name="onb3_files_action">Vhura zvigadziriso</string>
+  <string name="onb3_files_granted">Zvabvumirwa</string>
+  <string name="onb3_files_hint">Murondedzero inozovhurika, batidza “Bvumira mvumo yekutonga mafaira ose”, wobva wadzoka.</string>
+  <string name="onb3_notif_title">Zviziviso (sarudzo)</string>
+  <string name="onb3_notif_body">Kuti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ingokuudza chete kana yapedza kuverenga. Hapana chimwe.</string>
+  <string name="onb3_notif_action">Bvumira</string>
+  <string name="onb3_notif_granted">Zvabvumirwa</string>
+  <string name="onb4_eyebrow">Zvekuwedzera zvesarudzo</string>
+  <string name="onb4_title">Wedzera zvimwe?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inoshanda kunyangwe pasina izvi. Chimwe nechimwe chinoita kuti chinhu chimwe chiite nani. Chimwe nechimwe ifaira raunokopera muDownloads, nekuti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> haimbopindi paindaneti.</string>
+  <string name="onb4_add">Wedzera</string>
+  <string name="onb4_not_now">Kwete izvozvi</string>
+  <string name="onb4_added">Zvewedzerwa</string>
+  <string name="onb4_skipped">Zvasvetukwa. Unogona kuzviwedzera gare gare.</string>
+  <string name="onb4_footer">Unogona kuchinja izvi gare gare muZvigadziriso → Zvekuwedzera.</string>
+  <string name="search_hint">Tsvaga mafaira ako</string>
+  <string name="search_hint_a11y">Tsvaga mafaira ako nezvaanotaura kana zvaanoratidza</string>
+  <string name="search_clear">Bvisa kutsvaga</string>
+  <string name="search_searching">Iri kutsvaga</string>
+  <string name="search_settings">Zvigadziriso</string>
+  <string name="search_nothing_title">Hapana chawanikwa</string>
+  <string name="search_nothing_body">Hapana faira rinoenderana na “%1$s”.</string>
+  <string name="search_nothing_try_all">Edza mashoko mashoma kana akasiyana, kana kutsvaga muZvose.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ichiri kudzidza mafaira ako, saka izvi zvinogona kuchinja. Edza zvakare gare gare.</string>
+  <string name="search_repairing_note">Kutsvaga kuri kuzvigadzirisa. Mazita nemashoko zvichiri kushanda; kutsvaga nezvinoreva kunodzoka mumaminitsi mashoma.</string>
+  <string name="search_incomplete_note">Mazita nemashoko zviri kushanda izvozvi. Kutsvaga nezvinoreva kuchiri kudzidzwa, saka dzimwe mhinduro dzinogona kubuda.</string>
+  <string name="search_incomplete_note_charger">Mazita nemashoko zviri kushanda izvozvi. Kutsvaga nezvinoreva (sekuti “boda” pamufananidzo wemudhudhudhu) kunotanga kana foni ichichaja.</string>
+  <string name="search_weak_toggle">Mhinduro dzisina kusimba (%1$d)</string>
+  <string name="search_weak_only">Hapana mhinduro dzakasimba. Idzi ndidzo dziri pedyo.</string>
+  <string name="search_weak_expand">Ratidza mhinduro dzisina kusimba</string>
+  <string name="search_weak_collapse">Viga mhinduro dzisina kusimba</string>
+  <string name="search_fresh_title">Hapana chekuratidza pari zvino</string>
+  <string name="search_fresh_body">Kana <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yangoona mafaira ako, matsva anozobuda pano. Nyora pamusoro kuti utsvage.</string>
+  <string name="search_recent_empty_filter">Hapana mafaira emhando iyi pari zvino.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> haisati yakwanisa kuona mafaira ako</string>
+  <string name="access_banner_body">Bvumira Mvumo yemafaira ose kuti iaverenge. Haimbochinji chinhu.</string>
+  <string name="snack_no_app">Hapana epu pafoni ino inogona kuvhura faira iri.</string>
+  <string name="snack_sample">Iri ifaira remuenzaniso, saka harikwanisi kuvhurwa.</string>
+  <string name="settings_title">Zvigadziriso</string>
+  <string name="settings_back">Dzoka</string>
+  <string name="settings_section_reading">Kuverenga</string>
+  <string name="learn_speed_title">Spidhi yekudzidza</string>
+  <string name="learn_gentle">Zvinyoronyoro</string>
+  <string name="learn_gentle_hint">Inoverenga kana ichichaja chete, nemathiredhi mashoma. Bhatiri nekupisa kushoma; chero chitsva chinomirira chaja.</string>
+  <string name="learn_balanced">Zvakaenzana</string>
+  <string name="learn_balanced_hint">Nzira yakajairika. Chaja inoverenga mifananidzo yako yose; pabhatiri mafaira matsva nekutarisa nekukasika chete ndizvo zvinoshanda.</string>
+  <string name="learn_fast">Nekukasika</string>
+  <string name="learn_fast_hint">Inoverenga zvose nepabhatiri futi uye inomira chete paunenge uchishandisa imwe epu. Inopedza nekukasika, inoshandisa bhatiri rakawanda uye inopisa zvakanyanya.</string>
+  <string name="settings_section_kinds">Zvekuverenga</string>
+  <string name="settings_recordings">Mashoko enzwi nemarekodhi</string>
+  <string name="settings_recordings_hint">Verenga zvakataurwa nezvakanzwika, kuti ugone kuzvitsvaga.</string>
+  <string name="settings_deeper">Kutsvaga ruzha kwakadzama (kunononoka): mimhanzi nemamwe manzwi</string>
+  <string name="settings_deeper_hint">Inowana manzwi nemanzwikire awo, kwete nemashoko chete. Zvinotora masekondi anenge 15 ekuverenga paminiti imwe neimwe yeruzha pafoni yakajairika.</string>
+  <string name="settings_section_addons">Zvekuwedzera</string>
+  <string name="addons_intro">Zvekuwedzera zvesarudzo zvinoita kuti kutsvaga kuve nani. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> haimbopindi paindaneti, saka chimwe nechimwe ifaira raunokopera muDownloads kutanga. Zvose zvinogara pafoni ino.</string>
+  <string name="addons_status_not_added">Hazvina kuwedzerwa</string>
+  <string name="addons_status_adding">Iri kuwedzera</string>
+  <string name="addons_status_added">Zvewedzerwa</string>
+  <string name="addons_status_soon">Zvinouya munguva pfupi</string>
+  <string name="addons_size">Kukura: %1$s</string>
+  <string name="addons_add">Wedzera</string>
+  <string name="addons_add_with_size">Wedzera (%1$s)</string>
+  <string name="addons_remove">Bvisa, inosunungura %1$s</string>
+  <string name="addons_on">Yakabatidzwa</string>
+  <string name="addons_off">Yakadzimwa</string>
+  <string name="addons_adding_pct">Iri kuongorora nekuwedzera… %1$d%%</string>
+  <string name="addons_adding">Iri kuongorora nekuwedzera…</string>
+  <string name="addons_try_again">Edza zvakare</string>
+  <string name="addons_soon_hint">Hazvisati zvagadzirira. Zvichabuda pano kana zvagadzirira.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> haina kukwanisa kuwana %1$s muDownloads. Rikopere ikoko, wobva waedza zvakare.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inoda Mvumo yemafaira ose kuti iverenge Downloads. Ibatidze, wobva waedza zvakare.</string>
+  <string name="addons_problem_bad">Faira riri muDownloads rakakuvara kana kuti harisi iro, saka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> haina kurishandisa. Rikope zvakare, wobva waedza zvakare.</string>
+  <string name="addons_problem_unavailable">Chekuwedzera ichi hachikwanisi kuwedzerwa mushanduro ino pari zvino.</string>
+  <string name="addons_add_title">Wedzera %1$s</string>
+  <string name="addons_add_install">Isa</string>
+  <string name="addons_download_browser">Dhowunilodha mubhurawuza</string>
+  <string name="addons_download_return_hint">Kana faira rapedza kudhowunilodhwa muDownloads, dzoka pano wobaya Isa.</string>
+  <string name="addons_no_browser">Hapana epu yebhurawuza yawanikwa yekuvhura chinongedzo chekudhowunilodha.</string>
+  <string name="addons_remove_title">Bvisa %1$s?</string>
+  <string name="addons_remove_body">Izvi zvinosunungura %1$s uye zvinoidzima. Mashoko nezvinoreva zvakatodzidzwa ne<xliff:g id="app_name" example="Trawl">%2$s</xliff:g> zvinosara kusvikira mafaira iwayo averengwa zvakare. Unogona kuwedzera zvakare chero nguva.</string>
+  <string name="addons_remove_confirm">Bvisa</string>
+  <string name="settings_section_excluded">Maforodha akasvetukwa</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> haiverengi chero chinhu chiri mumaforodha aya.</string>
+  <string name="settings_excluded_empty">Hapana. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inoverenga forodha yega yega yainooona.</string>
+  <string name="settings_excluded_remove">Rega kusvetuka %1$s</string>
+  <string name="settings_excluded_bad">Forodha iyoyo haikwanisi kusarudzwa kubva pano. Sarudza iri panzvimbo huru yekuchengetera yefoni.</string>
+  <string name="onb_scope_eyebrow">Sarudzo yako</string>
+  <string name="scope_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inofanira kutsvaga chii?</string>
+  <string name="scope_intro">Dzima chero chinhu chausingadi kuti chiwanikwe. Mafaira acho anobva pakutsvaga ipapo ipapo, uye anodzoka kana ukabatidza zvakare.</string>
+  <string name="scope_counts_unknown">Huwandu hwemafaira hunobuda kana <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yava kukwanisa kuona mafaira ako.</string>
+  <string name="scope_private">Maforodha akavigwa, maforodha ane .nomedia nemaforodha akavanzika emamwe maepu haamboverengwi.</string>
+  <string name="scope_added_title">Maforodha awakawedzera</string>
+  <string name="scope_add">Wedzera forodha</string>
+  <string name="scope_added_remove">Rega kutsvaga mu%1$s</string>
+  <string name="scope_exclude">Bvisa forodha</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">Faira %1$d rakanga rakakurisa pamemori yefoni ino, saka rakasiiwa. Zvimwe zvose zvinotsvagika.</item>
+    <item quantity="other">Mafaira %1$d akanga akakurisa pamemori yefoni ino, saka akasiiwa. Zvimwe zvose zvinotsvagika.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">Faira %1$d harina kukwanisa kuverengwa (rakakuvara, kana kuti imhando isingavhurwi nefoni ino). Uchiri kugona kuriwana nezita.</item>
+    <item quantity="other">Mafaira %1$d haana kukwanisa kuverengwa (akakuvara, kana kuti imhando isingavhurwi nefoni ino). Uchiri kugona kuawana nezita.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">faira %1$s</item>
+    <item quantity="other">mafaira %1$s</item>
+  </plurals>
+  <string name="scope_group_camera">Kamera</string>
+  <string name="scope_group_screenshots">Mifananidzo yesikirini</string>
+  <string name="scope_group_whatsapp_images">Mifananidzo yeWhatsApp</string>
+  <string name="scope_group_whatsapp_video">Mavhidhiyo eWhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Magwaro eWhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Mashoko enzwi eWhatsApp</string>
+  <string name="scope_group_whatsapp_status">Status yeWhatsApp</string>
+  <string name="scope_group_downloads">Zvakadhowunilodhwa</string>
+  <string name="scope_group_documents">Magwaro</string>
+  <string name="scope_group_music">Mimhanzi nemarekodhi</string>
+  <string name="scope_group_other">Mamwe maforodha</string>
+  <string name="settings_section_storage">Nzvimbo yakashandiswa</string>
+  <string name="settings_storage_index">Indekisi yekutsvaga</string>
+  <string name="settings_storage_model">Modheru yeAI</string>
+  <string name="settings_delete">Dzima zvose zvinozivikanwa ne<xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="settings_delete_hint">Inodzima zvakaverengwa ne<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kubva mumafaira ako, nemafaira ayo enguva pfupi. Mafaira ako pachako haabatwi.</string>
+  <string name="settings_delete_title">Dzima zvose zvinozivikanwa ne<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inodzima indekisi yayo yemafaira ako izvozvi: mazita awo, mashoko ari mumagwaro ako, manyorwa ayakaverenga mumifananidzo nemifananidzo yesikirini, kutaura kwakanyorwa kubva mumavhidhiyo nemashoko enzwi, uye zvakacherechedzwa neAI yayo pafaira rega rega. Mafaira ayo enguva pfupi nemishumo yematambudziko zvinobvawo.\n\nMafaira ako pachako haabatwi. Zvigadziriso zvako zvinosara, kusanganisira maforodha awakasvetuka.\n\n<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inobva yamira kuverenga. Kutsvaga kunogara kusina chinhu kusvikira wabata Enderera mberi.</string>
+  <string name="settings_delete_done">Zvadzimwa %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> yambomiswa kusvikira wabata Enderera mberi.</string>
+  <string name="settings_storage_model_hint">Inodiwa pakutsvaga nezvinoreva.</string>
+  <string name="settings_storage_index_hint">Dhatabhesi nerogi rayo.</string>
+  <string name="settings_storage_estimate">Kana faira rega rega raverengwa</string>
+  <string name="settings_storage_estimate_value">Chingangoita %1$s</string>
+  <string name="settings_storage_memory">Memori panguva yekutsvaga</string>
+  <string name="settings_storage_memory_hint">Inobatwa chete kana <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> yakavhurwa. Chingangoita %1$s kana faira rega rega raverengwa.</string>
+  <string name="settings_storage_remove">Bvisa</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> haimboshandisi dhata refoni: haina mvumo yeindateneti.</string>
+  <string name="settings_delete_confirm">Dzima</string>
+  <string name="settings_cancel">Kanzura</string>
+  <string name="settings_section_appearance">Chitarisiko</string>
+  <string name="settings_theme_system">Sisitimu</string>
+  <string name="settings_theme_light">Chiedza</string>
+  <string name="settings_theme_dark">Rima</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yamira zvisingatarisirwi. Tumira mushumo kubatsira kugadzirisa?</string>
+  <string name="report_card_body">Mushumo hauna mazita emafaira, kutsvaga kana manyorwa kubva mumafaira ako. Unoutanga kuuverenga, uye hapana chinotumirwa kusvikira wadzvanya Tumira muepu yako yeimeyiri.</string>
+  <string name="report_send">Tumira</string>
+  <string name="report_not_now">Kwete izvozvi</string>
+  <string name="report_view">Ona mushumo</string>
+  <string name="report_close">Vhara</string>
+  <string name="report_send_email">Tumira neimeyiri</string>
+  <string name="report_send_whatsapp">Tumira paWhatsApp</string>
+  <string name="report_send_whatsapp_file">Tumira mushumo wose muWhatsApp</string>
+  <string name="report_no_email">Hapana epu yeimeyiri yawanikwa pafoni ino. Shandisa Ona mushumo kuti uuverenge, kana isa epu yeimeyiri.</string>
+  <string name="report_no_whatsapp">WhatsApp haina kukwanisa kuvhurwa.</string>
+  <string name="report_building">Iri kugadzira mushumo…</string>
+  <string name="report_dialog_title">Mushumo wedambudziko</string>
+  <string name="report_dialog_hint">Izvi ndizvo zvose zvingatumirwa. Mafaira ako, maforodha nekutsvaga hazvisi mauri.</string>
+  <string name="settings_section_report">Shuma dambudziko</string>
+  <string name="settings_report_hint">Inovhura epu yako yeimeyiri iine mushumo wakagadzirira kutumirwa. Une shanduro yefoni neye<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, nemhosho dzakaonekwa ne<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, pasina mazita emafaira, kutsvaga kana manyorwa kubva mumafaira ako. Unoutanga kuuverenga, uye hapana chinotumirwa kusvikira wadzvanya Tumira ikoko.</string>
+  <string name="settings_report_note">Chii chakanganisika? (sarudzo)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inochengeta mishumo isingapfuuri 10 pafoni ino, inenge 100 KB. “Dzima zvose zvinozivikanwa ne<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>” inoibvisa.</string>
+  <string name="settings_section_about">Nezveepu</string>
+  <string name="settings_about_version">Shanduro %1$s</string>
+  <string name="settings_about_model">Kutsvaga kunoshanda paEmbeddingGemma 2 yeGoogle (Apache 2.0), zvachose pafoni ino.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> haina mvumo yeindateneti. Mafaira ako nezvainodzidza kubva maari hazvimbobudi pafoni.</string>
+  <string name="settings_about_maker">Yakagadzirwa neCrane AI Labs.</string>
+  <string name="settings_check_updates">Tarisa zvitsva</string>
+  <string name="settings_check_updates_hint">Inovhura peji rezvekudhowunilodha mubhurawuza rako.</string>
+  <string name="settings_licences">Marezinesi nerutendo</string>
+  <string name="licences_title">Marezinesi nerutendo</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yakavakirwa pabasa riri pazasi. Zviziviso izvi zvinodiwa nemarezinesi, uye ndizvo zvatinotendawo nazvo.</string>
+  <string name="licences_section_required">Zviziviso</string>
+  <string name="licences_section_components">Zvimwe zvose mu<xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Manyorwa akazara emarezinesi</string>
+  <string name="licences_show">Ratidza manyorwa akazara</string>
+  <string name="licences_hide">Viga manyorwa akazara</string>
+  <string name="settings_close">Vhara</string>
+  <string name="section_apps">Maepu</string>
+  <string name="app_badge_label">Epu</string>
+  <string name="app_open_failed">Zvaramba kuvhura %1$s.</string>
+  <string name="bg_title">Foni ino inombomisa maepu</string>
+  <string name="bg_body">Mamwe mafoni, kusanganisira iri, anombomisa maepu kana sikirini yakadzima, saka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inodzidza kana yakavhurwa. Kuti idzidze mifananidzo yakawanda, shandisa Ramba uchidzidza pachaja usiku.</string>
+  <string name="bg_open">Vhura zvigadziriso zvefoni</string>
+  <string name="bg_settings_section">Pafoni ino</string>
+  <string name="bg_settings_hint">Mamwe mafoni, kusanganisira iri, anombomisa maepu kana sikirini yakadzima, saka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inodzidza kana yakavhurwa. Pamifananidzo yakawanda, shandisa Ramba uchidzidza pachaja. Chigadziriso chefoni chiri pazasi chinongobvumira epu kutanga zvakare kana foni yadzima ikabatidzwa.</string>
+  <string name="bgs_title">Samsung inogona kumisa epu ino usiku</string>
+  <string name="bgs_body">Mafoni eSamsung anogona kurarisa kana kuvhara maepu usiku, zvichiita kuti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> imire kudzidza mafaira ako. MuBhatiri, sarudza Pasina muganho (Unrestricted) pa<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Vhura zvigadziriso zvebhatiri</string>
+  <string name="bgx_title">Rega <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> irambe ichiverenga paunenge usingaishandisi</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inoverenga mafaira ako kumashure uye inomira chero nguva paunenge uchishandisa imwe epu. Izvi zvinongobvumira Android kuti irege kuirarisa.</string>
+  <string name="bgx_allow">Bvumira kuverenga kumashure</string>
+  <string name="bgx_not_now">Kwete izvozvi</string>
+  <string name="bgx_granted">Zvabvumirwa. Android haizoirarisi.</string>
+  <string name="bgx_denied">Hazvina kubvumirwa. Unogona kuchinja izvi gare gare muZvigadziriso.</string>
+  <string name="bgx_page_hint">Papeji ravhurika, sarudza “Unrestricted” (pamamwe mafoni “Not optimised”), wobva wadzoka.</string>
+  <string name="bento_offline_badge">PASINA INDANETI</string>
+  <string name="bento_filter_by_kind">SEFA NEMHANDO</string>
+  <string name="bento_files_offline">MAFAIRA %1$s PASINA INDANETI</string>
+  <string name="bento_total_files_compact">mafaira %1$s</string>
+  <string name="bento_open_filters">Vhura masefa nekuronga</string>
+  <string name="bento_close_filters">Vhara masefa</string>
+  <string name="bento_expand_search">Kudza bhawa rekutsvaga</string>
+  <string name="bento_search_placeholder_pill">Tsvaga</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Bhawa rekutsvaga riri muduku, %1$s, %2$s. Baya kuti ukudze.</string>
+  <string name="bento_more_sorts">Dzimwe nzira dzekuronga</string>
+  <string name="bento_sheet_dismiss_desc">Vhara jira remasefa</string>
+  <string name="topics_title">Misoro</string>
+  <string name="topics_subtitle">Kuunganidzwa kwemafaira kunoitika koga mumaforodha ako — hapana faira rinofambiswa</string>
+  <string name="topics_header_summary">misoro %1$s · mafaira %2$s</string>
+  <string name="topics_card_meta">mafaira %1$s · maforodha %2$s</string>
+  <string name="topics_loading">Iri kutsvaga misoro mumafaira ako…</string>
+  <string name="topics_refresh">Vheneka misoro patsva</string>
+  <string name="topics_empty_title">Hapana misoro pari zvino</string>
+  <string name="topics_empty_body">Sezvo raibhurari yako inopedza kuverenga mafaira, magwaro nemifananidzo zvine chekuita zvinobuda pano zvoga.</string>
+  <string name="clean_retry">Edza zvakare</string>
+  <string name="organize_title">Ronga</string>
+  <string name="organize_subtitle">Tanga waona maforodha akachenjera usati wafambisa chinhu</string>
+  <string name="organize_storage_label">Nzvimbo yekuchengetera</string>
+  <string name="organize_strategy_smart">Maforodha akachenjera</string>
+  <string name="organize_strategy_type">Nemhando yefaira</string>
+  <string name="organize_strategy_date">Nezuva</string>
+  <string name="organize_access_needed">Bvumira mvumo yemafaira ose kuti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikwanise kufambisa mafaira mumaforodha zvakanaka.</string>
+  <string name="organize_allow_access">Bvumira kupinda</string>
+  <string name="organize_scanning">Iri kugadzira mazano emaforodha…</string>
+  <string name="organize_no_folders">Hapana maforodha akagadzirira kurongwa pari zvino.</string>
+  <string name="organize_nothing_to_move">Forodha ino inototaridzika yakatsvinda.</string>
+  <string name="organize_plan_summary">mafaira %1$s mumaforodha %2$s</string>
+  <string name="organize_badge_existing">Forodha iripo</string>
+  <string name="organize_badge_new">Forodha itsva</string>
+  <string name="organize_folder_count">mafaira %1$s</string>
+  <string name="organize_apply_cta">Ronga mafaira %1$s</string>
+  <string name="organize_applying">Iri kuronga…</string>
+  <string name="organize_undo">Dzorera</string>
+  <string name="organize_applied_summary">Mafaira %1$s arongwa.</string>
+  <string name="organize_undone_summary">Mafaira %1$s adzorerwa kwaaiva.</string>
+  <string name="datamap_title">Mepu yako yeDhata</string>
+  <string name="datamap_counts">mafaira %1$s · mapoka enyeredzi %2$s</string>
+  <string name="datamap_controls_hint">Zvuva kuti utenderere · Svinya kuti uswededze · Baya nyeredzi</string>
+  <string name="datamap_reset_view">Dzorera maonero</string>
+  <string name="datamap_close">Vhara mepu yedhata</string>
+  <string name="datamap_loading">Iri kudhirowa raibhurari yako…</string>
+  <string name="datamap_empty_title">Denga rako richiri rakanyarara</string>
+  <string name="datamap_empty_body">Kana mamwe mafaira averengwa, mapoka eraibhurari yako achabuda pano.</string>
+  <string name="datamap_open_file">Vhura</string>
+  <string name="datamap_all_stars">Zvose</string>
+  <string name="datamap_zoom_in">Swededza</string>
+  <string name="datamap_zoom_out">Bvisa pedyo</string>
+  <string name="bento_tools_heading">MAUNGANIDZWA &amp; KURONGA</string>
+  <string name="top_clean_action">Chenesa</string>
+  <string name="clean_hub_title">Chenesa</string>
+  <string name="clean_hub_tab_clean">Chenesa</string>
+  <string name="clean_hub_tab_organize">Ronga</string>
+  <string name="clean_hub_refresh">Ongorora zvakare</string>
+  <string name="clean_scanning">Iri kutsvaga nzvimbo yaunogona kusunungura…</string>
+  <string name="clean_hero_reclaim_title">Dzosa kusvika pa%1$s</string>
+  <string name="clean_hero_reclaim_subtitle">makopi ekuwedzera %1$s &amp; mifananidzo yesikirini yakare yakagadzirira kuongororwa</string>
+  <string name="clean_hero_large_only_title">%1$s mumafaira makuru</string>
+  <string name="clean_hero_large_only_subtitle">Hapana makopi akafanana awanikwa — ongorora mafaira makuru %1$s kana uchida nzvimbo</string>
+  <string name="clean_hero_tidy_title">Nzvimbo yako yekuchengetera yakatsvinda</string>
+  <string name="clean_hero_tidy_subtitle">Hapana makopi akafanana, mifananidzo yakatorwa yakatevedzana, kana mifananidzo yesikirini yakare yawanikwa.</string>
+  <string name="clean_hero_cta_duplicates">Ongorora akafanana</string>
+  <string name="clean_hero_cta_similar">Ongorora mifananidzo inoda kufanana</string>
+  <string name="clean_hero_cta_screenshots">Ongorora mifananidzo yesikirini yakare</string>
+  <string name="clean_hero_cta_large">Ongorora mafaira makuru</string>
+  <string name="clean_hero_cta_organize">Ronga maforodha</string>
+  <string name="clean_bucket_exact_title">Makopi akanyatsofanana</string>
+  <string name="clean_bucket_exact_sub">Makopi akafanana ari kutora nzvimbo yakawanda</string>
+  <string name="clean_bucket_similar_title">Mifananidzo inoda kufanana</string>
+  <string name="clean_bucket_similar_sub">Mifananidzo yakatorwa yakatevedzana neiyo inoda kufanana</string>
+  <string name="clean_bucket_similar_go_note">Kuenzanisa mifananidzo nemaziso kunowanikwa mushanduro yakazara</string>
+  <string name="clean_bucket_large_title">Mafaira makuru</string>
+  <string name="clean_bucket_large_sub">Mafaira e25 MB kana kupfuura</string>
+  <string name="clean_bucket_screenshots_title">Mifananidzo yesikirini yakare</string>
+  <string name="clean_bucket_screenshots_sub">Mifananidzo yesikirini inopfuura mazuva 30</string>
+  <string name="clean_bucket_groups_meta">mapoka %1$s · %2$s</string>
+  <string name="clean_bucket_files_meta">mafaira %1$s · %2$s</string>
+  <string name="clean_bucket_empty">Hapana chawanikwa</string>
+  <string name="clean_bucket_detail_empty">Hapana chasara chekuchenesa pano.</string>
+  <string name="clean_match_exact">Zvinonyatsoenderana</string>
+  <string name="clean_match_similar">Zvakafanana ne%1$s%%</string>
+  <string name="clean_reclaim_amount">Sunungura %1$s</string>
+  <string name="clean_keep_project">CHENGETA · Faira reprojekiti</string>
+  <string name="clean_keep_quality">CHENGETA · Kunaka kwakanakisisa</string>
+  <string name="clean_keep_original">CHENGETA · Chekutanga</string>
+  <string name="clean_keep_folder">CHENGETA · Forodha yakarongwa</string>
+  <string name="clean_keep_name">CHENGETA · Zita rekutanga</string>
+  <string name="clean_keep_larger">CHENGETA · Faira guru</string>
+  <string name="clean_select_extras">Sarudza zvekuwedzera</string>
+  <string name="clean_clear_selection">Bvisa</string>
+  <string name="clean_trash_cta">Isa %1$s kuMarara (%2$s)</string>
+  <string name="clean_trashing">Iri kuisa kuMarara…</string>
+  <string name="clean_trash_confirm_title">Isa mafaira %1$s kuMarara?</string>
+  <string name="clean_trash_confirm_body">Izvi zvinosunungura %1$s. Mafaira anoiswa kuMarara anogona kudzorerwa kubva kuMarara efoni yako kwemazuva 30.</string>
+  <string name="clean_trash_confirm_direct_body">Izvi zvinobvisa zvachose %1$s yemafaira asingakwanisi kushandisa Marara esisitimu. Tarisa sarudzo yako usati waenderera mberi.</string>
+  <string name="clean_trash_confirm_action">Isa kuMarara</string>
+  <string name="clean_trash_cancel">Kanzura</string>
+  <string name="clean_trash_done">Mafaira %1$s aiswa kuMarara (%2$s yasunungurwa).</string>
+  <string name="clean_trash_partial_error">Zvaramba kufambisa mafaira %1$s. Tarisa mvumo yekuchengetera uedze zvakare.</string>
+  <string name="organize_folder_label">Forodha</string>
+  <string name="organize_choose_folder">Sarudza forodha</string>
+  <string name="organize_strategy_short_smart">Kuchenjera</string>
+  <string name="organize_strategy_short_type">Mhando</string>
+  <string name="organize_strategy_short_date">Zuva</string>
+  <string name="clean_preview_action">Tanga waona faira</string>
+  <string name="clean_preview_open_external">Vhura muepu</string>
+  <string name="clean_preview_share">Govera</string>
+  <string name="clean_preview_close">Vhara</string>
+  <string name="clean_preview_private_title">Mufananidzo wakavanzika wavigwa</string>
+  <string name="clean_preview_private_reveal">Baya kuti uburitse</string>
+  <string name="clean_preview_unavailable">Kuona mufananidzo hakupo pamhando yefaira ino.</string>
+  <string name="clean_bucket_one_group">boka 1 · %1$s</string>
+  <string name="clean_bucket_one_file">faira 1 · %1$s</string>
+  <string name="clean_badge_keep_short">CHENGETA</string>
+  <string name="clean_reason_project_short">Faira reprojekiti</string>
+  <string name="clean_reason_quality_short">Kunaka kwakanakisisa</string>
+  <string name="clean_reason_original_short">Chekutanga</string>
+  <string name="clean_reason_folder_short">Forodha yakarongwa</string>
+  <string name="clean_reason_name_short">Zita rekutanga</string>
+  <string name="clean_reason_larger_short">Faira guru</string>
+  <string name="clean_compare_action">Enzanisa</string>
+  <string name="clean_compare_title">Enzanisa mifananidzo</string>
+  <string name="clean_compare_top_label">PAMUSORO</string>
+  <string name="clean_compare_bottom_label">PAZASI</string>
+  <string name="clean_compare_copy_of">Kopi %1$s pa %2$s</string>
+  <string name="clean_compare_pinch_hint">Svinya kuti uswededze pamwe chete</string>
+  <string name="clean_compare_keep_top">Chengeta wePamusoro</string>
+  <string name="clean_compare_keep_bottom">Chengeta wePazasi</string>
+  <string name="clean_compare_keep_both">Chengeta Ose</string>
+  <string name="clean_compare_zoom_reset">Dzorera kuswededza</string>
+  <string name="clean_tile_select_trash">Sarudza kuMarara</string>
+  <string name="clean_tile_selected_trash">Yasarudzwa kuMarara</string>
+  <string name="clean_section_visual_media">Mifananidzo &amp; mavhidhiyo</string>
+  <string name="clean_section_other_files">Magwaro &amp; mamwe mafaira</string>
+  <string name="clean_deselect_all">Bvisa sarudzo yose</string>
+  <string name="clean_select_duplicates">Sarudza akafanana</string>
+  <string name="clean_select_all">Sarudza zvose</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inodzimaidza maonero angave akavanzika. Baya kuti uratidze. Unogona kudzima izvi muZvigadziriso.</string>
+  <string name="models_eyebrow">Kudhowunilodha kamwe</string>
+  <string name="models_title">Tora mamodheru ekutsvaga</string>
+  <string name="models_body">Shandisa Wi-Fi kana uchikwanisa: faira rimwe chete re%1$d MB, rinodhowunilodhwa kamwe chete. Mazita nemashoko zvinoshanda ipapo ipapo. Kutsvaga nezvinoreva kunovandudzika sezvo <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ichidzidza, kunyanya mushure meusiku pachaja.</string>
+  <string name="models_get">Tora mamodheru (%1$d MB)</string>
+  <string name="models_search_installed">Modheru yekutsvaga yakaiswa.</string>
+  <string name="models_missing_packs">Modheru yekutsvaga yakaiswa. Mapaki asipo: %1$s.</string>
+  <string name="models_missing_full_bundle">Kudhowunilodha kwakaparadzana kwemapaki aya hakupo pano. Tora paki yakazara kuti uawedzere.</string>
+  <string name="models_get_full_bundle">Tora paki yakazara (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Faira rakadhowunilodhwa harina kukwanisa kushandiswa. Modheru yako yekutsvaga yakaiswa ichiri panzvimbo.</string>
+  <string name="models_choose">Sarudza faira</string>
+  <string name="models_hint_choose">Watove nefaira racho? Risarudze kubva pafoni yako.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inowedzera faira yega kana rapedza kudhowunilodhwa, kana wabvumira mvumo yemafaira ako. Kana shandisa Sarudza faira.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inowedzera faira yega kana kudhowunilodha kwapera. Unogona kutanga izvozvi.</string>
+  <string name="models_no_browser">Hapana bhurawuza rawanikwa pafoni ino. Kopera faira pairi neimwe nzira, wobva warisarudza pano.</string>
+  <string name="models_downloading">Iri kudhowunilodha… %1$s kusvika pari zvino</string>
+  <string name="models_installing_pct">Iri kuongorora nekuwedzera mamodheru… %1$d%%</string>
+  <string name="models_installing">Iri kuongorora nekuwedzera mamodheru…</string>
+  <string name="models_cancel">Kanzura</string>
+  <string name="models_done">Mamodheru akaiswa. Kutsvaga kwakagadzirira.</string>
+  <string name="models_done_already">Mamodheru akatoiswa kare.</string>
+  <string name="models_ok">Zvakanaka</string>
+  <string name="models_free_question">Bvisa faira rakadhowunilodhwa kuti usunungure %1$s?</string>
+  <string name="models_free_yes">Hongu, ribvise</string>
+  <string name="models_free_no">Kwete, richengete</string>
+  <string name="models_try_again">Edza zvakare</string>
+  <string name="models_refused_wrong_class">Faira iri ndereimwe mhando yefoni. Shandisa Tora mamodheru kuti udhowunilodhe rinoenderana nefoni ino.</string>
+  <string name="models_refused_damaged">Faira rakadhowunilodhwa rakakuvara, saka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> haina kurishandisa. Ridhowunilodhe zvakare, wobva waedza zvakare.</string>
+  <string name="models_refused_incomplete">Kudhowunilodha hakuna kupera. Baya bhatani rekudhowunilodha zvakare kuti bhurawuza rako rienderere mberi.</string>
+  <string name="models_refused_incomplete_progress">%1$d pa %2$d MB dzasvika.</string>
+  <string name="models_refused_unreadable">Faira harina kukwanisa kuvhurwa. Tarisa kuti richiri pafoni yako, wobva waedza zvakare.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> haina kukwanisa kusimbisa kuti faira iri nderechokwadi, saka haina kurishandisa. Shandisa Tora mamodheru kuti uridhowunilodhe zvakare.</string>
+  <string name="models_refused_older">Faira iri nderekare pane mamodheru atori pafoni ino, saka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yachengeta matsva.</string>
+  <string name="models_refused_no_space">Hapana nzvimbo yakakwana pafoni ino. Sunungura inenge %1$d MB, wobva waedza zvakare.</string>
+  <string name="models_refused_cancelled">Zvamiswa. Hapana chachinja.</string>
+  <string name="models_choice_title">Sarudza huwandu hwekudhowunilodha</string>
+  <string name="models_choice_standard">Yakajairika: %1$d MB (inokurudzirwa)</string>
+  <string name="models_choice_standard_hint">Kutsvaga kwakanakisisa mumutauro wega wega, uye kutaura mumavhidhiyo nemashoko enzwi.</string>
+  <string name="models_choice_save">Chengetedza dhata: %1$d MB</string>
+  <string name="models_choice_save_hint">Kutsvaga kweChiRungu kwakanaka zvakafanana; kutsvaga mifananidzo kweChiGanda neChiSwahili kwakaderera; hapana kutaura mumavhidhiyo kana mashoko enzwi. Unogona kuwedzera zvasara gare gare.</string>
+  <string name="models_choice_switch_standard">Shandisa Yakajairika (%1$d MB)</string>
+  <string name="models_choice_switch_save">Shandisa Chengetedza dhata (%1$d MB)</string>
+  <string name="models_pack_title">Paki yako yemamodheru</string>
+  <string name="models_pack_save_body">Une paki yeChengetedza dhata. Kutsvaga kweChiRungu kwakanaka zvakafanana; kutsvaga mifananidzo kweChiGanda neChiSwahili kwakaderera, uye mavhidhiyo nemashoko enzwi hazviverengwi kutaura.</string>
+  <string name="models_pack_standard_body">Une paki Yakajairika: kutsvaga kwakanakisisa mumutauro wega wega, uye kutaura mumavhidhiyo nemashoko enzwi.</string>
+  <string name="models_pack_upgrade_note">Kuwedzera paki Yakajairika kunoita kuti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iverenge mafaira ako zvakare nemodheru iri nani. Rondedzero yako yemafaira inosara: kutsvaga nezita refaira nekuwana mifananidzo nekutarisa nekukasika kunoramba kuchishanda panguva iyi. Mashoko ari mumagwaro nemifananidzo yesikirini, nekutsvaga nezvinoreva, zvinodzoka sezvo faira rega rega rinoverengwa zvakare, kunyanya foni ichichaja.</string>
+  <string name="models_pack_get_standard">Tora paki Yakajairika (%1$d MB)</string>
+  <string name="models_pack_upgraded">Paki Yakajairika yakaiswa. Vhara <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uye uivhure zvakare kuti utange kuishandisa. Inobva yaverenga mafaira ako zvakare nemodheru iri nani. Mazita emafaira nekutsvaga mifananidzo nekukasika zvinoramba zvichishanda panguva iyi; mashoko ari mumagwaro nemifananidzo yesikirini anodzoka sezvo mafaira anoverengwa.</string>
+  <string name="models_update_title">Kune modheru iri nani</string>
+  <string name="models_update_body_reread">Kuiwedzera kunoita kuti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iverenge mafaira ako zvakare. Izvozvo zvinoitika foni ichichaja, uye kutsvaga kunoramba kuchishanda panguva iyi.</string>
+  <string name="models_update_body_light">Kuiwedzera hakuite kuti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iverenge mafaira ako zvakare.</string>
+  <string name="models_update_get">Tora chitsva (%1$d MB)</string>
+  <string name="models_update_not_now">Kwete izvozvi</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yapererwa nememori pachiito ichi. Edza forodha duku kana kuvhara mamwe maepu uedze zvakare.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> haina mvumo yekupinda mune rimwe remamafaira kana maforodha iwayo.</string>
+  <string name="err_file_missing">Rimwe remamafaira iwayo rakafambiswa kana kubviswa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> isati yapedza.</string>
+  <string name="err_disk_full">Nzvimbo yekuchengetera ino izere. Sunungura nzvimbo uedze zvakare.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yakabatikana ichivandudza raibhurari yako. Mira chinguvana uedze zvakare.</string>
+  <string name="err_generic_action_failed">Pane chakanganisika. Mira chinguvana uedze zvakare.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Kutsvaga kutaura</string>
+  <string name="pack_speech_benefit">Inowana zvakataurwa mumavhidhiyo nemashoko enzwi: faira chairo rinotanga %1$d%% yenguva panzvimbo pe%2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Inowedzera inenge sekondi %1$d paminiti imwe neimwe yevhidhiyo pakuverenga. Kutaura kweChiRungu chete pari zvino.</item>
+    <item quantity="other">Inowedzera anenge masekondi %1$d paminiti imwe neimwe yevhidhiyo pakuverenga. Kutaura kweChiRungu chete pari zvino.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Kutarisa mifananidzo nekukasika</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Inoita kuti mifananidzo yako yose itsvagike nezvinoreva mumaminitsi panzvimbo pemaawa: unenge mufananidzo %1$s paawa panzvimbo pe%2$d pafoni yemutengo wakaderera (kutsvaga neChiRungu). Ruzivo rwakazara runoramba ruchizadzwa kumashure kwayo.</item>
+    <item quantity="other">Inoita kuti mifananidzo yako yose itsvagike nezvinoreva mumaminitsi panzvimbo pemaawa: inenge mifananidzo %1$s paawa panzvimbo pe%2$d pafoni yemutengo wakaderera (kutsvaga neChiRungu). Ruzivo rwakazara runoramba ruchizadzwa kumashure kwayo.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Kutsvaga neChiRungu chete: kutsvaga mune mimwe mitauro kunomirira kuverenga kwakazara. Kuverenga kwakazara kunononoka neinenge %1$d%% ichishanda, uye inoshandisa memori shoma yekuwedzera pakuverenga.</string>
+  <string name="pack_privacy_name">Dzimaidza maonero anotaridzika seakavanzika</string>
+  <string name="pack_privacy_benefit">Inodzimaidza mufananidzo muduku unoratidzika sewakavanzika (kushama, hembe dzemukati), kuitira kuti munhu anotarisa sikirini nepapfudzi pako aone zvishoma. Baya mufananidzo kuti uuburitse. Inongodzimaidza chete: hapana chinovigwa kana kufambiswa mumhinduro.</string>
+  <string name="pack_privacy_cost">Inogona kukanganisa nzira dzose mbiri, uye mifananidzo yeutano (mhukutu, amai vari kuyamwisa) inogona kudzimaidzwa. Inoverenga mifananidzo kumashure ichichaja, uye inononotsa kuverenga kwakazara neinenge %1$d%% ichishanda.</string>
+  <string name="pack_privacy_recommended">Inokurudzirwa kana uchishandisa pani rekutsvaga nekukasika</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> haimbopindi paindaneti, saka haikwanisi kudhowunilodha izvi yega. Tora faira %1$s (%2$s) kubva kuCrane AI Labs uye urikopere muforodha yeDownloads yefoni ino. Wobva wabaya Isa: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> inoongorora faira yoriwedzera. Unogona kudzima .zip mushure.</string>
+  <string name="pack_how_to_add_play">Play ichaunza %1$s (%2$s) paunobaya Isa. Hapana chimwe chekuita.</string>
+  <string name="notif_channel_name">Iri kudzidza foni yako</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iri kudzidza foni yako</string>
+  <string name="notif_getting_ready">Iri kugadzirira…</string>
+  <string name="notif_reading_photo">Iri kuverenga mufananidzo</string>
+  <string name="notif_reading_screenshot">Iri kuverenga mufananidzo wesikirini</string>
+  <string name="notif_reading_video">Iri kuverenga vhidhiyo</string>
+  <string name="notif_reading_document">Iri kuverenga gwaro</string>
+  <string name="notif_reading_recording">Iri kuverenga rekodhi</string>
+  <string name="notif_reading_file">Iri kuverenga faira</string>
+  <string name="notif_waiting_polite">Iri kumirira iwe uchishandisa foni yako</string>
+  <string name="notif_waiting_other_app">Iri kumirira iwe uchishandisa imwe epu</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Iri kuvhura indekisi yako</string>
+  <string name="index_opening_detail">Mhinduro dzichabuda kana indekisi yagadzirira.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> haina kukwanisa kuvhura indekisi yayo; iri kuedza zvakare</string>
+  <string name="open_problem_busy">Rimwe basa riri kuishandisa. Ichaedza zvakare munguva pfupi.</string>
+  <string name="open_problem_storage_full">Nzvimbo yekuchengetera yefoni izere. Ichaedza zvakare munguva pfupi.</string>
+  <string name="open_problem_io">Foni haina kukwanisa kuiverenga. Ichaedza zvakare munguva pfupi.</string>
+  <string name="open_problem_memory">Foni yashaya memori. Ichaedza zvakare munguva pfupi.</string>
+  <string name="open_problem_other">Ichaedza zvakare munguva pfupi.</string>
+  <string name="open_problem_detail">Mhinduro dzako dzekare dzakachengeteka uye hapana chadzimwa. Inoedza zvakare yoga, kana baya Edza zvakare.</string>
+  <string name="keep_action">Ramba uchidzidza izvozvi</string>
+  <string name="keep_action_hint">Inochengeta sikirini yakabatidzwa, yakaderedzwa chiedza, kuti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> idzidze paunenge usingashandisi foni. Yakanakisisa pachaja. Foni inogara isina kukiiwa ichishanda, saka ita izvi chete panzvimbo yaunovimba nayo.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iri kudzidza mafaira ako</string>
+  <string name="keep_counts">Mafaira %1$s pa %2$s anzwisiswa</string>
+  <string name="keep_time_left">Nguva yasara: %1$s</string>
+  <string name="keep_time_unknown">Iri kuverenga nguva inotorwa neizvi</string>
+  <string name="keep_charging">Iri kuchaja</string>
+  <string name="keep_on_battery">Haisi kuchaja. Inokurumidza pachaja.</string>
+  <string name="keep_unlocked">Sikirini inogara yakabatidzwa uye foni inogara isina kukiiwa apo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ichidzidza. Ingosiya chete panzvimbo yaunovimba nayo.</string>
+  <string name="keep_tap_to_stop">Baya chero papi kuti umise</string>
+  <string name="keep_stop_done_title">Zvose zvapera</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yadzidza mafaira ako ose. Kutsvaga kwava kuaziva izvozvi.</string>
+  <string name="keep_stop_battery_title">Zvamira: bhatiri rava pasi</string>
+  <string name="keep_stop_battery">Bhatiri riri pasi pe20 muzana. Batanidza chaja, wobva watanga zvakare kubva pasikirini remafambiro.</string>
+  <string name="keep_stop_hot_title">Zvamira: foni iri kupisa</string>
+  <string name="keep_stop_hot">Foni yapisa zvakanyanya, saka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yamira kuti itonhore. Unogona kutanga zvakare gare gare.</string>
+  <string name="keep_stop_unplugged_title">Zvamira: chaja yabviswa</string>
+  <string name="keep_stop_unplugged">Batanidza chaja zvakare, wobva watanga zvakare kubva pasikirini remafambiro.</string>
+  <string name="keep_stop_charger_title">Iri kumirira chaja</string>
+  <string name="keep_stop_charger">Pabhatiri, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inoita basa rereruka chete, uye iro rapera. Batanidza chaja, wobva watanga zvakare.</string>
+  <string name="keep_stop_paused_title">Zvamira: kudzidza kwambomiswa</string>
+  <string name="keep_stop_paused">Vhura sikirini remafambiro mu<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kuti uone chikonzero uye uenderere mberi.</string>
+  <string name="keep_screen_will_sleep">Sikirini ichadzima yega semazuva ose.</string>
+  <string name="keep_close">Vhara</string>
+  <string name="section_photos_videos_count">Mifananidzo nemavhidhiyo (%1$d)</string>
+  <string name="scope_add_files">Wedzera mafaira</string>
+  <string name="scope_added_files_one">Forodha 1 yawedzerwa kubva kumafaira akasarudzwa</string>
+  <string name="scope_added_files_many">Maforodha %1$d awedzerwa kubva kumafaira akasarudzwa</string>
+  <string name="scope_added_files_partial">Maforodha %1$d awedzerwa; mafaira %2$d asingatsigirwi kana ekukiraudhi asvetukwa.</string>
+  <string name="scope_add_files_bad">Zvaramba kuverenga forodha yemafaira iwayo. Sarudza mafaira akachengetwa pamudziyo uno, kwete ekukiraudhi chete.</string>
+  <string name="action_more_for_file">Zvimwe zviito zve%1$s</string>
+  <string name="action_open_containing_folder">Vhura forodha rine faira</string>
+  <string name="action_copy_file_path">Kopa nzira yefaira</string>
+  <string name="action_open_with">Vhura ne…</string>
+  <string name="snack_path_copied">Nzira yefaira yakopwa</string>
+  <string name="snack_no_folder_app">Hapana epu yemaneja wemafaira yawanikwa yekuvhura forodha ino.</string>
+  <string name="report_copy">Kopa mushumo</string>
+  <string name="report_copied">Mushumo wakopwa</string>
+  <string name="player_play">Ridza</string>
+  <string name="player_pause">Mbomira</string>
+  <string name="player_rewind_10">Dzokera masekondi 10</string>
+  <string name="player_forward_10">Enda mberi masekondi 10</string>
+  <string name="player_jump_match">Svetukira pa%1$s</string>
+  <string name="player_open_external">Vhura muepu</string>
+  <string name="player_error">Faira iri harina kukwanisa kuridzwa pano.</string>
+  <string name="player_loading">Iri kurodha kuridza…</string>
+  <string name="player_seek_position">Nzvimbo yekuridza</string>
+  <string name="action_preview">Tanga waona</string>
+  <string name="action_show_preview">Ratidza maonero</string>
+  <string name="preview_loading">Iri kurodha maonero…</string>
+  <string name="preview_unavailable">Maonero haapo pafaira iri.</string>
+  <string name="preview_empty">Faira iri harina chinhu.</string>
+  <string name="preview_truncated">Iri kuratidza mitsara %1$d yekutanga</string>
+  <string name="preview_bytes_truncated">Iri kuratidza chikamu chekutanga chefaira iri</string>
+  <string name="preview_rows_cols">mitsara %1$d · makoramu %2$d</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yakakiiwa</string>
+  <string name="lock_body">Kiinura nemunwe, chiso, PIN kana pateni yefoni yako.</string>
+  <string name="lock_button">Kiinura</string>
+  <string name="quick_device_locked">Kiinura foni yako kuti utsvage.</string>
+  <string name="lock_prompt_title">Kiinura <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Shandisa kiyi yesikirini yefoni yako</string>
+  <string name="settings_section_privacy">Zvakavanzika</string>
+  <string name="privacy_lock_title">Kiya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Bvunza munwe, chiso, PIN kana pateni yako isati yaratidza chero chinhu.</string>
+  <string name="privacy_lock_needs_screen_lock">Isa kiyi yesikirini pafoni yako kutanga (Zvigadziriso, Chengetedzo). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inoshandisa kukiinura kwakafanana.</string>
+  <string name="privacy_lock_on_prompt">Batidza kiyi ye<xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Dzima kiyi ye<xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Kiya zvakare mushure me</string>
+  <string name="privacy_lock_after_now">Nguva yose</string>
+  <string name="privacy_lock_after_minutes">mamin. %1$d</string>
+  <string name="privacy_lock_after_hint">Nguva inogona kugarwa ne<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kumashure isati yabvunza zvakare. Inokiyawo kana sikirini yadzima.</string>
+  <string name="privacy_recents_title">Viga <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mumaepu achangoshandiswa</string>
+  <string name="privacy_recents_hint">Kadhi re<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> rinogara risina chinhu murondedzero yemaepu achangoshandiswa. Zvazvinoita: mifananidzo yesikirini ye<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inovharwawo.</string>
+  <string name="privacy_show_title">Ratidza mhinduro dzakavanzika</string>
+  <string name="privacy_show_hint">Yakadzimwa: mafaira aunomaka seakavanzika, nemafaira ari mumaforodha akavanzika, zvinogara kunze kwemhinduro nepani rekukasika kusvikira wakiinura.</string>
+  <string name="privacy_show_prompt">Ratidza mhinduro dzakavanzika</string>
+  <string name="privacy_pin_note">Chero munhu anoziva PIN yefoni yako anogona kuburitsa mhinduro dzakavanzika. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> haina PIN yayo yoga.</string>
+  <string name="privacy_no_screen_lock_note">Foni yako haina kiyi yesikirini, saka chero munhu akaibata anogona kuvhura <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aone zvose. Isa kiyi yesikirini kuti uidzivirire.</string>
+  <string name="privacy_folders_title">Maforodha akavanzika</string>
+  <string name="privacy_folders_hint">Zvose zviri muforodha yakavanzika zvinotorwa sezvakavanzika. Kusiyana nemaforodha akabviswa, zvichiri kuverengwa, kuti ugone kuzvitsvaga mushure mekukiinura.</string>
+  <string name="privacy_folders_empty">Hapana maforodha akavanzika.</string>
+  <string name="privacy_folders_add">Wedzera forodha yakavanzika</string>
+  <string name="privacy_folders_bad">Forodha iyoyo haikwanisi kumakwa seyakavanzika. Sarudza forodha iri panzvimbo huru yekuchengetera yefoni.</string>
+  <string name="privacy_folders_remove">Rega kutora %1$s seyakavanzika</string>
+  <string name="privacy_folders_remove_prompt">Ita kuti forodha isave yakavanzika</string>
+  <string name="onb_lock_title">Kiya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (sarudzo)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inogona kubvunza munwe, chiso, PIN kana pateni yefoni yako isati yaratidza chero chinhu, kuitira kuti munhu akabata foni yako asakwanisa kuitsvaga. Unogona kuchinja izvi muZvigadziriso.</string>
+  <string name="onb_lock_action">Batidza kiyi</string>
+  <string name="onb_lock_on">Kiyi yakabatidzwa</string>
+  <string name="onb_lock_no_screen_lock">Foni yako haisati yava nekiyi yesikirini. Isa imwe muZvigadziriso zvefoni kuti ushandise izvi.</string>
+  <string name="privacy_hidden_chip">%1$d zvakavigwa</string>
+  <string name="privacy_hidden_action">Ratidza</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">Mhinduro %1$d yakavanzika yakavigwa. Baya kaviri kuti ukiinure uiratidze.</item>
+    <item quantity="other">Mhinduro %1$d dzakavanzika dzakavigwa. Baya kaviri kuti ukiinure udziratidze.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Mhinduro dzakavanzika dzaratidzwa</string>
+  <string name="privacy_shown_action">Viga</string>
+  <string name="privacy_reveal_title">Ratidza mhinduro dzakavanzika</string>
+  <string name="privacy_reveal_subtitle">Shandisa kiyi yesikirini yefoni yako</string>
+  <string name="action_mark_sensitive">Maka sezvakavanzika</string>
+  <string name="action_unmark_sensitive">Hazvisi zvakavanzika</string>
+  <string name="snack_marked_sensitive">Zvamakwa sezvakavanzika. Zvavigwa kubva mumhinduro izvozvi.</string>
+  <string name="snack_unmarked_sensitive">Hazvisisiri zvakavanzika.</string>
+  <string name="sensitive_share_title">Govera chinhu chakavanzika?</string>
+  <string name="sensitive_share_body">Wamaka izvi sezvakavanzika. Chero munhu anozvigamuchira anogona kuzvichengeta nekuzvipfuudza kune vamwe.</string>
+  <string name="sensitive_share_confirm">Govera</string>
+  <string name="sensitive_copy_title">Kopa chinhu chakavanzika?</string>
+  <string name="sensitive_copy_body">Wamaka izvi sezvakavanzika. Chero chaunozvinamira mariri chinogamuchira faira pacharo.</string>
+  <string name="sensitive_copy_confirm">Kopa</string>
+  <string name="sensitive_cancel">Kanzura</string>
+  <string name="settings_section_previews">Maonero</string>
+  <string name="settings_blur_title">Dzimaidza maonero anotaridzika seakavanzika</string>
+  <string name="settings_blur_hint">Zvinongoitika zvega, saka zvinogona kukanganisa. Mufananidzo muduku chete ndiwo unodzimaidzwa; faira rinoramba richiwanikwa. Baya ziso kuti uriratidze.</string>
+  <string name="settings_blur_panel_title">Dzimaidza pakutsvaga nekukasika</string>
+  <string name="settings_blur_panel_hint">Zvinongoitika zvega, saka zvinogona kukanganisa. Yakabatidzwa kare pano, nekuti pani rinovhurika pamusoro pemamwe maepu. Kuratidza mufananidzo kunoda foni yako isina kukiiwa.</string>
+  <string name="settings_blur_needs_pack">Inoda chekuwedzera che\"Dzimaidza maonero anotaridzika seakavanzika\", pazasi. Kusvikira chawedzerwa, hapana chinodzimaidzwa.</string>
+  <string name="action_show_picture">Ratidza mufananidzo</string>
+  <string name="preview_hidden">maonero avigwa, zvinogona kunge zvakavanzika</string>
+  <string name="preview_checking">maonero avigwa kusvikira zvaongororwa</string>
+  <string name="quick_unlock_to_show">Kiinura foni yako kuti uratidze mufananidzo uno.</string>
+  <string name="quick_name">Kutsvaga nekukasika</string>
+  <string name="quick_shortcut_long">Tsvaga mafaira ako nekukasika</string>
+  <string name="quick_widget_hint">Tsvaga mafaira ako</string>
+  <string name="quick_widget_description">Bhawa rekutsvaga rinovhura kutsvaga nekukasika kwe<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pamusoro peepu yauri kushandisa.</string>
+  <string name="quick_hint">Tsvaga mafaira ako</string>
+  <string name="quick_close">Vhara kutsvaga nekukasika</string>
+  <string name="quick_clear">Bvisa</string>
+  <string name="quick_nothing">Hapana chawanikwa che “%1$s”.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ichiri kudzidza mafaira ako, saka izvi zvinogona kuchinja.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> haisati yaverenga mafaira ako. Vhura <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kuti utange.</string>
+  <string name="quick_open_findr">Vhura <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Iri kutsvaga zvinoreva…</string>
+  <string name="quick_copied">Zvakopwa. Zvinamire munhaurirano.</string>
+  <string name="quick_copy_failed">Zvaramba kukopa faira iri.</string>
+  <string name="quick_no_app">Hapana epu inogona kuvhura faira iri.</string>
+  <string name="quick_add_tile_title">Wedzera Kutsvaga nekukasika kuzvigadziriso zvako zvekukasika?</string>
+  <string name="quick_add_tile_body">Ipapo unogona kutsvaga mafaira ako kubva muchero epu nekupuruzira kaviri.</string>
+  <string name="quick_add_tile_yes">Wedzera tairi</string>
+  <string name="quick_add_tile_no">Kwete izvozvi</string>
+  <string name="quick_widget_hint_expanded">Tsvaga mifananidzo, maPDF, inzwi…</string>
+  <string name="quick_widget_chip_photos">Mifananidzo</string>
+  <string name="quick_widget_chip_docs">MaPDF</string>
+  <string name="quick_widget_chip_screens">Masikirini</string>
+  <string name="quick_widget_chip_voice">Inzwi</string>
+  <string name="quick_widget_chip_video">Vhidhiyo</string>
+  <string name="quick_full_app">Epu yose</string>
+  <string name="quick_settings_card_title">Tsvaga kubva pasikirini yako yekumba</string>
+  <string name="quick_settings_card_body">Wedzera bhawa rekutsvaga pasikirini yako yekumba kuti uwane mifananidzo, marisiti nemanotsi kubva muchero epu.</string>
+  <string name="quick_settings_add_widget">Wedzera paSikirini yekumba</string>
+  <string name="quick_settings_add_tile">Wedzera tairi yeZvigadziriso zvekukasika</string>
+  <string name="quick_settings_pin_manual_hint">Baya wobata sikirini yako yekumba, vhura Mawijeti, wobva wasarudza <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Tarisa sikirini yako yekumba kuti uise bhawa rekutsvaga.</string>
+  <string name="quick_settings_tile_added">Tairi yekutsvaga nekukasika yawedzerwa.</string>
+  <string name="quick_share_action">Govera</string>
+  <string name="quick_calc_label">Mhinduro</string>
+  <string name="quick_calc_copy">Kopa</string>
+  <string name="quick_calc_copied">Zvakopwa</string>
+  <string name="settings_storage_remove_named">Bvisa <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Ratidza manyorwa akazara e<xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Viga manyorwa akazara e<xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Dambudziko</string>
+  <string name="action_find_similar">Tsvaga zvakafanana</string>
+  <string name="action_find_similar_help">Tsvaga zvakafanana inoratidza mifananidzo inotaridzika seuyu.</string>
+  <string name="similar_chip">Zvakafanana ne%1$s</string>
+  <string name="similar_remove">Rega kutsvaga zvakafanana</string>
+  <string name="similar_nothing_body">Hapana mumafaira ako chinotaridzika se%1$s pari zvino.</string>
+  <string name="sort_best">Zvinonyanya kuenderana</string>
+  <string name="sort_newest">Zuva rekuchinjwa (zvitsva)</string>
+  <string name="sort_oldest">Zuva rekuchinjwa (zvekare)</string>
+  <string name="sort_created_newest">Zuva rekugadzirwa (zvitsva)</string>
+  <string name="sort_created_oldest">Zuva rekugadzirwa (zvekare)</string>
+  <string name="sort_largest">Zvikuru</string>
+  <string name="sort_smallest">Zviduku</string>
+  <string name="sort_name">A kusvika Z</string>
+  <string name="sort_chip_best">Kuenderana</string>
+  <string name="sort_chip_newest">Zvitsva</string>
+  <string name="sort_chip_oldest">Zvekare</string>
+  <string name="sort_chip_created_newest">Zvakagadzirwa</string>
+  <string name="sort_chip_created_oldest">Zvakagadzirwa</string>
+  <string name="sort_chip_largest">Zvikuru</string>
+  <string name="sort_chip_smallest">Zviduku</string>
+  <string name="sort_chip_name">Zita</string>
+  <string name="sort_group">Ronga ne</string>
+  <string name="subtype_group">Mhando yefaira</string>
+  <string name="subtype_all">Mhando dzose</string>
+  <string name="subtype_remove">Bvisa sefa yemhando yefaira</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Manyorwa &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Manyorwa / MD</string>
+  <string name="subtype_code_menu">Khodhi &amp; Dhata (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Khodhi / Dhata</string>
+  <string name="view_mode_group">Maonero</string>
+  <string name="view_grid">Giridhi</string>
+  <string name="view_list">Rondedzero</string>
+  <string name="label_modified_short">Chinj. %1$s</string>
+  <string name="label_created_short">Gadz. %1$s</string>
+  <string name="date_any_time">Zuva</string>
+  <string name="date_group">Zuva</string>
+  <string name="date_today">Nhasi</string>
+  <string name="date_yesterday">Nezuro</string>
+  <string name="date_this_week">Svondo rino</string>
+  <string name="date_last_week">Svondo rakapera</string>
+  <string name="date_this_month">Mwedzi uno</string>
+  <string name="date_last_month">Mwedzi wakapera</string>
+  <string name="date_this_year">Gore rino</string>
+  <string name="date_last_year">Gore rakapera</string>
+  <string name="date_weekend">Kupera kwesvondo kwakapera</string>
+  <string name="date_last_night">Nezuro usiku</string>
+  <string name="date_this_morning">Nhasi mangwanani</string>
+  <string name="date_this_afternoon">Nhasi masikati</string>
+  <string name="date_this_evening">Nhasi manheru</string>
+  <string name="date_yesterday_morning">Nezuro mangwanani</string>
+  <string name="date_yesterday_afternoon">Nezuro masikati</string>
+  <string name="date_yesterday_evening">Nezuro manheru</string>
+  <string name="date_pick_range">Sarudza mazuva…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Bvisa sefa yezuva</string>
+  <string name="date_from_words">%1$s, kubva kumashoko ako ekutsvaga</string>
+  <string name="date_picker_title">Sarudza zuva rekutanga nerokupedzisira</string>
+  <string name="date_picker_ok">Shandisa</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Zuva %d rakapera</item>
+    <item quantity="other">Mazuva %d akapera</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Svondo %d rakapera</item>
+    <item quantity="other">Masvondo %d akapera</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Mwedzi %d wakapera</item>
+    <item quantity="other">Mwedzi %d yakapera</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Gore %d rakapera</item>
+    <item quantity="other">Makore %d akapera</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">zuva %d rakapera</item>
+    <item quantity="other">mazuva %d akapera</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">svondo %d rakapera</item>
+    <item quantity="other">masvondo %d akapera</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">mwedzi %d wakapera</item>
+    <item quantity="other">mwedzi %d yakapera</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">gore %d rakapera</item>
+    <item quantity="other">makore %d akapera</item>
+  </plurals>
+  <string name="action_select">Sarudza</string>
+  <plurals name="select_count">
+    <item quantity="one">%d rasarudzwa</item>
+    <item quantity="other">%d zvakasarudzwa</item>
+  </plurals>
+  <string name="select_all">Sarudza zvose</string>
+  <string name="select_none">Usasarudza chinhu</string>
+  <string name="select_exit">Rega kusarudza</string>
+  <string name="select_share_limit">Unogona kugovera mafaira anosvika %d panguva imwe.</string>
+  <string name="sensitive_share_body_many">Zvimwe zvezvi zvakamakwa sezvakavanzika. Chero munhu anozvigamuchira anogona kuzvichengeta nekuzvipfuudza kune vamwe.</string>
+  <string name="sensitive_copy_body_many">Zvimwe zvezvi zvakamakwa sezvakavanzika. Chero chaunozvinamira mariri chinogamuchira mafaira acho pachayo.</string>
+  <string name="snack_marked_sensitive_many">Zvamakwa sezvakavanzika. Zvavigwa kubva mumhinduro izvozvi.</string>
+  <string name="snack_unmarked_sensitive_many">Maka yabviswa. Zvinogona kubuda mumhinduro zvakare.</string>
+  <string name="nothing_in_dates">Hapana chawanikwa mu%1$s. Edza rimwe zuva.</string>
+  <string name="pack_speech_lg_name">Kutaura muChiGanda</string>
+  <string name="pack_speech_nyn_name">Kutaura muRunyankole</string>
+  <string name="pack_speech_ach_name">Kutaura muAcholi</string>
+  <string name="pack_speech_sw_name">Kutaura muChiSwahili</string>
+  <string name="pack_speech_xog_name">Kutaura muLusoga (beta)</string>
+  <string name="speech_language_lg">ChiGanda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">ChiSwahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Inowana zvakataurwa mumashoko enzwi nemavhidhiyo e%1$s, ayo asingaverengwi nekutsvaga kwekutaura kweChiRungu. Mumiedzo yedu shoko renzwi chairo raitanga %2$d%% yenguva, zvichienzaniswa ne%3$d%% pasina iyo.</string>
+  <string name="pack_speech_language_cost">Inoverenga kutaura kusiri kweChiRungu kechipiri, saka mafaira iwayo anotora nguva yakareba kuverengwa, uye haina kunyatsokwana: tarisira mamwe mashoko asiri iwo. Kutaura kweChiRungu kunoverengwa sepaimbova. Mutauro mumwe chete panguva; inoda memori yekuwedzera chete ichishanda.</string>
+  <string name="switch_on">Yakabatidzwa</string>
+  <string name="switch_off">Yakadzimwa</string>
+  <string name="language_title">Sarudza mutauro wako</string>
+  <string name="language_intro">Masikirini e<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> achava mumutauro uno. Unogona kuuchinja gare gare muZvigadziriso.</string>
+  <string name="language_system">Mutauro wefoni</string>
+  <string name="language_system_hint">Inotevera zvigadziriso zvefoni yako</string>
+  <string name="language_preview">Maonero</string>
+  <string name="settings_language">Mutauro</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">%1$d kusvika pari zvino · zvinoreva zviri kuuya munguva pfupi</item>
+    <item quantity="other">%1$d kusvika pari zvino · zvinoreva zviri kuuya munguva pfupi</item>
+  </plurals>
+  <string name="search_status_words">Mashoko izvozvi · zvinoreva zviri kuuya munguva pfupi</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d rawanikwa</item>
+    <item quantity="other">%1$d awanikwa</item>
+  </plurals>
+  <string name="action_share_file">Govera %1$s</string>
+  <string name="action_copy_file">Kopa %1$s</string>
+  <string name="preview_hidden_words">Zvinotaridzika sezvakavanzika · baya kuti uone</string>
+  <string name="preview_checking_words">Iri kuongorora · baya kuti uone</string>
+  <string name="filter_group">Ratidza mafaira api</string>
+  <string name="typing_learning">Ichiri kudzidza: %1$s pa %2$s · dzimwe mhinduro dzinogona kubuda</string>
+  <string name="typing_learning_charger">Ichiri kudzidza: %1$s pa %2$s · zvasara paunochaja</string>
+  <string name="typing_learning_paused">Yadzidza %1$s pa %2$s kusvika pari zvino · dzimwe mhinduro dzinogona kubuda</string>
+  <string name="settings_colours">Mavara</string>
+  <string name="colours_sunlight">Chiedza chezuva</string>
+  <string name="colours_sunlight_hint">Pepa rinodziya neyero imwe, zviri nyore kuverenga muzuva rakajeka.</string>
+  <string name="colours_wallpaper">Mavara eworupepa</string>
+  <string name="colours_wallpaper_hint">Inotora mavara ayo kubva paworupepa yako, ichichinja painochinja.</string>
+  <string name="settings_brightness">Chiedza kana rima</string>
+  <string name="strip_group">Mifananidzo kubva muvhidhiyo pedyo na %1$s</string>
+  <string name="strip_open_at">Vhura vhidhiyo pa %1$s</string>
+  <string name="strip_open_at_match">Vhura vhidhiyo pa %1$s, panguva yacho yakafanana</string>
+  <string name="strip_peek_label">Ratidza mifananidzo pedyo nenguva ino</string>
+  <string name="strip_peek_around">Pedyo na %1$s</string>
+  <string name="strip_peek_hint">Baya mufananidzo kuti uvhure vhidhiyo panzvimbo iyoyo.</string>
+</resources>

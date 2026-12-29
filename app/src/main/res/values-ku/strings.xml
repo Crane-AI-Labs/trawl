@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Belge</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Wêne</string>
+  <string name="kind_screenshot">Dîmender</string>
+  <string name="kind_video">Vîdyo</string>
+  <string name="kind_audio">Deng</string>
+  <string name="kind_other">Pel</string>
+  <string name="filter_all">Hemû</string>
+  <string name="filter_photos">Wêne</string>
+  <string name="filter_screenshots">Dîmender</string>
+  <string name="filter_videos">Vîdyo</string>
+  <string name="filter_documents">Belge</string>
+  <string name="filter_audio">Deng</string>
+  <string name="kind_plural_screenshots">Dîmender</string>
+  <string name="kind_plural_photos">Wêne</string>
+  <string name="kind_plural_documents">Belge û PDF</string>
+  <string name="kind_plural_videos">Vîdyo</string>
+  <string name="kind_plural_audio">Deng</string>
+  <string name="section_photos_videos">Wêne û vîdyo</string>
+  <string name="section_documents_text">Belge û nivîs</string>
+  <string name="section_recent_documents">Belgeyên dawî</string>
+  <string name="section_recent_photos_videos">Wêne û vîdyoyên dawî</string>
+  <string name="badge_page">r. %1$d</string>
+  <string name="badge_at_time">di %1$s de</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d rûpel</item>
+    <item quantity="other">%d rûpel</item>
+  </plurals>
+  <string name="action_open">Veke</string>
+  <string name="action_share">Parve bike</string>
+  <string name="action_copy">Kopî bike</string>
+  <string name="action_show_folder">Di peldankê de nîşan bide</string>
+  <string name="action_more">Çalakiyên din</string>
+  <string name="snack_copied">Hate kopîkirin</string>
+  <string name="meter_title_not_started">Hîn naxwîne</string>
+  <string name="meter_title_scanning">Li têlefona te dinêre</string>
+  <string name="meter_title_indexing">Pelên te fêr dibe</string>
+  <string name="meter_title_needs_models">Li benda modelên lêgerînê ye</string>
+  <string name="meter_title_up_to_date">Hemû rojane ne</string>
+  <string name="meter_title_error">Tiştek xelet çû</string>
+  <string name="meter_sub_not_started">Gava <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pelên te bibîne dê dest pê bike.</string>
+  <string name="meter_sub_scanning">Heta niha %1$s pel hatin dîtin.</string>
+  <string name="meter_sub_names_first">Pêşî nav û peyv, da ku tu karibî ji niha ve bigerî.</string>
+  <string name="meter_sub_progress_eta">%1$s ji %2$s hatin fêmkirin · nêzîkî %3$s ma</string>
+  <string name="meter_sub_progress_estimating">%1$s ji %2$s hatin fêmkirin · dema mayî tê hesabkirin</string>
+  <string name="meter_sub_needs_charger">Nav û peyv niha dixebitin. Fêmkirina wateyê dema ku tu şarj dikî dest pê dike.</string>
+  <string name="meter_sub_needs_models">Nav û peyv niha dixebitin. Fêmkirina wateyê dema ku model li ser têlefona te bin dest pê dike.</string>
+  <string name="meter_sub_reembed">Wêne ji bo modela nû tên rojanekirin: %1$s ji %2$s. Lêgerîn didome.</string>
+  <string name="meter_sub_reembed_eta">Wêne ji bo modela nû tên rojanekirin: %1$s ji %2$s · nêzîkî %3$s ma</string>
+  <string name="meter_sub_reembed_battery">Wêne ji bo modela nû tên rojanekirin: %1$s ji %2$s. Yên mayî dema şarjkirinê didomin.</string>
+  <string name="meter_sub_light_reading">Ji bo lêgerîna bilez wêneyên te dixwîne. Kalîteya tam dema şarjkirinê diqede.</string>
+  <string name="meter_sub_light_done">Niha her tişt dikare were lêgerîn. Kalîteya tam dema şarjkirinê diqede.</string>
+  <string name="meter_sub_paused">%1$s ji %2$s hatin fêmkirin. Lêgerîn dîsa jî dixebite.</string>
+  <string name="meter_sub_up_to_date">%1$s pel ji bo lêgerînê amade ne.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">%1$s pel ji bo lêgerînê amade ne. %2$d pel nehat xwendin, lê tu hîn jî dikarî bi navê wî bibînî.</item>
+    <item quantity="other">%1$s pel ji bo lêgerînê amade ne. %2$d pel nehatin xwendin, lê tu hîn jî dikarî bi navên wan bibînî.</item>
+  </plurals>
+  <string name="meter_sub_error">Ji bo hûrguliyan bitikîne.</string>
+  <string name="meter_a11y">%1$s. %2$s. Ji sedî %3$d hate fêmkirin.</string>
+  <string name="meter_open_details">Hûrguliyên xwendinê nîşan bide</string>
+  <string name="pause_not_charging">Li benda şarjerê ye</string>
+  <string name="pause_not_charging_detail">Xwendina her tiştî bi kalîteya tam gelek bataryayê dixwe, lewma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vê beşê dema têlefon tê şarjkirin dike. Di vê navberê de lêgerîn dixebite.</string>
+  <string name="pause_too_hot">Sar dibe</string>
+  <string name="pause_too_hot_detail">Têlefon germ bûye, lewma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ji bo parastina wê navberekê dide. Gava têlefon sar bû, bi serê xwe didome.</string>
+  <string name="pause_battery_low">Batarya kêm e</string>
+  <string name="pause_battery_low_detail">Batarya di bin 30%% de ye, lewma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tenê nav û peyvan dixwîne da ku şarja mayî biparêze. Gava têlefon were şarjkirin, bi serê xwe didome.</string>
+  <string name="pause_user">Ji aliyê te ve hate rawestandin</string>
+  <string name="pause_user_detail">Xwendin hatiye rawestandin. Lêgerîn hîn jî li ser tiştên ku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> heta niha fêr bûye dixebite.</string>
+  <string name="pause_no_permission">Gihîştina pelên te pêwîst e</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nikare pelên te bibîne heta ku tu destûra gihîştina hemû pelan nedî. Ew tenê wan dixwîne û qet tiştekî naguhere.</string>
+  <string name="pause_storage_low">Depoya têlefonê hema hema tijî ye</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ji bo parastina pêrista xwe hewceyî hinek cih e. Hinek cih vala bike û dê bidome.</string>
+  <string name="action_pause">Rawestîne</string>
+  <string name="action_resume">Bidomîne</string>
+  <string name="action_read_on_battery">Dîsa jî li ser bataryayê bixwîne</string>
+  <string name="action_allow_access">Destûra gihîştinê bide</string>
+  <string name="action_free_space">Cih vala bike</string>
+  <string name="action_retry">Dîsa biceribîne</string>
+  <string name="eta_under_minute">kêmtir ji deqeyekê</string>
+  <string name="eta_minutes">%d dq</string>
+  <string name="eta_hours_single">%d saet</string>
+  <string name="eta_hours_range">%1$d heta %2$d saet</string>
+  <string name="eta_while_charging">%1$s li ser şarjerê</string>
+  <string name="sheet_title">Pelên te tên xwendin</string>
+  <string name="sheet_detail_up_to_date">Her pelê ku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dikare bibîne amade ye. Yên nû gava derkevin tên girtin.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lîsteyeke pelên te çêdike. Ev deqeyek yan diduyan digire.</string>
+  <string name="sheet_detail_light_on_battery">Nav û peyv niha tên xwendin û wêne bi lez tên dîtin, lewma lêgerîn ji niha ve dixebite. Kalîteya tam, ku encamên herî baş dide, dema şarjkirina têlefonê diqede.</string>
+  <string name="sheet_detail_needs_charger">Nav û peyv niha tên xwendin, lewma lêgerîn ji niha ve dixebite. Fêmkirina mijara wêne û belgeyan dema ku têlefon tê şarjkirin dest pê dike.</string>
+  <string name="sheet_detail_needs_models">Nav û peyv niha tên xwendin, lewma lêgerîn ji niha ve dixebite. Fêmkirina mijara wêne û belgeyan gava modelên lêgerînê li ser têlefonê bin dest pê dike. Şarjkirin berî wê dest pê nake.</string>
+  <string name="sheet_detail_indexing">Pêşî nav û peyv tên, lewma lêgerîn hema di cih de dixebite. Fêmkirina mijara wêne û belgeyan dirêjtir dom dike û çêtir e şevê li ser şarjerê bibe.</string>
+  <string name="sheet_detail_error">Xwendin ji nişka ve rawestiya. Encamên te yên berê ewle ne.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hîn dest bi xwendinê nekiriye.</string>
+  <string name="sheet_by_kind">Li gorî cureyê pelê</string>
+  <string name="sheet_reading_now">Niha dixwîne</string>
+  <string name="sheet_resumes_by_itself">Gava ev çareser bû, bi serê xwe didome.</string>
+  <string name="level_searchable">Bi nav û peyvan tê lêgerîn</string>
+  <string name="level_searchable_hint">Bilez. Dihêle tu pelekî li gorî tiştên tê de nivîsandî bibînî.</string>
+  <string name="level_understood">Li gorî wateyê hat fêmkirin</string>
+  <string name="level_understood_hint">Hêdîtir. Dihêle tu pelekî li gorî mijara wî bibînî.</string>
+  <string name="level_quicklook">Nêrîna bilez: wêne û vîdyo</string>
+  <string name="level_quicklook_hint">Bilez. Modeleke biçûktir wêneyan li gorî tiştên tê de ji bo lêgerînên bi Îngilîzî dibîne. Her ku wêneyek tê fêmkirin, hûrguliya tam cihê wê digire.</string>
+  <string name="meter_quicklook">Nêrîna bilez: %1$s ji %3$s wêneyan · Hûrguliya tam: %2$s ji %3$s</string>
+  <string name="level_a11y">%1$s: %2$s ji %3$s</string>
+  <string name="count_of">%1$s ji %2$s</string>
+  <string name="stat_time_left">Dema mayî</string>
+  <string name="stat_speed">Lez</string>
+  <string name="stat_index_size">Mezinahiya pêristê</string>
+  <string name="stat_model_size">Mezinahiya modelê</string>
+  <string name="stat_when_charging">Li ser şarjerê dest pê dike</string>
+  <string name="stat_estimating">Tê hesabkirin</string>
+  <string name="stat_measuring">Tê pîvandin</string>
+  <string name="stat_done">Qediya</string>
+  <string name="stat_rate_value">%1$s pel/saet</string>
+  <string name="onb_next">Pêşve</string>
+  <string name="onb_back">Paşve</string>
+  <string name="onb_start"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bide destpêkirin</string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> berî ku dest pê bike hewceyî gihîştina hemû pelan e</string>
+  <string name="onb_allow_access">Destûra gihîştina pelan bide</string>
+  <string name="onb_page_of">Gav %1$d ji %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> belge, wêne û dîmenderên te li gorî tiştên ku dibêjin û nîşan didin dibîne.</string>
+  <string name="welcome_point_ai_body">Jîriya çêkirî ya ku pelên te fêm dike li ser vê têlefonê dixebite. Tiştek naçe pêşkêşkarekî.</string>
+  <string name="welcome_point_reads_title">Tenê pelên te dixwîne</string>
+  <string name="welcome_point_reads_body">Qet tiştekî naguhere, veguhezîne an jê nabe. Tu dikarî her dem tiştên ku fêr bûye jê bibî.</string>
+  <string name="onb_choose_folders">Peldankan hilbijêre</string>
+  <string name="onb1_eyebrow">Ji bingehê ve nepenî</string>
+  <string name="onb1_title">Pelên te qet ji vê têlefonê dernakevin.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> belge, PDF, dîmender, wêne, mîm û vîdyoyan li gorî tiştên ku dibêjin û nîşan didin dibîne. Hemû li vir, li ser vê têlefonê dibin.</string>
+  <string name="onb1_point_internet_title">Destûra înternetê tune ye</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> qet nikare bi înternetê ve girêdayî bibe. Android bixwe nahêle ku tiştekî bişîne derve.</string>
+  <string name="onb1_point_model_title">Jîriya çêkirî li ser têlefona te dimîne</string>
+  <string name="onb1_point_model_body">Modela ku pelên te fêm dike, EmbeddingGemma 2 ya Google\'ê, li ser vê têlefonê dixebite. Ji bo fêmkirinê tiştek naçe pêşkêşkarekî.</string>
+  <string name="onb1_point_delete_title">Kontrol di destê te de ye</string>
+  <string name="onb1_point_delete_body">Her peldankê derbas bike, an jî kengî bixwazî her tiştê ku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fêr bûye jê bibe.</string>
+  <string name="onb2_eyebrow">Pişt re çi dibe</string>
+  <string name="onb2_title">Lêgerîn di çend deqeyan de dixebite. Fêmkirin şevekê digire.</string>
+  <string name="onb2_step1_title">Di çend deqeyan de</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lîsteyeke pelên te çêdike û nav û peyvên tê de fêr dibe. Tu dikarî di cih de bigerî.</string>
+  <string name="onb2_step2_title">Di saetên pêş de</string>
+  <string name="onb2_step2_body">Piştre fêr dibe ku her wêne û belge li ser çi ye, lewma lêgerîneke wekî “makbûza heqê dibistanê” pelê rast dibîne her çend ew peyv tê de nebin jî. Ev ji bo têlefonekê karekî hêdî ye.</string>
+  <string name="onb2_step3_title">Piranî dema şarjkirinê</string>
+  <string name="onb2_step3_body">Ji bo parastina bataryaya te, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> beşa hêdî li ser şarjerê dike. Carekê şevê li şarjê bihêle. Tu dikarî her dem pêşveçûnê bibînî, rawestînî an biguherî.</string>
+  <string name="onb3_eyebrow">Du destûr</string>
+  <string name="onb3_title">Bihêle <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pelên te bibîne</string>
+  <string name="onb3_files_title">Gihîştina hemû pelan</string>
+  <string name="onb3_files_body">Ji bo dîtina pelên di hemû peldankan de, wekî belgeyên WhatsApp\'ê, pêwîst e. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tenê dixwîne. Qet tiştekî naguhere, veguhezîne an jê nabe.</string>
+  <string name="onb3_files_action">Mîhengan veke</string>
+  <string name="onb3_files_granted">Destûr hat dayîn</string>
+  <string name="onb3_files_hint">Di lîsteya ku vedibe de, “Destûra birêvebirina hemû pelan bide” veke û vegere.</string>
+  <string name="onb3_notif_title">Agahdarî (vebijarkî)</string>
+  <string name="onb3_notif_body">Tenê ji bo ku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gava xwendin qediya te agahdar bike. Tiştekî din na.</string>
+  <string name="onb3_notif_action">Destûr bide</string>
+  <string name="onb3_notif_granted">Destûr hat dayîn</string>
+  <string name="onb4_eyebrow">Zêdeyiyên vebijarkî</string>
+  <string name="onb4_title">Zêdeyiyan lê zêde bikî?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bêyî van jî dixebite. Her yek tiştekî baştir dike. Her yek pelek e ku tu kopî dikî peldanka Daxistinan (Downloads), ji ber ku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> qet naçe ser înternetê.</string>
+  <string name="onb4_add">Lê zêde bike</string>
+  <string name="onb4_not_now">Ne niha</string>
+  <string name="onb4_added">Hat zêdekirin</string>
+  <string name="onb4_skipped">Hat derbaskirin. Tu dikarî paşê lê zêde bikî.</string>
+  <string name="onb4_footer">Tu dikarî paşê vê di Mîheng → Pêvek de biguherî.</string>
+  <string name="search_hint">Di pelên xwe de bigere</string>
+  <string name="search_hint_a11y">Di pelên xwe de li gorî tiştên ku dibêjin an nîşan didin bigere</string>
+  <string name="search_clear">Lêgerînê paqij bike</string>
+  <string name="search_searching">Tê lêgerîn</string>
+  <string name="search_settings">Mîheng</string>
+  <string name="search_nothing_title">Tiştek nehat dîtin</string>
+  <string name="search_nothing_body">Tu pel bi “%1$s” re li hev nayê.</string>
+  <string name="search_nothing_try_all">Peyvên kêmtir an cuda biceribîne, an di Hemû de bigere.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hîn pelên te fêr dibe, lewma ev dikare biguhere. Piştî demekê dîsa biceribîne.</string>
+  <string name="search_repairing_note">Lêgerîn xwe çêdike. Nav û peyv hîn dixebitin; lêgerîna bi wateyê di çend deqeyan de vedigere.</string>
+  <string name="search_incomplete_note">Nav û peyv niha dixebitin. Lêgerîna wateyê hîn tê fêrkirin, lewma dikarin encamên zêdetir derkevin.</string>
+  <string name="search_incomplete_note_charger">Nav û peyv niha dixebitin. Lêgerîna bi wateyê (wekî “motor” ji bo wêneyekî motorsîkletê) dema têlefon tê şarjkirin dest pê dike.</string>
+  <string name="search_weak_toggle">Encamên qelstir (%1$d)</string>
+  <string name="search_weak_only">Encamên bihêz tune ne. Yên herî nêzîk ev in.</string>
+  <string name="search_weak_expand">Encamên qelstir nîşan bide</string>
+  <string name="search_weak_collapse">Encamên qelstir veşêre</string>
+  <string name="search_fresh_title">Hîn tiştek ji bo nîşandanê tune ye</string>
+  <string name="search_fresh_body">Her ku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pelên te bibîne, yên herî nû dê li vir xuya bibin. Ji bo lêgerînê li jor binivîse.</string>
+  <string name="search_recent_empty_filter">Hîn tu pel ji vî cureyî tune ne.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hîn nikare pelên te bibîne</string>
+  <string name="access_banner_body">Destûra gihîştina hemû pelan bide da ku wan bixwîne. Qet tiştekî naguhere.</string>
+  <string name="snack_no_app">Li ser vê têlefonê tu sepan tune ku vî pelî veke.</string>
+  <string name="snack_sample">Ev pelekî mînak e, lewma nayê vekirin.</string>
+  <string name="settings_title">Mîheng</string>
+  <string name="settings_back">Paşve</string>
+  <string name="settings_section_reading">Xwendin</string>
+  <string name="learn_speed_title">Leza fêrbûnê</string>
+  <string name="learn_gentle">Hêdî</string>
+  <string name="learn_gentle_hint">Tenê dema şarjkirinê, bi kêmtir karbendan dixwîne. Kêmtirîn batarya û germî; her tiştê nû li benda şarjerê dimîne.</string>
+  <string name="learn_balanced">Hevseng</string>
+  <string name="learn_balanced_hint">Rêya asayî. Şarjer hemû galeriya te dixwîne; li ser bataryayê tenê pelên nû û nêrîna bilez dixebitin.</string>
+  <string name="learn_fast">Bilez</string>
+  <string name="learn_fast_hint">Li ser bataryayê jî her tiştî dixwîne û tenê dema tu sepaneke din bi kar tînî disekine. Zûtir diqede, zêdetir batarya dixwe û germtir dibe.</string>
+  <string name="settings_section_kinds">Çi were xwendin</string>
+  <string name="settings_recordings">Nîşeyên dengî û tomar</string>
+  <string name="settings_recordings_hint">Tiştên hatine gotin û bihîstin dixwîne da ku tu karibî li wan bigerî.</string>
+  <string name="settings_deeper">Lêgerîna dengî ya kûrtir (hêdî): muzîk û dengên din</string>
+  <string name="settings_deeper_hint">Dengan li gorî şêweya wan dibîne, ne tenê li gorî peyvan. Li ser têlefoneke bingehîn ji bo her deqeyeke deng nêzîkî 15 çirkeyan xwendin digire.</string>
+  <string name="settings_section_addons">Pêvek</string>
+  <string name="addons_intro">Zêdeyiyên vebijarkî ku lêgerînê baştir dikin. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> qet naçe ser înternetê, lewma her yek pelek e ku tu pêşî kopî dikî Daxistinan. Her tişt li ser vê têlefonê dimîne.</string>
+  <string name="addons_status_not_added">Nehatiye zêdekirin</string>
+  <string name="addons_status_adding">Tê zêdekirin</string>
+  <string name="addons_status_added">Hat zêdekirin</string>
+  <string name="addons_status_soon">Di demek nêzîk de</string>
+  <string name="addons_size">Mezinahî: %1$s</string>
+  <string name="addons_add">Lê zêde bike</string>
+  <string name="addons_add_with_size">Lê zêde bike (%1$s)</string>
+  <string name="addons_remove">Rake, %1$s vala dike</string>
+  <string name="addons_on">Vekirî</string>
+  <string name="addons_off">Girtî</string>
+  <string name="addons_adding_pct">Tê kontrolkirin û zêdekirin… %1$d%%</string>
+  <string name="addons_adding">Tê kontrolkirin û zêdekirin…</string>
+  <string name="addons_try_again">Dîsa biceribîne</string>
+  <string name="addons_soon_hint">Hîn ne amade ye. Gava amade bibe dê li vir xuya bibe.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> nikarîbû %1$s di Daxistinan de bibîne. Kopî bike wir û dîsa biceribîne.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ji bo xwendina Daxistinan hewceyî gihîştina hemû pelan e. Veke û dîsa biceribîne.</string>
+  <string name="addons_problem_bad">Pelê di Daxistinan de xera ye an pelê şaş e, lewma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ew bi kar neanî. Dîsa kopî bike û biceribîne.</string>
+  <string name="addons_problem_unavailable">Ev pêvek di vê guhertoyê de hîn nayê zêdekirin.</string>
+  <string name="addons_add_title">%1$s lê zêde bike</string>
+  <string name="addons_add_install">Saz bike</string>
+  <string name="addons_download_browser">Di gerokê de daxe</string>
+  <string name="addons_download_return_hint">Piştî ku pel daket nav Daxistinan, vegere vir û li Saz bike bitikîne.</string>
+  <string name="addons_no_browser">Tu gerok nehat dîtin ku girêdana daxistinê veke.</string>
+  <string name="addons_remove_title">%1$s were rakirin?</string>
+  <string name="addons_remove_body">Ev %1$s vala dike û wê digire. Peyv û wateyên ku <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> jixwe fêr bûye dimînin heta ku ew pel dîsa werin xwendin. Tu dikarî her dem dîsa lê zêde bikî.</string>
+  <string name="addons_remove_confirm">Rake</string>
+  <string name="settings_section_excluded">Peldankên derbaskirî</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dê tiştekî di nav van peldankan de nexwîne.</string>
+  <string name="settings_excluded_empty">Tune. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> her peldanka ku dikare bibîne dixwîne.</string>
+  <string name="settings_excluded_remove">Derbaskirina %1$s bide sekinandin</string>
+  <string name="settings_excluded_bad">Ev peldank ji vir nayê hilbijartin. Peldankekê ji depoya sereke ya têlefonê hilbijêre.</string>
+  <string name="onb_scope_eyebrow">Hilbijartina te</string>
+  <string name="scope_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> li çi bigere?</string>
+  <string name="scope_intro">Her tiştê ku tu naxwazî were dîtin bigire. Pelên wê di cih de ji lêgerînê derdikevin, û ger tu dîsa vekî vedigerin.</string>
+  <string name="scope_counts_unknown">Gava <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pelên te bibîne dê hejmarên pelan xuya bibin.</string>
+  <string name="scope_private">Peldankên veşartî, peldankên bi .nomedia û peldankên taybet ên sepanên din qet nayên xwendin.</string>
+  <string name="scope_added_title">Peldankên ku te zêde kirine</string>
+  <string name="scope_add">Peldankekê lê zêde bike</string>
+  <string name="scope_added_remove">Lêgerîna di %1$s de bide sekinandin</string>
+  <string name="scope_exclude">Peldankekê derxe</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d pel ji bo bîra vê têlefonê pir mezin bû, lewma hat derbaskirin. Her tiştê din dikare were lêgerîn.</item>
+    <item quantity="other">%1$d pel ji bo bîra vê têlefonê pir mezin bûn, lewma hatin derbaskirin. Her tiştê din dikare were lêgerîn.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d pel nehat xwendin (xera ye an cureyek e ku ev têlefon nikare veke). Tu hîn jî dikarî bi navê wî bibînî.</item>
+    <item quantity="other">%1$d pel nehatin xwendin (xera ne an cureyek in ku ev têlefon nikare veke). Tu hîn jî dikarî bi navên wan bibînî.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s pel</item>
+    <item quantity="other">%1$s pel</item>
+  </plurals>
+  <string name="scope_group_camera">Kamera</string>
+  <string name="scope_group_screenshots">Dîmender</string>
+  <string name="scope_group_whatsapp_images">Wêneyên WhatsApp\'ê</string>
+  <string name="scope_group_whatsapp_video">Vîdyoyên WhatsApp\'ê</string>
+  <string name="scope_group_whatsapp_documents">Belgeyên WhatsApp\'ê</string>
+  <string name="scope_group_whatsapp_voice">Nîşeyên dengî yên WhatsApp\'ê</string>
+  <string name="scope_group_whatsapp_status">Rewşa WhatsApp\'ê</string>
+  <string name="scope_group_downloads">Daxistin</string>
+  <string name="scope_group_documents">Belge</string>
+  <string name="scope_group_music">Muzîk û tomar</string>
+  <string name="scope_group_other">Peldankên din</string>
+  <string name="settings_section_storage">Depoya bikarhatî</string>
+  <string name="settings_storage_index">Pêrista lêgerînê</string>
+  <string name="settings_storage_model">Modela jîriya çêkirî</string>
+  <string name="settings_delete">Her tiştê ku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dizane jê bibe</string>
+  <string name="settings_delete_hint">Tiştên ku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ji pelên te xwendine û pelên demkî jê dibe. Dest nayê dayîn pelên te bi xwe.</string>
+  <string name="settings_delete_title">Her tiştê ku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dizane were jêbirin?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> niha pêrista pelên te jê dibe: navên wan, peyvên di belgeyên te de, nivîsa ku di wêne û dîmenderan de xwendiye, axaftina ku ji vîdyo û nîşeyên dengî nivîsandiye û tiştên ku jîriya çêkirî li ser her pelî nîşe kirine. Pelên demkî û raporên pirsgirêkan jî diçin.\n\nDest nayê dayîn pelên te bi xwe. Mîhengên te dimînin, peldankên ku te derbas kirine jî tê de.\n\nPaşê <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> xwendinê disekinîne. Lêgerîn vala dimîne heta ku tu li Bidomîne bitikînî.</string>
+  <string name="settings_delete_done">%1$s hate jêbirin. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> rawestiyaye heta ku tu li Bidomîne bitikînî.</string>
+  <string name="settings_storage_model_hint">Ji bo lêgerîna bi wateyê pêwîst e.</string>
+  <string name="settings_storage_index_hint">Danegeh û tomara wê.</string>
+  <string name="settings_storage_estimate">Dema ku hemû pel bên xwendin</string>
+  <string name="settings_storage_estimate_value">Nêzîkî %1$s</string>
+  <string name="settings_storage_memory">Bîr dema lêgerînê</string>
+  <string name="settings_storage_memory_hint">Tenê dema <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> vekirî be tê girtin. Nêzîkî %1$s dema hemû pel bên xwendin.</string>
+  <string name="settings_storage_remove">Rake</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> qet daneyên mobîl bi kar nayne: gihîştina înternetê tune ye.</string>
+  <string name="settings_delete_confirm">Jê bibe</string>
+  <string name="settings_cancel">Betal bike</string>
+  <string name="settings_section_appearance">Xuyanî</string>
+  <string name="settings_theme_system">Pergal</string>
+  <string name="settings_theme_light">Ronî</string>
+  <string name="settings_theme_dark">Tarî</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ji nişka ve rawestiya. Ji bo alîkariya çareserkirinê raporekê bişînî?</string>
+  <string name="report_card_body">Di raporê de navên pelan, lêgerîn an nivîsên ji pelên te tune ne. Pêşî tu dixwînî û heta tu di sepana xwe ya e-nameyê de li Şandin netikînî tiştek nayê şandin.</string>
+  <string name="report_send">Bişîne</string>
+  <string name="report_not_now">Ne niha</string>
+  <string name="report_view">Raporê bibîne</string>
+  <string name="report_close">Bigire</string>
+  <string name="report_send_email">Bi e-nameyê bişîne</string>
+  <string name="report_send_whatsapp">Bi WhatsApp\'ê bişîne</string>
+  <string name="report_send_whatsapp_file">Rapora tam di WhatsApp\'ê de bişîne</string>
+  <string name="report_no_email">Li ser vê têlefonê tu sepana e-nameyê nehat dîtin. Ji bo xwendinê Raporê bibîne bi kar bîne an sepana e-nameyê saz bike.</string>
+  <string name="report_no_whatsapp">WhatsApp nehat vekirin.</string>
+  <string name="report_building">Rapor tê amadekirin…</string>
+  <string name="report_dialog_title">Rapora pirsgirêkê</string>
+  <string name="report_dialog_hint">Her tiştê ku dê were şandin ev e. Pel, peldank û lêgerînên te ne tê de ne.</string>
+  <string name="settings_section_report">Pirsgirêkekê ragihîne</string>
+  <string name="settings_report_hint">Sepana te ya e-nameyê bi raporeke amade vedike. Guhertoya têlefonê û <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> û çewtiyên ku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dîtine tê de ne, bêyî navên pelan, lêgerînan an nivîsên pelên te. Pêşî tu dixwînî û heta li wir li Şandin netikînî tiştek nayê şandin.</string>
+  <string name="settings_report_note">Çi xelet çû? (vebijarkî)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> herî zêde 10 raporan li ser vê têlefonê dihêle, nêzîkî 100 KB. “Her tiştê ku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dizane jê bibe” wan radike.</string>
+  <string name="settings_section_about">Derbar</string>
+  <string name="settings_about_version">Guherto %1$s</string>
+  <string name="settings_about_model">Lêgerîn bi EmbeddingGemma 2 ya Google\'ê (Apache 2.0) bi tevahî li ser vê têlefonê dixebite.</string>
+  <string name="settings_about_private">Destûra înternetê ya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tune ye. Pelên te û tiştên ku jê fêr dibe qet ji têlefonê dernakevin.</string>
+  <string name="settings_about_maker">Ji aliyê Crane AI Labs ve hatiye çêkirin.</string>
+  <string name="settings_check_updates">Li rojanekirinan bigere</string>
+  <string name="settings_check_updates_hint">Rûpela daxistinan di geroka te de vedike.</string>
+  <string name="settings_licences">Lîsans û spasî</string>
+  <string name="licences_title">Lîsans û spasî</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> li ser xebatên jêrîn hatiye avakirin. Ev agahdarî ji aliyê lîsansan ve pêwîst in û her wiha rêya spasiya me ne.</string>
+  <string name="licences_section_required">Agahdarî</string>
+  <string name="licences_section_components">Her tiştê din di <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> de</string>
+  <string name="licences_section_texts">Nivîsên tam ên lîsansan</string>
+  <string name="licences_show">Nivîsa tam nîşan bide</string>
+  <string name="licences_hide">Nivîsa tam veşêre</string>
+  <string name="settings_close">Bigire</string>
+  <string name="section_apps">Sepan</string>
+  <string name="app_badge_label">Sepan</string>
+  <string name="app_open_failed">%1$s nehat vekirin.</string>
+  <string name="bg_title">Ev têlefon sepanan disekinîne</string>
+  <string name="bg_body">Hin têlefon, ev jî tê de, dema ekran girtî be sepanan disekinînin, lewma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dema vekirî ye fêr dibe. Ji bo fêrbûna galeriyeke mezin, şevê li ser şarjerê Niha fêrbûnê bidomîne bi kar bîne.</string>
+  <string name="bg_open">Mîhengên têlefonê veke</string>
+  <string name="bg_settings_section">Li ser vê têlefonê</string>
+  <string name="bg_settings_hint">Hin têlefon, ev jî tê de, dema ekran girtî be sepanan disekinînin, lewma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dema vekirî ye fêr dibe. Ji bo galeriyeke mezin li ser şarjerê Fêrbûnê bidomîne bi kar bîne. Mîhenga jêrîn tenê dihêle sepan piştî ji nû ve destpêkirinê dîsa vebe.</string>
+  <string name="bgs_title">Samsung dikare şevê vê sepanê rawestîne</string>
+  <string name="bgs_body">Têlefonên Samsung\'ê dikarin şevê sepanan bixin xewê an bigirin, lewma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fêrbûna pelên te disekinîne. Di Bataryayê de ji bo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> Bêsînor hilbijêre.</string>
+  <string name="bgs_open">Mîhengên bataryayê veke</string>
+  <string name="bgx_title">Bihêle <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dema tu bi kar naynî jî xwendinê bidomîne</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pelên te di paşxaneyê de dixwîne û her ku tu sepaneke din bi kar tînî disekine. Ev tenê nahêle Android wê bixe xewê.</string>
+  <string name="bgx_allow">Destûra xwendina paşxaneyê bide</string>
+  <string name="bgx_not_now">Ne niha</string>
+  <string name="bgx_granted">Destûr hat dayîn. Android dê wê nexe xewê.</string>
+  <string name="bgx_denied">Destûr nehat dayîn. Tu dikarî paşê di Mîhengan de biguherî.</string>
+  <string name="bgx_page_hint">Di rûpela ku vebû de “Bêsînor” (li hin têlefonan “Neçêtirkirî”) hilbijêre û vegere.</string>
+  <string name="bento_offline_badge">DERHÊL</string>
+  <string name="bento_filter_by_kind">LI GORÎ CURE PARZÛN BIKE</string>
+  <string name="bento_files_offline">%1$s PEL DERHÊL</string>
+  <string name="bento_total_files_compact">%1$s pel</string>
+  <string name="bento_open_filters">Parzûn û rêzkirinê veke</string>
+  <string name="bento_close_filters">Parzûnan bigire</string>
+  <string name="bento_expand_search">Darika lêgerînê fireh bike</string>
+  <string name="bento_search_placeholder_pill">Bigere</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Darika lêgerînê biçûkkirî ye, %1$s, %2$s. Ji bo firehkirinê bitikîne.</string>
+  <string name="bento_more_sorts">Rêzkirinên din</string>
+  <string name="bento_sheet_dismiss_desc">Rûpela parzûnan bigire</string>
+  <string name="topics_title">Mijar</string>
+  <string name="topics_subtitle">Berhevokên xweber di nav peldankên te de — tu pel nayê guhestin</string>
+  <string name="topics_header_summary">%1$s mijar · %2$s pel</string>
+  <string name="topics_card_meta">%1$s pel · %2$s peldank</string>
+  <string name="topics_loading">Di pelên te de li mijaran digere…</string>
+  <string name="topics_refresh">Mijaran nû bike</string>
+  <string name="topics_empty_title">Hîn mijar tune ne</string>
+  <string name="topics_empty_body">Her ku pirtûkxaneya te xwendina pelan temam dike, belge û wêneyên têkildar dê li vir xweber xuya bibin.</string>
+  <string name="clean_retry">Dîsa biceribîne</string>
+  <string name="organize_title">Rêk bixe</string>
+  <string name="organize_subtitle">Berî ku tiştekî veguhezînî pêşdîtina peldankên jîr bibîne</string>
+  <string name="organize_storage_label">Depo</string>
+  <string name="organize_strategy_smart">Peldankên jîr</string>
+  <string name="organize_strategy_type">Li gorî cureyê pelê</string>
+  <string name="organize_strategy_date">Li gorî dîrokê</string>
+  <string name="organize_access_needed">Destûra gihîştina hemû pelan bide da ku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pelan bi awayekî paqij veguhezîne peldankan.</string>
+  <string name="organize_allow_access">Destûra gihîştinê bide</string>
+  <string name="organize_scanning">Pêşniyarên peldankan tên amadekirin…</string>
+  <string name="organize_no_folders">Hîn tu peldank ji bo rêkxistinê amade nîne.</string>
+  <string name="organize_nothing_to_move">Ev peldank jixwe rêkûpêk xuya dike.</string>
+  <string name="organize_plan_summary">%1$s pel bo %2$s peldankan</string>
+  <string name="organize_badge_existing">Peldanka heyî</string>
+  <string name="organize_badge_new">Peldanka nû</string>
+  <string name="organize_folder_count">%1$s pel</string>
+  <string name="organize_apply_cta">%1$s pelan rêk bixe</string>
+  <string name="organize_applying">Tê rêkxistin…</string>
+  <string name="organize_undo">Vegerîne</string>
+  <string name="organize_applied_summary">%1$s pel hatin rêkxistin.</string>
+  <string name="organize_undone_summary">%1$s pel vegeriyan cihê xwe yê berê.</string>
+  <string name="datamap_title">Nexşeya Daneyên Te</string>
+  <string name="datamap_counts">%1$s pel · %2$s komstêrk</string>
+  <string name="datamap_controls_hint">Ji bo zivirandinê bikişîne · Ji bo nêzîkkirinê bi tiliyan bigire · Li stêrkekê bitikîne</string>
+  <string name="datamap_reset_view">Dîtinê vegerîne ser bingehîn</string>
+  <string name="datamap_close">Nexşeya daneyan bigire</string>
+  <string name="datamap_loading">Nexşeya pirtûkxaneya te tê çêkirin…</string>
+  <string name="datamap_empty_title">Esmanê te hîn bêdeng e</string>
+  <string name="datamap_empty_body">Piştî ku pelên zêdetir bên xwendin, komstêrkên pirtûkxaneya te dê li vir xuya bibin.</string>
+  <string name="datamap_open_file">Veke</string>
+  <string name="datamap_all_stars">Hemû</string>
+  <string name="datamap_zoom_in">Nêzîk bike</string>
+  <string name="datamap_zoom_out">Dûr bike</string>
+  <string name="bento_tools_heading">BERHEVOK Û RÊKÛPÊKÎ</string>
+  <string name="top_clean_action">Paqij bike</string>
+  <string name="clean_hub_title">Paqij bike</string>
+  <string name="clean_hub_tab_clean">Paqij bike</string>
+  <string name="clean_hub_tab_organize">Rêk bixe</string>
+  <string name="clean_hub_refresh">Dîsa bişopîne</string>
+  <string name="clean_scanning">Li cihê ku dikare were valakirin digere…</string>
+  <string name="clean_hero_reclaim_title">Heta %1$s cih vala bike</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s kopiyên zêde û dîmenderên kevin ji bo venêrînê amade ne</string>
+  <string name="clean_hero_large_only_title">%1$s di pelên mezin de</string>
+  <string name="clean_hero_large_only_subtitle">Tu kopiyên dubare nehatin dîtin — ger cih pêwîst be %1$s pelên mezin binêre</string>
+  <string name="clean_hero_tidy_title">Depoya te rêkûpêk xuya dike</string>
+  <string name="clean_hero_tidy_subtitle">Tu kopiyên dubare, kişandinên li pey hev an dîmenderên kevin nehatin dîtin.</string>
+  <string name="clean_hero_cta_duplicates">Kopiyên dubare binêre</string>
+  <string name="clean_hero_cta_similar">Wêneyên wekhev binêre</string>
+  <string name="clean_hero_cta_screenshots">Dîmenderên kevin binêre</string>
+  <string name="clean_hero_cta_large">Pelên mezin binêre</string>
+  <string name="clean_hero_cta_organize">Peldankan rêk bixe</string>
+  <string name="clean_bucket_exact_title">Kopiyên tam dubare</string>
+  <string name="clean_bucket_exact_sub">Kopiyên wekhev ku cihê zêde digirin</string>
+  <string name="clean_bucket_similar_title">Wêneyên wekhev</string>
+  <string name="clean_bucket_similar_sub">Kişandinên li pey hev û wêneyên hema hema yek</string>
+  <string name="clean_bucket_similar_go_note">Lihevanîna dîtbarî ya wêneyan di guhertoya tam de heye</string>
+  <string name="clean_bucket_large_title">Pelên mezin</string>
+  <string name="clean_bucket_large_sub">Pelên 25 MB an mezintir</string>
+  <string name="clean_bucket_screenshots_title">Dîmenderên kevin</string>
+  <string name="clean_bucket_screenshots_sub">Dîmenderên ji 30 rojan kevintir</string>
+  <string name="clean_bucket_groups_meta">%1$s kom · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s pel · %2$s</string>
+  <string name="clean_bucket_empty">Tiştek nehat dîtin</string>
+  <string name="clean_bucket_detail_empty">Li vir tiştek ji bo paqijkirinê nema.</string>
+  <string name="clean_match_exact">Lihevanîna tam</string>
+  <string name="clean_match_similar">%1$s%% wekhev</string>
+  <string name="clean_reclaim_amount">%1$s vala bike</string>
+  <string name="clean_keep_project">BIHÊLE · Pelê projeyê</string>
+  <string name="clean_keep_quality">BIHÊLE · Kalîteya herî baş</string>
+  <string name="clean_keep_original">BIHÊLE · Resen</string>
+  <string name="clean_keep_folder">BIHÊLE · Peldanka rêkûpêk</string>
+  <string name="clean_keep_name">BIHÊLE · Navê resen</string>
+  <string name="clean_keep_larger">BIHÊLE · Pelê mezintir</string>
+  <string name="clean_select_extras">Zêdehiyan hilbijêre</string>
+  <string name="clean_clear_selection">Paqij bike</string>
+  <string name="clean_trash_cta">%1$s bişîne Çopdankê (%2$s)</string>
+  <string name="clean_trashing">Dişîne Çopdankê…</string>
+  <string name="clean_trash_confirm_title">%1$s pel biçin Çopdankê?</string>
+  <string name="clean_trash_confirm_body">Ev %1$s vala dike. Pelên ku diçin Çopdankê dikarin heta 30 rojan ji Çopdanka têlefona te bên vegerandin.</string>
+  <string name="clean_trash_confirm_direct_body">Ev %1$s pelên ku nikarin Çopdanka pergalê bi kar bînin bi awayekî mayînde jê dibe. Berî berdewamkirinê hilbijartina xwe kontrol bike.</string>
+  <string name="clean_trash_confirm_action">Bişîne Çopdankê</string>
+  <string name="clean_trash_cancel">Betal bike</string>
+  <string name="clean_trash_done">%1$s pel çûn Çopdankê (%2$s hat valakirin).</string>
+  <string name="clean_trash_partial_error">%1$s pel nehatin veguhestin. Gihîştina depoyê kontrol bike û dîsa biceribîne.</string>
+  <string name="organize_folder_label">Peldank</string>
+  <string name="organize_choose_folder">Peldankê hilbijêre</string>
+  <string name="organize_strategy_short_smart">Jîr</string>
+  <string name="organize_strategy_short_type">Cure</string>
+  <string name="organize_strategy_short_date">Dîrok</string>
+  <string name="clean_preview_action">Pêşdîtina pelê</string>
+  <string name="clean_preview_open_external">Di sepanê de veke</string>
+  <string name="clean_preview_share">Parve bike</string>
+  <string name="clean_preview_close">Bigire</string>
+  <string name="clean_preview_private_title">Wêneyê taybet veşartî ye</string>
+  <string name="clean_preview_private_reveal">Ji bo nîşandanê bitikîne</string>
+  <string name="clean_preview_unavailable">Ji bo vî cureyê pelê pêşdîtina dîtbarî tune ye.</string>
+  <string name="clean_bucket_one_group">1 kom · %1$s</string>
+  <string name="clean_bucket_one_file">1 pel · %1$s</string>
+  <string name="clean_badge_keep_short">BIHÊLE</string>
+  <string name="clean_reason_project_short">Pelê projeyê</string>
+  <string name="clean_reason_quality_short">Kalîteya herî baş</string>
+  <string name="clean_reason_original_short">Resen</string>
+  <string name="clean_reason_folder_short">Peldanka rêkûpêk</string>
+  <string name="clean_reason_name_short">Navê resen</string>
+  <string name="clean_reason_larger_short">Pelê mezintir</string>
+  <string name="clean_compare_action">Bide ber hev</string>
+  <string name="clean_compare_title">Wêneyan bide ber hev</string>
+  <string name="clean_compare_top_label">JOR</string>
+  <string name="clean_compare_bottom_label">JÊR</string>
+  <string name="clean_compare_copy_of">Kopiya %1$s ji %2$s</string>
+  <string name="clean_compare_pinch_hint">Ji bo nêzîkkirina hevdem bi tiliyan bigire</string>
+  <string name="clean_compare_keep_top">Ya jor bihêle</string>
+  <string name="clean_compare_keep_bottom">Ya jêr bihêle</string>
+  <string name="clean_compare_keep_both">Herduyan bihêle</string>
+  <string name="clean_compare_zoom_reset">Nêzîkkirinê vegerîne</string>
+  <string name="clean_tile_select_trash">Ji bo Çopdankê hilbijêre</string>
+  <string name="clean_tile_selected_trash">Ji bo Çopdankê hat hilbijartin</string>
+  <string name="clean_section_visual_media">Wêne û vîdyo</string>
+  <string name="clean_section_other_files">Belge û pelên din</string>
+  <string name="clean_deselect_all">Hemûyan rake</string>
+  <string name="clean_select_duplicates">Dubareyan hilbijêre</string>
+  <string name="clean_select_all">Hemûyan hilbijêre</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pêşdîtinên ku dibe taybet bin şêlû dike. Ji bo nîşandanê bitikîne. Tu dikarî vê di Mîhengan de bigirî.</string>
+  <string name="models_eyebrow">Daxistinek</string>
+  <string name="models_title">Modelên lêgerînê bistîne</string>
+  <string name="models_body">Ger bikarî Wi-Fi bi kar bîne: pelekî %1$d MB ku carekê tê daxistin. Nav û peyv di cih de dixebitin. Lêgerîna wateyê her ku <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> fêr dibe baştir dibe, herî baş piştî şevekê li ser şarjerê.</string>
+  <string name="models_get">Modelan bistîne (%1$d MB)</string>
+  <string name="models_search_installed">Modela lêgerînê hat sazkirin.</string>
+  <string name="models_missing_packs">Modela lêgerînê sazkirî ye. Pakêtên kêm: %1$s.</string>
+  <string name="models_missing_full_bundle">Daxistinên cuda ji bo van pakêtan li vir tune ne. Ji bo zêdekirina wan pakêta tam bistîne.</string>
+  <string name="models_get_full_bundle">Pakêta tam bistîne (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Pelê daxistî nehat bikaranîn. Modela te ya lêgerînê ya sazkirî hîn li cihê xwe ye.</string>
+  <string name="models_choose">Pelî hilbijêre</string>
+  <string name="models_hint_choose">Pel jixwe li cem te heye? Ji têlefona xwe hilbijêre.</string>
+  <string name="models_hint_access">Gava tu destûra gihîştina pelan bidî, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> piştî ku daxistin qediya pelî bi serê xwe lê zêde dike. An jî Pelî hilbijêre bi kar bîne.</string>
+  <string name="models_hint_wait">Gava daxistin qediya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pelî bi serê xwe lê zêde dike. Tu dikarî niha dest pê bikî.</string>
+  <string name="models_no_browser">Li ser vê têlefonê tu gerok nehat dîtin. Pelî bi rêyeke din kopî bike ser têlefonê, paşê li vir hilbijêre.</string>
+  <string name="models_downloading">Tê daxistin… heta niha %1$s</string>
+  <string name="models_installing_pct">Model tên kontrolkirin û zêdekirin… %1$d%%</string>
+  <string name="models_installing">Model tên kontrolkirin û zêdekirin…</string>
+  <string name="models_cancel">Betal bike</string>
+  <string name="models_done">Model hatin sazkirin. Lêgerîn amade ye.</string>
+  <string name="models_done_already">Model jixwe hatine sazkirin.</string>
+  <string name="models_ok">Baş e</string>
+  <string name="models_free_question">Ji bo valakirina %1$s pelê daxistî were rakirin?</string>
+  <string name="models_free_yes">Erê, rake</string>
+  <string name="models_free_no">Na, bihêle</string>
+  <string name="models_try_again">Dîsa biceribîne</string>
+  <string name="models_refused_wrong_class">Ev pel ji bo cureyekî din ê têlefonê ye. Ji bo daxistina ya vê têlefonê Modelan bistîne bi kar bîne.</string>
+  <string name="models_refused_damaged">Pelê daxistî xera ye, lewma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ew bi kar neanî. Dîsa daxe û biceribîne.</string>
+  <string name="models_refused_incomplete">Daxistin neqediya. Dîsa li bişkoka daxistinê bitikîne da ku geroka te bidomîne.</string>
+  <string name="models_refused_incomplete_progress">%1$d ji %2$d MB gihîşt.</string>
+  <string name="models_refused_unreadable">Pel nehat vekirin. Kontrol bike ka hîn li ser têlefona te ye, paşê dîsa biceribîne.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nikarîbû piştrast bike ku ev pel resen e, lewma bi kar neanî. Ji bo daxistina dîsa Modelan bistîne bi kar bîne.</string>
+  <string name="models_refused_older">Ev pel ji modelên ku jixwe li ser vê têlefonê ne kevintir e, lewma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yên nûtir hiştin.</string>
+  <string name="models_refused_no_space">Li ser vê têlefonê cihê vala têrê nake. Nêzîkî %1$d MB vala bike û dîsa biceribîne.</string>
+  <string name="models_refused_cancelled">Hat rawestandin. Tiştek nehat guhertin.</string>
+  <string name="models_choice_title">Hilbijêre çiqas were daxistin</string>
+  <string name="models_choice_standard">Standard: %1$d MB (pêşniyarkirî)</string>
+  <string name="models_choice_standard_hint">Lêgerîna herî baş di hemû zimanan de, axaftin di vîdyo û nîşeyên dengî de.</string>
+  <string name="models_choice_save">Teserufa daneyan: %1$d MB</string>
+  <string name="models_choice_save_hint">Lêgerîna Îngilîzî bi qasî wê baş e; lêgerîna wêneyan bi Luganda û Swahîlî qelstir e; axaftin di vîdyo û nîşeyên dengî de tune ye. Tu dikarî yên mayî paşê lê zêde bikî.</string>
+  <string name="models_choice_switch_standard">Standard bi kar bîne (%1$d MB)</string>
+  <string name="models_choice_switch_save">Teserufa daneyan bi kar bîne (%1$d MB)</string>
+  <string name="models_pack_title">Pakêta te ya modelê</string>
+  <string name="models_pack_save_body">Pakêta Teserufa daneyan li cem te heye. Lêgerîna Îngilîzî bi qasî wê baş e; lêgerîna wêneyan bi Luganda û Swahîlî qelstir e, û vîdyo û nîşeyên dengî ji bo axaftinê nayên xwendin.</string>
+  <string name="models_pack_standard_body">Pakêta Standard li cem te heye: lêgerîna herî baş di hemû zimanan de, û axaftin di vîdyo û nîşeyên dengî de.</string>
+  <string name="models_pack_upgrade_note">Zêdekirina pakêta Standard dihêle <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pelên te bi modela baştir dîsa bixwîne. Lîsteya pelên te dimîne: lêgerîna bi navê pelê û dîtina wêneyan bi nêrîna bilez di vê navberê de didomin. Peyvên di belge û dîmenderan de, û lêgerîna bi wateyê, her ku pelek dîsa tê xwendin vedigerin, herî baş dema têlefon tê şarjkirin.</string>
+  <string name="models_pack_get_standard">Pakêta Standard bistîne (%1$d MB)</string>
+  <string name="models_pack_upgraded">Pakêta Standard hat sazkirin. Ji bo destpêkirina bikaranînê <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bigire û dîsa veke. Paşê pelên te bi modela baştir dîsa dixwîne. Navên pelan û lêgerîna bilez a wêneyan di vê navberê de didomin; peyvên di belge û dîmenderan de her ku pel tên xwendin vedigerin.</string>
+  <string name="models_update_title">Modeleke baştir heye</string>
+  <string name="models_update_body_reread">Zêdekirina wê dihêle <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pelên te dîsa bixwîne. Ev dema têlefon tê şarjkirin dibe û lêgerîn di vê navberê de didome.</string>
+  <string name="models_update_body_light">Zêdekirina wê nahêle <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pelên te dîsa bixwîne.</string>
+  <string name="models_update_get">Rojanekirinê bistîne (%1$d MB)</string>
+  <string name="models_update_not_now">Ne niha</string>
+  <string name="err_out_of_memory">Bîra <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ji bo vê çalakiyê têrê nekir. Peldankeke biçûktir biceribîne an sepanên din bigire û dîsa biceribîne.</string>
+  <string name="err_permission_denied">Destûra <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tune ku bigihîje yek ji wan pel an peldankan.</string>
+  <string name="err_file_missing">Berî ku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> biqedîne, yek ji wan pelan hat guhestin an rakirin.</string>
+  <string name="err_disk_full">Ev depo tijî ye. Hinek cih vala bike û dîsa biceribîne.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bi rojanekirina pirtûkxaneya te mijûl e. Kêliyekê bisekine û dîsa biceribîne.</string>
+  <string name="err_generic_action_failed">Tiştek xelet çû. Kêliyekê bisekine û dîsa biceribîne.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Lêgerîna axaftinê</string>
+  <string name="pack_speech_benefit">Tiştên ku di vîdyo û nîşeyên dengî de hatine gotin dibîne: pelê rast di şûna %2$d%% de di %1$d%% caran de pêşî tê.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Di dema xwendinê de ji bo her deqeyeke vîdyoyê nêzîkî %1$d çirke lê zêde dike. Niha tenê axaftina Îngilîzî.</item>
+    <item quantity="other">Di dema xwendinê de ji bo her deqeyeke vîdyoyê nêzîkî %1$d çirkeyan lê zêde dike. Niha tenê axaftina Îngilîzî.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Nêrîna bilez ji bo wêneyan</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Hemû galeriya te di şûna saetan de di çend deqeyan de bi wateyê dike lêgerînbar: li ser têlefoneke erzan di saetekê de di şûna %2$d de nêzîkî %1$s wêne (lêgerînên Îngilîzî). Hûrguliya tam dîsa li pey wê tê dagirtin.</item>
+    <item quantity="other">Hemû galeriya te di şûna saetan de di çend deqeyan de bi wateyê dike lêgerînbar: li ser têlefoneke erzan di saetekê de di şûna %2$d de nêzîkî %1$s wêne (lêgerînên Îngilîzî). Hûrguliya tam dîsa li pey wê tê dagirtin.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Tenê lêgerînên Îngilîzî: lêgerînên bi zimanên din li benda xwendina tam dimînin. Dema dixebite xwendina tam nêzîkî %1$d%% hêdî dike û di dema xwendinê de hinek bîra zêde bi kar tîne.</string>
+  <string name="pack_privacy_name">Pêşdîtinên ku taybet xuya dikin şêlû bike</string>
+  <string name="pack_privacy_benefit">Pêşdîtina biçûk a wêneyekî ku taybet xuya dike (tazîtî, cilên binî) şêlû dike, da ku yekî ji ser milê te li ekranê binêre kêmtir bibîne. Ji bo nîşandanê li pêşdîtinê bitikîne. Tenê şêlû dike: di encaman de tiştek nayê veşartin an guhestin.</string>
+  <string name="pack_privacy_cost">Dikare ji her du aliyan ve şaş bibe, û wêneyên tenduristiyê (pizik, dayika şîr dide) dibe ku şêlû bibin. Dema şarjkirinê wêneyan di paşxaneyê de dixwîne û dema dixebite xwendina tam nêzîkî %1$d%% hêdî dike.</string>
+  <string name="pack_privacy_recommended">Ger tu panela lêgerîna bilez bi kar tînî tê pêşniyarkirin</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> qet naçe ser înternetê, lewma nikare vê bixwe daxe. Pelê %1$s (%2$s) ji Crane AI Labs bistîne û kopî bike peldanka Daxistinan (Downloads) a vê têlefonê. Paşê li Saz bike bitikîne: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> pelî kontrol dike û lê zêde dike. Pişt re tu dikarî pelê .zip jê bibî.</string>
+  <string name="pack_how_to_add_play">Gava tu li Saz bike bitikînî, Play dê %1$s (%2$s) bigihîne. Tiştekî din ne hewce ye.</string>
+  <string name="notif_channel_name">Têlefona te fêr dibe</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> têlefona te fêr dibe</string>
+  <string name="notif_getting_ready">Tê amadekirin…</string>
+  <string name="notif_reading_photo">Wêneyek tê xwendin</string>
+  <string name="notif_reading_screenshot">Dîmenderek tê xwendin</string>
+  <string name="notif_reading_video">Vîdyoyek tê xwendin</string>
+  <string name="notif_reading_document">Belgeyek tê xwendin</string>
+  <string name="notif_reading_recording">Tomarek tê xwendin</string>
+  <string name="notif_reading_file">Pelek tê xwendin</string>
+  <string name="notif_waiting_polite">Dema tu têlefona xwe bi kar tînî disekine</string>
+  <string name="notif_waiting_other_app">Dema tu sepaneke din bi kar tînî disekine</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Pêrista te tê vekirin</string>
+  <string name="index_opening_detail">Gava pêrist amade bibe encam dê xuya bibin.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nikarîbû pêrista xwe veke; dîsa diceribîne</string>
+  <string name="open_problem_busy">Karekî din wê bi kar tîne. Di demek nêzîk de dê dîsa biceribîne.</string>
+  <string name="open_problem_storage_full">Depoya têlefonê tijî ye. Di demek nêzîk de dê dîsa biceribîne.</string>
+  <string name="open_problem_io">Têlefonê nikarîbû bixwîne. Di demek nêzîk de dê dîsa biceribîne.</string>
+  <string name="open_problem_memory">Bîra têlefonê kêm e. Di demek nêzîk de dê dîsa biceribîne.</string>
+  <string name="open_problem_other">Di demek nêzîk de dê dîsa biceribîne.</string>
+  <string name="open_problem_detail">Encamên te yên berê ewle ne û tiştek nehat jêbirin. Bi serê xwe dîsa diceribîne, an li Dîsa biceribîne bitikîne.</string>
+  <string name="keep_action">Niha fêrbûnê bidomîne</string>
+  <string name="keep_action_hint">Ekranê vekirî û kêmronî dihêle da ku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dema tu têlefonê bi kar naynî fêr bibe. Herî baş li ser şarjerê ye. Dema dixebite kilîda têlefonê vekirî dimîne, lewma tenê li cihekî ku tu pê bawer î bike.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pelên te fêr dibe</string>
+  <string name="keep_counts">%1$s ji %2$s pelan hatin fêmkirin</string>
+  <string name="keep_time_left">Dema mayî: %1$s</string>
+  <string name="keep_time_unknown">Tê hesabkirin ka ev çiqas digire</string>
+  <string name="keep_charging">Tê şarjkirin</string>
+  <string name="keep_on_battery">Nayê şarjkirin. Li ser şarjerê zûtir diçe.</string>
+  <string name="keep_unlocked">Dema <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fêr dibe ekran vekirî û têlefon bêkilîd dimîne. Tenê li cihekî ku tu pê bawer î bihêle.</string>
+  <string name="keep_tap_to_stop">Ji bo rawestandinê li her derê bitikîne</string>
+  <string name="keep_stop_done_title">Hemû qediya</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hemû pelên te fêr bû. Lêgerîn niha wan nas dike.</string>
+  <string name="keep_stop_battery_title">Rawestiya: batarya kêm e</string>
+  <string name="keep_stop_battery">Batarya di bin ji sedî 20 de ye. Şarjerê girêde, paşê ji ekrana pêşveçûnê dîsa bide destpêkirin.</string>
+  <string name="keep_stop_hot_title">Rawestiya: têlefon germ e</string>
+  <string name="keep_stop_hot">Têlefon pir germ bû, lewma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> rawestiya da ku sar bibe. Tu dikarî paşê dîsa bidî destpêkirin.</string>
+  <string name="keep_stop_unplugged_title">Rawestiya: şarjer hat derxistin</string>
+  <string name="keep_stop_unplugged">Şarjerê dîsa girêde, paşê ji ekrana pêşveçûnê dîsa bide destpêkirin.</string>
+  <string name="keep_stop_charger_title">Li benda şarjerê ye</string>
+  <string name="keep_stop_charger">Li ser bataryayê, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tenê karê sivik dike û ew qediya. Şarjerê girêde, paşê dîsa bide destpêkirin.</string>
+  <string name="keep_stop_paused_title">Rawestiya: fêrbûn rawestiyaye</string>
+  <string name="keep_stop_paused">Ekrana pêşveçûnê di <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> de veke da ku sedemê bibînî û bidomînî.</string>
+  <string name="keep_screen_will_sleep">Ekran dê niha wekî her car bi serê xwe bigire.</string>
+  <string name="keep_close">Bigire</string>
+  <string name="section_photos_videos_count">Wêne û vîdyo (%1$d)</string>
+  <string name="scope_add_files">Pelan lê zêde bike</string>
+  <string name="scope_added_files_one">1 peldank ji pelên hilbijartî hat zêdekirin</string>
+  <string name="scope_added_files_many">%1$d peldank ji pelên hilbijartî hatin zêdekirin</string>
+  <string name="scope_added_files_partial">%1$d peldank hatin zêdekirin; %2$d pelên nepiştgirîkirî an ên ewrê hatin derbaskirin.</string>
+  <string name="scope_add_files_bad">Peldanka wan pelan nehat xwendin. Pelên ku li ser vê cîhazê hatine hilanîn hilbijêre, ne tenê yên li ser ewrê.</string>
+  <string name="action_more_for_file">Çalakiyên din ji bo %1$s</string>
+  <string name="action_open_containing_folder">Peldanka ku tê de ye veke</string>
+  <string name="action_copy_file_path">Rêya pelê kopî bike</string>
+  <string name="action_open_with">Veke bi…</string>
+  <string name="snack_path_copied">Rêya pelê hat kopîkirin</string>
+  <string name="snack_no_folder_app">Tu sepana rêvebirê pelan nehat dîtin ku vê peldankê veke.</string>
+  <string name="report_copy">Raporê kopî bike</string>
+  <string name="report_copied">Rapor hat kopîkirin</string>
+  <string name="player_play">Lêde</string>
+  <string name="player_pause">Rawestîne</string>
+  <string name="player_rewind_10">10 çirke paşve</string>
+  <string name="player_forward_10">10 çirke pêşve</string>
+  <string name="player_jump_match">Here %1$s</string>
+  <string name="player_open_external">Di sepanê de veke</string>
+  <string name="player_error">Ev pel li vir nehat lêdan.</string>
+  <string name="player_loading">Lêdan tê barkirin…</string>
+  <string name="player_seek_position">Cihê lêdanê</string>
+  <string name="action_preview">Pêşdîtin</string>
+  <string name="action_show_preview">Pêşdîtinê nîşan bide</string>
+  <string name="preview_loading">Pêşdîtin tê barkirin…</string>
+  <string name="preview_unavailable">Ji bo vî pelî pêşdîtin tune ye.</string>
+  <string name="preview_empty">Ev pel vala ye.</string>
+  <string name="preview_truncated">Rêzên pêşî yên %1$d tên nîşandan</string>
+  <string name="preview_bytes_truncated">Beşa pêşî ya vî pelî tê nîşandan</string>
+  <string name="preview_rows_cols">%1$d rêz · %2$d stûn</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kilîtkirî ye</string>
+  <string name="lock_body">Bi şopa tiliyê, rû, PIN an nexşê têlefona xwe kilîdê veke.</string>
+  <string name="lock_button">Kilîdê veke</string>
+  <string name="quick_device_locked">Ji bo lêgerînê kilîda têlefona xwe veke.</string>
+  <string name="lock_prompt_title">Kilîda <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> veke</string>
+  <string name="lock_prompt_subtitle">Kilîda ekrana têlefona xwe bi kar bîne</string>
+  <string name="settings_section_privacy">Nepenî</string>
+  <string name="privacy_lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kilît bike</string>
+  <string name="privacy_lock_hint">Berî nîşandana her tiştî şopa tiliyê, rû, PIN an nexş bixwaze.</string>
+  <string name="privacy_lock_needs_screen_lock">Pêşî kilîda ekranê li ser têlefona xwe saz bike (Mîheng, Ewlehî). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> heman kilîdê bi kar tîne.</string>
+  <string name="privacy_lock_on_prompt">Kilîda <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> veke</string>
+  <string name="privacy_lock_off_prompt">Kilîda <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bigire</string>
+  <string name="privacy_lock_after_title">Dîsa kilît bike piştî</string>
+  <string name="privacy_lock_after_now">Her carê</string>
+  <string name="privacy_lock_after_minutes">%1$d dq</string>
+  <string name="privacy_lock_after_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> berî ku dîsa bixwaze çiqas dikare di paşxaneyê de bimîne. Gava ekran bigire jî kilît dibe.</string>
+  <string name="privacy_recents_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> di sepanên dawî de veşêre</string>
+  <string name="privacy_recents_hint">Karta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> di lîsteya sepanên dawî de vala xuya dike. Bandor: dîmenderên <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jî tên astengkirin.</string>
+  <string name="privacy_show_title">Encamên hestiyar nîşan bide</string>
+  <string name="privacy_show_hint">Girtî: pelên ku te wekî hestiyar nîşan kirine û pelên di peldankên taybet de heta ku tu kilîda wan venekî ji encaman û panela bilez veşartî dimînin.</string>
+  <string name="privacy_show_prompt">Encamên hestiyar nîşan bide</string>
+  <string name="privacy_pin_note">Her kesê ku PIN\'a têlefona te dizane dikare encamên hestiyar nîşan bide. PIN\'eke cuda ya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tune ye.</string>
+  <string name="privacy_no_screen_lock_note">Kilîda ekrana têlefona te tune ye, lewma her kesê ku wê digire dikare <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> veke û her tiştî bibîne. Ji bo parastinê kilîda ekranê saz bike.</string>
+  <string name="privacy_folders_title">Peldankên taybet</string>
+  <string name="privacy_folders_hint">Her tiştê di peldankeke taybet de wekî hestiyar tê hesibandin. Berevajî peldankên derxistî, ew hîn tê xwendin da ku piştî vekirina kilîdê tu karibî lê bigerî.</string>
+  <string name="privacy_folders_empty">Tu peldankên taybet tune ne.</string>
+  <string name="privacy_folders_add">Peldanka taybet lê zêde bike</string>
+  <string name="privacy_folders_bad">Ev peldank wekî taybet nayê nîşankirin. Peldankekê ji depoya sereke ya têlefonê hilbijêre.</string>
+  <string name="privacy_folders_remove">Hesibandina %1$s wekî taybet rawestîne</string>
+  <string name="privacy_folders_remove_prompt">Peldankê ji taybetiyê derxe</string>
+  <string name="onb_lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kilît bike (vebijarkî)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dikare berî nîşandana her tiştî şopa tiliyê, rû, PIN an nexşê têlefona te bixwaze, da ku kesekî ku têlefona te digire nikaribe lê bigere. Tu dikarî vê di Mîhengan de biguherî.</string>
+  <string name="onb_lock_action">Kilîdê veke</string>
+  <string name="onb_lock_on">Kilîd vekirî ye</string>
+  <string name="onb_lock_no_screen_lock">Hîn kilîda ekrana têlefona te tune ye. Ji bo bikaranîna vê di Mîhengên têlefonê de yekê saz bike.</string>
+  <string name="privacy_hidden_chip">%1$d veşartî</string>
+  <string name="privacy_hidden_action">Nîşan bide</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">%1$d encama hestiyar veşartî ye. Ji bo vekirina kilîdê û nîşandanê du caran bitikîne.</item>
+    <item quantity="other">%1$d encamên hestiyar veşartî ne. Ji bo vekirina kilîdê û nîşandanê du caran bitikîne.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Encamên hestiyar tên nîşandan</string>
+  <string name="privacy_shown_action">Veşêre</string>
+  <string name="privacy_reveal_title">Encamên hestiyar nîşan bide</string>
+  <string name="privacy_reveal_subtitle">Kilîda ekrana têlefona xwe bi kar bîne</string>
+  <string name="action_mark_sensitive">Wekî hestiyar nîşan bike</string>
+  <string name="action_unmark_sensitive">Ne hestiyar e</string>
+  <string name="snack_marked_sensitive">Wekî hestiyar hat nîşankirin. Niha ji encaman veşartî ye.</string>
+  <string name="snack_unmarked_sensitive">Êdî ne hestiyar e.</string>
+  <string name="sensitive_share_title">Tiştê hestiyar parve bikî?</string>
+  <string name="sensitive_share_body">Te ev wekî hestiyar nîşan kir. Her kesê ku wê werbigire dikare wê biparêze û bişîne yên din.</string>
+  <string name="sensitive_share_confirm">Parve bike</string>
+  <string name="sensitive_copy_title">Tiştê hestiyar kopî bikî?</string>
+  <string name="sensitive_copy_body">Te ev wekî hestiyar nîşan kir. Her dera ku tu lê pêve bikî pelê bixwe werdigire.</string>
+  <string name="sensitive_copy_confirm">Kopî bike</string>
+  <string name="sensitive_cancel">Betal bike</string>
+  <string name="settings_section_previews">Pêşdîtin</string>
+  <string name="settings_blur_title">Pêşdîtinên ku taybet xuya dikin şêlû bike</string>
+  <string name="settings_blur_hint">Xweber e, lewma dikare şaş bibe. Tenê wêneyê biçûk şêlû dibe; pel hîn tê dîtin. Ji bo nîşandanê li çavê bitikîne.</string>
+  <string name="settings_blur_panel_title">Di lêgerîna bilez de şêlû bike</string>
+  <string name="settings_blur_panel_hint">Xweber e, lewma dikare şaş bibe. Li vir bi awayê standard vekirî ye ji ber ku panel li ser sepanên din vedibe. Nîşandana wêneyekî vekirina kilîda têlefona te dixwaze.</string>
+  <string name="settings_blur_needs_pack">Pêveka \"Pêşdîtinên ku taybet xuya dikin şêlû bike\" li jêr pêwîst e. Heta ku neyê zêdekirin tiştek nayê şêlûkirin.</string>
+  <string name="action_show_picture">Wêneyê nîşan bide</string>
+  <string name="preview_hidden">pêşdîtin veşartî ye, dibe ku taybet be</string>
+  <string name="preview_checking">pêşdîtin heta kontrolkirinê veşartî ye</string>
+  <string name="quick_unlock_to_show">Ji bo nîşandana vî wêneyî kilîda têlefona xwe veke.</string>
+  <string name="quick_name">Lêgerîna bilez</string>
+  <string name="quick_shortcut_long">Di pelên xwe de bi lez bigere</string>
+  <string name="quick_widget_hint">Di pelên xwe de bigere</string>
+  <string name="quick_widget_description">Darikeke lêgerînê ku lêgerîna bilez a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> li ser sepana ku tu tê de yî vedike.</string>
+  <string name="quick_hint">Di pelên xwe de bigere</string>
+  <string name="quick_close">Lêgerîna bilez bigire</string>
+  <string name="quick_clear">Paqij bike</string>
+  <string name="quick_nothing">Ji bo “%1$s” tiştek nehat dîtin.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hîn pelên te fêr dibe, lewma ev dikare biguhere.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hîn pelên te nexwendine. Ji bo destpêkirinê <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> veke.</string>
+  <string name="quick_open_findr"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> veke</string>
+  <string name="quick_still_meaning">Li wateyê digere…</string>
+  <string name="quick_copied">Hat kopîkirin. Di sohbetê de pêve bike.</string>
+  <string name="quick_copy_failed">Ev pel nehat kopîkirin.</string>
+  <string name="quick_no_app">Tu sepan nikare vî pelî veke.</string>
+  <string name="quick_add_tile_title">Lêgerîna bilez li mîhengên bilez zêde bikî?</string>
+  <string name="quick_add_tile_body">Wê demê tu dikarî ji her sepanê bi du kişandinan di pelên xwe de bigerî.</string>
+  <string name="quick_add_tile_yes">Qutikê lê zêde bike</string>
+  <string name="quick_add_tile_no">Ne niha</string>
+  <string name="quick_widget_hint_expanded">Wêne, PDF, deng bigere…</string>
+  <string name="quick_widget_chip_photos">Wêne</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Ekran</string>
+  <string name="quick_widget_chip_voice">Deng</string>
+  <string name="quick_widget_chip_video">Vîdyo</string>
+  <string name="quick_full_app">Sepana tam</string>
+  <string name="quick_settings_card_title">Ji ekrana xwe ya sereke bigere</string>
+  <string name="quick_settings_card_body">Ji bo dîtina wêne, makbûz û nîşeyan ji her sepanê darikeke lêgerînê li ekrana xwe ya sereke zêde bike.</string>
+  <string name="quick_settings_add_widget">Li Ekrana Sereke Zêde Bike</string>
+  <string name="quick_settings_add_tile">Qutika Mîhengên Bilez lê zêde bike</string>
+  <string name="quick_settings_pin_manual_hint">Li ekrana xwe ya sereke dirêj bitikîne, Amûrkan (Widgets) veke û <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hilbijêre.</string>
+  <string name="quick_settings_widget_requested">Ji bo bicihkirina darika lêgerînê ekrana xwe ya sereke kontrol bike.</string>
+  <string name="quick_settings_tile_added">Qutika lêgerîna bilez hat zêdekirin.</string>
+  <string name="quick_share_action">Parve bike</string>
+  <string name="quick_calc_label">Encam</string>
+  <string name="quick_calc_copy">Kopî bike</string>
+  <string name="quick_calc_copied">Hat kopîkirin</string>
+  <string name="settings_storage_remove_named"><xliff:g id="item" example="Speech pack">%1$s</xliff:g> rake</string>
+  <string name="licences_show_named">Nivîsa tam a <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> nîşan bide</string>
+  <string name="licences_hide_named">Nivîsa tam a <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> veşêre</string>
+  <string name="sheet_error_word">Pirsgirêk</string>
+  <string name="action_find_similar">Yên wekhev bibîne</string>
+  <string name="action_find_similar_help">Yên wekhev bibîne wêneyên ku dişibin vî wêneyî nîşan dide.</string>
+  <string name="similar_chip">Dişibe %1$s</string>
+  <string name="similar_remove">Dîtina wekhevan rawestîne</string>
+  <string name="similar_nothing_body">Di pelên te de hîn tiştek mîna %1$s tune ye.</string>
+  <string name="sort_best">Lihevanîna herî baş</string>
+  <string name="sort_newest">Dîroka guhertinê (herî nû)</string>
+  <string name="sort_oldest">Dîroka guhertinê (herî kevin)</string>
+  <string name="sort_created_newest">Dîroka çêkirinê (herî nû)</string>
+  <string name="sort_created_oldest">Dîroka çêkirinê (herî kevin)</string>
+  <string name="sort_largest">Herî mezin</string>
+  <string name="sort_smallest">Herî biçûk</string>
+  <string name="sort_name">Ji A heta Z</string>
+  <string name="sort_chip_best">Lihevanîn</string>
+  <string name="sort_chip_newest">Herî nû</string>
+  <string name="sort_chip_oldest">Herî kevin</string>
+  <string name="sort_chip_created_newest">Çêkirin</string>
+  <string name="sort_chip_created_oldest">Çêkirin</string>
+  <string name="sort_chip_largest">Mezin</string>
+  <string name="sort_chip_smallest">Biçûk</string>
+  <string name="sort_chip_name">Nav</string>
+  <string name="sort_group">Rêz bike li gorî</string>
+  <string name="subtype_group">Cureyê pelê</string>
+  <string name="subtype_all">Hemû cure</string>
+  <string name="subtype_remove">Parzûna cureyê pelê rake</string>
+  <string name="subtype_spreadsheet_menu">Excel û CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Nivîs û Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Nivîs / MD</string>
+  <string name="subtype_code_menu">Kod û Dane (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Kod / Dane</string>
+  <string name="view_mode_group">Moda dîtinê</string>
+  <string name="view_grid">Tor</string>
+  <string name="view_list">Lîste</string>
+  <string name="label_modified_short">Guh %1$s</string>
+  <string name="label_created_short">Çêk %1$s</string>
+  <string name="date_any_time">Dîrok</string>
+  <string name="date_group">Dîrok</string>
+  <string name="date_today">Îro</string>
+  <string name="date_yesterday">Duh</string>
+  <string name="date_this_week">Vê hefteyê</string>
+  <string name="date_last_week">Hefteya borî</string>
+  <string name="date_this_month">Vê mehê</string>
+  <string name="date_last_month">Meha borî</string>
+  <string name="date_this_year">Îsal</string>
+  <string name="date_last_year">Sala borî</string>
+  <string name="date_weekend">Dawiya hefteya borî</string>
+  <string name="date_last_night">Şeva borî</string>
+  <string name="date_this_morning">Îro sibê</string>
+  <string name="date_this_afternoon">Îro piştî nîvro</string>
+  <string name="date_this_evening">Îro êvarê</string>
+  <string name="date_yesterday_morning">Duh sibê</string>
+  <string name="date_yesterday_afternoon">Duh piştî nîvro</string>
+  <string name="date_yesterday_evening">Duh êvarê</string>
+  <string name="date_pick_range">Dîrokan hilbijêre…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Parzûna dîrokê rake</string>
+  <string name="date_from_words">%1$s, ji peyvên lêgerîna te</string>
+  <string name="date_picker_title">Roja pêşî û ya dawî hilbijêre</string>
+  <string name="date_picker_ok">Bisepîne</string>
+  <plurals name="date_past_days">
+    <item quantity="one">%d roja dawî</item>
+    <item quantity="other">%d rojên dawî</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">%d hefteya dawî</item>
+    <item quantity="other">%d hefteyên dawî</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">%d meha dawî</item>
+    <item quantity="other">%d mehên dawî</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">%d sala dawî</item>
+    <item quantity="other">%d salên dawî</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">Berî %d rojê</item>
+    <item quantity="other">Berî %d rojan</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">Berî %d hefteyê</item>
+    <item quantity="other">Berî %d hefteyan</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">Berî %d mehê</item>
+    <item quantity="other">Berî %d mehan</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">Berî %d salê</item>
+    <item quantity="other">Berî %d salan</item>
+  </plurals>
+  <string name="action_select">Hilbijêre</string>
+  <plurals name="select_count">
+    <item quantity="one">%d hat hilbijartin</item>
+    <item quantity="other">%d hatin hilbijartin</item>
+  </plurals>
+  <string name="select_all">Hemûyan hilbijêre</string>
+  <string name="select_none">Tu yekê nehilbijêre</string>
+  <string name="select_exit">Hilbijartinê rawestîne</string>
+  <string name="select_share_limit">Tu dikarî di carekê de heta %d pelan parve bikî.</string>
+  <string name="sensitive_share_body_many">Hin ji van wekî hestiyar hatine nîşankirin. Her kesê ku wan werbigire dikare wan biparêze û bişîne yên din.</string>
+  <string name="sensitive_copy_body_many">Hin ji van wekî hestiyar hatine nîşankirin. Her dera ku tu lê pêve bikî pelan bixwe werdigire.</string>
+  <string name="snack_marked_sensitive_many">Wekî hestiyar hatin nîşankirin. Niha ji encaman veşartî ne.</string>
+  <string name="snack_unmarked_sensitive_many">Nîşan hat rakirin. Dikarin dîsa di encaman de xuya bibin.</string>
+  <string name="nothing_in_dates">Di %1$s de tiştek nehat dîtin. Dîrokeke din biceribîne.</string>
+  <string name="pack_speech_lg_name">Axaftin bi Luganda</string>
+  <string name="pack_speech_nyn_name">Axaftin bi Runyankole</string>
+  <string name="pack_speech_ach_name">Axaftin bi Acholi</string>
+  <string name="pack_speech_sw_name">Axaftin bi Swahîlî</string>
+  <string name="pack_speech_xog_name">Axaftin bi Lusoga (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Swahîlî</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Tiştên ku di nîşeyên dengî û vîdyoyên bi %1$s de hatine gotin dibîne, yên ku lêgerîna axaftinê ya Îngilîzî nikare bixwîne. Di ceribandinên me de nîşeya dengî ya rast bêyî wê %3$d%% bû lê bi wê %2$d%% caran pêşî hat.</string>
+  <string name="pack_speech_language_cost">Axaftina ne-Îngilîzî cara duyem dixwîne, lewma xwendina wan pelan dirêjtir dom dike û ne bêkêmasî ye: li bendê be hin peyv şaş bin. Axaftina Îngilîzî tam wekî berê tê xwendin. Di carekê de tenê yek zimanê axaftinê; tenê dema dixebite hewceyî bîra zêde ye.</string>
+  <string name="switch_on">Vekirî</string>
+  <string name="switch_off">Girtî</string>
+  <string name="language_title">Zimanê xwe hilbijêre</string>
+  <string name="language_intro">Ekranên <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dê bi vî zimanî bin. Tu dikarî paşê di Mîhengan de biguherî.</string>
+  <string name="language_system">Zimanê têlefonê</string>
+  <string name="language_system_hint">Mîhengên têlefona te dişopîne</string>
+  <string name="language_preview">Pêşdîtin</string>
+  <string name="settings_language">Ziman</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">Heta niha %1$d · wate di kêliyekê de</item>
+    <item quantity="other">Heta niha %1$d · wate di kêliyekê de</item>
+  </plurals>
+  <string name="search_status_words">Niha peyv · wate di kêliyekê de</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d hat dîtin</item>
+    <item quantity="other">%1$d hatin dîtin</item>
+  </plurals>
+  <string name="action_share_file">%1$s parve bike</string>
+  <string name="action_copy_file">%1$s kopî bike</string>
+  <string name="preview_hidden_words">Taybet xuya dike · ji bo dîtinê bitikîne</string>
+  <string name="preview_checking_words">Tê kontrolkirin · ji bo dîtinê bitikîne</string>
+  <string name="filter_group">Kîjan pel bên nîşandan</string>
+  <string name="typing_learning">Hîn fêr dibe: %1$s ji %2$s · dibe encamên zêdetir derkevin</string>
+  <string name="typing_learning_charger">Hîn fêr dibe: %1$s ji %2$s · yên mayî dema şarjkirinê</string>
+  <string name="typing_learning_paused">Heta niha %1$s ji %2$s hat fêrbûn · dibe encamên zêdetir derkevin</string>
+  <string name="settings_colours">Reng</string>
+  <string name="colours_sunlight">Tîrêja rojê</string>
+  <string name="colours_sunlight_hint">Kaxiza germ û zerekî tenê, di bin tava geş de hêsan tê xwendin.</string>
+  <string name="colours_wallpaper">Rengên dîwarê ekranê</string>
+  <string name="colours_wallpaper_hint">Rengên xwe ji dîwarê ekrana te digire û pê re diguhere.</string>
+  <string name="settings_brightness">Ronî an tarî</string>
+  <string name="strip_group">Wêneyên ji vîdyoyê li derdora %1$s</string>
+  <string name="strip_open_at">Vîdyoyê di %1$s de veke</string>
+  <string name="strip_open_at_match">Vîdyoyê di %1$s de, kêliya lihevhatî, veke</string>
+  <string name="strip_peek_label">Wêneyên li derdora vê kêliyê nîşan bide</string>
+  <string name="strip_peek_around">Li derdora %1$s</string>
+  <string name="strip_peek_hint">Ji bo vekirina vîdyoyê li wê xalê li wêneyekî bitikîne.</string>
+</resources>

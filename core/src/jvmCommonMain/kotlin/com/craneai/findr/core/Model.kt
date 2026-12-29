@@ -120,7 +120,7 @@ enum class ModelPresence { UNKNOWN, INSTALLED, MISSING }
  * Why the index file could not be opened right now (see `IndexOpenProblems.classify`). Only a reason class: never a file name,
  * never the raw error. The app keeps trying and shows plain copy for each.
  */
-enum class IndexOpenProblem { BUSY, STORAGE_FULL, IO, MEMORY, OTHER }
+enum class IndexOpenProblem { BUSY, STORAGE_FULL, IO, MEMORY, TOO_NEW, OTHER }
 
 /** Why indexing is waiting. Each one maps to plain copy in the UI ("Waiting for the charger"…). */
 enum class PauseReason { NOT_CHARGING, TOO_HOT, BATTERY_LOW, USER, NO_PERMISSION, STORAGE_LOW }

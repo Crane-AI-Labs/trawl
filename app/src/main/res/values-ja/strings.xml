@@ -1,0 +1,882 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">ドキュメント</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">写真</string>
+  <string name="kind_screenshot">スクリーンショット</string>
+  <string name="kind_video">動画</string>
+  <string name="kind_audio">音声</string>
+  <string name="kind_other">ファイル</string>
+  <string name="filter_all">すべて</string>
+  <string name="filter_photos">写真</string>
+  <string name="filter_screenshots">スクリーンショット</string>
+  <string name="filter_videos">動画</string>
+  <string name="filter_documents">ドキュメント</string>
+  <string name="filter_audio">音声</string>
+  <string name="kind_plural_screenshots">スクリーンショット</string>
+  <string name="kind_plural_photos">写真</string>
+  <string name="kind_plural_documents">ドキュメントとPDF</string>
+  <string name="kind_plural_videos">動画</string>
+  <string name="kind_plural_audio">音声</string>
+  <string name="section_photos_videos">写真と動画</string>
+  <string name="section_documents_text">ドキュメントとテキスト</string>
+  <string name="section_recent_documents">最近のドキュメント</string>
+  <string name="section_recent_photos_videos">最近の写真と動画</string>
+  <string name="badge_page">%1$dページ</string>
+  <string name="badge_at_time">%1$s 付近</string>
+  <plurals name="pages_count">
+    <item quantity="other">%dページ</item>
+  </plurals>
+  <string name="action_open">開く</string>
+  <string name="action_share">共有</string>
+  <string name="action_copy">コピー</string>
+  <string name="action_show_folder">フォルダーで表示</string>
+  <string name="action_more">その他の操作</string>
+  <string name="snack_copied">コピーしました</string>
+  <string name="meter_title_not_started">読み込み前</string>
+  <string name="meter_title_scanning">端末内を確認中</string>
+  <string name="meter_title_indexing">ファイルを学習中</string>
+  <string name="meter_title_needs_models">検索モデルを待機中</string>
+  <string name="meter_title_up_to_date">最新の状態です</string>
+  <string name="meter_title_error">問題が発生しました</string>
+  <string name="meter_sub_not_started">ファイルへのアクセスを許可すると、<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>が読み込みを開始します。</string>
+  <string name="meter_sub_scanning">これまでに%1$s件のファイルが見つかりました。</string>
+  <string name="meter_sub_names_first">ファイル名と文字を先に読み込むため、すぐに検索できます。</string>
+  <string name="meter_sub_progress_eta">%2$s件中%1$s件を学習済み · 残り約%3$s</string>
+  <string name="meter_sub_progress_estimating">%2$s件中%1$s件を学習済み · 残り時間を計算中</string>
+  <string name="meter_sub_needs_charger">今はファイル名と文字で検索できます。意味での学習は充電中に始まります。</string>
+  <string name="meter_sub_needs_models">今はファイル名と文字で検索できます。意味検索はモデルを端末に入れると始まります。</string>
+  <string name="meter_sub_reembed">新しいモデル向けに写真を更新中：%2$s件中%1$s件。検索は引き続き使えます。</string>
+  <string name="meter_sub_reembed_eta">新しいモデル向けに写真を更新中：%2$s件中%1$s件 · 残り約%3$s</string>
+  <string name="meter_sub_reembed_battery">新しいモデル向けに写真を更新中：%2$s件中%1$s件。残りは充電中に再開します。</string>
+  <string name="meter_sub_light_reading">すぐに検索できるよう写真を軽く読み込んでいます。高精度の学習は充電中に完了します。</string>
+  <string name="meter_sub_light_done">すべてのファイルを検索できるようになりました。高精度の学習は充電中に完了します。</string>
+  <string name="meter_sub_paused">%2$s件中%1$s件を学習済み。検索はそのまま使えます。</string>
+  <string name="meter_sub_up_to_date">%1$s件のファイルを検索できます。</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="other">%1$s件のファイルを検索できます。%2$d件は読み込めませんでしたが、ファイル名から見つけられます。</item>
+  </plurals>
+  <string name="meter_sub_error">タップして詳細を確認。</string>
+  <string name="meter_a11y">%1$s。%2$s。%3$dパーセント学習済み。</string>
+  <string name="meter_open_details">読み込みの詳細を表示</string>
+  <string name="pause_not_charging">充電を待っています</string>
+  <string name="pause_not_charging_detail">高精度の読み込みはバッテリー消費が大きいため、<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>は充電中に行います。その間も検索は使えます。</string>
+  <string name="pause_too_hot">端末を冷ましています</string>
+  <string name="pause_too_hot_detail">端末が温かくなっているため、保護のため<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>は一時休止しています。冷めると自動で再開します。</string>
+  <string name="pause_battery_low">バッテリー残量が低下しています</string>
+  <string name="pause_battery_low_detail">バッテリーが30%%未満のため、節約のために<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>はファイル名と文字のみ読み込みます。充電すると自動で再開します。</string>
+  <string name="pause_user">一時停止中</string>
+  <string name="pause_user_detail">読み込みを一時停止しています。<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>がこれまでに学習した内容はそのまま検索できます。</string>
+  <string name="pause_no_permission">ファイルへのアクセス許可が必要です</string>
+  <string name="pause_no_permission_detail">すべてのファイルへのアクセスを許可するまで、<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>はファイルを見られません。読み取るだけで変更は一切行いません。</string>
+  <string name="pause_storage_low">端末の空き容量が残りわずかです</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>がインデックスを保存するための空き容量が必要です。容量を空けると自動で再開します。</string>
+  <string name="action_pause">一時停止</string>
+  <string name="action_resume">再開</string>
+  <string name="action_read_on_battery">バッテリーのまま読み込む</string>
+  <string name="action_allow_access">アクセスを許可</string>
+  <string name="action_free_space">空き容量を増やす</string>
+  <string name="action_retry">再試行</string>
+  <string name="eta_under_minute">1分未満</string>
+  <string name="eta_minutes">%d分</string>
+  <string name="eta_hours_single">%d時間</string>
+  <string name="eta_hours_range">%1$d〜%2$d時間</string>
+  <string name="eta_while_charging">充電時 %1$s</string>
+  <string name="sheet_title">ファイルの読み込み</string>
+  <string name="sheet_detail_up_to_date"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>が見えるファイルはすべて準備完了です。新しいファイルも自動で追加されます。</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>がファイル一覧を作成しています。1〜2分ほどかかります。</string>
+  <string name="sheet_detail_light_on_battery">ファイル名と文字を読み込み、写真も軽く確認しているため、すでに検索できます。最も精度の高い読み込みは充電中に完了します。</string>
+  <string name="sheet_detail_needs_charger">ファイル名と文字を読み込んでいるため、すでに検索できます。写真やドキュメントの内容の理解は充電中に始まります。</string>
+  <string name="sheet_detail_needs_models">ファイル名と文字を読み込んでいるため、すでに検索できます。写真やドキュメントの内容の理解は、検索モデルを端末に入れてから始まります。それまでは充電しても開始されません。</string>
+  <string name="sheet_detail_indexing">ファイル名と文字を先に読み込むため、ほぼすぐに検索できます。写真やドキュメントの内容を理解する処理には時間がかかるため、夜間の充電中に行うのがおすすめです。</string>
+  <string name="sheet_detail_error">読み込みが予期せず停止しました。これまでの検索結果は安全に保たれています。</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>はまだ読み込みを開始していません。</string>
+  <string name="sheet_by_kind">種類別</string>
+  <string name="sheet_reading_now">読み込み中</string>
+  <string name="sheet_resumes_by_itself">解消されると自動で再開します。</string>
+  <string name="level_searchable">名前と文字で検索可能</string>
+  <string name="level_searchable_hint">高速。ファイル名や中に書かれた文字から見つけられます。</string>
+  <string name="level_understood">意味まで理解済み</string>
+  <string name="level_understood_hint">低速。ファイルの内容やテーマから見つけられます。</string>
+  <string name="level_quicklook">クイック確認：写真と動画</string>
+  <string name="level_quicklook_hint">高速。軽量モデルで写真に写っているものを英語検索向けに見つけます。詳細学習が進むと自動で置き換わります。</string>
+  <string name="meter_quicklook">クイック確認：%3$s枚中%1$s枚 · 詳細学習：%3$s枚中%2$s枚</string>
+  <string name="level_a11y">%1$s：%3$s件中%2$s件</string>
+  <string name="count_of">%1$s / %2$s</string>
+  <string name="stat_time_left">残り時間</string>
+  <string name="stat_speed">速度</string>
+  <string name="stat_index_size">インデックス容量</string>
+  <string name="stat_model_size">モデル容量</string>
+  <string name="stat_when_charging">充電時に開始</string>
+  <string name="stat_estimating">計算中</string>
+  <string name="stat_measuring">計測中</string>
+  <string name="stat_done">完了</string>
+  <string name="stat_rate_value">%1$s件/時間</string>
+  <string name="onb_next">次へ</string>
+  <string name="onb_back">戻る</string>
+  <string name="onb_start"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>を始める</string>
+  <string name="onb_start_locked">開始するには<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>に「すべてのファイルへのアクセス」が必要です</string>
+  <string name="onb_allow_access">ファイルへのアクセスを許可</string>
+  <string name="onb_page_of">ステップ %1$d / %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>は、書かれた文字や写っている内容からドキュメント・写真・スクリーンショットを見つけ出します。</string>
+  <string name="welcome_point_ai_body">ファイルを理解するAIはこの端末内で動きます。サーバーに送信されることは一切ありません。</string>
+  <string name="welcome_point_reads_title">ファイルを読み取るだけ</string>
+  <string name="welcome_point_reads_body">ファイルの変更・移動・削除は一切しません。学習したデータもいつでも削除できます。</string>
+  <string name="onb_choose_folders">フォルダーを選ぶ</string>
+  <string name="onb1_eyebrow">設計からプライベート</string>
+  <string name="onb1_title">ファイルは端末の外に出ません。</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>はドキュメント、PDF、スクリーンショット、写真、画像、動画を、書かれている内容や写っているものから見つけます。すべての処理はこの端末内で完結します。</string>
+  <string name="onb1_point_internet_title">インターネット権限なし</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>はインターネットに接続できません。Androidの仕組み自体が外部送信を遮断しています。</string>
+  <string name="onb1_point_model_title">AIは端末の中に</string>
+  <string name="onb1_point_model_body">ファイルを理解するモデル（GoogleのEmbeddingGemma 2）はこの端末上で動作します。解析のためにサーバーへ送られることはありません。</string>
+  <string name="onb1_point_delete_title">すべてあなたが管理</string>
+  <string name="onb1_point_delete_body">好きなフォルダーを除外したり、<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>が学習したデータをいつでもすべて削除したりできます。</string>
+  <string name="onb2_eyebrow">これからの流れ</string>
+  <string name="onb2_title">検索は数分で開始。深い理解は一晩かけて。</string>
+  <string name="onb2_step1_title">数分以内</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>がファイル一覧を作り、ファイル名と中の文字を読み取ります。すぐに検索を始められます。</string>
+  <string name="onb2_step2_title">その後数時間かけて</string>
+  <string name="onb2_step2_body">写真やドキュメントの内容を理解していきます。たとえば「学費の領収書」と検索すれば、その言葉が書かれていなくても該当ファイルが見つかります。スマートフォンにとっては時間のかかる処理です。</string>
+  <string name="onb2_step3_title">主に充電中に処理</string>
+  <string name="onb2_step3_body">バッテリーを守るため、時間のかかる処理は<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>が充電中に行います。最初の夜は充電したままにしておくとスムーズです。進捗の確認・一時停止・設定変更はいつでもできます。</string>
+  <string name="onb3_eyebrow">2つの権限</string>
+  <string name="onb3_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>にファイルへのアクセスを許可</string>
+  <string name="onb3_files_title">すべてのファイルへのアクセス</string>
+  <string name="onb3_files_body">WhatsAppのドキュメントなど、あらゆるフォルダーのファイルを見るために必要です。<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>は読み取るだけで、変更・移動・削除は一切行いません。</string>
+  <string name="onb3_files_action">設定を開く</string>
+  <string name="onb3_files_granted">許可済み</string>
+  <string name="onb3_files_hint">開いた画面で「すべてのファイルの管理を許可」をオンにしてから戻ってください。</string>
+  <string name="onb3_notif_title">通知（任意）</string>
+  <string name="onb3_notif_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>の読み込み完了をお知らせするためだけに使います。それ以外の通知は送りません。</string>
+  <string name="onb3_notif_action">許可する</string>
+  <string name="onb3_notif_granted">許可済み</string>
+  <string name="onb4_eyebrow">任意の追加機能</string>
+  <string name="onb4_title">追加機能を入れますか？</string>
+  <string name="onb4_body">これらがなくても<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>は使えます。それぞれ特定の機能を強化します。<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>は通信を行わないため、ファイルをダウンロードフォルダーにコピーして追加します。</string>
+  <string name="onb4_add">追加</string>
+  <string name="onb4_not_now">今はしない</string>
+  <string name="onb4_added">追加済み</string>
+  <string name="onb4_skipped">スキップしました。あとから追加できます。</string>
+  <string name="onb4_footer">あとから「設定 → アドオン」で変更できます。</string>
+  <string name="search_hint">ファイルを検索</string>
+  <string name="search_hint_a11y">書かれた文字や写っている内容からファイルを検索</string>
+  <string name="search_clear">検索をクリア</string>
+  <string name="search_searching">検索中</string>
+  <string name="search_settings">設定</string>
+  <string name="search_nothing_title">見つかりませんでした</string>
+  <string name="search_nothing_body">「%1$s」に一致するファイルはありません。</string>
+  <string name="search_nothing_try_all">言葉を減らすか別の言葉を試すか、「すべて」で検索してみてください。</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>はまだファイルを学習中のため、結果が変わることがあります。少し後でもう一度お試しください。</string>
+  <string name="search_repairing_note">検索インデックスを自動修復しています。名前と文字での検索は引き続き使え、意味検索は数分で復旧します。</string>
+  <string name="search_incomplete_note">今は名前と文字で検索できます。意味検索の学習はまだ進んでいるため、今後さらに結果が増える場合があります。</string>
+  <string name="search_incomplete_note_charger">今は名前と文字で検索できます。意味検索（例：「バイク」でオートバイの写真を探すなど）は充電が始まると開始されます。</string>
+  <string name="search_weak_toggle">関連度が低めの候補（%1$d件）</string>
+  <string name="search_weak_only">強い一致はありませんでした。近い候補を表示しています。</string>
+  <string name="search_weak_expand">関連度が低めの候補を表示</string>
+  <string name="search_weak_collapse">関連度が低めの候補を隠す</string>
+  <string name="search_fresh_title">まだ表示するものがありません</string>
+  <string name="search_fresh_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>がファイルを確認すると、新しいものからここに表示されます。上の欄に入力して検索してください。</string>
+  <string name="search_recent_empty_filter">この種類のファイルはまだありません。</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>はまだファイルを見られません</string>
+  <string name="access_banner_body">読み取れるように「すべてのファイルへのアクセス」を許可してください。ファイルが変更されることはありません。</string>
+  <string name="snack_no_app">このファイルを開けるアプリが端末にありません。</string>
+  <string name="snack_sample">サンプルファイルのため開けません。</string>
+  <string name="settings_title">設定</string>
+  <string name="settings_back">戻る</string>
+  <string name="settings_section_reading">読み込み</string>
+  <string name="learn_speed_title">学習スピード</string>
+  <string name="learn_gentle">ひかえめ</string>
+  <string name="learn_gentle_hint">充電中のみ少ないスレッドで読み込みます。バッテリー消費と発熱が最小で、新しいファイルも充電時まで待ちます。</string>
+  <string name="learn_balanced">バランス</string>
+  <string name="learn_balanced_hint">標準の設定です。充電中にギャラリー全体を読み込み、バッテリー時は新規ファイルとクイック確認のみ実行します。</string>
+  <string name="learn_fast">高速</string>
+  <string name="learn_fast_hint">バッテリー時もすべて読み込み、他のアプリを使っている間だけ待機します。早く終わりますが、バッテリー消費と発熱が増えます。</string>
+  <string name="settings_section_kinds">読み込み対象</string>
+  <string name="settings_recordings">ボイスメモと録音</string>
+  <string name="settings_recordings_hint">話された内容や聞こえる音を読み取り、検索できるようにします。</string>
+  <string name="settings_deeper">詳細な音声検索（低速）：音楽やその他の音</string>
+  <string name="settings_deeper_hint">言葉だけでなく音の特徴からも探せます。一般的な端末では音声1分あたり約15秒の読み込み時間がかかります。</string>
+  <string name="settings_section_addons">アドオン</string>
+  <string name="addons_intro">検索をさらに便利にする任意の追加機能です。<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>はネット接続しないため、まずダウンロードフォルダーにファイルをコピーして使います。すべてこの端末内で完結します。</string>
+  <string name="addons_status_not_added">未追加</string>
+  <string name="addons_status_adding">追加中</string>
+  <string name="addons_status_added">追加済み</string>
+  <string name="addons_status_soon">近日公開</string>
+  <string name="addons_size">サイズ：%1$s</string>
+  <string name="addons_add">追加</string>
+  <string name="addons_add_with_size">追加（%1$s）</string>
+  <string name="addons_remove">削除（%1$s空き容量増加）</string>
+  <string name="addons_on">オン</string>
+  <string name="addons_off">オフ</string>
+  <string name="addons_adding_pct">確認して追加中… %1$d%%</string>
+  <string name="addons_adding">確認して追加中…</string>
+  <string name="addons_try_again">再試行</string>
+  <string name="addons_soon_hint">準備中です。公開され次第ここに表示されます。</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g>はダウンロードフォルダーで%1$sを見つけられませんでした。そこにコピーしてからもう一度お試しください。</string>
+  <string name="addons_problem_access">ダウンロードフォルダーを読むには、<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>にすべてのファイルへのアクセスが必要です。許可してからもう一度お試しください。</string>
+  <string name="addons_problem_bad">ダウンロードフォルダー内のファイルが破損しているか別のファイルのため、<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>は使用しませんでした。もう一度コピーしてからお試しください。</string>
+  <string name="addons_problem_unavailable">このアドオンは現在のバージョンではまだ追加できません。</string>
+  <string name="addons_add_title">%1$sを追加</string>
+  <string name="addons_add_install">インストール</string>
+  <string name="addons_download_browser">ブラウザーでダウンロード</string>
+  <string name="addons_download_return_hint">ダウンロードフォルダーへの保存が終わったら、ここに戻って「インストール」をタップしてください。</string>
+  <string name="addons_no_browser">ダウンロードリンクを開けるブラウザーアプリが見つかりません。</string>
+  <string name="addons_remove_title">%1$sを削除しますか？</string>
+  <string name="addons_remove_body">これにより%1$sの空き容量が戻り、機能はオフになります。<xliff:g id="app_name" example="Trawl">%2$s</xliff:g>がすでに学習した文字や意味は、ファイルが再読み込みされるまで残ります。いつでも再追加できます。</string>
+  <string name="addons_remove_confirm">削除</string>
+  <string name="settings_section_excluded">除外フォルダー</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>はこれらのフォルダー内を一切読み込みません。</string>
+  <string name="settings_excluded_empty">なし。<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>はアクセスできるすべてのフォルダーを読み込みます。</string>
+  <string name="settings_excluded_remove">%1$sの除外を解除</string>
+  <string name="settings_excluded_bad">そのフォルダーはここからは選べません。端末のメインストレージ上のフォルダーを選んでください。</string>
+  <string name="onb_scope_eyebrow">検索対象の設定</string>
+  <string name="scope_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>で何を検索しますか？</string>
+  <string name="scope_intro">検索に出したくない項目はオフにしてください。すぐに検索対象から外れ、オンに戻せばまた検索できます。</string>
+  <string name="scope_counts_unknown"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>がファイルにアクセスできるようになると、件数が表示されます。</string>
+  <string name="scope_private">隠しフォルダー、.nomediaのあるフォルダー、他アプリの非公開フォルダーは一切読み込みません。</string>
+  <string name="scope_added_title">追加したフォルダー</string>
+  <string name="scope_add">フォルダーを追加</string>
+  <string name="scope_added_remove">%1$sの検索を停止</string>
+  <string name="scope_exclude">フォルダーを除外</string>
+  <plurals name="sheet_too_large">
+    <item quantity="other">%1$d件のファイルはこの端末のメモリには大きすぎたためスキップしました。他のファイルはすべて検索できます。</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="other">%1$d件のファイルは読み込めませんでした（破損、または端末が非対応の形式）。ファイル名からは引き続き見つけられます。</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="other">%1$s件</item>
+  </plurals>
+  <string name="scope_group_camera">カメラ</string>
+  <string name="scope_group_screenshots">スクリーンショット</string>
+  <string name="scope_group_whatsapp_images">WhatsApp画像</string>
+  <string name="scope_group_whatsapp_video">WhatsApp動画</string>
+  <string name="scope_group_whatsapp_documents">WhatsAppドキュメント</string>
+  <string name="scope_group_whatsapp_voice">WhatsAppボイスメモ</string>
+  <string name="scope_group_whatsapp_status">WhatsAppステータス</string>
+  <string name="scope_group_downloads">ダウンロード</string>
+  <string name="scope_group_documents">ドキュメント</string>
+  <string name="scope_group_music">音楽と録音</string>
+  <string name="scope_group_other">その他のフォルダー</string>
+  <string name="settings_section_storage">使用中のストレージ</string>
+  <string name="settings_storage_index">検索インデックス</string>
+  <string name="settings_storage_model">AIモデル</string>
+  <string name="settings_delete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>の学習データをすべて削除</string>
+  <string name="settings_delete_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>がファイルから読み取った内容と一時ファイルを削除します。あなたのファイル自体は一切変わりません。</string>
+  <string name="settings_delete_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>の学習データをすべて削除しますか？</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>が作成したファイルのインデックスを今すぐ削除します（ファイル名、ドキュメント内の文字、写真やスクリーンショットから読み取ったテキスト、動画やボイスメモの文字起こし、AIが記録した各ファイルの特徴）。一時ファイルと問題レポートも削除されます。\n\nあなたのファイル自体は一切変更されません。除外フォルダーなどの設定もそのまま残ります。\n\n削除後、<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>は読み込みを停止します。「再開」をタップするまで検索結果は空のままになります。</string>
+  <string name="settings_delete_done">%1$sを削除しました。「再開」をタップするまで<xliff:g id="app_name" example="Trawl">%2$s</xliff:g>は一時停止しています。</string>
+  <string name="settings_storage_model_hint">意味検索に必要です。</string>
+  <string name="settings_storage_index_hint">データベースとログ。</string>
+  <string name="settings_storage_estimate">全ファイル読み込み完了時の目安</string>
+  <string name="settings_storage_estimate_value">約%1$s</string>
+  <string name="settings_storage_memory">検索時のメモリ使用量</string>
+  <string name="settings_storage_memory_hint"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g>を開いている間だけ使用します。全ファイル読み込み後は約%1$sです。</string>
+  <string name="settings_storage_remove">削除</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>はインターネット権限がないため、モバイルデータ通信を一切使いません。</string>
+  <string name="settings_delete_confirm">削除</string>
+  <string name="settings_cancel">キャンセル</string>
+  <string name="settings_section_appearance">外観</string>
+  <string name="settings_theme_system">システム設定に従う</string>
+  <string name="settings_theme_light">ライト</string>
+  <string name="settings_theme_dark">ダーク</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>が予期せず停止しました。修正のためレポートを送りますか？</string>
+  <string name="report_card_body">レポートにはファイル名・検索語・ファイル内容のテキストは一切含まれません。送信前に中身を確認でき、メールアプリで「送信」を押すまで何も送られません。</string>
+  <string name="report_send">送信</string>
+  <string name="report_not_now">今はしない</string>
+  <string name="report_view">レポートを見る</string>
+  <string name="report_close">閉じる</string>
+  <string name="report_send_email">メールで送信</string>
+  <string name="report_send_whatsapp">WhatsAppで送信</string>
+  <string name="report_send_whatsapp_file">WhatsAppで詳細レポートを送信</string>
+  <string name="report_no_email">この端末にメールアプリが見つかりませんでした。「レポートを見る」で確認するか、メールアプリをインストールしてください。</string>
+  <string name="report_no_whatsapp">WhatsAppを開けませんでした。</string>
+  <string name="report_building">レポートを作成中…</string>
+  <string name="report_dialog_title">問題レポート</string>
+  <string name="report_dialog_hint">送信される内容のすべてです。ファイル・フォルダー・検索履歴は含まれません。</string>
+  <string name="settings_section_report">問題を報告</string>
+  <string name="settings_report_hint">送信準備ができたレポート付きでメールアプリを開きます。端末情報、<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>のバージョン、<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>で起きたエラーのみが含まれ、ファイル名・検索語・ファイル内容のテキストは含まれません。中身を確認したうえで、メールアプリで「送信」を押すまで送信されません。</string>
+  <string name="settings_report_note">どのような問題が起きましたか？（任意）</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>はこの端末に最大10件（約100 KB）のレポートを保持します。「<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>の学習データをすべて削除」で消去できます。</string>
+  <string name="settings_section_about">このアプリについて</string>
+  <string name="settings_about_version">バージョン %1$s</string>
+  <string name="settings_about_model">検索はGoogleのEmbeddingGemma 2（Apache 2.0）を使用し、すべてこの端末内で動作します。</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>にはインターネット権限がありません。ファイルも学習データも端末の外に出ることはありません。</string>
+  <string name="settings_about_maker">開発：Crane AI Labs</string>
+  <string name="settings_check_updates">アップデートを確認</string>
+  <string name="settings_check_updates_hint">ブラウザーでダウンロードページを開きます。</string>
+  <string name="settings_licences">ライセンスとクレジット</string>
+  <string name="licences_title">ライセンスとクレジット</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>は以下の技術をもとに作られています。これらの表記はライセンスで定められたものであり、開発者への感謝でもあります。</string>
+  <string name="licences_section_required">ライセンス表記</string>
+  <string name="licences_section_components"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>内のその他のコンポーネント</string>
+  <string name="licences_section_texts">ライセンス全文</string>
+  <string name="licences_show">全文を表示</string>
+  <string name="licences_hide">全文を隠す</string>
+  <string name="settings_close">閉じる</string>
+  <string name="section_apps">アプリ</string>
+  <string name="app_badge_label">アプリ</string>
+  <string name="app_open_failed">%1$sを開けませんでした。</string>
+  <string name="bg_title">この端末はアプリを一時停止します</string>
+  <string name="bg_body">この端末を含め一部のスマートフォンでは画面オフ時にアプリが一時停止されるため、<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>は開いている間に学習します。大量の写真を学習するには、夜間の充電中に「今すぐ学習を続ける」をお使いください。</string>
+  <string name="bg_open">端末の設定を開く</string>
+  <string name="bg_settings_section">この端末での動作</string>
+  <string name="bg_settings_hint">この端末を含め一部のスマートフォンでは画面オフ時にアプリが一時停止されるため、<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>は開いている間に学習します。大量の写真がある場合は充電中に「今すぐ学習を続ける」をお使いください。下の端末設定は再起動後の自動開始のみに関係します。</string>
+  <string name="bgs_title">Samsung端末では夜間に停止される場合があります</string>
+  <string name="bgs_body">Samsung端末では夜間にアプリがスリープまたは終了され、<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>のファイル学習が止まることがあります。バッテリー設定で<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>を「制限なし」にしてください。</string>
+  <string name="bgs_open">バッテリー設定を開く</string>
+  <string name="bgx_title">使っていない間も<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>の読み込みを続ける</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>はバックグラウンドでファイルを読み込み、他のアプリを使う間は自動で止まります。この設定はAndroidがアプリをスリープさせないようにするだけのものです。</string>
+  <string name="bgx_allow">バックグラウンド読み込みを許可</string>
+  <string name="bgx_not_now">今はしない</string>
+  <string name="bgx_granted">許可されました。Androidがこのアプリをスリープさせることはありません。</string>
+  <string name="bgx_denied">許可されませんでした。あとから「設定」で変更できます。</string>
+  <string name="bgx_page_hint">開いた画面で「制限なし」（機種によっては「最適化しない」）を選んでから戻ってください。</string>
+  <string name="bento_offline_badge">オフライン</string>
+  <string name="bento_filter_by_kind">種類で絞り込み</string>
+  <string name="bento_files_offline">%1$s件のファイル（オフライン）</string>
+  <string name="bento_total_files_compact">%1$s件</string>
+  <string name="bento_open_filters">絞り込みと並べ替えを開く</string>
+  <string name="bento_close_filters">絞り込みを閉じる</string>
+  <string name="bento_expand_search">検索バーを広げる</string>
+  <string name="bento_search_placeholder_pill">検索</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">検索バー最小化中、%1$s、%2$s。タップして展開。</string>
+  <string name="bento_more_sorts">その他の並べ替え</string>
+  <string name="bento_sheet_dismiss_desc">絞り込みシートを閉じる</string>
+  <string name="topics_title">トピック</string>
+  <string name="topics_subtitle">フォルダーをまたいだ自動コレクション（ファイル移動なし）</string>
+  <string name="topics_header_summary">%1$s件のトピック · %2$s件のファイル</string>
+  <string name="topics_card_meta">%1$s件のファイル · %2$sフォルダー</string>
+  <string name="topics_loading">ファイルからトピックを抽出中…</string>
+  <string name="topics_refresh">トピックを更新</string>
+  <string name="topics_empty_title">トピックはまだありません</string>
+  <string name="topics_empty_body">ファイルの読み込みが進むと、関連するドキュメントや写真がここに自動でまとまります。</string>
+  <string name="clean_retry">再試行</string>
+  <string name="organize_title">整理</string>
+  <string name="organize_subtitle">移動する前にスマートフォルダーの案を確認できます</string>
+  <string name="organize_storage_label">ストレージ</string>
+  <string name="organize_strategy_smart">スマートフォルダー</string>
+  <string name="organize_strategy_type">ファイルの種類別</string>
+  <string name="organize_strategy_date">日付別</string>
+  <string name="organize_access_needed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>がファイルをきれいにフォルダーへ移動できるよう、すべてのファイルへのアクセスを許可してください。</string>
+  <string name="organize_allow_access">アクセスを許可</string>
+  <string name="organize_scanning">フォルダーの整理案を作成中…</string>
+  <string name="organize_no_folders">整理できるフォルダーはまだありません。</string>
+  <string name="organize_nothing_to_move">このフォルダーはすでにきれいに整っています。</string>
+  <string name="organize_plan_summary">%1$s件のファイルを%2$s個のフォルダーへ</string>
+  <string name="organize_badge_existing">既存のフォルダー</string>
+  <string name="organize_badge_new">新しいフォルダー</string>
+  <string name="organize_folder_count">%1$s件</string>
+  <string name="organize_apply_cta">%1$s件のファイルを整理</string>
+  <string name="organize_applying">整理中…</string>
+  <string name="organize_undo">元に戻す</string>
+  <string name="organize_applied_summary">%1$s件のファイルを整理しました。</string>
+  <string name="organize_undone_summary">%1$s件のファイルを元の場所に戻しました。</string>
+  <string name="datamap_title">データマップ</string>
+  <string name="datamap_counts">%1$s件のファイル · %2$s個の星座</string>
+  <string name="datamap_controls_hint">ドラッグで回転 · ピンチで拡大縮小 · 星をタップ</string>
+  <string name="datamap_reset_view">表示をリセット</string>
+  <string name="datamap_close">データマップを閉じる</string>
+  <string name="datamap_loading">ライブラリをマッピング中…</string>
+  <string name="datamap_empty_title">夜空はまだ静かです</string>
+  <string name="datamap_empty_body">ファイルの読み込みが進むと、ライブラリの星座がここに現れます。</string>
+  <string name="datamap_open_file">開く</string>
+  <string name="datamap_all_stars">すべて</string>
+  <string name="datamap_zoom_in">拡大</string>
+  <string name="datamap_zoom_out">縮小</string>
+  <string name="bento_tools_heading">コレクション &amp; 整理</string>
+  <string name="top_clean_action">クリーンアップ</string>
+  <string name="clean_hub_title">クリーンアップ</string>
+  <string name="clean_hub_tab_clean">クリーンアップ</string>
+  <string name="clean_hub_tab_organize">整理</string>
+  <string name="clean_hub_refresh">再スキャン</string>
+  <string name="clean_scanning">空けられる容量を探しています…</string>
+  <string name="clean_hero_reclaim_title">最大 %1$s を節約可能</string>
+  <string name="clean_hero_reclaim_subtitle">重複ファイルや古いスクリーンショット %1$s件を確認できます</string>
+  <string name="clean_hero_large_only_title">大きなファイルが %1$s</string>
+  <string name="clean_hero_large_only_subtitle">重複ファイルはありません。容量が必要なら%1$s件の大きなファイルを確認してみてください</string>
+  <string name="clean_hero_tidy_title">ストレージはすっきりしています</string>
+  <string name="clean_hero_tidy_subtitle">重複ファイル、連写の不要カット、古いスクリーンショットは見つかりませんでした。</string>
+  <string name="clean_hero_cta_duplicates">重複ファイルを確認</string>
+  <string name="clean_hero_cta_similar">似ている写真を確認</string>
+  <string name="clean_hero_cta_screenshots">古いスクショを確認</string>
+  <string name="clean_hero_cta_large">大きなファイルを確認</string>
+  <string name="clean_hero_cta_organize">フォルダーを整理</string>
+  <string name="clean_bucket_exact_title">完全に一致する重複</string>
+  <string name="clean_bucket_exact_sub">容量を余分に占めている同一コピー</string>
+  <string name="clean_bucket_similar_title">似ている写真</string>
+  <string name="clean_bucket_similar_sub">連写やほぼ同じ構図の写真</string>
+  <string name="clean_bucket_similar_go_note">似ている写真の検出は通常版で利用できます</string>
+  <string name="clean_bucket_large_title">大きなファイル</string>
+  <string name="clean_bucket_large_sub">25 MB以上のファイル</string>
+  <string name="clean_bucket_screenshots_title">古いスクリーンショット</string>
+  <string name="clean_bucket_screenshots_sub">30日以上前のスクリーンショット</string>
+  <string name="clean_bucket_groups_meta">%1$sグループ · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s件 · %2$s</string>
+  <string name="clean_bucket_empty">見つかりませんでした</string>
+  <string name="clean_bucket_detail_empty">ここに整理対象は残っていません。</string>
+  <string name="clean_match_exact">完全一致</string>
+  <string name="clean_match_similar">類似度 %1$s%%</string>
+  <string name="clean_reclaim_amount">%1$s を節約</string>
+  <string name="clean_keep_project">残す · プロジェクトファイル</string>
+  <string name="clean_keep_quality">残す · 最高画質</string>
+  <string name="clean_keep_original">残す · オリジナル</string>
+  <string name="clean_keep_folder">残す · 整理済みフォルダー</string>
+  <string name="clean_keep_name">残す · 元のファイル名</string>
+  <string name="clean_keep_larger">残す · 大きいファイル</string>
+  <string name="clean_select_extras">重複分を選択</string>
+  <string name="clean_clear_selection">選択解除</string>
+  <string name="clean_trash_cta">%1$s件をゴミ箱へ（%2$s）</string>
+  <string name="clean_trashing">ゴミ箱へ移動中…</string>
+  <string name="clean_trash_confirm_title">%1$s件のファイルをゴミ箱へ移動しますか？</string>
+  <string name="clean_trash_confirm_body">%1$sの空き容量が増えます。ゴミ箱に移動したファイルは30日間、端末のゴミ箱から復元できます。</string>
+  <string name="clean_trash_confirm_direct_body">システムのゴミ箱を使えないファイル（%1$s）が完全に削除されます。続ける前に選択内容を確認してください。</string>
+  <string name="clean_trash_confirm_action">ゴミ箱へ移動</string>
+  <string name="clean_trash_cancel">キャンセル</string>
+  <string name="clean_trash_done">%1$s件をゴミ箱へ移動しました（%2$s節約）。</string>
+  <string name="clean_trash_partial_error">%1$s件を移動できませんでした。ストレージ権限を確認してやり直してください。</string>
+  <string name="organize_folder_label">フォルダー</string>
+  <string name="organize_choose_folder">フォルダーを選ぶ</string>
+  <string name="organize_strategy_short_smart">スマート</string>
+  <string name="organize_strategy_short_type">種類別</string>
+  <string name="organize_strategy_short_date">日付別</string>
+  <string name="clean_preview_action">ファイルをプレビュー</string>
+  <string name="clean_preview_open_external">アプリで開く</string>
+  <string name="clean_preview_share">共有</string>
+  <string name="clean_preview_close">閉じる</string>
+  <string name="clean_preview_private_title">プライベートな写真を非表示</string>
+  <string name="clean_preview_private_reveal">タップして表示</string>
+  <string name="clean_preview_unavailable">このファイル形式ではプレビューを表示できません。</string>
+  <string name="clean_bucket_one_group">1グループ · %1$s</string>
+  <string name="clean_bucket_one_file">1件 · %1$s</string>
+  <string name="clean_badge_keep_short">残す</string>
+  <string name="clean_reason_project_short">プロジェクト</string>
+  <string name="clean_reason_quality_short">高画質</string>
+  <string name="clean_reason_original_short">オリジナル</string>
+  <string name="clean_reason_folder_short">整理済み</string>
+  <string name="clean_reason_name_short">元の名前</string>
+  <string name="clean_reason_larger_short">大容量</string>
+  <string name="clean_compare_action">比較</string>
+  <string name="clean_compare_title">写真を比較</string>
+  <string name="clean_compare_top_label">上</string>
+  <string name="clean_compare_bottom_label">下</string>
+  <string name="clean_compare_copy_of">%2$s枚中 %1$s枚目</string>
+  <string name="clean_compare_pinch_hint">ピンチで連動ズーム</string>
+  <string name="clean_compare_keep_top">上を残す</string>
+  <string name="clean_compare_keep_bottom">下を残す</string>
+  <string name="clean_compare_keep_both">両方残す</string>
+  <string name="clean_compare_zoom_reset">ズームをリセット</string>
+  <string name="clean_tile_select_trash">ゴミ箱行きに選択</string>
+  <string name="clean_tile_selected_trash">ゴミ箱行きに選択済み</string>
+  <string name="clean_section_visual_media">写真と動画</string>
+  <string name="clean_section_other_files">ドキュメントとその他</string>
+  <string name="clean_deselect_all">すべて解除</string>
+  <string name="clean_select_duplicates">重複を選択</string>
+  <string name="clean_select_all">すべて選択</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>はプライベートに見えるプレビューを自動でぼかします。タップで表示でき、設定でオフにもできます。</string>
+  <string name="models_eyebrow">初回ダウンロードのみ</string>
+  <string name="models_title">検索モデルを入手</string>
+  <string name="models_body">できればWi-Fiをご利用ください。%1$d MBのファイルを一度だけダウンロードします。ファイル名と文字の検索はすぐ使え、意味検索は<xliff:g id="app_name" example="Trawl">%2$s</xliff:g>の学習が進むにつれて精度が上がり、一晩充電すると万全になります。</string>
+  <string name="models_get">モデルを入手（%1$d MB）</string>
+  <string name="models_search_installed">検索モデルはインストール済みです。</string>
+  <string name="models_missing_packs">検索モデルはインストール済みです。不足しているパック：%1$s。</string>
+  <string name="models_missing_full_bundle">これらのパック単体のダウンロードはここでは利用できません。追加するにはフルバンドルを入手してください。</string>
+  <string name="models_get_full_bundle">フルバンドルを入手（%1$d MB）</string>
+  <string name="models_refused_installed_safe">ダウンロードされたファイルは使用できませんでした。既存の検索モデルはそのまま残っています。</string>
+  <string name="models_choose">ファイルを選択</string>
+  <string name="models_hint_choose">すでにファイルをお持ちですか？端末から選んでください。</string>
+  <string name="models_hint_access">ファイルへのアクセスを許可していれば、ダウンロード完了後に<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>が自動で追加します。または「ファイルを選択」を使ってください。</string>
+  <string name="models_hint_wait">ダウンロードが終わると<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>が自動で追加します。今すぐ使い始められます。</string>
+  <string name="models_no_browser">この端末にブラウザーが見つかりませんでした。別の方法でファイルをコピーしてから、ここで選んでください。</string>
+  <string name="models_downloading">ダウンロード中… これまでに %1$s</string>
+  <string name="models_installing_pct">モデルを確認して追加中… %1$d%%</string>
+  <string name="models_installing">モデルを確認して追加中…</string>
+  <string name="models_cancel">キャンセル</string>
+  <string name="models_done">モデルのインストールが完了しました。検索の準備が整いました。</string>
+  <string name="models_done_already">モデルはすでにインストールされています。</string>
+  <string name="models_ok">OK</string>
+  <string name="models_free_question">ダウンロードしたファイルを削除して%1$s空けますか？</string>
+  <string name="models_free_yes">はい、削除する</string>
+  <string name="models_free_no">いいえ、残す</string>
+  <string name="models_try_again">再試行</string>
+  <string name="models_refused_wrong_class">このファイルは別機種向けです。「モデルを入手」からこの端末用のファイルをダウンロードしてください。</string>
+  <string name="models_refused_damaged">ダウンロードされたファイルが破損しているため、<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>は使用しませんでした。もう一度ダウンロードしてからやり直してください。</string>
+  <string name="models_refused_incomplete">ダウンロードが完了していません。ダウンロードボタンをもう一度タップしてブラウザーで続きを取得してください。</string>
+  <string name="models_refused_incomplete_progress">%2$d MB中 %1$d MB 受信済み。</string>
+  <string name="models_refused_unreadable">ファイルを開けませんでした。端末に残っているか確認してからやり直してください。</string>
+  <string name="models_refused_not_signed">正規のファイルであることを確認できなかったため、<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>は使用しませんでした。「モデルを入手」からもう一度ダウンロードしてください。</string>
+  <string name="models_refused_older">このファイルは端末に入っているモデルより古いため、<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>は新しい方を保持しました。</string>
+  <string name="models_refused_no_space">端末の空き容量が足りません。約%1$d MB空けてからやり直してください。</string>
+  <string name="models_refused_cancelled">中止しました。何も変更されていません。</string>
+  <string name="models_choice_title">ダウンロードサイズを選択</string>
+  <string name="models_choice_standard">標準：%1$d MB（おすすめ）</string>
+  <string name="models_choice_standard_hint">すべての言語で最高精度の検索ができ、動画やボイスメモの音声も検索できます。</string>
+  <string name="models_choice_save">データ節約：%1$d MB</string>
+  <string name="models_choice_save_hint">英語検索は同等の精度。ルガンダ語とスワヒリ語の写真検索は精度が下がり、動画やボイスメモの音声検索はありません。残りはあとから追加できます。</string>
+  <string name="models_choice_switch_standard">標準を使う（%1$d MB）</string>
+  <string name="models_choice_switch_save">データ節約を使う（%1$d MB）</string>
+  <string name="models_pack_title">現在のモデルパック</string>
+  <string name="models_pack_save_body">「データ節約」パックを使用しています。英語検索は標準と同等ですが、ルガンダ語とスワヒリ語の写真検索は弱く、動画やボイスメモの音声は読み取りません。</string>
+  <string name="models_pack_standard_body">「標準」パックを使用しています。あらゆる言語で最高精度の検索ができ、動画やボイスメモの音声も検索できます。</string>
+  <string name="models_pack_upgrade_note">標準パックを追加すると、<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>がより高性能なモデルでファイルを再読み込みします。ファイル一覧はそのまま残り、その間もファイル名検索と写真のクイック確認は使えます。ドキュメントやスクショ内の文字と意味検索は、充電中などに再読み込みが進むにつれて戻ります。</string>
+  <string name="models_pack_get_standard">標準パックを入手（%1$d MB）</string>
+  <string name="models_pack_upgraded">標準パックがインストールされました。使い始めるには<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>を一度閉じて開き直してください。その後、高性能なモデルで再読み込みを行います。その間もファイル名と写真のクイック検索は使え、ドキュメントやスクショの文字も順次戻ります。</string>
+  <string name="models_update_title">より高性能なモデルがあります</string>
+  <string name="models_update_body_reread">追加すると<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>がファイルを再読み込みします。処理は充電中に行われ、その間も検索は使えます。</string>
+  <string name="models_update_body_light">追加しても<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>がファイルを再読み込みすることはありません。</string>
+  <string name="models_update_get">アップデートを入手（%1$d MB）</string>
+  <string name="models_update_not_now">今はしない</string>
+  <string name="err_out_of_memory">この操作を行うためのメモリが不足しました（<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>）。小さいフォルダーを試すか、他のアプリを閉じてからやり直してください。</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>にはこれらのファイルまたはフォルダーへのアクセス権限がありません。</string>
+  <string name="err_file_missing"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>が処理を完了する前に、ファイルが移動または削除されました。</string>
+  <string name="err_disk_full">ストレージがいっぱいです。空き容量を作ってからやり直してください。</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>がライブラリを更新中です。少し待ってからやり直してください。</string>
+  <string name="err_generic_action_failed">問題が発生しました。少し待ってからもう一度お試しください。</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">音声検索</string>
+  <string name="pack_speech_benefit">動画やボイスメモで話された内容を見つけます。目的のファイルが先頭に出る確率が%2$d%%から%1$d%%に向上します。</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="other">読み込み時に動画1分あたり約%1$d秒追加されます。現在は英語の音声のみ対応です。</item>
+  </plurals>
+  <string name="pack_quicklook_name">写真のクイック確認</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="other">何時間も待たず、数分でギャラリー全体を意味検索できるようにします。手頃な端末でも1時間あたり%2$d枚の代わりに約%1$s枚処理できます（英語検索向け）。裏側で詳細学習も進みます。</item>
+  </plurals>
+  <string name="pack_quicklook_cost">英語検索のみ対応。他言語の検索は詳細学習を待ちます。動作中は詳細学習が約%1$d%%遅くなり、読み込み中にメモリを少し多く使います。</string>
+  <string name="pack_privacy_name">プライベートなプレビューをぼかす</string>
+  <string name="pack_privacy_benefit">プライベートに見える写真（ヌードや下着など）の小さなプレビューをぼかし、後ろから画面を覗かれても見えにくくします。タップすると表示されます。ぼかすだけで、検索結果から隠したり移動したりはしません。</string>
+  <string name="pack_privacy_cost">誤判定することもあり、健康関連の写真（発疹や授乳など）がぼかされる場合があります。充電中のバックグラウンドで写真を読み込み、動作中は詳細学習が約%1$d%%遅くなります。</string>
+  <string name="pack_privacy_recommended">クイック検索パネルを使う方におすすめ</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g>はネット接続しないため、自動ダウンロードはできません。Crane AI Labsから%1$s（%2$s）を入手して、この端末のダウンロードフォルダーにコピーしてください。その後「インストール」をタップすると、<xliff:g id="app_name" example="Trawl">%3$s</xliff:g>が検証して追加します。完了後は.zipを削除して構いません。</string>
+  <string name="pack_how_to_add_play">「インストール」をタップするとGoogle Playが%1$s（%2$s）を配信します。他に必要な操作はありません。</string>
+  <string name="notif_channel_name">端末の学習状況</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>が端末を学習中</string>
+  <string name="notif_getting_ready">準備中…</string>
+  <string name="notif_reading_photo">写真を読み込み中</string>
+  <string name="notif_reading_screenshot">スクリーンショットを読み込み中</string>
+  <string name="notif_reading_video">動画を読み込み中</string>
+  <string name="notif_reading_document">ドキュメントを読み込み中</string>
+  <string name="notif_reading_recording">録音を読み込み中</string>
+  <string name="notif_reading_file">ファイルを読み込み中</string>
+  <string name="notif_waiting_polite">端末の操作中は待機中</string>
+  <string name="notif_waiting_other_app">他のアプリを使用中は待機中</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s。%2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s。</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">インデックスを開いています</string>
+  <string name="index_opening_detail">準備が整い次第、結果が表示されます。</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>がインデックスを開けませんでした。再試行しています</string>
+  <string name="open_problem_busy">別の処理が使用中です。まもなく再試行します。</string>
+  <string name="open_problem_storage_full">端末のストレージがいっぱいです。まもなく再試行します。</string>
+  <string name="open_problem_io">端末が読み取れませんでした。まもなく再試行します。</string>
+  <string name="open_problem_memory">端末のメモリが不足しています。まもなく再試行します。</string>
+  <string name="open_problem_other">まもなく再試行します。</string>
+  <string name="open_problem_detail">これまでの結果は安全で、何も削除されていません。自動で再試行されますが、「再試行」をタップすることもできます。</string>
+  <string name="keep_action">今すぐ学習を続ける</string>
+  <string name="keep_action_hint">画面を暗くして点灯したままにし、端末を使っていない間に<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>が学習できるようにします。充電中がおすすめです。実行中は端末のロックが解除されたままになるため、安全な場所でのみお使いください。</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>がファイルを学習中</string>
+  <string name="keep_counts">%2$s件中 %1$s件を学習済み</string>
+  <string name="keep_time_left">残り時間：%1$s</string>
+  <string name="keep_time_unknown">所要時間を計算中</string>
+  <string name="keep_charging">充電中</string>
+  <string name="keep_on_battery">未充電。充電中の方が速く進みます。</string>
+  <string name="keep_unlocked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>の学習中は画面が点灯したままロック解除状態になります。信頼できる場所にのみ置いてください。</string>
+  <string name="keep_tap_to_stop">どこかをタップして停止</string>
+  <string name="keep_stop_done_title">すべて完了しました</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>がすべてのファイルを学習しました。すべて検索できます。</string>
+  <string name="keep_stop_battery_title">停止：バッテリー残量低下</string>
+  <string name="keep_stop_battery">バッテリーが20%未満になりました。充電器につないでから、進捗画面より再開してください。</string>
+  <string name="keep_stop_hot_title">停止：端末の温度上昇</string>
+  <string name="keep_stop_hot">端末が熱くなりすぎたため、冷ますために<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>が停止しました。あとで再開できます。</string>
+  <string name="keep_stop_unplugged_title">停止：充電器が抜かれました</string>
+  <string name="keep_stop_unplugged">充電器をつなぎ直してから、進捗画面より再開してください。</string>
+  <string name="keep_stop_charger_title">充電を待っています</string>
+  <string name="keep_stop_charger">バッテリー駆動では<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>は軽い処理のみ行い、それは完了しました。充電器につないでから再開してください。</string>
+  <string name="keep_stop_paused_title">停止：学習が一時停止中です</string>
+  <string name="keep_stop_paused"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>の進捗画面を開いて理由を確認し、再開してください。</string>
+  <string name="keep_screen_will_sleep">これ以降は通常通り自動で画面が消灯します。</string>
+  <string name="keep_close">閉じる</string>
+  <string name="section_photos_videos_count">写真と動画（%1$d）</string>
+  <string name="scope_add_files">ファイルを追加</string>
+  <string name="scope_added_files_one">選んだファイルから1つのフォルダーを追加しました</string>
+  <string name="scope_added_files_many">選んだファイルから%1$d個のフォルダーを追加しました</string>
+  <string name="scope_added_files_partial">%1$d個のフォルダーを追加しました（非対応またはクラウド上の%2$d件はスキップ）。</string>
+  <string name="scope_add_files_bad">それらのファイルのフォルダーを読み取れませんでした。クラウド専用ではなく、端末内に保存されたファイルを選んでください。</string>
+  <string name="action_more_for_file">%1$sのその他の操作</string>
+  <string name="action_open_containing_folder">保存先フォルダーを開く</string>
+  <string name="action_copy_file_path">ファイルパスをコピー</string>
+  <string name="action_open_with">アプリを選択して開く…</string>
+  <string name="snack_path_copied">ファイルパスをコピーしました</string>
+  <string name="snack_no_folder_app">このフォルダーを開けるファイル管理アプリが見つかりません。</string>
+  <string name="report_copy">レポートをコピー</string>
+  <string name="report_copied">レポートをコピーしました</string>
+  <string name="player_play">再生</string>
+  <string name="player_pause">一時停止</string>
+  <string name="player_rewind_10">10秒戻る</string>
+  <string name="player_forward_10">10秒進む</string>
+  <string name="player_jump_match">%1$sへ移動</string>
+  <string name="player_open_external">アプリで開く</string>
+  <string name="player_error">このファイルはここで再生できませんでした。</string>
+  <string name="player_loading">再生を読み込み中…</string>
+  <string name="player_seek_position">再生位置</string>
+  <string name="action_preview">プレビュー</string>
+  <string name="action_show_preview">プレビューを表示</string>
+  <string name="preview_loading">プレビューを読み込み中…</string>
+  <string name="preview_unavailable">このファイルのプレビューは表示できません。</string>
+  <string name="preview_empty">このファイルは空です。</string>
+  <string name="preview_truncated">先頭の%1$d行を表示しています</string>
+  <string name="preview_bytes_truncated">このファイルの先頭部分を表示しています</string>
+  <string name="preview_rows_cols">%1$d行 · %2$d列</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>はロックされています</string>
+  <string name="lock_body">端末の指紋・顔認証・PIN・パターンでロックを解除してください。</string>
+  <string name="lock_button">ロック解除</string>
+  <string name="quick_device_locked">検索するには端末のロックを解除してください。</string>
+  <string name="lock_prompt_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>のロックを解除</string>
+  <string name="lock_prompt_subtitle">端末の画面ロックを使用</string>
+  <string name="settings_section_privacy">プライバシー</string>
+  <string name="privacy_lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>をロック</string>
+  <string name="privacy_lock_hint">何も表示する前に指紋・顔認証・PIN・パターンを求めます。</string>
+  <string name="privacy_lock_needs_screen_lock">先に端末の画面ロックを設定してください（設定 → セキュリティ）。<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>は同じ解除方法を使います。</string>
+  <string name="privacy_lock_on_prompt"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>のロックをオンにする</string>
+  <string name="privacy_lock_off_prompt"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>のロックをオフにする</string>
+  <string name="privacy_lock_after_title">再ロックまでの時間</string>
+  <string name="privacy_lock_after_now">毎回ロック</string>
+  <string name="privacy_lock_after_minutes">%1$d分後</string>
+  <string name="privacy_lock_after_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>がバックグラウンドに移ってから再度ロック解除を求めるまでの時間です。画面がオフになったときもロックされます。</string>
+  <string name="privacy_recents_title">履歴一覧で<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>を隠す</string>
+  <string name="privacy_recents_hint">最近使ったアプリ一覧で<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>の画面が空白になります。なお、<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>内のスクリーンショット撮影もブロックされます。</string>
+  <string name="privacy_show_title">機密扱いの結果を表示</string>
+  <string name="privacy_show_hint">オフの場合、機密指定したファイルやプライベートフォルダー内のファイルは、ロック解除するまで検索結果やクイックパネルに出ません。</string>
+  <string name="privacy_show_prompt">機密扱いの結果を表示</string>
+  <string name="privacy_pin_note">端末のPINを知っている人は誰でも機密扱いの結果を表示できます。<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>独自のPINはありません。</string>
+  <string name="privacy_no_screen_lock_note">この端末には画面ロックが設定されていないため、端末を持つ人は誰でも<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>を開いて中身を見られます。保護するには画面ロックを設定してください。</string>
+  <string name="privacy_folders_title">プライベートフォルダー</string>
+  <string name="privacy_folders_hint">プライベートフォルダー内のファイルはすべて機密扱いになります。除外フォルダーとは異なり読み込み自体は行われるため、ロック解除後に検索できます。</string>
+  <string name="privacy_folders_empty">プライベートフォルダーはありません。</string>
+  <string name="privacy_folders_add">プライベートフォルダーを追加</string>
+  <string name="privacy_folders_bad">そのフォルダーはプライベートに指定できません。端末のメインストレージ上のフォルダーを選んでください。</string>
+  <string name="privacy_folders_remove">%1$sのプライベート扱いを解除</string>
+  <string name="privacy_folders_remove_prompt">プライベート指定を解除</string>
+  <string name="onb_lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>をロック（任意）</string>
+  <string name="onb_lock_body">結果を表示する前に端末の指紋・顔認証・PIN・パターンを求めることで、他の人が端末を触っても<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>で検索できないようにします。設定からいつでも変更できます。</string>
+  <string name="onb_lock_action">ロックをオンにする</string>
+  <string name="onb_lock_on">ロックはオンです</string>
+  <string name="onb_lock_no_screen_lock">端末にまだ画面ロックがありません。これを使うには端末の「設定」で設定してください。</string>
+  <string name="privacy_hidden_chip">%1$d件を非表示</string>
+  <string name="privacy_hidden_action">表示</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="other">機密扱いの結果が%1$d件隠れています。ダブルタップしてロック解除し表示します。</item>
+  </plurals>
+  <string name="privacy_shown_chip">機密扱いの結果を表示中</string>
+  <string name="privacy_shown_action">隠す</string>
+  <string name="privacy_reveal_title">機密扱いの結果を表示</string>
+  <string name="privacy_reveal_subtitle">端末の画面ロックを使用</string>
+  <string name="action_mark_sensitive">機密にする</string>
+  <string name="action_unmark_sensitive">機密を解除</string>
+  <string name="snack_marked_sensitive">機密にしました。検索結果から隠れました。</string>
+  <string name="snack_unmarked_sensitive">機密指定を解除しました。</string>
+  <string name="sensitive_share_title">機密ファイルを共有しますか？</string>
+  <string name="sensitive_share_body">これは機密に指定されています。受け取った相手は保存や転送ができます。</string>
+  <string name="sensitive_share_confirm">共有</string>
+  <string name="sensitive_copy_title">機密ファイルをコピーしますか？</string>
+  <string name="sensitive_copy_body">これは機密に指定されています。貼り付け先のアプリにファイル自体が渡されます。</string>
+  <string name="sensitive_copy_confirm">コピー</string>
+  <string name="sensitive_cancel">キャンセル</string>
+  <string name="settings_section_previews">プレビュー</string>
+  <string name="settings_blur_title">プライベートに見えるプレビューをぼかす</string>
+  <string name="settings_blur_hint">自動判定のため誤ることがあります。小さな画像がぼかされるだけで、検索にはヒットします。目のアイコンをタップすると表示されます。</string>
+  <string name="settings_blur_panel_title">クイック検索でもぼかす</string>
+  <string name="settings_blur_panel_hint">自動判定のため誤ることがあります。他のアプリの上に開くため標準でオンです。表示するには端末のロック解除が必要です。</string>
+  <string name="settings_blur_needs_pack">下の「プライベートなプレビューをぼかす」アドオンが必要です。追加するまではぼかしは働きません。</string>
+  <string name="action_show_picture">画像を表示</string>
+  <string name="preview_hidden">プライベートな可能性があるためプレビュー非表示</string>
+  <string name="preview_checking">確認が終わるまでプレビュー非表示</string>
+  <string name="quick_unlock_to_show">この画像を見るには端末のロックを解除してください。</string>
+  <string name="quick_name">クイック検索</string>
+  <string name="quick_shortcut_long">ファイルをクイック検索</string>
+  <string name="quick_widget_hint">ファイルを検索</string>
+  <string name="quick_widget_description">使用中のアプリの上から<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>のクイック検索を開ける検索バーです。</string>
+  <string name="quick_hint">ファイルを検索</string>
+  <string name="quick_close">クイック検索を閉じる</string>
+  <string name="quick_clear">クリア</string>
+  <string name="quick_nothing">「%1$s」は見つかりませんでした。</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>はまだファイルを学習中のため、結果が変わることがあります。</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>はまだファイルを読み込んでいません。<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>を開いて開始してください。</string>
+  <string name="quick_open_findr"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>を開く</string>
+  <string name="quick_still_meaning">意味で検索中…</string>
+  <string name="quick_copied">コピーしました。チャットに貼り付けてください。</string>
+  <string name="quick_copy_failed">このファイルをコピーできませんでした。</string>
+  <string name="quick_no_app">このファイルを開けるアプリがありません。</string>
+  <string name="quick_add_tile_title">クイック設定に「クイック検索」を追加しますか？</string>
+  <string name="quick_add_tile_body">どのアプリを使っていても、2回スワイプするだけでファイルを検索できます。</string>
+  <string name="quick_add_tile_yes">タイルを追加</string>
+  <string name="quick_add_tile_no">今はしない</string>
+  <string name="quick_widget_hint_expanded">写真、PDF、音声を検索…</string>
+  <string name="quick_widget_chip_photos">写真</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">スクショ</string>
+  <string name="quick_widget_chip_voice">音声</string>
+  <string name="quick_widget_chip_video">動画</string>
+  <string name="quick_full_app">アプリを開く</string>
+  <string name="quick_settings_card_title">ホーム画面からすぐ検索</string>
+  <string name="quick_settings_card_body">ホーム画面に検索バーを置くと、どのアプリからでも写真・領収書・メモをすぐ探せます。</string>
+  <string name="quick_settings_add_widget">ホーム画面に追加</string>
+  <string name="quick_settings_add_tile">クイック設定タイルを追加</string>
+  <string name="quick_settings_pin_manual_hint">ホーム画面を長押しして「ウィジェット」を開き、<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>を選んでください。</string>
+  <string name="quick_settings_widget_requested">ホーム画面を確認して検索バーを配置してください。</string>
+  <string name="quick_settings_tile_added">クイック検索タイルを追加しました。</string>
+  <string name="quick_share_action">共有</string>
+  <string name="quick_calc_label">計算結果</string>
+  <string name="quick_calc_copy">コピー</string>
+  <string name="quick_calc_copied">コピーしました</string>
+  <string name="settings_storage_remove_named"><xliff:g id="item" example="Speech pack">%1$s</xliff:g>を削除</string>
+  <string name="licences_show_named"><xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g>の全文を表示</string>
+  <string name="licences_hide_named"><xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g>の全文を隠す</string>
+  <string name="sheet_error_word">問題</string>
+  <string name="action_find_similar">似た写真を探す</string>
+  <string name="action_find_similar_help">「似た写真を探す」は、これに似ている写真を表示します。</string>
+  <string name="similar_chip">%1$s に類似</string>
+  <string name="similar_remove">類似検索を終了</string>
+  <string name="similar_nothing_body">%1$sに似ているファイルはまだ見つかりません。</string>
+  <string name="sort_best">関連度順</string>
+  <string name="sort_newest">更新日（新しい順）</string>
+  <string name="sort_oldest">更新日（古い順）</string>
+  <string name="sort_created_newest">作成日（新しい順）</string>
+  <string name="sort_created_oldest">作成日（古い順）</string>
+  <string name="sort_largest">サイズが大きい順</string>
+  <string name="sort_smallest">サイズが小さい順</string>
+  <string name="sort_name">名前順（A〜Z）</string>
+  <string name="sort_chip_best">関連度</string>
+  <string name="sort_chip_newest">新しい順</string>
+  <string name="sort_chip_oldest">古い順</string>
+  <string name="sort_chip_created_newest">作成日</string>
+  <string name="sort_chip_created_oldest">作成日</string>
+  <string name="sort_chip_largest">大きい順</string>
+  <string name="sort_chip_smallest">小さい順</string>
+  <string name="sort_chip_name">名前</string>
+  <string name="sort_group">並べ替え</string>
+  <string name="subtype_group">ファイル形式</string>
+  <string name="subtype_all">すべての形式</string>
+  <string name="subtype_remove">ファイル形式の絞り込みを解除</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV（.xlsx, .csv）</string>
+  <string name="subtype_text_menu">テキスト &amp; Markdown（.txt, .md）</string>
+  <string name="subtype_text_chip">テキスト / MD</string>
+  <string name="subtype_code_menu">コード &amp; データ（.json, .xml, …）</string>
+  <string name="subtype_code_chip">コード / データ</string>
+  <string name="view_mode_group">表示形式</string>
+  <string name="view_grid">グリッド</string>
+  <string name="view_list">リスト</string>
+  <string name="label_modified_short">更新 %1$s</string>
+  <string name="label_created_short">作成 %1$s</string>
+  <string name="date_any_time">日付</string>
+  <string name="date_group">日付</string>
+  <string name="date_today">今日</string>
+  <string name="date_yesterday">昨日</string>
+  <string name="date_this_week">今週</string>
+  <string name="date_last_week">先週</string>
+  <string name="date_this_month">今月</string>
+  <string name="date_last_month">先月</string>
+  <string name="date_this_year">今年</string>
+  <string name="date_last_year">昨年</string>
+  <string name="date_weekend">先週末</string>
+  <string name="date_last_night">昨夜</string>
+  <string name="date_this_morning">今朝</string>
+  <string name="date_this_afternoon">今日の午後</string>
+  <string name="date_this_evening">今夜</string>
+  <string name="date_yesterday_morning">昨日の朝</string>
+  <string name="date_yesterday_afternoon">昨日の午後</string>
+  <string name="date_yesterday_evening">昨日の夜</string>
+  <string name="date_pick_range">日付を選ぶ…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">日付の絞り込みを解除</string>
+  <string name="date_from_words">%1$s（検索語から設定）</string>
+  <string name="date_picker_title">開始日と終了日を選択</string>
+  <string name="date_picker_ok">適用</string>
+  <plurals name="date_past_days">
+    <item quantity="other">過去%d日間</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="other">過去%d週間</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="other">過去%dか月</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="other">過去%d年間</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="other">%d日前</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="other">%d週間前</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="other">%dか月前</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="other">%d年前</item>
+  </plurals>
+  <string name="action_select">選択</string>
+  <plurals name="select_count">
+    <item quantity="other">%d件選択中</item>
+  </plurals>
+  <string name="select_all">すべて選択</string>
+  <string name="select_none">選択解除</string>
+  <string name="select_exit">選択を終了</string>
+  <string name="select_share_limit">一度に共有できるのは%d件までです。</string>
+  <string name="sensitive_share_body_many">この中に機密扱いのファイルが含まれています。受け取った相手は保存や転送ができます。</string>
+  <string name="sensitive_copy_body_many">この中に機密扱いのファイルが含まれています。貼り付け先のアプリにファイル自体が渡されます。</string>
+  <string name="snack_marked_sensitive_many">機密にしました。検索結果から隠れました。</string>
+  <string name="snack_unmarked_sensitive_many">機密指定を解除しました。再び検索結果に表示されます。</string>
+  <string name="nothing_in_dates">%1$sには見つかりませんでした。別の日付をお試しください。</string>
+  <string name="pack_speech_lg_name">ルガンダ語の音声</string>
+  <string name="pack_speech_nyn_name">ルニャンコレ語の音声</string>
+  <string name="pack_speech_ach_name">アチョリ語の音声</string>
+  <string name="pack_speech_sw_name">スワヒリ語の音声</string>
+  <string name="pack_speech_xog_name">ルソガ語の音声（ベータ）</string>
+  <string name="speech_language_lg">ルガンダ語</string>
+  <string name="speech_language_nyn">ルニャンコレ語</string>
+  <string name="speech_language_ach">アチョリ語</string>
+  <string name="speech_language_sw">スワヒリ語</string>
+  <string name="speech_language_xog">ルソガ語</string>
+  <string name="pack_speech_language_benefit">英語の音声検索では読み取れない%1$sのボイスメモや動画の発言を見つけます。テストでは目的のボイスメモが先頭に出る割合が、未導入時の%3$d%%に対して%2$d%%になりました。</string>
+  <string name="pack_speech_language_cost">英語以外の音声を2回読み取るため、該当ファイルの処理に時間がかかり、誤認識も起こり得ます。英語音声は従来通りに読み取ります。同時に有効にできる音声言語は1つで、追加メモリは処理中のみ使用します。</string>
+  <string name="switch_on">オン</string>
+  <string name="switch_off">オフ</string>
+  <string name="language_title">言語を選択</string>
+  <string name="language_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>の画面はこの言語で表示されます。あとから「設定」で変更できます。</string>
+  <string name="language_system">端末の言語</string>
+  <string name="language_system_hint">端末の設定に合わせます</string>
+  <string name="language_preview">プレビュー</string>
+  <string name="settings_language">言語</string>
+  <plurals name="search_status_so_far">
+    <item quantity="other">現在%1$d件 · まもなく意味検索が完了</item>
+  </plurals>
+  <string name="search_status_words">文字検索の結果 · まもなく意味検索が完了</string>
+  <plurals name="search_status_found">
+    <item quantity="other">%1$d件見つかりました</item>
+  </plurals>
+  <string name="action_share_file">%1$sを共有</string>
+  <string name="action_copy_file">%1$sをコピー</string>
+  <string name="preview_hidden_words">プライベートな可能性 · タップして表示</string>
+  <string name="preview_checking_words">確認中 · タップして表示</string>
+  <string name="filter_group">表示するファイル</string>
+  <string name="typing_learning">学習中：%2$s件中%1$s件 · 結果が増える場合があります</string>
+  <string name="typing_learning_charger">学習中：%2$s件中%1$s件 · 残りは充電時に実行</string>
+  <string name="typing_learning_paused">これまでに%2$s件中%1$s件を学習 · 結果が増える場合があります</string>
+  <string name="settings_colours">カラー</string>
+  <string name="colours_sunlight">サンライト</string>
+  <string name="colours_sunlight_hint">温かみのある紙色とイエローの組み合わせ。明るい日差しの下でも見やすい配色です。</string>
+  <string name="colours_wallpaper">壁紙カラー</string>
+  <string name="colours_wallpaper_hint">壁紙の色に合わせて配色し、壁紙を変えると自動で変わります。</string>
+  <string name="settings_brightness">ライト / ダーク</string>
+  <string name="strip_group">%1$s前後の動画カット</string>
+  <string name="strip_open_at">%1$sから動画を開く</string>
+  <string name="strip_open_at_match">一致した場面（%1$s）から動画を開く</string>
+  <string name="strip_peek_label">この場面の前後を表示</string>
+  <string name="strip_peek_around">%1$s前後</string>
+  <string name="strip_peek_hint">画像をタップすると、その位置から動画を開きます。</string>
+</resources>

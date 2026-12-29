@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Galmee</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Suuraa</string>
+  <string name="kind_screenshot">Suuraa iskiriinii</string>
+  <string name="kind_video">Viidiyoo</string>
+  <string name="kind_audio">Sagalee</string>
+  <string name="kind_other">Faayila</string>
+  <string name="filter_all">Hunda</string>
+  <string name="filter_photos">Suuraawwan</string>
+  <string name="filter_screenshots">Suuraawwan iskiriinii</string>
+  <string name="filter_videos">Viidiyoowwan</string>
+  <string name="filter_documents">Galmeewwan</string>
+  <string name="filter_audio">Sagalee</string>
+  <string name="kind_plural_screenshots">Suuraawwan iskiriinii</string>
+  <string name="kind_plural_photos">Suuraawwan</string>
+  <string name="kind_plural_documents">Galmeewwan fi PDFwwan</string>
+  <string name="kind_plural_videos">Viidiyoowwan</string>
+  <string name="kind_plural_audio">Sagalee</string>
+  <string name="section_photos_videos">Suuraawwan fi viidiyoowwan</string>
+  <string name="section_documents_text">Galmeewwan fi barreeffama</string>
+  <string name="section_recent_documents">Galmeewwan dhihoo</string>
+  <string name="section_recent_photos_videos">Suuraawwan fi viidiyoowwan dhihoo</string>
+  <string name="badge_page">f. %1$d</string>
+  <string name="badge_at_time">sa\'aatii %1$s irratti</string>
+  <plurals name="pages_count">
+    <item quantity="one">Fuula %d</item>
+    <item quantity="other">Fuula %d</item>
+  </plurals>
+  <string name="action_open">Bani</string>
+  <string name="action_share">Qoodi</string>
+  <string name="action_copy">Garagalchi</string>
+  <string name="action_show_folder">Fooldara keessatti agarsiisi</string>
+  <string name="action_more">Gochoota dabalataa</string>
+  <string name="snack_copied">Garagalfameera</string>
+  <string name="meter_title_not_started">Hanga ammaatti hin dubbisne</string>
+  <string name="meter_title_scanning">Bilbila kee sakatta\'aa jira</string>
+  <string name="meter_title_indexing">Faayiloota kee barachaa jira</string>
+  <string name="meter_title_needs_models">Moodeelota barbaachaa eegaa jira</string>
+  <string name="meter_title_up_to_date">Hundi haaromfameera</string>
+  <string name="meter_title_error">Rakkoon tokko uumameera</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> akkuma faayiloota kee argeen ni jalqaba.</string>
+  <string name="meter_sub_scanning">Hanga ammaatti faayiloota %1$s argateera.</string>
+  <string name="meter_sub_names_first">Maqaalee fi jechoota dura, kanaaf amma iyyuu barbaaduu dandeessa.</string>
+  <string name="meter_sub_progress_eta">%2$s keessaa %1$s hubatameera · tilmaamaan %3$s hafeera</string>
+  <string name="meter_sub_progress_estimating">%2$s keessaa %1$s hubatameera · yeroo hammamii akka fudhatu shallagaa jira</string>
+  <string name="meter_sub_needs_charger">Amma maqaalee fi jechoota. Hiika hubachuun yeroo chaarjii gootu jalqaba.</string>
+  <string name="meter_sub_needs_models">Maqaalee fi jechoonni amma ni hojjetu. Hiika hubachuun erga moodeeloonni bilbila kee irra bu\'anii booda jalqaba.</string>
+  <string name="meter_sub_reembed">Moodeela haaraaf suuraawwan haaromsaa jira: %2$s keessaa %1$s. Barbaachi hojjechuu itti fufa.</string>
+  <string name="meter_sub_reembed_eta">Moodeela haaraaf suuraawwan haaromsaa jira: %2$s keessaa %1$s · tilmaamaan %3$s hafeera</string>
+  <string name="meter_sub_reembed_battery">Moodeela haaraaf suuraawwan haaromsaa jira: %2$s keessaa %1$s. Kan hafe yeroo chaarjii gootu itti fufa.</string>
+  <string name="meter_sub_light_reading">Barbaacha saffisaaf suuraawwan kee dubbisaa jira. Qulqullinni guutuun yeroo chaarjii gootu xumurama.</string>
+  <string name="meter_sub_light_done">Wanti hundi amma barbaadamuu danda\'a. Qulqullinni guutuun yeroo chaarjii gootu xumurama.</string>
+  <string name="meter_sub_paused">%2$s keessaa %1$s hubatameera. Barbaachi amma iyyuu ni hojjeta.</string>
+  <string name="meter_sub_up_to_date">Faayiloonni %1$s barbaadamuuf qophii dha.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">Faayiloonni %1$s barbaadamuuf qophii dha. %2$d dubbifamuu hin dandeenye, garuu amma iyyuu maqaan argachuu dandeessa.</item>
+    <item quantity="other">Faayiloonni %1$s barbaadamuuf qophii dha. %2$d dubbifamuu hin dandeenye, garuu amma iyyuu maqaan argachuu dandeessa.</item>
+  </plurals>
+  <string name="meter_sub_error">Bal\'inaaf tuqi.</string>
+  <string name="meter_a11y">%1$s. %2$s. Dhibbeentaa %3$d hubatameera.</string>
+  <string name="meter_open_details">Bal\'ina dubbisuu agarsiisi</string>
+  <string name="pause_not_charging">Chaarjara eegaa jira</string>
+  <string name="pause_not_charging_detail">Wanta hunda qulqullina guutuun dubbisuun baatirii hedduu waan fayyadamuuf, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kutaa sana yeroo bilbilli chaarjii irra jiru hojjeta. Gidduu kanaan barbaachi ni hojjeta.</string>
+  <string name="pause_too_hot">Qabbanaa\'aa jira</string>
+  <string name="pause_too_hot_detail">Bilbilli hoo\'eera, kanaaf <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> isa eeguuf boqonnaa fudhachaa jira. Akkuma bilbilli qabbanaa\'een ofumaan itti fufa.</string>
+  <string name="pause_battery_low">Baatiriin xiqqaateera</string>
+  <string name="pause_battery_low_detail">Baatiriin 30%% gadi dha, kanaaf <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan hafe qusachuuf maqaalee fi jechoota qofa dubbisa. Akkuma bilbilli chaarjii jalqabeen ofumaan itti fufa.</string>
+  <string name="pause_user">Siin dhaabbateera</string>
+  <string name="pause_user_detail">Dubbisuun dhaabbateera. Barbaachi wanta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hanga ammaatti barate irratti amma iyyuu ni hojjeta.</string>
+  <string name="pause_no_permission">Hayyama faayiloota keetii barbaada</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hanga ati hayyama faayiloota hundaa kennitutti faayiloota kee arguu hin danda\'u. Ni dubbisa qofa malee homaa hin jijjiiru.</string>
+  <string name="pause_storage_low">Kuusaan bilbilaa guutuuf jedha</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tarreeffama isaa kaawwachuuf iddoo xiqqoo barbaada. Iddoo muraasa bilisa godhi, innis itti fufa.</string>
+  <string name="action_pause">Dhaabi</string>
+  <string name="action_resume">Itti fufi</string>
+  <string name="action_read_on_battery">Baatirii irrattis dubbisi</string>
+  <string name="action_allow_access">Hayyama kenni</string>
+  <string name="action_free_space">Iddoo bilisa godhi</string>
+  <string name="action_retry">Irra deebi\'ii yaali</string>
+  <string name="eta_under_minute">daqiiqaa tokko gadi</string>
+  <string name="eta_minutes">daq %d</string>
+  <string name="eta_hours_single">sa\' %d</string>
+  <string name="eta_hours_range">sa\' %1$d hanga %2$d</string>
+  <string name="eta_while_charging">chaarjara irra %1$s</string>
+  <string name="sheet_title">Faayiloota kee dubbisaa jira</string>
+  <string name="sheet_detail_up_to_date">Faayilli <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> arguu danda\'u hundi qophii dha. Kan haaraan akkuma mul\'ataniin ni fudhatamu.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tarree faayiloota keetii qopheessaa jira. Kun daqiiqaa tokko ykn lama fudhata.</string>
+  <string name="sheet_detail_light_on_battery">Maqaalee fi jechoonni amma dubbifamaa jiru, suuraawwanis ilaalcha saffisaa argatu, kanaaf barbaachi amma iyyuu ni hojjeta. Qulqullinni guutuun bu\'aa hunda caalu kennu yeroo bilbilli chaarjii irra jiru xumurama.</string>
+  <string name="sheet_detail_needs_charger">Maqaalee fi jechoonni amma dubbifamaa jiru, kanaaf barbaachi amma iyyuu ni hojjeta. Suuraawwan fi galmeewwan waa\'ee maalii akka ta\'an hubachuun yeroo bilbilli chaarjii irra jiru jalqaba.</string>
+  <string name="sheet_detail_needs_models">Maqaalee fi jechoonni amma dubbifamaa jiru, kanaaf barbaachi amma iyyuu ni hojjeta. Suuraawwan fi galmeewwan waa\'ee maalii akka ta\'an hubachuun erga moodeeloonni barbaachaa bilbila irra bu\'anii jalqaba. Sana dura chaarjii gochuun hin jalqabu.</string>
+  <string name="sheet_detail_indexing">Maqaalee fi jechoonni dura dhufu, kanaaf barbaachi yeruma sana ni hojjeta. Suuraawwan fi galmeewwan waa\'ee maalii akka ta\'an hubachuun yeroo dheeraa fudhata; halkan chaarjara irra kaa\'uun gaarii dha.</string>
+  <string name="sheet_detail_error">Dubbisuun tasa dhaabbateera. Bu\'aaleen kee durii nagaan jiru.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> amma iyyuu dubbisuu hin jalqabne.</string>
+  <string name="sheet_by_kind">Akka gosa faayilaatti</string>
+  <string name="sheet_reading_now">Amma dubbisaa jira</string>
+  <string name="sheet_resumes_by_itself">Kun yeroo sirratu ofumaan itti fufa.</string>
+  <string name="level_searchable">Maqaa fi jechootaan barbaadamuu danda\'a</string>
+  <string name="level_searchable_hint">Saffisaa dha. Faayila tokko wanta keessatti barreeffameen akka argattu si gargaara.</string>
+  <string name="level_understood">Hiikaan hubatameera</string>
+  <string name="level_understood_hint">Suuta jedha. Faayila tokko waa\'ee maalii akka ta\'een akka argattu si gargaara.</string>
+  <string name="level_quicklook">Ilaalcha saffisaa: suuraawwan fi viidiyoowwan</string>
+  <string name="level_quicklook_hint">Saffisaa dha. Moodeelli xiqqaataan barbaacha Ingiliffaatiif suuraawwan wanta keessa jiruun argata. Akkuma suuraan tokkoon tokkoon hubatamuun bal\'inni guutuun bakka isaa bu\'a.</string>
+  <string name="meter_quicklook">Ilaalcha saffisaa: suuraawwan %3$s keessaa %1$s · Bal\'ina guutuu: %3$s keessaa %2$s</string>
+  <string name="level_a11y">%1$s: %3$s keessaa %2$s</string>
+  <string name="count_of">%2$s keessaa %1$s</string>
+  <string name="stat_time_left">Yeroo hafe</string>
+  <string name="stat_speed">Saffisa</string>
+  <string name="stat_index_size">Hanga tarreeffamaa</string>
+  <string name="stat_model_size">Hanga moodeelaa</string>
+  <string name="stat_when_charging">Chaarjara irratti jalqaba</string>
+  <string name="stat_estimating">Shallagaa jira</string>
+  <string name="stat_measuring">Safaraa jira</string>
+  <string name="stat_done">Xumurameera</string>
+  <string name="stat_rate_value">faayila %1$s/sa\'</string>
+  <string name="onb_next">Itti aanu</string>
+  <string name="onb_back">Duubatti</string>
+  <string name="onb_start"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jalqabi</string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jalqabuu dura hayyama faayiloota hundaa barbaada</string>
+  <string name="onb_allow_access">Hayyama faayilootaa kenni</string>
+  <string name="onb_page_of">Tarkaanfii %1$d / %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> galmeewwan, suuraawwan fi suuraawwan iskiriinii kee wanta isaan jedhanii fi agarsiisaniin siif argata.</string>
+  <string name="welcome_point_ai_body">AI faayiloota kee hubatu bilbila kana irratti hojjeta. Homtuu gara sarvaraatti hin ergamu.</string>
+  <string name="welcome_point_reads_title">Faayiloota kee ni dubbisa qofa</string>
+  <string name="welcome_point_reads_body">Homaa hin jijjiiru, hin sochoosu ykn hin haqu. Wanta inni barate yeroo barbaaddetti haquu dandeessa.</string>
+  <string name="onb_choose_folders">Fooldaroota filadhu</string>
+  <string name="onb1_eyebrow">Uumamaan icciitii kan eegu</string>
+  <string name="onb1_title">Faayiloonni kee gonkumaa bilbila kana keessaa hin ba\'an.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> galmeewwan, PDFwwan, suuraawwan iskiriinii, suuraawwan, miimota fi viidiyoowwan wanta jedhanii fi agarsiisaniin argata. Hundi isaa asuma, bilbila kana irratti raawwatama.</string>
+  <string name="onb1_point_internet_title">Hayyama interneetii hin qabu</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gonkumaa interneetiitti wal qabsiisuu hin danda\'u. Andirooyidiin ofii isaatii waan tokko illee alatti akka hin ergine dhorka.</string>
+  <string name="onb1_point_model_title">AI\'n bilbila kee irratti jiraata</string>
+  <string name="onb1_point_model_body">Moodeelli faayiloota kee hubatu, EmbeddingGemma 2 kan Google, bilbila kana irratti hojjeta. Hubatamuuf jecha homtuu gara sarvaraatti hin ergamu.</string>
+  <string name="onb1_point_delete_title">To\'annoon harka kee jira</string>
+  <string name="onb1_point_delete_body">Fooldara kam iyyuu irra darbi, ykn yeroo barbaaddetti wanta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> barate hunda haqi.</string>
+  <string name="onb2_eyebrow">Maaltu itti aana</string>
+  <string name="onb2_title">Barbaachi daqiiqaa muraasatti hojjeta. Hubachuun halkan tokko fudhata.</string>
+  <string name="onb2_step1_title">Daqiiqaa muraasa keessatti</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tarree faayiloota keetii qopheessee maqaa isaanii fi jechoota keessa jiran barata. Yeruma sana barbaaduu dandeessa.</string>
+  <string name="onb2_step2_title">Sa\'aatiiwwan itti aanan keessatti</string>
+  <string name="onb2_step2_body">Sana booda suuraan fi galmeen tokkoon tokkoon waa\'ee maalii akka ta\'e barata; kanaaf barbaachi akka “nagahee kaffaltii mana barumsaa” jedhu jechoonni sun keessa yoo hin jiraanne illee isa sirrii argata. Kun bilbilaaf hojii suuta jedhu dha.</string>
+  <string name="onb2_step3_title">Irra caalaa yeroo chaarjii irra jiru</string>
+  <string name="onb2_step3_body">Baatirii kee qusachuuf, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kutaa suuta jedhu chaarjara irratti hojjeta. Al tokko halkan guutuu chaarjii irratti dhiisi. Adeemsa hordofuu, dhaabuu ykn yeroo barbaaddetti jijjiiruu dandeessa.</string>
+  <string name="onb3_eyebrow">Hayyamoota lama</string>
+  <string name="onb3_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> faayiloota kee akka argu hayyami</string>
+  <string name="onb3_files_title">Hayyama faayiloota hundaa</string>
+  <string name="onb3_files_body">Faayiloota fooldara hunda keessa jiran, akka galmeewwan WhatsApp, arguuf barbaachisa. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ni dubbisa qofa. Homaa hin jijjiiru, hin sochoosu ykn hin haqu.</string>
+  <string name="onb3_files_action">Qindaa\'ina bani</string>
+  <string name="onb3_files_granted">Hayyamameera</string>
+  <string name="onb3_files_hint">Tarree banamu keessatti, “Faayiloota hunda bulchuuf hayyama kenni” isa jedhu baniitii deebi\'i.</string>
+  <string name="onb3_notif_title">Beeksisa (dirqama miti)</string>
+  <string name="onb3_notif_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yeroo dubbisuu xumuru qofa akka sitti himuuf. Kan biraa homaa hin jiru.</string>
+  <string name="onb3_notif_action">Hayyami</string>
+  <string name="onb3_notif_granted">Hayyamameera</string>
+  <string name="onb4_eyebrow">Dabalatawwan filannoo</string>
+  <string name="onb4_title">Dabalatawwan dabaluu?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> isaan kana malees ni hojjeta. Tokkoon tokkoon isaanii waan tokko fooyyessa. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gonkumaa interneetii waan hin seenneef, tokkoon tokkoon isaanii faayila gara Buufamootaatti garagalchitu dha.</string>
+  <string name="onb4_add">Dabali</string>
+  <string name="onb4_not_now">Amma miti</string>
+  <string name="onb4_added">Dabalameera</string>
+  <string name="onb4_skipped">Irra darbameera. Booda dabaluu dandeessa.</string>
+  <string name="onb4_footer">Booda Qindaa\'ina → Dabalatawwan keessatti jijjiiruu dandeessa.</string>
+  <string name="search_hint">Faayiloota kee barbaadi</string>
+  <string name="search_hint_a11y">Faayiloota kee wanta jedhanii fi agarsiisaniin barbaadi</string>
+  <string name="search_clear">Barbaacha qulqulleessi</string>
+  <string name="search_searching">Barbaadaa jira</string>
+  <string name="search_settings">Qindaa\'ina</string>
+  <string name="search_nothing_title">Homtuu hin argamne</string>
+  <string name="search_nothing_body">Faayilli “%1$s” wajjin wal simu hin jiru.</string>
+  <string name="search_nothing_try_all">Jechoota xiqqaatan ykn garaagaraa yaali, ykn Hunda barbaadi.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> amma iyyuu faayiloota kee barachaa jira, kanaaf kun jijjiiramuu danda\'a. Xiqqoo turtii irra deebi\'ii yaali.</string>
+  <string name="search_repairing_note">Barbaachi of suphaa jira. Maqaalee fi jechoonni amma iyyuu ni hojjetu; barbaachi hiikaa daqiiqaa muraasatti deebi\'a.</string>
+  <string name="search_incomplete_note">Maqaalee fi jechoonni amma ni hojjetu. Barbaachi hiikaa amma iyyuu baramaa waan jiruuf, wal-simannaan dabalataa mul\'achuu danda\'a.</string>
+  <string name="search_incomplete_note_charger">Maqaalee fi jechoonni amma ni hojjetu. Barbaachi hiikaan (akka suuraa doqdoqqeef “boda” jedhu) akkuma bilbilli chaarjii jalqabeen eegala.</string>
+  <string name="search_weak_toggle">Wal-simannaa dadhaboo (%1$d)</string>
+  <string name="search_weak_only">Wal-simannaan cimaan hin argamne. Isaan kun kan itti dhiyaatan dha.</string>
+  <string name="search_weak_expand">Wal-simannaa dadhaboo agarsiisi</string>
+  <string name="search_weak_collapse">Wal-simannaa dadhaboo dhoksi</string>
+  <string name="search_fresh_title">Hanga ammaatti wanti agarsiifamu hin jiru</string>
+  <string name="search_fresh_body">Akkuma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> faayiloota kee argeen, kan haaraa ta\'an asitti mul\'atu. Barbaaduuf olitti barreessi.</string>
+  <string name="search_recent_empty_filter">Hanga ammaatti faayilli gosa kanaa hin jiru.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hanga ammaatti faayiloota kee arguu hin danda\'u</string>
+  <string name="access_banner_body">Akka dubbisuuf hayyama faayiloota hundaa kenni. Homaa hin jijjiiru.</string>
+  <string name="snack_no_app">Appiin bilbila kana irra jiru kam iyyuu faayila kana banuu hin danda\'u.</string>
+  <string name="snack_sample">Kun faayila fakkeenyaa ti, kanaaf banamuu hin danda\'u.</string>
+  <string name="settings_title">Qindaa\'ina</string>
+  <string name="settings_back">Duubatti</string>
+  <string name="settings_section_reading">Dubbisuu</string>
+  <string name="learn_speed_title">Saffisa barachuu</string>
+  <string name="learn_gentle">Suuta</string>
+  <string name="learn_gentle_hint">Yeroo chaarjii irra jiru qofa, tarkaanfii xiqqaan dubbisa. Baatirii fi hoo\'ina xiqqaa; wanti haaraan kamiyyuu chaarjara eega.</string>
+  <string name="learn_balanced">Madaalawaa</string>
+  <string name="learn_balanced_hint">Akkaataa baramaa. Chaarjarri kuusaa suuraa kee guutuu dubbisa; baatirii irratti faayiloota haaraa fi ilaalcha saffisaa qofatu hojjeta.</string>
+  <string name="learn_fast">Saffisaa</string>
+  <string name="learn_fast_hint">Baatirii irrattis waan hunda dubbisa, yeroo appii biraa fayyadamtu qofa eega. Dafee xumura, baatirii caalaa fayyadama, caalaattis hoo\'a.</string>
+  <string name="settings_section_kinds">Maal akka dubbisu</string>
+  <string name="settings_recordings">Ergaawwan sagalee fi waraabbiiwwan</string>
+  <string name="settings_recordings_hint">Akka barbaaduu dandeessutti wanta jedhamee fi dhagahameef dubbisi.</string>
+  <string name="settings_deeper">Barbaacha sagalee gad-fagoo (suuta): muuziqaa fi sagaleewwan biroo</string>
+  <string name="settings_deeper_hint">Sagaleewwan jechoota qofaan osoo hin taane maal akka fakkaataniin argata. Bilbila salphaa irratti daqiiqaa sagalee tokkoof dubbisuu sekondii 15 fudhata.</string>
+  <string name="settings_section_addons">Dabalatawwan</string>
+  <string name="addons_intro">Dabalatawwan filannoo barbaacha fooyyessan. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gonkumaa interneetii hin seenu, kanaaf tokkoon tokkoon isaanii faayila dura gara Buufamootaatti garagalchitu dha. Wanti hundi bilbila kana irratti hafa.</string>
+  <string name="addons_status_not_added">Hin dabalamne</string>
+  <string name="addons_status_adding">Dabalaa jira</string>
+  <string name="addons_status_added">Dabalameera</string>
+  <string name="addons_status_soon">Yeroo dhihootti dhufa</string>
+  <string name="addons_size">Hanga: %1$s</string>
+  <string name="addons_add">Dabali</string>
+  <string name="addons_add_with_size">Dabali (%1$s)</string>
+  <string name="addons_remove">Balleessi, %1$s bilisa godha</string>
+  <string name="addons_on">Banaa</string>
+  <string name="addons_off">Cufaa</string>
+  <string name="addons_adding_pct">Mirkaneeffachaa fi dabalaa jira… %1$d%%</string>
+  <string name="addons_adding">Mirkaneeffachaa fi dabalaa jira…</string>
+  <string name="addons_try_again">Irra deebi\'ii yaali</string>
+  <string name="addons_soon_hint">Ammaaf qophii miti. Yeroo qophaa\'u asitti mul\'ata.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> %1$s Buufamoota keessatti argachuu hin dandeenye. Achi garagalchiitii irra deebi\'ii yaali.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> Buufamoota dubbisuuf hayyama faayiloota hundaa barbaada. Baniitii irra deebi\'ii yaali.</string>
+  <string name="addons_problem_bad">Faayilli Buufamoota keessa jiru miidhameera ykn isa dogoggoraa ti, kanaaf <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> itti hin fayyadamne. Irra deebi\'ii garagalchiitii yaali.</string>
+  <string name="addons_problem_unavailable">Dabalanni kun ammaaf fooyya\'iinsa kana keessatti dabalamuu hin danda\'u.</string>
+  <string name="addons_add_title">%1$s dabali</string>
+  <string name="addons_add_install">Fe\'i</string>
+  <string name="addons_download_browser">Biraawuzara keessatti buusi</string>
+  <string name="addons_download_return_hint">Erga faayilli Buufamoota keessatti bu\'ee xumuramee booda, asitti deebi\'ii Fe\'i tuqi.</string>
+  <string name="addons_no_browser">Liinkii buufamaa banuuf appiin biraawuzaraa hin argamne.</string>
+  <string name="addons_remove_title">%1$s balleessuu?</string>
+  <string name="addons_remove_body">Kun %1$s bilisa godhee ni cufa. Jechoota fi hiikawwan <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> dursee barate hanga faayiloonni sun irra deebi\'anii dubbifamanitti ni turu. Yeroo barbaaddetti deebistee dabaluu dandeessa.</string>
+  <string name="addons_remove_confirm">Balleessi</string>
+  <string name="settings_section_excluded">Fooldaroota irra darbaman</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> wanta fooldaroota kana keessa jiru kam iyyuu hin dubbisu.</string>
+  <string name="settings_excluded_empty">Homaa hin jiru. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fooldara arguu danda\'u hunda dubbisa.</string>
+  <string name="settings_excluded_remove">%1$s irra darbuu dhaabi</string>
+  <string name="settings_excluded_bad">Fooldarri sun asirraa filatamuu hin danda\'u. Kuusaa bilbilaa isa guddaa irraa tokko filadhu.</string>
+  <string name="onb_scope_eyebrow">Filannoo kee</string>
+  <string name="scope_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> maal haa barbaadu?</string>
+  <string name="scope_intro">Wanta akka argamu hin barbaanne kam iyyuu cufi. Faayiloonni isaa yeruma sana barbaacha keessaa bahu, yeroo deebistee bantu immoo ni deebi\'u.</string>
+  <string name="scope_counts_unknown">Lakkoofsi faayilootaa akkuma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> faayiloota kee argeen mul\'ata.</string>
+  <string name="scope_private">Fooldaroonni dhokatan, fooldaroonni .nomedia jedhamanii mallatteeffamanii fi fooldaroonni dhuunfaa appiiwwan biroo gonkumaa hin dubbifaman.</string>
+  <string name="scope_added_title">Fooldaroota ati dabalte</string>
+  <string name="scope_add">Fooldara dabali</string>
+  <string name="scope_added_remove">%1$s barbaaduu dhaabi</string>
+  <string name="scope_exclude">Fooldara alatti hambisi</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">Faayilli %1$d yaadannoo bilbila kanaaf baay\'ee guddaa waan ta\'eef alatti hafeera. Kan hafe hundi barbaadamuu danda\'a.</item>
+    <item quantity="other">Faayiloonni %1$d yaadannoo bilbila kanaaf baay\'ee guddaa waan ta\'aniif alatti hafaniiru. Kan hafe hundi barbaadamuu danda\'a.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">Faayilli %1$d dubbifamuu hin dandeenye (miidhameera, ykn gosa bilbilli kun banuu hin dandeenye dha). Amma iyyuu maqaan argachuu dandeessa.</item>
+    <item quantity="other">Faayiloonni %1$d dubbifamuu hin dandeenye (miidhamaniiru, ykn gosa bilbilli kun banuu hin dandeenye dha). Amma iyyuu maqaan argachuu dandeessa.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">Faayila %1$s</item>
+    <item quantity="other">Faayiloota %1$s</item>
+  </plurals>
+  <string name="scope_group_camera">Kaameeraa</string>
+  <string name="scope_group_screenshots">Suuraawwan iskiriinii</string>
+  <string name="scope_group_whatsapp_images">Suuraawwan WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Viidiyoowwan WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Galmeewwan WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Ergaawwan sagalee WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Istaatasa WhatsApp</string>
+  <string name="scope_group_downloads">Buufamoota</string>
+  <string name="scope_group_documents">Galmeewwan</string>
+  <string name="scope_group_music">Muuziqaa fi waraabbiiwwan</string>
+  <string name="scope_group_other">Fooldaroota biroo</string>
+  <string name="settings_section_storage">Kuusaa fayyadamame</string>
+  <string name="settings_storage_index">Tarreeffama barbaachaa</string>
+  <string name="settings_storage_model">Moodeela AI</string>
+  <string name="settings_delete">Wanta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> beeku hunda haqi</string>
+  <string name="settings_delete_hint">Wanta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> faayiloota kee irraa dubbisee fi faayiloota yeroo gabaabaa isaa haqa. Faayiloonni kee ofii hin tuqaman.</string>
+  <string name="settings_delete_title">Wanta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> beeku hunda haquu?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tarreeffama faayiloota keetii amma haqa: maqaa isaanii, jechoota galmeewwan kee keessaa, barreeffama suuraawwan fi suuraawwan iskiriinii keessaa dubbise, dubbii viidiyoowwan fi ergaawwan sagalee irraa barreesse, fi wanta AI\'n isaa waa\'ee faayila tokkoon tokkoon galmeesse. Faayiloonni yeroo gabaabaa isaa fi gabaasni rakkoo kamiyyuu ni badu.\n\nFaayiloonni kee ofii hin tuqaman. Qindaa\'inni kee ni tura, fooldaroota ati irra darbite dabalatee.\n\nSana booda <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dubbisuu ni dhaaba. Hanga ati Itti fufi tuqxutti barbaachi duwwaa ta\'ee tura.</string>
+  <string name="settings_delete_done">%1$s haqameera. Hanga ati Itti fufi tuqxutti <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> dhaabbatee tura.</string>
+  <string name="settings_storage_model_hint">Barbaacha hiikaatiif barbaachisa.</string>
+  <string name="settings_storage_index_hint">Kuusaa deetaa fi galmee isaa.</string>
+  <string name="settings_storage_estimate">Yeroo faayilli hundi dubbifamu</string>
+  <string name="settings_storage_estimate_value">Tilmaamaan %1$s</string>
+  <string name="settings_storage_memory">Yaadannoo yeroo barbaachaa</string>
+  <string name="settings_storage_memory_hint">Yeroo <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> banaa ta\'e qofa qabama. Yeroo faayilli hundi dubbifamu tilmaamaan %1$s.</string>
+  <string name="settings_storage_remove">Balleessi</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gonkumaa deetaa moobaayilaa hin fayyadamu: interneetii hin qabu.</string>
+  <string name="settings_delete_confirm">Haqi</string>
+  <string name="settings_cancel">Haqi (dhiisi)</string>
+  <string name="settings_section_appearance">Mul\'ata</string>
+  <string name="settings_theme_system">Sirna</string>
+  <string name="settings_theme_light">Ifaa</string>
+  <string name="settings_theme_dark">Dukkanaa\'aa</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tasa dhaabbateera. Sirreessuuf gargaaruuf gabaasa erguu?</string>
+  <string name="report_card_body">Gabaasichi maqaa faayilaa, barbaacha ykn barreeffama faayiloota keetii hin qabu. Dura ofii keetii dubbista, hanga appii imeelii kee keessatti Ergi tuqxuttis homtuu hin ergamu.</string>
+  <string name="report_send">Ergi</string>
+  <string name="report_not_now">Amma miti</string>
+  <string name="report_view">Gabaasa ilaali</string>
+  <string name="report_close">Cufi</string>
+  <string name="report_send_email">Imeeliin ergi</string>
+  <string name="report_send_whatsapp">WhatsApp irratti ergi</string>
+  <string name="report_send_whatsapp_file">Gabaasa guutuu WhatsApp keessatti ergi</string>
+  <string name="report_no_email">Bilbila kana irratti appiin imeelii hin argamne. Dubbisuuf Gabaasa ilaali fayyadami, ykn appii imeelii fe\'i.</string>
+  <string name="report_no_whatsapp">WhatsApp banamuu hin dandeenye.</string>
+  <string name="report_building">Gabaasa qopheessaa jira…</string>
+  <string name="report_dialog_title">Gabaasa rakkoo</string>
+  <string name="report_dialog_hint">Wanti ergamu hundi kana qofa. Faayiloonni, fooldaroonni fi barbaachi kee keessa hin jiran.</string>
+  <string name="settings_section_report">Rakkoo gabaasi</string>
+  <string name="settings_report_hint">Gabaasa ergamuuf qophaa\'een appii imeelii kee bana. Gosa bilbilaa fi fooyya\'iinsa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, akkasumas dogoggora <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> arge qabata; maqaa faayilaa, barbaacha ykn barreeffama faayiloota keetii hin qabu. Dura ofii dubbista, hanga achi irratti Ergi tuqxuttis homtuu hin ergamu.</string>
+  <string name="settings_report_note">Maaltu dogoggore? (dirqama miti)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gabaasota baay\'ee guddate 10, tilmaamaan 100 KB bilbila kana irratti kaa\'a. “Wanta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> beeku hunda haqi” isaan balleessa.</string>
+  <string name="settings_section_about">Waa\'ee</string>
+  <string name="settings_about_version">Fooyya\'iinsa %1$s</string>
+  <string name="settings_about_model">Barbaachi EmbeddingGemma 2 kan Google (Apache 2.0) irratti, guutummaatti bilbila kana irratti hojjeta.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hayyama interneetii hin qabu. Faayiloonni kee fi wanti inni isaan irraa baratu gonkumaa bilbila keessaa hin ba\'an.</string>
+  <string name="settings_about_maker">Crane AI Labs\'iin hojjetame.</string>
+  <string name="settings_check_updates">Haaromsa sakatta\'i</string>
+  <string name="settings_check_updates_hint">Fuula buufamaa biraawuzara kee keessatti bana.</string>
+  <string name="settings_licences">Hayyamootaa fi galata</string>
+  <string name="licences_title">Hayyamootaa fi galata</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hojiiwwan armaan gadii irratti ijaarame. Beeksisonni kun hayyamootaan barbaadamu, karaa ittiin galata keenya itti ibsinus dha.</string>
+  <string name="licences_section_required">Beeksisa</string>
+  <string name="licences_section_components">Wanta biraa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> keessa jiru hunda</string>
+  <string name="licences_section_texts">Barreeffamoota hayyamaa guutuu</string>
+  <string name="licences_show">Barreeffama guutuu agarsiisi</string>
+  <string name="licences_hide">Barreeffama guutuu dhoksi</string>
+  <string name="settings_close">Cufi</string>
+  <string name="section_apps">Appiiwwan</string>
+  <string name="app_badge_label">Appii</string>
+  <string name="app_open_failed">%1$s banuu hin dandeenye.</string>
+  <string name="bg_title">Bilbilli kun appiiwwan ni dhaaba</string>
+  <string name="bg_body">Bilbiloonni tokko tokko, kana dabalatee, yeroo iskiriiniin cufamu appiiwwan ni dhaabu; kanaaf <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yeroo banaa ta\'e barata. Kuusaa suuraa guddaa barachuuf, halkan chaarjara irratti Barachuu itti fufi fayyadami.</string>
+  <string name="bg_open">Qindaa\'ina bilbilaa bani</string>
+  <string name="bg_settings_section">Bilbila kana irratti</string>
+  <string name="bg_settings_hint">Bilbiloonni tokko tokko, kana dabalatee, yeroo iskiriiniin cufamu appiiwwan ni dhaabu; kanaaf <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yeroo banaa ta\'e barata. Kuusaa suuraa guddaaf, chaarjara irratti Barachuu itti fufi fayyadami. Qindaa\'inni bilbilaa armaan gadii erga irra deebi\'ee ka\'ee booda appichi akka jalqabu qofa hayyama.</string>
+  <string name="bgs_title">Samsung appii kana halkan dhaabuu danda\'a</string>
+  <string name="bgs_body">Bilbiloonni Samsung halkan appiiwwan rafsiisuu ykn cufuu waan danda\'aniif, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> faayiloota kee barachuu dhaaba. Baatirii keessatti, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>\'f Daangaa malee (Unrestricted) filadhu.</string>
+  <string name="bgs_open">Qindaa\'ina baatirii bani</string>
+  <string name="bgx_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yeroo ati itti hin fayyadamne dubbisuu akka itti fufu hayyami</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> duubaan faayiloota kee dubbisa, yeroo ati appii biraa fayyadamtu hundaa ni dhaaba. Kun Andirooyidiin akka isa hin rafsiisne qofa taasisa.</string>
+  <string name="bgx_allow">Dubbisuu duubaa hayyami</string>
+  <string name="bgx_not_now">Amma miti</string>
+  <string name="bgx_granted">Hayyamameera. Andirooyidiin isa hin rafsiisu.</string>
+  <string name="bgx_denied">Hin hayyamamne. Booda Qindaa\'ina keessatti jijjiiruu dandeessa.</string>
+  <string name="bgx_page_hint">Fuula baname keessatti “Daangaa malee” (Unrestricted) (bilbiloota tokko tokko irratti “Hin qusatamne” / Not optimised) filadhuutii deebi\'i.</string>
+  <string name="bento_offline_badge">INTERNEETII MALEE</string>
+  <string name="bento_filter_by_kind">AKKA GOSAATTI CALALI</string>
+  <string name="bento_files_offline">FAAYILOOTA %1$s INTERNEETII MALEE</string>
+  <string name="bento_total_files_compact">Faayiloota %1$s</string>
+  <string name="bento_open_filters">Calaltuu fi tartiiba bani</string>
+  <string name="bento_close_filters">Calaltuu cufi</string>
+  <string name="bento_expand_search">Iddoo barbaachaa bal\'isi</string>
+  <string name="bento_search_placeholder_pill">Barbaadi</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Iddoon barbaachaa xiqqaateera, %1$s, %2$s. Bal\'isuuf tuqi.</string>
+  <string name="bento_more_sorts">Tartiiba dabalataa</string>
+  <string name="bento_sheet_dismiss_desc">Waraqaa calaltuu cufi</string>
+  <string name="topics_title">Mata dureewwan</string>
+  <string name="topics_subtitle">Kuusaawwan ofumaan fooldaroota kee keessaa walitti qabaman — faayilli tokkollee hin sochoone</string>
+  <string name="topics_header_summary">Mata dureewwan %1$s · Faayiloota %2$s</string>
+  <string name="topics_card_meta">Faayiloota %1$s · Fooldaroota %2$s</string>
+  <string name="topics_loading">Faayiloota kee keessaa mata dureewwan barbaadaa jira…</string>
+  <string name="topics_refresh">Mata dureewwan haaromsi</string>
+  <string name="topics_empty_title">Hanga ammaatti mata dureen hin jiru</string>
+  <string name="topics_empty_body">Akkuma kuusaan kee faayiloota dubbisuu xumuruun, galmeewwan fi suuraawwan walitti dhufeenya qaban ofumaan asitti mul\'atu.</string>
+  <string name="clean_retry">Irra deebi\'ii yaali</string>
+  <string name="organize_title">Qindeessi</string>
+  <string name="organize_subtitle">Waan kam iyyuu sochoosuu dura fooldaroota gamnaa dursee ilaali</string>
+  <string name="organize_storage_label">Kuusaa</string>
+  <string name="organize_strategy_smart">Fooldaroota gamnaa</string>
+  <string name="organize_strategy_type">Akka gosa faayilaatti</string>
+  <string name="organize_strategy_date">Akka guyyaatti</string>
+  <string name="organize_access_needed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> faayiloota qulqullinaan gara fooldarootaatti akka sochoosu hayyama faayiloota hundaa kenni.</string>
+  <string name="organize_allow_access">Hayyama kenni</string>
+  <string name="organize_scanning">Yaada fooldaraa qopheessaa jira…</string>
+  <string name="organize_no_folders">Hanga ammaatti fooldarri qindaa\'uuf qophii ta\'e hin jiru.</string>
+  <string name="organize_nothing_to_move">Fooldarri kun dursee qindaa\'aa fakkaata.</string>
+  <string name="organize_plan_summary">Faayiloota %1$s gara fooldaroota %2$s\'tti</string>
+  <string name="organize_badge_existing">Fooldara jiru</string>
+  <string name="organize_badge_new">Fooldara haaraa</string>
+  <string name="organize_folder_count">Faayiloota %1$s</string>
+  <string name="organize_apply_cta">Faayiloota %1$s qindeessi</string>
+  <string name="organize_applying">Qindeessaa jira…</string>
+  <string name="organize_undo">Deebisi</string>
+  <string name="organize_applied_summary">Faayiloota %1$s qindeesseera.</string>
+  <string name="organize_undone_summary">Faayiloota %1$s bakka dura turanitti deebiseera.</string>
+  <string name="datamap_title">Kaartaa Deetaa Keetii</string>
+  <string name="datamap_counts">Faayiloota %1$s · Tuutawwan %2$s</string>
+  <string name="datamap_controls_hint">Naannessuuf harkisi · Guddisuuf quba lamaan qabi · Urjii tuqi</string>
+  <string name="datamap_reset_view">Mul\'ata deebisi</string>
+  <string name="datamap_close">Kaartaa deetaa cufi</string>
+  <string name="datamap_loading">Kuusaa kee kaaraa jira…</string>
+  <string name="datamap_empty_title">Samiin kee amma iyyuu callisaadha</string>
+  <string name="datamap_empty_body">Erga faayiloonni dabalataa dubbifamanii booda, tuutawwan kuusaa keetii asitti mul\'atu.</string>
+  <string name="datamap_open_file">Bani</string>
+  <string name="datamap_all_stars">Hunda</string>
+  <string name="datamap_zoom_in">Guddisi</string>
+  <string name="datamap_zoom_out">Xiqqeessi</string>
+  <string name="bento_tools_heading">KUUSAAWWAN &amp; QINDEESSUU</string>
+  <string name="top_clean_action">Qulqulleessi</string>
+  <string name="clean_hub_title">Qulqulleessi</string>
+  <string name="clean_hub_tab_clean">Qulqulleessi</string>
+  <string name="clean_hub_tab_organize">Qindeessi</string>
+  <string name="clean_hub_refresh">Irra deebi\'ii sakatta\'i</string>
+  <string name="clean_scanning">Iddoo bilisa gochuu dandeessu sakatta\'aa jira…</string>
+  <string name="clean_hero_reclaim_title">Hanga %1$s deebisi</string>
+  <string name="clean_hero_reclaim_subtitle">Garagalchoota dabalataa %1$s &amp; suuraawwan iskiriinii dullooman ilaaluuf qophii dha</string>
+  <string name="clean_hero_large_only_title">%1$s faayiloota gurguddoo keessatti</string>
+  <string name="clean_hero_large_only_subtitle">Wal-fakkaataan dachaa hin argamne — yoo iddoo barbaadde faayiloota gurguddoo %1$s ilaali</string>
+  <string name="clean_hero_tidy_title">Kuusaan kee qulqulluu fakkaata</string>
+  <string name="clean_hero_tidy_subtitle">Garagalchoonni dachaa, suuraawwan wal-fakkaatan ykn suuraawwan iskiriinii dullooman hin argamne.</string>
+  <string name="clean_hero_cta_duplicates">Dachaawwan ilaali</string>
+  <string name="clean_hero_cta_similar">Suuraawwan wal-fakkaatan ilaali</string>
+  <string name="clean_hero_cta_screenshots">Suuraawwan iskiriinii dullooman ilaali</string>
+  <string name="clean_hero_cta_large">Faayiloota gurguddoo ilaali</string>
+  <string name="clean_hero_cta_organize">Fooldaroota qindeessi</string>
+  <string name="clean_bucket_exact_title">Dachaawwan sirrii</string>
+  <string name="clean_bucket_exact_sub">Garagalchoota wal-fakkaatoo iddoo dabalataa qabatan</string>
+  <string name="clean_bucket_similar_title">Suuraawwan wal-fakkaatan</string>
+  <string name="clean_bucket_similar_sub">Suuraawwan walitti aananii ka\'anii fi baay\'ee wal-fakkaatan</string>
+  <string name="clean_bucket_similar_go_note">Suuraawwan bifa isaanitiin wal-simsiisuun fooyya\'iinsa guutuu irratti argama</string>
+  <string name="clean_bucket_large_title">Faayiloota gurguddoo</string>
+  <string name="clean_bucket_large_sub">Faayiloota 25 MB ykn isaa ol ta\'an</string>
+  <string name="clean_bucket_screenshots_title">Suuraawwan iskiriinii dullooman</string>
+  <string name="clean_bucket_screenshots_sub">Suuraawwan iskiriinii guyyoota 30 darban</string>
+  <string name="clean_bucket_groups_meta">Gareewwan %1$s · %2$s</string>
+  <string name="clean_bucket_files_meta">Faayiloota %1$s · %2$s</string>
+  <string name="clean_bucket_empty">Homtuu hin argamne</string>
+  <string name="clean_bucket_detail_empty">Asitti wanti qulqullaa\'u hafe hin jiru.</string>
+  <string name="clean_match_exact">Wal-simannaa sirrii</string>
+  <string name="clean_match_similar">%1$s%% wal-fakkaata</string>
+  <string name="clean_reclaim_amount">%1$s bilisa godhi</string>
+  <string name="clean_keep_project">HAMBISI · Faayila piroojektii</string>
+  <string name="clean_keep_quality">HAMBISI · Qulqullina hunda caalu</string>
+  <string name="clean_keep_original">HAMBISI · Isa jalqabaa</string>
+  <string name="clean_keep_folder">HAMBISI · Fooldara qindaa\'aa</string>
+  <string name="clean_keep_name">HAMBISI · Maqaa jalqabaa</string>
+  <string name="clean_keep_larger">HAMBISI · Faayila guddaa</string>
+  <string name="clean_select_extras">Dabalatawwan filadhu</string>
+  <string name="clean_clear_selection">Qulqulleessi</string>
+  <string name="clean_trash_cta">%1$s gara Kosiitti geessi (%2$s)</string>
+  <string name="clean_trashing">Gara Kosiitti geessaa jira…</string>
+  <string name="clean_trash_confirm_title">Faayiloota %1$s gara Kosiitti geessuu?</string>
+  <string name="clean_trash_confirm_body">Kun %1$s bilisa godha. Faayiloonni gara Kosiitti geeffaman guyyoota 30\'f Kosii bilbila keetii keessaa deebifamuu danda\'u.</string>
+  <string name="clean_trash_confirm_direct_body">Kun faayiloota Kosii sirnaa fayyadamuu hin dandeenye %1$s dhaabbataan haqa. Itti fufuu dura filannoo kee mirkaneessi.</string>
+  <string name="clean_trash_confirm_action">Gara Kosiitti geessi</string>
+  <string name="clean_trash_cancel">Dhiisi</string>
+  <string name="clean_trash_done">Faayiloota %1$s gara Kosiitti geesseera (%2$s bilisa ta\'eera).</string>
+  <string name="clean_trash_partial_error">Faayiloota %1$s geessuu hin dandeenye. Hayyama kuusaa mirkaneessiitii irra deebi\'ii yaali.</string>
+  <string name="organize_folder_label">Fooldara</string>
+  <string name="organize_choose_folder">Fooldara filadhu</string>
+  <string name="organize_strategy_short_smart">Gamna</string>
+  <string name="organize_strategy_short_type">Gosa</string>
+  <string name="organize_strategy_short_date">Guyyaa</string>
+  <string name="clean_preview_action">Faayila dursee ilaali</string>
+  <string name="clean_preview_open_external">Appii keessatti bani</string>
+  <string name="clean_preview_share">Qoodi</string>
+  <string name="clean_preview_close">Cufi</string>
+  <string name="clean_preview_private_title">Suuraan dhuunfaa dhokateera</string>
+  <string name="clean_preview_private_reveal">Mul\'isuuf tuqi</string>
+  <string name="clean_preview_unavailable">Gosa faayila kanaaf dursee ilaaluun mul\'ataa hin argamu.</string>
+  <string name="clean_bucket_one_group">Garee 1 · %1$s</string>
+  <string name="clean_bucket_one_file">Faayila 1 · %1$s</string>
+  <string name="clean_badge_keep_short">HAMBISI</string>
+  <string name="clean_reason_project_short">Faayila piroojektii</string>
+  <string name="clean_reason_quality_short">Qulqullina hunda caalu</string>
+  <string name="clean_reason_original_short">Isa jalqabaa</string>
+  <string name="clean_reason_folder_short">Fooldara qindaa\'aa</string>
+  <string name="clean_reason_name_short">Maqaa jalqabaa</string>
+  <string name="clean_reason_larger_short">Faayila guddaa</string>
+  <string name="clean_compare_action">Walbira qabi</string>
+  <string name="clean_compare_title">Suuraawwan walbira qabi</string>
+  <string name="clean_compare_top_label">OLII</string>
+  <string name="clean_compare_bottom_label">GADII</string>
+  <string name="clean_compare_copy_of">Garagalcha %1$s / %2$s</string>
+  <string name="clean_compare_pinch_hint">Walqixa guddisuuf quba lamaan harkisi</string>
+  <string name="clean_compare_keep_top">Isa Olii hambisi</string>
+  <string name="clean_compare_keep_bottom">Isa Gadii hambisi</string>
+  <string name="clean_compare_keep_both">Lachuu hambisi</string>
+  <string name="clean_compare_zoom_reset">Guddisa deebisi</string>
+  <string name="clean_tile_select_trash">Kosiif filadhu</string>
+  <string name="clean_tile_selected_trash">Kosiif filatameera</string>
+  <string name="clean_section_visual_media">Suuraawwan &amp; viidiyoowwan</string>
+  <string name="clean_section_other_files">Galmeewwan &amp; faayiloota biroo</string>
+  <string name="clean_deselect_all">Filannoo hunda kaasi</string>
+  <string name="clean_select_duplicates">Dachaawwan filadhu</string>
+  <string name="clean_select_all">Hunda filadhu</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> suuraawwan dhuunfaa ta\'uu danda\'an ni dimimmisa. Agarsiisuuf tuqi. Qindaa\'ina keessatti kana cufuu dandeessa.</string>
+  <string name="models_eyebrow">Buufama tokko</string>
+  <string name="models_title">Moodeelota barbaachaa argadhu</string>
+  <string name="models_body">Yoo dandeette Wi-Fi fayyadami: faayila tokko kan %1$d MB ta\'e, al tokko buufama. Maqaalee fi jechoonni yeruma sana hojjetu. Barbaachi hiikaa akkuma <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> baratuun fooyya\'a; halkan tokko chaarjara irra booda hunda caala.</string>
+  <string name="models_get">Moodeelota argadhu (%1$d MB)</string>
+  <string name="models_search_installed">Moodeelli barbaachaa fe\'ameera.</string>
+  <string name="models_missing_packs">Moodeelli barbaachaa fe\'ameera. Paakkiiwwan hir\'atan: %1$s.</string>
+  <string name="models_missing_full_bundle">Paakkiiwwan kanaaf buufamni addaa asitti hin argamu. Dabaluuf paakkii guutuu argadhu.</string>
+  <string name="models_get_full_bundle">Paakkii guutuu argadhu (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Faayilli buufame fayyadamuu hin dandeenye. Moodeelli barbaachaa dursee fe\'ame bakka isaa jira.</string>
+  <string name="models_choose">Faayila filadhu</string>
+  <string name="models_hint_choose">Faayilicha dursee qabdaa? Bilbila kee irraa filadhu.</string>
+  <string name="models_hint_access">Erga hayyama faayiloota keetii kennitee booda, akkuma buufamni xumurameen <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ofumaan faayilicha dabala. Ykn Faayila filadhu fayyadami.</string>
+  <string name="models_hint_wait">Akkuma buufamni xumurameen <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ofumaan faayilicha dabala. Amma jalqabuu dandeessa.</string>
+  <string name="models_no_browser">Bilbila kana irratti biraawuzarri hin argamne. Karaa biraan faayilicha gara isaatti garagalchiitii asitti filadhu.</string>
+  <string name="models_downloading">Buusaa jira… hanga ammaatti %1$s</string>
+  <string name="models_installing_pct">Moodeelota mirkaneeffachaa fi dabalaa jira… %1$d%%</string>
+  <string name="models_installing">Moodeelota mirkaneeffachaa fi dabalaa jira…</string>
+  <string name="models_cancel">Dhiisi</string>
+  <string name="models_done">Moodeeloonni fe\'amaniiru. Barbaachi qophii dha.</string>
+  <string name="models_done_already">Moodeeloonni dursee fe\'amaniiru.</string>
+  <string name="models_ok">Tole</string>
+  <string name="models_free_question">%1$s bilisa gochuuf faayila buufame balleessuu?</string>
+  <string name="models_free_yes">Eeyyee, balleessi</string>
+  <string name="models_free_no">Lakki, hambisi</string>
+  <string name="models_try_again">Irra deebi\'ii yaali</string>
+  <string name="models_refused_wrong_class">Faayilli kun gosa bilbilaa kan biraaf qophaa\'e. Kan bilbila kanaaf ta\'u buusuuf Moodeelota argadhu fayyadami.</string>
+  <string name="models_refused_damaged">Faayilli buufame miidhameera, kanaaf <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> itti hin fayyadamne. Irra deebi\'ii buusiitii yaali.</string>
+  <string name="models_refused_incomplete">Buufamni hin xumuramne. Biraawuzarri kee akka itti fufu qabduu buufamaa irra deebi\'ii tuqi.</string>
+  <string name="models_refused_incomplete_progress">%2$d MB keessaa %1$d ga\'eera.</string>
+  <string name="models_refused_unreadable">Faayilichi banamuu hin dandeenye. Amma iyyuu bilbila kee irra jiraachuu mirkaneessiitii irra deebi\'ii yaali.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> faayilli kun dhugaa ta\'uu mirkaneessuu hin dandeenye, kanaaf itti hin fayyadamne. Irra deebi\'ii buusuuf Moodeelota argadhu fayyadami.</string>
+  <string name="models_refused_older">Faayilli kun moodeelota dursee bilbila kana irra jiran irra dulloomaa dha, kanaaf <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan haaraa hambiseera.</string>
+  <string name="models_refused_no_space">Bilbila kana irratti iddoon bilisaa gahaan hin jiru. Tilmaamaan %1$d MB bilisa godhiitii irra deebi\'ii yaali.</string>
+  <string name="models_refused_cancelled">Dhaabbateera. Homtuu hin jijjiiramne.</string>
+  <string name="models_choice_title">Hammam akka buustu filadhu</string>
+  <string name="models_choice_standard">Idilee: %1$d MB (kan gorfamu)</string>
+  <string name="models_choice_standard_hint">Afaan hundaan barbaacha hunda caalu, dubbii viidiyoowwan fi ergaawwan sagalee keessaa.</string>
+  <string name="models_choice_save">Deetaa qusachuuf: %1$d MB</string>
+  <string name="models_choice_save_hint">Barbaachi Ingiliffaa akkasuma gaarii dha; barbaachi suuraa Luganda fi Swaahilii ni dadhaba; dubbiin viidiyoowwan ykn ergaawwan sagalee keessa hin jiru. Kan hafe booda dabaluu dandeessa.</string>
+  <string name="models_choice_switch_standard">Idilee fayyadami (%1$d MB)</string>
+  <string name="models_choice_switch_save">Deetaa qusachuuf fayyadami (%1$d MB)</string>
+  <string name="models_pack_title">Paakkii moodeela keetii</string>
+  <string name="models_pack_save_body">Paakkii Deetaa qusachuuf qabda. Barbaachi Ingiliffaa akkasuma gaarii dha; barbaachi suuraa Luganda fi Swaahilii ni dadhaba, viidiyoowwan fi ergaawwan sagalees dubbiif hin dubbifaman.</string>
+  <string name="models_pack_standard_body">Paakkii Idilee qabda: afaan hundaan barbaacha hunda caalu, akkasumas dubbii viidiyoowwan fi ergaawwan sagalee keessaa.</string>
+  <string name="models_pack_upgrade_note">Paakkii Idilee dabaluun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> moodeela fooyya\'aa ta\'een faayiloota kee irra deebi\'ee akka dubbisu taasisa. Tarreen faayiloota keetii ni tura: gidduu kanaan maqaa faayilaan barbaaduu fi ilaalcha saffisaan suuraawwan argachuun hojjechuu itti fufu. Jechoonni galmeewwan fi suuraawwan iskiriinii keessaa, fi barbaachi hiikaa, akkuma faayilli tokkoon tokkoon irra deebi\'ee dubbifamuun deebi\'u; yeroo bilbilli chaarjii irra jiru hunda caala.</string>
+  <string name="models_pack_get_standard">Paakkii Idilee argadhu (%1$d MB)</string>
+  <string name="models_pack_upgraded">Paakkiin Idilee fe\'ameera. Itti fayyadamuu jalqabuuf <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> cufiitii irra deebi\'ii bani. Sana booda moodeela fooyya\'aan faayiloota kee irra deebi\'ee dubbisa. Gidduu kanaan maqaaleen faayilaa fi barbaachi suuraa saffisaan ni hojjetu; jechoonni galmeewwan fi suuraawwan iskiriinii keessaa akkuma faayiloonni dubbifamaniin deebi\'u.</string>
+  <string name="models_update_title">Moodeelli fooyya\'aan jira</string>
+  <string name="models_update_body_reread">Isa dabaluun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> faayiloota kee irra deebi\'ee akka dubbisu taasisa. Kun yeroo bilbilli chaarjii irra jiru raawwatama, gidduu kanaan barbaachi hojjechuu itti fufa.</string>
+  <string name="models_update_body_light">Isa dabaluun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> faayiloota kee irra deebi\'ee akka dubbisu hin taasisu.</string>
+  <string name="models_update_get">Haaromsa argadhu (%1$d MB)</string>
+  <string name="models_update_not_now">Amma miti</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gocha kanaaf yaadannoo gahaa dhabeera. Fooldara xiqqaa yaali ykn appiiwwan biroo cufiitii irra deebi\'ii yaali.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> faayiloota ykn fooldaroota sana keessaa tokko banuuf hayyama hin qabu.</string>
+  <string name="err_file_missing"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> osoo hin xumurin faayiloota sana keessaa tokko socho\'eera ykn haqameera.</string>
+  <string name="err_disk_full">Kuusaan kun guuteera. Iddoo muraasa bilisa godhiitii irra deebi\'ii yaali.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kuusaa kee haaromsuun qabameera. Xiqqoo eegiitii irra deebi\'ii yaali.</string>
+  <string name="err_generic_action_failed">Rakkoon tokko uumameera. Xiqqoo eegiitii irra deebi\'ii yaali.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Barbaacha dubbii</string>
+  <string name="pack_speech_benefit">Wanta viidiyoowwan fi ergaawwan sagalee keessatti dubbatame argata: bakka %2$d%%, yeroo %1$d%% faayila sirrii jalqaba fida.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Yeroo dubbisu daqiiqaa viidiyoo tokkoof tilmaamaan sekondii %1$d dabala. Ammaaf dubbii Ingiliffaa qofa.</item>
+    <item quantity="other">Yeroo dubbisu daqiiqaa viidiyoo tokkoof tilmaamaan sekondii %1$d dabala. Ammaaf dubbii Ingiliffaa qofa.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Ilaalcha saffisaa suuraawwaniif</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Kuusaa suuraa kee guutuu bakka sa\'aatiiwwanii daqiiqaa muraasatti hiikaan akka barbaadamu taasisa: bilbila salphaa irratti bakka %2$d sa\'aatti tilmaamaan suuraa %1$s (barbaacha Ingiliffaa). Bal\'inni guutuun duuba isaa guutamaa deema.</item>
+    <item quantity="other">Kuusaa suuraa kee guutuu bakka sa\'aatiiwwanii daqiiqaa muraasatti hiikaan akka barbaadamu taasisa: bilbila salphaa irratti bakka %2$d sa\'aatti tilmaamaan suuraawwan %1$s (barbaacha Ingiliffaa). Bal\'inni guutuun duuba isaa guutamaa deema.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Barbaacha Ingiliffaa qofa: barbaachi afaanota biroo dubbisuu guutuu eega. Yeroo inni hojjetu dubbisuun guutuun tilmaamaan %1$d%% suuta jedha, yeroo dubbisus yaadannoo dabalataa xiqqoo fayyadama.</string>
+  <string name="pack_privacy_name">Suuraawwan dhuunfaa fakkaatan dimimmisi</string>
+  <string name="pack_privacy_benefit">Ilaalcha xiqqaa suuraa dhuunfaa fakkaatuu (qullaa, uffata keessaa) ni dimimmisa; kanaaf namni dugda kee irraan iskiriinii ilaalu xiqqoo qofa arga. Mul\'isuuf suuraa tuqi. Ni dimimmisa qofa: bu\'aalee keessatti homtuu hin dhokatu ykn hin socho\'u.</string>
+  <string name="pack_privacy_cost">Karaa lamaaniinuu dogoggoruu danda\'a; suuraawwan fayyaa (dhiita\'uu gogaa, haadha harma hoosiftu) dimimmifamuu danda\'u. Yeroo chaarjii irra jiru duubaan suuraawwan dubbisa, yeroo hojjetus dubbisuu guutuu tilmaamaan %1$d%% suuta jechisiisa.</string>
+  <string name="pack_privacy_recommended">Yoo paaneelii barbaacha saffisaa fayyadamte ni gorfama</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> gonkumaa interneetii hin seenu, kanaaf ofii isaatii kana buusuu hin danda\'u. Faayila %1$s (%2$s) Crane AI Labs irraa argadhuutii gara fooldara Buufamootaa bilbila kanaatti garagalchi. Sana booda Fe\'i tuqi: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> faayilicha mirkaneessee dabala. Booda .zip sana haquu dandeessa.</string>
+  <string name="pack_how_to_add_play">Yeroo Fe\'i tuqxu Play %1$s (%2$s) ni geessa. Wanti biraan hojjetamu hin jiru.</string>
+  <string name="notif_channel_name">Bilbila kee barachaa jira</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bilbila kee barachaa jira</string>
+  <string name="notif_getting_ready">Qophaa\'aa jira…</string>
+  <string name="notif_reading_photo">Suuraa dubbisaa jira</string>
+  <string name="notif_reading_screenshot">Suuraa iskiriinii dubbisaa jira</string>
+  <string name="notif_reading_video">Viidiyoo dubbisaa jira</string>
+  <string name="notif_reading_document">Galmee dubbisaa jira</string>
+  <string name="notif_reading_recording">Waraabbii sagalee dubbisaa jira</string>
+  <string name="notif_reading_file">Faayila dubbisaa jira</string>
+  <string name="notif_waiting_polite">Yeroo bilbila kee fayyadamtu eegaa jira</string>
+  <string name="notif_waiting_other_app">Yeroo appii biraa fayyadamtu eegaa jira</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Tarreeffama kee banaa jira</string>
+  <string name="index_opening_detail">Akkuma tarreeffamni qophaa\'een bu\'aaleen ni mul\'atu.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tarreeffama isaa banuu hin dandeenye; irra deebi\'ee yaalaa jira</string>
+  <string name="open_problem_busy">Hojiin biraan itti fayyadamaa jira. Yeroo gabaabaatti irra deebi\'ee yaala.</string>
+  <string name="open_problem_storage_full">Kuusaan bilbilaa guuteera. Yeroo gabaabaatti irra deebi\'ee yaala.</string>
+  <string name="open_problem_io">Bilbilli isa dubbisuu hin dandeenye. Yeroo gabaabaatti irra deebi\'ee yaala.</string>
+  <string name="open_problem_memory">Bilbilli yaadannoo dhabaa jira. Yeroo gabaabaatti irra deebi\'ee yaala.</string>
+  <string name="open_problem_other">Yeroo gabaabaatti irra deebi\'ee yaala.</string>
+  <string name="open_problem_detail">Bu\'aaleen kee durii nagaan jiru, homtuus hin haqamne. Ofumaan irra deebi\'ee yaala, ykn Irra deebi\'ii yaali tuqi.</string>
+  <string name="keep_action">Amma barachuu itti fufi</string>
+  <string name="keep_action_hint">Iskiriinii banaa fi dimimmisaa godhee kaa\'a, akka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yeroo ati bilbila hin fayyadamne baratu. Chaarjara irratti hunda caala. Yeroo inni hojjetu bilbilli osoo hin cufamin tura, kanaaf bakka amantu qofatti kana godhi.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> faayiloota kee barachaa jira</string>
+  <string name="keep_counts">Faayiloota %2$s keessaa %1$s hubatameera</string>
+  <string name="keep_time_left">Yeroo hafe: %1$s</string>
+  <string name="keep_time_unknown">Yeroo hammamii akka fudhatu shallagaa jira</string>
+  <string name="keep_charging">Chaarjii gochaa jira</string>
+  <string name="keep_on_battery">Chaarjii irra hin jiru. Chaarjara irratti caalaa saffisa.</string>
+  <string name="keep_unlocked">Yeroo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> baratu iskiriiniin banaa ta\'ee bilbillis banaa tura. Bakka amantu qofatti dhiisi.</string>
+  <string name="keep_tap_to_stop">Dhaabuuf bakka kam iyyuu tuqi</string>
+  <string name="keep_stop_done_title">Hundi xumurameera</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> faayiloota kee hunda barateera. Barbaachi amma isaan beeka.</string>
+  <string name="keep_stop_battery_title">Dhaabbateera: baatiriin xiqqaateera</string>
+  <string name="keep_stop_battery">Baatiriin dhibbeentaa 20 gadi dha. Chaarjara suuqiitii fuula adeemsaa irraa irra deebi\'ii jalqabi.</string>
+  <string name="keep_stop_hot_title">Dhaabbateera: bilbilli hoo\'eera</string>
+  <string name="keep_stop_hot">Bilbilli baay\'ee hoo\'eera, kanaaf akka qabbanaa\'uuf <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dhaabbateera. Booda irra deebi\'ii jalqabuu dandeessa.</string>
+  <string name="keep_stop_unplugged_title">Dhaabbateera: chaarjarri buqqifameera</string>
+  <string name="keep_stop_unplugged">Chaarjara deebisii suuqiitii fuula adeemsaa irraa irra deebi\'ii jalqabi.</string>
+  <string name="keep_stop_charger_title">Chaarjara eegaa jira</string>
+  <string name="keep_stop_charger">Baatirii irratti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hojii salphaa qofa hojjeta, innis xumurameera. Chaarjara suuqiitii irra deebi\'ii jalqabi.</string>
+  <string name="keep_stop_paused_title">Dhaabbateera: barachuun dhaabbateera</string>
+  <string name="keep_stop_paused">Maaliif akka ta\'e ilaaluu fi itti fufuuf fuula adeemsaa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> keessatti bani.</string>
+  <string name="keep_screen_will_sleep">Iskiriiniin amma akka yeroo hundaa ofumaan cufama.</string>
+  <string name="keep_close">Cufi</string>
+  <string name="section_photos_videos_count">Suuraawwan fi viidiyoowwan (%1$d)</string>
+  <string name="scope_add_files">Faayiloota dabali</string>
+  <string name="scope_added_files_one">Faayiloota filataman irraa fooldarri 1 dabalameera</string>
+  <string name="scope_added_files_many">Faayiloota filataman irraa fooldaroonni %1$d dabalamaniiru</string>
+  <string name="scope_added_files_partial">Fooldaroonni %1$d dabalamaniiru; faayiloonni hin deeggaramne ykn kilaaudii %2$d irra darbaman.</string>
+  <string name="scope_add_files_bad">Fooldara faayiloota sanaa dubbisuu hin dandeenye. Faayiloota kilaaudii qofa irra jiran osoo hin taane kan meeshaa kana irra kuufaman filadhu.</string>
+  <string name="action_more_for_file">Gochoota dabalataa %1$s\'f</string>
+  <string name="action_open_containing_folder">Fooldara itti argamu bani</string>
+  <string name="action_copy_file_path">Daandii faayilaa garagalchi</string>
+  <string name="action_open_with">Kanaan bani…</string>
+  <string name="snack_path_copied">Daandiin faayilaa garagalfameera</string>
+  <string name="snack_no_folder_app">Fooldara kana banuuf appiin bulchiinsa faayilaa hin argamne.</string>
+  <string name="report_copy">Gabaasa garagalchi</string>
+  <string name="report_copied">Gabaasni garagalfameera</string>
+  <string name="player_play">Taphachiisi</string>
+  <string name="player_pause">Dhaabi</string>
+  <string name="player_rewind_10">Sekondii 10 duubatti</string>
+  <string name="player_forward_10">Sekondii 10 gara fuulduraatti</string>
+  <string name="player_jump_match">Gara %1$s\'tti utaali</string>
+  <string name="player_open_external">Appii keessatti bani</string>
+  <string name="player_error">Faayilli kun asitti taphachuu hin dandeenye.</string>
+  <string name="player_loading">Taphachiisuuf fe\'aa jira…</string>
+  <string name="player_seek_position">Bakka taphaa</string>
+  <string name="action_preview">Dursee ilaali</string>
+  <string name="action_show_preview">Dursee ilaaluu agarsiisi</string>
+  <string name="preview_loading">Dursee ilaaluu fe\'aa jira…</string>
+  <string name="preview_unavailable">Faayila kanaaf dursee ilaaluun hin argamu.</string>
+  <string name="preview_empty">Faayilli kun duwwaa dha.</string>
+  <string name="preview_truncated">Tarreewwan jalqabaa %1$d agarsiisaa jira</string>
+  <string name="preview_bytes_truncated">Kutaa jalqabaa faayila kanaa agarsiisaa jira</string>
+  <string name="preview_rows_cols">Tarreewwan %1$d · tarjaalee %2$d</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> cufameera</string>
+  <string name="lock_body">Ashaaraa qubaa, fuula, PIN ykn paatarnii bilbila keetiin bani.</string>
+  <string name="lock_button">Bani</string>
+  <string name="quick_device_locked">Barbaaduuf bilbila kee bani.</string>
+  <string name="lock_prompt_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bani</string>
+  <string name="lock_prompt_subtitle">Cufaa iskiriinii bilbila keetii fayyadami</string>
+  <string name="settings_section_privacy">Icciitii</string>
+  <string name="privacy_lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> cufi</string>
+  <string name="privacy_lock_hint">Waan kam iyyuu agarsiisuu dura ashaaraa qubaa, fuula, PIN ykn paatarnii kee gaafadhu.</string>
+  <string name="privacy_lock_needs_screen_lock">Dura bilbila kee irratti cufaa iskiriinii qindeessi (Qindaa\'ina, Nageenya). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> baninsa walfakkaataa fayyadama.</string>
+  <string name="privacy_lock_on_prompt">Cufaa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bani</string>
+  <string name="privacy_lock_off_prompt">Cufaa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> cufi</string>
+  <string name="privacy_lock_after_title">Booda irra deebi\'ii cufi</string>
+  <string name="privacy_lock_after_now">Yeroo hunda</string>
+  <string name="privacy_lock_after_minutes">daq %1$d</string>
+  <string name="privacy_lock_after_hint">Osoo irra deebi\'ee hin gaafatin <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yeroo hammamii duubaan turuu akka danda\'u. Yeroo iskiriiniin cufamus ni cufama.</string>
+  <string name="privacy_recents_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> appiiwwan dhihoo keessatti dhoksi</string>
+  <string name="privacy_recents_hint">Kaardiin <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tarree appiiwwan dhihoo keessatti duwwaa ta\'a. Dhiibbaan isaa: suuraawwan iskiriinii <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ni dhorkamu.</string>
+  <string name="privacy_show_title">Bu\'aalee icciitii agarsiisi</string>
+  <string name="privacy_show_hint">Cufaa: faayiloonni ati icciitii jettee mallatteessitee fi faayiloonni fooldaroota dhuunfaa keessa jiran hanga ati bantutti bu\'aalee fi paaneelii saffisaa keessaa alatti hafu.</string>
+  <string name="privacy_show_prompt">Bu\'aalee icciitii agarsiisi</string>
+  <string name="privacy_pin_note">Namni PIN bilbila keetii beeku kam iyyuu bu\'aalee icciitii mul\'isuu danda\'a. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> PIN mataa isaa hin qabu.</string>
+  <string name="privacy_no_screen_lock_note">Bilbilli kee cufaa iskiriinii hin qabu, kanaaf namni isa qabate kam iyyuu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> banee waan hunda arguu danda\'a. Isa eeguuf cufaa iskiriinii qindeessi.</string>
+  <string name="privacy_folders_title">Fooldaroota dhuunfaa</string>
+  <string name="privacy_folders_hint">Wanti fooldara dhuunfaa keessa jiru hundi akka icciitiitti ilaallama. Fooldaroota alatti hafan irraa adda ta\'ee, amma iyyuu ni dubbifama, kanaaf erga bantee booda barbaaduu dandeessa.</string>
+  <string name="privacy_folders_empty">Fooldarri dhuunfaa hin jiru.</string>
+  <string name="privacy_folders_add">Fooldara dhuunfaa dabali</string>
+  <string name="privacy_folders_bad">Fooldarri sun dhuunfaa jedhamee mallatteeffamuu hin danda\'u. Kuusaa bilbilaa isa guddaa irraa fooldara filadhu.</string>
+  <string name="privacy_folders_remove">%1$s akka dhuunfaatti ilaaluu dhaabi</string>
+  <string name="privacy_folders_remove_prompt">Fooldara dhuunfaa hin taasisin</string>
+  <string name="onb_lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> cufi (dirqama miti)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> waan kam iyyuu agarsiisuu dura ashaaraa qubaa, fuula, PIN ykn paatarnii bilbila keetii gaafachuu danda\'a; kanaaf namni bilbila kee qabate barbaaduu hin danda\'u. Qindaa\'ina keessatti kana jijjiiruu dandeessa.</string>
+  <string name="onb_lock_action">Cufaa bani</string>
+  <string name="onb_lock_on">Cufaan banaa dha</string>
+  <string name="onb_lock_no_screen_lock">Bilbilli kee ammaaf cufaa iskiriinii hin qabu. Kana fayyadamuuf Qindaa\'ina bilbilaa keessatti tokko qindeessi.</string>
+  <string name="privacy_hidden_chip">%1$d dhokateera</string>
+  <string name="privacy_hidden_action">Agarsiisi</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">Bu\'aan icciitii %1$d dhokateera. Banuu fi agarsiisuuf si\'a lama tuqi.</item>
+    <item quantity="other">Bu\'aaleen icciitii %1$d dhokataniiru. Banuu fi agarsiisuuf si\'a lama tuqi.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Bu\'aaleen icciitii mul\'ataniiru</string>
+  <string name="privacy_shown_action">Dhoksi</string>
+  <string name="privacy_reveal_title">Bu\'aalee icciitii agarsiisi</string>
+  <string name="privacy_reveal_subtitle">Cufaa iskiriinii bilbila keetii fayyadami</string>
+  <string name="action_mark_sensitive">Icciitii jedhii mallatteessi</string>
+  <string name="action_unmark_sensitive">Icciitii miti</string>
+  <string name="snack_marked_sensitive">Icciitii jedhamee mallatteeffameera. Amma bu\'aalee keessaa dhokateera.</string>
+  <string name="snack_unmarked_sensitive">Kana booda icciitii miti.</string>
+  <string name="sensitive_share_title">Wanta icciitii ta\'e qooduu?</string>
+  <string name="sensitive_share_body">Kana icciitii jettee mallatteessiteetta. Namni fudhatu kam iyyuu kaawwachuu fi dabarsuu danda\'a.</string>
+  <string name="sensitive_share_confirm">Qoodi</string>
+  <string name="sensitive_copy_title">Wanta icciitii ta\'e garagalchuu?</string>
+  <string name="sensitive_copy_body">Kana icciitii jettee mallatteessiteetta. Wanti ati keessatti maxxansitu kam iyyuu faayilicha mataa isaa argata.</string>
+  <string name="sensitive_copy_confirm">Garagalchi</string>
+  <string name="sensitive_cancel">Dhiisi</string>
+  <string name="settings_section_previews">Dursee ilaaluu</string>
+  <string name="settings_blur_title">Suuraawwan dhuunfaa fakkaatan dimimmisi</string>
+  <string name="settings_blur_hint">Ofumaan hojjeta, kanaaf dogoggoruu danda\'a. Suuraa xiqqaa qofatu dimimmifama; faayilichi amma iyyuu ni argama. Agarsiisuuf ija tuqi.</string>
+  <string name="settings_blur_panel_title">Barbaacha saffisaa keessatti dimimmisi</string>
+  <string name="settings_blur_panel_hint">Ofumaan hojjeta, kanaaf dogoggoruu danda\'a. Paaneeliin appiiwwan biroo irra waan banamuuf asitti durtii banaa dha. Suuraa agarsiisuun bilbilli kee banaa ta\'uu barbaada.</string>
+  <string name="settings_blur_needs_pack">Dabalata \"Suuraawwan dhuunfaa fakkaatan dimimmisi\" jedhu gadii barbaada. Hanga dabalamutti homtuu hin dimimmifamu.</string>
+  <string name="action_show_picture">Suuraa agarsiisi</string>
+  <string name="preview_hidden">ilaalchi dhokateera, dhuunfaa ta\'uu danda\'a</string>
+  <string name="preview_checking">hanga mirkanaa\'utti ilaalchi dhokateera</string>
+  <string name="quick_unlock_to_show">Suuraa kana agarsiisuuf bilbila kee bani.</string>
+  <string name="quick_name">Barbaacha saffisaa</string>
+  <string name="quick_shortcut_long">Faayiloota kee saffisaan barbaadi</string>
+  <string name="quick_widget_hint">Faayiloota kee barbaadi</string>
+  <string name="quick_widget_description">Iddoo barbaachaa kan appii ati keessa jirtu irratti barbaacha saffisaa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> banu.</string>
+  <string name="quick_hint">Faayiloota kee barbaadi</string>
+  <string name="quick_close">Barbaacha saffisaa cufi</string>
+  <string name="quick_clear">Qulqulleessi</string>
+  <string name="quick_nothing">“%1$s”\'f homtuu hin argamne.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> amma iyyuu faayiloota kee barachaa jira, kanaaf kun jijjiiramuu danda\'a.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hanga ammaatti faayiloota kee hin dubbisne. Jalqabuuf <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bani.</string>
+  <string name="quick_open_findr"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bani</string>
+  <string name="quick_still_meaning">Hiika barbaadaa jira…</string>
+  <string name="quick_copied">Garagalfameera. Chaatii keessatti maxxansi.</string>
+  <string name="quick_copy_failed">Faayila kana garagalchuu hin dandeenye.</string>
+  <string name="quick_no_app">Appiin faayila kana banuu danda\'u hin jiru.</string>
+  <string name="quick_add_tile_title">Barbaacha saffisaa gara qindaa\'ina saffisaa keetti dabaluu?</string>
+  <string name="quick_add_tile_body">Sana booda appii kam iyyuu keessaa si\'a lama harkisuun faayiloota kee barbaaduu dandeessa.</string>
+  <string name="quick_add_tile_yes">Qabduu dabali</string>
+  <string name="quick_add_tile_no">Amma miti</string>
+  <string name="quick_widget_hint_expanded">Suuraawwan, PDFwwan, sagalee barbaadi…</string>
+  <string name="quick_widget_chip_photos">Suuraawwan</string>
+  <string name="quick_widget_chip_docs">PDFwwan</string>
+  <string name="quick_widget_chip_screens">Iskiriinii</string>
+  <string name="quick_widget_chip_voice">Sagalee</string>
+  <string name="quick_widget_chip_video">Viidiyoo</string>
+  <string name="quick_full_app">Appii guutuu</string>
+  <string name="quick_settings_card_title">Iskiriinii jalqabaa kee irraa barbaadi</string>
+  <string name="quick_settings_card_body">Appii kam iyyuu irraa suuraawwan, nagaheewwan fi yaadannoowwan argachuuf iddoo barbaachaa iskiriinii jalqabaa irratti dabali.</string>
+  <string name="quick_settings_add_widget">Iskiriinii Jalqabaatti dabali</string>
+  <string name="quick_settings_add_tile">Qabduu Qindaa\'ina Saffisaa dabali</string>
+  <string name="quick_settings_pin_manual_hint">Iskiriinii jalqabaa kee dheeressii qabi, Wiijeetota baniitii <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> filadhu.</string>
+  <string name="quick_settings_widget_requested">Iddoo barbaachaa kaa\'uuf iskiriinii jalqabaa kee ilaali.</string>
+  <string name="quick_settings_tile_added">Qabduun barbaacha saffisaa dabalameera.</string>
+  <string name="quick_share_action">Qoodi</string>
+  <string name="quick_calc_label">Bu\'aa</string>
+  <string name="quick_calc_copy">Garagalchi</string>
+  <string name="quick_calc_copied">Garagalfameera</string>
+  <string name="settings_storage_remove_named"><xliff:g id="item" example="Speech pack">%1$s</xliff:g> balleessi</string>
+  <string name="licences_show_named">Barreeffama guutuu <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> agarsiisi</string>
+  <string name="licences_hide_named">Barreeffama guutuu <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> dhoksi</string>
+  <string name="sheet_error_word">Rakkoo</string>
+  <string name="action_find_similar">Wal-fakkaataa barbaadi</string>
+  <string name="action_find_similar_help">Wal-fakkaataa barbaadi suuraawwan isa kana fakkaatan agarsiisa.</string>
+  <string name="similar_chip">%1$s wajjin wal-fakkaatu</string>
+  <string name="similar_remove">Wal-fakkaataa barbaaduu dhaabi</string>
+  <string name="similar_nothing_body">Faayiloota kee keessa wanti %1$s fakkaatu hanga ammaatti hin jiru.</string>
+  <string name="sort_best">Wal-simannaa hunda caalu</string>
+  <string name="sort_newest">Guyyaa fooyya\'ee (isa haaraa)</string>
+  <string name="sort_oldest">Guyyaa fooyya\'ee (isa dulloomaa)</string>
+  <string name="sort_created_newest">Guyyaa uumamee (isa haaraa)</string>
+  <string name="sort_created_oldest">Guyyaa uumamee (isa dulloomaa)</string>
+  <string name="sort_largest">Isa guddaa</string>
+  <string name="sort_smallest">Isa xiqqaa</string>
+  <string name="sort_name">A hanga Z</string>
+  <string name="sort_chip_best">Wal-simannaa</string>
+  <string name="sort_chip_newest">Haaraa</string>
+  <string name="sort_chip_oldest">Dulloomaa</string>
+  <string name="sort_chip_created_newest">Uumame</string>
+  <string name="sort_chip_created_oldest">Uumame</string>
+  <string name="sort_chip_largest">Guddaa</string>
+  <string name="sort_chip_smallest">Xiqqaa</string>
+  <string name="sort_chip_name">Maqaa</string>
+  <string name="sort_group">Kanaan tarreessi</string>
+  <string name="subtype_group">Gosa faayilaa</string>
+  <string name="subtype_all">Gosa hunda</string>
+  <string name="subtype_remove">Calaltuu gosa faayilaa kaasi</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Barreeffama &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Barreeffama / MD</string>
+  <string name="subtype_code_menu">Koodii &amp; Deetaa (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Koodii / Deetaa</string>
+  <string name="view_mode_group">Haala mul\'ataa</string>
+  <string name="view_grid">Giiriidii</string>
+  <string name="view_list">Tarree</string>
+  <string name="label_modified_short">Fooyy %1$s</string>
+  <string name="label_created_short">Uum %1$s</string>
+  <string name="date_any_time">Guyyaa</string>
+  <string name="date_group">Guyyaa</string>
+  <string name="date_today">Har\'a</string>
+  <string name="date_yesterday">Kaleessa</string>
+  <string name="date_this_week">Torban kana</string>
+  <string name="date_last_week">Torban darbe</string>
+  <string name="date_this_month">Ji\'a kana</string>
+  <string name="date_last_month">Ji\'a darbe</string>
+  <string name="date_this_year">Waggaa kana</string>
+  <string name="date_last_year">Waggaa darbe</string>
+  <string name="date_weekend">Dhuma torbanii darbe</string>
+  <string name="date_last_night">Edana</string>
+  <string name="date_this_morning">Ganama kana</string>
+  <string name="date_this_afternoon">Waaree booda kana</string>
+  <string name="date_this_evening">Galgala kana</string>
+  <string name="date_yesterday_morning">Kaleessa ganama</string>
+  <string name="date_yesterday_afternoon">Kaleessa waaree booda</string>
+  <string name="date_yesterday_evening">Kaleessa galgala</string>
+  <string name="date_pick_range">Guyyoota filadhu…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Calaltuu guyyaa kaasi</string>
+  <string name="date_from_words">%1$s, jechoota barbaacha keetii irraa</string>
+  <string name="date_picker_title">Guyyaa jalqabaa fi dhumaa filadhu</string>
+  <string name="date_picker_ok">Hojiirra oolchi</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Guyyaa %d darbe</item>
+    <item quantity="other">Guyyoota %d darban</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Torban %d darbe</item>
+    <item quantity="other">Torbanoota %d darban</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Ji\'a %d darbe</item>
+    <item quantity="other">Ji\'oota %d darban</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Waggaa %d darbe</item>
+    <item quantity="other">Waggaawwan %d darban</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">Guyyaa %d dura</item>
+    <item quantity="other">Guyyoota %d dura</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">Torban %d dura</item>
+    <item quantity="other">Torbanoota %d dura</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">Ji\'a %d dura</item>
+    <item quantity="other">Ji\'oota %d dura</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">Waggaa %d dura</item>
+    <item quantity="other">Waggaawwan %d dura</item>
+  </plurals>
+  <string name="action_select">Filadhu</string>
+  <plurals name="select_count">
+    <item quantity="one">%d filatameera</item>
+    <item quantity="other">%d filatamaniiru</item>
+  </plurals>
+  <string name="select_all">Hunda filadhu</string>
+  <string name="select_none">Homaa hin filin</string>
+  <string name="select_exit">Filachuu dhaabi</string>
+  <string name="select_share_limit">Al tokkotti hanga faayiloota %d qooduu dandeessa.</string>
+  <string name="sensitive_share_body_many">Kanneen keessaa tokko tokko icciitii jedhamanii mallatteeffamaniiru. Namni isaan fudhatu kam iyyuu kaawwachuu fi dabarsuu danda\'a.</string>
+  <string name="sensitive_copy_body_many">Kanneen keessaa tokko tokko icciitii jedhamanii mallatteeffamaniiru. Wanti ati keessatti maxxansitu kam iyyuu faayiloota mataa isaanii argata.</string>
+  <string name="snack_marked_sensitive_many">Icciitii jedhamanii mallatteeffamaniiru. Amma bu\'aalee keessaa dhokataniiru.</string>
+  <string name="snack_unmarked_sensitive_many">Mallattoon ka\'eera. Ammas bu\'aalee keessatti mul\'achuu danda\'u.</string>
+  <string name="nothing_in_dates">%1$s keessatti homtuu hin argamne. Guyyaa biraa yaali.</string>
+  <string name="pack_speech_lg_name">Dubbii afaan Luganda</string>
+  <string name="pack_speech_nyn_name">Dubbii afaan Runyankole</string>
+  <string name="pack_speech_ach_name">Dubbii afaan Acholi</string>
+  <string name="pack_speech_sw_name">Dubbii afaan Swaahilii</string>
+  <string name="pack_speech_xog_name">Dubbii afaan Lusoga (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Swaahilii</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Wanta ergaawwan sagalee fi viidiyoowwan %1$s keessatti dubbatame kan barbaachi dubbii Ingiliffaa dubbisuu hin dandeenye argata. Qorannoo keenya keessatti ergaan sagalee sirriin bakka isa malee %3$d%%, yeroo %2$d%% jalqaba dhufe.</string>
+  <string name="pack_speech_language_cost">Dubbii Ingiliffaa hin taane si\'a lammaffaa dubbisa, kanaaf faayiloonni sun dubbifamuuf yeroo dheeraa fudhatu; mudaa malees miti: jechoota dogoggoraa tokko tokko eegi. Dubbiin Ingiliffaa akkuma duraa dubbifama. Yeroo tokkotti afaan dubbii tokko qofa; yeroo hojjetu qofa yaadannoo dabalataa barbaada.</string>
+  <string name="switch_on">Banaa</string>
+  <string name="switch_off">Cufaa</string>
+  <string name="language_title">Afaan kee filadhu</string>
+  <string name="language_intro">Fuulonni <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> afaan kanaan ta\'u. Booda Qindaa\'ina keessatti jijjiiruu dandeessa.</string>
+  <string name="language_system">Afaan bilbilaa</string>
+  <string name="language_system_hint">Qindaa\'ina bilbila keetii hordofa</string>
+  <string name="language_preview">Dursee ilaali</string>
+  <string name="settings_language">Afaan</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">Hanga ammaatti %1$d · hiikni yeroo gabaabaatti</item>
+    <item quantity="other">Hanga ammaatti %1$d · hiikni yeroo gabaabaatti</item>
+  </plurals>
+  <string name="search_status_words">Amma jechoota · hiikni yeroo gabaabaatti</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d argameera</item>
+    <item quantity="other">%1$d argamaniiru</item>
+  </plurals>
+  <string name="action_share_file">%1$s qoodi</string>
+  <string name="action_copy_file">%1$s garagalchi</string>
+  <string name="preview_hidden_words">Dhuunfaa fakkaata · ilaaluuf tuqi</string>
+  <string name="preview_checking_words">Mirkaneessaa jira · ilaaluuf tuqi</string>
+  <string name="filter_group">Faayiloota kam agarsiisu</string>
+  <string name="typing_learning">Amma iyyuu barachaa jira: %2$s keessaa %1$s · bu\'aaleen dabalataa mul\'achuu danda\'u</string>
+  <string name="typing_learning_charger">Amma iyyuu barachaa jira: %2$s keessaa %1$s · kan hafe yeroo chaarjii gootu</string>
+  <string name="typing_learning_paused">Hanga ammaatti %2$s keessaa %1$s barateera · bu\'aaleen dabalataa mul\'achuu danda\'u</string>
+  <string name="settings_colours">Halluuwwan</string>
+  <string name="colours_sunlight">Ifa Aduu</string>
+  <string name="colours_sunlight_hint">Waraqaa hoo\'aa fi keelloo tokko, aduu ifaa keessatti salphaatti dubbifama.</string>
+  <string name="colours_wallpaper">Halluuwwan fakkii duubaa</string>
+  <string name="colours_wallpaper_hint">Halluuwwan isaa fakkii duubaa kee irraa fudhata, yeroo inni jijjiiramus ni jijjiirama.</string>
+  <string name="settings_brightness">Ifaa ykn dukkanaa\'aa</string>
+  <string name="strip_group">Suuraawwan viidiyoo naannoo %1$s irraa</string>
+  <string name="strip_open_at">Viidiyoo %1$s irratti bani</string>
+  <string name="strip_open_at_match">Viidiyoo %1$s, bakka wal-sime irratti bani</string>
+  <string name="strip_peek_label">Suuraawwan naannoo yeroo kanaa agarsiisi</string>
+  <string name="strip_peek_around">Naannoo %1$s</string>
+  <string name="strip_peek_hint">Viidiyoo bakka sanatti banuuf suuraa tuqi.</string>
+</resources>

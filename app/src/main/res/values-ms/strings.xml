@@ -1,0 +1,882 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Dokumen</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Foto</string>
+  <string name="kind_screenshot">Tangkapan skrin</string>
+  <string name="kind_video">Video</string>
+  <string name="kind_audio">Audio</string>
+  <string name="kind_other">Fail</string>
+  <string name="filter_all">Semua</string>
+  <string name="filter_photos">Foto</string>
+  <string name="filter_screenshots">Tangkapan skrin</string>
+  <string name="filter_videos">Video</string>
+  <string name="filter_documents">Dokumen</string>
+  <string name="filter_audio">Audio</string>
+  <string name="kind_plural_screenshots">Tangkapan skrin</string>
+  <string name="kind_plural_photos">Foto</string>
+  <string name="kind_plural_documents">Dokumen dan PDF</string>
+  <string name="kind_plural_videos">Video</string>
+  <string name="kind_plural_audio">Audio</string>
+  <string name="section_photos_videos">Foto dan video</string>
+  <string name="section_documents_text">Dokumen dan teks</string>
+  <string name="section_recent_documents">Dokumen terkini</string>
+  <string name="section_recent_photos_videos">Foto dan video terkini</string>
+  <string name="badge_page">ms. %1$d</string>
+  <string name="badge_at_time">pada %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="other">%d halaman</item>
+  </plurals>
+  <string name="action_open">Buka</string>
+  <string name="action_share">Kongsi</string>
+  <string name="action_copy">Salin</string>
+  <string name="action_show_folder">Tunjukkan dalam folder</string>
+  <string name="action_more">Tindakan lain</string>
+  <string name="snack_copied">Disalin</string>
+  <string name="meter_title_not_started">Belum membaca</string>
+  <string name="meter_title_scanning">Menyemak telefon anda</string>
+  <string name="meter_title_indexing">Mempelajari fail anda</string>
+  <string name="meter_title_needs_models">Menunggu model carian</string>
+  <string name="meter_title_up_to_date">Sudah terkini</string>
+  <string name="meter_title_error">Sesuatu tidak kena</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> akan bermula sebaik sahaja ia dapat melihat fail anda.</string>
+  <string name="meter_sub_scanning">%1$s fail ditemui setakat ini.</string>
+  <string name="meter_sub_names_first">Nama dan perkataan dibaca dahulu supaya anda boleh terus mencari.</string>
+  <string name="meter_sub_progress_eta">%1$s daripada %2$s difahami · kira-kira %3$s lagi</string>
+  <string name="meter_sub_progress_estimating">%1$s daripada %2$s difahami · mengira anggaran masa</string>
+  <string name="meter_sub_needs_charger">Nama dan perkataan sedia sekarang. Pemahaman makna bermula apabila telefon dicas.</string>
+  <string name="meter_sub_needs_models">Nama dan perkataan sudah berfungsi. Carian mengikut makna bermula selepas model dipasang pada telefon anda.</string>
+  <string name="meter_sub_reembed">Mengemas kini foto untuk model baharu: %1$s daripada %2$s. Carian kekal berfungsi.</string>
+  <string name="meter_sub_reembed_eta">Mengemas kini foto untuk model baharu: %1$s daripada %2$s · kira-kira %3$s lagi</string>
+  <string name="meter_sub_reembed_battery">Mengemas kini foto untuk model baharu: %1$s daripada %2$s. Selebihnya diteruskan semasa mengecas.</string>
+  <string name="meter_sub_light_reading">Membaca foto anda secara pantas untuk carian segera. Kualiti penuh selesai semasa telefon dicas.</string>
+  <string name="meter_sub_light_done">Semuanya boleh dicari sekarang. Kualiti penuh selesai semasa telefon dicas.</string>
+  <string name="meter_sub_paused">%1$s daripada %2$s difahami. Carian masih berfungsi.</string>
+  <string name="meter_sub_up_to_date">%1$s fail sedia untuk dicari.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="other">%1$s fail sedia untuk dicari. %2$d tidak dapat dibaca, tetapi anda masih boleh menemuinya mengikut nama.</item>
+  </plurals>
+  <string name="meter_sub_error">Ketik untuk butiran.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d peratus difahami.</string>
+  <string name="meter_open_details">Tunjukkan butiran bacaan</string>
+  <string name="pause_not_charging">Menunggu pengecas</string>
+  <string name="pause_not_charging_detail">Membaca semuanya dalam kualiti penuh menggunakan banyak bateri, jadi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> melakukannya ketika telefon sedang dicas. Carian tetap berfungsi.</string>
+  <string name="pause_too_hot">Menyejukkan telefon</string>
+  <string name="pause_too_hot_detail">Telefon agak panas, jadi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> berehat seketika untuk melindunginya. Ia bersambung sendiri apabila telefon sejuk.</string>
+  <string name="pause_battery_low">Bateri lemah</string>
+  <string name="pause_battery_low_detail">Bateri di bawah 30%%, jadi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hanya membaca nama dan perkataan untuk menjimatkan baki kuasa. Ia bersambung sendiri apabila telefon dicas.</string>
+  <string name="pause_user">Dijeda oleh anda</string>
+  <string name="pause_user_detail">Bacaan dijeda. Carian masih berfungsi pada apa yang telah dipelajari oleh <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> setakat ini.</string>
+  <string name="pause_no_permission">Perlukan akses kepada fail anda</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tidak dapat melihat fail anda sehingga anda membenarkan akses Semua fail. Ia hanya membaca dan tidak pernah mengubah apa-apa.</string>
+  <string name="pause_storage_low">Storan telefon hampir penuh</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> memerlukan sedikit ruang untuk menyimpan indeksnya. Kosongkan sedikit ruang dan ia akan diteruskan.</string>
+  <string name="action_pause">Jeda</string>
+  <string name="action_resume">Sambung</string>
+  <string name="action_read_on_battery">Terus baca menggunakan bateri</string>
+  <string name="action_allow_access">Benarkan akses</string>
+  <string name="action_free_space">Kosongkan ruang</string>
+  <string name="action_retry">Cuba lagi</string>
+  <string name="eta_under_minute">kurang seminit</string>
+  <string name="eta_minutes">%d min</string>
+  <string name="eta_hours_single">%d j</string>
+  <string name="eta_hours_range">%1$d hingga %2$d j</string>
+  <string name="eta_while_charging">%1$s semasa mengecas</string>
+  <string name="sheet_title">Membaca fail anda</string>
+  <string name="sheet_detail_up_to_date">Setiap fail yang dapat dilihat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sudah sedia. Fail baharu akan diambil secara automatik.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sedang menyenaraikan fail anda. Ini mengambil masa satu atau dua minit.</string>
+  <string name="sheet_detail_light_on_battery">Nama dan perkataan sedang dibaca serta foto ditinjau sepintas lalu, jadi carian sudah berfungsi. Kualiti penuh untuk padanan terbaik selesai semasa telefon dicas.</string>
+  <string name="sheet_detail_needs_charger">Nama dan perkataan sedang dibaca sekarang, jadi carian sudah berfungsi. Memahami maksud foto dan dokumen bermula apabila telefon dicas.</string>
+  <string name="sheet_detail_needs_models">Nama dan perkataan sedang dibaca sekarang, jadi carian sudah berfungsi. Memahami isi foto dan dokumen bermula selepas model carian dipasang pada telefon. Mengecas sahaja tidak akan memulakannya sebelum itu.</string>
+  <string name="sheet_detail_indexing">Nama dan perkataan didahulukan supaya carian hampir serta-merta berfungsi. Memahami isi foto dan dokumen mengambil masa lebih lama dan paling sesuai dibuat semalaman semasa mengecas.</string>
+  <string name="sheet_detail_error">Bacaan terhenti secara tidak dijangka. Hasil terdahulu anda selamat.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> belum mula membaca lagi.</string>
+  <string name="sheet_by_kind">Mengikut jenis fail</string>
+  <string name="sheet_reading_now">Sedang dibaca</string>
+  <string name="sheet_resumes_by_itself">Diteruskan sendiri apabila perkara ini selesai.</string>
+  <string name="level_searchable">Boleh dicari mengikut nama dan perkataan</string>
+  <string name="level_searchable_hint">Pantas. Membolehkan anda mencari fail mengikut teks yang tertulis di dalamnya.</string>
+  <string name="level_understood">Difahami mengikut makna</string>
+  <string name="level_understood_hint">Lebih perlahan. Membolehkan anda mencari fail mengikut isi atau topiknya.</string>
+  <string name="level_quicklook">Tinjauan pantas: foto dan video</string>
+  <string name="level_quicklook_hint">Pantas. Model lebih kecil mencari foto berdasarkan apa yang terpapar untuk carian bahasa Inggeris. Butiran penuh menggantikannya apabila setiap foto difahami.</string>
+  <string name="meter_quicklook">Tinjauan pantas: %1$s daripada %3$s foto · Butiran penuh: %2$s daripada %3$s</string>
+  <string name="level_a11y">%1$s: %2$s daripada %3$s</string>
+  <string name="count_of">%1$s daripada %2$s</string>
+  <string name="stat_time_left">Baki masa</string>
+  <string name="stat_speed">Kelajuan</string>
+  <string name="stat_index_size">Saiz indeks</string>
+  <string name="stat_model_size">Saiz model</string>
+  <string name="stat_when_charging">Bermula semasa mengecas</string>
+  <string name="stat_estimating">Mengira</string>
+  <string name="stat_measuring">Mengukur</string>
+  <string name="stat_done">Selesai</string>
+  <string name="stat_rate_value">%1$s fail/jam</string>
+  <string name="onb_next">Seterusnya</string>
+  <string name="onb_back">Kembali</string>
+  <string name="onb_start">Mulakan <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> memerlukan akses Semua fail sebelum boleh bermula</string>
+  <string name="onb_allow_access">Benarkan akses fail</string>
+  <string name="onb_page_of">Langkah %1$d daripada %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mencari dokumen, foto dan tangkapan skrin anda berdasarkan teks serta paparannya.</string>
+  <string name="welcome_point_ai_body">AI yang memahami fail anda berjalan di dalam telefon ini. Tiada apa-apa yang dihantar ke pelayan.</string>
+  <string name="welcome_point_reads_title">Hanya membaca fail anda</string>
+  <string name="welcome_point_reads_body">Ia tidak pernah mengubah, mengalihkan atau memadamkan apa-apa. Anda boleh memadamkan segala yang telah dipelajari pada bila-bila masa.</string>
+  <string name="onb_choose_folders">Pilih folder</string>
+  <string name="onb1_eyebrow">Peribadi secara reka bentuk</string>
+  <string name="onb1_title">Fail anda tidak pernah meninggalkan telefon ini.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mencari dokumen, PDF, tangkapan skrin, foto, meme dan video mengikut teks serta gambarnya. Semuanya berlaku di sini, pada telefon ini.</string>
+  <string name="onb1_point_internet_title">Tiada kebenaran internet</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tidak boleh menyambung ke internet sama sekali. Android sendiri menghalangnya daripada menghantar sebarang data keluar.</string>
+  <string name="onb1_point_model_title">AI berada di telefon anda</string>
+  <string name="onb1_point_model_body">Model yang memahami fail anda, EmbeddingGemma 2 oleh Google, berjalan pada telefon ini. Tiada apa-apa dihantar ke pelayan untuk diproses.</string>
+  <string name="onb1_point_delete_title">Anda berkuasa penuh</string>
+  <string name="onb1_point_delete_body">Langkau mana-mana folder, atau padamkan semua yang telah dipelajari <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bila-bila masa anda mahu.</string>
+  <string name="onb2_eyebrow">Apa yang berlaku seterusnya</string>
+  <string name="onb2_title">Carian siap dalam beberapa minit. Pemahaman penuh mengambil satu malam.</string>
+  <string name="onb2_step1_title">Dalam beberapa minit</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> menyenaraikan fail anda dan mempelajari nama serta perkataan di dalamnya. Anda boleh mencari serta-merta.</string>
+  <string name="onb2_step2_title">Beberapa jam berikutnya</string>
+  <string name="onb2_step2_body">Seterusnya ia memahami isi setiap foto dan dokumen, jadi carian seperti “resit yuran sekolah” tetap menemui fail yang tepat walaupun perkataan itu tiada di dalamnya. Kerja ini mengambil masa bagi sesebuah telefon.</string>
+  <string name="onb2_step3_title">Kebanyakannya semasa mengecas</string>
+  <string name="onb2_step3_body">Untuk menjimatkan bateri anda, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> menjalankan bahagian yang perlahan semasa telefon dicas. Biarkan dicas semalaman sekali sahaja. Anda boleh melihat kemajuan, menjeda atau mengubahnya bila-bila masa.</string>
+  <string name="onb3_eyebrow">Dua kebenaran</string>
+  <string name="onb3_title">Benarkan <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> melihat fail anda</string>
+  <string name="onb3_files_title">Akses semua fail</string>
+  <string name="onb3_files_body">Diperlukan untuk melihat fail dalam setiap folder seperti dokumen WhatsApp. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hanya membaca dan tidak pernah mengubah, mengalihkan atau memadamkan apa-apa.</string>
+  <string name="onb3_files_action">Buka tetapan</string>
+  <string name="onb3_files_granted">Dibenarkan</string>
+  <string name="onb3_files_hint">Dalam senarai yang dibuka, hidupkan “Benarkan akses untuk mengurus semua fail”, kemudian kembali ke sini.</string>
+  <string name="onb3_notif_title">Pemberitahuan (pilihan)</string>
+  <string name="onb3_notif_body">Hanya supaya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> boleh memaklumkan anda apabila bacaan selesai. Tiada pemberitahuan lain.</string>
+  <string name="onb3_notif_action">Benarkan</string>
+  <string name="onb3_notif_granted">Dibenarkan</string>
+  <string name="onb4_eyebrow">Tambahan pilihan</string>
+  <string name="onb4_title">Tambah ciri tambahan?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tetap berfungsi tanpa ini. Setiap satu meningkatkan fungsi tertentu. Setiap satunya ialah fail yang anda salin ke folder Muat Turun kerana <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tidak pernah dalam talian.</string>
+  <string name="onb4_add">Tambah</string>
+  <string name="onb4_not_now">Bukan sekarang</string>
+  <string name="onb4_added">Ditambah</string>
+  <string name="onb4_skipped">Dilangkau. Anda boleh menambahkannya kemudian.</string>
+  <string name="onb4_footer">Anda boleh mengubahnya kemudian di Tetapan → Tambahan.</string>
+  <string name="search_hint">Cari fail anda</string>
+  <string name="search_hint_a11y">Cari fail anda mengikut teks atau paparannya</string>
+  <string name="search_clear">Kosongkan carian</string>
+  <string name="search_searching">Mencari</string>
+  <string name="search_settings">Tetapan</string>
+  <string name="search_nothing_title">Tiada apa-apa ditemui</string>
+  <string name="search_nothing_body">Tiada fail sepadan dengan “%1$s”.</string>
+  <string name="search_nothing_try_all">Cuba kurang atau tukar perkataan, atau cari dalam Semua.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> masih mempelajari fail anda, jadi keputusan ini mungkin berubah. Cuba lagi sebentar nanti.</string>
+  <string name="search_repairing_note">Carian sedang membaiki dirinya sendiri. Nama dan perkataan masih berfungsi; carian makna akan kembali dalam beberapa minit.</string>
+  <string name="search_incomplete_note">Nama dan perkataan sudah berfungsi. Carian mengikut makna masih dipelajari, jadi lebih banyak padanan mungkin muncul.</string>
+  <string name="search_incomplete_note_charger">Nama dan perkataan sudah berfungsi. Carian mengikut makna (seperti “motosikal” untuk foto motor) bermula apabila telefon dicas.</string>
+  <string name="search_weak_toggle">Padanan lebih lemah (%1$d)</string>
+  <string name="search_weak_only">Tiada padanan kuat. Ini yang paling hampir.</string>
+  <string name="search_weak_expand">Tunjukkan padanan lebih lemah</string>
+  <string name="search_weak_collapse">Sembunyikan padanan lebih lemah</string>
+  <string name="search_fresh_title">Belum ada apa-apa untuk ditunjukkan</string>
+  <string name="search_fresh_body">Sebaik sahaja <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> melihat fail anda, yang terkini akan muncul di sini. Taip di atas untuk mencari.</string>
+  <string name="search_recent_empty_filter">Belum ada fail jenis ini lagi.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> belum dapat melihat fail anda</string>
+  <string name="access_banner_body">Benarkan akses Semua fail supaya ia boleh membacanya. Ia tidak pernah mengubah apa-apa.</string>
+  <string name="snack_no_app">Tiada aplikasi pada telefon ini yang dapat membuka fail ini.</string>
+  <string name="snack_sample">Ini ialah fail contoh, jadi ia tidak boleh dibuka.</string>
+  <string name="settings_title">Tetapan</string>
+  <string name="settings_back">Kembali</string>
+  <string name="settings_section_reading">Bacaan</string>
+  <string name="learn_speed_title">Kelajuan pembelajaran</string>
+  <string name="learn_gentle">Perlahan</string>
+  <string name="learn_gentle_hint">Membaca semasa mengecas sahaja dengan lebih sedikit utas. Paling jimat bateri dan sejuk; fail baharu menunggu pengecas.</string>
+  <string name="learn_balanced">Seimbang</string>
+  <string name="learn_balanced_hint">Cara biasa. Semasa mengecas ia membaca seluruh galeri anda; menggunakan bateri hanya fail baharu dan tinjauan pantas dijalankan.</string>
+  <string name="learn_fast">Pantas</string>
+  <string name="learn_fast_hint">Membaca semuanya walaupun menggunakan bateri dan hanya menunggu semasa anda menggunakan aplikasi lain. Lebih cepat siap, menggunakan lebih bateri dan lebih hangat.</string>
+  <string name="settings_section_kinds">Apa yang dibaca</string>
+  <string name="settings_recordings">Nota suara dan rakaman</string>
+  <string name="settings_recordings_hint">Baca apa yang dituturkan dan bunyi yang kedengaran supaya anda boleh mencarinya.</string>
+  <string name="settings_deeper">Carian bunyi mendalam (perlahan): muzik dan bunyi lain</string>
+  <string name="settings_deeper_hint">Mencari bunyi mengikut sifatnya, bukan sekadar perkataan. Mengambil kira-kira 15 saat bacaan bagi setiap minit audio pada telefon asas.</string>
+  <string name="settings_section_addons">Tambahan</string>
+  <string name="addons_intro">Ciri tambahan pilihan yang menjadikan carian lebih baik. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tidak pernah dalam talian, jadi setiap satu ialah fail yang anda salin ke Muat Turun dahulu. Semuanya kekal pada telefon ini.</string>
+  <string name="addons_status_not_added">Belum ditambah</string>
+  <string name="addons_status_adding">Menambah</string>
+  <string name="addons_status_added">Ditambah</string>
+  <string name="addons_status_soon">Akan datang</string>
+  <string name="addons_size">Saiz: %1$s</string>
+  <string name="addons_add">Tambah</string>
+  <string name="addons_add_with_size">Tambah (%1$s)</string>
+  <string name="addons_remove">Alih keluar, kosongkan %1$s</string>
+  <string name="addons_on">Hidup</string>
+  <string name="addons_off">Mati</string>
+  <string name="addons_adding_pct">Menyemak dan menambah… %1$d%%</string>
+  <string name="addons_adding">Menyemak dan menambah…</string>
+  <string name="addons_try_again">Cuba lagi</string>
+  <string name="addons_soon_hint">Belum sedia lagi. Ia akan muncul di sini apabila tersedia.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> tidak menemui %1$s dalam Muat Turun. Salin ke sana, kemudian cuba lagi.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> memerlukan akses Semua fail untuk membaca Muat Turun. Hidupkannya, kemudian cuba lagi.</string>
+  <string name="addons_problem_bad">Fail dalam Muat Turun rosak atau salah, jadi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tidak menggunakannya. Salin semula, kemudian cuba lagi.</string>
+  <string name="addons_problem_unavailable">Tambahan ini belum boleh ditambah dalam versi ini.</string>
+  <string name="addons_add_title">Tambah %1$s</string>
+  <string name="addons_add_install">Pasang</string>
+  <string name="addons_download_browser">Muat turun dalam pelayar</string>
+  <string name="addons_download_return_hint">Selepas fail selesai dimuat turun ke Muat Turun, kembali ke sini dan ketik Pasang.</string>
+  <string name="addons_no_browser">Tiada aplikasi pelayar ditemui untuk membuka pautan muat turun.</string>
+  <string name="addons_remove_title">Alih keluar %1$s?</string>
+  <string name="addons_remove_body">Ini mengosongkan %1$s dan mematikannya. Perkataan dan makna yang sudah dipelajari <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> kekal sehingga fail itu dibaca semula. Anda boleh menambahkannya semula bila-bila masa.</string>
+  <string name="addons_remove_confirm">Alih keluar</string>
+  <string name="settings_section_excluded">Folder yang dilangkau</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tidak akan membaca apa-apa di dalam folder ini.</string>
+  <string name="settings_excluded_empty">Tiada. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> membaca semua folder yang dapat dilihatnya.</string>
+  <string name="settings_excluded_remove">Berhenti melangkau %1$s</string>
+  <string name="settings_excluded_bad">Folder itu tidak boleh dipilih dari sini. Pilih folder pada storan utama telefon.</string>
+  <string name="onb_scope_eyebrow">Pilihan anda</string>
+  <string name="scope_title">Apa yang patut dicari oleh <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="scope_intro">Matikan apa-apa yang anda tidak mahu ditemui. Failnya keluar daripada carian serta-merta, dan kembali jika anda menghidupkannya semula.</string>
+  <string name="scope_counts_unknown">Bilangan fail muncul sebaik sahaja <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dapat melihat fail anda.</string>
+  <string name="scope_private">Folder tersembunyi, folder bertanda .nomedia dan folder peribadi aplikasi lain tidak pernah dibaca.</string>
+  <string name="scope_added_title">Folder yang anda tambah</string>
+  <string name="scope_add">Tambah folder</string>
+  <string name="scope_added_remove">Berhenti mencari %1$s</string>
+  <string name="scope_exclude">Kecualikan folder</string>
+  <plurals name="sheet_too_large">
+    <item quantity="other">%1$d fail terlalu besar untuk memori telefon ini, jadi ia ditinggalkan. Fail selebihnya boleh dicari.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="other">%1$d fail tidak dapat dibaca (rosak, atau format yang tidak dapat dibuka telefon ini). Anda masih boleh menemuinya mengikut nama.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="other">%1$s fail</item>
+  </plurals>
+  <string name="scope_group_camera">Kamera</string>
+  <string name="scope_group_screenshots">Tangkapan skrin</string>
+  <string name="scope_group_whatsapp_images">Imej WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Video WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Dokumen WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Nota suara WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Status WhatsApp</string>
+  <string name="scope_group_downloads">Muat turun</string>
+  <string name="scope_group_documents">Dokumen</string>
+  <string name="scope_group_music">Muzik dan rakaman</string>
+  <string name="scope_group_other">Folder lain</string>
+  <string name="settings_section_storage">Storan digunakan</string>
+  <string name="settings_storage_index">Indeks carian</string>
+  <string name="settings_storage_model">Model AI</string>
+  <string name="settings_delete">Padam semua yang diketahui <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="settings_delete_hint">Memadamkan apa yang telah dibaca <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> daripada fail anda serta fail sementaranya. Fail anda sendiri tidak disentuh.</string>
+  <string name="settings_delete_title">Padam semua yang diketahui <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> memadamkan indeks fail anda sekarang: nama fail, perkataan dalam dokumen, teks yang dibaca dalam foto dan tangkapan skrin, pertuturan yang dicatat daripada video dan nota suara, serta nota AI mengenai setiap fail. Fail sementara dan sebarang laporan masalah turut dipadamkan.\n\nFail anda sendiri tidak disentuh. Tetapan anda kekal, termasuk folder yang anda langkau.\n\n<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kemudian berhenti membaca. Carian kekal kosong sehingga anda mengetik Sambung.</string>
+  <string name="settings_delete_done">%1$s dipadamkan. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> dijeda sehingga anda mengetik Sambung.</string>
+  <string name="settings_storage_model_hint">Diperlukan untuk carian mengikut makna.</string>
+  <string name="settings_storage_index_hint">Pangkalan data dan lognya.</string>
+  <string name="settings_storage_estimate">Apabila setiap fail selesai dibaca</string>
+  <string name="settings_storage_estimate_value">Kira-kira %1$s</string>
+  <string name="settings_storage_memory">Memori semasa mencari</string>
+  <string name="settings_storage_memory_hint">Digunakan hanya semasa <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> dibuka. Kira-kira %1$s apabila semua fail dibaca.</string>
+  <string name="settings_storage_remove">Alih keluar</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tidak pernah menggunakan data mudah alih: ia tiada akses internet.</string>
+  <string name="settings_delete_confirm">Padam</string>
+  <string name="settings_cancel">Batal</string>
+  <string name="settings_section_appearance">Penampilan</string>
+  <string name="settings_theme_system">Sistem</string>
+  <string name="settings_theme_light">Cerah</string>
+  <string name="settings_theme_dark">Gelap</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> terhenti secara tiba-tiba. Hantar laporan untuk membantu membaikinya?</string>
+  <string name="report_card_body">Laporan ini tiada nama fail, carian atau teks daripada fail anda. Anda boleh membacanya dahulu, dan tiada apa-apa dihantar sehingga anda menekan Hantar dalam aplikasi e-mel anda sendiri.</string>
+  <string name="report_send">Hantar</string>
+  <string name="report_not_now">Bukan sekarang</string>
+  <string name="report_view">Lihat laporan</string>
+  <string name="report_close">Tutup</string>
+  <string name="report_send_email">Hantar melalui e-mel</string>
+  <string name="report_send_whatsapp">Hantar melalui WhatsApp</string>
+  <string name="report_send_whatsapp_file">Hantar laporan penuh dalam WhatsApp</string>
+  <string name="report_no_email">Tiada aplikasi e-mel ditemui pada telefon ini. Gunakan Lihat laporan untuk membacanya, atau pasang aplikasi e-mel.</string>
+  <string name="report_no_whatsapp">WhatsApp tidak dapat dibuka.</string>
+  <string name="report_building">Menyediakan laporan…</string>
+  <string name="report_dialog_title">Laporan masalah</string>
+  <string name="report_dialog_hint">Ini ialah segala yang akan dihantar. Fail, folder dan carian anda tiada di dalamnya.</string>
+  <string name="settings_section_report">Laporkan masalah</string>
+  <string name="settings_report_hint">Membuka aplikasi e-mel anda dengan laporan sedia dihantar. Ia hanya mengandungi versi telefon dan <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, serta ralat yang ditemui <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, tanpa nama fail, carian atau teks daripada fail anda. Anda baca dahulu, dan tiada apa-apa dihantar sehingga anda menekan Hantar.</string>
+  <string name="settings_report_note">Apa yang berlaku? (pilihan)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> menyimpan paling banyak 10 laporan pada telefon ini, sekitar 100 KB. “Padam semua yang diketahui <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>” akan membuangnya.</string>
+  <string name="settings_section_about">Perihal</string>
+  <string name="settings_about_version">Versi %1$s</string>
+  <string name="settings_about_model">Carian berjalan pada EmbeddingGemma 2 oleh Google (Apache 2.0), sepenuhnya pada telefon ini.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tiada kebenaran internet. Fail anda dan apa yang dipelajarinya tidak pernah keluar dari telefon ini.</string>
+  <string name="settings_about_maker">Dibina oleh Crane AI Labs.</string>
+  <string name="settings_check_updates">Semak kemas kini</string>
+  <string name="settings_check_updates_hint">Membuka halaman muat turun dalam pelayar anda.</string>
+  <string name="settings_licences">Lesen dan kredit</string>
+  <string name="licences_title">Lesen dan kredit</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dibina berasaskan karya berikut. Notis ini diwajibkan oleh lesen dan juga cara kami mengucapkan terima kasih.</string>
+  <string name="licences_section_required">Notis</string>
+  <string name="licences_section_components">Segala yang lain dalam <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Teks lesen penuh</string>
+  <string name="licences_show">Tunjukkan teks penuh</string>
+  <string name="licences_hide">Sembunyikan teks penuh</string>
+  <string name="settings_close">Tutup</string>
+  <string name="section_apps">Aplikasi</string>
+  <string name="app_badge_label">Aplikasi</string>
+  <string name="app_open_failed">Tidak dapat membuka %1$s.</string>
+  <string name="bg_title">Telefon ini menjeda aplikasi</string>
+  <string name="bg_body">Sesetengah telefon, termasuk telefon ini, menjeda aplikasi apabila skrin padam, jadi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> belajar semasa ia dibuka. Untuk galeri besar, gunakan Terus belajar sekarang semasa mengecas semalaman.</string>
+  <string name="bg_open">Buka tetapan telefon</string>
+  <string name="bg_settings_section">Pada telefon ini</string>
+  <string name="bg_settings_hint">Sesetengah telefon, termasuk telefon ini, menjeda aplikasi apabila skrin padam, jadi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> belajar semasa ia dibuka. Untuk galeri besar, gunakan Terus belajar sekarang semasa mengecas. Tetapan telefon di bawah hanya membenarkan aplikasi bermula semula selepas dimulakan semula.</string>
+  <string name="bgs_title">Samsung mungkin menghentikan aplikasi ini pada waktu malam</string>
+  <string name="bgs_body">Telefon Samsung boleh menidurkan atau menutup aplikasi semalaman, jadi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> berhenti mempelajari fail anda. Dalam Bateri, pilih Tanpa sekatan untuk <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Buka tetapan bateri</string>
+  <string name="bgx_title">Benarkan <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> terus membaca semasa anda tidak menggunakannya</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> membaca fail anda di latar belakang dan berhenti apabila anda menggunakan aplikasi lain. Ini hanya membenarkan Android berhenti menidurkannya.</string>
+  <string name="bgx_allow">Benarkan bacaan latar belakang</string>
+  <string name="bgx_not_now">Bukan sekarang</string>
+  <string name="bgx_granted">Dibenarkan. Android tidak akan menidurkannya.</string>
+  <string name="bgx_denied">Tidak dibenarkan. Anda boleh mengubahnya kemudian dalam Tetapan.</string>
+  <string name="bgx_page_hint">Dalam halaman yang dibuka, pilih “Tanpa sekatan” (pada sesetengah telefon “Tidak dioptimumkan”), kemudian kembali.</string>
+  <string name="bento_offline_badge">LUAR TALIAN</string>
+  <string name="bento_filter_by_kind">TAPIS MENGIKUT JENIS</string>
+  <string name="bento_files_offline">%1$s FAIL LUAR TALIAN</string>
+  <string name="bento_total_files_compact">%1$s fail</string>
+  <string name="bento_open_filters">Buka penapis dan susunan</string>
+  <string name="bento_close_filters">Tutup penapis</string>
+  <string name="bento_expand_search">Kembangkan bar carian</string>
+  <string name="bento_search_placeholder_pill">Cari</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Bar carian diminimumkan, %1$s, %2$s. Ketik untuk mengembangkan.</string>
+  <string name="bento_more_sorts">Susunan lain</string>
+  <string name="bento_sheet_dismiss_desc">Tutup helaian penapis</string>
+  <string name="topics_title">Topik</string>
+  <string name="topics_subtitle">Koleksi automatik merentas folder anda — tiada fail dialihkan</string>
+  <string name="topics_header_summary">%1$s topik · %2$s fail</string>
+  <string name="topics_card_meta">%1$s fail · %2$s folder</string>
+  <string name="topics_loading">Mencari topik merentas fail anda…</string>
+  <string name="topics_refresh">Muat semula topik</string>
+  <string name="topics_empty_title">Belum ada topik</string>
+  <string name="topics_empty_body">Apabila pustaka anda selesai membaca fail, dokumen dan foto berkaitan akan muncul di sini secara automatik.</string>
+  <string name="clean_retry">Cuba lagi</string>
+  <string name="organize_title">Susun</string>
+  <string name="organize_subtitle">Pratonton folder pintar sebelum mengalihkan apa-apa</string>
+  <string name="organize_storage_label">Storan</string>
+  <string name="organize_strategy_smart">Folder pintar</string>
+  <string name="organize_strategy_type">Mengikut jenis fail</string>
+  <string name="organize_strategy_date">Mengikut tarikh</string>
+  <string name="organize_access_needed">Benarkan akses semua fail supaya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> boleh mengalihkan fail ke dalam folder dengan kemas.</string>
+  <string name="organize_allow_access">Benarkan akses</string>
+  <string name="organize_scanning">Menyediakan cadangan folder…</string>
+  <string name="organize_no_folders">Belum ada folder sedia untuk disusun.</string>
+  <string name="organize_nothing_to_move">Folder ini sudah kelihatan kemas.</string>
+  <string name="organize_plan_summary">%1$s fail ke dalam %2$s folder</string>
+  <string name="organize_badge_existing">Folder sedia ada</string>
+  <string name="organize_badge_new">Folder baharu</string>
+  <string name="organize_folder_count">%1$s fail</string>
+  <string name="organize_apply_cta">Susun %1$s fail</string>
+  <string name="organize_applying">Menyusun…</string>
+  <string name="organize_undo">Buat asal</string>
+  <string name="organize_applied_summary">%1$s fail telah disusun.</string>
+  <string name="organize_undone_summary">%1$s fail dikembalikan ke lokasi asal.</string>
+  <string name="datamap_title">Peta Data Anda</string>
+  <string name="datamap_counts">%1$s fail · %2$s buruj</string>
+  <string name="datamap_controls_hint">Seret untuk memutar · Cubit untuk zum · Ketik bintang</string>
+  <string name="datamap_reset_view">Set semula paparan</string>
+  <string name="datamap_close">Tutup peta data</string>
+  <string name="datamap_loading">Memetakan pustaka anda…</string>
+  <string name="datamap_empty_title">Langit anda masih tenang</string>
+  <string name="datamap_empty_body">Setelah lebih banyak fail dibaca, buruj pustaka anda akan muncul di sini.</string>
+  <string name="datamap_open_file">Buka</string>
+  <string name="datamap_all_stars">Semua</string>
+  <string name="datamap_zoom_in">Zum masuk</string>
+  <string name="datamap_zoom_out">Zum keluar</string>
+  <string name="bento_tools_heading">KOLEKSI &amp; KEMAS</string>
+  <string name="top_clean_action">Bersih</string>
+  <string name="clean_hub_title">Bersih</string>
+  <string name="clean_hub_tab_clean">Bersih</string>
+  <string name="clean_hub_tab_organize">Susun</string>
+  <string name="clean_hub_refresh">Imbas lagi</string>
+  <string name="clean_scanning">Mengimbas ruang yang boleh dikosongkan…</string>
+  <string name="clean_hero_reclaim_title">Tuntut semula hingga %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s salinan tambahan &amp; tangkapan skrin lama sedia disemak</string>
+  <string name="clean_hero_large_only_title">%1$s dalam fail besar</string>
+  <string name="clean_hero_large_only_subtitle">Tiada fail pendua ditemui — semak %1$s fail besar jika anda perlukan ruang</string>
+  <string name="clean_hero_tidy_title">Storan anda kelihatan kemas</string>
+  <string name="clean_hero_tidy_subtitle">Tiada salinan pendua, foto berturut-turut atau tangkapan skrin lama ditemui.</string>
+  <string name="clean_hero_cta_duplicates">Semak pendua</string>
+  <string name="clean_hero_cta_similar">Semak foto serupa</string>
+  <string name="clean_hero_cta_screenshots">Semak tangkapan skrin lama</string>
+  <string name="clean_hero_cta_large">Semak fail besar</string>
+  <string name="clean_hero_cta_organize">Susun folder</string>
+  <string name="clean_bucket_exact_title">Pendua tepat</string>
+  <string name="clean_bucket_exact_sub">Salinan serupa yang memakan ruang tambahan</string>
+  <string name="clean_bucket_similar_title">Foto serupa</string>
+  <string name="clean_bucket_similar_sub">Tangkapan berturut-turut dan foto hampir serupa</string>
+  <string name="clean_bucket_similar_go_note">Padanan foto visual tersedia pada edisi penuh</string>
+  <string name="clean_bucket_large_title">Fail besar</string>
+  <string name="clean_bucket_large_sub">Fail 25 MB atau lebih besar</string>
+  <string name="clean_bucket_screenshots_title">Tangkapan skrin lama</string>
+  <string name="clean_bucket_screenshots_sub">Tangkapan skrin lebih 30 hari</string>
+  <string name="clean_bucket_groups_meta">%1$s kumpulan · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s fail · %2$s</string>
+  <string name="clean_bucket_empty">Tiada ditemui</string>
+  <string name="clean_bucket_detail_empty">Tiada lagi untuk dibersihkan di sini.</string>
+  <string name="clean_match_exact">Padanan tepat</string>
+  <string name="clean_match_similar">%1$s%% serupa</string>
+  <string name="clean_reclaim_amount">Kosongkan %1$s</string>
+  <string name="clean_keep_project">SIMPAN · Fail projek</string>
+  <string name="clean_keep_quality">SIMPAN · Kualiti terbaik</string>
+  <string name="clean_keep_original">SIMPAN · Asal</string>
+  <string name="clean_keep_folder">SIMPAN · Folder tersusun</string>
+  <string name="clean_keep_name">SIMPAN · Nama asal</string>
+  <string name="clean_keep_larger">SIMPAN · Fail lebih besar</string>
+  <string name="clean_select_extras">Pilih salinan tambahan</string>
+  <string name="clean_clear_selection">Kosongkan</string>
+  <string name="clean_trash_cta">Alihkan %1$s ke Tong Sampah (%2$s)</string>
+  <string name="clean_trashing">Mengalihkan ke Tong Sampah…</string>
+  <string name="clean_trash_confirm_title">Alihkan %1$s fail ke Tong Sampah?</string>
+  <string name="clean_trash_confirm_body">Ini mengosongkan %1$s. Fail yang dialihkan ke Tong Sampah boleh dipulihkan daripada Tong Sampah telefon selama 30 hari.</string>
+  <string name="clean_trash_confirm_direct_body">Ini memadamkan secara kekal %1$s fail yang tidak boleh menggunakan Tong Sampah sistem. Semak pilihan anda sebelum meneruskan.</string>
+  <string name="clean_trash_confirm_action">Alihkan ke Tong Sampah</string>
+  <string name="clean_trash_cancel">Batal</string>
+  <string name="clean_trash_done">%1$s fail dialihkan ke Tong Sampah (%2$s dikosongkan).</string>
+  <string name="clean_trash_partial_error">Tidak dapat mengalihkan %1$s fail. Semak akses storan dan cuba lagi.</string>
+  <string name="organize_folder_label">Folder</string>
+  <string name="organize_choose_folder">Pilih folder</string>
+  <string name="organize_strategy_short_smart">Pintar</string>
+  <string name="organize_strategy_short_type">Jenis</string>
+  <string name="organize_strategy_short_date">Tarikh</string>
+  <string name="clean_preview_action">Pratonton fail</string>
+  <string name="clean_preview_open_external">Buka dalam aplikasi</string>
+  <string name="clean_preview_share">Kongsi</string>
+  <string name="clean_preview_close">Tutup</string>
+  <string name="clean_preview_private_title">Foto peribadi disembunyikan</string>
+  <string name="clean_preview_private_reveal">Ketik untuk melihat</string>
+  <string name="clean_preview_unavailable">Pratonton visual tidak tersedia untuk jenis fail ini.</string>
+  <string name="clean_bucket_one_group">1 kumpulan · %1$s</string>
+  <string name="clean_bucket_one_file">1 fail · %1$s</string>
+  <string name="clean_badge_keep_short">SIMPAN</string>
+  <string name="clean_reason_project_short">Fail projek</string>
+  <string name="clean_reason_quality_short">Kualiti terbaik</string>
+  <string name="clean_reason_original_short">Asal</string>
+  <string name="clean_reason_folder_short">Folder tersusun</string>
+  <string name="clean_reason_name_short">Nama asal</string>
+  <string name="clean_reason_larger_short">Fail lebih besar</string>
+  <string name="clean_compare_action">Banding</string>
+  <string name="clean_compare_title">Bandingkan foto</string>
+  <string name="clean_compare_top_label">ATAS</string>
+  <string name="clean_compare_bottom_label">BAWAH</string>
+  <string name="clean_compare_copy_of">Salinan %1$s daripada %2$s</string>
+  <string name="clean_compare_pinch_hint">Cubit untuk zum serentak</string>
+  <string name="clean_compare_keep_top">Simpan Atas</string>
+  <string name="clean_compare_keep_bottom">Simpan Bawah</string>
+  <string name="clean_compare_keep_both">Simpan Kedua-duanya</string>
+  <string name="clean_compare_zoom_reset">Set semula zum</string>
+  <string name="clean_tile_select_trash">Pilih ke Tong Sampah</string>
+  <string name="clean_tile_selected_trash">Dipilih ke Tong Sampah</string>
+  <string name="clean_section_visual_media">Foto &amp; video</string>
+  <string name="clean_section_other_files">Dokumen &amp; fail lain</string>
+  <string name="clean_deselect_all">Nyahpilih semua</string>
+  <string name="clean_select_duplicates">Pilih pendua</string>
+  <string name="clean_select_all">Pilih semua</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mengaburkan pratonton yang kelihatan peribadi. Ketik untuk melihat. Anda boleh mematikannya dalam Tetapan.</string>
+  <string name="models_eyebrow">Satu muat turun</string>
+  <string name="models_title">Dapatkan model carian</string>
+  <string name="models_body">Gunakan Wi-Fi jika boleh: satu fail %1$d MB, dimuat turun sekali sahaja. Nama dan perkataan berfungsi serta-merta. Carian makna bertambah baik sambil <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> belajar, terbaik selepas semalaman dicas.</string>
+  <string name="models_get">Dapatkan model (%1$d MB)</string>
+  <string name="models_search_installed">Model carian telah dipasang.</string>
+  <string name="models_missing_packs">Model carian telah dipasang. Pek yang tiada: %1$s.</string>
+  <string name="models_missing_full_bundle">Muat turun berasingan untuk pek ini tidak tersedia di sini. Dapatkan himpunan penuh untuk menambahkannya.</string>
+  <string name="models_get_full_bundle">Dapatkan himpunan penuh (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Fail yang dimuat turun tidak dapat digunakan. Model carian anda yang sedia ada masih selamat.</string>
+  <string name="models_choose">Pilih fail</string>
+  <string name="models_hint_choose">Sudah ada failnya? Pilih daripada telefon anda.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> menambah fail itu sendiri setelah muat turun selesai, sebaik anda benarkan akses fail. Atau gunakan Pilih fail.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> menambah fail itu sendiri apabila muat turun selesai. Anda boleh bermula sekarang.</string>
+  <string name="models_no_browser">Tiada pelayar ditemui pada telefon ini. Salin fail ke telefon dengan cara lain, kemudian pilihnya di sini.</string>
+  <string name="models_downloading">Memuat turun… %1$s setakat ini</string>
+  <string name="models_installing_pct">Menyemak dan menambah model… %1$d%%</string>
+  <string name="models_installing">Menyemak dan menambah model…</string>
+  <string name="models_cancel">Batal</string>
+  <string name="models_done">Model telah dipasang. Carian sedia digunakan.</string>
+  <string name="models_done_already">Model sudah pun dipasang.</string>
+  <string name="models_ok">OK</string>
+  <string name="models_free_question">Padamkan fail yang dimuat turun untuk mengosongkan %1$s?</string>
+  <string name="models_free_yes">Ya, padamkan</string>
+  <string name="models_free_no">Tidak, simpan</string>
+  <string name="models_try_again">Cuba lagi</string>
+  <string name="models_refused_wrong_class">Fail ini untuk jenis telefon berbeza. Gunakan Dapatkan model untuk memuat turun versi telefon ini.</string>
+  <string name="models_refused_damaged">Fail yang dimuat turun rosak, jadi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tidak menggunakannya. Muat turun semula, kemudian cuba lagi.</string>
+  <string name="models_refused_incomplete">Muat turun belum selesai. Ketik butang muat turun sekali lagi supaya pelayar menyambungnya.</string>
+  <string name="models_refused_incomplete_progress">%1$d daripada %2$d MB diterima.</string>
+  <string name="models_refused_unreadable">Fail tidak dapat dibuka. Pastikan ia masih ada pada telefon anda, kemudian cuba lagi.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tidak dapat mengesahkan keaslian fail ini, jadi ia tidak digunakan. Gunakan Dapatkan model untuk memuat turun semula.</string>
+  <string name="models_refused_older">Fail ini lebih lama daripada model yang sedia ada pada telefon ini, jadi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mengekalkan versi baharu.</string>
+  <string name="models_refused_no_space">Ruang kosong pada telefon tidak mencukupi. Kosongkan sekitar %1$d MB, kemudian cuba lagi.</string>
+  <string name="models_refused_cancelled">Dihentikan. Tiada apa-apa yang diubah.</string>
+  <string name="models_choice_title">Pilih jumlah muat turun</string>
+  <string name="models_choice_standard">Standard: %1$d MB (disyorkan)</string>
+  <string name="models_choice_standard_hint">Carian terbaik dalam setiap bahasa, termasuk pertuturan dalam video dan nota suara.</string>
+  <string name="models_choice_save">Jimat data: %1$d MB</string>
+  <string name="models_choice_save_hint">Carian bahasa Inggeris sama baik; carian foto bahasa Luganda dan Swahili lebih lemah; tiada pertuturan dalam video atau nota suara. Anda boleh tambah selebihnya kemudian.</string>
+  <string name="models_choice_switch_standard">Guna Standard (%1$d MB)</string>
+  <string name="models_choice_switch_save">Guna Jimat data (%1$d MB)</string>
+  <string name="models_pack_title">Pek model anda</string>
+  <string name="models_pack_save_body">Anda mempunyai pek Jimat data. Carian bahasa Inggeris sama baik; carian foto bahasa Luganda dan Swahili lebih lemah, dan video serta nota suara tidak dibaca untuk pertuturan.</string>
+  <string name="models_pack_standard_body">Anda mempunyai pek Standard: carian terbaik dalam setiap bahasa, serta pertuturan dalam video dan nota suara.</string>
+  <string name="models_pack_upgrade_note">Menambah pek Standard menyebabkan <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> membaca semula fail anda dengan model yang lebih baik. Senarai fail kekal: carian mengikut nama fail dan tinjauan pantas foto tetap berfungsi sementara itu. Perkataan dalam dokumen dan tangkapan skrin serta carian makna kembali apabila setiap fail dibaca semula, terbaik semasa telefon dicas.</string>
+  <string name="models_pack_get_standard">Dapatkan pek Standard (%1$d MB)</string>
+  <string name="models_pack_upgraded">Pek Standard telah dipasang. Tutup <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dan buka semula untuk mula menggunakannya. Ia kemudian membaca semula fail anda dengan model yang lebih baik. Nama fail dan carian foto pantas kekal berfungsi; perkataan dalam dokumen dan tangkapan skrin kembali apabila fail dibaca.</string>
+  <string name="models_update_title">Model yang lebih baik tersedia</string>
+  <string name="models_update_body_reread">Menambahkannya membuatkan <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> membaca semula fail anda. Ini berlaku semasa telefon dicas, dan carian kekal berfungsi.</string>
+  <string name="models_update_body_light">Menambahkannya tidak menyebabkan <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> membaca semula fail anda.</string>
+  <string name="models_update_get">Dapatkan kemas kini (%1$d MB)</string>
+  <string name="models_update_not_now">Bukan sekarang</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kehabisan memori untuk tindakan ini. Cuba folder lebih kecil atau tutup aplikasi lain dan cuba lagi.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tiada kebenaran untuk mengakses salah satu fail atau folder tersebut.</string>
+  <string name="err_file_missing">Salah satu fail tersebut telah dialihkan atau dipadam sebelum <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sempat menyelesaikannya.</string>
+  <string name="err_disk_full">Storan ini penuh. Kosongkan sedikit ruang dan cuba lagi.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sedang sibuk mengemas kini pustaka anda. Tunggu sebentar dan cuba lagi.</string>
+  <string name="err_generic_action_failed">Sesuatu tidak kena. Tunggu sebentar dan cuba lagi.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Carian pertuturan</string>
+  <string name="pack_speech_benefit">Menemui apa yang dituturkan dalam video dan nota suara: fail yang tepat muncul pertama %1$d%% daripada masa berbanding %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="other">Menambah kira-kira %1$d saat bagi setiap minit video semasa membaca. Hanya pertuturan bahasa Inggeris buat masa ini.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Tinjauan pantas untuk foto</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="other">Menjadikan seluruh galeri anda boleh dicari mengikut makna dalam beberapa minit dan bukannya berjam-jam: kira-kira %1$s foto sejam berbanding %2$d pada telefon bajet (carian bahasa Inggeris). Butiran penuh tetap dilengkapkan di belakang.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Carian bahasa Inggeris sahaja: carian bahasa lain menunggu bacaan penuh. Bacaan penuh menjadi sekitar %1$d%% lebih perlahan semasa ia berjalan, dan menggunakan sedikit memori tambahan.</string>
+  <string name="pack_privacy_name">Kaburkan pratonton kelihatan peribadi</string>
+  <string name="pack_privacy_benefit">Mengaburkan pratonton kecil foto yang kelihatan peribadi (kebogelan, pakaian dalam) supaya pandangan sekilas dari belakang tidak terus nampak. Ketik pratonton untuk melihat. Ia hanya mengaburkan: tiada yang disembunyikan atau dialihkan.</string>
+  <string name="pack_privacy_cost">Ia boleh tersilap pada kedua-dua arah, dan foto kesihatan (ruam, ibu menyusu) mungkin dikaburkan. Membaca foto di latar belakang semasa mengecas dan memperlahankan bacaan penuh sekitar %1$d%% semasa beroperasi.</string>
+  <string name="pack_privacy_recommended">Disyorkan jika anda menggunakan panel carian pantas</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> tidak pernah dalam talian, jadi ia tidak boleh memuat turun sendiri. Dapatkan fail %1$s (%2$s) daripada Crane AI Labs dan salin ke folder Muat Turun telefon ini. Kemudian ketik Pasang: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> menyemak fail itu dan menambahkannya. Anda boleh memadamkan .zip selepas itu.</string>
+  <string name="pack_how_to_add_play">Google Play akan menghantar %1$s (%2$s) apabila anda mengetik Pasang. Tiada langkah lain diperlukan.</string>
+  <string name="notif_channel_name">Mempelajari telefon anda</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sedang mempelajari telefon anda</string>
+  <string name="notif_getting_ready">Bersedia…</string>
+  <string name="notif_reading_photo">Membaca foto</string>
+  <string name="notif_reading_screenshot">Membaca tangkapan skrin</string>
+  <string name="notif_reading_video">Membaca video</string>
+  <string name="notif_reading_document">Membaca dokumen</string>
+  <string name="notif_reading_recording">Membaca rakaman</string>
+  <string name="notif_reading_file">Membaca fail</string>
+  <string name="notif_waiting_polite">Menunggu semasa anda menggunakan telefon</string>
+  <string name="notif_waiting_other_app">Menunggu semasa anda menggunakan aplikasi lain</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Membuka indeks anda</string>
+  <string name="index_opening_detail">Keputusan akan muncul apabila indeks sedia.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tidak dapat membuka indeksnya; mencuba lagi</string>
+  <string name="open_problem_busy">Tugas lain sedang menggunakannya. Akan dicuba lagi sebentar lagi.</string>
+  <string name="open_problem_storage_full">Storan telefon penuh. Akan dicuba lagi sebentar lagi.</string>
+  <string name="open_problem_io">Telefon tidak dapat membacanya. Akan dicuba lagi sebentar lagi.</string>
+  <string name="open_problem_memory">Telefon kekurangan memori. Akan dicuba lagi sebentar lagi.</string>
+  <string name="open_problem_other">Akan dicuba lagi sebentar lagi.</string>
+  <string name="open_problem_detail">Hasil terdahulu anda selamat dan tiada apa-apa dipadam. Ia mencuba lagi sendiri, atau ketik Cuba lagi.</string>
+  <string name="keep_action">Terus belajar sekarang</string>
+  <string name="keep_action_hint">Mengekalkan skrin menyala malap supaya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> boleh belajar semasa anda tidak menggunakan telefon. Terbaik semasa mengecas. Telefon kekal dibuka kuncinya semasa berjalan, jadi lakukan di tempat yang anda percayai sahaja.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sedang mempelajari fail anda</string>
+  <string name="keep_counts">%1$s daripada %2$s fail difahami</string>
+  <string name="keep_time_left">Baki masa: %1$s</string>
+  <string name="keep_time_unknown">Mengira tempoh proses ini</string>
+  <string name="keep_charging">Sedang mengecas</string>
+  <string name="keep_on_battery">Tidak mengecas. Ia lebih pantas semasa mengecas.</string>
+  <string name="keep_unlocked">Skrin kekal menyala dan telefon kekal tidak berkunci semasa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> belajar. Biarkan di tempat yang dipercayai sahaja.</string>
+  <string name="keep_tap_to_stop">Ketik di mana-mana untuk berhenti</string>
+  <string name="keep_stop_done_title">Semua selesai</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> telah mempelajari semua fail anda. Carian mengenalinya sekarang.</string>
+  <string name="keep_stop_battery_title">Berhenti: bateri lemah</string>
+  <string name="keep_stop_battery">Bateri di bawah 20 peratus. Sambungkan pengecas, kemudian mula semula daripada skrin kemajuan.</string>
+  <string name="keep_stop_hot_title">Berhenti: telefon panas</string>
+  <string name="keep_stop_hot">Telefon menjadi terlalu panas, jadi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> berhenti untuk menyejukkannya. Anda boleh mula semula kemudian.</string>
+  <string name="keep_stop_unplugged_title">Berhenti: pengecas ditanggalkan</string>
+  <string name="keep_stop_unplugged">Sambungkan semula pengecas, kemudian mula lagi daripada skrin kemajuan.</string>
+  <string name="keep_stop_charger_title">Menunggu pengecas</string>
+  <string name="keep_stop_charger">Menggunakan bateri, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hanya melakukan kerja ringan dan itu sudah selesai. Sambungkan pengecas, kemudian mula semula.</string>
+  <string name="keep_stop_paused_title">Berhenti: pembelajaran dijeda</string>
+  <string name="keep_stop_paused">Buka skrin kemajuan dalam <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> untuk melihat sebabnya dan meneruskan.</string>
+  <string name="keep_screen_will_sleep">Skrin kini akan padam sendiri seperti biasa.</string>
+  <string name="keep_close">Tutup</string>
+  <string name="section_photos_videos_count">Foto dan video (%1$d)</string>
+  <string name="scope_add_files">Tambah fail</string>
+  <string name="scope_added_files_one">1 folder ditambah daripada fail yang dipilih</string>
+  <string name="scope_added_files_many">%1$d folder ditambah daripada fail yang dipilih</string>
+  <string name="scope_added_files_partial">%1$d folder ditambah; %2$d fail tidak disokong atau awan sahaja dilangkau.</string>
+  <string name="scope_add_files_bad">Tidak dapat membaca folder bagi fail tersebut. Pilih fail yang disimpan pada peranti ini, bukan item awan sahaja.</string>
+  <string name="action_more_for_file">Tindakan lain untuk %1$s</string>
+  <string name="action_open_containing_folder">Buka folder yang mengandungi</string>
+  <string name="action_copy_file_path">Salin laluan fail</string>
+  <string name="action_open_with">Buka dengan…</string>
+  <string name="snack_path_copied">Laluan fail disalin</string>
+  <string name="snack_no_folder_app">Tiada aplikasi pengurus fail ditemui untuk membuka folder ini.</string>
+  <string name="report_copy">Salin laporan</string>
+  <string name="report_copied">Laporan disalin</string>
+  <string name="player_play">Main</string>
+  <string name="player_pause">Jeda</string>
+  <string name="player_rewind_10">Undur 10 saat</string>
+  <string name="player_forward_10">Maju 10 saat</string>
+  <string name="player_jump_match">Lompat ke %1$s</string>
+  <string name="player_open_external">Buka dalam aplikasi</string>
+  <string name="player_error">Fail ini tidak dapat dimainkan di sini.</string>
+  <string name="player_loading">Memuatkan main balik…</string>
+  <string name="player_seek_position">Kedudukan main balik</string>
+  <string name="action_preview">Pratonton</string>
+  <string name="action_show_preview">Tunjukkan pratonton</string>
+  <string name="preview_loading">Memuatkan pratonton…</string>
+  <string name="preview_unavailable">Pratonton tidak tersedia untuk fail ini.</string>
+  <string name="preview_empty">Fail ini kosong.</string>
+  <string name="preview_truncated">Menunjukkan %1$d baris pertama</string>
+  <string name="preview_bytes_truncated">Menunjukkan bahagian awal fail ini</string>
+  <string name="preview_rows_cols">%1$d baris · %2$d lajur</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dikunci</string>
+  <string name="lock_body">Buka kunci dengan cap jari, wajah, PIN atau corak telefon anda.</string>
+  <string name="lock_button">Buka kunci</string>
+  <string name="quick_device_locked">Buka kunci telefon anda untuk mencari.</string>
+  <string name="lock_prompt_title">Buka kunci <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Gunakan kunci skrin telefon anda</string>
+  <string name="settings_section_privacy">Privasi</string>
+  <string name="privacy_lock_title">Kunci <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Minta cap jari, wajah, PIN atau corak sebelum memaparkan apa-apa.</string>
+  <string name="privacy_lock_needs_screen_lock">Tetapkan kunci skrin pada telefon anda dahulu (Tetapan, Keselamatan). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> menggunakan kunci yang sama.</string>
+  <string name="privacy_lock_on_prompt">Hidupkan kunci <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Matikan kunci <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Kunci semula selepas</string>
+  <string name="privacy_lock_after_now">Setiap kali</string>
+  <string name="privacy_lock_after_minutes">%1$d min</string>
+  <string name="privacy_lock_after_hint">Tempoh <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> boleh kekal di latar belakang sebelum meminta kunci lagi. Ia juga dikunci apabila skrin padam.</string>
+  <string name="privacy_recents_title">Sembunyikan <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dalam aplikasi terkini</string>
+  <string name="privacy_recents_hint">Kad <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> menjadi kosong dalam senarai aplikasi terkini. Kesannya: tangkapan skrin bagi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> turut disekat.</string>
+  <string name="privacy_show_title">Tunjukkan hasil sensitif</string>
+  <string name="privacy_show_hint">Mati: fail yang ditanda sensitif dan fail dalam folder peribadi disembunyikan daripada hasil serta panel pantas sehingga anda membuka kuncinya.</string>
+  <string name="privacy_show_prompt">Tunjukkan hasil sensitif</string>
+  <string name="privacy_pin_note">Sesiapa yang mengetahui PIN telefon anda boleh mendedahkan hasil sensitif. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tiada PIN tersendiri.</string>
+  <string name="privacy_no_screen_lock_note">Telefon anda tiada kunci skrin, jadi sesiapa yang memegangnya boleh membuka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dan melihat semuanya. Tetapkan kunci skrin untuk melindunginya.</string>
+  <string name="privacy_folders_title">Folder peribadi</string>
+  <string name="privacy_folders_hint">Segala-galanya dalam folder peribadi dianggap sensitif. Tidak seperti folder yang dikecualikan, ia masih dibaca supaya anda boleh mencarinya selepas membuka kunci.</string>
+  <string name="privacy_folders_empty">Tiada folder peribadi.</string>
+  <string name="privacy_folders_add">Tambah folder peribadi</string>
+  <string name="privacy_folders_bad">Folder itu tidak boleh ditanda peribadi. Pilih folder pada storan utama telefon.</string>
+  <string name="privacy_folders_remove">Berhenti anggap %1$s sebagai peribadi</string>
+  <string name="privacy_folders_remove_prompt">Jadikan folder tidak peribadi</string>
+  <string name="onb_lock_title">Kunci <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (pilihan)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> boleh meminta cap jari, wajah, PIN atau corak telefon anda sebelum memaparkan apa-apa, agar orang yang memegang telefon anda tidak boleh mencarinya. Anda boleh mengubahnya dalam Tetapan.</string>
+  <string name="onb_lock_action">Hidupkan kunci</string>
+  <string name="onb_lock_on">Kunci dihidupkan</string>
+  <string name="onb_lock_no_screen_lock">Telefon anda belum mempunyai kunci skrin. Tetapkan satu dalam Tetapan telefon untuk menggunakan ini.</string>
+  <string name="privacy_hidden_chip">%1$d disembunyikan</string>
+  <string name="privacy_hidden_action">Tunjukkan</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="other">%1$d hasil sensitif disembunyikan. Ketik dua kali untuk membuka kunci dan menunjukkannya.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Hasil sensitif ditunjukkan</string>
+  <string name="privacy_shown_action">Sembunyi</string>
+  <string name="privacy_reveal_title">Tunjukkan hasil sensitif</string>
+  <string name="privacy_reveal_subtitle">Gunakan kunci skrin telefon anda</string>
+  <string name="action_mark_sensitive">Tanda sensitif</string>
+  <string name="action_unmark_sensitive">Bukan sensitif</string>
+  <string name="snack_marked_sensitive">Ditanda sensitif. Ia disembunyikan daripada hasil sekarang.</string>
+  <string name="snack_unmarked_sensitive">Tidak lagi sensitif.</string>
+  <string name="sensitive_share_title">Kongsi item sensitif?</string>
+  <string name="sensitive_share_body">Anda menandainya sebagai sensitif. Sesiapa yang menerimanya boleh menyimpan dan memanjangkannya.</string>
+  <string name="sensitive_share_confirm">Kongsi</string>
+  <string name="sensitive_copy_title">Salin item sensitif?</string>
+  <string name="sensitive_copy_body">Anda menandainya sebagai sensitif. Apa sahaja aplikasi tempat anda menampalnya akan menerima fail itu sendiri.</string>
+  <string name="sensitive_copy_confirm">Salin</string>
+  <string name="sensitive_cancel">Batal</string>
+  <string name="settings_section_previews">Pratonton</string>
+  <string name="settings_blur_title">Kaburkan pratonton kelihatan peribadi</string>
+  <string name="settings_blur_hint">Automatik, jadi ia boleh tersilap. Hanya gambar kecil dikaburkan; fail masih ditemui. Ketik ikon mata untuk melihatnya.</string>
+  <string name="settings_blur_panel_title">Kaburkan dalam carian pantas</string>
+  <string name="settings_blur_panel_hint">Automatik, jadi ia boleh tersilap. Dihidupkan secara lalai di sini kerana panel terbuka di atas aplikasi lain. Melihat gambar memerlukan telefon dibuka kuncinya.</string>
+  <string name="settings_blur_needs_pack">Memerlukan tambahan \"Kaburkan pratonton kelihatan peribadi\" di bawah. Sebelum ia ditambah, tiada apa yang dikaburkan.</string>
+  <string name="action_show_picture">Tunjukkan gambar</string>
+  <string name="preview_hidden">pratonton disembunyikan, mungkin peribadi</string>
+  <string name="preview_checking">pratonton disembunyikan sehingga selesai disemak</string>
+  <string name="quick_unlock_to_show">Buka kunci telefon anda untuk melihat gambar ini.</string>
+  <string name="quick_name">Carian pantas</string>
+  <string name="quick_shortcut_long">Cari fail anda dengan pantas</string>
+  <string name="quick_widget_hint">Cari fail anda</string>
+  <string name="quick_widget_description">Bar carian yang membuka carian pantas <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> di atas aplikasi yang sedang anda guna.</string>
+  <string name="quick_hint">Cari fail anda</string>
+  <string name="quick_close">Tutup carian pantas</string>
+  <string name="quick_clear">Kosongkan</string>
+  <string name="quick_nothing">Tiada apa-apa ditemui untuk “%1$s”.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> masih mempelajari fail anda, jadi ini mungkin berubah.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> belum membaca fail anda lagi. Buka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> untuk bermula.</string>
+  <string name="quick_open_findr">Buka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Mencari mengikut makna…</string>
+  <string name="quick_copied">Disalin. Tampal dalam sembang.</string>
+  <string name="quick_copy_failed">Tidak dapat menyalin fail ini.</string>
+  <string name="quick_no_app">Tiada aplikasi dapat membuka fail ini.</string>
+  <string name="quick_add_tile_title">Tambah Carian pantas ke tetapan pantas?</string>
+  <string name="quick_add_tile_body">Dengan itu anda boleh mencari fail dari mana-mana aplikasi dengan dua leretan.</string>
+  <string name="quick_add_tile_yes">Tambah jubin</string>
+  <string name="quick_add_tile_no">Bukan sekarang</string>
+  <string name="quick_widget_hint_expanded">Cari foto, PDF, suara…</string>
+  <string name="quick_widget_chip_photos">Foto</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Skrin</string>
+  <string name="quick_widget_chip_voice">Suara</string>
+  <string name="quick_widget_chip_video">Video</string>
+  <string name="quick_full_app">Aplikasi penuh</string>
+  <string name="quick_settings_card_title">Cari dari skrin utama</string>
+  <string name="quick_settings_card_body">Tambah bar carian pada skrin utama anda untuk mencari foto, resit dan nota daripada mana-mana aplikasi.</string>
+  <string name="quick_settings_add_widget">Tambah ke Skrin Utama</string>
+  <string name="quick_settings_add_tile">Tambah jubin Tetapan Pantas</string>
+  <string name="quick_settings_pin_manual_hint">Tekan lama skrin utama anda, buka Widget dan pilih <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Semak skrin utama anda untuk meletakkan bar carian.</string>
+  <string name="quick_settings_tile_added">Jubin carian pantas ditambah.</string>
+  <string name="quick_share_action">Kongsi</string>
+  <string name="quick_calc_label">Keputusan</string>
+  <string name="quick_calc_copy">Salin</string>
+  <string name="quick_calc_copied">Disalin</string>
+  <string name="settings_storage_remove_named">Alih keluar <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Tunjukkan teks penuh <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Sembunyikan teks penuh <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Masalah</string>
+  <string name="action_find_similar">Cari yang serupa</string>
+  <string name="action_find_similar_help">Cari yang serupa menunjukkan foto lain yang kelihatan seperti ini.</string>
+  <string name="similar_chip">Serupa dengan %1$s</string>
+  <string name="similar_remove">Berhenti mencari yang serupa</string>
+  <string name="similar_nothing_body">Belum ada fail anda yang kelihatan seperti %1$s.</string>
+  <string name="sort_best">Padanan terbaik</string>
+  <string name="sort_newest">Tarikh diubah suai (terkini)</string>
+  <string name="sort_oldest">Tarikh diubah suai (terlama)</string>
+  <string name="sort_created_newest">Tarikh dicipta (terkini)</string>
+  <string name="sort_created_oldest">Tarikh dicipta (terlama)</string>
+  <string name="sort_largest">Terbesar</string>
+  <string name="sort_smallest">Terkecil</string>
+  <string name="sort_name">A ke Z</string>
+  <string name="sort_chip_best">Padanan</string>
+  <string name="sort_chip_newest">Terkini</string>
+  <string name="sort_chip_oldest">Terlama</string>
+  <string name="sort_chip_created_newest">Dicipta</string>
+  <string name="sort_chip_created_oldest">Dicipta</string>
+  <string name="sort_chip_largest">Terbesar</string>
+  <string name="sort_chip_smallest">Terkecil</string>
+  <string name="sort_chip_name">Nama</string>
+  <string name="sort_group">Susun mengikut</string>
+  <string name="subtype_group">Jenis fail</string>
+  <string name="subtype_all">Semua jenis</string>
+  <string name="subtype_remove">Buang penapis jenis fail</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Teks &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Teks / MD</string>
+  <string name="subtype_code_menu">Kod &amp; Data (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Kod / Data</string>
+  <string name="view_mode_group">Mod paparan</string>
+  <string name="view_grid">Grid</string>
+  <string name="view_list">Senarai</string>
+  <string name="label_modified_short">Diubah %1$s</string>
+  <string name="label_created_short">Dicipta %1$s</string>
+  <string name="date_any_time">Tarikh</string>
+  <string name="date_group">Tarikh</string>
+  <string name="date_today">Hari ini</string>
+  <string name="date_yesterday">Semalam</string>
+  <string name="date_this_week">Minggu ini</string>
+  <string name="date_last_week">Minggu lepas</string>
+  <string name="date_this_month">Bulan ini</string>
+  <string name="date_last_month">Bulan lepas</string>
+  <string name="date_this_year">Tahun ini</string>
+  <string name="date_last_year">Tahun lepas</string>
+  <string name="date_weekend">Hujung minggu lepas</string>
+  <string name="date_last_night">Malam tadi</string>
+  <string name="date_this_morning">Pagi ini</string>
+  <string name="date_this_afternoon">Tengah hari ini</string>
+  <string name="date_this_evening">Petang ini</string>
+  <string name="date_yesterday_morning">Pagi semalam</string>
+  <string name="date_yesterday_afternoon">Tengah hari semalam</string>
+  <string name="date_yesterday_evening">Petang semalam</string>
+  <string name="date_pick_range">Pilih tarikh…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Buang penapis tarikh</string>
+  <string name="date_from_words">%1$s, daripada kata carian anda</string>
+  <string name="date_picker_title">Pilih hari pertama dan terakhir</string>
+  <string name="date_picker_ok">Guna</string>
+  <plurals name="date_past_days">
+    <item quantity="other">%d hari lepas</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="other">%d minggu lepas</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="other">%d bulan lepas</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="other">%d tahun lepas</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="other">%d hari lalu</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="other">%d minggu lalu</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="other">%d bulan lalu</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="other">%d tahun lalu</item>
+  </plurals>
+  <string name="action_select">Pilih</string>
+  <plurals name="select_count">
+    <item quantity="other">%d dipilih</item>
+  </plurals>
+  <string name="select_all">Pilih semua</string>
+  <string name="select_none">Nyahpilih semua</string>
+  <string name="select_exit">Berhenti memilih</string>
+  <string name="select_share_limit">Anda boleh berkongsi sehingga %d fail serentak.</string>
+  <string name="sensitive_share_body_many">Sebahagian fail ini ditanda sensitif. Sesiapa yang menerimanya boleh menyimpan dan memanjangkannya.</string>
+  <string name="sensitive_copy_body_many">Sebahagian fail ini ditanda sensitif. Apa sahaja aplikasi tempat anda menampalnya akan menerima fail itu sendiri.</string>
+  <string name="snack_marked_sensitive_many">Ditanda sensitif. Fail disembunyikan daripada hasil sekarang.</string>
+  <string name="snack_unmarked_sensitive_many">Tanda dibuang. Fail boleh muncul dalam hasil semula.</string>
+  <string name="nothing_in_dates">Tiada apa-apa ditemui dalam %1$s. Cuba tarikh lain.</string>
+  <string name="pack_speech_lg_name">Pertuturan dalam Luganda</string>
+  <string name="pack_speech_nyn_name">Pertuturan dalam Runyankole</string>
+  <string name="pack_speech_ach_name">Pertuturan dalam Acholi</string>
+  <string name="pack_speech_sw_name">Pertuturan dalam Swahili</string>
+  <string name="pack_speech_xog_name">Pertuturan dalam Lusoga (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Swahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Menemui apa yang dituturkan dalam nota suara dan video %1$s yang tidak dapat dibaca oleh carian pertuturan bahasa Inggeris. Dalam ujian kami, nota suara yang tepat muncul pertama %2$d%% daripada masa, berbanding %3$d%% tanpanya.</string>
+  <string name="pack_speech_language_cost">Membaca pertuturan bukan bahasa Inggeris buat kali kedua, jadi fail tersebut mengambil masa lebih lama dan tidak sempurna: jangkakan beberapa perkataan tersilap. Pertuturan bahasa Inggeris dibaca seperti biasa. Satu bahasa pertuturan pada satu masa; memori tambahan hanya diperlukan semasa ia bekerja.</string>
+  <string name="switch_on">Hidup</string>
+  <string name="switch_off">Mati</string>
+  <string name="language_title">Pilih bahasa anda</string>
+  <string name="language_intro">Skrin <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> akan dipaparkan dalam bahasa ini. Anda boleh mengubahnya kemudian dalam Tetapan.</string>
+  <string name="language_system">Bahasa telefon</string>
+  <string name="language_system_hint">Mengikut tetapan telefon anda</string>
+  <string name="language_preview">Pratonton</string>
+  <string name="settings_language">Bahasa</string>
+  <plurals name="search_status_so_far">
+    <item quantity="other">%1$d setakat ini · carian makna sebentar lagi</item>
+  </plurals>
+  <string name="search_status_words">Perkataan sekarang · carian makna sebentar lagi</string>
+  <plurals name="search_status_found">
+    <item quantity="other">%1$d ditemui</item>
+  </plurals>
+  <string name="action_share_file">Kongsi %1$s</string>
+  <string name="action_copy_file">Salin %1$s</string>
+  <string name="preview_hidden_words">Kelihatan peribadi · ketik untuk melihat</string>
+  <string name="preview_checking_words">Menyemak · ketik untuk melihat</string>
+  <string name="filter_group">Tunjukkan fail mana</string>
+  <string name="typing_learning">Masih belajar: %1$s daripada %2$s · lebih banyak hasil mungkin muncul</string>
+  <string name="typing_learning_charger">Masih belajar: %1$s daripada %2$s · selebihnya semasa mengecas</string>
+  <string name="typing_learning_paused">Dipelajari %1$s daripada %2$s setakat ini · lebih banyak hasil mungkin muncul</string>
+  <string name="settings_colours">Warna</string>
+  <string name="colours_sunlight">Cahaya Matahari</string>
+  <string name="colours_sunlight_hint">Kertas hangat dengan satu kuning, mudah dibaca di bawah cahaya matahari terik.</string>
+  <string name="colours_wallpaper">Warna kertas dinding</string>
+  <string name="colours_wallpaper_hint">Mengambil warnanya daripada kertas dinding anda dan berubah apabila ia ditukar.</string>
+  <string name="settings_brightness">Cerah atau gelap</string>
+  <string name="strip_group">Gambar daripada video sekitar %1$s</string>
+  <string name="strip_open_at">Buka video pada %1$s</string>
+  <string name="strip_open_at_match">Buka video pada %1$s, detik yang sepadan</string>
+  <string name="strip_peek_label">Tunjukkan gambar di sekitar detik ini</string>
+  <string name="strip_peek_around">Sekitar %1$s</string>
+  <string name="strip_peek_hint">Ketik gambar untuk membuka video tepat pada bahagian itu.</string>
+</resources>

@@ -1,0 +1,882 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Dokumen</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Foto</string>
+  <string name="kind_screenshot">Cuplikan layar</string>
+  <string name="kind_video">Video</string>
+  <string name="kind_audio">Audio</string>
+  <string name="kind_other">Berkas</string>
+  <string name="filter_all">Kabeh</string>
+  <string name="filter_photos">Foto</string>
+  <string name="filter_screenshots">Cuplikan layar</string>
+  <string name="filter_videos">Video</string>
+  <string name="filter_documents">Dokumen</string>
+  <string name="filter_audio">Audio</string>
+  <string name="kind_plural_screenshots">Cuplikan layar</string>
+  <string name="kind_plural_photos">Foto</string>
+  <string name="kind_plural_documents">Dokumen lan PDF</string>
+  <string name="kind_plural_videos">Video</string>
+  <string name="kind_plural_audio">Audio</string>
+  <string name="section_photos_videos">Foto lan video</string>
+  <string name="section_documents_text">Dokumen lan teks</string>
+  <string name="section_recent_documents">Dokumen anyar</string>
+  <string name="section_recent_photos_videos">Foto lan video anyar</string>
+  <string name="badge_page">k. %1$d</string>
+  <string name="badge_at_time">ing %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="other">%d kaca</item>
+  </plurals>
+  <string name="action_open">Bukak</string>
+  <string name="action_share">Bagekna</string>
+  <string name="action_copy">Salin</string>
+  <string name="action_show_folder">Tuduhna ing folder</string>
+  <string name="action_more">Tindakan liyane</string>
+  <string name="snack_copied">Wis disalin</string>
+  <string name="meter_title_not_started">Durung maca</string>
+  <string name="meter_title_scanning">Nggoleki berkas ing HP</string>
+  <string name="meter_title_indexing">Nyinaoni berkas sampeyan</string>
+  <string name="meter_title_needs_models">Ngenteni model panggolekan</string>
+  <string name="meter_title_up_to_date">Kabeh wis siap</string>
+  <string name="meter_title_error">Ana sing salah</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bakal miwiti yen wis bisa ndeleng berkas sampeyan.</string>
+  <string name="meter_sub_scanning">Nemu %1$s berkas nganti saiki.</string>
+  <string name="meter_sub_names_first">Jeneng lan tembung dhisik, dadi sampeyan wis bisa nggoleki.</string>
+  <string name="meter_sub_progress_eta">%1$s saka %2$s wis dingerteni · kari udakara %3$s</string>
+  <string name="meter_sub_progress_estimating">%1$s saka %2$s wis dingerteni · lagi ngira-ira suwene</string>
+  <string name="meter_sub_needs_charger">Jeneng lan tembung saiki. Pangerten makna diwiwiti pas ngecas.</string>
+  <string name="meter_sub_needs_models">Jeneng lan tembung wis mlaku saiki. Pangerten makna diwiwiti yen model wis ana ing HP.</string>
+  <string name="meter_sub_reembed">Nganyari foto kanggo model anyar: %1$s saka %2$s. Panggolekan tetep mlaku.</string>
+  <string name="meter_sub_reembed_eta">Nganyari foto kanggo model anyar: %1$s saka %2$s · kari udakara %3$s</string>
+  <string name="meter_sub_reembed_battery">Nganyari foto kanggo model anyar: %1$s saka %2$s. Sisane diterusake pas ngecas.</string>
+  <string name="meter_sub_light_reading">Maca foto kanggo panggolekan cepet. Kualitas lengkap rampung pas ngecas.</string>
+  <string name="meter_sub_light_done">Kabeh wis bisa digoleki saiki. Kualitas lengkap rampung pas ngecas.</string>
+  <string name="meter_sub_paused">%1$s saka %2$s wis dingerteni. Panggolekan tetep mlaku.</string>
+  <string name="meter_sub_up_to_date">%1$s berkas wis siap digoleki.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="other">%1$s berkas wis siap digoleki. %2$d ora bisa diwaca, nanging isih bisa ditemokake nganggo jenenge.</item>
+  </plurals>
+  <string name="meter_sub_error">Tutul kanggo rincian.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d persen wis dingerteni.</string>
+  <string name="meter_open_details">Tuduhna rincian pamacan</string>
+  <string name="pause_not_charging">Ngenteni cas</string>
+  <string name="pause_not_charging_detail">Maca kabeh kanthi kualitas lengkap butuh akeh batre, mula <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nindakake bagean iku pas HP dicas. Panggolekan tetep mlaku.</string>
+  <string name="pause_too_hot">Lagi ngadhemake HP</string>
+  <string name="pause_too_hot_detail">HP lagi panas, mula <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leren sedhela kanggo njaga HP. Bakal terus dhewe yen HP wis adhem.</string>
+  <string name="pause_battery_low">Batre entek</string>
+  <string name="pause_battery_low_detail">Batre ing ngisor 30%%, mula <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mung maca jeneng lan tembung kanggo ngirit batre. Bakal terus dhewe pas HP dicas.</string>
+  <string name="pause_user">Dipause sampeyan</string>
+  <string name="pause_user_detail">Pamacan dipause. Panggolekan tetep mlaku ing berkas sing wis disinaoni <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nganti saiki.</string>
+  <string name="pause_no_permission">Butuh akses menyang berkas sampeyan</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ora bisa ndeleng berkas sampeyan sadurunge sampeyan ngidinake akses Kabeh berkas. Mung maca lan ora tau ngowahi apa-apa.</string>
+  <string name="pause_storage_low">Panyimpenan HP meh kebak</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> butuh papan sethithik kanggo nyimpen indekse. Kosongna papan sethithik banjur bakal terus dhewe.</string>
+  <string name="action_pause">Jeda</string>
+  <string name="action_resume">Terusna</string>
+  <string name="action_read_on_battery">Tetep waca nganggo batre</string>
+  <string name="action_allow_access">Idinake akses</string>
+  <string name="action_free_space">Kosongna papan</string>
+  <string name="action_retry">Coba maneh</string>
+  <string name="eta_under_minute">kurang saka semenit</string>
+  <string name="eta_minutes">%d mnt</string>
+  <string name="eta_hours_single">%d jam</string>
+  <string name="eta_hours_range">%1$d nganti %2$d jam</string>
+  <string name="eta_while_charging">%1$s pas dicas</string>
+  <string name="sheet_title">Maca berkas sampeyan</string>
+  <string name="sheet_detail_up_to_date">Kabeh berkas sing bisa dideleng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> wis siap. Berkas anyar bakal katon otomatis nalika mlebu.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lagi nggawe dhaptar berkas sampeyan. Iki butuh semenit utawa rong menit.</string>
+  <string name="sheet_detail_light_on_battery">Jeneng lan tembung diwaca saiki lan foto dideleng cepet, dadi panggolekan wis mlaku. Kualitas lengkap sing menehi asil paling pas bakal rampung pas HP dicas.</string>
+  <string name="sheet_detail_needs_charger">Jeneng lan tembung lagi diwaca saiki, dadi panggolekan wis mlaku. Ngerteni isi foto lan dokumen diwiwiti pas HP dicas.</string>
+  <string name="sheet_detail_needs_models">Jeneng lan tembung lagi diwaca saiki, dadi panggolekan wis mlaku. Ngerteni isi foto lan dokumen diwiwiti yen model panggolekan wis ana ing HP. Ngecas durung bisa miwiti sadurunge iku.</string>
+  <string name="sheet_detail_indexing">Jeneng lan tembung luwih dhisik, dadi panggolekan langsung mlaku. Ngerteni isi foto lan dokumen butuh wektu luwih suwe, paling apik ditinggal sewengi pas dicas.</string>
+  <string name="sheet_detail_error">Pamacan mandheg dumadakan. Asil sadurunge tetep aman.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> durung miwiti maca.</string>
+  <string name="sheet_by_kind">Miturut jinise berkas</string>
+  <string name="sheet_reading_now">Lagi maca saiki</string>
+  <string name="sheet_resumes_by_itself">Bakal terus dhewe yen masalah iki wis rampung.</string>
+  <string name="level_searchable">Bisa digoleki nganggo jeneng lan tembung</string>
+  <string name="level_searchable_hint">Cepet. Bisa nemokake berkas saka apa sing ditulis ing njerone.</string>
+  <string name="level_understood">Dingerteni miturut maknane</string>
+  <string name="level_understood_hint">Luwih alon. Bisa nemokake berkas saka apa sing dirembug utawa katon ing njerone.</string>
+  <string name="level_quicklook">Deleng cepet: foto lan video</string>
+  <string name="level_quicklook_hint">Cepet. Model luwih cilik nemokake foto saka isine kanggo panggolekan basa Inggris. Rincian lengkap ngganteni sawise saben foto dingerteni.</string>
+  <string name="meter_quicklook">Deleng cepet: %1$s saka %3$s foto · Rincian lengkap: %2$s saka %3$s</string>
+  <string name="level_a11y">%1$s: %2$s saka %3$s</string>
+  <string name="count_of">%1$s saka %2$s</string>
+  <string name="stat_time_left">Wektu kari</string>
+  <string name="stat_speed">Kacepetan</string>
+  <string name="stat_index_size">Ukuran indeks</string>
+  <string name="stat_model_size">Ukuran model</string>
+  <string name="stat_when_charging">Diwiwiti pas dicas</string>
+  <string name="stat_estimating">Lagi ngitung</string>
+  <string name="stat_measuring">Lagi ngukur</string>
+  <string name="stat_done">Rampung</string>
+  <string name="stat_rate_value">%1$s berkas/jam</string>
+  <string name="onb_next">Sabanjure</string>
+  <string name="onb_back">Bali</string>
+  <string name="onb_start">Miwiti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> butuh akses Kabeh berkas sadurunge bisa diwiwiti</string>
+  <string name="onb_allow_access">Idinake akses berkas</string>
+  <string name="onb_page_of">Langkah %1$d saka %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nemokake dokumen, foto, lan cuplikan layar saka apa sing ditulis lan katon ing njerone.</string>
+  <string name="welcome_point_ai_body">AI sing ngerteni berkas sampeyan mlaku ing HP iki. Ora ana apa-apa sing dikirim menyang server.</string>
+  <string name="welcome_point_reads_title">Mung maca berkas sampeyan</string>
+  <string name="welcome_point_reads_body">Ora tau ngowahi, mindhah, utawa mbusak apa-apa. Sampeyan bisa mbusak apa sing wis disinaoni kapan wae.</string>
+  <string name="onb_choose_folders">Pilih folder</string>
+  <string name="onb1_eyebrow">Pribadi wiwit witan</string>
+  <string name="onb1_title">Berkas sampeyan ora tau metu saka HP iki.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nemokake dokumen, PDF, cuplikan layar, foto, meme, lan video saka apa sing ditulis lan katon. Kabeh kedadeyan ing kene, ing HP iki.</string>
+  <string name="onb1_point_internet_title">Ora ana idin internet</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> babar pisan ora bisa nyambung internet. Android dhewe sing ngalangi supaya ora bisa ngirim apa-apa metu.</string>
+  <string name="onb1_point_model_title">AI manggon ing HP sampeyan</string>
+  <string name="onb1_point_model_body">Model sing ngerteni berkas sampeyan, EmbeddingGemma 2 saka Google, mlaku ing HP iki. Ora ana sing dikirim menyang server kanggo dingerteni.</string>
+  <string name="onb1_point_delete_title">Sampeyan sing nyekel kendhali</string>
+  <string name="onb1_point_delete_body">Liwati folder apa wae, utawa busak kabeh sing wis disinaoni <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, kapan wae sampeyan gelem.</string>
+  <string name="onb2_eyebrow">Apa sing bakal kedadeyan</string>
+  <string name="onb2_title">Panggolekan mlaku sawetara menit. Pangerten butuh sewengi.</string>
+  <string name="onb2_step1_title">Ing sawetara menit</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nggawe dhaptar berkas lan nyinaoni jeneng sarta tembung ing njerone. Sampeyan bisa langsung nggoleki.</string>
+  <string name="onb2_step2_title">Ing jam-jam sabanjure</string>
+  <string name="onb2_step2_body">Banjur nyinaoni isine saben foto lan dokumen, dadi panggolekan kaya “kuitansi SPP sekolah” nemokake sing pas sanajan tembung iku ora ditulis ing njerone. Iki pagawean alon kanggo HP.</string>
+  <string name="onb2_step3_title">Utamane pas ngecas</string>
+  <string name="onb2_step3_body">Kanggo ngirit batre, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nindakake bagean sing alon pas dicas. Tinggalna dicas sewengi sepisan. Sampeyan bisa nonton kemajuane, njeda, utawa ngowahi kapan wae.</string>
+  <string name="onb3_eyebrow">Loro idin</string>
+  <string name="onb3_title">Idinake <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ndeleng berkas sampeyan</string>
+  <string name="onb3_files_title">Akses kabeh berkas</string>
+  <string name="onb3_files_body">Dibutuhake kanggo ndeleng berkas ing saben folder, kaya dokumen WhatsApp. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mung maca. Ora tau ngowahi, mindhah, utawa mbusak apa-apa.</string>
+  <string name="onb3_files_action">Bukak setelan</string>
+  <string name="onb3_files_granted">Diidinake</string>
+  <string name="onb3_files_hint">Ing dhaptar sing mbukak, uripna “Idinake akses kanggo ngatur kabeh berkas”, banjur balia mrene.</string>
+  <string name="onb3_notif_title">Notifikasi (opsional)</string>
+  <string name="onb3_notif_body">Mung supaya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bisa ngabari yen wis rampung maca. Ora liyane.</string>
+  <string name="onb3_notif_action">Idinake</string>
+  <string name="onb3_notif_granted">Diidinake</string>
+  <string name="onb4_eyebrow">Tambahan opsional</string>
+  <string name="onb4_title">Tambah fitur tambahan?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tetep mlaku tanpa iki. Saben tambahan nggawe siji bab luwih apik. Saben tambahan awujud berkas sing sampeyan salin menyang Downloads, amarga <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ora tau nyambung internet.</string>
+  <string name="onb4_add">Tambah</string>
+  <string name="onb4_not_now">Aja saiki</string>
+  <string name="onb4_added">Wis ditambah</string>
+  <string name="onb4_skipped">Diliwati. Sampeyan bisa nambah mengko.</string>
+  <string name="onb4_footer">Sampeyan bisa ngowahi mengko ing Setelan → Tambahan.</string>
+  <string name="search_hint">Goleki berkas sampeyan</string>
+  <string name="search_hint_a11y">Goleki berkas sampeyan saka apa sing ditulis utawa katon</string>
+  <string name="search_clear">Busak panggolekan</string>
+  <string name="search_searching">Lagi nggoleki</string>
+  <string name="search_settings">Setelan</string>
+  <string name="search_nothing_title">Ora ana sing ditemokake</string>
+  <string name="search_nothing_body">Ora ana berkas sing cocok karo “%1$s”.</string>
+  <string name="search_nothing_try_all">Coba tembung luwih sethithik utawa beda, utawa goleki ing Kabeh.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> isih nyinaoni berkas sampeyan, mula iki bisa owah. Coba maneh sedhela maneh.</string>
+  <string name="search_repairing_note">Panggolekan lagi ndandani awake dhewe. Jeneng lan tembung tetep mlaku; panggolekan makna bali sawetara menit maneh.</string>
+  <string name="search_incomplete_note">Jeneng lan tembung wis mlaku saiki. Panggolekan makna isih disinaoni, mula asil liyane bisa katon mengko.</string>
+  <string name="search_incomplete_note_charger">Jeneng lan tembung wis mlaku saiki. Panggolekan makna (kaya “motor” kanggo foto sepedha motor) diwiwiti pas HP dicas.</string>
+  <string name="search_weak_toggle">Asil sing kurang pas (%1$d)</string>
+  <string name="search_weak_only">Ora ana sing pas banget. Iki sing paling cedhak.</string>
+  <string name="search_weak_expand">Tuduhna asil sing kurang pas</string>
+  <string name="search_weak_collapse">Singidna asil sing kurang pas</string>
+  <string name="search_fresh_title">Durung ana sing ditampilake</string>
+  <string name="search_fresh_body">Yen <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> wis ndeleng berkas sampeyan, sing paling anyar bakal katon ing kene. Ketik ing ndhuwur kanggo nggoleki.</string>
+  <string name="search_recent_empty_filter">Durung ana berkas jinis iki.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> durung bisa ndeleng berkas sampeyan</string>
+  <string name="access_banner_body">Idinake akses Kabeh berkas supaya bisa maca. Ora tau ngowahi apa-apa.</string>
+  <string name="snack_no_app">Ora ana aplikasi ing HP iki sing bisa mbukak berkas iki.</string>
+  <string name="snack_sample">Iki berkas conto, dadi ora bisa dibukak.</string>
+  <string name="settings_title">Setelan</string>
+  <string name="settings_back">Bali</string>
+  <string name="settings_section_reading">Pamacan</string>
+  <string name="learn_speed_title">Kacepetan sinau</string>
+  <string name="learn_gentle">Alon</string>
+  <string name="learn_gentle_hint">Mung maca pas dicas, nganggo thread luwih sethithik. Batre paling irit lan ora panas; berkas anyar ngenteni dicas.</string>
+  <string name="learn_balanced">Seimbang</string>
+  <string name="learn_balanced_hint">Cara lumrah. Pas dicas maca kabeh galeri; pas nganggo batre mung berkas anyar lan deleng cepet sing mlaku.</string>
+  <string name="learn_fast">Cepet</string>
+  <string name="learn_fast_hint">Maca kabeh sanajan nganggo batre lan mung leren pas sampeyan nganggo aplikasi liya. Luwih cepet rampung, luwih boros batre lan rada anget.</string>
+  <string name="settings_section_kinds">Sing diwaca</string>
+  <string name="settings_recordings">Pesen swara lan rekaman</string>
+  <string name="settings_recordings_hint">Waca apa sing diomongake lan krungu, supaya sampeyan bisa nggoleki.</string>
+  <string name="settings_deeper">Panggolekan swara luwih jero (alon): musik lan swara liyane</string>
+  <string name="settings_deeper_hint">Nemokake swara saka kaya ngapa swarane, ora mung saka tembung. Butuh udakara 15 detik pamacan kanggo saben semenit swara ing HP biasa.</string>
+  <string name="settings_section_addons">Tambahan</string>
+  <string name="addons_intro">Fitur tambahan opsional sing nggawe panggolekan luwih apik. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ora tau nyambung internet, mula saben tambahan iku berkas sing sampeyan salin menyang Downloads dhisik. Kabeh tetep ana ing HP iki.</string>
+  <string name="addons_status_not_added">Durung ditambah</string>
+  <string name="addons_status_adding">Lagi nambah</string>
+  <string name="addons_status_added">Wis ditambah</string>
+  <string name="addons_status_soon">Bakal teka</string>
+  <string name="addons_size">Ukuran: %1$s</string>
+  <string name="addons_add">Tambah</string>
+  <string name="addons_add_with_size">Tambah (%1$s)</string>
+  <string name="addons_remove">Busak, ngosongake %1$s</string>
+  <string name="addons_on">Urip</string>
+  <string name="addons_off">Mati</string>
+  <string name="addons_adding_pct">Mriksa lan nambah… %1$d%%</string>
+  <string name="addons_adding">Mriksa lan nambah…</string>
+  <string name="addons_try_again">Coba maneh</string>
+  <string name="addons_soon_hint">Durung siap. Bakal katon ing kene yen wis siap.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ora nemokake %1$s ing Downloads. Salin mrana dhisik, banjur coba maneh.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> butuh akses Kabeh berkas kanggo maca Downloads. Uripna, banjur coba maneh.</string>
+  <string name="addons_problem_bad">Berkas ing Downloads rusak utawa salah, mula <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ora nganggo. Salin maneh, banjur coba maneh.</string>
+  <string name="addons_problem_unavailable">Tambahan iki durung bisa ditambah ing versi iki.</string>
+  <string name="addons_add_title">Tambah %1$s</string>
+  <string name="addons_add_install">Pasang</string>
+  <string name="addons_download_browser">Undhuh ing browser</string>
+  <string name="addons_download_return_hint">Sawise berkas rampung diundhuh menyang Downloads, balia mrene lan tutul Pasang.</string>
+  <string name="addons_no_browser">Ora ana aplikasi browser kanggo mbukak tautan undhuhan.</string>
+  <string name="addons_remove_title">Busak %1$s?</string>
+  <string name="addons_remove_body">Iki ngosongake %1$s lan mateni fiture. Tembung lan makna sing wis disinaoni <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> tetep ana nganti berkas kasebut diwaca maneh. Sampeyan bisa nambah maneh kapan wae.</string>
+  <string name="addons_remove_confirm">Busak</string>
+  <string name="settings_section_excluded">Folder sing diliwati</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ora bakal maca apa-apa ing njero folder iki.</string>
+  <string name="settings_excluded_empty">Ora ana. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> maca saben folder sing bisa dideleng.</string>
+  <string name="settings_excluded_remove">Mandheg ngliwati %1$s</string>
+  <string name="settings_excluded_bad">Folder iku ora bisa dipilih saka kene. Pilih folder ing panyimpenan utama HP.</string>
+  <string name="onb_scope_eyebrow">Pilihan sampeyan</string>
+  <string name="scope_title">Apa sing kudune digoleki <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="scope_intro">Patena apa wae sing ora pengin digoleki. Berkase langsung ilang saka panggolekan, lan bali maneh yen diuripake.</string>
+  <string name="scope_counts_unknown">Cacahe berkas katon sawise <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bisa ndeleng berkas sampeyan.</string>
+  <string name="scope_private">Folder sing didhelikake, folder sing ana .nomedia, lan folder pribadi aplikasi liya ora tau diwaca.</string>
+  <string name="scope_added_title">Folder sing sampeyan tambah</string>
+  <string name="scope_add">Tambah folder</string>
+  <string name="scope_added_remove">Mandheg nggoleki %1$s</string>
+  <string name="scope_exclude">Liwati folder</string>
+  <plurals name="sheet_too_large">
+    <item quantity="other">%1$d berkas kegedhen kanggo memori HP iki, mula diliwati. Liyane kabeh bisa digoleki.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="other">%1$d berkas ora bisa diwaca (rusak, utawa format sing ora bisa dibukak HP iki). Sampeyan isih bisa nemokake nganggo jenenge.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="other">%1$s berkas</item>
+  </plurals>
+  <string name="scope_group_camera">Kamera</string>
+  <string name="scope_group_screenshots">Cuplikan layar</string>
+  <string name="scope_group_whatsapp_images">Gambar WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Video WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Dokumen WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Pesen swara WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Status WhatsApp</string>
+  <string name="scope_group_downloads">Downloads</string>
+  <string name="scope_group_documents">Dokumen</string>
+  <string name="scope_group_music">Musik lan rekaman</string>
+  <string name="scope_group_other">Folder liyane</string>
+  <string name="settings_section_storage">Panyimpenan sing dienggo</string>
+  <string name="settings_storage_index">Indeks panggolekan</string>
+  <string name="settings_storage_model">Model AI</string>
+  <string name="settings_delete">Busak kabeh sing dingerteni <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="settings_delete_hint">Mbusak apa sing wis diwaca <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> saka berkas sampeyan, lan berkas sementara. Berkas asli sampeyan ora kena.</string>
+  <string name="settings_delete_title">Busak kabeh sing dingerteni <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mbusak indeks berkas sampeyan saiki: jenenge, tembung ing dokumen, teks sing diwaca ing foto lan cuplikan layar, omongan sing dicathet saka video lan pesen swara, lan apa sing dicathet AI babagan saben berkas. Berkas sementara lan laporan masalah uga dibusak.\n\nBerkas asli sampeyan ora kena. Setelan sampeyan tetep, kalebu folder sing diliwati.\n\n<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> banjur mandheg maca. Panggolekan tetep kosong nganti sampeyan nutul Terusna.</string>
+  <string name="settings_delete_done">Wis mbusak %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> dijeda nganti sampeyan nutul Terusna.</string>
+  <string name="settings_storage_model_hint">Dibutuhake kanggo panggolekan miturut makna.</string>
+  <string name="settings_storage_index_hint">Basis data lan loge.</string>
+  <string name="settings_storage_estimate">Yen kabeh berkas wis diwaca</string>
+  <string name="settings_storage_estimate_value">Udakara %1$s</string>
+  <string name="settings_storage_memory">Memori nalika nggoleki</string>
+  <string name="settings_storage_memory_hint">Mung dienggo nalika <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> dibukak. Udakara %1$s yen kabeh berkas wis diwaca.</string>
+  <string name="settings_storage_remove">Busak</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ora tau nganggo data seluler: ora duwe akses internet.</string>
+  <string name="settings_delete_confirm">Busak</string>
+  <string name="settings_cancel">Batal</string>
+  <string name="settings_section_appearance">Tampilan</string>
+  <string name="settings_theme_system">Sistem</string>
+  <string name="settings_theme_light">Padhang</string>
+  <string name="settings_theme_dark">Peteng</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mandheg dumadakan. Kirim laporan kanggo mbantu ndandani?</string>
+  <string name="report_card_body">Laporan ora ngemot jeneng berkas, panggolekan, utawa teks saka berkas sampeyan. Sampeyan maca dhisik, lan ora ana sing dikirim nganti sampeyan mencet Kirim ing aplikasi email sampeyan.</string>
+  <string name="report_send">Kirim</string>
+  <string name="report_not_now">Aja saiki</string>
+  <string name="report_view">Deleng laporan</string>
+  <string name="report_close">Tutup</string>
+  <string name="report_send_email">Kirim lewat email</string>
+  <string name="report_send_whatsapp">Kirim ing WhatsApp</string>
+  <string name="report_send_whatsapp_file">Kirim laporan lengkap ing WhatsApp</string>
+  <string name="report_no_email">Ora ana aplikasi email ing HP iki. Gunakake Deleng laporan kanggo maca, utawa pasang aplikasi email.</string>
+  <string name="report_no_whatsapp">WhatsApp ora bisa dibukak.</string>
+  <string name="report_building">Nyiapake laporan…</string>
+  <string name="report_dialog_title">Laporan masalah</string>
+  <string name="report_dialog_hint">Iki kabeh sing bakal dikirim. Berkas, folder, lan panggolekan sampeyan ora mlebu.</string>
+  <string name="settings_section_report">Laporake masalah</string>
+  <string name="settings_report_hint">Mbukak aplikasi email kanthi laporan siap dikirim. Isine versi HP lan <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, sarta kesalahan sing ditemokake <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, tanpa jeneng berkas, panggolekan, utawa teks saka berkas sampeyan. Sampeyan maca dhisik, lan ora ana sing dikirim sadurunge sampeyan mencet Kirim ing kana.</string>
+  <string name="settings_report_note">Apa sing salah? (opsional)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nyimpen paling akeh 10 laporan ing HP iki, udakara 100 KB. “Busak kabeh sing dingerteni <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>” bakal mbusak kabeh.</string>
+  <string name="settings_section_about">Babagan</string>
+  <string name="settings_about_version">Versi %1$s</string>
+  <string name="settings_about_model">Panggolekan mlaku nganggo EmbeddingGemma 2 saka Google (Apache 2.0), kabeh ing HP iki.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ora duwe idin internet. Berkas sampeyan lan apa sing disinaoni ora tau metu saka HP.</string>
+  <string name="settings_about_maker">Digawe dening Crane AI Labs.</string>
+  <string name="settings_check_updates">Priksa pembaruan</string>
+  <string name="settings_check_updates_hint">Mbukak kaca undhuhan ing browser sampeyan.</string>
+  <string name="settings_licences">Lisensi lan kredit</string>
+  <string name="licences_title">Lisensi lan kredit</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dibangun saka karya ing ngisor iki. Wara-wara iki diwajibake dening lisensi, lan uga dadi cara kita ngaturake matur nuwun.</string>
+  <string name="licences_section_required">Wara-wara</string>
+  <string name="licences_section_components">Kabeh liyane ing <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Teks lisensi lengkap</string>
+  <string name="licences_show">Tuduhna teks lengkap</string>
+  <string name="licences_hide">Singidna teks lengkap</string>
+  <string name="settings_close">Tutup</string>
+  <string name="section_apps">Aplikasi</string>
+  <string name="app_badge_label">Aplikasi</string>
+  <string name="app_open_failed">Ora bisa mbukak %1$s.</string>
+  <string name="bg_title">HP iki njeda aplikasi</string>
+  <string name="bg_body">Sawetara HP, kalebu HP iki, njeda aplikasi nalika layar mati, mula <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sinau nalika dibukak. Kanggo nyinaoni galeri gedhe, gunakake Terus sinau saiki pas dicas sewengi.</string>
+  <string name="bg_open">Bukak setelan HP</string>
+  <string name="bg_settings_section">Ing HP iki</string>
+  <string name="bg_settings_hint">Sawetara HP, kalebu HP iki, njeda aplikasi nalika layar mati, mula <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sinau nalika dibukak. Kanggo galeri gedhe, gunakake Terus sinau saiki pas dicas. Setelan HP ing ngisor iki mung ngidinake aplikasi miwiti maneh sawise HP diuripake maneh.</string>
+  <string name="bgs_title">Samsung bisa ngendhegake aplikasi iki ing wayah wengi</string>
+  <string name="bgs_body">HP Samsung bisa nggawe aplikasi turu utawa nutup ing wayah wengi, mula <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mandheg nyinaoni berkas sampeyan. Ing Batre, pilih Ora diwatesi kanggo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Bukak setelan batre</string>
+  <string name="bgx_title">Idinake <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tetep maca nalika ora lagi dienggo</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> maca berkas sampeyan ing latar mburi lan mandheg saben sampeyan nganggo aplikasi liya. Iki mung supaya Android ora nggawe aplikasi iki turu.</string>
+  <string name="bgx_allow">Idinake maca latar mburi</string>
+  <string name="bgx_not_now">Aja saiki</string>
+  <string name="bgx_granted">Diidinake. Android ora bakal nggawe turu.</string>
+  <string name="bgx_denied">Ora diidinake. Sampeyan bisa ngowahi mengko ing Setelan.</string>
+  <string name="bgx_page_hint">Ing kaca sing mbukak, pilih “Ora diwatesi” (ing sawetara HP “Ora dioptimalake”), banjur balia mrene.</string>
+  <string name="bento_offline_badge">LURING</string>
+  <string name="bento_filter_by_kind">SARING MITURUT JINIS</string>
+  <string name="bento_files_offline">%1$s BERKAS LURING</string>
+  <string name="bento_total_files_compact">%1$s berkas</string>
+  <string name="bento_open_filters">Bukak saringan lan urutan</string>
+  <string name="bento_close_filters">Tutup saringan</string>
+  <string name="bento_expand_search">Ambaake kotak panggolekan</string>
+  <string name="bento_search_placeholder_pill">Goleki</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Kotak panggolekan dicilikake, %1$s, %2$s. Tutul kanggo ngambaake.</string>
+  <string name="bento_more_sorts">Urutan liyane</string>
+  <string name="bento_sheet_dismiss_desc">Tutup lembar saringan</string>
+  <string name="topics_title">Topik</string>
+  <string name="topics_subtitle">Kumpulan otomatis lintas folder — ora ana berkas sing dipindhah</string>
+  <string name="topics_header_summary">%1$s topik · %2$s berkas</string>
+  <string name="topics_card_meta">%1$s berkas · %2$s folder</string>
+  <string name="topics_loading">Nggoleki topik ing berkas sampeyan…</string>
+  <string name="topics_refresh">Anyari topik</string>
+  <string name="topics_empty_title">Durung ana topik</string>
+  <string name="topics_empty_body">Sawise pustaka rampung maca berkas, dokumen lan foto sing ana hubungane bakal katon ing kene otomatis.</string>
+  <string name="clean_retry">Coba maneh</string>
+  <string name="organize_title">Tata</string>
+  <string name="organize_subtitle">Pratinjau folder pinter sadurunge mindhah apa-apa</string>
+  <string name="organize_storage_label">Panyimpenan</string>
+  <string name="organize_strategy_smart">Folder pinter</string>
+  <string name="organize_strategy_type">Miturut jinis berkas</string>
+  <string name="organize_strategy_date">Miturut tanggal</string>
+  <string name="organize_access_needed">Idinake akses kabeh berkas supaya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bisa mindhah berkas menyang folder kanthi rapi.</string>
+  <string name="organize_allow_access">Idinake akses</string>
+  <string name="organize_scanning">Nyiapake saran folder…</string>
+  <string name="organize_no_folders">Durung ana folder sing siap ditata.</string>
+  <string name="organize_nothing_to_move">Folder iki wis katon rapi.</string>
+  <string name="organize_plan_summary">%1$s berkas menyang %2$s folder</string>
+  <string name="organize_badge_existing">Folder sing wis ana</string>
+  <string name="organize_badge_new">Folder anyar</string>
+  <string name="organize_folder_count">%1$s berkas</string>
+  <string name="organize_apply_cta">Tata %1$s berkas</string>
+  <string name="organize_applying">Lagi nata…</string>
+  <string name="organize_undo">Batalake</string>
+  <string name="organize_applied_summary">Wis nata %1$s berkas.</string>
+  <string name="organize_undone_summary">Mbalekake %1$s berkas menyang panggonane sadurunge.</string>
+  <string name="datamap_title">Peta Data Sampeyan</string>
+  <string name="datamap_counts">%1$s berkas · %2$s rasi lintang</string>
+  <string name="datamap_controls_hint">Seret kanggo muter · Jiwit kanggo zoom · Tutul lintang</string>
+  <string name="datamap_reset_view">Reset tampilan</string>
+  <string name="datamap_close">Tutup peta data</string>
+  <string name="datamap_loading">Nggambar peta pustaka sampeyan…</string>
+  <string name="datamap_empty_title">Langit sampeyan isih sepi</string>
+  <string name="datamap_empty_body">Sawise luwih akeh berkas diwaca, rasi lintang pustaka sampeyan bakal katon ing kene.</string>
+  <string name="datamap_open_file">Bukak</string>
+  <string name="datamap_all_stars">Kabeh</string>
+  <string name="datamap_zoom_in">Gedhekake</string>
+  <string name="datamap_zoom_out">Cilikake</string>
+  <string name="bento_tools_heading">KUMPULAN &amp; RAPI</string>
+  <string name="top_clean_action">Resiki</string>
+  <string name="clean_hub_title">Resiki</string>
+  <string name="clean_hub_tab_clean">Resiki</string>
+  <string name="clean_hub_tab_organize">Tata</string>
+  <string name="clean_hub_refresh">Pindai maneh</string>
+  <string name="clean_scanning">Nggoleki papan sing bisa dikosongake…</string>
+  <string name="clean_hero_reclaim_title">Kosongake nganti %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s salinan tambahan &amp; cuplikan layar lawas siap dipriksa</string>
+  <string name="clean_hero_large_only_title">%1$s ing berkas gedhe</string>
+  <string name="clean_hero_large_only_subtitle">Ora ana salinan ganda — priksa %1$s berkas gedhe yen butuh papan</string>
+  <string name="clean_hero_tidy_title">Panyimpenan sampeyan katon rapi</string>
+  <string name="clean_hero_tidy_subtitle">Ora ana salinan ganda, foto jejeran, utawa cuplikan layar lawas sing ditemokake.</string>
+  <string name="clean_hero_cta_duplicates">Priksa salinan ganda</string>
+  <string name="clean_hero_cta_similar">Priksa foto meh padha</string>
+  <string name="clean_hero_cta_screenshots">Priksa cuplikan layar lawas</string>
+  <string name="clean_hero_cta_large">Priksa berkas gedhe</string>
+  <string name="clean_hero_cta_organize">Tata folder</string>
+  <string name="clean_bucket_exact_title">Salinan persis</string>
+  <string name="clean_bucket_exact_sub">Salinan sing padha persis ngentekake papan</string>
+  <string name="clean_bucket_similar_title">Foto meh padha</string>
+  <string name="clean_bucket_similar_sub">Foto jejeran lan foto sing meh padha</string>
+  <string name="clean_bucket_similar_go_note">Panggolekan foto mirip kasedhiya ing versi lengkap</string>
+  <string name="clean_bucket_large_title">Berkas gedhe</string>
+  <string name="clean_bucket_large_sub">Berkas 25 MB utawa luwih gedhe</string>
+  <string name="clean_bucket_screenshots_title">Cuplikan layar lawas</string>
+  <string name="clean_bucket_screenshots_sub">Cuplikan layar luwih saka 30 dina</string>
+  <string name="clean_bucket_groups_meta">%1$s klompok · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s berkas · %2$s</string>
+  <string name="clean_bucket_empty">Ora ana</string>
+  <string name="clean_bucket_detail_empty">Ora ana maneh sing perlu diresiki ing kene.</string>
+  <string name="clean_match_exact">Padha persis</string>
+  <string name="clean_match_similar">%1$s%% mirip</string>
+  <string name="clean_reclaim_amount">Kosongake %1$s</string>
+  <string name="clean_keep_project">SIMPEN · Berkas proyek</string>
+  <string name="clean_keep_quality">SIMPEN · Kualitas paling apik</string>
+  <string name="clean_keep_original">SIMPEN · Asli</string>
+  <string name="clean_keep_folder">SIMPEN · Folder rapi</string>
+  <string name="clean_keep_name">SIMPEN · Jeneng asli</string>
+  <string name="clean_keep_larger">SIMPEN · Berkas luwih gedhe</string>
+  <string name="clean_select_extras">Pilih sing luwih</string>
+  <string name="clean_clear_selection">Resiki</string>
+  <string name="clean_trash_cta">Pindhah %1$s menyang Sampah (%2$s)</string>
+  <string name="clean_trashing">Mindhah menyang Sampah…</string>
+  <string name="clean_trash_confirm_title">Pindhah %1$s berkas menyang Sampah?</string>
+  <string name="clean_trash_confirm_body">Iki ngosongake %1$s. Berkas sing dipindhah menyang Sampah bisa dibalekake saka Sampah HP sajrone 30 dina.</string>
+  <string name="clean_trash_confirm_direct_body">Iki mbusak permanen %1$s berkas sing ora bisa nganggo Sampah sistem. Priksa pilihan sampeyan sadurunge nerusake.</string>
+  <string name="clean_trash_confirm_action">Pindhah menyang Sampah</string>
+  <string name="clean_trash_cancel">Batal</string>
+  <string name="clean_trash_done">Mindhah %1$s berkas menyang Sampah (%2$s dikosongake).</string>
+  <string name="clean_trash_partial_error">Ora bisa mindhah %1$s berkas. Priksa akses panyimpenan lan coba maneh.</string>
+  <string name="organize_folder_label">Folder</string>
+  <string name="organize_choose_folder">Pilih folder</string>
+  <string name="organize_strategy_short_smart">Pinter</string>
+  <string name="organize_strategy_short_type">Jinis</string>
+  <string name="organize_strategy_short_date">Tanggal</string>
+  <string name="clean_preview_action">Pratinjau berkas</string>
+  <string name="clean_preview_open_external">Bukak ing aplikasi</string>
+  <string name="clean_preview_share">Bagekna</string>
+  <string name="clean_preview_close">Tutup</string>
+  <string name="clean_preview_private_title">Foto pribadi didhelikake</string>
+  <string name="clean_preview_private_reveal">Tutul kanggo ndeleng</string>
+  <string name="clean_preview_unavailable">Pratinjau gambar ora kasedhiya kanggo jinis berkas iki.</string>
+  <string name="clean_bucket_one_group">1 klompok · %1$s</string>
+  <string name="clean_bucket_one_file">1 berkas · %1$s</string>
+  <string name="clean_badge_keep_short">SIMPEN</string>
+  <string name="clean_reason_project_short">Berkas proyek</string>
+  <string name="clean_reason_quality_short">Kualitas paling apik</string>
+  <string name="clean_reason_original_short">Asli</string>
+  <string name="clean_reason_folder_short">Folder rapi</string>
+  <string name="clean_reason_name_short">Jeneng asli</string>
+  <string name="clean_reason_larger_short">Berkas luwih gedhe</string>
+  <string name="clean_compare_action">Bandhingna</string>
+  <string name="clean_compare_title">Bandhingna foto</string>
+  <string name="clean_compare_top_label">NDHUWUR</string>
+  <string name="clean_compare_bottom_label">NGISOR</string>
+  <string name="clean_compare_copy_of">Salinan %1$s saka %2$s</string>
+  <string name="clean_compare_pinch_hint">Jiwit kanggo zoom bareng</string>
+  <string name="clean_compare_keep_top">Simpen Ndhuwur</string>
+  <string name="clean_compare_keep_bottom">Simpen Ngisor</string>
+  <string name="clean_compare_keep_both">Simpen Loro-lorone</string>
+  <string name="clean_compare_zoom_reset">Reset zoom</string>
+  <string name="clean_tile_select_trash">Pilih menyang Sampah</string>
+  <string name="clean_tile_selected_trash">Dipilih menyang Sampah</string>
+  <string name="clean_section_visual_media">Foto &amp; video</string>
+  <string name="clean_section_other_files">Dokumen &amp; berkas liyane</string>
+  <string name="clean_deselect_all">Batalake kabeh pilihan</string>
+  <string name="clean_select_duplicates">Pilih salinan ganda</string>
+  <string name="clean_select_all">Pilih kabeh</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ngaburna pratinjau sing ketoke pribadi. Tutul kanggo ndeleng. Sampeyan bisa mateni iki ing Setelan.</string>
+  <string name="models_eyebrow">Siji undhuhan</string>
+  <string name="models_title">Jupuk model panggolekan</string>
+  <string name="models_body">Gunakake Wi-Fi yen bisa: siji berkas %1$d MB, diundhuh sepisan. Jeneng lan tembung langsung mlaku. Panggolekan makna saya apik nalika <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> sinau, paling apik sawise sewengi dicas.</string>
+  <string name="models_get">Jupuk model (%1$d MB)</string>
+  <string name="models_search_installed">Model panggolekan wis dipasang.</string>
+  <string name="models_missing_packs">Model panggolekan wis dipasang. Paket sing kurang: %1$s.</string>
+  <string name="models_missing_full_bundle">Undhuhan kapisah kanggo paket iki ora kasedhiya ing kene. Jupuk bundel lengkap kanggo nambahake.</string>
+  <string name="models_get_full_bundle">Jupuk bundel lengkap (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Berkas sing diundhuh ora bisa dienggo. Model panggolekan sing wis dipasang tetep aman.</string>
+  <string name="models_choose">Pilih berkas</string>
+  <string name="models_hint_choose">Wis duwe berkase? Pilih saka HP sampeyan.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nambah berkas iki dhewe yen undhuhan rampung, sawise sampeyan ngidinake akses berkas. Utawa gunakake Pilih berkas.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nambah berkas iki dhewe yen undhuhan rampung. Sampeyan bisa miwiti saiki.</string>
+  <string name="models_no_browser">Ora ana browser ing HP iki. Salin berkas mrana nganggo cara liya, banjur pilih ing kene.</string>
+  <string name="models_downloading">Lagi ngundhuh… %1$s nganti saiki</string>
+  <string name="models_installing_pct">Mriksa lan nambah model… %1$d%%</string>
+  <string name="models_installing">Mriksa lan nambah model…</string>
+  <string name="models_cancel">Batal</string>
+  <string name="models_done">Model wis dipasang. Panggolekan wis siap.</string>
+  <string name="models_done_already">Model wis dipasang sadurunge.</string>
+  <string name="models_ok">OK</string>
+  <string name="models_free_question">Busak berkas undhuhan kanggo ngosongake %1$s?</string>
+  <string name="models_free_yes">Iya, busak</string>
+  <string name="models_free_no">Ora, simpen</string>
+  <string name="models_try_again">Coba maneh</string>
+  <string name="models_refused_wrong_class">Berkas iki kanggo jinis HP liya. Gunakake Jupuk model kanggo ngundhuh sing pas kanggo HP iki.</string>
+  <string name="models_refused_damaged">Berkas sing diundhuh rusak, mula <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ora nganggo. Undhuh maneh, banjur coba maneh.</string>
+  <string name="models_refused_incomplete">Undhuhan durung rampung. Tutul tombol undhuh maneh supaya browser sampeyan nerusake.</string>
+  <string name="models_refused_incomplete_progress">%1$d saka %2$d MB wis mlebu.</string>
+  <string name="models_refused_unreadable">Berkas ora bisa dibukak. Priksa apa isih ana ing HP sampeyan, banjur coba maneh.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ora bisa mesthekake yen berkas iki asli, mula ora dienggo. Gunakake Jupuk model kanggo ngundhuh maneh.</string>
+  <string name="models_refused_older">Berkas iki luwih lawas tinimbang model sing wis ana ing HP iki, mula <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tetep nganggo sing luwih anyar.</string>
+  <string name="models_refused_no_space">Papan kosong ing HP iki ora cukup. Kosongna udakara %1$d MB, banjur coba maneh.</string>
+  <string name="models_refused_cancelled">Mandheg. Ora ana sing diowahi.</string>
+  <string name="models_choice_title">Pilih gedhene undhuhan</string>
+  <string name="models_choice_standard">Standar: %1$d MB (disaranake)</string>
+  <string name="models_choice_standard_hint">Panggolekan paling apik ing saben basa, lan omongan ing video sarta pesen swara.</string>
+  <string name="models_choice_save">Irit data: %1$d MB</string>
+  <string name="models_choice_save_hint">Panggolekan basa Inggris padha apike; panggolekan foto Luganda lan Swahili kurang apik; ora ana omongan ing video utawa pesen swara. Sisane bisa ditambah mengko.</string>
+  <string name="models_choice_switch_standard">Gunakake Standar (%1$d MB)</string>
+  <string name="models_choice_switch_save">Gunakake Irit data (%1$d MB)</string>
+  <string name="models_pack_title">Paket model sampeyan</string>
+  <string name="models_pack_save_body">Sampeyan nganggo paket Irit data. Panggolekan basa Inggris padha apike; panggolekan foto Luganda lan Swahili kurang apik, lan video sarta pesen swara ora diwaca omongane.</string>
+  <string name="models_pack_standard_body">Sampeyan nganggo paket Standar: panggolekan paling apik ing saben basa, lan omongan ing video sarta pesen swara.</string>
+  <string name="models_pack_upgrade_note">Nambah paket Standar nggawe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> maca maneh berkas sampeyan nganggo model sing luwih apik. Dhaptar berkas sampeyan tetep: nggoleki jeneng berkas lan deleng cepet foto tetep mlaku. Tembung ing dokumen lan cuplikan layar, sarta panggolekan makna, bali nalika saben berkas diwaca maneh, paling apik pas HP dicas.</string>
+  <string name="models_pack_get_standard">Jupuk paket Standar (%1$d MB)</string>
+  <string name="models_pack_upgraded">Paket Standar wis dipasang. Tutup <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lan bukak maneh kanggo wiwit nganggo. Banjur bakal maca maneh berkas nganggo model sing luwih apik. Jeneng berkas lan panggolekan foto cepet tetep mlaku; tembung ing dokumen lan cuplikan layar bali nalika berkas diwaca.</string>
+  <string name="models_update_title">Ana model sing luwih apik</string>
+  <string name="models_update_body_reread">Nambah iki nggawe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> maca maneh berkas sampeyan. Iki mlaku pas HP dicas, lan panggolekan tetep mlaku.</string>
+  <string name="models_update_body_light">Nambah iki ora nggawe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> maca maneh berkas sampeyan.</string>
+  <string name="models_update_get">Jupuk pembaruan (%1$d MB)</string>
+  <string name="models_update_not_now">Aja saiki</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kekurangan memori kanggo tindakan iki. Coba folder sing luwih cilik utawa tutup aplikasi liya banjur coba maneh.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ora duwe idin kanggo ngakses salah siji berkas utawa folder iku.</string>
+  <string name="err_file_missing">Salah siji berkas iku dipindhah utawa dibusak sadurunge <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> rampung.</string>
+  <string name="err_disk_full">Panyimpenan iki kebak. Kosongna papan sethithik banjur coba maneh.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lagi sibuk nganyari pustaka sampeyan. Enteni sedhela banjur coba maneh.</string>
+  <string name="err_generic_action_failed">Ana sing salah. Enteni sedhela banjur coba maneh.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Panggolekan omongan</string>
+  <string name="pack_speech_benefit">Nemokake apa sing diomongake ing video lan pesen swara: berkas sing pas dadi nomor siji %1$d%% tinimbang %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="other">Nambah udakara %1$d detik saben semenit video nalika maca. Saiki mung omongan basa Inggris.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Deleng cepet kanggo foto</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="other">Nggawe kabeh galeri bisa digoleki miturut makna ing sawetara menit tinimbang jam-jaman: udakara %1$s foto saben jam tinimbang %2$d ing HP ekonomis (panggolekan basa Inggris). Rincian lengkap tetep nyusul ing mburine.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Mung panggolekan basa Inggris: panggolekan basa liya ngenteni pamacan lengkap. Pamacan lengkap mlaku udakara %1$d%% luwih alon nalika iki mlaku, lan nganggo memori tambahan sethithik.</string>
+  <string name="pack_privacy_name">Kaburna pratinjau sing ketoke pribadi</string>
+  <string name="pack_privacy_benefit">Ngaburna pratinjau cilik foto sing ketoke pribadi (wuda, klambi njero), supaya wong sing nglirik layar ora weruh jelas. Tutul pratinjau kanggo ndeleng. Mung ngaburna: ora ana sing didhelikake utawa dipindhah ing asil.</string>
+  <string name="pack_privacy_cost">Bisa salah loro-lorone, lan foto kesehatan (gatel kulit, ibu nyusoni) bisa uga dikaburna. Maca foto ing latar mburi pas dicas, lan ngalonake pamacan lengkap udakara %1$d%% nalika mlaku.</string>
+  <string name="pack_privacy_recommended">Disaranake yen sampeyan nganggo panel panggolekan cepet</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> ora tau nyambung internet, mula ora bisa ngundhuh dhewe. Jupuk berkas %1$s (%2$s) saka Crane AI Labs lan salin menyang folder Downloads ing HP iki. Banjur tutul Pasang: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> mriksa berkas lan nambahake. Sampeyan bisa mbusak .zip sawise iku.</string>
+  <string name="pack_how_to_add_play">Play bakal ngirim %1$s (%2$s) nalika sampeyan nutul Pasang. Ora perlu nindakake apa-apa maneh.</string>
+  <string name="notif_channel_name">Nyinaoni HP sampeyan</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lagi nyinaoni HP sampeyan</string>
+  <string name="notif_getting_ready">Lagi nyiapake…</string>
+  <string name="notif_reading_photo">Lagi maca foto</string>
+  <string name="notif_reading_screenshot">Lagi maca cuplikan layar</string>
+  <string name="notif_reading_video">Lagi maca video</string>
+  <string name="notif_reading_document">Lagi maca dokumen</string>
+  <string name="notif_reading_recording">Lagi maca rekaman</string>
+  <string name="notif_reading_file">Lagi maca berkas</string>
+  <string name="notif_waiting_polite">Ngenteni nalika sampeyan nganggo HP</string>
+  <string name="notif_waiting_other_app">Ngenteni nalika sampeyan nganggo aplikasi liya</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Mbukak indeks sampeyan</string>
+  <string name="index_opening_detail">Asil bakal katon yen indeks wis siap.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ora bisa mbukak indekse; nyoba maneh</string>
+  <string name="open_problem_busy">Tugas liya lagi nganggo. Bakal nyoba maneh sedhela maneh.</string>
+  <string name="open_problem_storage_full">Panyimpenan HP kebak. Bakal nyoba maneh sedhela maneh.</string>
+  <string name="open_problem_io">HP ora bisa maca. Bakal nyoba maneh sedhela maneh.</string>
+  <string name="open_problem_memory">HP kekurangan memori. Bakal nyoba maneh sedhela maneh.</string>
+  <string name="open_problem_other">Bakal nyoba maneh sedhela maneh.</string>
+  <string name="open_problem_detail">Asil sadurunge tetep aman lan ora ana sing dibusak. Bakal nyoba dhewe, utawa tutul Coba maneh.</string>
+  <string name="keep_action">Terus sinau saiki</string>
+  <string name="keep_action_hint">Njaga layar tetep urip lan rada peteng supaya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bisa sinau nalika HP ora dienggo. Paling apik pas dicas. HP tetep kebukak nalika iki mlaku, mula mung tindakna ing panggonan sing aman.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lagi nyinaoni berkas sampeyan</string>
+  <string name="keep_counts">%1$s saka %2$s berkas wis dingerteni</string>
+  <string name="keep_time_left">Wektu kari: %1$s</string>
+  <string name="keep_time_unknown">Lagi ngira-ira suwene</string>
+  <string name="keep_charging">Lagi dicas</string>
+  <string name="keep_on_battery">Ora dicas. Luwih cepet yen dicas.</string>
+  <string name="keep_unlocked">Layar tetep urip lan HP tetep kebukak nalika <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sinau. Mung tinggalna ing panggonan sing sampeyan percaya.</string>
+  <string name="keep_tap_to_stop">Tutul endi wae kanggo mandheg</string>
+  <string name="keep_stop_done_title">Kabeh wis rampung</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> wis nyinaoni kabeh berkas sampeyan. Panggolekan wis ngerti kabeh saiki.</string>
+  <string name="keep_stop_battery_title">Mandheg: batre entek</string>
+  <string name="keep_stop_battery">Batre ing ngisor 20 persen. Tancepna cas, banjur wiwiti maneh saka layar kemajuan.</string>
+  <string name="keep_stop_hot_title">Mandheg: HP panas</string>
+  <string name="keep_stop_hot">HP kepanasen, mula <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mandheg supaya adhem dhisik. Sampeyan bisa miwiti maneh mengko.</string>
+  <string name="keep_stop_unplugged_title">Mandheg: cas dicopot</string>
+  <string name="keep_stop_unplugged">Tancepna cas maneh, banjur wiwiti maneh saka layar kemajuan.</string>
+  <string name="keep_stop_charger_title">Ngenteni cas</string>
+  <string name="keep_stop_charger">Nganggo batre, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mung nindakake pagawean entheng, lan iku wis rampung. Tancepna cas, banjur wiwiti maneh.</string>
+  <string name="keep_stop_paused_title">Mandheg: sinau dijeda</string>
+  <string name="keep_stop_paused">Bukak layar kemajuan ing <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kanggo ndeleng sebabe lan nerusake.</string>
+  <string name="keep_screen_will_sleep">Layar saiki bakal mati dhewe kaya biasane.</string>
+  <string name="keep_close">Tutup</string>
+  <string name="section_photos_videos_count">Foto lan video (%1$d)</string>
+  <string name="scope_add_files">Tambah berkas</string>
+  <string name="scope_added_files_one">Nambah 1 folder saka berkas sing dipilih</string>
+  <string name="scope_added_files_many">Nambah %1$d folder saka berkas sing dipilih</string>
+  <string name="scope_added_files_partial">Nambah %1$d folder; %2$d berkas ora didhukung utawa mung ing cloud diliwati.</string>
+  <string name="scope_add_files_bad">Ora bisa maca folder kanggo berkas kasebut. Pilih berkas sing kasimpen ing HP iki, dudu sing mung ana ing cloud.</string>
+  <string name="action_more_for_file">Tindakan liyane kanggo %1$s</string>
+  <string name="action_open_containing_folder">Bukak folder panggonane</string>
+  <string name="action_copy_file_path">Salin alamat berkas</string>
+  <string name="action_open_with">Bukak nganggo…</string>
+  <string name="snack_path_copied">Alamat berkas disalin</string>
+  <string name="snack_no_folder_app">Ora ana aplikasi pengelola berkas kanggo mbukak folder iki.</string>
+  <string name="report_copy">Salin laporan</string>
+  <string name="report_copied">Laporan disalin</string>
+  <string name="player_play">Putar</string>
+  <string name="player_pause">Jeda</string>
+  <string name="player_rewind_10">Mundur 10 detik</string>
+  <string name="player_forward_10">Maju 10 detik</string>
+  <string name="player_jump_match">Lumpat menyang %1$s</string>
+  <string name="player_open_external">Bukak ing aplikasi</string>
+  <string name="player_error">Berkas iki ora bisa diputar ing kene.</string>
+  <string name="player_loading">Muat pamuteran…</string>
+  <string name="player_seek_position">Posisi pamuteran</string>
+  <string name="action_preview">Pratinjau</string>
+  <string name="action_show_preview">Tuduhna pratinjau</string>
+  <string name="preview_loading">Muat pratinjau…</string>
+  <string name="preview_unavailable">Pratinjau ora kasedhiya kanggo berkas iki.</string>
+  <string name="preview_empty">Berkas iki kosong.</string>
+  <string name="preview_truncated">Nuduhake %1$d baris pisanan</string>
+  <string name="preview_bytes_truncated">Nuduhake bagean pisanan berkas iki</string>
+  <string name="preview_rows_cols">%1$d baris · %2$d kolom</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dikunci</string>
+  <string name="lock_body">Bukak kunci nganggo sidik jari, rai, PIN, utawa pola HP sampeyan.</string>
+  <string name="lock_button">Bukak kunci</string>
+  <string name="quick_device_locked">Bukak kunci HP sampeyan kanggo nggoleki.</string>
+  <string name="lock_prompt_title">Bukak kunci <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Gunakake kunci layar HP sampeyan</string>
+  <string name="settings_section_privacy">Privasi</string>
+  <string name="privacy_lock_title">Kunci <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Jaluk sidik jari, rai, PIN, utawa pola sadurunge nuduhake apa-apa.</string>
+  <string name="privacy_lock_needs_screen_lock">Pasang kunci layar ing HP sampeyan dhisik (Setelan, Keamanan). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nganggo kunci sing padha.</string>
+  <string name="privacy_lock_on_prompt">Uripna kunci <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Patena kunci <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Kunci maneh sawise</string>
+  <string name="privacy_lock_after_now">Saben wektu</string>
+  <string name="privacy_lock_after_minutes">%1$d mnt</string>
+  <string name="privacy_lock_after_hint">Suwene <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bisa ing latar mburi sadurunge njaluk kunci maneh. Uga ngunci nalika layar mati.</string>
+  <string name="privacy_recents_title">Dhelikake <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ing aplikasi anyar</string>
+  <string name="privacy_recents_hint">Kartu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dadi kosong ing dhaptar aplikasi anyar. Akibate: cuplikan layar <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uga diblokir.</string>
+  <string name="privacy_show_title">Tuduhna asil sensitif</string>
+  <string name="privacy_show_hint">Mati: berkas sing sampeyan tandhani sensitif lan berkas ing folder pribadi ora katon ing asil lan panel cepet nganti sampeyan mbukak kuncine.</string>
+  <string name="privacy_show_prompt">Tuduhna asil sensitif</string>
+  <string name="privacy_pin_note">Sapa wae sing ngerti PIN HP sampeyan bisa ndeleng asil sensitif. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ora duwe PIN dhewe.</string>
+  <string name="privacy_no_screen_lock_note">HP sampeyan ora duwe kunci layar, mula sapa wae sing nyekel bisa mbukak <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lan ndeleng kabeh. Pasang kunci layar kanggo njaga.</string>
+  <string name="privacy_folders_title">Folder pribadi</string>
+  <string name="privacy_folders_hint">Kabeh ing njero folder pribadi dianggep sensitif. Beda karo folder sing diliwati, isine tetep diwaca supaya sampeyan bisa nggoleki sawise mbukak kunci.</string>
+  <string name="privacy_folders_empty">Ora ana folder pribadi.</string>
+  <string name="privacy_folders_add">Tambah folder pribadi</string>
+  <string name="privacy_folders_bad">Folder iku ora bisa ditandhani pribadi. Pilih folder ing panyimpenan utama HP.</string>
+  <string name="privacy_folders_remove">Mandheg nganggep %1$s minangka pribadi</string>
+  <string name="privacy_folders_remove_prompt">Dadekake folder ora pribadi</string>
+  <string name="onb_lock_title">Kunci <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (opsional)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bisa njaluk sidik jari, rai, PIN, utawa pola HP sampeyan sadurunge nuduhake apa-apa, supaya wong sing nyekel HP ora bisa nggoleki. Sampeyan bisa ngowahi iki ing Setelan.</string>
+  <string name="onb_lock_action">Uripna kunci</string>
+  <string name="onb_lock_on">Kunci urip</string>
+  <string name="onb_lock_no_screen_lock">HP sampeyan durung duwe kunci layar. Pasang dhisik ing Setelan HP kanggo nganggo iki.</string>
+  <string name="privacy_hidden_chip">%1$d didhelikake</string>
+  <string name="privacy_hidden_action">Tuduhna</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="other">%1$d asil sensitif didhelikake. Tutul kaping pindho kanggo mbukak kunci lan ndeleng.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Asil sensitif ditampilake</string>
+  <string name="privacy_shown_action">Dhelikake</string>
+  <string name="privacy_reveal_title">Tuduhna asil sensitif</string>
+  <string name="privacy_reveal_subtitle">Gunakake kunci layar HP sampeyan</string>
+  <string name="action_mark_sensitive">Tandhani sensitif</string>
+  <string name="action_unmark_sensitive">Ora sensitif</string>
+  <string name="snack_marked_sensitive">Ditandhani sensitif. Saiki didhelikake saka asil.</string>
+  <string name="snack_unmarked_sensitive">Ora sensitif maneh.</string>
+  <string name="sensitive_share_title">Bagekna item sensitif?</string>
+  <string name="sensitive_share_body">Sampeyan nandhani iki sensitif. Sapa wae sing nampa bisa nyimpen lan nerusake menyang liyane.</string>
+  <string name="sensitive_share_confirm">Bagekna</string>
+  <string name="sensitive_copy_title">Salin item sensitif?</string>
+  <string name="sensitive_copy_body">Sampeyan nandhani iki sensitif. Aplikasi apa wae sing sampeyan tempeli bakal nampa berkas asline.</string>
+  <string name="sensitive_copy_confirm">Salin</string>
+  <string name="sensitive_cancel">Batal</string>
+  <string name="settings_section_previews">Pratinjau</string>
+  <string name="settings_blur_title">Kaburna pratinjau sing ketoke pribadi</string>
+  <string name="settings_blur_hint">Otomatis, dadi bisa salah. Mung gambar cilike sing dikaburna; berkase tetep ditemokake. Tutul lambang mripat kanggo ndeleng.</string>
+  <string name="settings_blur_panel_title">Kaburna ing panggolekan cepet</string>
+  <string name="settings_blur_panel_hint">Otomatis, dadi bisa salah. Urip wiwit witan ing kene amarga panel mbukak ing ndhuwur aplikasi liya. Ndeleng gambar butuh HP dibukak kuncine.</string>
+  <string name="settings_blur_needs_pack">Butuh tambahan \"Kaburna pratinjau sing ketoke pribadi\" ing ngisor iki. Sadurunge ditambah, ora ana sing dikaburna.</string>
+  <string name="action_show_picture">Tuduhna gambar</string>
+  <string name="preview_hidden">pratinjau didhelikake, mbokmenawa pribadi</string>
+  <string name="preview_checking">pratinjau didhelikake nganti dipriksa</string>
+  <string name="quick_unlock_to_show">Bukak kunci HP sampeyan kanggo ndeleng gambar iki.</string>
+  <string name="quick_name">Panggolekan cepet</string>
+  <string name="quick_shortcut_long">Goleki berkas sampeyan kanthi cepet</string>
+  <string name="quick_widget_hint">Goleki berkas sampeyan</string>
+  <string name="quick_widget_description">Kotak panggolekan sing mbukak panggolekan cepet <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ing ndhuwur aplikasi sing lagi sampeyan bukak.</string>
+  <string name="quick_hint">Goleki berkas sampeyan</string>
+  <string name="quick_close">Tutup panggolekan cepet</string>
+  <string name="quick_clear">Resiki</string>
+  <string name="quick_nothing">Ora ana sing ditemokake kanggo “%1$s”.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> isih nyinaoni berkas sampeyan, mula iki bisa owah.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> durung maca berkas sampeyan. Bukak <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kanggo miwiti.</string>
+  <string name="quick_open_findr">Bukak <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Lagi nggoleki maknane…</string>
+  <string name="quick_copied">Wis disalin. Tempelna ing obrolan.</string>
+  <string name="quick_copy_failed">Ora bisa nyalin berkas iki.</string>
+  <string name="quick_no_app">Ora ana aplikasi sing bisa mbukak berkas iki.</string>
+  <string name="quick_add_tile_title">Tambah Panggolekan cepet ing setelan cepet?</string>
+  <string name="quick_add_tile_body">Sampeyan banjur bisa nggoleki berkas saka aplikasi apa wae mung nganggo rong usapan.</string>
+  <string name="quick_add_tile_yes">Tambah ubin</string>
+  <string name="quick_add_tile_no">Aja saiki</string>
+  <string name="quick_widget_hint_expanded">Goleki foto, PDF, swara…</string>
+  <string name="quick_widget_chip_photos">Foto</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Layar</string>
+  <string name="quick_widget_chip_voice">Swara</string>
+  <string name="quick_widget_chip_video">Video</string>
+  <string name="quick_full_app">Aplikasi lengkap</string>
+  <string name="quick_settings_card_title">Goleki saka layar ngarep</string>
+  <string name="quick_settings_card_body">Tambah kotak panggolekan ing layar ngarep kanggo nemokake foto, kuitansi, lan cathetan saka aplikasi apa wae.</string>
+  <string name="quick_settings_add_widget">Tambah menyang Layar Ngarep</string>
+  <string name="quick_settings_add_tile">Tambah ubin Setelan Cepet</string>
+  <string name="quick_settings_pin_manual_hint">Pencet suwe layar ngarep, bukak Widget, banjur pilih <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Priksa layar ngarep kanggo masang kotak panggolekan.</string>
+  <string name="quick_settings_tile_added">Ubin panggolekan cepet wis ditambah.</string>
+  <string name="quick_share_action">Bagekna</string>
+  <string name="quick_calc_label">Asil</string>
+  <string name="quick_calc_copy">Salin</string>
+  <string name="quick_calc_copied">Wis disalin</string>
+  <string name="settings_storage_remove_named">Busak <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Tuduhna teks lengkap <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Singidna teks lengkap <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Masalah</string>
+  <string name="action_find_similar">Goleki sing mirip</string>
+  <string name="action_find_similar_help">Goleki sing mirip nuduhake foto sing katone padha karo iki.</string>
+  <string name="similar_chip">Mirip karo %1$s</string>
+  <string name="similar_remove">Mandheg nggoleki sing mirip</string>
+  <string name="similar_nothing_body">Durung ana ing berkas sampeyan sing katon mirip %1$s.</string>
+  <string name="sort_best">Paling cocok</string>
+  <string name="sort_newest">Tanggal diowahi (paling anyar)</string>
+  <string name="sort_oldest">Tanggal diowahi (paling lawas)</string>
+  <string name="sort_created_newest">Tanggal digawe (paling anyar)</string>
+  <string name="sort_created_oldest">Tanggal digawe (paling lawas)</string>
+  <string name="sort_largest">Paling gedhe</string>
+  <string name="sort_smallest">Paling cilik</string>
+  <string name="sort_name">A nganti Z</string>
+  <string name="sort_chip_best">Cocok</string>
+  <string name="sort_chip_newest">Anyar</string>
+  <string name="sort_chip_oldest">Lawas</string>
+  <string name="sort_chip_created_newest">Digawe</string>
+  <string name="sort_chip_created_oldest">Digawe</string>
+  <string name="sort_chip_largest">Gedhe</string>
+  <string name="sort_chip_smallest">Cilik</string>
+  <string name="sort_chip_name">Jeneng</string>
+  <string name="sort_group">Urutake miturut</string>
+  <string name="subtype_group">Jinis berkas</string>
+  <string name="subtype_all">Kabeh jinis</string>
+  <string name="subtype_remove">Busak saringan jinis berkas</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Teks &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Teks / MD</string>
+  <string name="subtype_code_menu">Kode &amp; Data (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Kode / Data</string>
+  <string name="view_mode_group">Mode tampilan</string>
+  <string name="view_grid">Kothak</string>
+  <string name="view_list">Dhaptar</string>
+  <string name="label_modified_short">Diowahi %1$s</string>
+  <string name="label_created_short">Digawe %1$s</string>
+  <string name="date_any_time">Tanggal</string>
+  <string name="date_group">Tanggal</string>
+  <string name="date_today">Dina iki</string>
+  <string name="date_yesterday">Wingi</string>
+  <string name="date_this_week">Minggu iki</string>
+  <string name="date_last_week">Minggu kepungkur</string>
+  <string name="date_this_month">Sasi iki</string>
+  <string name="date_last_month">Sasi kepungkur</string>
+  <string name="date_this_year">Taun iki</string>
+  <string name="date_last_year">Taun kepungkur</string>
+  <string name="date_weekend">Akhir minggu kepungkur</string>
+  <string name="date_last_night">Mau bengi</string>
+  <string name="date_this_morning">Esuk iki</string>
+  <string name="date_this_afternoon">Sore iki</string>
+  <string name="date_this_evening">Bengi iki</string>
+  <string name="date_yesterday_morning">Wingi esuk</string>
+  <string name="date_yesterday_afternoon">Wingi sore</string>
+  <string name="date_yesterday_evening">Wingi bengi</string>
+  <string name="date_pick_range">Pilih tanggal…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Busak saringan tanggal</string>
+  <string name="date_from_words">%1$s, saka tembung panggolekan</string>
+  <string name="date_picker_title">Pilih dina wiwitan lan pungkasan</string>
+  <string name="date_picker_ok">Terapake</string>
+  <plurals name="date_past_days">
+    <item quantity="other">%d dina pungkasan</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="other">%d minggu pungkasan</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="other">%d sasi pungkasan</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="other">%d taun pungkasan</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="other">%d dina kepungkur</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="other">%d minggu kepungkur</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="other">%d sasi kepungkur</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="other">%d taun kepungkur</item>
+  </plurals>
+  <string name="action_select">Pilih</string>
+  <plurals name="select_count">
+    <item quantity="other">%d dipilih</item>
+  </plurals>
+  <string name="select_all">Pilih kabeh</string>
+  <string name="select_none">Aja pilih</string>
+  <string name="select_exit">Mandheg milih</string>
+  <string name="select_share_limit">Sampeyan bisa mbagekake nganti %d berkas sekaligus.</string>
+  <string name="sensitive_share_body_many">Sawetara berkas iki ditandhani sensitif. Sapa wae sing nampa bisa nyimpen lan nerusake menyang liyane.</string>
+  <string name="sensitive_copy_body_many">Sawetara berkas iki ditandhani sensitif. Aplikasi apa wae sing sampeyan tempeli bakal nampa berkas asline.</string>
+  <string name="snack_marked_sensitive_many">Ditandhani sensitif. Saiki didhelikake saka asil.</string>
+  <string name="snack_unmarked_sensitive_many">Tandha dibusak. Bisa katon ing asil maneh.</string>
+  <string name="nothing_in_dates">Ora ana sing ditemokake ing %1$s. Coba tanggal liya.</string>
+  <string name="pack_speech_lg_name">Omongan ing Luganda</string>
+  <string name="pack_speech_nyn_name">Omongan ing Runyankole</string>
+  <string name="pack_speech_ach_name">Omongan ing Acholi</string>
+  <string name="pack_speech_sw_name">Omongan ing Swahili</string>
+  <string name="pack_speech_xog_name">Omongan ing Lusoga (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Swahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Nemokake apa sing diomongake ing pesen swara lan video basa %1$s, sing ora bisa diwaca panggolekan omongan basa Inggris. Ing tes kita, pesen swara sing pas dadi nomor siji %2$d%% tinimbang %3$d%% tanpa iki.</string>
+  <string name="pack_speech_language_cost">Maca omongan sing dudu basa Inggris kaping pindho, mula berkas iku luwih suwe diwaca, lan ora sampurna: bisa ana sawetara tembung salah. Omongan basa Inggris diwaca persis kaya sadurunge. Siji basa omongan saben wektu; mung butuh memori tambahan nalika mlaku.</string>
+  <string name="switch_on">Urip</string>
+  <string name="switch_off">Mati</string>
+  <string name="language_title">Pilih basa sampeyan</string>
+  <string name="language_intro">Layar <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bakal nganggo basa iki. Sampeyan bisa ngowahi mengko ing Setelan.</string>
+  <string name="language_system">Basa HP</string>
+  <string name="language_system_hint">Melu setelan HP sampeyan</string>
+  <string name="language_preview">Pratinjau</string>
+  <string name="settings_language">Basa</string>
+  <plurals name="search_status_so_far">
+    <item quantity="other">%1$d nganti saiki · makna sedhela maneh</item>
+  </plurals>
+  <string name="search_status_words">Tembung saiki · makna sedhela maneh</string>
+  <plurals name="search_status_found">
+    <item quantity="other">%1$d ditemokake</item>
+  </plurals>
+  <string name="action_share_file">Bagekna %1$s</string>
+  <string name="action_copy_file">Salin %1$s</string>
+  <string name="preview_hidden_words">Ketoke pribadi · tutul kanggo ndeleng</string>
+  <string name="preview_checking_words">Lagi mriksa · tutul kanggo ndeleng</string>
+  <string name="filter_group">Tuduhna berkas apa</string>
+  <string name="typing_learning">Isih sinau: %1$s saka %2$s · asil liyane bisa katon</string>
+  <string name="typing_learning_charger">Isih sinau: %1$s saka %2$s · sisane pas ngecas</string>
+  <string name="typing_learning_paused">Wis sinau %1$s saka %2$s nganti saiki · asil liyane bisa katon</string>
+  <string name="settings_colours">Werna</string>
+  <string name="colours_sunlight">Cahya Srengenge</string>
+  <string name="colours_sunlight_hint">Kertas anget lan siji kuning, gampang diwaca ing srengenge padhang.</string>
+  <string name="colours_wallpaper">Werna wallpaper</string>
+  <string name="colours_wallpaper_hint">Njupuk werna saka wallpaper sampeyan, lan owah nalika wallpapere diganti.</string>
+  <string name="settings_brightness">Padhang utawa peteng</string>
+  <string name="strip_group">Gambar saka video udakara %1$s</string>
+  <string name="strip_open_at">Bukak video ing %1$s</string>
+  <string name="strip_open_at_match">Bukak video ing %1$s, bagean sing cocok</string>
+  <string name="strip_peek_label">Tuduhna gambar ing sakiwa tengene wektu iki</string>
+  <string name="strip_peek_around">Udakara %1$s</string>
+  <string name="strip_peek_hint">Tutul gambar kanggo mbukak video ing bagean iku.</string>
+</resources>

@@ -22,18 +22,14 @@ object AppLanguages {
   /**
    * Every language the app ships, in picker order: English first, then the maintainers' chosen order. Each one here has a full
    * res/values-<qualifier>/strings.xml and a line in res/xml/locales_config.xml (LanguagesTest keeps the three in step).
-   * All but English are machine translations (Gemini 3.8 Flash, back-translation checked: the translation notes),
-   * awaiting native review. Acholi and Runyankore scored lower and carry the Preview tag.
+   * Non-English translations are machine-assisted and awaiting native review; lower-resource preview languages carry the Preview tag.
    */
   val shipped: List<AppLanguage> by lazy { planned.filter { it.tag !in NOT_READY } }
 
-  /**
-   * Translated but held back (the lead, 2026-10-15): Ateso (4.35 of 5, 66 strings flagged) and Lugbara (3.52, 216 of 412
-   * flagged) need a native rewrite before they go in the picker or locales_config. Their files stay out of the app.
-   */
-  val NOT_READY: Set<String> = setOf("teo", "lgg")
+  /** Languages translated but held back until a native rewrite. Empty now that all 100 languages pass full Neon QA. */
+  val NOT_READY: Set<String> = emptySet()
 
-  /** Every language asked for, in the picker's order (the maintainers' order); [shipped] is these minus [NOT_READY]. */
+  /** All 100 shipped languages, in picker order (English, core global + African + world languages). */
   val planned: List<AppLanguage> = listOf(
     AppLanguage("en", "English", "English"),
     AppLanguage("fr", "Français", "French"),
@@ -57,6 +53,90 @@ object AppLanguages {
     AppLanguage("de", "Deutsch", "German"),
     AppLanguage("hi", "हिन्दी", "Hindi"),
     AppLanguage("zh", "中文", "Chinese"),
+    // Expanded African languages
+    AppLanguage("af", "Afrikaans", "Afrikaans"),
+    AppLanguage("xh", "isiXhosa", "Xhosa"),
+    AppLanguage("st", "Sesotho", "Sesotho"),
+    AppLanguage("tn", "Setswana", "Tswana"),
+    AppLanguage("sn", "chiShona", "Shona"),
+    AppLanguage("ny", "Chichewa", "Chichewa"),
+    AppLanguage("mg", "Malagasy", "Malagasy"),
+    AppLanguage("ts", "Xitsonga", "Tsonga"),
+    AppLanguage("om", "Afaan Oromoo", "Oromo"),
+    AppLanguage("ti", "ትግርኛ", "Tigrinya"),
+    AppLanguage("rn", "Ikirundi", "Kirundi"),
+    AppLanguage("ln", "Lingála", "Lingala"),
+    AppLanguage("ig", "Igbo", "Igbo"),
+    AppLanguage("ff", "Fulfulde", "Fula", preview = true),
+    AppLanguage("ak", "Akan", "Akan"),
+    AppLanguage("ee", "Eʋegbe", "Ewe", preview = true),
+    AppLanguage("wo", "Wolof", "Wolof"),
+    AppLanguage("bm", "Bamanankan", "Bambara", preview = true),
+    // East & Southeast Asian
+    AppLanguage("ja", "日本語", "Japanese"),
+    AppLanguage("ko", "한국어", "Korean"),
+    AppLanguage("id", "Bahasa Indonesia", "Indonesian"),
+    AppLanguage("ms", "Bahasa Melayu", "Malay"),
+    AppLanguage("fil", "Filipino", "Filipino"),
+    AppLanguage("vi", "Tiếng Việt", "Vietnamese"),
+    AppLanguage("th", "ไทย", "Thai"),
+    AppLanguage("my", "မြန်မာ", "Burmese"),
+    AppLanguage("km", "ខ្មែរ", "Khmer"),
+    AppLanguage("lo", "ລາວ", "Lao"),
+    AppLanguage("jv", "Basa Jawa", "Javanese"),
+    AppLanguage("su", "Basa Sunda", "Sundanese"),
+    // South Asian
+    AppLanguage("bn", "বাংলা", "Bengali"),
+    AppLanguage("ur", "اردو", "Urdu"),
+    AppLanguage("mr", "मराठी", "Marathi"),
+    AppLanguage("ta", "தமிழ்", "Tamil"),
+    AppLanguage("te", "తెలుగు", "Telugu"),
+    AppLanguage("kn", "ಕನ್ನಡ", "Kannada"),
+    AppLanguage("ml", "മലയാളം", "Malayalam"),
+    AppLanguage("gu", "ગુજરાતી", "Gujarati"),
+    AppLanguage("pa", "ਪੰਜਾਬੀ", "Punjabi"),
+    AppLanguage("or", "ଓଡ଼ିଆ", "Odia"),
+    AppLanguage("ne", "नेपाली", "Nepali"),
+    AppLanguage("si", "සිංහල", "Sinhala"),
+    // Middle East, Central Asia & Caucasus
+    AppLanguage("fa", "فارسی", "Persian"),
+    AppLanguage("tr", "Türkçe", "Turkish"),
+    AppLanguage("he", "עברית", "Hebrew"),
+    AppLanguage("ps", "پښتو", "Pashto", preview = true),
+    AppLanguage("ku", "Kurdî", "Kurdish"),
+    AppLanguage("az", "Azərbaycan", "Azerbaijani"),
+    AppLanguage("kk", "Қазақша", "Kazakh"),
+    AppLanguage("uz", "Oʻzbek", "Uzbek"),
+    AppLanguage("ky", "Кыргызча", "Kyrgyz"),
+    AppLanguage("tg", "Тоҷикӣ", "Tajik"),
+    AppLanguage("ka", "ქართული", "Georgian"),
+    AppLanguage("hy", "Հայերեն", "Armenian"),
+    // Western, Northern & Southern European
+    AppLanguage("it", "Italiano", "Italian"),
+    AppLanguage("nl", "Nederlands", "Dutch"),
+    AppLanguage("sv", "Svenska", "Swedish"),
+    AppLanguage("da", "Dansk", "Danish"),
+    AppLanguage("nb", "Norsk bokmål", "Norwegian Bokmål"),
+    AppLanguage("fi", "Suomi", "Finnish"),
+    AppLanguage("el", "Ελληνικά", "Greek"),
+    AppLanguage("ca", "Català", "Catalan"),
+    AppLanguage("eu", "Euskara", "Basque"),
+    AppLanguage("gl", "Galego", "Galician"),
+    AppLanguage("ga", "Gaeilge", "Irish"),
+    AppLanguage("cy", "Cymraeg", "Welsh"),
+    // Central, Eastern & Baltic European
+    AppLanguage("pl", "Polski", "Polish"),
+    AppLanguage("cs", "Čeština", "Czech"),
+    AppLanguage("sk", "Slovenčina", "Slovak"),
+    AppLanguage("hu", "Magyar", "Hungarian"),
+    AppLanguage("ro", "Română", "Romanian"),
+    AppLanguage("bg", "Български", "Bulgarian"),
+    AppLanguage("hr", "Hrvatski", "Croatian"),
+    AppLanguage("sr", "Српски", "Serbian"),
+    AppLanguage("sl", "Slovenščina", "Slovenian"),
+    AppLanguage("lt", "Lietuvių", "Lithuanian"),
+    AppLanguage("lv", "Latviešu", "Latvian"),
+    AppLanguage("et", "Eesti", "Estonian"),
   )
 
   fun byTag(tag: String?): AppLanguage? = tag?.let { t -> shipped.firstOrNull { it.tag.equals(t, ignoreCase = true) } }

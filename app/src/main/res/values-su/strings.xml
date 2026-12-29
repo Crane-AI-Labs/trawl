@@ -1,0 +1,882 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Dokumén</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Poto</string>
+  <string name="kind_screenshot">Tangkepan layar</string>
+  <string name="kind_video">Video</string>
+  <string name="kind_audio">Audio</string>
+  <string name="kind_other">Berkas</string>
+  <string name="filter_all">Sadaya</string>
+  <string name="filter_photos">Poto</string>
+  <string name="filter_screenshots">Tangkepan layar</string>
+  <string name="filter_videos">Video</string>
+  <string name="filter_documents">Dokumén</string>
+  <string name="filter_audio">Audio</string>
+  <string name="kind_plural_screenshots">Tangkepan layar</string>
+  <string name="kind_plural_photos">Poto</string>
+  <string name="kind_plural_documents">Dokumén jeung PDF</string>
+  <string name="kind_plural_videos">Video</string>
+  <string name="kind_plural_audio">Audio</string>
+  <string name="section_photos_videos">Poto jeung video</string>
+  <string name="section_documents_text">Dokumén jeung téks</string>
+  <string name="section_recent_documents">Dokumén panganyarna</string>
+  <string name="section_recent_photos_videos">Poto jeung video panganyarna</string>
+  <string name="badge_page">k. %1$d</string>
+  <string name="badge_at_time">dina %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="other">%d kaca</item>
+  </plurals>
+  <string name="action_open">Buka</string>
+  <string name="action_share">Bagikeun</string>
+  <string name="action_copy">Salin</string>
+  <string name="action_show_folder">Témbongkeun dina folder</string>
+  <string name="action_more">Tindakan séjénna</string>
+  <string name="snack_copied">Disalin</string>
+  <string name="meter_title_not_started">Tacan maca</string>
+  <string name="meter_title_scanning">Mariksa berkas dina HP</string>
+  <string name="meter_title_indexing">Diajar berkas anjeun</string>
+  <string name="meter_title_needs_models">Nungguan modél pilarian</string>
+  <string name="meter_title_up_to_date">Sadaya tos siap</string>
+  <string name="meter_title_error">Aya nu salah</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bakal mimiti nalika geus bisa ningali berkas anjeun.</string>
+  <string name="meter_sub_scanning">Kapanggih %1$s berkas nepi ka ayeuna.</string>
+  <string name="meter_sub_names_first">Ngaran jeung kecap heula, sangkan anjeun geus bisa néangan.</string>
+  <string name="meter_sub_progress_eta">%1$s tina %2$s kaharti · kira-kira %3$s deui</string>
+  <string name="meter_sub_progress_estimating">%1$s tina %2$s kaharti · keur ngitung lilana</string>
+  <string name="meter_sub_needs_charger">Ngaran jeung kecap ayeuna. Harti dimimitian nalika HP dicas.</string>
+  <string name="meter_sub_needs_models">Ngaran jeung kecap geus jalan ayeuna. Harti dimimitian nalika modél geus aya dina HP.</string>
+  <string name="meter_sub_reembed">Ngamutahirkeun poto pikeun modél anyar: %1$s tina %2$s. Pilarian tetep jalan.</string>
+  <string name="meter_sub_reembed_eta">Ngamutahirkeun poto pikeun modél anyar: %1$s tina %2$s · kira-kira %3$s deui</string>
+  <string name="meter_sub_reembed_battery">Ngamutahirkeun poto pikeun modél anyar: %1$s tina %2$s. Sésana diteruskeun nalika dicas.</string>
+  <string name="meter_sub_light_reading">Maca poto pikeun pilarian gancang. Kualitas lengkep réngsé nalika dicas.</string>
+  <string name="meter_sub_light_done">Sadaya geus bisa dipilari ayeuna. Kualitas lengkep réngsé nalika dicas.</string>
+  <string name="meter_sub_paused">%1$s tina %2$s kaharti. Pilarian tetep jalan.</string>
+  <string name="meter_sub_up_to_date">%1$s berkas geus siap dipilari.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="other">%1$s berkas geus siap dipilari. %2$d teu bisa dibaca, tapi masih bisa dipanggihan tina ngaranna.</item>
+  </plurals>
+  <string name="meter_sub_error">Ketok pikeun rincian.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d persén kaharti.</string>
+  <string name="meter_open_details">Témbongkeun rincian maca</string>
+  <string name="pause_not_charging">Nungguan cas</string>
+  <string name="pause_not_charging_detail">Maca sadaya dina kualitas lengkep méakkeun loba batré, jadi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ngalakukeun bagian éta nalika HP dicas. Pilarian tetep jalan.</string>
+  <string name="pause_too_hot">Keureuyeuh niiskeun HP</string>
+  <string name="pause_too_hot_detail">HP keur haneut, jadi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> reureuh sakedap pikeun ngajaga HP. Bakal nuluy sorangan nalika HP geus tiis.</string>
+  <string name="pause_battery_low">Batré lemah</string>
+  <string name="pause_battery_low_detail">Batré di handapeun 30%%, jadi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ngan maca ngaran jeung kecap pikeun ngahemat sésana. Bakal nuluy sorangan nalika HP dicas.</string>
+  <string name="pause_user">Direureuhkeun ku anjeun</string>
+  <string name="pause_user_detail">Maca direureuhkeun. Pilarian tetep jalan dina naon nu geus dipelajari ku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nepi ka ayeuna.</string>
+  <string name="pause_no_permission">Butuh aksés kana berkas anjeun</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> teu bisa ningali berkas anjeun nepi ka anjeun ngidinan aksés Sadaya berkas. Ngan ukur maca jeung teu kungsi ngarobah nanaon.</string>
+  <string name="pause_storage_low">Panyimpenan HP ampir pinuh</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> butuh rohangan saeutik pikeun nyimpen indéksna. Kosongkeun rohangan saeutik tuluy bakal nuluy sorangan.</string>
+  <string name="action_pause">Reureuh</string>
+  <string name="action_resume">Teraskeun</string>
+  <string name="action_read_on_battery">Tetep baca maké batré</string>
+  <string name="action_allow_access">Idinan aksés</string>
+  <string name="action_free_space">Kosongkeun rohangan</string>
+  <string name="action_retry">Coba deui</string>
+  <string name="eta_under_minute">kurang ti samenit</string>
+  <string name="eta_minutes">%d mnt</string>
+  <string name="eta_hours_single">%d jam</string>
+  <string name="eta_hours_range">%1$d nepi ka %2$d jam</string>
+  <string name="eta_while_charging">%1$s nalika dicas</string>
+  <string name="sheet_title">Maca berkas anjeun</string>
+  <string name="sheet_detail_up_to_date">Unggal berkas nu bisa ditingali <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> geus siap. Nu anyar bakal dicokot otomatis nalika mucunghul.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> keur nyieun daptar berkas anjeun. Ieu butuh samenit atawa dua menit.</string>
+  <string name="sheet_detail_light_on_battery">Ngaran jeung kecap dibaca ayeuna sarta poto ditingali gancang, jadi pilarian geus jalan. Kualitas lengkep nu méré hasil pangcocogna bakal réngsé nalika HP dicas.</string>
+  <string name="sheet_detail_needs_charger">Ngaran jeung kecap keur dibaca ayeuna, jadi pilarian geus jalan. Ngarti kana eusi poto jeung dokumén dimimitian nalika HP dicas.</string>
+  <string name="sheet_detail_needs_models">Ngaran jeung kecap keur dibaca ayeuna, jadi pilarian geus jalan. Ngarti kana eusi poto jeung dokumén dimimitian nalika modél pilarian geus aya dina HP. Ngecas moal ngamimitian saméméh éta.</string>
+  <string name="sheet_detail_indexing">Ngaran jeung kecap heula, jadi pilarian langsung jalan. Ngarti kana eusi poto jeung dokumén butuh waktu leuwih lila, pangalusna ditinggal sapeuting nalika dicas.</string>
+  <string name="sheet_detail_error">Maca eureun ngadadak. Hasil saméméhna aman.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tacan mimiti maca.</string>
+  <string name="sheet_by_kind">Dumasar jenis berkas</string>
+  <string name="sheet_reading_now">Keur maca ayeuna</string>
+  <string name="sheet_resumes_by_itself">Nuluy sorangan nalika masalah ieu geus bérés.</string>
+  <string name="level_searchable">Bisa dipilari tina ngaran jeung kecap</string>
+  <string name="level_searchable_hint">Gancang. Ngabantu manggihan berkas tina naon nu ditulis di jerona.</string>
+  <string name="level_understood">Kaharti dumasar hartina</string>
+  <string name="level_understood_hint">Leuwih laun. Ngabantu manggihan berkas tina naon nu dimaksud atawa témbong di jerona.</string>
+  <string name="level_quicklook">Tingali gancang: poto jeung video</string>
+  <string name="level_quicklook_hint">Gancang. Modél leuwih leutik manggihan poto tina eusina pikeun pilarian basa Inggris. Rincian lengkep ngagantikeunana nalika unggal poto kaharti.</string>
+  <string name="meter_quicklook">Tingali gancang: %1$s tina %3$s poto · Rincian lengkep: %2$s tina %3$s</string>
+  <string name="level_a11y">%1$s: %2$s tina %3$s</string>
+  <string name="count_of">%1$s tina %2$s</string>
+  <string name="stat_time_left">Sésa waktu</string>
+  <string name="stat_speed">Kacepetan</string>
+  <string name="stat_index_size">Ukuran indéks</string>
+  <string name="stat_model_size">Ukuran modél</string>
+  <string name="stat_when_charging">Mimiti nalika dicas</string>
+  <string name="stat_estimating">Keur ngitung</string>
+  <string name="stat_measuring">Keur ngukur</string>
+  <string name="stat_done">Réngsé</string>
+  <string name="stat_rate_value">%1$s berkas/jam</string>
+  <string name="onb_next">Saterusna</string>
+  <string name="onb_back">Balik</string>
+  <string name="onb_start">Mimitian <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> butuh aksés Sadaya berkas saméméh bisa mimiti</string>
+  <string name="onb_allow_access">Idinan aksés berkas</string>
+  <string name="onb_page_of">Léngkah %1$d tina %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> manggihan dokumén, poto, jeung tangkepan layar anjeun tina naon nu ditulis jeung témbong di jerona.</string>
+  <string name="welcome_point_ai_body">AI nu ngarti kana berkas anjeun jalan dina HP ieu. Euweuh nanaon nu dikirim ka sérver.</string>
+  <string name="welcome_point_reads_title">Ngan ukur maca berkas anjeun</string>
+  <string name="welcome_point_reads_body">Teu kungsi ngarobah, mindahkeun, atawa mupus nanaon. Anjeun bisa mupus naon nu geus dipelajari iraha waé.</string>
+  <string name="onb_choose_folders">Pilih folder</string>
+  <string name="onb1_eyebrow">Pribadi ti mimiti</string>
+  <string name="onb1_title">Berkas anjeun moal kungsi kaluar ti HP ieu.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> manggihan dokumén, PDF, tangkepan layar, poto, mémé, jeung video tina naon nu ditulis jeung témbong. Sadayana lumangsung di dieu, dina HP ieu.</string>
+  <string name="onb1_point_internet_title">Euweuh idin internét</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> teu bisa nyambung ka internét pisan. Android sorangan nu ngeureunkeunana sangkan teu bisa ngirim nanaon ka luar.</string>
+  <string name="onb1_point_model_title">AI cicing dina HP anjeun</string>
+  <string name="onb1_point_model_body">Modél nu ngarti kana berkas anjeun, EmbeddingGemma 2 ti Google, jalan dina HP ieu. Euweuh nu dikirim ka sérver pikeun dipikaharti.</string>
+  <string name="onb1_point_delete_title">Anjeun nu nyekel kendali</string>
+  <string name="onb1_point_delete_body">Liwatan folder naon waé, atawa pupus sadaya nu geus dipelajari <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, iraha waé kahayang anjeun.</string>
+  <string name="onb2_eyebrow">Naon nu bakal lumangsung</string>
+  <string name="onb2_title">Pilarian jalan dina sababaraha menit. Ngarti butuh sapeuting.</string>
+  <string name="onb2_step1_title">Dina sababaraha menit</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nyieun daptar berkas anjeun sarta diajar ngaran jeung kecap di jerona. Anjeun bisa langsung néangan.</string>
+  <string name="onb2_step2_title">Dina jam-jam saterusna</string>
+  <string name="onb2_step2_body">Tuluy diajar naon eusi unggal poto jeung dokumén, jadi pilarian kawas “kuitansi SPP sakola” manggihan nu bener sanajan kecap éta euweuh di jerona. Ieu pagawéan laun pikeun HP.</string>
+  <string name="onb2_step3_title">Utamana nalika dicas</string>
+  <string name="onb2_step3_body">Pikeun ngahemat batré, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ngalakukeun bagian laun nalika dicas. Tinggalkeun dicas sapeuting sakali. Anjeun bisa ningali kamajuanana, ngareureuhkeun, atawa ngarobahna iraha waé.</string>
+  <string name="onb3_eyebrow">Dua idin</string>
+  <string name="onb3_title">Idinan <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ningali berkas anjeun</string>
+  <string name="onb3_files_title">Aksés sadaya berkas</string>
+  <string name="onb3_files_body">Diperlukeun pikeun ningali berkas di unggal folder, kawas dokumén WhatsApp. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ngan ukur maca. Teu kungsi ngarobah, mindahkeun, atawa mupus nanaon.</string>
+  <string name="onb3_files_action">Buka setélan</string>
+  <string name="onb3_files_granted">Diidinan</string>
+  <string name="onb3_files_hint">Dina daptar nu muka, hurungkeun “Idinan aksés pikeun ngatur sadaya berkas”, tuluy balik deui ka dieu.</string>
+  <string name="onb3_notif_title">Béwara (opsional)</string>
+  <string name="onb3_notif_body">Ngan sangkan <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bisa ngabéjaan nalika geus réngsé maca. Teu aya nu séjén.</string>
+  <string name="onb3_notif_action">Idinan</string>
+  <string name="onb3_notif_granted">Diidinan</string>
+  <string name="onb4_eyebrow">Tambahan opsional</string>
+  <string name="onb4_title">Tambahkeun fitur tambahan?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tetep jalan tanpa ieu. Unggal tambahan nyieun hiji hal leuwih alus. Unggal tambahan mangrupa berkas nu disalin ku anjeun ka Downloads, sabab <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> teu kungsi nyambung ka internét.</string>
+  <string name="onb4_add">Tambah</string>
+  <string name="onb4_not_now">Entong ayeuna</string>
+  <string name="onb4_added">Ditambahkeun</string>
+  <string name="onb4_skipped">Diliwatan. Anjeun bisa nambahkeunana engké.</string>
+  <string name="onb4_footer">Anjeun bisa ngarobah ieu engké dina Setélan → Tambahan.</string>
+  <string name="search_hint">Pilari berkas anjeun</string>
+  <string name="search_hint_a11y">Pilari berkas anjeun tina naon nu ditulis atawa témbong</string>
+  <string name="search_clear">Pupus pilarian</string>
+  <string name="search_searching">Keur néangan</string>
+  <string name="search_settings">Setélan</string>
+  <string name="search_nothing_title">Euweuh nu kapanggih</string>
+  <string name="search_nothing_body">Euweuh berkas nu cocog jeung “%1$s”.</string>
+  <string name="search_nothing_try_all">Coba kecap nu leuwih saeutik atawa béda, atawa pilari dina Sadaya.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> masih diajar berkas anjeun, jadi ieu bisa robah. Coba deui sakedap deui.</string>
+  <string name="search_repairing_note">Pilarian keur ngoméan sorangan. Ngaran jeung kecap tetep jalan; pilarian dumasar harti balik deui dina sababaraha menit.</string>
+  <string name="search_incomplete_note">Ngaran jeung kecap geus jalan ayeuna. Pilarian dumasar harti masih dipelajari, jadi hasil séjén bisa mucunghul.</string>
+  <string name="search_incomplete_note_charger">Ngaran jeung kecap geus jalan ayeuna. Pilarian dumasar harti (kawas “motor” pikeun poto sapédah motor) dimimitian nalika HP dicas.</string>
+  <string name="search_weak_toggle">Hasil nu kurang cocog (%1$d)</string>
+  <string name="search_weak_only">Euweuh hasil nu cocog pisan. Ieu nu pangdeukeutna.</string>
+  <string name="search_weak_expand">Témbongkeun hasil nu kurang cocog</string>
+  <string name="search_weak_collapse">Sumputkeun hasil nu kurang cocog</string>
+  <string name="search_fresh_title">Tacan aya nu ditémbongkeun</string>
+  <string name="search_fresh_body">Sanggeus <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ningali berkas anjeun, nu panganyarna bakal témbong di dieu. Ketik di luhur pikeun néangan.</string>
+  <string name="search_recent_empty_filter">Tacan aya berkas jenis ieu.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tacan bisa ningali berkas anjeun</string>
+  <string name="access_banner_body">Idinan aksés Sadaya berkas sangkan bisa maca. Teu kungsi ngarobah nanaon.</string>
+  <string name="snack_no_app">Euweuh aplikasi dina HP ieu nu bisa muka berkas ieu.</string>
+  <string name="snack_sample">Ieu berkas conto, jadi teu bisa dibuka.</string>
+  <string name="settings_title">Setélan</string>
+  <string name="settings_back">Balik</string>
+  <string name="settings_section_reading">Maca</string>
+  <string name="learn_speed_title">Kacepetan diajar</string>
+  <string name="learn_gentle">Laun</string>
+  <string name="learn_gentle_hint">Ngan maca nalika dicas, maké thread leuwih saeutik. Panghématna batré jeung teu panas; nu anyar nungguan dicas.</string>
+  <string name="learn_balanced">Saimbang</string>
+  <string name="learn_balanced_hint">Cara biasa. Nalika dicas maca sakabéh galéri; maké batré ngan berkas anyar jeung tingali gancang nu jalan.</string>
+  <string name="learn_fast">Gancang</string>
+  <string name="learn_fast_hint">Maca sadaya sanajan maké batré jeung ngan eureun nalika anjeun maké aplikasi séjén. Leuwih gancang réngsé, maké batré leuwih loba jeung rada haneut.</string>
+  <string name="settings_section_kinds">Nu dibaca</string>
+  <string name="settings_recordings">Pesen sora jeung rékaman</string>
+  <string name="settings_recordings_hint">Baca naon nu diucapkeun jeung kadéngé, sangkan anjeun bisa néanganana.</string>
+  <string name="settings_deeper">Pilarian sora leuwih jero (laun): musik jeung sora séjénna</string>
+  <string name="settings_deeper_hint">Manggihan sora tina kumaha sorana, lain ngan tina kecap. Butuh kira-kira 15 detik maca pikeun unggal samenit sora dina HP biasa.</string>
+  <string name="settings_section_addons">Tambahan</string>
+  <string name="addons_intro">Fitur tambahan opsional nu nyieun pilarian leuwih alus. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> teu kungsi nyambung ka internét, jadi unggal tambahan mangrupa berkas nu disalin ku anjeun ka Downloads heula. Sadayana tetep dina HP ieu.</string>
+  <string name="addons_status_not_added">Tacan ditambah</string>
+  <string name="addons_status_adding">Keur nambahkeun</string>
+  <string name="addons_status_added">Ditambahkeun</string>
+  <string name="addons_status_soon">Sakedap deui</string>
+  <string name="addons_size">Ukuran: %1$s</string>
+  <string name="addons_add">Tambah</string>
+  <string name="addons_add_with_size">Tambah (%1$s)</string>
+  <string name="addons_remove">Pupus, ngosongkeun %1$s</string>
+  <string name="addons_on">Hurung</string>
+  <string name="addons_off">Pareum</string>
+  <string name="addons_adding_pct">Mariksa jeung nambahkeun… %1$d%%</string>
+  <string name="addons_adding">Mariksa jeung nambahkeun…</string>
+  <string name="addons_try_again">Coba deui</string>
+  <string name="addons_soon_hint">Tacan siap. Bakal témbong di dieu nalika geus siap.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> teu manggihan %1$s dina Downloads. Salin ka dinya heula, tuluy coba deui.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> butuh aksés Sadaya berkas pikeun maca Downloads. Hurungkeun, tuluy coba deui.</string>
+  <string name="addons_problem_bad">Berkas dina Downloads ruksak atawa salah, jadi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> teu makéna. Salin deui, tuluy coba deui.</string>
+  <string name="addons_problem_unavailable">Tambahan ieu tacan bisa ditambahkeun dina vérsi ieu.</string>
+  <string name="addons_add_title">Tambah %1$s</string>
+  <string name="addons_add_install">Pasang</string>
+  <string name="addons_download_browser">Unduh dina browser</string>
+  <string name="addons_download_return_hint">Sanggeus berkas réngsé diunduh ka Downloads, balik deui ka dieu tuluy ketok Pasang.</string>
+  <string name="addons_no_browser">Euweuh aplikasi browser pikeun muka tumbu unduhan.</string>
+  <string name="addons_remove_title">Pupus %1$s?</string>
+  <string name="addons_remove_body">Ieu ngosongkeun %1$s jeung mareumanana. Kecap jeung harti nu geus dipelajari <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> tetep aya nepi ka berkas éta dibaca deui. Anjeun bisa nambahkeunana deui iraha waé.</string>
+  <string name="addons_remove_confirm">Pupus</string>
+  <string name="settings_section_excluded">Folder nu diliwatan</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> moal maca nanaon di jero folder ieu.</string>
+  <string name="settings_excluded_empty">Euweuh. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> maca unggal folder nu bisa ditingali.</string>
+  <string name="settings_excluded_remove">Eureun ngaliwatan %1$s</string>
+  <string name="settings_excluded_bad">Folder éta teu bisa dipilih ti dieu. Pilih folder dina panyimpenan utama HP.</string>
+  <string name="onb_scope_eyebrow">Pilihan anjeun</string>
+  <string name="scope_title">Naon nu kudu dipilari ku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="scope_intro">Pareuman naon waé nu teu hayang dipanggihan. Berkasna langsung leungit tina pilarian, jeung balik deui lamun dihurungkeun deui.</string>
+  <string name="scope_counts_unknown">Jumlah berkas témbong nalika <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> geus bisa ningali berkas anjeun.</string>
+  <string name="scope_private">Folder disumputkeun, folder nu maké .nomedia, jeung folder pribadi aplikasi séjén teu kungsi dibaca.</string>
+  <string name="scope_added_title">Folder nu ditambah ku anjeun</string>
+  <string name="scope_add">Tambah folder</string>
+  <string name="scope_added_remove">Eureun néangan %1$s</string>
+  <string name="scope_exclude">Liwatan folder</string>
+  <plurals name="sheet_too_large">
+    <item quantity="other">%1$d berkas gedé teuing pikeun mémori HP ieu, jadi diliwatan. Sadaya séjénna bisa dipilari.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="other">%1$d berkas teu bisa dibaca (ruksak, atawa format nu teu bisa dibuka ku HP ieu). Anjeun masih bisa manggihanana tina ngaranna.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="other">%1$s berkas</item>
+  </plurals>
+  <string name="scope_group_camera">Kaméra</string>
+  <string name="scope_group_screenshots">Tangkepan layar</string>
+  <string name="scope_group_whatsapp_images">Gambar WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Video WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Dokumén WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Pesen sora WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Status WhatsApp</string>
+  <string name="scope_group_downloads">Downloads</string>
+  <string name="scope_group_documents">Dokumén</string>
+  <string name="scope_group_music">Musik jeung rékaman</string>
+  <string name="scope_group_other">Folder séjénna</string>
+  <string name="settings_section_storage">Panyimpenan nu dipaké</string>
+  <string name="settings_storage_index">Indéks pilarian</string>
+  <string name="settings_storage_model">Modél AI</string>
+  <string name="settings_delete">Pupus sadaya nu dipikanyaho <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="settings_delete_hint">Mupus naon nu geus dibaca <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tina berkas anjeun, jeung berkas samentawisna. Berkas asli anjeun teu kaganggu.</string>
+  <string name="settings_delete_title">Pupus sadaya nu dipikanyaho <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mupus indéks berkas anjeun ayeuna: ngaranna, kecap dina dokumén, téks nu dibaca dina poto jeung tangkepan layar, omongan nu dicatet tina video jeung pesen sora, sarta naon nu dicatet AI ngeunaan unggal berkas. Berkas samentawis jeung laporan masalah ogé dipupus.\n\nBerkas asli anjeun teu kaganggu. Setélan anjeun tetep aya, kaasup folder nu diliwatan.\n\n<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tuluy eureun maca. Pilarian tetep kosong nepi ka anjeun ngetok Teraskeun.</string>
+  <string name="settings_delete_done">Dipupus %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> direureuhkeun nepi ka anjeun ngetok Teraskeun.</string>
+  <string name="settings_storage_model_hint">Diperlukeun pikeun pilarian dumasar harti.</string>
+  <string name="settings_storage_index_hint">Basis data jeung logna.</string>
+  <string name="settings_storage_estimate">Nalika unggal berkas geus dibaca</string>
+  <string name="settings_storage_estimate_value">Kira-kira %1$s</string>
+  <string name="settings_storage_memory">Mémori nalika néangan</string>
+  <string name="settings_storage_memory_hint">Ngan dipaké nalika <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> dibuka. Kira-kira %1$s nalika unggal berkas geus dibaca.</string>
+  <string name="settings_storage_remove">Pupus</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> teu kungsi maké data sélulér: teu boga aksés internét.</string>
+  <string name="settings_delete_confirm">Pupus</string>
+  <string name="settings_cancel">Batal</string>
+  <string name="settings_section_appearance">Pidangan</string>
+  <string name="settings_theme_system">Sistem</string>
+  <string name="settings_theme_light">Caang</string>
+  <string name="settings_theme_dark">Poék</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> eureun ngadadak. Kirim laporan pikeun ngabantu ngoméanana?</string>
+  <string name="report_card_body">Laporan teu ngandung ngaran berkas, pilarian, atawa téks tina berkas anjeun. Anjeun maca heula, jeung euweuh nu dikirim nepi ka anjeun mencét Kirim dina aplikasi surélék anjeun.</string>
+  <string name="report_send">Kirim</string>
+  <string name="report_not_now">Entong ayeuna</string>
+  <string name="report_view">Tingali laporan</string>
+  <string name="report_close">Tutup</string>
+  <string name="report_send_email">Kirim ku surélék</string>
+  <string name="report_send_whatsapp">Kirim dina WhatsApp</string>
+  <string name="report_send_whatsapp_file">Kirim laporan lengkep dina WhatsApp</string>
+  <string name="report_no_email">Euweuh aplikasi surélék dina HP ieu. Paké Tingali laporan pikeun macana, atawa pasang aplikasi surélék.</string>
+  <string name="report_no_whatsapp">WhatsApp teu bisa dibuka.</string>
+  <string name="report_building">Nyiapkeun laporan…</string>
+  <string name="report_dialog_title">Laporan masalah</string>
+  <string name="report_dialog_hint">Ieu sadaya nu bakal dikirim. Berkas, folder, jeung pilarian anjeun teu kaasup.</string>
+  <string name="settings_section_report">Laporkeun masalah</string>
+  <string name="settings_report_hint">Muka aplikasi surélék kalayan laporan siap dikirim. Eusina vérsi HP jeung <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, sarta kasalahan nu kapanggih <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, tanpa ngaran berkas, pilarian, atawa téks tina berkas anjeun. Anjeun maca heula, jeung euweuh nu dikirim nepi ka anjeun mencét Kirim di dinya.</string>
+  <string name="settings_report_note">Naon nu salah? (opsional)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nyimpen paling loba 10 laporan dina HP ieu, kira-kira 100 KB. “Pupus sadaya nu dipikanyaho <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>” bakal mupus éta.</string>
+  <string name="settings_section_about">Ngeunaan</string>
+  <string name="settings_about_version">Vérsi %1$s</string>
+  <string name="settings_about_model">Pilarian jalan dina EmbeddingGemma 2 ti Google (Apache 2.0), sagemblengna dina HP ieu.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> teu boga idin internét. Berkas anjeun jeung naon nu dipelajari moal kungsi kaluar ti HP.</string>
+  <string name="settings_about_maker">Dijieun ku Crane AI Labs.</string>
+  <string name="settings_check_updates">Pariksa pamutahiran</string>
+  <string name="settings_check_updates_hint">Muka kaca unduhan dina browser anjeun.</string>
+  <string name="settings_licences">Lisénsi jeung krédit</string>
+  <string name="licences_title">Lisénsi jeung krédit</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> diwangun tina karya di handap ieu. Bewara ieu diwajibkeun ku lisénsi, jeung ogé jadi cara urang ngahaturkeun nuhun.</string>
+  <string name="licences_section_required">Béwara</string>
+  <string name="licences_section_components">Sadayana séjénna dina <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Téks lisénsi lengkep</string>
+  <string name="licences_show">Témbongkeun téks lengkep</string>
+  <string name="licences_hide">Sumputkeun téks lengkep</string>
+  <string name="settings_close">Tutup</string>
+  <string name="section_apps">Aplikasi</string>
+  <string name="app_badge_label">Aplikasi</string>
+  <string name="app_open_failed">Teu bisa muka %1$s.</string>
+  <string name="bg_title">HP ieu ngareureuhkeun aplikasi</string>
+  <string name="bg_body">Sababaraha HP, kaasup HP ieu, ngareureuhkeun aplikasi nalika layar pareum, jadi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> diajar nalika dibuka. Pikeun diajar galéri gedé, paké Terus diajar ayeuna nalika dicas sapeuting.</string>
+  <string name="bg_open">Buka setélan HP</string>
+  <string name="bg_settings_section">Dina HP ieu</string>
+  <string name="bg_settings_hint">Sababaraha HP, kaasup HP ieu, ngareureuhkeun aplikasi nalika layar pareum, jadi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> diajar nalika dibuka. Pikeun galéri gedé, paké Terus diajar ayeuna nalika dicas. Setélan HP di handap ngan ngidinan aplikasi mimiti deui sanggeus HP dihurungkeun deui.</string>
+  <string name="bgs_title">Samsung bisa ngeureunkeun aplikasi ieu peuting-peuting</string>
+  <string name="bgs_body">HP Samsung bisa nyieun aplikasi saré atawa nutupna peuting-peuting, jadi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> eureun diajar berkas anjeun. Dina Batré, pilih Teu diwatesan pikeun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Buka setélan batré</string>
+  <string name="bgx_title">Idinan <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tetep maca nalika henteu keur dipaké</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> maca berkas anjeun di tukang jeung eureun unggal anjeun maké aplikasi séjén. Ieu ngan sangkan Android eureun nyieun aplikasi ieu saré.</string>
+  <string name="bgx_allow">Idinan maca di tukang</string>
+  <string name="bgx_not_now">Entong ayeuna</string>
+  <string name="bgx_granted">Diidinan. Android moal nyieun aplikasi ieu saré.</string>
+  <string name="bgx_denied">Teu diidinan. Anjeun bisa ngarobah ieu engké dina Setélan.</string>
+  <string name="bgx_page_hint">Dina kaca nu muka, pilih “Teu diwatesan” (dina sababaraha HP “Teu dioptimalkeun”), tuluy balik deui ka dieu.</string>
+  <string name="bento_offline_badge">LURING</string>
+  <string name="bento_filter_by_kind">SARING DUMASAR JENIS</string>
+  <string name="bento_files_offline">%1$s BERKAS LURING</string>
+  <string name="bento_total_files_compact">%1$s berkas</string>
+  <string name="bento_open_filters">Buka saringan jeung urutan</string>
+  <string name="bento_close_filters">Tutup saringan</string>
+  <string name="bento_expand_search">Legakeun kotak pilarian</string>
+  <string name="bento_search_placeholder_pill">Pilari</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Kotak pilarian dileutikan, %1$s, %2$s. Ketok pikeun ngalegakeun.</string>
+  <string name="bento_more_sorts">Urutan séjénna</string>
+  <string name="bento_sheet_dismiss_desc">Tutup lambaran saringan</string>
+  <string name="topics_title">Topik</string>
+  <string name="topics_subtitle">Koléksi otomatis lintas folder — euweuh berkas nu dipindahkeun</string>
+  <string name="topics_header_summary">%1$s topik · %2$s berkas</string>
+  <string name="topics_card_meta">%1$s berkas · %2$s folder</string>
+  <string name="topics_loading">Néangan topik dina berkas anjeun…</string>
+  <string name="topics_refresh">Segarkeun topik</string>
+  <string name="topics_empty_title">Tacan aya topik</string>
+  <string name="topics_empty_body">Sanggeus pabukon réngsé maca berkas, dokumén jeung poto nu patali bakal témbong di dieu sacara otomatis.</string>
+  <string name="clean_retry">Coba deui</string>
+  <string name="organize_title">Atur</string>
+  <string name="organize_subtitle">Pratinjau folder pinter saméméh mindahkeun nanaon</string>
+  <string name="organize_storage_label">Panyimpenan</string>
+  <string name="organize_strategy_smart">Folder pinter</string>
+  <string name="organize_strategy_type">Dumasar jenis berkas</string>
+  <string name="organize_strategy_date">Dumasar tanggal</string>
+  <string name="organize_access_needed">Idinan aksés sadaya berkas sangkan <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bisa mindahkeun berkas kana folder kalayan rapih.</string>
+  <string name="organize_allow_access">Idinan aksés</string>
+  <string name="organize_scanning">Nyiapkeun saran folder…</string>
+  <string name="organize_no_folders">Tacan aya folder nu siap diatur.</string>
+  <string name="organize_nothing_to_move">Folder ieu geus katémbong rapih.</string>
+  <string name="organize_plan_summary">%1$s berkas kana %2$s folder</string>
+  <string name="organize_badge_existing">Folder nu geus aya</string>
+  <string name="organize_badge_new">Folder anyar</string>
+  <string name="organize_folder_count">%1$s berkas</string>
+  <string name="organize_apply_cta">Atur %1$s berkas</string>
+  <string name="organize_applying">Keur ngatur…</string>
+  <string name="organize_undo">Bolaykeun</string>
+  <string name="organize_applied_summary">Ngatur %1$s berkas.</string>
+  <string name="organize_undone_summary">Malikkeun %1$s berkas ka tempatna saméméhna.</string>
+  <string name="datamap_title">Peta Data Anjeun</string>
+  <string name="datamap_counts">%1$s berkas · %2$s rasi béntang</string>
+  <string name="datamap_controls_hint">Séréd pikeun muter · Ciwit pikeun zoom · Ketok béntang</string>
+  <string name="datamap_reset_view">Rését pidangan</string>
+  <string name="datamap_close">Tutup peta data</string>
+  <string name="datamap_loading">Ngagambar peta pabukon anjeun…</string>
+  <string name="datamap_empty_title">Langit anjeun masih jempling</string>
+  <string name="datamap_empty_body">Sanggeus leuwih loba berkas dibaca, rasi béntang pabukon anjeun bakal témbong di dieu.</string>
+  <string name="datamap_open_file">Buka</string>
+  <string name="datamap_all_stars">Sadaya</string>
+  <string name="datamap_zoom_in">Gedéan</string>
+  <string name="datamap_zoom_out">Leutikan</string>
+  <string name="bento_tools_heading">KOLÉKSI &amp; RAPIH</string>
+  <string name="top_clean_action">Bersihan</string>
+  <string name="clean_hub_title">Bersihan</string>
+  <string name="clean_hub_tab_clean">Bersihan</string>
+  <string name="clean_hub_tab_organize">Atur</string>
+  <string name="clean_hub_refresh">Pindai deui</string>
+  <string name="clean_scanning">Mariksa rohangan nu bisa dikosongkeun…</string>
+  <string name="clean_hero_reclaim_title">Kosongkeun nepi ka %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s salinan tambahan &amp; tangkepan layar heubeul siap dipariksa</string>
+  <string name="clean_hero_large_only_title">%1$s dina berkas gedé</string>
+  <string name="clean_hero_large_only_subtitle">Euweuh salinan ganda — pariksa %1$s berkas gedé lamun butuh rohangan</string>
+  <string name="clean_hero_tidy_title">Panyimpenan anjeun katémbong rapih</string>
+  <string name="clean_hero_tidy_subtitle">Euweuh salinan ganda, poto ngaruntuy, atawa tangkepan layar heubeul nu kapanggih.</string>
+  <string name="clean_hero_cta_duplicates">Pariksa salinan ganda</string>
+  <string name="clean_hero_cta_similar">Pariksa poto sarupa</string>
+  <string name="clean_hero_cta_screenshots">Pariksa tangkepan layar heubeul</string>
+  <string name="clean_hero_cta_large">Pariksa berkas gedé</string>
+  <string name="clean_hero_cta_organize">Atur folder</string>
+  <string name="clean_bucket_exact_title">Salinan persis</string>
+  <string name="clean_bucket_exact_sub">Salinan nu sarua persis méakkeun rohangan</string>
+  <string name="clean_bucket_similar_title">Poto sarupa</string>
+  <string name="clean_bucket_similar_sub">Poto ngaruntuy jeung poto nu ampir sarua</string>
+  <string name="clean_bucket_similar_go_note">Pilarian poto sarupa sadia dina édisi lengkep</string>
+  <string name="clean_bucket_large_title">Berkas gedé</string>
+  <string name="clean_bucket_large_sub">Berkas 25 MB atawa leuwih gedé</string>
+  <string name="clean_bucket_screenshots_title">Tangkepan layar heubeul</string>
+  <string name="clean_bucket_screenshots_sub">Tangkepan layar leuwih ti 30 poé</string>
+  <string name="clean_bucket_groups_meta">%1$s grup · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s berkas · %2$s</string>
+  <string name="clean_bucket_empty">Euweuh nu kapanggih</string>
+  <string name="clean_bucket_detail_empty">Euweuh deui nu kudu dibersihan di dieu.</string>
+  <string name="clean_match_exact">Sarua persis</string>
+  <string name="clean_match_similar">%1$s%% sarupa</string>
+  <string name="clean_reclaim_amount">Kosongkeun %1$s</string>
+  <string name="clean_keep_project">SIMPEN · Berkas proyék</string>
+  <string name="clean_keep_quality">SIMPEN · Kualitas pangalusna</string>
+  <string name="clean_keep_original">SIMPEN · Asli</string>
+  <string name="clean_keep_folder">SIMPEN · Folder rapih</string>
+  <string name="clean_keep_name">SIMPEN · Ngaran asli</string>
+  <string name="clean_keep_larger">SIMPEN · Berkas leuwih gedé</string>
+  <string name="clean_select_extras">Pilih nu leuwih</string>
+  <string name="clean_clear_selection">Bersihan</string>
+  <string name="clean_trash_cta">Pindahkeun %1$s ka Sampah (%2$s)</string>
+  <string name="clean_trashing">Mindahkeun ka Sampah…</string>
+  <string name="clean_trash_confirm_title">Pindahkeun %1$s berkas ka Sampah?</string>
+  <string name="clean_trash_confirm_body">Ieu ngosongkeun %1$s. Berkas nu dipindahkeun ka Sampah bisa dibalikkeun deui tina Sampah HP salila 30 poé.</string>
+  <string name="clean_trash_confirm_direct_body">Ieu mupus permanén %1$s berkas nu teu bisa maké Sampah sistem. Pariksa pilihan anjeun saméméh nuluykeun.</string>
+  <string name="clean_trash_confirm_action">Pindahkeun ka Sampah</string>
+  <string name="clean_trash_cancel">Batal</string>
+  <string name="clean_trash_done">Mindahkeun %1$s berkas ka Sampah (%2$s dikosongkeun).</string>
+  <string name="clean_trash_partial_error">Teu bisa mindahkeun %1$s berkas. Pariksa aksés panyimpenan tuluy coba deui.</string>
+  <string name="organize_folder_label">Folder</string>
+  <string name="organize_choose_folder">Pilih folder</string>
+  <string name="organize_strategy_short_smart">Pinter</string>
+  <string name="organize_strategy_short_type">Jenis</string>
+  <string name="organize_strategy_short_date">Tanggal</string>
+  <string name="clean_preview_action">Pratinjau berkas</string>
+  <string name="clean_preview_open_external">Buka dina aplikasi</string>
+  <string name="clean_preview_share">Bagikeun</string>
+  <string name="clean_preview_close">Tutup</string>
+  <string name="clean_preview_private_title">Poto pribadi disumputkeun</string>
+  <string name="clean_preview_private_reveal">Ketok pikeun nempo</string>
+  <string name="clean_preview_unavailable">Pratinjau gambar teu sadia pikeun jenis berkas ieu.</string>
+  <string name="clean_bucket_one_group">1 grup · %1$s</string>
+  <string name="clean_bucket_one_file">1 berkas · %1$s</string>
+  <string name="clean_badge_keep_short">SIMPEN</string>
+  <string name="clean_reason_project_short">Berkas proyék</string>
+  <string name="clean_reason_quality_short">Kualitas pangalusna</string>
+  <string name="clean_reason_original_short">Asli</string>
+  <string name="clean_reason_folder_short">Folder rapih</string>
+  <string name="clean_reason_name_short">Ngaran asli</string>
+  <string name="clean_reason_larger_short">Berkas leuwih gedé</string>
+  <string name="clean_compare_action">Bandingkeun</string>
+  <string name="clean_compare_title">Bandingkeun poto</string>
+  <string name="clean_compare_top_label">LUHUR</string>
+  <string name="clean_compare_bottom_label">HANDAP</string>
+  <string name="clean_compare_copy_of">Salinan %1$s tina %2$s</string>
+  <string name="clean_compare_pinch_hint">Ciwit pikeun zoom bareng</string>
+  <string name="clean_compare_keep_top">Simpen Luhur</string>
+  <string name="clean_compare_keep_bottom">Simpen Handap</string>
+  <string name="clean_compare_keep_both">Simpen Duanana</string>
+  <string name="clean_compare_zoom_reset">Rését zoom</string>
+  <string name="clean_tile_select_trash">Pilih ka Sampah</string>
+  <string name="clean_tile_selected_trash">Dipilih ka Sampah</string>
+  <string name="clean_section_visual_media">Poto &amp; video</string>
+  <string name="clean_section_other_files">Dokumén &amp; berkas séjénna</string>
+  <string name="clean_deselect_all">Bolaykeun sadaya pilihan</string>
+  <string name="clean_select_duplicates">Pilih salinan ganda</string>
+  <string name="clean_select_all">Pilih sadaya</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ngaburkeun pratinjau nu katémbongna pribadi. Ketok pikeun nempo. Anjeun bisa mareuman ieu dina Setélan.</string>
+  <string name="models_eyebrow">Hiji unduhan</string>
+  <string name="models_title">Cokot modél pilarian</string>
+  <string name="models_body">Paké Wi-Fi lamun bisa: hiji berkas %1$d MB, diunduh sakali. Ngaran jeung kecap langsung jalan. Pilarian dumasar harti beuki alus nalika <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> diajar, pangalusna sanggeus sapeuting dicas.</string>
+  <string name="models_get">Cokot modél (%1$d MB)</string>
+  <string name="models_search_installed">Modél pilarian geus dipasang.</string>
+  <string name="models_missing_packs">Modél pilarian geus dipasang. Pakét nu kurang: %1$s.</string>
+  <string name="models_missing_full_bundle">Unduhan misah pikeun pakét ieu teu sadia di dieu. Cokot bundel lengkep pikeun nambahkeunana.</string>
+  <string name="models_get_full_bundle">Cokot bundel lengkep (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Berkas nu diunduh teu bisa dipaké. Modél pilarian nu geus dipasang tetep aman.</string>
+  <string name="models_choose">Pilih berkas</string>
+  <string name="models_hint_choose">Geus boga berkasna? Pilih tina HP anjeun.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nambahkeun berkasna sorangan nalika unduhan réngsé, sanggeus anjeun ngidinan aksés berkas. Atawa paké Pilih berkas.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nambahkeun berkasna sorangan nalika unduhan réngsé. Anjeun bisa mimiti ayeuna.</string>
+  <string name="models_no_browser">Euweuh browser dina HP ieu. Salin berkasna ka dinya ku cara séjén, tuluy pilih di dieu.</string>
+  <string name="models_downloading">Keur ngunduh… %1$s nepi ka ayeuna</string>
+  <string name="models_installing_pct">Mariksa jeung nambahkeun modél… %1$d%%</string>
+  <string name="models_installing">Mariksa jeung nambahkeun modél…</string>
+  <string name="models_cancel">Batal</string>
+  <string name="models_done">Modél geus dipasang. Pilarian geus siap.</string>
+  <string name="models_done_already">Modél geus dipasang saméméhna.</string>
+  <string name="models_ok">OK</string>
+  <string name="models_free_question">Pupus berkas nu diunduh pikeun ngosongkeun %1$s?</string>
+  <string name="models_free_yes">Enya, pupus</string>
+  <string name="models_free_no">Henteu, simpen</string>
+  <string name="models_try_again">Coba deui</string>
+  <string name="models_refused_wrong_class">Berkas ieu pikeun jenis HP séjén. Paké Cokot modél pikeun ngunduh nu cocog keur HP ieu.</string>
+  <string name="models_refused_damaged">Berkas nu diunduh ruksak, jadi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> teu makéna. Unduh deui, tuluy coba deui.</string>
+  <string name="models_refused_incomplete">Unduhan tacan réngsé. Ketok tombol unduh deui sangkan browser anjeun nuluykeunana.</string>
+  <string name="models_refused_incomplete_progress">%1$d tina %2$d MB geus asup.</string>
+  <string name="models_refused_unreadable">Berkas teu bisa dibuka. Pariksa naha masih aya dina HP anjeun, tuluy coba deui.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> teu bisa mastikeun yén berkas ieu asli, jadi teu dipaké. Paké Cokot modél pikeun ngunduhna deui.</string>
+  <string name="models_refused_older">Berkas ieu leuwih heubeul tibatan modél nu geus aya dina HP ieu, jadi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tetep maké nu leuwih anyar.</string>
+  <string name="models_refused_no_space">Rohangan kosong dina HP ieu teu cukup. Kosongkeun kira-kira %1$d MB, tuluy coba deui.</string>
+  <string name="models_refused_cancelled">Eureun. Euweuh nu dirobah.</string>
+  <string name="models_choice_title">Pilih sakumaha nu diunduh</string>
+  <string name="models_choice_standard">Standar: %1$d MB (disarankeun)</string>
+  <string name="models_choice_standard_hint">Pilarian pangalusna dina unggal basa, sarta omongan dina video jeung pesen sora.</string>
+  <string name="models_choice_save">Hémat data: %1$d MB</string>
+  <string name="models_choice_save_hint">Pilarian basa Inggris sarua alusna; pilarian poto Luganda jeung Swahili leuwih lemah; euweuh omongan dina video atawa pesen sora. Sésana bisa ditambah engké.</string>
+  <string name="models_choice_switch_standard">Paké Standar (%1$d MB)</string>
+  <string name="models_choice_switch_save">Paké Hémat data (%1$d MB)</string>
+  <string name="models_pack_title">Pakét modél anjeun</string>
+  <string name="models_pack_save_body">Anjeun boga pakét Hémat data. Pilarian basa Inggris sarua alusna; pilarian poto Luganda jeung Swahili leuwih lemah, sarta video jeung pesen sora teu dibaca omonganana.</string>
+  <string name="models_pack_standard_body">Anjeun boga pakét Standar: pilarian pangalusna dina unggal basa, sarta omongan dina video jeung pesen sora.</string>
+  <string name="models_pack_upgrade_note">Nambahkeun pakét Standar nyieun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> maca deui berkas anjeun maké modél nu leuwih alus. Daptar berkas anjeun tetep: pilarian ngaran berkas jeung tingali gancang poto tetep jalan. Kecap dina dokumén jeung tangkepan layar, sarta pilarian dumasar harti, balik deui nalika unggal berkas dibaca deui, pangalusna nalika HP dicas.</string>
+  <string name="models_pack_get_standard">Cokot pakét Standar (%1$d MB)</string>
+  <string name="models_pack_upgraded">Pakét Standar geus dipasang. Tutup <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tuluy buka deui pikeun mimiti makéna. Tuluy bakal maca deui berkas anjeun maké modél nu leuwih alus. Ngaran berkas jeung pilarian poto gancang tetep jalan; kecap dina dokumén jeung tangkepan layar balik deui nalika berkas dibaca.</string>
+  <string name="models_update_title">Modél nu leuwih alus geus sadia</string>
+  <string name="models_update_body_reread">Nambahkeunana nyieun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> maca deui berkas anjeun. Ieu lumangsung nalika HP dicas, jeung pilarian tetep jalan.</string>
+  <string name="models_update_body_light">Nambahkeunana moal nyieun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> maca deui berkas anjeun.</string>
+  <string name="models_update_get">Cokot pamutahiran (%1$d MB)</string>
+  <string name="models_update_not_now">Entong ayeuna</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kakurangan mémori pikeun tindakan ieu. Coba folder nu leuwih leutik atawa tutup aplikasi séjén tuluy coba deui.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> teu boga idin pikeun ngaksés salah sahiji berkas atawa folder éta.</string>
+  <string name="err_file_missing">Salah sahiji berkas éta dipindahkeun atawa dipupus saméméh <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> réngsé.</string>
+  <string name="err_disk_full">Panyimpenan ieu pinuh. Kosongkeun rohangan saeutik tuluy coba deui.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> keur sibuk ngamutahirkeun pabukon anjeun. Dagoan sakedap tuluy coba deui.</string>
+  <string name="err_generic_action_failed">Aya nu salah. Dagoan sakedap tuluy coba deui.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Pilarian omongan</string>
+  <string name="pack_speech_benefit">Manggihan naon nu diucapkeun dina video jeung pesen sora: berkas nu bener jadi kahiji %1$d%% tinimbang %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="other">Nambahkeun kira-kira %1$d detik per menit video nalika maca. Ayeuna ngan pikeun omongan basa Inggris.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Tingali gancang pikeun poto</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="other">Nyieun sakabéh galéri anjeun bisa dipilari dumasar harti dina sababaraha menit tibatan mangjam-jam: kira-kira %1$s poto sajam tibatan %2$d dina HP hémat (pilarian basa Inggris). Rincian lengkep tetep ngeusian di tukangna.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Pilarian basa Inggris wungkul: pilarian dina basa séjén nungguan maca lengkep. Maca lengkep jalan kira-kira %1$d%% leuwih laun nalika ieu jalan, jeung maké mémori tambahan saeutik.</string>
+  <string name="pack_privacy_name">Burkeun pratinjau nu katémbongna pribadi</string>
+  <string name="pack_privacy_benefit">Ngaburkeun pratinjau leutik poto nu katémbongna pribadi (buligir, baju jero), sangkan layar nu karérét ku batur teu témbong jelas. Ketok pratinjau pikeun nempo. Ngan ngaburkeun: euweuh nu disumputkeun atawa dipindahkeun dina hasil.</string>
+  <string name="pack_privacy_cost">Bisa salah dua arah, sarta poto kaséhatan (ruam kulit, indung nu nyusuan) bisa ogé diburkeun. Maca poto di tukang nalika dicas, jeung ngalaunkeun maca lengkep kira-kira %1$d%% nalika jalan.</string>
+  <string name="pack_privacy_recommended">Disarankeun lamun anjeun maké panel pilarian gancang</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> teu kungsi nyambung ka internét, jadi teu bisa ngunduh ieu sorangan. Cokot berkas %1$s (%2$s) ti Crane AI Labs tuluy salin ka folder Downloads dina HP ieu. Tuluy ketok Pasang: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> mariksa berkas jeung nambahkeunana. Anjeun bisa mupus .zip sanggeusna.</string>
+  <string name="pack_how_to_add_play">Play bakal ngirim %1$s (%2$s) nalika anjeun ngetok Pasang. Euweuh deui nu kudu dipigawé.</string>
+  <string name="notif_channel_name">Diajar HP anjeun</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> keur diajar HP anjeun</string>
+  <string name="notif_getting_ready">Keur nyiapkeun…</string>
+  <string name="notif_reading_photo">Keur maca poto</string>
+  <string name="notif_reading_screenshot">Keur maca tangkepan layar</string>
+  <string name="notif_reading_video">Keur maca video</string>
+  <string name="notif_reading_document">Keur maca dokumén</string>
+  <string name="notif_reading_recording">Keur maca rékaman</string>
+  <string name="notif_reading_file">Keur maca berkas</string>
+  <string name="notif_waiting_polite">Nungguan nalika anjeun maké HP</string>
+  <string name="notif_waiting_other_app">Nungguan nalika anjeun maké aplikasi séjén</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Muka indéks anjeun</string>
+  <string name="index_opening_detail">Hasil bakal témbong nalika indéks geus siap.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> teu bisa muka indéksna; nyoba deui</string>
+  <string name="open_problem_busy">Tugas séjén keur makéna. Bakal nyoba deui sakedap deui.</string>
+  <string name="open_problem_storage_full">Panyimpenan HP pinuh. Bakal nyoba deui sakedap deui.</string>
+  <string name="open_problem_io">HP teu bisa macana. Bakal nyoba deui sakedap deui.</string>
+  <string name="open_problem_memory">HP kakurangan mémori. Bakal nyoba deui sakedap deui.</string>
+  <string name="open_problem_other">Bakal nyoba deui sakedap deui.</string>
+  <string name="open_problem_detail">Hasil saméméhna aman jeung euweuh nu dipupus. Bakal nyoba sorangan, atawa ketok Coba deui.</string>
+  <string name="keep_action">Terus diajar ayeuna</string>
+  <string name="keep_action_hint">Ngajaga layar tetep hurung tur redup sangkan <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bisa diajar nalika anjeun henteu maké HP. Pangalusna nalika dicas. HP tetep teu dikonci nalika ieu jalan, jadi lakukeun ngan di tempat nu dipercaya.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> keur diajar berkas anjeun</string>
+  <string name="keep_counts">%1$s tina %2$s berkas kaharti</string>
+  <string name="keep_time_left">Sésa waktu: %1$s</string>
+  <string name="keep_time_unknown">Keur ngitung sabaraha lilana</string>
+  <string name="keep_charging">Keur dicas</string>
+  <string name="keep_on_battery">Teu dicas. Leuwih gancang nalika dicas.</string>
+  <string name="keep_unlocked">Layar tetep hurung jeung HP teu dikonci nalika <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> diajar. Ngan tinggalkeun di tempat nu anjeun percaya.</string>
+  <string name="keep_tap_to_stop">Ketok di mana waé pikeun eureun</string>
+  <string name="keep_stop_done_title">Sadaya réngsé</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> geus diajar sadaya berkas anjeun. Pilarian geus apal sadayana ayeuna.</string>
+  <string name="keep_stop_battery_title">Eureun: batré lemah</string>
+  <string name="keep_stop_battery">Batré di handapeun 20 persén. Colokkeun cas, tuluy mimiti deui tina layar kamajuan.</string>
+  <string name="keep_stop_hot_title">Eureun: HP haneut</string>
+  <string name="keep_stop_hot">HP panas teuing, jadi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> eureun sangkan tiis heula. Anjeun bisa mimiti deui engké.</string>
+  <string name="keep_stop_unplugged_title">Eureun: cas dicabut</string>
+  <string name="keep_stop_unplugged">Colokkeun cas deui, tuluy mimiti deui tina layar kamajuan.</string>
+  <string name="keep_stop_charger_title">Nungguan cas</string>
+  <string name="keep_stop_charger">Maké batré, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ngan ngalakukeun pagawéan hampang, jeung éta geus réngsé. Colokkeun cas, tuluy mimiti deui.</string>
+  <string name="keep_stop_paused_title">Eureun: diajar direureuhkeun</string>
+  <string name="keep_stop_paused">Buka layar kamajuan dina <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pikeun ningali sababna jeung nuluykeun.</string>
+  <string name="keep_screen_will_sleep">Layar ayeuna bakal pareum sorangan kawas biasa.</string>
+  <string name="keep_close">Tutup</string>
+  <string name="section_photos_videos_count">Poto jeung video (%1$d)</string>
+  <string name="scope_add_files">Tambah berkas</string>
+  <string name="scope_added_files_one">Nambahkeun 1 folder tina berkas nu dipilih</string>
+  <string name="scope_added_files_many">Nambahkeun %1$d folder tina berkas nu dipilih</string>
+  <string name="scope_added_files_partial">Nambahkeun %1$d folder; %2$d berkas teu dirojong atawa ngan aya di cloud diliwatan.</string>
+  <string name="scope_add_files_bad">Teu bisa maca folder pikeun berkas éta. Pilih berkas nu disimpen dina HP ieu, lain item nu ngan aya di cloud.</string>
+  <string name="action_more_for_file">Tindakan séjénna pikeun %1$s</string>
+  <string name="action_open_containing_folder">Buka folder tempatna</string>
+  <string name="action_copy_file_path">Salin alamat berkas</string>
+  <string name="action_open_with">Buka maké…</string>
+  <string name="snack_path_copied">Alamat berkas disalin</string>
+  <string name="snack_no_folder_app">Euweuh aplikasi pangatur berkas pikeun muka folder ieu.</string>
+  <string name="report_copy">Salin laporan</string>
+  <string name="report_copied">Laporan disalin</string>
+  <string name="player_play">Puter</string>
+  <string name="player_pause">Reureuh</string>
+  <string name="player_rewind_10">Mundur 10 detik</string>
+  <string name="player_forward_10">Maju 10 detik</string>
+  <string name="player_jump_match">Luncat ka %1$s</string>
+  <string name="player_open_external">Buka dina aplikasi</string>
+  <string name="player_error">Berkas ieu teu bisa diputer di dieu.</string>
+  <string name="player_loading">Ngamuat pamuteran…</string>
+  <string name="player_seek_position">Posisi pamuteran</string>
+  <string name="action_preview">Pratinjau</string>
+  <string name="action_show_preview">Témbongkeun pratinjau</string>
+  <string name="preview_loading">Ngamuat pratinjau…</string>
+  <string name="preview_unavailable">Pratinjau teu sadia pikeun berkas ieu.</string>
+  <string name="preview_empty">Berkas ieu kosong.</string>
+  <string name="preview_truncated">Némbongkeun %1$d baris munggaran</string>
+  <string name="preview_bytes_truncated">Némbongkeun bagian munggaran berkas ieu</string>
+  <string name="preview_rows_cols">%1$d baris · %2$d kolom</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dikonci</string>
+  <string name="lock_body">Buka konci maké sidik ramo, raray, PIN, atawa pola HP anjeun.</string>
+  <string name="lock_button">Buka konci</string>
+  <string name="quick_device_locked">Buka konci HP anjeun pikeun néangan.</string>
+  <string name="lock_prompt_title">Buka konci <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Paké konci layar HP anjeun</string>
+  <string name="settings_section_privacy">Privasi</string>
+  <string name="privacy_lock_title">Konci <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Ménta sidik ramo, raray, PIN, atawa pola saméméh némbongkeun nanaon.</string>
+  <string name="privacy_lock_needs_screen_lock">Pasang konci layar dina HP anjeun heula (Setélan, Kaamanan). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> maké konci nu sarua.</string>
+  <string name="privacy_lock_on_prompt">Hurungkeun konci <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Pareuman konci <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Konci deui sanggeus</string>
+  <string name="privacy_lock_after_now">Unggal waktu</string>
+  <string name="privacy_lock_after_minutes">%1$d mnt</string>
+  <string name="privacy_lock_after_hint">Sabaraha lila <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bisa di tukang saméméh ménta konci deui. Ogé ngonci nalika layar pareum.</string>
+  <string name="privacy_recents_title">Sumputkeun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dina aplikasi panganyarna</string>
+  <string name="privacy_recents_hint">Kartu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jadi kosong dina daptar aplikasi panganyarna. Balukarna: tangkepan layar <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ogé diblokir.</string>
+  <string name="privacy_show_title">Témbongkeun hasil sénsitip</string>
+  <string name="privacy_show_hint">Pareum: berkas nu ditandaan sénsitip ku anjeun jeung berkas dina folder pribadi teu témbong dina hasil jeung panel gancang nepi ka anjeun muka koncina.</string>
+  <string name="privacy_show_prompt">Témbongkeun hasil sénsitip</string>
+  <string name="privacy_pin_note">Saha waé nu apal PIN HP anjeun bisa muka hasil sénsitip. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> teu boga PIN sorangan.</string>
+  <string name="privacy_no_screen_lock_note">HP anjeun teu boga konci layar, jadi saha waé nu nyekel bisa muka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jeung ningali sadayana. Pasang konci layar pikeun ngajagana.</string>
+  <string name="privacy_folders_title">Folder pribadi</string>
+  <string name="privacy_folders_hint">Sadayana di jero folder pribadi dianggap sénsitip. Béda jeung folder nu diliwatan, eusina tetep dibaca sangkan anjeun bisa néanganana sanggeus muka konci.</string>
+  <string name="privacy_folders_empty">Euweuh folder pribadi.</string>
+  <string name="privacy_folders_add">Tambah folder pribadi</string>
+  <string name="privacy_folders_bad">Folder éta teu bisa ditandaan pribadi. Pilih folder dina panyimpenan utama HP.</string>
+  <string name="privacy_folders_remove">Eureun nganggap %1$s pribadi</string>
+  <string name="privacy_folders_remove_prompt">Jieun folder teu pribadi</string>
+  <string name="onb_lock_title">Konci <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (opsional)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bisa ménta sidik ramo, raray, PIN, atawa pola HP anjeun saméméh némbongkeun nanaon, sangkan batur nu nyekel HP teu bisa néangan. Anjeun bisa ngarobah ieu dina Setélan.</string>
+  <string name="onb_lock_action">Hurungkeun konci</string>
+  <string name="onb_lock_on">Konci hurung</string>
+  <string name="onb_lock_no_screen_lock">HP anjeun tacan boga konci layar. Pasang heula dina Setélan HP pikeun maké ieu.</string>
+  <string name="privacy_hidden_chip">%1$d disumputkeun</string>
+  <string name="privacy_hidden_action">Témbongkeun</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="other">%1$d hasil sénsitip disumputkeun. Ketok dua kali pikeun muka konci jeung nempo.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Hasil sénsitip ditémbongkeun</string>
+  <string name="privacy_shown_action">Sumputkeun</string>
+  <string name="privacy_reveal_title">Témbongkeun hasil sénsitip</string>
+  <string name="privacy_reveal_subtitle">Paké konci layar HP anjeun</string>
+  <string name="action_mark_sensitive">Tandaan sénsitip</string>
+  <string name="action_unmark_sensitive">Lain sénsitip</string>
+  <string name="snack_marked_sensitive">Ditandaan sénsitip. Ayeuna disumputkeun tina hasil.</string>
+  <string name="snack_unmarked_sensitive">Teu sénsitip deui.</string>
+  <string name="sensitive_share_title">Bagikeun item sénsitip?</string>
+  <string name="sensitive_share_body">Anjeun nandaan ieu sénsitip. Saha waé nu narima bisa nyimpen jeung neruskeunana ka batur.</string>
+  <string name="sensitive_share_confirm">Bagikeun</string>
+  <string name="sensitive_copy_title">Salin item sénsitip?</string>
+  <string name="sensitive_copy_body">Anjeun nandaan ieu sénsitip. Naon waé nu ditémpélan bakal narima berkas aslina.</string>
+  <string name="sensitive_copy_confirm">Salin</string>
+  <string name="sensitive_cancel">Batal</string>
+  <string name="settings_section_previews">Pratinjau</string>
+  <string name="settings_blur_title">Burkeun pratinjau nu katémbongna pribadi</string>
+  <string name="settings_blur_hint">Otomatis, jadi bisa salah. Ngan gambar leutikna nu diburkeun; berkasna tetep kapanggih. Ketok ikon panon pikeun nempo.</string>
+  <string name="settings_blur_panel_title">Burkeun dina pilarian gancang</string>
+  <string name="settings_blur_panel_hint">Otomatis, jadi bisa salah. Hurung ti mimiti di dieu sabab panel muka di luhureun aplikasi séjén. Nempo gambar butuh HP dibuka koncina.</string>
+  <string name="settings_blur_needs_pack">Butuh tambahan \"Burkeun pratinjau nu katémbongna pribadi\" di handap. Saméméh ditambah, euweuh nu diburkeun.</string>
+  <string name="action_show_picture">Témbongkeun gambar</string>
+  <string name="preview_hidden">pratinjau disumputkeun, meureun pribadi</string>
+  <string name="preview_checking">pratinjau disumputkeun nepi ka dipariksa</string>
+  <string name="quick_unlock_to_show">Buka konci HP anjeun pikeun nempo gambar ieu.</string>
+  <string name="quick_name">Pilarian gancang</string>
+  <string name="quick_shortcut_long">Pilari berkas anjeun kalayan gancang</string>
+  <string name="quick_widget_hint">Pilari berkas anjeun</string>
+  <string name="quick_widget_description">Kotak pilarian nu muka pilarian gancang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> di luhureun aplikasi nu keur anjeun buka.</string>
+  <string name="quick_hint">Pilari berkas anjeun</string>
+  <string name="quick_close">Tutup pilarian gancang</string>
+  <string name="quick_clear">Bersihan</string>
+  <string name="quick_nothing">Euweuh nu kapanggih pikeun “%1$s”.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> masih diajar berkas anjeun, jadi ieu bisa robah.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tacan maca berkas anjeun. Buka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pikeun mimiti.</string>
+  <string name="quick_open_findr">Buka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Keur néangan hartina…</string>
+  <string name="quick_copied">Disalin. Témpélkeun dina obrolan.</string>
+  <string name="quick_copy_failed">Teu bisa nyalin berkas ieu.</string>
+  <string name="quick_no_app">Euweuh aplikasi nu bisa muka berkas ieu.</string>
+  <string name="quick_add_tile_title">Tambah Pilarian gancang kana setélan gancang?</string>
+  <string name="quick_add_tile_body">Tuluy anjeun bisa néangan berkas tina aplikasi naon waé ukur ku dua usapan.</string>
+  <string name="quick_add_tile_yes">Tambah ubin</string>
+  <string name="quick_add_tile_no">Entong ayeuna</string>
+  <string name="quick_widget_hint_expanded">Pilari poto, PDF, sora…</string>
+  <string name="quick_widget_chip_photos">Poto</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Layar</string>
+  <string name="quick_widget_chip_voice">Sora</string>
+  <string name="quick_widget_chip_video">Video</string>
+  <string name="quick_full_app">Aplikasi lengkep</string>
+  <string name="quick_settings_card_title">Pilari tina layar utama</string>
+  <string name="quick_settings_card_body">Tambah kotak pilarian kana layar utama pikeun manggihan poto, kuitansi, jeung catetan tina aplikasi naon waé.</string>
+  <string name="quick_settings_add_widget">Tambah ka Layar Utama</string>
+  <string name="quick_settings_add_tile">Tambah ubin Setélan Gancang</string>
+  <string name="quick_settings_pin_manual_hint">Pencét lila layar utama, buka Widgét, tuluy pilih <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Pariksa layar utama pikeun nempatkeun kotak pilarian.</string>
+  <string name="quick_settings_tile_added">Ubin pilarian gancang ditambahkeun.</string>
+  <string name="quick_share_action">Bagikeun</string>
+  <string name="quick_calc_label">Hasil</string>
+  <string name="quick_calc_copy">Salin</string>
+  <string name="quick_calc_copied">Disalin</string>
+  <string name="settings_storage_remove_named">Pupus <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Témbongkeun téks lengkep <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Sumputkeun téks lengkep <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Masalah</string>
+  <string name="action_find_similar">Pilari nu sarupa</string>
+  <string name="action_find_similar_help">Pilari nu sarupa némbongkeun poto nu katémbongna sarua jeung ieu.</string>
+  <string name="similar_chip">Sarupa jeung %1$s</string>
+  <string name="similar_remove">Eureun néangan nu sarupa</string>
+  <string name="similar_nothing_body">Tacan aya dina berkas anjeun nu katémbong sarupa jeung %1$s.</string>
+  <string name="sort_best">Pangcocogna</string>
+  <string name="sort_newest">Tanggal dirobah (panganyarna)</string>
+  <string name="sort_oldest">Tanggal dirobah (pangheubeulna)</string>
+  <string name="sort_created_newest">Tanggal dijieun (panganyarna)</string>
+  <string name="sort_created_oldest">Tanggal dijieun (pangheubeulna)</string>
+  <string name="sort_largest">Panggedéna</string>
+  <string name="sort_smallest">Pangleutikna</string>
+  <string name="sort_name">A nepi ka Z</string>
+  <string name="sort_chip_best">Cocog</string>
+  <string name="sort_chip_newest">Anyar</string>
+  <string name="sort_chip_oldest">Heubeul</string>
+  <string name="sort_chip_created_newest">Dijieun</string>
+  <string name="sort_chip_created_oldest">Dijieun</string>
+  <string name="sort_chip_largest">Gedé</string>
+  <string name="sort_chip_smallest">Leutik</string>
+  <string name="sort_chip_name">Ngaran</string>
+  <string name="sort_group">Urutkeun dumasar</string>
+  <string name="subtype_group">Jenis berkas</string>
+  <string name="subtype_all">Sadaya jenis</string>
+  <string name="subtype_remove">Pupus saringan jenis berkas</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Téks &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Téks / MD</string>
+  <string name="subtype_code_menu">Kode &amp; Data (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Kode / Data</string>
+  <string name="view_mode_group">Mode pidangan</string>
+  <string name="view_grid">Kotak</string>
+  <string name="view_list">Daptar</string>
+  <string name="label_modified_short">Dirobah %1$s</string>
+  <string name="label_created_short">Dijieun %1$s</string>
+  <string name="date_any_time">Tanggal</string>
+  <string name="date_group">Tanggal</string>
+  <string name="date_today">Poé ieu</string>
+  <string name="date_yesterday">Kamari</string>
+  <string name="date_this_week">Minggu ieu</string>
+  <string name="date_last_week">Minggu kamari</string>
+  <string name="date_this_month">Bulan ieu</string>
+  <string name="date_last_month">Bulan kamari</string>
+  <string name="date_this_year">Taun ieu</string>
+  <string name="date_last_year">Taun kamari</string>
+  <string name="date_weekend">Ahir minggu kamari</string>
+  <string name="date_last_night">Tadi peuting</string>
+  <string name="date_this_morning">Isuk ieu</string>
+  <string name="date_this_afternoon">Soré ieu</string>
+  <string name="date_this_evening">Peuting ieu</string>
+  <string name="date_yesterday_morning">Kamari isuk</string>
+  <string name="date_yesterday_afternoon">Kamari soré</string>
+  <string name="date_yesterday_evening">Kamari peuting</string>
+  <string name="date_pick_range">Pilih tanggal…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Pupus saringan tanggal</string>
+  <string name="date_from_words">%1$s, tina kecap pilarian anjeun</string>
+  <string name="date_picker_title">Pilih poé mimiti jeung panungtung</string>
+  <string name="date_picker_ok">Terapkeun</string>
+  <plurals name="date_past_days">
+    <item quantity="other">%d poé panungtung</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="other">%d minggu panungtung</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="other">%d bulan panungtung</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="other">%d taun panungtung</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="other">%d poé ka tukang</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="other">%d minggu ka tukang</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="other">%d bulan ka tukang</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="other">%d taun ka tukang</item>
+  </plurals>
+  <string name="action_select">Pilih</string>
+  <plurals name="select_count">
+    <item quantity="other">%d dipilih</item>
+  </plurals>
+  <string name="select_all">Pilih sadaya</string>
+  <string name="select_none">Teu milih</string>
+  <string name="select_exit">Eureun milih</string>
+  <string name="select_share_limit">Anjeun bisa ngabagikeun nepi ka %d berkas sakaligus.</string>
+  <string name="sensitive_share_body_many">Sababaraha berkas ieu ditandaan sénsitip. Saha waé nu narima bisa nyimpen jeung neruskeunana ka batur.</string>
+  <string name="sensitive_copy_body_many">Sababaraha berkas ieu ditandaan sénsitip. Naon waé nu ditémpélan bakal narima berkas aslina.</string>
+  <string name="snack_marked_sensitive_many">Ditandaan sénsitip. Ayeuna disumputkeun tina hasil.</string>
+  <string name="snack_unmarked_sensitive_many">Tanda dipupus. Bisa témbong dina hasil deui.</string>
+  <string name="nothing_in_dates">Euweuh nu kapanggih dina %1$s. Coba tanggal séjén.</string>
+  <string name="pack_speech_lg_name">Omongan dina Luganda</string>
+  <string name="pack_speech_nyn_name">Omongan dina Runyankole</string>
+  <string name="pack_speech_ach_name">Omongan dina Acholi</string>
+  <string name="pack_speech_sw_name">Omongan dina Swahili</string>
+  <string name="pack_speech_xog_name">Omongan dina Lusoga (béta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Swahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Manggihan naon nu diucapkeun dina pesen sora jeung video basa %1$s, nu teu bisa dibaca ku pilarian omongan basa Inggris. Dina tés urang, pesen sora nu bener jadi kahiji %2$d%% tinimbang %3$d%% tanpa ieu.</string>
+  <string name="pack_speech_language_cost">Maca omongan nu lain basa Inggris dua kali, jadi berkas éta leuwih lila dibaca, sarta teu sampurna: bisa aya sababaraha kecap nu salah. Omongan basa Inggris dibaca persis kawas saméméhna. Hiji basa omongan sakali waktu; ngan butuh mémori tambahan nalika jalan.</string>
+  <string name="switch_on">Hurung</string>
+  <string name="switch_off">Pareum</string>
+  <string name="language_title">Pilih basa anjeun</string>
+  <string name="language_intro">Layar <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bakal maké basa ieu. Anjeun bisa ngarobahna engké dina Setélan.</string>
+  <string name="language_system">Basa HP</string>
+  <string name="language_system_hint">Nuturkeun setélan HP anjeun</string>
+  <string name="language_preview">Pratinjau</string>
+  <string name="settings_language">Basa</string>
+  <plurals name="search_status_so_far">
+    <item quantity="other">%1$d nepi ka ayeuna · harti sakedap deui</item>
+  </plurals>
+  <string name="search_status_words">Kecap ayeuna · harti sakedap deui</string>
+  <plurals name="search_status_found">
+    <item quantity="other">%1$d kapanggih</item>
+  </plurals>
+  <string name="action_share_file">Bagikeun %1$s</string>
+  <string name="action_copy_file">Salin %1$s</string>
+  <string name="preview_hidden_words">Katémbongna pribadi · ketok pikeun nempo</string>
+  <string name="preview_checking_words">Keur mariksa · ketok pikeun nempo</string>
+  <string name="filter_group">Témbongkeun berkas naon</string>
+  <string name="typing_learning">Masih diajar: %1$s tina %2$s · hasil séjén bisa mucunghul</string>
+  <string name="typing_learning_charger">Masih diajar: %1$s tina %2$s · sésana nalika dicas</string>
+  <string name="typing_learning_paused">Geus diajar %1$s tina %2$s nepi ka ayeuna · hasil séjén bisa mucunghul</string>
+  <string name="settings_colours">Warna</string>
+  <string name="colours_sunlight">Cahya Panonpoé</string>
+  <string name="colours_sunlight_hint">Kertas haneut jeung hiji konéng, gampang dibaca dina cahya panonpoé caang.</string>
+  <string name="colours_wallpaper">Warna wallpaper</string>
+  <string name="colours_wallpaper_hint">Nyokot warnana tina wallpaper anjeun, jeung robah nalika wallpaperna diganti.</string>
+  <string name="settings_brightness">Caang atawa poék</string>
+  <string name="strip_group">Gambar tina video kira-kira %1$s</string>
+  <string name="strip_open_at">Buka video dina %1$s</string>
+  <string name="strip_open_at_match">Buka video dina %1$s, bagian nu cocog</string>
+  <string name="strip_peek_label">Témbongkeun gambar di sabudeureun waktu ieu</string>
+  <string name="strip_peek_around">Kira-kira %1$s</string>
+  <string name="strip_peek_hint">Ketok gambar pikeun muka video di bagian éta.</string>
+</resources>

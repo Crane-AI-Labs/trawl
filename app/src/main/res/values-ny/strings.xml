@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Chikalata</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Chithunzi</string>
+  <string name="kind_screenshot">Chithunzi cha sikirini</string>
+  <string name="kind_video">Vidiyo</string>
+  <string name="kind_audio">Odiyo</string>
+  <string name="kind_other">Fayilo</string>
+  <string name="filter_all">Zonse</string>
+  <string name="filter_photos">Zithunzi</string>
+  <string name="filter_screenshots">Zithunzi za sikirini</string>
+  <string name="filter_videos">Mavidiyo</string>
+  <string name="filter_documents">Zikalata</string>
+  <string name="filter_audio">Odiyo</string>
+  <string name="kind_plural_screenshots">Zithunzi za sikirini</string>
+  <string name="kind_plural_photos">Zithunzi</string>
+  <string name="kind_plural_documents">Zikalata ndi maPDF</string>
+  <string name="kind_plural_videos">Mavidiyo</string>
+  <string name="kind_plural_audio">Odiyo</string>
+  <string name="section_photos_videos">Zithunzi ndi mavidiyo</string>
+  <string name="section_documents_text">Zikalata ndi malemba</string>
+  <string name="section_recent_documents">Zikalata zaposachedwa</string>
+  <string name="section_recent_photos_videos">Zithunzi ndi mavidiyo aposachedwa</string>
+  <string name="badge_page">ts. %1$d</string>
+  <string name="badge_at_time">pa %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">tsamba %d</item>
+    <item quantity="other">masamba %d</item>
+  </plurals>
+  <string name="action_open">Tsegulani</string>
+  <string name="action_share">Gawani</string>
+  <string name="action_copy">Koperani</string>
+  <string name="action_show_folder">Onetsani mu foda</string>
+  <string name="action_more">Zochita zina</string>
+  <string name="snack_copied">Zakoperedwa</string>
+  <string name="meter_title_not_started">Sizinayambe kuwerenga</string>
+  <string name="meter_title_scanning">Ikuyang\'ana mufoni yanu</string>
+  <string name="meter_title_indexing">Ikuphunzira mafayilo anu</string>
+  <string name="meter_title_needs_models">Ikudikira mamodelo ofufuzira</string>
+  <string name="meter_title_up_to_date">Zonse zatha</string>
+  <string name="meter_title_error">Chinachake chalakwika</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> idzayamba ikangotha kuona mafayilo anu.</string>
+  <string name="meter_sub_scanning">Mafayilo %1$s apezeka mpaka pano.</string>
+  <string name="meter_sub_names_first">Mayina ndi mawu choyamba, kuti muthe kuyamba kufufuza kale.</string>
+  <string name="meter_sub_progress_eta">%1$s pa %2$s zamveka · kwatsala pafupifupi %3$s</string>
+  <string name="meter_sub_progress_estimating">%1$s pa %2$s zamveka · ikuwerengera nthawi yotsala</string>
+  <string name="meter_sub_needs_charger">Mayina ndi mawu pano. Kumvetsa tanthauzo kumayamba mukamachaja.</string>
+  <string name="meter_sub_needs_models">Mayina ndi mawu zikugwira ntchito pano. Kumvetsa tanthauzo kumayamba mamodelo akakhala pafoni yanu.</string>
+  <string name="meter_sub_reembed">Ikusintha zithunzi ndi modero yatsopano: %1$s pa %2$s. Kufufuza kukugwirabe ntchito.</string>
+  <string name="meter_sub_reembed_eta">Ikusintha zithunzi ndi modero yatsopano: %1$s pa %2$s · kwatsala pafupifupi %3$s</string>
+  <string name="meter_sub_reembed_battery">Ikusintha zithunzi ndi modero yatsopano: %1$s pa %2$s. Zotsala zipitirira mukamachaja.</string>
+  <string name="meter_sub_light_reading">Ikuwerenga zithunzi zanu kuti mufufuze mwachangu. Ubwino wonse umamalizika mukamachaja.</string>
+  <string name="meter_sub_light_done">Zonse zikhoza kufufuzidwa tsopano. Ubwino wonse umamalizika mukamachaja.</string>
+  <string name="meter_sub_paused">%1$s pa %2$s zamveka. Kufufuza kukugwirabe ntchito.</string>
+  <string name="meter_sub_up_to_date">Mafayilo %1$s ali okonzeka kufufuzidwa.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">Mafayilo %1$s ali okonzeka kufufuzidwa. %2$d silinawerengedwe, koma mutha kulipezabe ndi dzina.</item>
+    <item quantity="other">Mafayilo %1$s ali okonzeka kufufuzidwa. %2$d sanawerengedwe, koma mutha kuwapezabe ndi dzina.</item>
+  </plurals>
+  <string name="meter_sub_error">Dinani kuti muone zambiri.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d pa zana zamveka.</string>
+  <string name="meter_open_details">Onetsani zambiri zakuwerenga</string>
+  <string name="pause_not_charging">Ikudikira chaja</string>
+  <string name="pause_not_charging_detail">Kuwerenga zonse mwatsatanetsatane kumagwiritsa ntchito batire lambiri, choncho <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> imachita gawo limenelo foni ikamachaja. Kufufuza kumagwira ntchito panthawiyi.</string>
+  <string name="pause_too_hot">Ikuziziritsa</string>
+  <string name="pause_too_hot_detail">Foni yatentha, choncho <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yapuma kaye kuti iiteteze. Idzapitirira yokha foni ikazizira.</string>
+  <string name="pause_battery_low">Batire latsika</string>
+  <string name="pause_battery_low_detail">Batire lili pansi pa 30%%, choncho <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikuwerenga mayina ndi mawu okha kuti isunge latsala. Idzapitirira yokha foni ikachaja.</string>
+  <string name="pause_user">Mwayimitsa kaye</string>
+  <string name="pause_user_detail">Kuwerenga kwayimitsidwa. Kufufuza kukugwirabe ntchito pa zomwe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yaphunzira kale.</string>
+  <string name="pause_no_permission">Ikufunika chilolezo cha mafayilo anu</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> siingathe kuona mafayilo anu mpaka mutalola Chilolezo cha mafayilo onse. Imawerenga okha ndipo sisintha chilichonse.</string>
+  <string name="pause_storage_low">Malo osungira pafoni atsala pang\'ono kudzaza</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikufuna malo ochepa kuti isunge mndandanda wake. Chotsani zina ndipo ipitirira.</string>
+  <string name="action_pause">Imitsani kaye</string>
+  <string name="action_resume">Pitirizani</string>
+  <string name="action_read_on_battery">Werengani pa batire komabe</string>
+  <string name="action_allow_access">Lolani kulowa</string>
+  <string name="action_free_space">Pezani malo</string>
+  <string name="action_retry">Yesaninso</string>
+  <string name="eta_under_minute">pansi pa mphindi imodzi</string>
+  <string name="eta_minutes">mph. %d</string>
+  <string name="eta_hours_single">maola %d</string>
+  <string name="eta_hours_range">maola %1$d mpaka %2$d</string>
+  <string name="eta_while_charging">%1$s pa chaja</string>
+  <string name="sheet_title">Ikuwerenga mafayilo anu</string>
+  <string name="sheet_detail_up_to_date">Fayilo iliyonse yomwe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikhoza kuona yakonzeka. Zatsopano zimatengedwa zikangofika.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikupanga mndandanda wa mafayilo anu. Izi zimatenga mphindi imodzi kapena ziwiri.</string>
+  <string name="sheet_detail_light_on_battery">Mayina ndi mawu zikuwerengedwa pano ndipo zithunzi zikuyang\'anidwa mwachangu, kotero kufufuza kukugwira kale ntchito. Ubwino wonse, womwe umapereka zotsatira zabwino kwambiri, umamalizika foni ikamachaja.</string>
+  <string name="sheet_detail_needs_charger">Mayina ndi mawu zikuwerengedwa pano, kotero kufufuza kukugwira kale ntchito. Kumvetsa zomwe zili muzithunzi ndi zikalata kumayamba foni ikamachaja.</string>
+  <string name="sheet_detail_needs_models">Mayina ndi mawu zikuwerengedwa pano, kotero kufufuza kukugwira kale ntchito. Kumvetsa zomwe zili muzithunzi ndi zikalata kumayamba mamodelo ofufuzira akakhala pafoni. Kuchaja sikudzayambitsa izi zisanachitike.</string>
+  <string name="sheet_detail_indexing">Mayina ndi mawu zimayamba, kotero kufufuza kumagwira ntchito mwachangu. Kumvetsa zomwe zili muzithunzi ndi zikalata kumatenga nthawi yayitali, ndipo ndikwabwino kuchita usiku pachaja.</string>
+  <string name="sheet_detail_error">Kuwerenga kwayima mwadzidzidzi. Zotsatira zanu zakale ndi zotetezeka.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> siinayambe kuwerenga.</string>
+  <string name="sheet_by_kind">Malinga ndi mtundu wa fayilo</string>
+  <string name="sheet_reading_now">Ikuwerenga tsopano</string>
+  <string name="sheet_resumes_by_itself">Idzapitirira yokha izi zikakonzedwa.</string>
+  <string name="level_searchable">Zofufuzika ndi dzina ndi mawu</string>
+  <string name="level_searchable_hint">Mwachangu. Zimakuthandizani kupeza fayilo ndi zomwe zalembedwa mmenemo.</string>
+  <string name="level_understood">Zamveka ndi tanthauzo</string>
+  <string name="level_understood_hint">Pang\'onopang\'ono. Zimakuthandizani kupeza fayilo ndi zomwe ikunena.</string>
+  <string name="level_quicklook">Kuyang\'ana mwachangu: zithunzi ndi mavidiyo</string>
+  <string name="level_quicklook_hint">Mwachangu. Modero yaying\'ono imapeza zithunzi ndi zomwe zili mmenemo, pofufuza m\'Chingerezi. Zambiri zonse zimalowa m\'malo mwake chithunzi chilichonse chikamveka.</string>
+  <string name="meter_quicklook">Kuyang\'ana mwachangu: zithunzi %1$s pa %3$s · Zambiri zonse: %2$s pa %3$s</string>
+  <string name="level_a11y">%1$s: %2$s pa %3$s</string>
+  <string name="count_of">%1$s pa %2$s</string>
+  <string name="stat_time_left">Nthawi yotsala</string>
+  <string name="stat_speed">Liwiro</string>
+  <string name="stat_index_size">Kukula kwa mndandanda</string>
+  <string name="stat_model_size">Kukula kwa modero</string>
+  <string name="stat_when_charging">Imayamba pa chaja</string>
+  <string name="stat_estimating">Ikuwerengera</string>
+  <string name="stat_measuring">Ikuyeza</string>
+  <string name="stat_done">Zatha</string>
+  <string name="stat_rate_value">mafayilo %1$s/ola</string>
+  <string name="onb_next">Zotsatira</string>
+  <string name="onb_back">Bwererani</string>
+  <string name="onb_start">Yambani <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikufunika Chilolezo cha mafayilo onse isanayambe</string>
+  <string name="onb_allow_access">Lolani mafayilo</string>
+  <string name="onb_page_of">Gawo %1$d pa %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> imapeza zikalata, zithunzi ndi zithunzi za sikirini zanu malinga ndi zomwe zimanena ndi zomwe zimaonetsa.</string>
+  <string name="welcome_point_ai_body">AI yomwe imamvetsa mafayilo anu imagwira ntchito pafoni ino. Palibe chomwe chimatumizidwa ku seva.</string>
+  <string name="welcome_point_reads_title">Imawerenga mafayilo anu okha</string>
+  <string name="welcome_point_reads_body">Sisintha, kusuntha kapena kufufuta chilichonse. Mutha kufufuta zomwe yaphunzira nthawi iliyonse.</string>
+  <string name="onb_choose_folders">Sankhani mafoda</string>
+  <string name="onb1_eyebrow">Chinsinsi mwachibadwa</string>
+  <string name="onb1_title">Mafayilo anu satuluka mufoni ino.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> imapeza zikalata, maPDF, zithunzi za sikirini, zithunzi, mameme ndi mavidiyo ndi zomwe zimanena ndi zomwe zimaonetsa. Zonsezi zimachitika pano, pafoni ino.</string>
+  <string name="onb1_point_internet_title">Palibe chilolezo cha intaneti</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> siingathe kulumikizana ndi intaneti n\'komwe. Android yokha imayiletsa kutumiza chilichonse kunja.</string>
+  <string name="onb1_point_model_title">AI imakhala pafoni yanu</string>
+  <string name="onb1_point_model_body">Modero yomwe imamvetsa mafayilo anu, EmbeddingGemma 2 ya Google, imagwira ntchito pafoni ino. Palibe chomwe chimatumizidwa ku seva kuti chimveke.</string>
+  <string name="onb1_point_delete_title">Inu muli ndi ulamuliro</string>
+  <string name="onb1_point_delete_body">Lumphani foda iliyonse, kapena fufutani zonse zomwe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yaphunzira, nthawi iliyonse yomwe mukufuna.</string>
+  <string name="onb2_eyebrow">Zomwe zidzachitike</string>
+  <string name="onb2_title">Kufufuza kumagwira ntchito m\'mphindi. Kumvetsa kumatenga usiku umodzi.</string>
+  <string name="onb2_step1_title">M\'mphindi zochepa</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> imapanga mndandanda wa mafayilo anu ndikuphunzira mayina awo ndi mawu omwe ali mkati mwawo. Mutha kufufuza nthawi yomweyo.</string>
+  <string name="onb2_step2_title">M\'maola otsatira</string>
+  <string name="onb2_step2_body">Kenako imaphunzira zomwe zili m\'chithunzi chilichonse ndi chikalata, kotero kufufuza monga “risiti ya ndalama za sukulu” kumapeza choyenera ngakhale mawu amenewo mulibe mmenemo. Iyi ndi ntchito yapang\'onopang\'ono pafoni.</string>
+  <string name="onb2_step3_title">Makamaka ikamachaja</string>
+  <string name="onb2_step3_body">Kuti musunge batire lanu, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> imachita gawo lapang\'onopang\'ono pa chaja. Siyani yolumikizidwa usiku umodzi wokha. Mutha kuona momwe ikuyendera, kuyimitsa, kapena kusintha izi nthawi iliyonse.</string>
+  <string name="onb3_eyebrow">Zilolezo ziwiri</string>
+  <string name="onb3_title">Lolani <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ione mafayilo anu</string>
+  <string name="onb3_files_title">Chilolezo cha mafayilo onse</string>
+  <string name="onb3_files_body">Chofunikira kuti ione mafayilo mu foda iliyonse, monga zikalata za WhatsApp. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> imangowerenga okha. Sisintha, kusuntha kapena kufufuta chilichonse.</string>
+  <string name="onb3_files_action">Tsegulani zokonda</string>
+  <string name="onb3_files_granted">Zaloledwa</string>
+  <string name="onb3_files_hint">Pamndandanda umene utseguke, yatsani “Lolani kulowa kuyang\'anira mafayilo onse”, kenako bwerani.</string>
+  <string name="onb3_notif_title">Zidziwitso (ngati mukufuna)</string>
+  <string name="onb3_notif_body">Kuti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ingokuuzani yokha ikamaliza kuwerenga. Palibe china.</string>
+  <string name="onb3_notif_action">Lolani</string>
+  <string name="onb3_notif_granted">Zaloledwa</string>
+  <string name="onb4_eyebrow">Zowonjezera zosankha</string>
+  <string name="onb4_title">Onjezani zowonjezera?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> imagwira ntchito popanda izi. Chilichonse chimapangitsa chinthu chimodzi kukhala chabwinoko. Chilichonse ndi fayilo yomwe mumakopera mu Downloads, chifukwa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> silowa pa intaneti.</string>
+  <string name="onb4_add">Onjezani</string>
+  <string name="onb4_not_now">Osati tsopano</string>
+  <string name="onb4_added">Zaonjezedwa</string>
+  <string name="onb4_skipped">Zalumphidwa. Mutha kuzionjeza pambuyo pake.</string>
+  <string name="onb4_footer">Mutha kusintha izi pambuyo pake mu Zokonda → Zowonjezera.</string>
+  <string name="search_hint">Fufuzani mafayilo anu</string>
+  <string name="search_hint_a11y">Fufuzani mafayilo anu ndi zomwe amanena kapena kuonetsa</string>
+  <string name="search_clear">Chotsani kufufuza</string>
+  <string name="search_searching">Ikufufuza</string>
+  <string name="search_settings">Zokonda</string>
+  <string name="search_nothing_title">Palibe chomwe chapezeka</string>
+  <string name="search_nothing_body">Palibe fayilo yofanana ndi “%1$s”.</string>
+  <string name="search_nothing_try_all">Yesani mawu ochepa kapena osiyana, kapena fufuzani mu Zonse.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikuphunzirabe mafayilo anu, choncho izi zikhoza kusintha. Yesaninso pambuyo pake.</string>
+  <string name="search_repairing_note">Kufufuza kukudzikonzanso. Mayina ndi mawu zikugwirabe ntchito; kufufuza ndi tanthauzo kubwerera m\'mphindi zochepa.</string>
+  <string name="search_incomplete_note">Mayina ndi mawu zikugwira ntchito pano. Kufufuza ndi tanthauzo kukuphunziridwabe, choncho zotsatira zina zikhoza kuoneka.</string>
+  <string name="search_incomplete_note_charger">Mayina ndi mawu zikugwira ntchito pano. Kufufuza ndi tanthauzo (monga “boda” pa chithunzi cha njinga yamoto) kumayamba foni ikamachaja.</string>
+  <string name="search_weak_toggle">Zotsatira zofooka (%1$d)</string>
+  <string name="search_weak_only">Palibe zotsatira zamphamvu. Izi ndi zapafupi kwambiri.</string>
+  <string name="search_weak_expand">Onetsani zotsatira zofooka</string>
+  <string name="search_weak_collapse">Bisani zotsatira zofooka</string>
+  <string name="search_fresh_title">Palibe chowonetsa pano</string>
+  <string name="search_fresh_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikangoona mafayilo anu, zatsopano zimaoneka pano. Lembani pamwamba kuti mufufuze.</string>
+  <string name="search_recent_empty_filter">Palibe mafayilo amtundu uwu pano.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> siinathe kuona mafayilo anu</string>
+  <string name="access_banner_body">Lolani Chilolezo cha mafayilo onse kuti iwawerenge. Sisintha chilichonse.</string>
+  <string name="snack_no_app">Palibe pulogalamu pafoni ino yomwe ingatsegule fayilo iyi.</string>
+  <string name="snack_sample">Iyi ndi fayilo yachitsanzo, choncho siingatsegulidwe.</string>
+  <string name="settings_title">Zokonda</string>
+  <string name="settings_back">Bwererani</string>
+  <string name="settings_section_reading">Kuwerenga</string>
+  <string name="learn_speed_title">Liwiro lophunzira</string>
+  <string name="learn_gentle">Modekha</string>
+  <string name="learn_gentle_hint">Imawerenga ikamachaja kokha, ndi zingwe zochepa. Batire ndi kutentha kochepa; chilichonse chatsopano chimadikira chaja.</string>
+  <string name="learn_balanced">Mwachizolowezi</string>
+  <string name="learn_balanced_hint">Njira yachizolowezi. Chaja imawerenga zithunzi zanu zonse; pa batire mafayilo atsopano ndi kuyang\'ana mwachangu zokha zimayenda.</string>
+  <string name="learn_fast">Mwachangu</string>
+  <string name="learn_fast_hint">Imawerenga zonse pa batire komanso imayima pokhapokha mukamagwiritsa ntchito pulogalamu ina. Imamaliza mwachangu, imagwiritsa ntchito batire lambiri ndipo imatentha kwambiri.</string>
+  <string name="settings_section_kinds">Zowerenga</string>
+  <string name="settings_recordings">Mauthenga a mawu ndi zojambulidwa</string>
+  <string name="settings_recordings_hint">Werengani zomwe zinanenedwa ndi zomwe zinamveka, kuti muthe kuzifufuza.</string>
+  <string name="settings_deeper">Kufufuza kwakuya kwa mawu (pang\'onopang\'ono): nyimbo ndi mawu ena</string>
+  <string name="settings_deeper_hint">Imapeza mawu malinga ndi momwe amamvekera, osati ndi mawu okha. Zimatenga masekondi pafupifupi 15 kuwerenga mphindi iliyonse ya mawu pafoni yachizolowezi.</string>
+  <string name="settings_section_addons">Zowonjezera</string>
+  <string name="addons_intro">Zowonjezera zosankha zomwe zimapangitsa kufufuza kukhala kwabwinoko. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> silowa pa intaneti, choncho chilichonse ndi fayilo yomwe mumakopera mu Downloads kaye. Zonse zimakhala pafoni ino.</string>
+  <string name="addons_status_not_added">Sinaonjezedwe</string>
+  <string name="addons_status_adding">Ikuonjeza</string>
+  <string name="addons_status_added">Zaonjezedwa</string>
+  <string name="addons_status_soon">Zikubwera posachedwa</string>
+  <string name="addons_size">Kukula: %1$s</string>
+  <string name="addons_add">Onjezani</string>
+  <string name="addons_add_with_size">Onjezani (%1$s)</string>
+  <string name="addons_remove">Chotsani, imamasula %1$s</string>
+  <string name="addons_on">Zoyatsa</string>
+  <string name="addons_off">Zozimitsa</string>
+  <string name="addons_adding_pct">Ikuyang\'ana ndi kuonjeza… %1$d%%</string>
+  <string name="addons_adding">Ikuyang\'ana ndi kuonjeza…</string>
+  <string name="addons_try_again">Yesaninso</string>
+  <string name="addons_soon_hint">Zisakonzekere. Zizaoneka pano zikakonzeka.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> sinapeze %1$s mu Downloads. Ikopereni kumeneko, kenako yesaninso.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikufunika Chilolezo cha mafayilo onse kuti iwerenge Downloads. Chiyatseni, kenako yesaninso.</string>
+  <string name="addons_problem_bad">Fayilo yomwe ili mu Downloads yawonongeka kapena siyoyenera, choncho <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sinaigwiritse ntchito. Ikopereninso, kenako yesaninso.</string>
+  <string name="addons_problem_unavailable">Chowonjezera ichi sichingathe kuonjezedwa mu mtundu uwu pano.</string>
+  <string name="addons_add_title">Onjezani %1$s</string>
+  <string name="addons_add_install">Ikani</string>
+  <string name="addons_download_browser">Tsitsani mubulawuza</string>
+  <string name="addons_download_return_hint">Fayilo ikamaliza kutsitsidwa mu Downloads, bwererani pano ndikudina Ikani.</string>
+  <string name="addons_no_browser">Palibe pulogalamu yabulawuza yapezeka yotsegula ulalo wotsitsira.</string>
+  <string name="addons_remove_title">Chotsani %1$s?</string>
+  <string name="addons_remove_body">Izi zimamasula %1$s ndikuizimitsa. Mawu ndi matanthauzo omwe <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> yaphunzira kale amakhala mpaka mafayilo amenewo awerengedwenso. Mutha kuibwezeranso nthawi iliyonse.</string>
+  <string name="addons_remove_confirm">Chotsani</string>
+  <string name="settings_section_excluded">Mafoda olumphidwa</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> siidzawerenga chilichonse mkati mwa mafoda awa.</string>
+  <string name="settings_excluded_empty">Palibe. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> imawerenga foda iliyonse yomwe ikhoza kuona.</string>
+  <string name="settings_excluded_remove">Siyani kulumpha %1$s</string>
+  <string name="settings_excluded_bad">Foda imeneyo siingasankhidwe kuchokera pano. Sankhani imodzi yomwe ili pa malo akulu osungira a foni.</string>
+  <string name="onb_scope_eyebrow">Chisankho chanu</string>
+  <string name="scope_title">Kodi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ifufuze chiyani?</string>
+  <string name="scope_intro">Zimitsani chilichonse chomwe simukufuna kuti chipezeke. Mafayilo ake amachoka pakufufuza nthawi yomweyo, ndipo amabwerera mukayatsanso.</string>
+  <string name="scope_counts_unknown">Chiwerengero cha mafayilo chimaoneka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikangotha kuona mafayilo anu.</string>
+  <string name="scope_private">Mafoda obisika, mafoda omwe ali ndi .nomedia ndi mafoda achinsinsi a mapulogalamu ena sawonedwa kapena kuwerengedwa.</string>
+  <string name="scope_added_title">Mafoda omwe mwaonjeza</string>
+  <string name="scope_add">Onjezani foda</string>
+  <string name="scope_added_remove">Siyani kufufuza mu %1$s</string>
+  <string name="scope_exclude">Patulani foda</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">Fayilo %1$d inali yayikulu kwambiri pa memori ya foni ino, choncho inasiyidwa. Zina zonse zikhoza kufufuzidwa.</item>
+    <item quantity="other">Mafayilo %1$d anali akulu kwambiri pa memori ya foni ino, choncho anasiyidwa. Zina zonse zikhoza kufufuzidwa.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">Fayilo %1$d silinawerengedwe (lawonongeka, kapena ndi mtundu womwe foni ino siingatsegule). Mutha kulipezabe ndi dzina.</item>
+    <item quantity="other">Mafayilo %1$d sanawerengedwe (awonongeka, kapena ndi mtundu womwe foni ino siingatsegule). Mutha kuwapezabe ndi dzina.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">fayilo %1$s</item>
+    <item quantity="other">mafayilo %1$s</item>
+  </plurals>
+  <string name="scope_group_camera">Kamera</string>
+  <string name="scope_group_screenshots">Zithunzi za sikirini</string>
+  <string name="scope_group_whatsapp_images">Zithunzi za WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Mavidiyo a WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Zikalata za WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Mauthenga a mawu a WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Status ya WhatsApp</string>
+  <string name="scope_group_downloads">Zotsitsidwa</string>
+  <string name="scope_group_documents">Zikalata</string>
+  <string name="scope_group_music">Nyimbo ndi zojambulidwa</string>
+  <string name="scope_group_other">Mafoda ena</string>
+  <string name="settings_section_storage">Malo ogwiritsidwa ntchito</string>
+  <string name="settings_storage_index">Mndandanda wofufuzira</string>
+  <string name="settings_storage_model">Modero ya AI</string>
+  <string name="settings_delete">Fufutani zonse zomwe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikudziwa</string>
+  <string name="settings_delete_hint">Imafufuta zomwe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yawerenga kuchokera ku mafayilo anu, ndi mafayilo ake akanthawi. Mafayilo anu enieni sakhudzidwa.</string>
+  <string name="settings_delete_title">Fufutani zonse zomwe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikudziwa?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikufufuta mndandanda wake wa mafayilo anu tsopano: mayina awo, mawu omwe ali muzikalata zanu, malemba omwe inawerenga muzithunzi ndi zithunzi za sikirini, mawu omwe inalemba kuchokera ku mavidiyo ndi mauthenga a mawu, ndi zomwe AI yake inalemba pa fayilo iliyonse. Mafayilo ake akanthawi ndi malipoti a mavuto amachokanso.\n\nMafayilo anu enieni sakhudzidwa. Zokonda zanu zimakhala, kuphatikizapo mafoda omwe munalumpha.\n\n<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kenako imasiya kuwerenga. Kufufuza kumakhala kopanda kanthu mpaka mutadina Pitirizani.</string>
+  <string name="settings_delete_done">Zafufutidwa %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> yayimitsidwa mpaka mutadina Pitirizani.</string>
+  <string name="settings_storage_model_hint">Yofunikira pofufuza ndi tanthauzo.</string>
+  <string name="settings_storage_index_hint">Nkhokwe ya data ndi logi yake.</string>
+  <string name="settings_storage_estimate">Fayilo iliyonse ikawerengedwa</string>
+  <string name="settings_storage_estimate_value">Pafupifupi %1$s</string>
+  <string name="settings_storage_memory">Memori pofufuza</string>
+  <string name="settings_storage_memory_hint">Imasungidwa pokhapokha <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ikatsegulidwa. Pafupifupi %1$s fayilo iliyonse ikawerengedwa.</string>
+  <string name="settings_storage_remove">Chotsani</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sigwiritsa ntchito data ya foni: ilibe chilolezo cha intaneti.</string>
+  <string name="settings_delete_confirm">Fufutani</string>
+  <string name="settings_cancel">Letsani</string>
+  <string name="settings_section_appearance">Maonekedwe</string>
+  <string name="settings_theme_system">Dongosolo</string>
+  <string name="settings_theme_light">Kuwala</string>
+  <string name="settings_theme_dark">Mdima</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yayima mwadzidzidzi. Tumizani lipoti kuthandiza kukonza?</string>
+  <string name="report_card_body">Lipoti lilibe mayina a mafayilo, zofufuza kapena malemba kuchokera ku mafayilo anu. Mumaliwerenga kaye, ndipo palibe chomwe chimatumizidwa mpaka mutadina Tumizani mu pulogalamu yanu ya imelo.</string>
+  <string name="report_send">Tumizani</string>
+  <string name="report_not_now">Osati tsopano</string>
+  <string name="report_view">Onani lipoti</string>
+  <string name="report_close">Tsekani</string>
+  <string name="report_send_email">Tumizani pa imelo</string>
+  <string name="report_send_whatsapp">Tumizani pa WhatsApp</string>
+  <string name="report_send_whatsapp_file">Tumizani lipoti lonse mu WhatsApp</string>
+  <string name="report_no_email">Palibe pulogalamu ya imelo yapezeka pafoni ino. Gwiritsani ntchito Onani lipoti kuti muliwerenge, kapena ikani pulogalamu ya imelo.</string>
+  <string name="report_no_whatsapp">WhatsApp sinatseguke.</string>
+  <string name="report_building">Ikukonza lipoti…</string>
+  <string name="report_dialog_title">Lipoti la vuto</string>
+  <string name="report_dialog_hint">Izi ndi zonse zomwe zingatumizidwe. Mafayilo anu, mafoda ndi zofufuza mulibe mmenemo.</string>
+  <string name="settings_section_report">Nenani vuto</string>
+  <string name="settings_report_hint">Imatsegula pulogalamu yanu ya imelo ndi lipoti lokonzeka kutumizidwa. Lili ndi mtundu wa foni ndi wa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, ndi zolakwika zomwe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yaona, popanda mayina a mafayilo, zofufuza kapena malemba kuchokera ku mafayilo anu. Mumaliwerenga kaye, ndipo palibe chomwe chimatumizidwa mpaka mutadina Tumizani kumeneko.</string>
+  <string name="settings_report_note">Chalakwika n\'chiyani? (ngati mukufuna)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> imasunga malipoti osapitirira 10 pafoni ino, pafupifupi 100 KB. “Fufutani zonse zomwe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikudziwa” imawachotsa.</string>
+  <string name="settings_section_about">Zokhudza</string>
+  <string name="settings_about_version">Mtundu %1$s</string>
+  <string name="settings_about_model">Kufufuza kumagwira ntchito pa EmbeddingGemma 2 ya Google (Apache 2.0), kwathunthu pafoni ino.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ilibe chilolezo cha intaneti. Mafayilo anu ndi zomwe imaphunzira kuchokera mmenemo sizituluka pafoni.</string>
+  <string name="settings_about_maker">Yapangidwa ndi Crane AI Labs.</string>
+  <string name="settings_check_updates">Fufuzani zosintha</string>
+  <string name="settings_check_updates_hint">Imatsegula tsamba la zotsitsa mubulawuza yanu.</string>
+  <string name="settings_licences">Zilolezo ndi kuyamikira</string>
+  <string name="licences_title">Zilolezo ndi kuyamikira</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inamangidwa pa ntchito yomwe ili pansipa. Zidziwitso izi zimafunika ndi zilolezo, komanso ndi momwe timayamikira.</string>
+  <string name="licences_section_required">Zidziwitso</string>
+  <string name="licences_section_components">Zina zonse mu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Malemba onse a zilolezo</string>
+  <string name="licences_show">Onetsani malemba onse</string>
+  <string name="licences_hide">Bisani malemba onse</string>
+  <string name="settings_close">Tsekani</string>
+  <string name="section_apps">Mapulogalamu</string>
+  <string name="app_badge_label">Pulogalamu</string>
+  <string name="app_open_failed">Zinalephera kutsegula %1$s.</string>
+  <string name="bg_title">Foni ino imayimitsa mapulogalamu</string>
+  <string name="bg_body">Mafoni ena, kuphatikizapo ino, amayimitsa mapulogalamu sikirini ikazima, choncho <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> imaphunzira ikatsegulidwa. Kuti iphunzire zithunzi zambiri, gwiritsani ntchito Pitirizani kuphunzira pa chaja usiku.</string>
+  <string name="bg_open">Tsegulani zokonda za foni</string>
+  <string name="bg_settings_section">Pafoni ino</string>
+  <string name="bg_settings_hint">Mafoni ena, kuphatikizapo ino, amayimitsa mapulogalamu sikirini ikazima, choncho <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> imaphunzira ikatsegulidwa. Pa zithunzi zambiri, gwiritsani ntchito Pitirizani kuphunzira pa chaja. Zokonda za foni zili pansipa zimangolola pulogalamu kuyambanso foni ikazima ndi kuyakanso.</string>
+  <string name="bgs_title">Samsung ingayimitse pulogalamu iyi usiku</string>
+  <string name="bgs_body">Mafoni a Samsung akhoza kugoneka kapena kutseka mapulogalamu usiku, zomwe zimapangitsa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kusiya kuphunzira mafayilo anu. Mu Batire, sankhani Yosakhazikitsidwa malire (Unrestricted) pa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Tsegulani zokonda za batire</string>
+  <string name="bgx_title">Lolani <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ipitirize kuwerenga mukamagwiritsa ntchito zina</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> imawerenga mafayilo anu kumbuyo ndipo imayima nthawi iliyonse mukamagwiritsa ntchito pulogalamu ina. Izi zimangolola Android kuti isayigoneke.</string>
+  <string name="bgx_allow">Lolani kuwerenga kumbuyo</string>
+  <string name="bgx_not_now">Osati tsopano</string>
+  <string name="bgx_granted">Zaloledwa. Android siidzayigoneka.</string>
+  <string name="bgx_denied">Zakanidwa. Mutha kusintha izi pambuyo pake mu Zokonda.</string>
+  <string name="bgx_page_hint">Patsamba lomwe latseguka, sankhani “Unrestricted” (pa mafoni ena “Not optimised”), kenako bwerani.</string>
+  <string name="bento_offline_badge">POPANDA INTANETI</string>
+  <string name="bento_filter_by_kind">SEFANI NDI MTUNDU</string>
+  <string name="bento_files_offline">MAFAYILO %1$s POPANDA INTANETI</string>
+  <string name="bento_total_files_compact">mafayilo %1$s</string>
+  <string name="bento_open_filters">Tsegulani zosefera ndi kukonza</string>
+  <string name="bento_close_filters">Tsekani zosefera</string>
+  <string name="bento_expand_search">Kulitsani malo ofufuzira</string>
+  <string name="bento_search_placeholder_pill">Fufuzani</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Malo ofufuzira achepetsedwa, %1$s, %2$s. Dinani kuti mukulitse.</string>
+  <string name="bento_more_sorts">Njira zina zokonzera</string>
+  <string name="bento_sheet_dismiss_desc">Tsekani tsamba lazosefera</string>
+  <string name="topics_title">Mitu</string>
+  <string name="topics_subtitle">Zosonkhanitsidwa zokha m\'mafoda anu — palibe fayilo yosunthidwa</string>
+  <string name="topics_header_summary">mitu %1$s · mafayilo %2$s</string>
+  <string name="topics_card_meta">mafayilo %1$s · mafoda %2$s</string>
+  <string name="topics_loading">Ikufufuza mitu m\'mafayilo anu…</string>
+  <string name="topics_refresh">Tsitsimutsa mitu</string>
+  <string name="topics_empty_title">Palibe mitu pano</string>
+  <string name="topics_empty_body">Laibulale yanu ikamaliza kuwerenga mafayilo, zikalata ndi zithunzi zokhudzana zimaoneka pano zokha.</string>
+  <string name="clean_retry">Yesaninso</string>
+  <string name="organize_title">Konzani</string>
+  <string name="organize_subtitle">Onani mafoda anzeru musanasunthe chilichonse</string>
+  <string name="organize_storage_label">Malo osungira</string>
+  <string name="organize_strategy_smart">Mafoda anzeru</string>
+  <string name="organize_strategy_type">Ndi mtundu wa fayilo</string>
+  <string name="organize_strategy_date">Ndi tsiku</string>
+  <string name="organize_access_needed">Lolani chilolezo cha mafayilo onse kuti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ithe kusuntha mafayilo mu mafoda bwino.</string>
+  <string name="organize_allow_access">Lolani kulowa</string>
+  <string name="organize_scanning">Ikukonza malingaliro a mafoda…</string>
+  <string name="organize_no_folders">Palibe mafoda okonzeka kukonzedwa pano.</string>
+  <string name="organize_nothing_to_move">Foda iyi ikuoneka kale yokonzedwa bwino.</string>
+  <string name="organize_plan_summary">mafayilo %1$s mu mafoda %2$s</string>
+  <string name="organize_badge_existing">Foda yomwe ilipo</string>
+  <string name="organize_badge_new">Foda yatsopano</string>
+  <string name="organize_folder_count">mafayilo %1$s</string>
+  <string name="organize_apply_cta">Konzani mafayilo %1$s</string>
+  <string name="organize_applying">Ikukonza…</string>
+  <string name="organize_undo">Bwezerani</string>
+  <string name="organize_applied_summary">Mafayilo %1$s akonzedwa.</string>
+  <string name="organize_undone_summary">Mafayilo %1$s abwezeredwa komwe anali.</string>
+  <string name="datamap_title">Mapu Anu a Data</string>
+  <string name="datamap_counts">mafayilo %1$s · magulu a nyenyezi %2$s</string>
+  <string name="datamap_controls_hint">Kokani kuti muzungulire · Finyani kuti mukulitse · Dinani nyenyezi</string>
+  <string name="datamap_reset_view">Bwezeretsani maonekedwe</string>
+  <string name="datamap_close">Tsekani mapu a data</string>
+  <string name="datamap_loading">Ikujambula laibulale yanu…</string>
+  <string name="datamap_empty_title">Thambo lanu likadali chete</string>
+  <string name="datamap_empty_body">Mafayilo ena akawerengedwa, magulu a laibulale yanu adzaoneka pano.</string>
+  <string name="datamap_open_file">Tsegulani</string>
+  <string name="datamap_all_stars">Zonse</string>
+  <string name="datamap_zoom_in">Kulitsani</string>
+  <string name="datamap_zoom_out">Chepetsani</string>
+  <string name="bento_tools_heading">ZOSONKHANITSIDWA &amp; KUKONZA</string>
+  <string name="top_clean_action">Yeretsani</string>
+  <string name="clean_hub_title">Yeretsani</string>
+  <string name="clean_hub_tab_clean">Yeretsani</string>
+  <string name="clean_hub_tab_organize">Konzani</string>
+  <string name="clean_hub_refresh">Yang\'ananinso</string>
+  <string name="clean_scanning">Ikufufuza malo omwe mutha kumasula…</string>
+  <string name="clean_hero_reclaim_title">Masulani mpaka %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">makope owonjezera %1$s &amp; zithunzi zakale za sikirini zokonzeka kuyang\'anidwa</string>
+  <string name="clean_hero_large_only_title">%1$s mu mafayilo akulu</string>
+  <string name="clean_hero_large_only_subtitle">Palibe makope ofanana apezeka — yang\'anani mafayilo akulu %1$s ngati mukufuna malo</string>
+  <string name="clean_hero_tidy_title">Malo anu osungira akuoneka aukhondo</string>
+  <string name="clean_hero_tidy_subtitle">Palibe makope ofanana, zithunzi zojambulidwa motsatizana, kapena zithunzi zakale za sikirini zapezeka.</string>
+  <string name="clean_hero_cta_duplicates">Yang\'anani zofanana</string>
+  <string name="clean_hero_cta_similar">Yang\'anani zithunzi zofananirako</string>
+  <string name="clean_hero_cta_screenshots">Yang\'anani zithunzi zakale za sikirini</string>
+  <string name="clean_hero_cta_large">Yang\'anani mafayilo akulu</string>
+  <string name="clean_hero_cta_organize">Konzani mafoda</string>
+  <string name="clean_bucket_exact_title">Zofanana ndendende</string>
+  <string name="clean_bucket_exact_sub">Makope ofanana omwe akutenga malo owonjezera</string>
+  <string name="clean_bucket_similar_title">Zithunzi zofananirako</string>
+  <string name="clean_bucket_similar_sub">Zithunzi zojambulidwa motsatizana ndi zofananirako</string>
+  <string name="clean_bucket_similar_go_note">Kufananiza zithunzi ndi maso kumapezeka mu mtundu wokwanira</string>
+  <string name="clean_bucket_large_title">Mafayilo akulu</string>
+  <string name="clean_bucket_large_sub">Mafayilo a 25 MB kapena kuposerapo</string>
+  <string name="clean_bucket_screenshots_title">Zithunzi zakale za sikirini</string>
+  <string name="clean_bucket_screenshots_sub">Zithunzi za sikirini zoposa masiku 30</string>
+  <string name="clean_bucket_groups_meta">magulu %1$s · %2$s</string>
+  <string name="clean_bucket_files_meta">mafayilo %1$s · %2$s</string>
+  <string name="clean_bucket_empty">Palibe chapezeka</string>
+  <string name="clean_bucket_detail_empty">Palibe chotsala choyeretsa pano.</string>
+  <string name="clean_match_exact">Zofanana ndendende</string>
+  <string name="clean_match_similar">Zofanana ndi %1$s%%</string>
+  <string name="clean_reclaim_amount">Masulani %1$s</string>
+  <string name="clean_keep_project">SUNGANI · Fayilo ya pulojekiti</string>
+  <string name="clean_keep_quality">SUNGANI · Ubwino wabwino kwambiri</string>
+  <string name="clean_keep_original">SUNGANI · Yoyambirira</string>
+  <string name="clean_keep_folder">SUNGANI · Foda yokonzedwa</string>
+  <string name="clean_keep_name">SUNGANI · Dzina loyambirira</string>
+  <string name="clean_keep_larger">SUNGANI · Fayilo yayikulu</string>
+  <string name="clean_select_extras">Sankhani zowonjezera</string>
+  <string name="clean_clear_selection">Chotsani</string>
+  <string name="clean_trash_cta">Tumizani %1$s ku Zinyalala (%2$s)</string>
+  <string name="clean_trashing">Ikutumiza ku Zinyalala…</string>
+  <string name="clean_trash_confirm_title">Tumizani mafayilo %1$s ku Zinyalala?</string>
+  <string name="clean_trash_confirm_body">Izi zimamasula %1$s. Mafayilo otumizidwa ku Zinyalala akhoza kubwezeredwa kuchokera ku Zinyalala za foni yanu kwa masiku 30.</string>
+  <string name="clean_trash_confirm_direct_body">Izi zimachotsa kwamuyaya %1$s ya mafayilo omwe sangagwiritse ntchito Zinyalala za dongosolo. Yang\'anani zomwe mwasankha musanapitirire.</string>
+  <string name="clean_trash_confirm_action">Tumizani ku Zinyalala</string>
+  <string name="clean_trash_cancel">Letsani</string>
+  <string name="clean_trash_done">Mafayilo %1$s atumizidwa ku Zinyalala (%2$s yamasulidwa).</string>
+  <string name="clean_trash_partial_error">Zinalephera kusuntha mafayilo %1$s. Yang\'anani chilolezo cha malo osungira ndipo yesaninso.</string>
+  <string name="organize_folder_label">Foda</string>
+  <string name="organize_choose_folder">Sankhani foda</string>
+  <string name="organize_strategy_short_smart">Anzeru</string>
+  <string name="organize_strategy_short_type">Mtundu</string>
+  <string name="organize_strategy_short_date">Tsiku</string>
+  <string name="clean_preview_action">Onani fayilo kaye</string>
+  <string name="clean_preview_open_external">Tsegulani mu pulogalamu</string>
+  <string name="clean_preview_share">Gawani</string>
+  <string name="clean_preview_close">Tsekani</string>
+  <string name="clean_preview_private_title">Chithunzi chachinsinsi chabisika</string>
+  <string name="clean_preview_private_reveal">Dinani kuti muonetsere</string>
+  <string name="clean_preview_unavailable">Chionetsero chazithunzi sichipezeka pamtundu wa fayilo iyi.</string>
+  <string name="clean_bucket_one_group">gulu 1 · %1$s</string>
+  <string name="clean_bucket_one_file">fayilo 1 · %1$s</string>
+  <string name="clean_badge_keep_short">SUNGANI</string>
+  <string name="clean_reason_project_short">Fayilo ya pulojekiti</string>
+  <string name="clean_reason_quality_short">Ubwino wabwino kwambiri</string>
+  <string name="clean_reason_original_short">Yoyambirira</string>
+  <string name="clean_reason_folder_short">Foda yokonzedwa</string>
+  <string name="clean_reason_name_short">Dzina loyambirira</string>
+  <string name="clean_reason_larger_short">Fayilo yayikulu</string>
+  <string name="clean_compare_action">Fananizani</string>
+  <string name="clean_compare_title">Fananizani zithunzi</string>
+  <string name="clean_compare_top_label">PAMWAMBA</string>
+  <string name="clean_compare_bottom_label">PANSI</string>
+  <string name="clean_compare_copy_of">Kope %1$s pa %2$s</string>
+  <string name="clean_compare_pinch_hint">Finyani kuti mukulitse limodzi</string>
+  <string name="clean_compare_keep_top">Sungani ya Pamwamba</string>
+  <string name="clean_compare_keep_bottom">Sungani ya Pansi</string>
+  <string name="clean_compare_keep_both">Sungani Zonse</string>
+  <string name="clean_compare_zoom_reset">Bwezeretsani kukula</string>
+  <string name="clean_tile_select_trash">Sankhani ku Zinyalala</string>
+  <string name="clean_tile_selected_trash">Zasankhidwa ku Zinyalala</string>
+  <string name="clean_section_visual_media">Zithunzi &amp; mavidiyo</string>
+  <string name="clean_section_other_files">Zikalata &amp; mafayilo ena</string>
+  <string name="clean_deselect_all">Chotsani zonse</string>
+  <string name="clean_select_duplicates">Sankhani zofanana</string>
+  <string name="clean_select_all">Sankhani zonse</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> imachititsa chifunga zithunzi zomwe zingaoneke ngati zachinsinsi. Dinani kuti muone. Mutha kuzimitsa izi mu Zokonda.</string>
+  <string name="models_eyebrow">Kutsitsa kamodzi</string>
+  <string name="models_title">Pezani mamodelo ofufuzira</string>
+  <string name="models_body">Gwiritsani ntchito Wi-Fi ngati mungathe: fayilo imodzi ya %1$d MB, imatsitsidwa kamodzi kokha. Mayina ndi mawu zimagwira ntchito nthawi yomweyo. Kufufuza ndi tanthauzo kumakhala kwabwinoko pamene <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ikuphunzira, makamaka pambuyo pa usiku umodzi pa chaja.</string>
+  <string name="models_get">Pezani mamodelo (%1$d MB)</string>
+  <string name="models_search_installed">Modero yofufuzira yaikidwa.</string>
+  <string name="models_missing_packs">Modero yofufuzira yaikidwa. Mapaketi omwe akusowa: %1$s.</string>
+  <string name="models_missing_full_bundle">Kutsitsa kwapadera kwa mapaketi awa sikupezeka pano. Pezani phukusi lonse kuti muwaonjeze.</string>
+  <string name="models_get_full_bundle">Pezani phukusi lonse (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Fayilo yotsitsidwa sinathe kugwiritsidwa ntchito. Modero yanu yofufuzira yomwe yaikidwa ikadalipo.</string>
+  <string name="models_choose">Sankhani fayilo</string>
+  <string name="models_hint_choose">Muli kale ndi fayiloyo? Isankheni kuchokera pafoni yanu.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> imaonjeza fayiloyo yokha ikamaliza kutsitsidwa, mukalola chilolezo cha mafayilo anu. Kapena gwiritsani ntchito Sankhani fayilo.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> imaonjeza fayiloyo yokha kutsitsa kukatha. Mutha kuyamba tsopano.</string>
+  <string name="models_no_browser">Palibe bulawuza yapezeka pafoni ino. Koperani fayiloyo pafoni ndi njira ina, kenako isankheni pano.</string>
+  <string name="models_downloading">Ikutsitsa… %1$s mpaka pano</string>
+  <string name="models_installing_pct">Ikuyang\'ana ndi kuonjeza mamodelo… %1$d%%</string>
+  <string name="models_installing">Ikuyang\'ana ndi kuonjeza mamodelo…</string>
+  <string name="models_cancel">Letsani</string>
+  <string name="models_done">Mamodelo aikidwa. Kufufuza kwakonzeka.</string>
+  <string name="models_done_already">Mamodelo aikidwa kale.</string>
+  <string name="models_ok">Chabwino</string>
+  <string name="models_free_question">Chotsani fayilo yotsitsidwa kuti mumasule %1$s?</string>
+  <string name="models_free_yes">Inde, ichotseni</string>
+  <string name="models_free_no">Ayi, isungeni</string>
+  <string name="models_try_again">Yesaninso</string>
+  <string name="models_refused_wrong_class">Fayilo iyi ndi yamtundu wina wa foni. Gwiritsani ntchito Pezani mamodelo kuti mutsitse yoyenera foni ino.</string>
+  <string name="models_refused_damaged">Fayilo yotsitsidwa yawonongeka, choncho <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sinaigwiritse ntchito. Itsitseninso, kenako yesaninso.</string>
+  <string name="models_refused_incomplete">Kutsitsa sikunathe. Dinani batani lotsitsa kachiwiri kuti bulawuza yanu ipitirize.</string>
+  <string name="models_refused_incomplete_progress">%1$d pa %2$d MB zafika.</string>
+  <string name="models_refused_unreadable">Fayilo sinatseguke. Yang\'anani kuti ikadalipo pafoni yanu, kenako yesaninso.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sinathe kutsimikizira kuti fayilo iyi ndi yowona, choncho sinaigwiritse ntchito. Gwiritsani ntchito Pezani mamodelo kuti muitsitsenso.</string>
+  <string name="models_refused_older">Fayilo iyi ndi yakale kuposa mamodelo omwe ali kale pafoni ino, choncho <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yasunga zatsopano.</string>
+  <string name="models_refused_no_space">Palibe malo okwanira pafoni ino. Masulani pafupifupi %1$d MB, kenako yesaninso.</string>
+  <string name="models_refused_cancelled">Zayima. Palibe chomwe chasintha.</string>
+  <string name="models_choice_title">Sankhani kuchuluka kwa zotsitsa</string>
+  <string name="models_choice_standard">Yachizolowezi: %1$d MB (yovomerezeka)</string>
+  <string name="models_choice_standard_hint">Kufufuza kwabwino kwambiri m\'chinenero chilichonse, ndi mawu m\'mavidiyo ndi mauthenga a mawu.</string>
+  <string name="models_choice_save">Sungani data: %1$d MB</string>
+  <string name="models_choice_save_hint">Kufufuza kwa Chingerezi n\'kwabwino chimodzimodzi; kufufuza zithunzi kwa Luganda ndi Swahili n\'kofooka; palibe mawu m\'mavidiyo kapena mauthenga a mawu. Mutha kuonjeza zotsala pambuyo pake.</string>
+  <string name="models_choice_switch_standard">Gwiritsani ntchito Yachizolowezi (%1$d MB)</string>
+  <string name="models_choice_switch_save">Gwiritsani ntchito Sungani data (%1$d MB)</string>
+  <string name="models_pack_title">Phukusi lanu la modero</string>
+  <string name="models_pack_save_body">Muli ndi phukusi la Sungani data. Kufufuza kwa Chingerezi n\'kwabwino chimodzimodzi; kufufuza zithunzi kwa Luganda ndi Swahili n\'kofooka, ndipo mavidiyo ndi mauthenga a mawu sawonedwa mawu.</string>
+  <string name="models_pack_standard_body">Muli ndi phukusi Lachizolowezi: kufufuza kwabwino kwambiri m\'chinenero chilichonse, ndi mawu m\'mavidiyo ndi mauthenga a mawu.</string>
+  <string name="models_pack_upgrade_note">Kuonjeza phukusi Lachizolowezi kumapangitsa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kuwerenganso mafayilo anu ndi modero yabwinoko. Mndandanda wanu wa mafayilo umakhala: kufufuza ndi dzina la fayilo ndi kupeza zithunzi mwachangu zimakhalabe zikugwira ntchito panthawiyi. Mawu omwe ali muzikalata ndi zithunzi za sikirini, ndi kufufuza ndi tanthauzo, amabwerera fayilo iliyonse ikamawerengedwanso, makamaka foni ikamachaja.</string>
+  <string name="models_pack_get_standard">Pezani phukusi Lachizolowezi (%1$d MB)</string>
+  <string name="models_pack_upgraded">Phukusi Lachizolowezi laikidwa. Tsekani <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ndikuitsegulanso kuti muyambe kuligwiritsa ntchito. Kenako imawerenganso mafayilo anu ndi modero yabwinoko. Mayina a mafayilo ndi kufufuza zithunzi mwachangu zimakhalabe zikugwira ntchito panthawiyi; mawu omwe ali muzikalata ndi zithunzi za sikirini amabwerera mafayilo akamawerengedwa.</string>
+  <string name="models_update_title">Modero yabwinoko ilipo</string>
+  <string name="models_update_body_reread">Kuionjeza kumapangitsa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kuwerenganso mafayilo anu. Zimenezo zimachitika foni ikamachaja, ndipo kufufuza kumagwirabe ntchito panthawiyi.</string>
+  <string name="models_update_body_light">Kuionjeza sikumapangitsa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kuwerenganso mafayilo anu.</string>
+  <string name="models_update_get">Pezani zosintha (%1$d MB)</string>
+  <string name="models_update_not_now">Osati tsopano</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yachepa memori pa ntchito iyi. Yesani foda yaying\'ono kapena tsekani mapulogalamu ena ndipo yesaninso.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ilibe chilolezo cholowa mu imodzi mwa mafayilo kapena mafoda amenewo.</string>
+  <string name="err_file_missing">Imodzi mwa mafayilo amenewo inasunthidwa kapena kuchotsedwa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> isanamalize.</string>
+  <string name="err_disk_full">Malo osungira awa adzaza. Masulani malo ndipo yesaninso.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikutanganidwa kukonza laibulale yanu. Dikirani pang\'ono ndipo yesaninso.</string>
+  <string name="err_generic_action_failed">Chinachake chalakwika. Dikirani pang\'ono ndipo yesaninso.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Kufufuza mawu oyankhulidwa</string>
+  <string name="pack_speech_benefit">Imapeza zomwe zinanenedwa m\'mavidiyo ndi mauthenga a mawu: fayilo yoyenera imabwera poyamba %1$d%% ya nthawi m\'malo mwa %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Imaonjeza pafupifupi sekondi %1$d pa mphindi iliyonse ya vidiyo powerenga. Mawu a Chingerezi okha pano.</item>
+    <item quantity="other">Imaonjeza pafupifupi masekondi %1$d pa mphindi iliyonse ya vidiyo powerenga. Mawu a Chingerezi okha pano.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Kuyang\'ana zithunzi mwachangu</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Imapangitsa zithunzi zanu zonse kufufuzika ndi tanthauzo m\'mphindi m\'malo mwa maola: pafupifupi chithunzi %1$s pa ola m\'malo mwa %2$d pafoni yotsika mtengo (kufufuza m\'Chingerezi). Zambiri zonse zimapitirirabe kudzazidwa kumbuyo.</item>
+    <item quantity="other">Imapangitsa zithunzi zanu zonse kufufuzika ndi tanthauzo m\'mphindi m\'malo mwa maola: pafupifupi zithunzi %1$s pa ola m\'malo mwa %2$d pafoni yotsika mtengo (kufufuza m\'Chingerezi). Zambiri zonse zimapitirirabe kudzazidwa kumbuyo.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Kufufuza m\'Chingerezi kokha: kufufuza m\'zinenero zina kumadikira kuwerenga kwathunthu. Kuwerenga kwathunthu kumachepa liwiro ndi pafupifupi %1$d%% pamene ikugwira ntchito, ndipo imagwiritsa ntchito memori yowonjezera pang\'ono powerenga.</string>
+  <string name="pack_privacy_name">Chititsani chifunga zithunzi zowoneka zachinsinsi</string>
+  <string name="pack_privacy_benefit">Imachititsa chifunga chithunzi chaching\'ono chomwe chikuoneka chachinsinsi (maliseche, zovala zamkati), kuti munthu woyang\'ana pa sikirini kuchokera paphewa panu aone zochepa. Dinani chithunzi kuti chiwoneke. Imangochititsa chifunga okha: palibe chomwe chimabisidwa kapena kusunthidwa muzotsatira.</string>
+  <string name="pack_privacy_cost">Ikhoza kulakwitsa mbali zonse ziwiri, ndipo zithunzi za umoyo (zotupa, mayi woyamwitsa) zikhoza kuchititsidwa chifunga. Imawerenga zithunzi kumbuyo ikamachaja, ndipo imachepetsa liwiro la kuwerenga kwathunthu ndi pafupifupi %1$d%% ikamagwira ntchito.</string>
+  <string name="pack_privacy_recommended">Yovomerezeka ngati mumagwiritsa ntchito gulu lofufuzira mwachangu</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> silowa pa intaneti, choncho siingathe kutsitsa izi yokha. Pezani fayilo %1$s (%2$s) kuchokera ku Crane AI Labs ndipo muikopere mu foda ya Downloads pafoni ino. Kenako dinani Ikani: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> imayang\'ana fayiloyo ndikuionjeza. Mutha kufufuta .zip pambuyo pake.</string>
+  <string name="pack_how_to_add_play">Play idzabweretsa %1$s (%2$s) mukadina Ikani. Palibe china chochita.</string>
+  <string name="notif_channel_name">Ikuphunzira foni yanu</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikuphunzira foni yanu</string>
+  <string name="notif_getting_ready">Ikukonzekera…</string>
+  <string name="notif_reading_photo">Ikuwerenga chithunzi</string>
+  <string name="notif_reading_screenshot">Ikuwerenga chithunzi cha sikirini</string>
+  <string name="notif_reading_video">Ikuwerenga vidiyo</string>
+  <string name="notif_reading_document">Ikuwerenga chikalata</string>
+  <string name="notif_reading_recording">Ikuwerenga chojambulidwa</string>
+  <string name="notif_reading_file">Ikuwerenga fayilo</string>
+  <string name="notif_waiting_polite">Ikudikira pamene mukugwiritsa ntchito foni yanu</string>
+  <string name="notif_waiting_other_app">Ikudikira pamene mukugwiritsa ntchito pulogalamu ina</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Ikutsegula mndandanda wanu</string>
+  <string name="index_opening_detail">Zotsatira zidzaoneka mndandanda ukakonzeka.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sinathe kutsegula mndandanda wake; ikuyesanso</string>
+  <string name="open_problem_busy">Ntchito ina ikuwugwiritsa ntchito. Idzayesanso posachedwa.</string>
+  <string name="open_problem_storage_full">Malo osungira a foni adzaza. Idzayesanso posachedwa.</string>
+  <string name="open_problem_io">Foni sinathe kuuwerenga. Idzayesanso posachedwa.</string>
+  <string name="open_problem_memory">Foni yachepa memori. Idzayesanso posachedwa.</string>
+  <string name="open_problem_other">Idzayesanso posachedwa.</string>
+  <string name="open_problem_detail">Zotsatira zanu zakale ndi zotetezeka ndipo palibe chomwe chafufutidwa. Imayesanso yokha, kapena dinani Yesaninso.</string>
+  <string name="keep_action">Pitirizani kuphunzira tsopano</string>
+  <string name="keep_action_hint">Imasunga sikirini ili yoyatsa, yotsika kuwala, kuti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iphunzire pamene simukugwiritsa ntchito foni. Yabwino kwambiri pa chaja. Foni imakhala yosatsekedwa pamene ikugwira ntchito, choncho chitani izi pokhapokha pamalo omwe mumakhulupirira.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikuphunzira mafayilo anu</string>
+  <string name="keep_counts">Mafayilo %1$s pa %2$s amveka</string>
+  <string name="keep_time_left">Nthawi yotsala: %1$s</string>
+  <string name="keep_time_unknown">Ikuwerengera nthawi yomwe izi zitenga</string>
+  <string name="keep_charging">Ikuchaja</string>
+  <string name="keep_on_battery">Siikuchaja. Imayenda mwachangu pa chaja.</string>
+  <string name="keep_unlocked">Sikirini imakhala yoyatsa ndipo foni imakhala yosatsekedwa pamene <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikuphunzira. Isiyeni pokhapokha pamalo omwe mumakhulupirira.</string>
+  <string name="keep_tap_to_stop">Dinani paliponse kuti muyimitse</string>
+  <string name="keep_stop_done_title">Zonse zatha</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yaphunzira mafayilo anu onse. Kufufuza kwawadziwa tsopano.</string>
+  <string name="keep_stop_battery_title">Zayima: batire latsika</string>
+  <string name="keep_stop_battery">Batire lili pansi pa 20 pa zana. Lumikizani chaja, kenako yambaninso kuchokera pa sikirini ya momwe zikuyendera.</string>
+  <string name="keep_stop_hot_title">Zayima: foni yatentha</string>
+  <string name="keep_stop_hot">Foni inatentha kwambiri, choncho <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inaima kuti izizire. Mutha kuyambanso pambuyo pake.</string>
+  <string name="keep_stop_unplugged_title">Zayima: chaja yachotsedwa</string>
+  <string name="keep_stop_unplugged">Lumikizaninso chaja, kenako yambaninso kuchokera pa sikirini ya momwe zikuyendera.</string>
+  <string name="keep_stop_charger_title">Ikudikira chaja</string>
+  <string name="keep_stop_charger">Pa batire, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> imagwira ntchito yopepuka yokha, ndipo imeneyo yatha. Lumikizani chaja, kenako yambaninso.</string>
+  <string name="keep_stop_paused_title">Zayima: kuphunzira kwayimitsidwa</string>
+  <string name="keep_stop_paused">Tsegulani sikirini ya momwe zikuyendera mu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kuti muone chifukwa chake ndikupitiriza.</string>
+  <string name="keep_screen_will_sleep">Sikirini tsopano idzazima yokha monga mwachizolowezi.</string>
+  <string name="keep_close">Tsekani</string>
+  <string name="section_photos_videos_count">Zithunzi ndi mavidiyo (%1$d)</string>
+  <string name="scope_add_files">Onjezani mafayilo</string>
+  <string name="scope_added_files_one">Foda 1 yaonjezedwa kuchokera ku mafayilo osankhidwa</string>
+  <string name="scope_added_files_many">Mafoda %1$d aonjezedwa kuchokera ku mafayilo osankhidwa</string>
+  <string name="scope_added_files_partial">Mafoda %1$d aonjezedwa; mafayilo %2$d osathandizidwa kapena a pa mtambo alumphidwa.</string>
+  <string name="scope_add_files_bad">Zinalephera kuwerenga foda ya mafayilo amenewo. Sankhani mafayilo osungidwa pa chipangizo chino, osati a pa mtambo okha.</string>
+  <string name="action_more_for_file">Zochita zina za %1$s</string>
+  <string name="action_open_containing_folder">Tsegulani foda yomwe ili nayo</string>
+  <string name="action_copy_file_path">Koperani njira ya fayilo</string>
+  <string name="action_open_with">Tsegulani ndi…</string>
+  <string name="snack_path_copied">Njira ya fayilo yakoperedwa</string>
+  <string name="snack_no_folder_app">Palibe pulogalamu yoyendetsa mafayilo yapezeka yotsegula foda iyi.</string>
+  <string name="report_copy">Koperani lipoti</string>
+  <string name="report_copied">Lipoti lakoperedwa</string>
+  <string name="player_play">Sewerani</string>
+  <string name="player_pause">Imitsani kaye</string>
+  <string name="player_rewind_10">Bwererani masekondi 10</string>
+  <string name="player_forward_10">Pitani patsogolo masekondi 10</string>
+  <string name="player_jump_match">Lumphirani pa %1$s</string>
+  <string name="player_open_external">Tsegulani mu pulogalamu</string>
+  <string name="player_error">Fayilo iyi sinathe kuseweredwa pano.</string>
+  <string name="player_loading">Ikukonza kusewera…</string>
+  <string name="player_seek_position">Malo osewerera</string>
+  <string name="action_preview">Onani kaye</string>
+  <string name="action_show_preview">Onetsani chionetsero</string>
+  <string name="preview_loading">Ikutsegula chionetsero…</string>
+  <string name="preview_unavailable">Chionetsero sichipezeka pa fayilo iyi.</string>
+  <string name="preview_empty">Fayilo iyi ilibe kanthu.</string>
+  <string name="preview_truncated">Ikuonetsa mizere %1$d yoyambirira</string>
+  <string name="preview_bytes_truncated">Ikuonetsa gawo loyambirira la fayilo iyi</string>
+  <string name="preview_rows_cols">mizere %1$d · ndime %2$d</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yatsekedwa</string>
+  <string name="lock_body">Tsegulani ndi chala, nkhope, PIN kapena chitsanzo cha foni yanu.</string>
+  <string name="lock_button">Tsegulani</string>
+  <string name="quick_device_locked">Tsegulani foni yanu kuti mufufuze.</string>
+  <string name="lock_prompt_title">Tsegulani <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Gwiritsani ntchito loko ya sikirini ya foni yanu</string>
+  <string name="settings_section_privacy">Chinsinsi</string>
+  <string name="privacy_lock_title">Tsekani <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Funsani chala, nkhope, PIN kapena chitsanzo chanu musanaonetse chilichonse.</string>
+  <string name="privacy_lock_needs_screen_lock">Ikani loko ya sikirini pafoni yanu kaye (Zokonda, Chitetezo). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> imagwiritsa ntchito kutsegula komweko.</string>
+  <string name="privacy_lock_on_prompt">Yatsani loko ya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Zimitsani loko ya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Tsekaninso pambuyo pa</string>
+  <string name="privacy_lock_after_now">Nthawi iliyonse</string>
+  <string name="privacy_lock_after_minutes">mph. %1$d</string>
+  <string name="privacy_lock_after_hint">Nthawi yomwe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ingakhale kumbuyo isanafunsenso. Imatsekanso sikirini ikazima.</string>
+  <string name="privacy_recents_title">Bisani <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mu mapulogalamu aposachedwa</string>
+  <string name="privacy_recents_hint">Khadi la <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> limakhala lopanda kanthu pa mndandanda wa mapulogalamu aposachedwa. Chotsatira chake: zithunzi za sikirini za <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zimaletsedwanso.</string>
+  <string name="privacy_show_title">Onetsani zotsatira zachinsinsi</string>
+  <string name="privacy_show_hint">Zozimitsa: mafayilo omwe mwalemba kuti ndi achinsinsi, ndi mafayilo a m\'mafoda achinsinsi, amakhala kunja kwa zotsatira ndi gulu lachangu mpaka mutawatsegula.</string>
+  <string name="privacy_show_prompt">Onetsani zotsatira zachinsinsi</string>
+  <string name="privacy_pin_note">Aliyense amene amadziwa PIN ya foni yanu akhoza kuonetsa zotsatira zachinsinsi. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ilibe PIN yake.</string>
+  <string name="privacy_no_screen_lock_note">Foni yanu ilibe loko ya sikirini, choncho aliyense amene waigwira akhoza kutsegula <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ndikuona zonse. Ikani loko ya sikirini kuti muiteteze.</string>
+  <string name="privacy_folders_title">Mafoda achinsinsi</string>
+  <string name="privacy_folders_hint">Chilichonse chili mu foda yachinsinsi chimatengedwa ngati chachinsinsi. Mosiyana ndi mafoda olumphidwa, chimawerengedwabe, kuti muthe kuchifufuza mukatsegula.</string>
+  <string name="privacy_folders_empty">Palibe mafoda achinsinsi.</string>
+  <string name="privacy_folders_add">Onjezani foda yachinsinsi</string>
+  <string name="privacy_folders_bad">Foda imeneyo siingasankhidwe kukhala yachinsinsi. Sankhani foda yomwe ili pa malo akulu osungira a foni.</string>
+  <string name="privacy_folders_remove">Siyani kutenga %1$s ngati yachinsinsi</string>
+  <string name="privacy_folders_remove_prompt">Pangani foda isakhale yachinsinsi</string>
+  <string name="onb_lock_title">Tsekani <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (ngati mukufuna)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikhoza kufunsa chala, nkhope, PIN kapena chitsanzo cha foni yanu isanaonetse chilichonse, kuti munthu wogwira foni yanu asathe kufufuza. Mutha kusintha izi mu Zokonda.</string>
+  <string name="onb_lock_action">Yatsani loko</string>
+  <string name="onb_lock_on">Loko yayatsidwa</string>
+  <string name="onb_lock_no_screen_lock">Foni yanu ilibe loko ya sikirini pano. Ikani imodzi mu Zokonda za foni kuti mugwiritse ntchito izi.</string>
+  <string name="privacy_hidden_chip">%1$d zabisika</string>
+  <string name="privacy_hidden_action">Onetsani</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">Chotsatira %1$d chachinsinsi chabisika. Dinani kawiri kuti mutsegule ndikuchionetsa.</item>
+    <item quantity="other">Zotsatira %1$d zachinsinsi zabisika. Dinani kawiri kuti mutsegule ndikuzionetsa.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Zotsatira zachinsinsi zaonetsedwa</string>
+  <string name="privacy_shown_action">Bisani</string>
+  <string name="privacy_reveal_title">Onetsani zotsatira zachinsinsi</string>
+  <string name="privacy_reveal_subtitle">Gwiritsani ntchito loko ya sikirini ya foni yanu</string>
+  <string name="action_mark_sensitive">Lembani chachinsinsi</string>
+  <string name="action_unmark_sensitive">Osati chachinsinsi</string>
+  <string name="snack_marked_sensitive">Chalembedwa chachinsinsi. Chabisika muzotsatira tsopano.</string>
+  <string name="snack_unmarked_sensitive">Sichilinso chachinsinsi.</string>
+  <string name="sensitive_share_title">Gawani chinthu chachinsinsi?</string>
+  <string name="sensitive_share_body">Munalemba ichi ngati chachinsinsi. Aliyense amene achilandira akhoza kuchisunga ndikuchitumiza kwa ena.</string>
+  <string name="sensitive_share_confirm">Gawani</string>
+  <string name="sensitive_copy_title">Koperani chinthu chachinsinsi?</string>
+  <string name="sensitive_copy_body">Munalemba ichi ngati chachinsinsi. Chilichonse chomwe mumamatirapo chimalandira fayilo yeniyeniyo.</string>
+  <string name="sensitive_copy_confirm">Koperani</string>
+  <string name="sensitive_cancel">Letsani</string>
+  <string name="settings_section_previews">Zionetsero</string>
+  <string name="settings_blur_title">Chititsani chifunga zithunzi zowoneka zachinsinsi</string>
+  <string name="settings_blur_hint">Zokha, choncho zikhoza kulakwitsa. Chithunzi chaching\'ono chokha ndi chomwe chimachititsidwa chifunga; fayilo imapezekabe. Dinani diso kuti muione.</string>
+  <string name="settings_blur_panel_title">Chititsani chifunga pakufufuza mwachangu</string>
+  <string name="settings_blur_panel_hint">Zokha, choncho zikhoza kulakwitsa. Zoyatsa mwachizolowezi pano, chifukwa gululi limatseguka pamwamba pa mapulogalamu ena. Kuonetsa chithunzi kumafuna foni yanu itatsegulidwa.</string>
+  <string name="settings_blur_needs_pack">Ikufunika chowonjezera cha \"Chititsani chifunga zithunzi zowoneka zachinsinsi\", pansipa. Mpaka chikaonjezedwa, palibe chomwe chimachititsidwa chifunga.</string>
+  <string name="action_show_picture">Onetsani chithunzi</string>
+  <string name="preview_hidden">chionetsero chabisika, chingakhale chachinsinsi</string>
+  <string name="preview_checking">chionetsero chabisika mpaka chiwonedwe</string>
+  <string name="quick_unlock_to_show">Tsegulani foni yanu kuti muonetse chithunzi ichi.</string>
+  <string name="quick_name">Kufufuza mwachangu</string>
+  <string name="quick_shortcut_long">Fufuzani mafayilo anu mwachangu</string>
+  <string name="quick_widget_hint">Fufuzani mafayilo anu</string>
+  <string name="quick_widget_description">Malo ofufuzira omwe amatsegula kufufuza mwachangu kwa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pamwamba pa pulogalamu yomwe muli nayo.</string>
+  <string name="quick_hint">Fufuzani mafayilo anu</string>
+  <string name="quick_close">Tsekani kufufuza mwachangu</string>
+  <string name="quick_clear">Chotsani</string>
+  <string name="quick_nothing">Palibe chomwe chapezeka pa “%1$s”.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikuphunzirabe mafayilo anu, choncho izi zikhoza kusintha.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> siinawerenge mafayilo anu. Tsegulani <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kuti muyambe.</string>
+  <string name="quick_open_findr">Tsegulani <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Ikufufuza tanthauzo…</string>
+  <string name="quick_copied">Zakoperedwa. Zimatireni m\'mawu ocheza.</string>
+  <string name="quick_copy_failed">Zinalephera kukopera fayilo iyi.</string>
+  <string name="quick_no_app">Palibe pulogalamu yomwe ingatsegule fayilo iyi.</string>
+  <string name="quick_add_tile_title">Onjezani Kufufuza mwachangu ku zokonda zanu zachangu?</string>
+  <string name="quick_add_tile_body">Kenako mutha kufufuza mafayilo anu kuchokera mu pulogalamu iliyonse mwa kuswayipa kawiri.</string>
+  <string name="quick_add_tile_yes">Onjezani tayilo</string>
+  <string name="quick_add_tile_no">Osati tsopano</string>
+  <string name="quick_widget_hint_expanded">Fufuzani zithunzi, maPDF, mawu…</string>
+  <string name="quick_widget_chip_photos">Zithunzi</string>
+  <string name="quick_widget_chip_docs">MaPDF</string>
+  <string name="quick_widget_chip_screens">Masikirini</string>
+  <string name="quick_widget_chip_voice">Mawu</string>
+  <string name="quick_widget_chip_video">Vidiyo</string>
+  <string name="quick_full_app">Pulogalamu yonse</string>
+  <string name="quick_settings_card_title">Fufuzani kuchokera pa sikirini yanu yayikulu</string>
+  <string name="quick_settings_card_body">Onjezani malo ofufuzira pa sikirini yanu yayikulu kuti mupeze zithunzi, marisiti ndi zolemba kuchokera mu pulogalamu iliyonse.</string>
+  <string name="quick_settings_add_widget">Onjezani pa Sikirini Yayikulu</string>
+  <string name="quick_settings_add_tile">Onjezani tayilo ya Zokonda Zachangu</string>
+  <string name="quick_settings_pin_manual_hint">Dinani ndi kugwira sikirini yanu yayikulu, tsegulani Mawijeti, ndipo sankhani <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Yang\'anani pa sikirini yanu yayikulu kuti muike malo ofufuzira.</string>
+  <string name="quick_settings_tile_added">Tayilo yofufuzira mwachangu yaonjezedwa.</string>
+  <string name="quick_share_action">Gawani</string>
+  <string name="quick_calc_label">Chotsatira</string>
+  <string name="quick_calc_copy">Koperani</string>
+  <string name="quick_calc_copied">Zakoperedwa</string>
+  <string name="settings_storage_remove_named">Chotsani <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Onetsani malemba onse a <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Bisani malemba onse a <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Vuto</string>
+  <string name="action_find_similar">Pezani zofanana</string>
+  <string name="action_find_similar_help">Pezani zofanana imaonetsa zithunzi zomwe zikuoneka ngati ichi.</string>
+  <string name="similar_chip">Zofanana ndi %1$s</string>
+  <string name="similar_remove">Siyani kupeza zofanana</string>
+  <string name="similar_nothing_body">Palibe m\'mafayilo anu chomwe chikuoneka ngati %1$s pano.</string>
+  <string name="sort_best">Zofanana kwambiri</string>
+  <string name="sort_newest">Tsiku losinthidwa (zatsopano)</string>
+  <string name="sort_oldest">Tsiku losinthidwa (zakale)</string>
+  <string name="sort_created_newest">Tsiku lopangidwa (zatsopano)</string>
+  <string name="sort_created_oldest">Tsiku lopangidwa (zakale)</string>
+  <string name="sort_largest">Zazikulu</string>
+  <string name="sort_smallest">Zazing\'ono</string>
+  <string name="sort_name">A mpaka Z</string>
+  <string name="sort_chip_best">Kufanana</string>
+  <string name="sort_chip_newest">Zatsopano</string>
+  <string name="sort_chip_oldest">Zakale</string>
+  <string name="sort_chip_created_newest">Zinapangidwa</string>
+  <string name="sort_chip_created_oldest">Zinapangidwa</string>
+  <string name="sort_chip_largest">Zazikulu</string>
+  <string name="sort_chip_smallest">Zazing\'ono</string>
+  <string name="sort_chip_name">Dzina</string>
+  <string name="sort_group">Konzani ndi</string>
+  <string name="subtype_group">Mtundu wa fayilo</string>
+  <string name="subtype_all">Mitundu yonse</string>
+  <string name="subtype_remove">Chotsani zosefera za mtundu wa fayilo</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Malemba &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Malemba / MD</string>
+  <string name="subtype_code_menu">Kodi &amp; Data (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Kodi / Data</string>
+  <string name="view_mode_group">Maonekedwe</string>
+  <string name="view_grid">Giridi</string>
+  <string name="view_list">Mndandanda</string>
+  <string name="label_modified_short">Sinth. %1$s</string>
+  <string name="label_created_short">Pang. %1$s</string>
+  <string name="date_any_time">Tsiku</string>
+  <string name="date_group">Tsiku</string>
+  <string name="date_today">Lero</string>
+  <string name="date_yesterday">Dzulo</string>
+  <string name="date_this_week">Sabata ino</string>
+  <string name="date_last_week">Sabata yatha</string>
+  <string name="date_this_month">Mwezi uno</string>
+  <string name="date_last_month">Mwezi watha</string>
+  <string name="date_this_year">Chaka chino</string>
+  <string name="date_last_year">Chaka chatha</string>
+  <string name="date_weekend">Kumapeto kwa sabata kwatha</string>
+  <string name="date_last_night">Usiku wa dzulo</string>
+  <string name="date_this_morning">M\'mawa uno</string>
+  <string name="date_this_afternoon">Masana ano</string>
+  <string name="date_this_evening">Madzulo ano</string>
+  <string name="date_yesterday_morning">Dzulo m\'mawa</string>
+  <string name="date_yesterday_afternoon">Dzulo masana</string>
+  <string name="date_yesterday_evening">Dzulo madzulo</string>
+  <string name="date_pick_range">Sankhani masiku…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Chotsani zosefera za tsiku</string>
+  <string name="date_from_words">%1$s, kuchokera ku mawu anu ofufuzira</string>
+  <string name="date_picker_title">Sankhani tsiku loyamba ndi lomaliza</string>
+  <string name="date_picker_ok">Gwiritsani ntchito</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Tsiku %d lapita</item>
+    <item quantity="other">Masiku %d apita</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Sabata %d yapita</item>
+    <item quantity="other">Masabata %d apita</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Mwezi %d wapita</item>
+    <item quantity="other">Miyezi %d yapita</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Chaka %d chapita</item>
+    <item quantity="other">Zaka %d zapita</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">tsiku %d lapita</item>
+    <item quantity="other">masiku %d apita</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">sabata %d yapita</item>
+    <item quantity="other">masabata %d apita</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">mwezi %d wapita</item>
+    <item quantity="other">miyezi %d yapita</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">chaka %d chapita</item>
+    <item quantity="other">zaka %d zapita</item>
+  </plurals>
+  <string name="action_select">Sankhani</string>
+  <plurals name="select_count">
+    <item quantity="one">%d lasankhidwa</item>
+    <item quantity="other">%d zasankhidwa</item>
+  </plurals>
+  <string name="select_all">Sankhani zonse</string>
+  <string name="select_none">Osasankha chilichonse</string>
+  <string name="select_exit">Siyani kusankha</string>
+  <string name="select_share_limit">Mutha kugawa mafayilo mpaka %d nthawi imodzi.</string>
+  <string name="sensitive_share_body_many">Zina mwa izi zalembedwa ngati zachinsinsi. Aliyense amene azilandira akhoza kuzisunga ndikuzitumiza kwa ena.</string>
+  <string name="sensitive_copy_body_many">Zina mwa izi zalembedwa ngati zachinsinsi. Chilichonse chomwe mumazimatirapo chimalandira mafayilo enieniwo.</string>
+  <string name="snack_marked_sensitive_many">Zalembedwa zachinsinsi. Zabisika muzotsatira tsopano.</string>
+  <string name="snack_unmarked_sensitive_many">Chizindikiro chachotsedwa. Zikhoza kuonekanso muzotsatira.</string>
+  <string name="nothing_in_dates">Palibe chomwe chapezeka mu %1$s. Yesani tsiku lina.</string>
+  <string name="pack_speech_lg_name">Mawu m\'Luganda</string>
+  <string name="pack_speech_nyn_name">Mawu m\'Runyankole</string>
+  <string name="pack_speech_ach_name">Mawu m\'Acholi</string>
+  <string name="pack_speech_sw_name">Mawu m\'Chiswahili</string>
+  <string name="pack_speech_xog_name">Mawu m\'Lusoga (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Chiswahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Imapeza zomwe zinanenedwa m\'mauthenga a mawu ndi mavidiyo a %1$s, zomwe kufufuza mawu kwa Chingerezi sikungawerenge. M\'mayeso athu uthenga wa mawu woyenera unabwera poyamba %2$d%% ya nthawi, poyerekeza ndi %3$d%% popanda izo.</string>
+  <string name="pack_speech_language_cost">Imawerenga mawu omwe si a Chingerezi kachiwiri, choncho mafayilo amenewo amatenga nthawi yayitali kuwerengedwa, ndipo siyangwiro: yembekezerani mawu ena olakwika. Mawu a Chingerezi amawerengedwa monga kale. Chinenero chimodzi cha mawu panthawi imodzi; imafuna memori yowonjezera pamene ikugwira ntchito yokha.</string>
+  <string name="switch_on">Zoyatsa</string>
+  <string name="switch_off">Zozimitsa</string>
+  <string name="language_title">Sankhani chinenero chanu</string>
+  <string name="language_intro">Masikirini a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> adzakhala m\'chinenero chino. Mutha kuchisintha pambuyo pake mu Zokonda.</string>
+  <string name="language_system">Chinenero cha foni</string>
+  <string name="language_system_hint">Imatsatira zokonda za foni yanu</string>
+  <string name="language_preview">Chionetsero</string>
+  <string name="settings_language">Chinenero</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">%1$d mpaka pano · tanthauzo posachedwa</item>
+    <item quantity="other">%1$d mpaka pano · tanthauzo posachedwa</item>
+  </plurals>
+  <string name="search_status_words">Mawu tsopano · tanthauzo posachedwa</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d chapezeka</item>
+    <item quantity="other">%1$d zapezeka</item>
+  </plurals>
+  <string name="action_share_file">Gawani %1$s</string>
+  <string name="action_copy_file">Koperani %1$s</string>
+  <string name="preview_hidden_words">Zikuoneka zachinsinsi · dinani kuti muone</string>
+  <string name="preview_checking_words">Ikuyang\'ana · dinani kuti muone</string>
+  <string name="filter_group">Onetsani mafayilo ati</string>
+  <string name="typing_learning">Ikuphunzirabe: %1$s pa %2$s · zotsatira zina zikhoza kuoneka</string>
+  <string name="typing_learning_charger">Ikuphunzirabe: %1$s pa %2$s · zotsala mukamachaja</string>
+  <string name="typing_learning_paused">Yaphunzira %1$s pa %2$s mpaka pano · zotsatira zina zikhoza kuoneka</string>
+  <string name="settings_colours">Mitundu</string>
+  <string name="colours_sunlight">Kuwala kwa dzuwa</string>
+  <string name="colours_sunlight_hint">Pepala lotentha ndi chikasu chimodzi, zosavuta kuwerenga padzuwa lowala.</string>
+  <string name="colours_wallpaper">Mitundu ya chithunzi cha kumbuyo</string>
+  <string name="colours_wallpaper_hint">Imatenga mitundu yake kuchokera pa chithunzi chanu cha kumbuyo, ndipo imasintha ikasintha.</string>
+  <string name="settings_brightness">Kuwala kapena mdima</string>
+  <string name="strip_group">Zithunzi kuchokera mu vidiyo pafupi ndi %1$s</string>
+  <string name="strip_open_at">Tsegulani vidiyo pa %1$s</string>
+  <string name="strip_open_at_match">Tsegulani vidiyo pa %1$s, nthawi yofanana</string>
+  <string name="strip_peek_label">Onetsani zithunzi pafupi ndi nthawi ino</string>
+  <string name="strip_peek_around">Pafupi ndi %1$s</string>
+  <string name="strip_peek_hint">Dinani chithunzi kuti mutsegule vidiyo pamalo amenewo.</string>
+</resources>

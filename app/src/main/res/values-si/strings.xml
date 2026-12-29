@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">ලේඛනය</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">ඡායාරූපය</string>
+  <string name="kind_screenshot">තිරපිටපත</string>
+  <string name="kind_video">වීඩියෝව</string>
+  <string name="kind_audio">ශ්‍රව්‍ය</string>
+  <string name="kind_other">ගොනුව</string>
+  <string name="filter_all">සියල්ල</string>
+  <string name="filter_photos">ඡායාරූප</string>
+  <string name="filter_screenshots">තිරපිටපත්</string>
+  <string name="filter_videos">වීඩියෝ</string>
+  <string name="filter_documents">ලේඛන</string>
+  <string name="filter_audio">ශ්‍රව්‍ය</string>
+  <string name="kind_plural_screenshots">තිරපිටපත්</string>
+  <string name="kind_plural_photos">ඡායාරූප</string>
+  <string name="kind_plural_documents">ලේඛන සහ PDF</string>
+  <string name="kind_plural_videos">වීඩියෝ</string>
+  <string name="kind_plural_audio">ශ්‍රව්‍ය</string>
+  <string name="section_photos_videos">ඡායාරූප සහ වීඩියෝ</string>
+  <string name="section_documents_text">ලේඛන සහ පෙළ</string>
+  <string name="section_recent_documents">මෑත ලේඛන</string>
+  <string name="section_recent_photos_videos">මෑත ඡායාරූප සහ වීඩියෝ</string>
+  <string name="badge_page">පිටු %1$d</string>
+  <string name="badge_at_time">%1$s දී</string>
+  <plurals name="pages_count">
+    <item quantity="one">පිටු %d</item>
+    <item quantity="other">පිටු %d</item>
+  </plurals>
+  <string name="action_open">විවෘත කරන්න</string>
+  <string name="action_share">බෙදාගන්න</string>
+  <string name="action_copy">පිටපත් කරන්න</string>
+  <string name="action_show_folder">ෆෝල්ඩරයේ පෙන්වන්න</string>
+  <string name="action_more">තවත් ක්‍රියා</string>
+  <string name="snack_copied">පිටපත් කළා</string>
+  <string name="meter_title_not_started">තවම කියවීම අරඹා නැත</string>
+  <string name="meter_title_scanning">ඔබේ දුරකථනය පරීක්ෂා කරමින්</string>
+  <string name="meter_title_indexing">ඔබේ ගොනු හඳුනාගනිමින්</string>
+  <string name="meter_title_needs_models">සෙවුම් මාදිලි එනතුරු බලා සිටී</string>
+  <string name="meter_title_up_to_date">සියල්ල සූදානම්</string>
+  <string name="meter_title_error">යමක් වැරදී ඇත</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හට ඔබේ ගොනු පෙනෙන විට එය ආරම්භ වේ.</string>
+  <string name="meter_sub_scanning">මේ දක්වා ගොනු %1$s ක් හමු විය.</string>
+  <string name="meter_sub_names_first">පළමුව නම් සහ වචන, එවිට ඔබට දැන්ම සෙවිය හැක.</string>
+  <string name="meter_sub_progress_eta">%2$s න් %1$s ක් තේරුම් ගත්තා · තව %3$s ක් පමණ</string>
+  <string name="meter_sub_progress_estimating">%2$s න් %1$s ක් තේරුම් ගත්තා · කාලය ගණනය කරමින්</string>
+  <string name="meter_sub_needs_charger">නම් සහ වචන දැන්. අර්ථය අවබෝධය චාජ් කරන විට ඇරඹේ.</string>
+  <string name="meter_sub_needs_models">නම් සහ වචන දැන් වැඩ කරයි. මාදිලි දුරකථනයේ ඇති විට අර්ථය අවබෝධය ඇරඹේ.</string>
+  <string name="meter_sub_reembed">නව මාදිලිය සඳහා ඡායාරූප යාවත්කාලීන කරමින්: %2$s න් %1$s. සෙවීම දිගටම ක්‍රියා කරයි.</string>
+  <string name="meter_sub_reembed_eta">නව මාදිලිය සඳහා ඡායාරූප යාවත්කාලීන කරමින්: %2$s න් %1$s · තව %3$s ක් පමණ</string>
+  <string name="meter_sub_reembed_battery">නව මාදිලිය සඳහා ඡායාරූප යාවත්කාලීන කරමින්: %2$s න් %1$s. ඉතිරිය චාජ් කරන විට ඉදිරියට යයි.</string>
+  <string name="meter_sub_light_reading">ඉක්මන් සෙවීමක් සඳහා ඔබේ ඡායාරූප කියවමින්. සම්පූර්ණ ගුණාත්මකභාවය චාජ් කරන විට නිම වේ.</string>
+  <string name="meter_sub_light_done">දැන් සියල්ල සෙවිය හැක. සම්පූර්ණ ගුණාත්මකභාවය චාජ් කරන විට නිම වේ.</string>
+  <string name="meter_sub_paused">%2$s න් %1$s ක් තේරුම් ගත්තා. සෙවීම තවමත් ක්‍රියා කරයි.</string>
+  <string name="meter_sub_up_to_date">ගොනු %1$s ක් සෙවීමට සූදානම්.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">ගොනු %1$s ක් සෙවීමට සූදානම්. %2$d ක් කියවීමට නොහැකි වූ නමුත්, ඔබට එය නමින් සොයාගත හැක.</item>
+    <item quantity="other">ගොනු %1$s ක් සෙවීමට සූදානම්. %2$d ක් කියවීමට නොහැකි වූ නමුත්, ඔබට ඒවා නමින් සොයාගත හැක.</item>
+  </plurals>
+  <string name="meter_sub_error">විස්තර සඳහා තට්ටු කරන්න.</string>
+  <string name="meter_a11y">%1$s. %2$s. සියයට %3$d ක් තේරුම් ගත්තා.</string>
+  <string name="meter_open_details">කියවීමේ විස්තර පෙන්වන්න</string>
+  <string name="pause_not_charging">චාජරය එනතුරු බලා සිටී</string>
+  <string name="pause_not_charging_detail">සියල්ල සම්පූර්ණ ගුණාත්මකභාවයෙන් කියවීමට බැටරිය වැඩිපුර වැය වන නිසා, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> එය කරන්නේ දුරකථනය චාජ් වන විටයි. මේ අතර සෙවීම ක්‍රියා කරයි.</string>
+  <string name="pause_too_hot">සිසිල් වෙමින්</string>
+  <string name="pause_too_hot_detail">දුරකථනය උණුසුම් නිසා එය ආරක්ෂා කිරීමට <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> මඳ විවේකයක් ගනී. දුරකථනය සිසිල් වූ විට එය ඉබේම නැවත ඇරඹේ.</string>
+  <string name="pause_battery_low">බැටරිය අඩුයි</string>
+  <string name="pause_battery_low_detail">බැටරිය 30%% ට වඩා අඩු නිසා ඉතිරි බලය සුරැකීමට <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> නම් සහ වචන පමණක් කියවයි. දුරකථනය චාජ් කරන විට එය ඉබේම ඉදිරියට යයි.</string>
+  <string name="pause_user">ඔබ විසින් විරාම ගැන්වූ</string>
+  <string name="pause_user_detail">කියවීම විරාම ගන්වා ඇත. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> මේ දක්වා ඉගෙනගත් දේ මත සෙවීම තවමත් වැඩ කරයි.</string>
+  <string name="pause_no_permission">ඔබේ ගොනු සඳහා ප්‍රවේශය අවශ්‍යයි</string>
+  <string name="pause_no_permission_detail">ඔබ සියලු ගොනු ප්‍රවේශය ලබා දෙන තුරු <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හට ඔබේ ගොනු දැකිය නොහැක. එය කියවන්නේ පමණි, කිසිවක් වෙනස් නොකරයි.</string>
+  <string name="pause_storage_low">දුරකථන ගබඩාව පිරීගෙන යයි</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හට තම සූචිය තබාගැනීමට සුළු ඉඩක් අවශ්‍යයි. ටිකක් ඉඩ නිදහස් කළ විට එය ඉදිරියට යයි.</string>
+  <string name="action_pause">විරාමය</string>
+  <string name="action_resume">නැවත අරඹන්න</string>
+  <string name="action_read_on_battery">කෙසේ වෙතත් බැටරියෙන් කියවන්න</string>
+  <string name="action_allow_access">ප්‍රවේශය දෙන්න</string>
+  <string name="action_free_space">ඉඩ නිදහස් කරන්න</string>
+  <string name="action_retry">නැවත උත්සාහ කරන්න</string>
+  <string name="eta_under_minute">මිනිත්තුවකට අඩුයි</string>
+  <string name="eta_minutes">මිනි %d</string>
+  <string name="eta_hours_single">පැය %d</string>
+  <string name="eta_hours_range">පැය %1$d සිට %2$d දක්වා</string>
+  <string name="eta_while_charging">චාජරයේ %1$s</string>
+  <string name="sheet_title">ඔබේ ගොනු කියවමින්</string>
+  <string name="sheet_detail_up_to_date"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හට පෙනෙන සෑම ගොනුවක්ම සූදානම්. අලුත් ගොනු එන විට ඉබේම එකතු වේ.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ඔබේ ගොනු ලැයිස්තුවක් සාදමින් සිටී. මේ සඳහා මිනිත්තුවක් හෝ දෙකක් ගතවේ.</string>
+  <string name="sheet_detail_light_on_battery">නම් සහ වචන දැන් කියවෙන අතර ඡායාරූප ඉක්මනින් පරීක්ෂා වේ, එවිට සෙවීම දැන්ම වැඩ කරයි. හොඳම ප්‍රතිඵල දෙන සම්පූර්ණ ගුණාත්මකභාවය දුරකථනය චාජ් වන විට නිම වේ.</string>
+  <string name="sheet_detail_needs_charger">නම් සහ වචන දැන් කියවෙමින් පවතී, එවිට සෙවීම දැන්ම වැඩ කරයි. ඡායාරූප සහ ලේඛනවල අර්ථය තේරුම් ගැනීම දුරකථනය චාජ් වන විට ඇරඹේ.</string>
+  <string name="sheet_detail_needs_models">නම් සහ වචන දැන් කියවෙමින් පවතී, එවිට සෙවීම දැන්ම වැඩ කරයි. ඡායාරූප සහ ලේඛනවල අර්ථය තේරුම් ගැනීම ඇරඹෙන්නේ සෙවුම් මාදිලි දුරකථනයේ ඇති විට පමණි. ඊට පෙර චාජ් කළද එය ඇරඹෙන්නේ නැත.</string>
+  <string name="sheet_detail_indexing">පළමුව නම් සහ වචන එන නිසා සෙවීම ඉක්මනින්ම වැඩ කරයි. ඡායාරූප සහ ලේඛනවල අර්ථය තේරුම් ගැනීමට වැඩි වේලාවක් ගතවන අතර, රාත්‍රිය පුරා චාජරයේ තැබීම වඩාත් සුදුසුයි.</string>
+  <string name="sheet_detail_error">කියවීම අනපේක්ෂිත ලෙස නතර විය. ඔබේ පෙර ප්‍රතිඵල ආරක්ෂිතයි.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> තවම කියවීම අරඹා නැත.</string>
+  <string name="sheet_by_kind">ගොනු වර්ගය අනුව</string>
+  <string name="sheet_reading_now">දැන් කියවමින්</string>
+  <string name="sheet_resumes_by_itself">මෙය විසඳුණු විට ඉබේම ඉදිරියට යයි.</string>
+  <string name="level_searchable">නම සහ වචනවලින් සෙවිය හැකි</string>
+  <string name="level_searchable_hint">වේගවත්. ගොනුවේ ලියා ඇති දේ අනුව ගොනුවක් සොයාගැනීමට ඉඩ දෙයි.</string>
+  <string name="level_understood">අර්ථයෙන් තේරුම් ගත්</string>
+  <string name="level_understood_hint">මඳක් සෙමින්. ගොනුව කුමක් ගැනද යන්න අනුව සොයාගැනීමට ඉඩ දෙයි.</string>
+  <string name="level_quicklook">ඉක්මන් බැල්ම: ඡායාරූප සහ වීඩියෝ</string>
+  <string name="level_quicklook_hint">වේගවත්. කුඩා මාදිලියක් ඉංග්‍රීසි සෙවුම් සඳහා ඡායාරූපවල ඇති දේ අනුව ඡායාරූප සොයයි. සෑම ඡායාරූපයක්ම තේරුම් ගන්නා විට සම්පූර්ණ විස්තරය එය වෙනුවට ආදේශ වේ.</string>
+  <string name="meter_quicklook">ඉක්මන් බැල්ම: %3$s න් ඡායාරූප %1$s · සම්පූර්ණ විස්තරය: %3$s න් %2$s</string>
+  <string name="level_a11y">%1$s: %3$s න් %2$s</string>
+  <string name="count_of">%2$s න් %1$s</string>
+  <string name="stat_time_left">ඉතිරි කාලය</string>
+  <string name="stat_speed">වේගය</string>
+  <string name="stat_index_size">සූචි ප්‍රමාණය</string>
+  <string name="stat_model_size">මාදිලි ප්‍රමාණය</string>
+  <string name="stat_when_charging">චාජරයේදී ඇරඹේ</string>
+  <string name="stat_estimating">ගණනය කරමින්</string>
+  <string name="stat_measuring">මනිමින්</string>
+  <string name="stat_done">නිමයි</string>
+  <string name="stat_rate_value">පැයට ගොනු %1$s</string>
+  <string name="onb_next">ඊළඟ</string>
+  <string name="onb_back">ආපසු</string>
+  <string name="onb_start"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> අරඹන්න</string>
+  <string name="onb_start_locked">ආරම්භ කිරීමට පෙර <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හට සියලු ගොනු ප්‍රවේශය අවශ්‍යයි</string>
+  <string name="onb_allow_access">ගොනු ප්‍රවේශය දෙන්න</string>
+  <string name="onb_page_of">පියවර %1$d / %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ඔබේ ලේඛන, ඡායාරූප සහ තිරපිටපත් ඒවායේ ලියා ඇති හා පෙන්වන දේ අනුව සොයා දෙයි.</string>
+  <string name="welcome_point_ai_body">ඔබේ ගොනු තේරුම් ගන්නා AI මෙම දුරකථනයේම ක්‍රියාත්මක වේ. කිසිවක් සේවාදායකයකට නොයවයි.</string>
+  <string name="welcome_point_reads_title">ඔබේ ගොනු කියවයි පමණි</string>
+  <string name="welcome_point_reads_body">එය කිසිවක් වෙනස් කරන්නේ, ගෙනයන්නේ හෝ මකන්නේ නැත. එය ඉගෙනගත් සියල්ල ඔබට ඕනෑම වේලාවක මැකිය හැක.</string>
+  <string name="onb_choose_folders">ෆෝල්ඩර තෝරන්න</string>
+  <string name="onb1_eyebrow">මුල සිටම පෞද්ගලිකයි</string>
+  <string name="onb1_title">ඔබේ ගොනු කිසිවිටෙක මෙම දුරකථනයෙන් පිටතට නොයයි.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ලේඛන, PDF, තිරපිටපත්, ඡායාරූප, මීම් සහ වීඩියෝ ඒවායේ ඇති වචන හා දර්ශන අනුව සොයා දෙයි. මේ සියල්ල මෙහිම, මෙම දුරකථනයේ සිදු වේ.</string>
+  <string name="onb1_point_internet_title">අන්තර්ජාල අවසරයක් නැත</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හට අන්තර්ජාලයට කිසිසේත් සම්බන්ධ විය නොහැක. පිටතට කිසිවක් යැවීම Android විසින්ම වළක්වයි.</string>
+  <string name="onb1_point_model_title">AI ඔබේ දුරකථනයේම රැඳේ</string>
+  <string name="onb1_point_model_body">ඔබේ ගොනු තේරුම් ගන්නා Google හි EmbeddingGemma 2 මාදිලිය මෙම දුරකථනයේම ක්‍රියා කරයි. තේරුම් ගැනීමට කිසිවක් සේවාදායකයකට නොයවයි.</string>
+  <string name="onb1_point_delete_title">පාලනය ඔබ අතේය</string>
+  <string name="onb1_point_delete_body">ඔබට කැමති ඕනෑම වේලාවක ඕනෑම ෆෝල්ඩරයක් මඟහරින්න, නැතහොත් <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ඉගෙනගත් සියල්ල මකන්න.</string>
+  <string name="onb2_eyebrow">මීළඟට සිදුවන දේ</string>
+  <string name="onb2_title">සෙවීම මිනිත්තු කිහිපයකින් වැඩ කරයි. අවබෝධයට රාත්‍රියක් ගතවේ.</string>
+  <string name="onb2_step1_title">මිනිත්තු කිහිපයකින්</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ඔබේ ගොනු ලැයිස්තුවක් සාදා ඒවායේ නම් සහ ඇතුළත වචන ඉගෙනගනී. ඔබට වහාම සෙවිය හැක.</string>
+  <string name="onb2_step2_title">ඊළඟ පැය කිහිපය තුළ</string>
+  <string name="onb2_step2_body">ඉන්පසු සෑම ඡායාරූපයක් සහ ලේඛනයක්ම කුමක් ගැනද යන්න ඉගෙනගනී, එවිට “පාසල් ගාස්තු රිසිට්පත” වැනි සෙවුමකින් එම වචන නොතිබුණත් නිවැරදි ගොනුව හමුවේ. දුරකථනයකට මෙය මඳක් සෙමින් සිදුවන කාර්යයකි.</string>
+  <string name="onb2_step3_title">බොහෝ විට චාජ් කරන අතරතුර</string>
+  <string name="onb2_step3_body">බැටරිය සුරැකීමට <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> සෙමින් සිදුවන කොටස චාජරයේදී කරයි. එක් වරක් රාත්‍රිය පුරා චාජ් වෙන්නට තබන්න. ඔබට ඕනෑම වේලාවක ප්‍රගතිය බැලීමට, විරාම ගැන්වීමට හෝ මෙය වෙනස් කිරීමට හැක.</string>
+  <string name="onb3_eyebrow">අවසර දෙකක්</string>
+  <string name="onb3_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හට ඔබේ ගොනු බැලීමට ඉඩ දෙන්න</string>
+  <string name="onb3_files_title">සියලු ගොනු ප්‍රවේශය</string>
+  <string name="onb3_files_body">WhatsApp ලේඛන වැනි සෑම ෆෝල්ඩරයකම ගොනු දැකීමට අවශ්‍යයි. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> කියවන්නේ පමණි. එය කිසිවක් වෙනස් කරන්නේ, ගෙනයන්නේ හෝ මකන්නේ නැත.</string>
+  <string name="onb3_files_action">සැකසුම් විවෘත කරන්න</string>
+  <string name="onb3_files_granted">අවසර දී ඇත</string>
+  <string name="onb3_files_hint">විවෘත වන ලැයිස්තුවේ, “සියලු ගොනු කළමනාකරණය කිරීමට ප්‍රවේශය දෙන්න” සක්‍රිය කර ආපසු එන්න.</string>
+  <string name="onb3_notif_title">දැනුම්දීම් (විකල්ප)</string>
+  <string name="onb3_notif_body">කියවීම අවසන් වූ විට <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හට ඔබට දැනුම් දීමට පමණි. වෙන කිසිවක් නැත.</string>
+  <string name="onb3_notif_action">අවසර දෙන්න</string>
+  <string name="onb3_notif_granted">අවසර දී ඇත</string>
+  <string name="onb4_eyebrow">විකල්ප අමතර පහසුකම්</string>
+  <string name="onb4_title">අමතර පහසුකම් එක් කරන්නද?</string>
+  <string name="onb4_body">මේවා නොමැතිවද <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ක්‍රියා කරයි. සෑම එකක්ම එක් දෙයක් වඩා හොඳ කරයි. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> කිසිවිටෙක අන්තර්ජාලයට නොයන නිසා සෑම එකක්ම ඔබ බාගැනීම් වෙත පිටපත් කරන ගොනුවකි.</string>
+  <string name="onb4_add">එක් කරන්න</string>
+  <string name="onb4_not_now">දැන් එපා</string>
+  <string name="onb4_added">එක් කළා</string>
+  <string name="onb4_skipped">මඟහැරියා. ඔබට පසුව එය එක් කළ හැක.</string>
+  <string name="onb4_footer">ඔබට මෙය පසුව සැකසුම් → ඇඩෝන හිදී වෙනස් කළ හැක.</string>
+  <string name="search_hint">ඔබේ ගොනු සොයන්න</string>
+  <string name="search_hint_a11y">ඔබේ ගොනු ඒවායේ ලියා ඇති හෝ පෙන්වන දේ අනුව සොයන්න</string>
+  <string name="search_clear">සෙවුම මකන්න</string>
+  <string name="search_searching">සොයමින්</string>
+  <string name="search_settings">සැකසුම්</string>
+  <string name="search_nothing_title">කිසිවක් හමු නොවීය</string>
+  <string name="search_nothing_body">“%1$s” සමඟ කිසිදු ගොනුවක් නොගැලපේ.</string>
+  <string name="search_nothing_try_all">අඩු හෝ වෙනස් වචන උත්සාහ කරන්න, නැතහොත් සියල්ල තුළ සොයන්න.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> තවමත් ඔබේ ගොනු ඉගෙනගනිමින් සිටින නිසා මෙය වෙනස් විය හැක. ටික වේලාවකින් නැවත උත්සාහ කරන්න.</string>
+  <string name="search_repairing_note">සෙවීම තමන්වම අලුත්වැඩියා කරමින් සිටී. නම් සහ වචන තවමත් වැඩ කරයි; අර්ථයෙන් සෙවීම මිනිත්තු කිහිපයකින් නැවත පැමිණේ.</string>
+  <string name="search_incomplete_note">නම් සහ වචන දැන් වැඩ කරයි. අර්ථ සෙවීම තවම ඉගෙනගනිමින් පවතින නිසා තවත් ගැලපීම් පෙන්විය හැක.</string>
+  <string name="search_incomplete_note_charger">නම් සහ වචන දැන් වැඩ කරයි. අර්ථයෙන් සෙවීම (උදාහරණ ලෙස යතුරුපැදි ඡායාරූපයක් සඳහා “බයික්”) දුරකථනය චාජ් වන විට ඇරඹේ.</string>
+  <string name="search_weak_toggle">දුර්වල ගැලපීම් (%1$d)</string>
+  <string name="search_weak_only">ප්‍රබල ගැලපීම් නැත. ආසන්නතම ඒවා මේවායි.</string>
+  <string name="search_weak_expand">දුර්වල ගැලපීම් පෙන්වන්න</string>
+  <string name="search_weak_collapse">දුර්වල ගැලපීම් සඟවන්න</string>
+  <string name="search_fresh_title">තවම පෙන්වීමට කිසිවක් නැත</string>
+  <string name="search_fresh_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හට ඔබේ ගොනු පෙනෙන වහාම අලුත්ම ඒවා මෙහි දිස්වේ. සෙවීමට ඉහළින් ටයිප් කරන්න.</string>
+  <string name="search_recent_empty_filter">මෙම වර්ගයේ ගොනු තවම නැත.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හට තවම ඔබේ ගොනු දැකිය නොහැක</string>
+  <string name="access_banner_body">ඒවා කියවීමට හැකි වන පරිදි සියලු ගොනු ප්‍රවේශය දෙන්න. එය කිසිවක් වෙනස් නොකරයි.</string>
+  <string name="snack_no_app">මෙම ගොනුව විවෘත කළ හැකි යෙදුමක් මෙම දුරකථනයේ නැත.</string>
+  <string name="snack_sample">මෙය නියැදි ගොනුවක් නිසා විවෘත කළ නොහැක.</string>
+  <string name="settings_title">සැකසුම්</string>
+  <string name="settings_back">ආපසු</string>
+  <string name="settings_section_reading">කියවීම</string>
+  <string name="learn_speed_title">ඉගෙනගැනීමේ වේගය</string>
+  <string name="learn_gentle">මෘදු</string>
+  <string name="learn_gentle_hint">අඩු ත්‍රෙඩ් ගණනකින් චාජ් කරන විට පමණක් කියවයි. අවම බැටරි සහ උණුසුම; අලුත් ගොනු චාජරය එනතුරු බලා සිටී.</string>
+  <string name="learn_balanced">සමබර</string>
+  <string name="learn_balanced_hint">සාමාන්‍ය ක්‍රමය. චාජරයේදී මුළු ගැලරියම කියවයි; බැටරියේදී අලුත් ගොනු සහ ඉක්මන් බැල්ම පමණක් ක්‍රියා කරයි.</string>
+  <string name="learn_fast">වේගවත්</string>
+  <string name="learn_fast_hint">බැටරියේදී පවා සියල්ල කියවන අතර ඔබ වෙනත් යෙදුමක් භාවිතා කරන විට පමණක් නවතී. ඉක්මනින් අවසන් වේ, බැටරිය වැඩිපුර වැය වී උණුසුම් විය හැක.</string>
+  <string name="settings_section_kinds">කියවිය යුතු දේ</string>
+  <string name="settings_recordings">හඬ සටහන් සහ පටිගත කිරීම්</string>
+  <string name="settings_recordings_hint">ඔබට සෙවිය හැකි වන පරිදි පැවසූ දේ සහ ඇසෙන දේ කියවයි.</string>
+  <string name="settings_deeper">ගැඹුරු ශබ්ද සෙවීම (සෙමින්): සංගීතය සහ වෙනත් ශබ්ද</string>
+  <string name="settings_deeper_hint">වචනවලින් පමණක් නොව ශබ්දයේ ස්වභාවය අනුව ශබ්ද සොයයි. සාමාන්‍ය දුරකථනයක ශබ්දයේ සෑම මිනිත්තුවක්ම කියවීමට තත්පර 15 ක් පමණ ගතවේ.</string>
+  <string name="settings_section_addons">ඇඩෝන</string>
+  <string name="addons_intro">සෙවීම වඩා හොඳ කරන විකල්ප අමතර පහසුකම්. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> කිසිවිටෙක අන්තර්ජාලයට නොයන නිසා සෑම එකක්ම ඔබ මුලින්ම බාගැනීම් වෙත පිටපත් කරන ගොනුවකි. සියල්ල මෙම දුරකථනයේම රැඳේ.</string>
+  <string name="addons_status_not_added">එක් කර නැත</string>
+  <string name="addons_status_adding">එක් කරමින්</string>
+  <string name="addons_status_added">එක් කළා</string>
+  <string name="addons_status_soon">ළඟදීම එනවා</string>
+  <string name="addons_size">ප්‍රමාණය: %1$s</string>
+  <string name="addons_add">එක් කරන්න</string>
+  <string name="addons_add_with_size">එක් කරන්න (%1$s)</string>
+  <string name="addons_remove">ඉවත් කරන්න, %1$s නිදහස් වේ</string>
+  <string name="addons_on">සක්‍රියයි</string>
+  <string name="addons_off">අක්‍රියයි</string>
+  <string name="addons_adding_pct">පරීක්ෂා කර එක් කරමින්… %1$d%%</string>
+  <string name="addons_adding">පරීක්ෂා කර එක් කරමින්…</string>
+  <string name="addons_try_again">නැවත උත්සාහ කරන්න</string>
+  <string name="addons_soon_hint">තවම සූදානම් නැත. සූදානම් වූ විට මෙහි දිස්වේ.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> හට බාගැනීම් තුළ %1$s සොයාගත නොහැකි විය. එය එහි පිටපත් කර නැවත උත්සාහ කරන්න.</string>
+  <string name="addons_problem_access">බාගැනීම් කියවීමට <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හට සියලු ගොනු ප්‍රවේශය අවශ්‍යයි. එය සක්‍රිය කර නැවත උත්සාහ කරන්න.</string>
+  <string name="addons_problem_bad">බාගැනීම් තුළ ඇති ගොනුව හානි වී හෝ වැරදි එකක් නිසා <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> එය භාවිතා කළේ නැත. එය නැවත පිටපත් කර උත්සාහ කරන්න.</string>
+  <string name="addons_problem_unavailable">මෙම ඇඩෝනය තවම මෙම අනුවාදයට එක් කළ නොහැක.</string>
+  <string name="addons_add_title">%1$s එක් කරන්න</string>
+  <string name="addons_add_install">ස්ථාපනය කරන්න</string>
+  <string name="addons_download_browser">බ්‍රවුසරයෙන් බාගන්න</string>
+  <string name="addons_download_return_hint">ගොනුව බාගැනීම් වෙත බාගත වූ පසු මෙහි ආපසු පැමිණ ස්ථාපනය කරන්න තට්ටු කරන්න.</string>
+  <string name="addons_no_browser">බාගැනීම් සබැඳිය විවෘත කිරීමට බ්‍රවුසර් යෙදුමක් හමු නොවීය.</string>
+  <string name="addons_remove_title">%1$s ඉවත් කරන්නද?</string>
+  <string name="addons_remove_body">මෙයින් %1$s නිදහස් වී එය අක්‍රිය වේ. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> දැනටමත් ඉගෙනගත් වචන සහ අර්ථ එම ගොනු නැවත කියවන තුරු පවතී. ඔබට ඕනෑම වේලාවක එය නැවත එක් කළ හැක.</string>
+  <string name="addons_remove_confirm">ඉවත් කරන්න</string>
+  <string name="settings_section_excluded">මඟහැරි ෆෝල්ඩර</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> මෙම ෆෝල්ඩර ඇතුළත කිසිවක් කියවන්නේ නැත.</string>
+  <string name="settings_excluded_empty">කිසිවක් නැත. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හට පෙනෙන සෑම ෆෝල්ඩරයක්ම කියවයි.</string>
+  <string name="settings_excluded_remove">%1$s මඟහැරීම නවතන්න</string>
+  <string name="settings_excluded_bad">එම ෆෝල්ඩරය මෙතැනින් තෝරාගත නොහැක. දුරකථනයේ ප්‍රධාන ගබඩාවෙන් එකක් තෝරන්න.</string>
+  <string name="onb_scope_eyebrow">ඔබේ තේරීම</string>
+  <string name="scope_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> සෙවිය යුත්තේ මොනවාද?</string>
+  <string name="scope_intro">සොයාගැනීමට අවශ්‍ය නැති ඕනෑම දෙයක් අක්‍රිය කරන්න. එහි ගොනු වහාම සෙවීමෙන් ඉවත් වන අතර නැවත සක්‍රිය කළ විට ආපසු එයි.</string>
+  <string name="scope_counts_unknown"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හට ඔබේ ගොනු පෙනෙන විට ගොනු ගණන දිස්වේ.</string>
+  <string name="scope_private">සැඟවුණු ෆෝල්ඩර, .nomedia ලෙස සලකුණු කළ ෆෝල්ඩර සහ වෙනත් යෙදුම්වල පෞද්ගලික ෆෝල්ඩර කිසිවිටෙක නොකියවයි.</string>
+  <string name="scope_added_title">ඔබ එක් කළ ෆෝල්ඩර</string>
+  <string name="scope_add">ෆෝල්ඩරයක් එක් කරන්න</string>
+  <string name="scope_added_remove">%1$s තුළ සෙවීම නවතන්න</string>
+  <string name="scope_exclude">ෆෝල්ඩරයක් බැහැර කරන්න</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">ගොනු %1$d ක් මෙම දුරකථනයේ මතකයට වැඩියෙන් විශාල නිසා මඟහැරියා. අනෙක් සියල්ල සෙවිය හැක.</item>
+    <item quantity="other">ගොනු %1$d ක් මෙම දුරකථනයේ මතකයට වැඩියෙන් විශාල නිසා මඟහැරියා. අනෙක් සියල්ල සෙවිය හැක.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">ගොනු %1$d ක් කියවීමට නොහැකි විය (හානි වී හෝ මෙම දුරකථනයට විවෘත කළ නොහැකි ආකෘතියක්). ඔබට තවමත් එය නමින් සොයාගත හැක.</item>
+    <item quantity="other">ගොනු %1$d ක් කියවීමට නොහැකි විය (හානි වී හෝ මෙම දුරකථනයට විවෘත කළ නොහැකි ආකෘතියක්). ඔබට තවමත් ඒවා නමින් සොයාගත හැක.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">ගොනු %1$s</item>
+    <item quantity="other">ගොනු %1$s</item>
+  </plurals>
+  <string name="scope_group_camera">කැමරාව</string>
+  <string name="scope_group_screenshots">තිරපිටපත්</string>
+  <string name="scope_group_whatsapp_images">WhatsApp ඡායාරූප</string>
+  <string name="scope_group_whatsapp_video">WhatsApp වීඩියෝ</string>
+  <string name="scope_group_whatsapp_documents">WhatsApp ලේඛන</string>
+  <string name="scope_group_whatsapp_voice">WhatsApp හඬ සටහන්</string>
+  <string name="scope_group_whatsapp_status">WhatsApp ස්ටේටස්</string>
+  <string name="scope_group_downloads">බාගැනීම්</string>
+  <string name="scope_group_documents">ලේඛන</string>
+  <string name="scope_group_music">සංගීතය සහ පටිගත කිරීම්</string>
+  <string name="scope_group_other">වෙනත් ෆෝල්ඩර</string>
+  <string name="settings_section_storage">භාවිතා කළ ගබඩාව</string>
+  <string name="settings_storage_index">සෙවුම් සූචිය</string>
+  <string name="settings_storage_model">AI මාදිලිය</string>
+  <string name="settings_delete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> දන්නා සියල්ල මකන්න</string>
+  <string name="settings_delete_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ඔබේ ගොනුවලින් කියවූ දේ සහ එහි තාවකාලික ගොනු මකයි. ඔබේ ගොනුවලට කිසිවක් සිදු නොවේ.</string>
+  <string name="settings_delete_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> දන්නා සියල්ල මකන්නද?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> දැන් ඔබේ ගොනුවල සූචිය මකයි: ඒවායේ නම්, ඔබේ ලේඛනවල වචන, ඡායාරූප හා තිරපිටපත්වල කියවූ පෙළ, වීඩියෝ සහ හඬ සටහන්වලින් ලියාගත් කතා, සහ සෑම ගොනුවක්ම ගැන එහි AI සටහන් කළ දේ. එහි තාවකාලික ගොනු සහ ගැටලු වාර්තා ද මැකේ.\n\nඔබේ ගොනුවලට කිසිවක් සිදු නොවේ. ඔබ මඟහැරි ෆෝල්ඩර ඇතුළුව ඔබේ සැකසුම් එලෙසම පවතී.\n\nඉන්පසු <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> කියවීම නවතයි. ඔබ නැවත අරඹන්න තට්ටු කරන තුරු සෙවීම හිස්ව පවතී.</string>
+  <string name="settings_delete_done">%1$s මැකුවා. ඔබ නැවත අරඹන්න තට්ටු කරන තුරු <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> විරාම ගන්වා ඇත.</string>
+  <string name="settings_storage_model_hint">අර්ථයෙන් සෙවීම සඳහා අවශ්‍යයි.</string>
+  <string name="settings_storage_index_hint">දත්ත සමුදාය සහ එහි ලොගය.</string>
+  <string name="settings_storage_estimate">සෑම ගොනුවක්ම කියවූ විට</string>
+  <string name="settings_storage_estimate_value">%1$s පමණ</string>
+  <string name="settings_storage_memory">සොයන අතරතුර මතකය</string>
+  <string name="settings_storage_memory_hint"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> විවෘතව ඇති විට පමණක් තබාගනී. සෑම ගොනුවක්ම කියවූ විට %1$s පමණ.</string>
+  <string name="settings_storage_remove">ඉවත් කරන්න</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> කිසිවිටෙක ජංගම දත්ත භාවිතා නොකරයි: එයට අන්තර්ජාල ප්‍රවේශයක් නැත.</string>
+  <string name="settings_delete_confirm">මකන්න</string>
+  <string name="settings_cancel">අවලංගු කරන්න</string>
+  <string name="settings_section_appearance">පෙනුම</string>
+  <string name="settings_theme_system">පද්ධතිය</string>
+  <string name="settings_theme_light">ආලෝක</string>
+  <string name="settings_theme_dark">අඳුරු</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> අනපේක්ෂිත ලෙස නතර විය. එය නිවැරදි කිරීමට උදව්වක් ලෙස වාර්තාවක් යවන්නද?</string>
+  <string name="report_card_body">වාර්තාවේ ගොනු නම්, සෙවුම් හෝ ඔබේ ගොනුවල පෙළ කිසිවක් නැත. ඔබ එය මුලින්ම කියවන අතර, ඔබේම විද්‍යුත් තැපැල් යෙදුමේ යවන්න ඔබන තුරු කිසිවක් නොයවයි.</string>
+  <string name="report_send">යවන්න</string>
+  <string name="report_not_now">දැන් එපා</string>
+  <string name="report_view">වාර්තාව බලන්න</string>
+  <string name="report_close">වසන්න</string>
+  <string name="report_send_email">විද්‍යුත් තැපෑලෙන් යවන්න</string>
+  <string name="report_send_whatsapp">WhatsApp වෙතින් යවන්න</string>
+  <string name="report_send_whatsapp_file">සම්පූර්ණ වාර්තාව WhatsApp හරහා යවන්න</string>
+  <string name="report_no_email">මෙම දුරකථනයේ විද්‍යුත් තැපැල් යෙදුමක් හමු නොවීය. එය කියවීමට වාර්තාව බලන්න භාවිතා කරන්න, නැතහොත් විද්‍යුත් තැපැල් යෙදුමක් ස්ථාපනය කරන්න.</string>
+  <string name="report_no_whatsapp">WhatsApp විවෘත කළ නොහැකි විය.</string>
+  <string name="report_building">වාර්තාව සකසමින්…</string>
+  <string name="report_dialog_title">ගැටලු වාර්තාව</string>
+  <string name="report_dialog_hint">යවනු ලබන සියල්ල මෙයයි. ඔබේ ගොනු, ෆෝල්ඩර සහ සෙවුම් මෙහි නැත.</string>
+  <string name="settings_section_report">ගැටලුවක් වාර්තා කරන්න</string>
+  <string name="settings_report_hint">යැවීමට සූදානම් වාර්තාවක් සමඟ ඔබේ විද්‍යුත් තැපැල් යෙදුම විවෘත කරයි. එහි දුරකථන සහ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> අනුවාදය, සහ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> දුටු දෝෂ පමණක් ඇති අතර, ගොනු නම්, සෙවුම් හෝ ඔබේ ගොනුවල පෙළ නැත. ඔබ මුලින්ම එය කියවන අතර එහි යවන්න ඔබන තුරු කිසිවක් නොයවයි.</string>
+  <string name="settings_report_note">වැරදුණේ කුමක්ද? (විකල්ප)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> මෙම දුරකථනයේ උපරිම වාර්තා 10 ක් තබාගනී, 100 KB පමණ. “<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> දන්නා සියල්ල මකන්න” ඒවා ඉවත් කරයි.</string>
+  <string name="settings_section_about">පිළිබඳව</string>
+  <string name="settings_about_version">අනුවාදය %1$s</string>
+  <string name="settings_about_model">සෙවීම සම්පූර්ණයෙන්ම මෙම දුරකථනයේ Google හි EmbeddingGemma 2 (Apache 2.0) මත ක්‍රියා කරයි.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හට අන්තර්ජාල අවසරයක් නැත. ඔබේ ගොනු සහ ඒවායින් ඉගෙනගන්නා දේ කිසිවිටෙක දුරකථනයෙන් පිටතට නොයයි.</string>
+  <string name="settings_about_maker">Crane AI Labs විසින් නිර්මාණය කරන ලදී.</string>
+  <string name="settings_check_updates">යාවත්කාලීන පරීක්ෂා කරන්න</string>
+  <string name="settings_check_updates_hint">ඔබේ බ්‍රවුසරයේ බාගැනීම් පිටුව විවෘත කරයි.</string>
+  <string name="settings_licences">බලපත්‍ර සහ ගෞරව</string>
+  <string name="licences_title">බලපත්‍ර සහ ගෞරව</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> පහත කාර්යයන් මත ගොඩනගා ඇත. මෙම නිවේදන බලපත්‍ර මගින් අවශ්‍ය කරන අතර, අප ස්තූති කරන ක්‍රමය ද මෙයයි.</string>
+  <string name="licences_section_required">නිවේදන</string>
+  <string name="licences_section_components"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හි අනෙක් සියල්ල</string>
+  <string name="licences_section_texts">සම්පූර්ණ බලපත්‍ර පෙළ</string>
+  <string name="licences_show">සම්පූර්ණ පෙළ පෙන්වන්න</string>
+  <string name="licences_hide">සම්පූර්ණ පෙළ සඟවන්න</string>
+  <string name="settings_close">වසන්න</string>
+  <string name="section_apps">යෙදුම්</string>
+  <string name="app_badge_label">යෙදුම</string>
+  <string name="app_open_failed">%1$s විවෘත කළ නොහැකි විය.</string>
+  <string name="bg_title">මෙම දුරකථනය යෙදුම් විරාම ගන්වයි</string>
+  <string name="bg_body">මෙම දුරකථනය ඇතුළු සමහර දුරකථන තිරය අක්‍රිය වූ විට යෙදුම් විරාම ගන්වන නිසා <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ඉගෙනගන්නේ විවෘතව ඇති විටයි. විශාල ගැලරියක් ඉගෙනගැනීමට රාත්‍රිය පුරා චාජරයේ “දැන් ඉගෙනීම දිගටම කරන්න” භාවිතා කරන්න.</string>
+  <string name="bg_open">දුරකථන සැකසුම් විවෘත කරන්න</string>
+  <string name="bg_settings_section">මෙම දුරකථනයේ</string>
+  <string name="bg_settings_hint">මෙම දුරකථනය ඇතුළු සමහර දුරකථන තිරය අක්‍රිය වූ විට යෙදුම් විරාම ගන්වන නිසා <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ඉගෙනගන්නේ විවෘතව ඇති විටයි. විශාල ගැලරියක් සඳහා චාජරයේ “දැන් ඉගෙනීම දිගටම කරන්න” භාවිතා කරන්න. පහත දුරකථන සැකසුම නැවත පණගැන්වීමෙන් පසු යෙදුම නැවත ඇරඹීමට පමණක් ඉඩ දෙයි.</string>
+  <string name="bgs_title">Samsung රාත්‍රියේදී මෙම යෙදුම නැවැත්විය හැක</string>
+  <string name="bgs_body">Samsung දුරකථන රාත්‍රියේදී යෙදුම් නිද්‍රාගත කිරීම හෝ වැසීම කළ හැකි නිසා <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ඔබේ ගොනු ඉගෙනගැනීම නතර විය හැක. බැටරි තුළ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> සඳහා සීමා රහිත තෝරන්න.</string>
+  <string name="bgs_open">බැටරි සැකසුම් විවෘත කරන්න</string>
+  <string name="bgx_title">ඔබ භාවිතා නොකරන විට <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හට දිගටම කියවීමට ඉඩ දෙන්න</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> පසුබිමේ ඔබේ ගොනු කියවන අතර ඔබ වෙනත් යෙදුමක් භාවිතා කරන විට නවතී. මෙය Android මගින් එය නිද්‍රාගත කිරීම පමණක් වළක්වයි.</string>
+  <string name="bgx_allow">පසුබිම් කියවීමට ඉඩ දෙන්න</string>
+  <string name="bgx_not_now">දැන් එපා</string>
+  <string name="bgx_granted">අවසර දුන්නා. Android එය නිද්‍රාගත නොකරයි.</string>
+  <string name="bgx_denied">අවසර නැත. ඔබට පසුව සැකසුම් හිදී මෙය වෙනස් කළ හැක.</string>
+  <string name="bgx_page_hint">විවෘත වූ පිටුවේ “සීමා රහිත” (සමහර දුරකථනවල “ප්‍රශස්ත නොකළ”) තෝරා ආපසු එන්න.</string>
+  <string name="bento_offline_badge">නොබැඳි</string>
+  <string name="bento_filter_by_kind">වර්ගය අනුව පෙරහන්</string>
+  <string name="bento_files_offline">ගොනු %1$s ක් නොබැඳි</string>
+  <string name="bento_total_files_compact">ගොනු %1$s</string>
+  <string name="bento_open_filters">පෙරහන් සහ පෙළගැස්ම විවෘත කරන්න</string>
+  <string name="bento_close_filters">පෙරහන් වසන්න</string>
+  <string name="bento_expand_search">සෙවුම් තීරුව පුළුල් කරන්න</string>
+  <string name="bento_search_placeholder_pill">සොයන්න</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">සෙවුම් තීරුව කුඩා කර ඇත, %1$s, %2$s. පුළුල් කිරීමට තට්ටු කරන්න.</string>
+  <string name="bento_more_sorts">තවත් පෙළගැස්වීම්</string>
+  <string name="bento_sheet_dismiss_desc">පෙරහන් පත්‍රය වසන්න</string>
+  <string name="topics_title">මාතෘකා</string>
+  <string name="topics_subtitle">ඔබේ ෆෝල්ඩර පුරා ස්වයංක්‍රීය එකතු — ගොනු කිසිවක් ගෙනයන්නේ නැත</string>
+  <string name="topics_header_summary">මාතෘකා %1$s · ගොනු %2$s</string>
+  <string name="topics_card_meta">ගොනු %1$s · ෆෝල්ඩර %2$s</string>
+  <string name="topics_loading">ඔබේ ගොනු තුළ මාතෘකා සොයමින්…</string>
+  <string name="topics_refresh">මාතෘකා නැවුම් කරන්න</string>
+  <string name="topics_empty_title">තවම මාතෘකා නැත</string>
+  <string name="topics_empty_body">ඔබේ පුස්තකාලය ගොනු කියවා අවසන් වන විට, අදාළ ලේඛන සහ ඡායාරූප ස්වයංක්‍රීයව මෙහි දිස්වේ.</string>
+  <string name="clean_retry">නැවත උත්සාහ කරන්න</string>
+  <string name="organize_title">සංවිධානය කරන්න</string>
+  <string name="organize_subtitle">කිසිවක් ගෙනයාමට පෙර ස්මාර්ට් ෆෝල්ඩර පෙරදසුන බලන්න</string>
+  <string name="organize_storage_label">ගබඩාව</string>
+  <string name="organize_strategy_smart">ස්මාර්ට් ෆෝල්ඩර</string>
+  <string name="organize_strategy_type">ගොනු වර්ගය අනුව</string>
+  <string name="organize_strategy_date">දිනය අනුව</string>
+  <string name="organize_access_needed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හට ගොනු පිළිවෙළට ෆෝල්ඩර වෙත ගෙනයාමට සියලු ගොනු ප්‍රවේශය දෙන්න.</string>
+  <string name="organize_allow_access">ප්‍රවේශය දෙන්න</string>
+  <string name="organize_scanning">ෆෝල්ඩර යෝජනා සකසමින්…</string>
+  <string name="organize_no_folders">සංවිධානය කිරීමට තවම ෆෝල්ඩර සූදානම් නැත.</string>
+  <string name="organize_nothing_to_move">මෙම ෆෝල්ඩරය දැනටමත් පිළිවෙළට පෙනේ.</string>
+  <string name="organize_plan_summary">ගොනු %1$s ක් ෆෝල්ඩර %2$s කට</string>
+  <string name="organize_badge_existing">පවතින ෆෝල්ඩරය</string>
+  <string name="organize_badge_new">නව ෆෝල්ඩරය</string>
+  <string name="organize_folder_count">ගොනු %1$s</string>
+  <string name="organize_apply_cta">ගොනු %1$s සංවිධානය කරන්න</string>
+  <string name="organize_applying">සංවිධානය කරමින්…</string>
+  <string name="organize_undo">අහෝසි කරන්න</string>
+  <string name="organize_applied_summary">ගොනු %1$s සංවිධානය කළා.</string>
+  <string name="organize_undone_summary">ගොනු %1$s නැවත පෙර තිබූ තැන්වලට ගෙනාවා.</string>
+  <string name="datamap_title">ඔබේ දත්ත සිතියම</string>
+  <string name="datamap_counts">ගොනු %1$s · තාරකා මණ්ඩල %2$s</string>
+  <string name="datamap_controls_hint">කරකැවීමට අදින්න · විශාලනයට පින්ච් කරන්න · තරුවකට තට්ටු කරන්න</string>
+  <string name="datamap_reset_view">දසුන යළි පිහිටුවන්න</string>
+  <string name="datamap_close">දත්ත සිතියම වසන්න</string>
+  <string name="datamap_loading">ඔබේ පුස්තකාලය සිතියම්ගත කරමින්…</string>
+  <string name="datamap_empty_title">ඔබේ අහස තවම නිහඬයි</string>
+  <string name="datamap_empty_body">තවත් ගොනු කියවූ පසු ඔබේ පුස්තකාල තාරකා මණ්ඩල මෙහි දිස්වේ.</string>
+  <string name="datamap_open_file">විවෘත කරන්න</string>
+  <string name="datamap_all_stars">සියල්ල</string>
+  <string name="datamap_zoom_in">විශාල කරන්න</string>
+  <string name="datamap_zoom_out">කුඩා කරන්න</string>
+  <string name="bento_tools_heading">එකතු සහ පිරිසිදු කිරීම</string>
+  <string name="top_clean_action">පිරිසිදු කරන්න</string>
+  <string name="clean_hub_title">පිරිසිදු කරන්න</string>
+  <string name="clean_hub_tab_clean">පිරිසිදු</string>
+  <string name="clean_hub_tab_organize">සංවිධානය</string>
+  <string name="clean_hub_refresh">නැවත ස්කෑන් කරන්න</string>
+  <string name="clean_scanning">නිදහස් කළ හැකි ඉඩ සොයමින්…</string>
+  <string name="clean_hero_reclaim_title">%1$s දක්වා ඉඩ නිදහස් කරන්න</string>
+  <string name="clean_hero_reclaim_subtitle">අමතර පිටපත් සහ පැරණි තිරපිටපත් %1$s ක් පරීක්ෂාවට සූදානම්</string>
+  <string name="clean_hero_large_only_title">විශාල ගොනුවල %1$s</string>
+  <string name="clean_hero_large_only_subtitle">අනුපිටපත් හමු නොවීය — ඉඩ අවශ්‍ය නම් විශාල ගොනු %1$s පරීක්ෂා කරන්න</string>
+  <string name="clean_hero_tidy_title">ඔබේ ගබඩාව පිළිවෙළට ඇත</string>
+  <string name="clean_hero_tidy_subtitle">අනුපිටපත්, බර්ස්ට් ඡායාරූප හෝ පැරණි තිරපිටපත් හමු නොවීය.</string>
+  <string name="clean_hero_cta_duplicates">අනුපිටපත් පරීක්ෂා කරන්න</string>
+  <string name="clean_hero_cta_similar">සමාන ඡායාරූප පරීක්ෂා කරන්න</string>
+  <string name="clean_hero_cta_screenshots">පැරණි තිරපිටපත් පරීක්ෂා කරන්න</string>
+  <string name="clean_hero_cta_large">විශාල ගොනු පරීක්ෂා කරන්න</string>
+  <string name="clean_hero_cta_organize">ෆෝල්ඩර සංවිධානය කරන්න</string>
+  <string name="clean_bucket_exact_title">සමානම අනුපිටපත්</string>
+  <string name="clean_bucket_exact_sub">අමතර ඉඩ ගන්නා එකම පිටපත්</string>
+  <string name="clean_bucket_similar_title">සමාන ඡායාරූප</string>
+  <string name="clean_bucket_similar_sub">බර්ස්ට් ඡායාරූප සහ බොහෝ සමාන ඡායාරූප</string>
+  <string name="clean_bucket_similar_go_note">දෘශ්‍ය ඡායාරූප ගැලපීම සම්පූර්ණ සංස්කරණයේ ඇත</string>
+  <string name="clean_bucket_large_title">විශාල ගොනු</string>
+  <string name="clean_bucket_large_sub">25 MB හෝ ඊට වැඩි ගොනු</string>
+  <string name="clean_bucket_screenshots_title">පැරණි තිරපිටපත්</string>
+  <string name="clean_bucket_screenshots_sub">දින 30 කට වඩා පැරණි තිරපිටපත්</string>
+  <string name="clean_bucket_groups_meta">කාණ්ඩ %1$s · %2$s</string>
+  <string name="clean_bucket_files_meta">ගොනු %1$s · %2$s</string>
+  <string name="clean_bucket_empty">කිසිවක් හමු නොවීය</string>
+  <string name="clean_bucket_detail_empty">මෙහි පිරිසිදු කිරීමට කිසිවක් ඉතිරිව නැත.</string>
+  <string name="clean_match_exact">නිශ්චිත ගැලපීම</string>
+  <string name="clean_match_similar">%1$s%% සමානයි</string>
+  <string name="clean_reclaim_amount">%1$s නිදහස් කරන්න</string>
+  <string name="clean_keep_project">තබාගන්න · ව්‍යාපෘති ගොනුව</string>
+  <string name="clean_keep_quality">තබාගන්න · හොඳම ගුණාත්මකභාවය</string>
+  <string name="clean_keep_original">තබාගන්න · මුල් පිටපත</string>
+  <string name="clean_keep_folder">තබාගන්න · සංවිධානාත්මක ෆෝල්ඩරය</string>
+  <string name="clean_keep_name">තබාගන්න · මුල් නම</string>
+  <string name="clean_keep_larger">තබාගන්න · විශාල ගොනුව</string>
+  <string name="clean_select_extras">අමතර තෝරන්න</string>
+  <string name="clean_clear_selection">මකන්න</string>
+  <string name="clean_trash_cta">%1$s කුණු බඳුනට දමන්න (%2$s)</string>
+  <string name="clean_trashing">කුණු බඳුනට දමමින්…</string>
+  <string name="clean_trash_confirm_title">ගොනු %1$s කුණු බඳුනට දමන්නද?</string>
+  <string name="clean_trash_confirm_body">මෙයින් %1$s නිදහස් වේ. කුණු බඳුනට දැමූ ගොනු දින 30 ක් දක්වා ඔබේ දුරකථනයේ කුණු බඳුනෙන් ප්‍රතිසාධනය කළ හැක.</string>
+  <string name="clean_trash_confirm_direct_body">මෙය පද්ධති කුණු බඳුන භාවිතා කළ නොහැකි %1$s ගොනු ස්ථිරවම ඉවත් කරයි. ඉදිරියට යාමට පෙර ඔබේ තේරීම පරීක්ෂා කරන්න.</string>
+  <string name="clean_trash_confirm_action">කුණු බඳුනට දමන්න</string>
+  <string name="clean_trash_cancel">අවලංගු කරන්න</string>
+  <string name="clean_trash_done">ගොනු %1$s කුණු බඳුනට දැමුවා (%2$s නිදහස් විය).</string>
+  <string name="clean_trash_partial_error">ගොනු %1$s ගෙනයාමට නොහැකි විය. ගබඩා ප්‍රවේශය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
+  <string name="organize_folder_label">ෆෝල්ඩරය</string>
+  <string name="organize_choose_folder">ෆෝල්ඩරය තෝරන්න</string>
+  <string name="organize_strategy_short_smart">ස්මාර්ට්</string>
+  <string name="organize_strategy_short_type">වර්ගය</string>
+  <string name="organize_strategy_short_date">දිනය</string>
+  <string name="clean_preview_action">ගොනු පෙරදසුන</string>
+  <string name="clean_preview_open_external">යෙදුමකින් විවෘත කරන්න</string>
+  <string name="clean_preview_share">බෙදාගන්න</string>
+  <string name="clean_preview_close">වසන්න</string>
+  <string name="clean_preview_private_title">පෞද්ගලික ඡායාරූපය සඟවා ඇත</string>
+  <string name="clean_preview_private_reveal">පෙන්වීමට තට්ටු කරන්න</string>
+  <string name="clean_preview_unavailable">මෙම ගොනු වර්ගය සඳහා දෘශ්‍ය පෙරදසුන ලබාගත නොහැක.</string>
+  <string name="clean_bucket_one_group">කාණ්ඩ 1 · %1$s</string>
+  <string name="clean_bucket_one_file">ගොනු 1 · %1$s</string>
+  <string name="clean_badge_keep_short">තබාගන්න</string>
+  <string name="clean_reason_project_short">ව්‍යාපෘති ගොනුව</string>
+  <string name="clean_reason_quality_short">හොඳම ගුණාත්මකභාවය</string>
+  <string name="clean_reason_original_short">මුල් පිටපත</string>
+  <string name="clean_reason_folder_short">සංවිධානාත්මක ෆෝල්ඩරය</string>
+  <string name="clean_reason_name_short">මුල් නම</string>
+  <string name="clean_reason_larger_short">විශාල ගොනුව</string>
+  <string name="clean_compare_action">සංසන්දනය</string>
+  <string name="clean_compare_title">ඡායාරූප සංසන්දනය කරන්න</string>
+  <string name="clean_compare_top_label">ඉහළ</string>
+  <string name="clean_compare_bottom_label">පහළ</string>
+  <string name="clean_compare_copy_of">%2$s න් පිටපත %1$s</string>
+  <string name="clean_compare_pinch_hint">එකවර විශාලනයට පින්ච් කරන්න</string>
+  <string name="clean_compare_keep_top">ඉහළ එක තබාගන්න</string>
+  <string name="clean_compare_keep_bottom">පහළ එක තබාගන්න</string>
+  <string name="clean_compare_keep_both">දෙකම තබාගන්න</string>
+  <string name="clean_compare_zoom_reset">විශාලනය යළි පිහිටුවන්න</string>
+  <string name="clean_tile_select_trash">කුණු බඳුන සඳහා තෝරන්න</string>
+  <string name="clean_tile_selected_trash">කුණු බඳුන සඳහා තේරුවා</string>
+  <string name="clean_section_visual_media">ඡායාරූප සහ වීඩියෝ</string>
+  <string name="clean_section_other_files">ලේඛන සහ වෙනත් ගොනු</string>
+  <string name="clean_deselect_all">සියලු තේරීම් ඉවත් කරන්න</string>
+  <string name="clean_select_duplicates">අනුපිටපත් තෝරන්න</string>
+  <string name="clean_select_all">සියල්ල තෝරන්න</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> පෞද්ගලික විය හැකි පෙරදසුන් බොඳ කරයි. පෙන්වීමට තට්ටු කරන්න. ඔබට මෙය සැකසුම් හිදී අක්‍රිය කළ හැක.</string>
+  <string name="models_eyebrow">එක් බාගැනීමක්</string>
+  <string name="models_title">සෙවුම් මාදිලි ලබාගන්න</string>
+  <string name="models_body">හැකි නම් Wi-Fi භාවිතා කරන්න: එක් වරක් පමණක් බාගන්නා %1$d MB ගොනුවකි. නම් සහ වචන වහාම වැඩ කරයි. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ඉගෙනගන්නා විට අර්ථ සෙවීම වඩාත් දියුණු වේ, රාත්‍රියක් චාජරයේ තැබූ පසු වඩාත් හොඳයි.</string>
+  <string name="models_get">මාදිලි ලබාගන්න (%1$d MB)</string>
+  <string name="models_search_installed">සෙවුම් මාදිලිය ස්ථාපනය කර ඇත.</string>
+  <string name="models_missing_packs">සෙවුම් මාදිලිය ස්ථාපනය කර ඇත. අඩු පැකේජ: %1$s.</string>
+  <string name="models_missing_full_bundle">මෙම පැකේජ සඳහා වෙනම බාගැනීම් මෙහි නොමැත. ඒවා එක් කිරීමට සම්පූර්ණ පොදිය ලබාගන්න.</string>
+  <string name="models_get_full_bundle">සම්පූර්ණ පොදිය ලබාගන්න (%1$d MB)</string>
+  <string name="models_refused_installed_safe">බාගත කළ ගොනුව භාවිතා කළ නොහැකි විය. ඔබේ ස්ථාපිත සෙවුම් මාදිලිය තවමත් ආරක්ෂිතව පවතී.</string>
+  <string name="models_choose">ගොනුව තෝරන්න</string>
+  <string name="models_hint_choose">ගොනුව දැනටමත් තිබේද? ඔබේ දුරකථනයෙන් එය තෝරන්න.</string>
+  <string name="models_hint_access">ඔබ ඔබේ ගොනු සඳහා ප්‍රවේශය දුන් පසු, බාගැනීම නිම වූ විට <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ඉබේම ගොනුව එක් කරයි. නැතහොත් ගොනුව තෝරන්න භාවිතා කරන්න.</string>
+  <string name="models_hint_wait">බාගැනීම නිම වූ විට <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ඉබේම ගොනුව එක් කරයි. ඔබට දැන්ම ආරම්භ කළ හැක.</string>
+  <string name="models_no_browser">මෙම දුරකථනයේ බ්‍රවුසරයක් හමු නොවීය. වෙනත් ක්‍රමයකින් ගොනුව මෙයට පිටපත් කර, මෙහි තෝරන්න.</string>
+  <string name="models_downloading">බාගත වෙමින්… මේ දක්වා %1$s</string>
+  <string name="models_installing_pct">මාදිලි පරීක්ෂා කර එක් කරමින්… %1$d%%</string>
+  <string name="models_installing">මාදිලි පරීක්ෂා කර එක් කරමින්…</string>
+  <string name="models_cancel">අවලංගු කරන්න</string>
+  <string name="models_done">මාදිලි ස්ථාපනය කළා. සෙවීම සූදානම්.</string>
+  <string name="models_done_already">මාදිලි දැනටමත් ස්ථාපනය කර ඇත.</string>
+  <string name="models_ok">හරි</string>
+  <string name="models_free_question">%1$s නිදහස් කිරීමට බාගත කළ ගොනුව ඉවත් කරන්නද?</string>
+  <string name="models_free_yes">ඔව්, ඉවත් කරන්න</string>
+  <string name="models_free_no">නැත, තබාගන්න</string>
+  <string name="models_try_again">නැවත උත්සාහ කරන්න</string>
+  <string name="models_refused_wrong_class">මෙම ගොනුව වෙනත් වර්ගයක දුරකථනයක් සඳහාය. මෙම දුරකථනයට ගැළපෙන එක බාගැනීමට මාදිලි ලබාගන්න භාවිතා කරන්න.</string>
+  <string name="models_refused_damaged">බාගත කළ ගොනුව හානි වී ඇති නිසා <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> එය භාවිතා කළේ නැත. එය නැවත බාගෙන උත්සාහ කරන්න.</string>
+  <string name="models_refused_incomplete">බාගැනීම සම්පූර්ණ වී නැත. බ්‍රවුසරයට එය දිගටම කරගෙන යාමට බාගැනීම් බොත්තම නැවත තට්ටු කරන්න.</string>
+  <string name="models_refused_incomplete_progress">%2$d MB න් %1$d MB ක් ලැබී ඇත.</string>
+  <string name="models_refused_unreadable">ගොනුව විවෘත කළ නොහැකි විය. එය තවමත් ඔබේ දුරකථනයේ ඇත්දැයි පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
+  <string name="models_refused_not_signed">මෙම ගොනුව සත්‍ය බව <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හට තහවුරු කළ නොහැකි වූ නිසා එය භාවිතා කළේ නැත. එය නැවත බාගැනීමට මාදිලි ලබාගන්න භාවිතා කරන්න.</string>
+  <string name="models_refused_older">මෙම ගොනුව දුරකථනයේ දැනටමත් ඇති මාදිලිවලට වඩා පැරණි නිසා <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> නව ඒවා තබාගත්තේය.</string>
+  <string name="models_refused_no_space">මෙම දුරකථනයේ ප්‍රමාණවත් නිදහස් ඉඩක් නැත. %1$d MB ක් පමණ නිදහස් කර නැවත උත්සාහ කරන්න.</string>
+  <string name="models_refused_cancelled">නතර කළා. කිසිවක් වෙනස් වූයේ නැත.</string>
+  <string name="models_choice_title">කොපමණ බාගත කළ යුතුද තෝරන්න</string>
+  <string name="models_choice_standard">සම්මත: %1$d MB (නිර්දේශිතයි)</string>
+  <string name="models_choice_standard_hint">සෑම භාෂාවකම හොඳම සෙවීම, වීඩියෝ සහ හඬ සටහන්වල කතාබහ සමඟ.</string>
+  <string name="models_choice_save">දත්ත ඉතිරි කරන්න: %1$d MB</string>
+  <string name="models_choice_save_hint">ඉංග්‍රීසි සෙවීම ඒ තරමටම හොඳයි; ලුගන්ඩා සහ ස්වාහිලි ඡායාරූප සෙවීම දුර්වලයි; වීඩියෝ හෝ හඬ සටහන්වල කතාබහ නැත. ඉතිරිය පසුව එක් කළ හැක.</string>
+  <string name="models_choice_switch_standard">සම්මත භාවිතා කරන්න (%1$d MB)</string>
+  <string name="models_choice_switch_save">දත්ත ඉතිරි කිරීම භාවිතා කරන්න (%1$d MB)</string>
+  <string name="models_pack_title">ඔබේ මාදිලි පැකේජය</string>
+  <string name="models_pack_save_body">ඔබ සතුව දත්ත ඉතිරි කිරීමේ පැකේජය ඇත. ඉංග්‍රීසි සෙවීම ඒ තරමටම හොඳයි; ලුගන්ඩා සහ ස්වාහිලි ඡායාරූප සෙවීම දුර්වල වන අතර, වීඩියෝ සහ හඬ සටහන් කතා සඳහා නොකියවයි.</string>
+  <string name="models_pack_standard_body">ඔබ සතුව සම්මත පැකේජය ඇත: සෑම භාෂාවකම හොඳම සෙවීම, සහ වීඩියෝ හා හඬ සටහන්වල කතාබහ.</string>
+  <string name="models_pack_upgrade_note">සම්මත පැකේජය එක් කිරීමෙන් <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> වඩා හොඳ මාදිලිය සමඟ ඔබේ ගොනු නැවත කියවයි. ඔබේ ගොනු ලැයිස්තුව එලෙසම පවතී: මේ අතර ගොනු නමින් සෙවීම සහ ඉක්මන් බැල්මෙන් ඡායාරූප සෙවීම දිගටම ක්‍රියා කරයි. සෑම ගොනුවක්ම නැවත කියවන විට ලේඛන හා තිරපිටපත්වල වචන සහ අර්ථ සෙවීම ආපසු එයි, දුරකථනය චාජ් වන විට වඩාත් සුදුසුයි.</string>
+  <string name="models_pack_get_standard">සම්මත පැකේජය ලබාගන්න (%1$d MB)</string>
+  <string name="models_pack_upgraded">සම්මත පැකේජය ස්ථාපනය කළා. එය භාවිතා කිරීමට <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> වසා නැවත විවෘත කරන්න. ඉන්පසු එය වඩා හොඳ මාදිලිය සමඟ ඔබේ ගොනු නැවත කියවයි. මේ අතර ගොනු නම් සහ ඉක්මන් ඡායාරූප සෙවීම වැඩ කරයි; ගොනු කියවන විට ලේඛන සහ තිරපිටපත්වල වචන ආපසු එයි.</string>
+  <string name="models_update_title">වඩා හොඳ මාදිලියක් තිබේ</string>
+  <string name="models_update_body_reread">එය එක් කිරීමෙන් <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ඔබේ ගොනු නැවත කියවයි. මෙය දුරකථනය චාජ් වන විට සිදුවන අතර මේ අතර සෙවීම දිගටම වැඩ කරයි.</string>
+  <string name="models_update_body_light">එය එක් කිරීමෙන් <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ඔබේ ගොනු නැවත කියවන්නේ නැත.</string>
+  <string name="models_update_get">යාවත්කාලීනය ලබාගන්න (%1$d MB)</string>
+  <string name="models_update_not_now">දැන් එපා</string>
+  <string name="err_out_of_memory">මෙම ක්‍රියාව සඳහා <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හි මතකය අඩු විය. කුඩා ෆෝල්ඩරයක් උත්සාහ කරන්න හෝ වෙනත් යෙදුම් වසා නැවත උත්සාහ කරන්න.</string>
+  <string name="err_permission_denied">එම ගොනු හෝ ෆෝල්ඩරවලින් එකකට ප්‍රවේශ වීමට <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හට අවසර නැත.</string>
+  <string name="err_file_missing"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> නිම කිරීමට පෙර එම ගොනුවලින් එකක් ගෙනගොස් හෝ ඉවත් කර ඇත.</string>
+  <string name="err_disk_full">මෙම ගබඩාව පිරී ඇත. ටිකක් ඉඩ නිදහස් කර නැවත උත්සාහ කරන්න.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ඔබේ පුස්තකාලය යාවත්කාලීන කිරීමේ නිරත වී සිටී. මොහොතක් රැඳී නැවත උත්සාහ කරන්න.</string>
+  <string name="err_generic_action_failed">යමක් වැරදී ඇත. මොහොතක් රැඳී නැවත උත්සාහ කරන්න.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">කතා සෙවීම</string>
+  <string name="pack_speech_benefit">වීඩියෝ සහ හඬ සටහන්වල පැවසූ දේ සොයයි: %2$d%% වෙනුවට %1$d%% වතාවක් නිවැරදි ගොනුව පළමුව පැමිණේ.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">කියවන අතරතුර වීඩියෝවේ මිනිත්තුවකට තත්පර %1$d ක් පමණ එක් කරයි. දැනට ඉංග්‍රීසි කතා පමණි.</item>
+    <item quantity="other">කියවන අතරතුර වීඩියෝවේ මිනිත්තුවකට තත්පර %1$d ක් පමණ එක් කරයි. දැනට ඉංග්‍රීසි කතා පමණි.</item>
+  </plurals>
+  <string name="pack_quicklook_name">ඡායාරූප සඳහා ඉක්මන් බැල්ම</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">ඔබේ මුළු ගැලරියම පැය ගණනක් වෙනුවට මිනිත්තු කිහිපයකින් අර්ථයෙන් සෙවිය හැකි කරයි: සාමාන්‍ය දුරකථනයක %2$d වෙනුවට පැයකට ඡායාරූප %1$s ක් පමණ (ඉංග්‍රීසි සෙවුම්). සම්පූර්ණ විස්තරය පිටුපසින් පිරී යයි.</item>
+    <item quantity="other">ඔබේ මුළු ගැලරියම පැය ගණනක් වෙනුවට මිනිත්තු කිහිපයකින් අර්ථයෙන් සෙවිය හැකි කරයි: සාමාන්‍ය දුරකථනයක %2$d වෙනුවට පැයකට ඡායාරූප %1$s ක් පමණ (ඉංග්‍රීසි සෙවුම්). සම්පූර්ණ විස්තරය පිටුපසින් පිරී යයි.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">ඉංග්‍රීසි සෙවුම් පමණි: අනෙක් භාෂාවල සෙවුම් සම්පූර්ණ කියවීම එනතුරු බලා සිටී. මෙය ක්‍රියා කරන අතරතුර සම්පූර්ණ කියවීම %1$d%% කින් පමණ මන්දගාමී වන අතර, කියවන විට අමතර මතකයක් භාවිතා වේ.</string>
+  <string name="pack_privacy_name">පෞද්ගලික ලෙස පෙනෙන පෙරදසුන් බොඳ කරන්න</string>
+  <string name="pack_privacy_benefit">පෞද්ගලික ලෙස පෙනෙන ඡායාරූපයක (නිරුවත, යට ඇඳුම්) කුඩා පෙරදසුන බොඳ කරයි, එවිට පිටුපසින් තිරය දෙස බලන කෙනෙකුට අඩුවෙන් පෙනේ. පෙන්වීමට පෙරදසුන තට්ටු කරන්න. එය බොඳ කරනවා පමණි: ප්‍රතිඵලවල කිසිවක් සඟවන්නේ හෝ වෙනස් කරන්නේ නැත.</string>
+  <string name="pack_privacy_cost">එය දෙපැත්තටම වැරදිය හැකි අතර, සෞඛ්‍ය ඡායාරූප (කුෂ්ඨ, මව්කිරි දෙන මවක්) බොඳ විය හැක. චාජ් කරන අතරතුර පසුබිමේ ඡායාරූප කියවන අතර ක්‍රියා කරන විට සම්පූර්ණ කියවීම %1$d%% කින් පමණ මන්දගාමී කරයි.</string>
+  <string name="pack_privacy_recommended">ඔබ ඉක්මන් සෙවුම් පැනලය භාවිතා කරන්නේ නම් නිර්දේශිතයි</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> කිසිවිටෙක අන්තර්ජාලයට නොයන නිසා මෙය තනිවම බාගත කළ නොහැක. Crane AI Labs වෙතින් %1$s (%2$s) ගොනුව ලබාගෙන මෙම දුරකථනයේ බාගැනීම් ෆෝල්ඩරයට පිටපත් කරන්න. ඉන්පසු ස්ථාපනය කරන්න තට්ටු කරන්න: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> ගොනුව පරීක්ෂා කර එක් කරයි. පසුව ඔබට .zip ගොනුව මැකිය හැක.</string>
+  <string name="pack_how_to_add_play">ඔබ ස්ථාපනය කරන්න තට්ටු කළ විට Play මගින් %1$s (%2$s) ලබා දෙනු ඇත. වෙන කිසිවක් කිරීමට නැත.</string>
+  <string name="notif_channel_name">ඔබේ දුරකථනය ඉගෙනගනිමින්</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ඔබේ දුරකථනය ඉගෙනගනිමින් සිටී</string>
+  <string name="notif_getting_ready">සූදානම් වෙමින්…</string>
+  <string name="notif_reading_photo">ඡායාරූපයක් කියවමින්</string>
+  <string name="notif_reading_screenshot">තිරපිටපතක් කියවමින්</string>
+  <string name="notif_reading_video">වීඩියෝවක් කියවමින්</string>
+  <string name="notif_reading_document">ලේඛනයක් කියවමින්</string>
+  <string name="notif_reading_recording">පටිගත කිරීමක් කියවමින්</string>
+  <string name="notif_reading_file">ගොනුවක් කියවමින්</string>
+  <string name="notif_waiting_polite">ඔබ දුරකථනය භාවිතා කරන අතරතුර බලා සිටී</string>
+  <string name="notif_waiting_other_app">ඔබ වෙනත් යෙදුමක් භාවිතා කරන අතරතුර බලා සිටී</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">ඔබේ සූචිය විවෘත කරමින්</string>
+  <string name="index_opening_detail">සූචිය සූදානම් වූ විට ප්‍රතිඵල දිස්වේ.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හට තම සූචිය විවෘත කළ නොහැකි විය; නැවත උත්සාහ කරමින්</string>
+  <string name="open_problem_busy">වෙනත් කාර්යයක් එය භාවිතා කරයි. එය ඉක්මනින් නැවත උත්සාහ කරයි.</string>
+  <string name="open_problem_storage_full">දුරකථනයේ ගබඩාව පිරී ඇත. එය ඉක්මනින් නැවත උත්සාහ කරයි.</string>
+  <string name="open_problem_io">දුරකථනයට එය කියවීමට නොහැකි විය. එය ඉක්මනින් නැවත උත්සාහ කරයි.</string>
+  <string name="open_problem_memory">දුරකථනයේ මතකය අඩුයි. එය ඉක්මනින් නැවත උත්සාහ කරයි.</string>
+  <string name="open_problem_other">එය ඉක්මනින් නැවත උත්සාහ කරයි.</string>
+  <string name="open_problem_detail">ඔබේ පෙර ප්‍රතිඵල ආරක්ෂිත වන අතර කිසිවක් මකා දමා නැත. එය ඉබේම නැවත උත්සාහ කරයි, නැතහොත් නැවත උත්සාහ කරන්න තට්ටු කරන්න.</string>
+  <string name="keep_action">දැන් ඉගෙනීම දිගටම කරන්න</string>
+  <string name="keep_action_hint">ඔබ දුරකථනය භාවිතා නොකරන විට <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හට ඉගෙනගැනීමට තිරය අඳුරු කර සක්‍රියව තබයි. චාජරයේදී වඩාත් සුදුසුයි. මෙය ක්‍රියා කරන අතරතුර දුරකථනය අගුළු හැර පවතින නිසා විශ්වාසදායක තැනක පමණක් මෙය කරන්න.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ඔබේ ගොනු ඉගෙනගනිමින් සිටී</string>
+  <string name="keep_counts">%2$s න් ගොනු %1$s ක් තේරුම් ගත්තා</string>
+  <string name="keep_time_left">ඉතිරි කාලය: %1$s</string>
+  <string name="keep_time_unknown">මේ සඳහා කොපමණ වේලාවක් ගතවේදැයි ගණනය කරමින්</string>
+  <string name="keep_charging">චාජ් වෙමින්</string>
+  <string name="keep_on_battery">චාජ් නොවේ. චාජරයේදී එය වේගවත්ය.</string>
+  <string name="keep_unlocked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ඉගෙනගන්නා අතරතුර තිරය සක්‍රියව සහ දුරකථනය අගුළු හැර පවතී. එය විශ්වාසදායක තැනක පමණක් තබන්න.</string>
+  <string name="keep_tap_to_stop">නැවැත්වීමට ඕනෑම තැනක තට්ටු කරන්න</string>
+  <string name="keep_stop_done_title">සියල්ල අවසන්</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ඔබේ සියලු ගොනු ඉගෙනගෙන ඇත. දැන් සෙවීම ඒවා හඳුනයි.</string>
+  <string name="keep_stop_battery_title">නතර විය: බැටරිය අඩුයි</string>
+  <string name="keep_stop_battery">බැටරිය සියයට 20 ට වඩා අඩුයි. චාජරය සම්බන්ධ කර ප්‍රගති තිරයෙන් නැවත අරඹන්න.</string>
+  <string name="keep_stop_hot_title">නතර විය: දුරකථනය උණුසුම්</string>
+  <string name="keep_stop_hot">දුරකථනය අධික ලෙස උණුසුම් වූ නිසා සිසිල් වීමට <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> නතර විය. ඔබට පසුව නැවත ඇරඹිය හැක.</string>
+  <string name="keep_stop_unplugged_title">නතර විය: චාජරය ගලවා ඇත</string>
+  <string name="keep_stop_unplugged">චාජරය නැවත සම්බන්ධ කර ප්‍රගති තිරයෙන් නැවත අරඹන්න.</string>
+  <string name="keep_stop_charger_title">චාජරය එනතුරු බලා සිටී</string>
+  <string name="keep_stop_charger">බැටරියෙන් <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> කරන්නේ සැහැල්ලු වැඩ පමණක් වන අතර එය නිමයි. චාජරය සම්බන්ධ කර නැවත අරඹන්න.</string>
+  <string name="keep_stop_paused_title">නතර විය: ඉගෙනගැනීම විරාම ගන්වා ඇත</string>
+  <string name="keep_stop_paused">හේතුව බැලීමට සහ ඉදිරියට යාමට <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හි ප්‍රගති තිරය විවෘත කරන්න.</string>
+  <string name="keep_screen_will_sleep">තිරය දැන් සාමාන්‍ය පරිදි ඉබේම අක්‍රිය වේ.</string>
+  <string name="keep_close">වසන්න</string>
+  <string name="section_photos_videos_count">ඡායාරූප සහ වීඩියෝ (%1$d)</string>
+  <string name="scope_add_files">ගොනු එක් කරන්න</string>
+  <string name="scope_added_files_one">තේරූ ගොනුවලින් ෆෝල්ඩර 1 ක් එක් කළා</string>
+  <string name="scope_added_files_many">තේරූ ගොනුවලින් ෆෝල්ඩර %1$d ක් එක් කළා</string>
+  <string name="scope_added_files_partial">ෆෝල්ඩර %1$d ක් එක් කළා; සහාය නොදක්වන හෝ ක්ලවුඩ් ගොනු %2$d ක් මඟහැරියා.</string>
+  <string name="scope_add_files_bad">එම ගොනු සඳහා ෆෝල්ඩරය කියවිය නොහැකි විය. ක්ලවුඩ්-පමණක් නොව මෙම උපාංගයේ ගබඩා කළ ගොනු තෝරන්න.</string>
+  <string name="action_more_for_file">%1$s සඳහා තවත් ක්‍රියා</string>
+  <string name="action_open_containing_folder">ඇතුළත් ෆෝල්ඩරය විවෘත කරන්න</string>
+  <string name="action_copy_file_path">ගොනු මාර්ගය පිටපත් කරන්න</string>
+  <string name="action_open_with">මෙයින් විවෘත කරන්න…</string>
+  <string name="snack_path_copied">ගොනු මාර්ගය පිටපත් කළා</string>
+  <string name="snack_no_folder_app">මෙම ෆෝල්ඩරය විවෘත කිරීමට ගොනු කළමනාකරු යෙදුමක් හමු නොවීය.</string>
+  <string name="report_copy">වාර්තාව පිටපත් කරන්න</string>
+  <string name="report_copied">වාර්තාව පිටපත් කළා</string>
+  <string name="player_play">වාදනය</string>
+  <string name="player_pause">විරාමය</string>
+  <string name="player_rewind_10">තත්පර 10 ක් ආපසු</string>
+  <string name="player_forward_10">තත්පර 10 ක් ඉදිරියට</string>
+  <string name="player_jump_match">%1$s වෙත යන්න</string>
+  <string name="player_open_external">යෙදුමකින් විවෘත කරන්න</string>
+  <string name="player_error">මෙම ගොනුව මෙහි වාදනය කළ නොහැකි විය.</string>
+  <string name="player_loading">වාදනය පූරණය වෙමින්…</string>
+  <string name="player_seek_position">වාදන ස්ථානය</string>
+  <string name="action_preview">පෙරදසුන</string>
+  <string name="action_show_preview">පෙරදසුන පෙන්වන්න</string>
+  <string name="preview_loading">පෙරදසුන පූරණය වෙමින්…</string>
+  <string name="preview_unavailable">මෙම ගොනුව සඳහා පෙරදසුන ලබාගත නොහැක.</string>
+  <string name="preview_empty">මෙම ගොනුව හිස්ය.</string>
+  <string name="preview_truncated">පළමු පේළි %1$d පෙන්වමින්</string>
+  <string name="preview_bytes_truncated">මෙම ගොනුවේ පළමු කොටස පෙන්වමින්</string>
+  <string name="preview_rows_cols">පේළි %1$d · තීරු %2$d</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> අගුළු දමා ඇත</string>
+  <string name="lock_body">ඔබේ දුරකථනයේ ඇඟිලි සලකුණ, මුහුණ, PIN හෝ රටාව භාවිතයෙන් අගුළු හරින්න.</string>
+  <string name="lock_button">අගුළු හරින්න</string>
+  <string name="quick_device_locked">සෙවීමට ඔබේ දුරකථනය අගුළු හරින්න.</string>
+  <string name="lock_prompt_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> අගුළු හරින්න</string>
+  <string name="lock_prompt_subtitle">ඔබේ දුරකථනයේ තිර අගුල භාවිතා කරන්න</string>
+  <string name="settings_section_privacy">පෞද්ගලිකත්වය</string>
+  <string name="privacy_lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> අගුළු දමන්න</string>
+  <string name="privacy_lock_hint">කිසිවක් පෙන්වීමට පෙර ඔබේ ඇඟිලි සලකුණ, මුහුණ, PIN හෝ රටාව විමසන්න.</string>
+  <string name="privacy_lock_needs_screen_lock">පළමුව ඔබේ දුරකථනයේ තිර අගුලක් සකසන්න (සැකසුම්, ආරක්ෂාව). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> එම අගුළු හැරීමම භාවිතා කරයි.</string>
+  <string name="privacy_lock_on_prompt"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> අගුල සක්‍රිය කරන්න</string>
+  <string name="privacy_lock_off_prompt"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> අගුල අක්‍රිය කරන්න</string>
+  <string name="privacy_lock_after_title">නැවත අගුළු දමන කාලය</string>
+  <string name="privacy_lock_after_now">සෑම විටම</string>
+  <string name="privacy_lock_after_minutes">මිනි %1$d</string>
+  <string name="privacy_lock_after_hint">නැවත විමසීමට පෙර <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> පසුබිමේ රැඳී සිටිය හැකි කාලය. තිරය අක්‍රිය වන විටද එය අගුළු වැටේ.</string>
+  <string name="privacy_recents_title">මෑත යෙදුම්වල <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> සඟවන්න</string>
+  <string name="privacy_recents_hint">මෑත යෙදුම් ලැයිස්තුවේ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> කාඩ්පත හිස්ව පෙනේ. මෙයින් <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හි තිරපිටපත් ගැනීමද අවහිර වේ.</string>
+  <string name="privacy_show_title">සංවේදී ප්‍රතිඵල පෙන්වන්න</string>
+  <string name="privacy_show_hint">අක්‍රියයි: ඔබ සංවේදී ලෙස සලකුණු කළ ගොනු සහ පෞද්ගලික ෆෝල්ඩරවල ගොනු ඔබ අගුළු හරින තුරු ප්‍රතිඵලවලින් හා ඉක්මන් පැනලයෙන් බැහැරව පවතී.</string>
+  <string name="privacy_show_prompt">සංවේදී ප්‍රතිඵල පෙන්වන්න</string>
+  <string name="privacy_pin_note">ඔබේ දුරකථනයේ PIN අංකය දන්නා ඕනෑම අයෙකුට සංවේදී ප්‍රතිඵල පෙන්විය හැක. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> සතුව තමන්ගේම PIN එකක් නැත.</string>
+  <string name="privacy_no_screen_lock_note">ඔබේ දුරකථනයේ තිර අගුලක් නැති නිසා එය අතේ ඇති ඕනෑම අයෙකුට <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> විවෘත කර සියල්ල බැලිය හැක. එය ආරක්ෂා කිරීමට තිර අගුලක් සකසන්න.</string>
+  <string name="privacy_folders_title">පෞද්ගලික ෆෝල්ඩර</string>
+  <string name="privacy_folders_hint">පෞද්ගලික ෆෝල්ඩරයක ඇති සියල්ල සංවේදී ලෙස සැලකේ. බැහැර කළ ෆෝල්ඩර මෙන් නොව, එය තවමත් කියවන නිසා අගුළු හැරීමෙන් පසු ඔබට එය සෙවිය හැක.</string>
+  <string name="privacy_folders_empty">පෞද්ගලික ෆෝල්ඩර නැත.</string>
+  <string name="privacy_folders_add">පෞද්ගලික ෆෝල්ඩරයක් එක් කරන්න</string>
+  <string name="privacy_folders_bad">එම ෆෝල්ඩරය පෞද්ගලික ලෙස සලකුණු කළ නොහැක. දුරකථනයේ ප්‍රධාන ගබඩාවෙන් ෆෝල්ඩරයක් තෝරන්න.</string>
+  <string name="privacy_folders_remove">%1$s පෞද්ගලික ලෙස සැලකීම නවතන්න</string>
+  <string name="privacy_folders_remove_prompt">ෆෝල්ඩරය පෞද්ගලික නොවන කරන්න</string>
+  <string name="onb_lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> අගුළු දමන්න (විකල්ප)</string>
+  <string name="onb_lock_body">කිසිවක් පෙන්වීමට පෙර <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හට ඔබේ දුරකථනයේ ඇඟිලි සලකුණ, මුහුණ, PIN හෝ රටාව විමසිය හැක, එවිට ඔබේ දුරකථනය අතේ ඇති කෙනෙකුට එය සෙවිය නොහැක. ඔබට සැකසුම් හිදී මෙය වෙනස් කළ හැක.</string>
+  <string name="onb_lock_action">අගුල සක්‍රිය කරන්න</string>
+  <string name="onb_lock_on">අගුල සක්‍රියයි</string>
+  <string name="onb_lock_no_screen_lock">ඔබේ දුරකථනයේ තවම තිර අගුලක් නැත. මෙය භාවිතා කිරීමට දුරකථන සැකසුම්වල එකක් සකසන්න.</string>
+  <string name="privacy_hidden_chip">%1$d සඟවා ඇත</string>
+  <string name="privacy_hidden_action">පෙන්වන්න</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">සංවේදී ප්‍රතිඵල %1$d ක් සඟවා ඇත. අගුළු හැර පෙන්වීමට දෙවරක් තට්ටු කරන්න.</item>
+    <item quantity="other">සංවේදී ප්‍රතිඵල %1$d ක් සඟවා ඇත. අගුළු හැර පෙන්වීමට දෙවරක් තට්ටු කරන්න.</item>
+  </plurals>
+  <string name="privacy_shown_chip">සංවේදී ප්‍රතිඵල පෙන්වයි</string>
+  <string name="privacy_shown_action">සඟවන්න</string>
+  <string name="privacy_reveal_title">සංවේදී ප්‍රතිඵල පෙන්වන්න</string>
+  <string name="privacy_reveal_subtitle">ඔබේ දුරකථනයේ තිර අගුල භාවිතා කරන්න</string>
+  <string name="action_mark_sensitive">සංවේදී ලෙස සලකුණු කරන්න</string>
+  <string name="action_unmark_sensitive">සංවේදී නොවේ</string>
+  <string name="snack_marked_sensitive">සංවේදී ලෙස සලකුණු කළා. එය දැන් ප්‍රතිඵලවලින් සඟවා ඇත.</string>
+  <string name="snack_unmarked_sensitive">තවදුරටත් සංවේදී නොවේ.</string>
+  <string name="sensitive_share_title">සංවේදී අයිතමයක් බෙදාගන්නද?</string>
+  <string name="sensitive_share_body">ඔබ මෙය සංවේදී ලෙස සලකුණු කර ඇත. එය ලබන ඕනෑම අයෙකුට එය තබාගැනීමට සහ ඉදිරියට යැවීමට හැක.</string>
+  <string name="sensitive_share_confirm">බෙදාගන්න</string>
+  <string name="sensitive_copy_title">සංවේදී අයිතමයක් පිටපත් කරන්නද?</string>
+  <string name="sensitive_copy_body">ඔබ මෙය සංවේදී ලෙස සලකුණු කර ඇත. ඔබ එය අලවන ඕනෑම තැනකට ගොනුවම ලැබේ.</string>
+  <string name="sensitive_copy_confirm">පිටපත් කරන්න</string>
+  <string name="sensitive_cancel">අවලංගු කරන්න</string>
+  <string name="settings_section_previews">පෙරදසුන්</string>
+  <string name="settings_blur_title">පෞද්ගලික ලෙස පෙනෙන පෙරදසුන් බොඳ කරන්න</string>
+  <string name="settings_blur_hint">ස්වයංක්‍රීය නිසා වැරදිය හැක. කුඩා රූපය පමණක් බොඳ වේ; ගොනුව තවමත් හමුවේ. එය පෙන්වීමට ඇස තට්ටු කරන්න.</string>
+  <string name="settings_blur_panel_title">ඉක්මන් සෙවීමේදී බොඳ කරන්න</string>
+  <string name="settings_blur_panel_hint">ස්වයංක්‍රීය නිසා වැරදිය හැක. පැනලය වෙනත් යෙදුම් මත විවෘත වන නිසා මෙහි පෙරනිමියෙන් සක්‍රියයි. පින්තූරයක් පෙන්වීමට ඔබේ දුරකථනය අගුළු හැර තිබිය යුතුය.</string>
+  <string name="settings_blur_needs_pack">පහත \"පෞද්ගලික ලෙස පෙනෙන පෙරදසුන් බොඳ කරන්න\" ඇඩෝනය අවශ්‍යයි. එය එක් කරන තුරු කිසිවක් බොඳ නොවේ.</string>
+  <string name="action_show_picture">පින්තූරය පෙන්වන්න</string>
+  <string name="preview_hidden">පෙරදසුන සඟවා ඇත, එය පෞද්ගලික විය හැක</string>
+  <string name="preview_checking">පරීක්ෂා කරන තුරු පෙරදසුන සඟවා ඇත</string>
+  <string name="quick_unlock_to_show">මෙම පින්තූරය පෙන්වීමට ඔබේ දුරකථනය අගුළු හරින්න.</string>
+  <string name="quick_name">ඉක්මන් සෙවීම</string>
+  <string name="quick_shortcut_long">ඔබේ ගොනු ඉක්මනින් සොයන්න</string>
+  <string name="quick_widget_hint">ඔබේ ගොනු සොයන්න</string>
+  <string name="quick_widget_description">ඔබ සිටින යෙදුම මත <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හි ඉක්මන් සෙවීම විවෘත කරන සෙවුම් තීරුවකි.</string>
+  <string name="quick_hint">ඔබේ ගොනු සොයන්න</string>
+  <string name="quick_close">ඉක්මන් සෙවීම වසන්න</string>
+  <string name="quick_clear">මකන්න</string>
+  <string name="quick_nothing">“%1$s” සඳහා කිසිවක් හමු නොවීය.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> තවමත් ඔබේ ගොනු ඉගෙනගනිමින් සිටින නිසා මෙය වෙනස් විය හැක.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> තවම ඔබේ ගොනු කියවා නැත. ආරම්භ කිරීමට <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> විවෘත කරන්න.</string>
+  <string name="quick_open_findr"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> විවෘත කරන්න</string>
+  <string name="quick_still_meaning">අර්ථය සොයමින්…</string>
+  <string name="quick_copied">පිටපත් කළා. එය චැට් එකේ අලවන්න.</string>
+  <string name="quick_copy_failed">මෙම ගොනුව පිටපත් කළ නොහැකි විය.</string>
+  <string name="quick_no_app">කිසිදු යෙදුමකට මෙම ගොනුව විවෘත කළ නොහැක.</string>
+  <string name="quick_add_tile_title">ඔබේ ඉක්මන් සැකසුම්වලට ඉක්මන් සෙවීම එක් කරන්නද?</string>
+  <string name="quick_add_tile_body">එවිට ඔබට ස්වයිප් දෙකකින් ඕනෑම යෙදුමක සිට ඔබේ ගොනු සෙවිය හැක.</string>
+  <string name="quick_add_tile_yes">ටයිලය එක් කරන්න</string>
+  <string name="quick_add_tile_no">දැන් එපා</string>
+  <string name="quick_widget_hint_expanded">ඡායාරූප, PDF, හඬ සොයන්න…</string>
+  <string name="quick_widget_chip_photos">ඡායාරූප</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">තිර</string>
+  <string name="quick_widget_chip_voice">හඬ</string>
+  <string name="quick_widget_chip_video">වීඩියෝ</string>
+  <string name="quick_full_app">සම්පූර්ණ යෙදුම</string>
+  <string name="quick_settings_card_title">ඔබේ මුල් තිරයෙන් සොයන්න</string>
+  <string name="quick_settings_card_body">ඕනෑම යෙදුමකින් ඡායාරූප, රිසිට්පත් සහ සටහන් සෙවීමට ඔබේ මුල් තිරයට සෙවුම් තීරුවක් එක් කරන්න.</string>
+  <string name="quick_settings_add_widget">මුල් තිරයට එක් කරන්න</string>
+  <string name="quick_settings_add_tile">ඉක්මන් සැකසුම් ටයිලය එක් කරන්න</string>
+  <string name="quick_settings_pin_manual_hint">ඔබේ මුල් තිරය දිගු වේලාවක් ඔබාගෙන සිට විජට් විවෘත කර <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> තෝරන්න.</string>
+  <string name="quick_settings_widget_requested">සෙවුම් තීරුව තැබීමට ඔබේ මුල් තිරය පරීක්ෂා කරන්න.</string>
+  <string name="quick_settings_tile_added">ඉක්මන් සෙවුම් ටයිලය එක් කළා.</string>
+  <string name="quick_share_action">බෙදාගන්න</string>
+  <string name="quick_calc_label">ප්‍රතිඵලය</string>
+  <string name="quick_calc_copy">පිටපත් කරන්න</string>
+  <string name="quick_calc_copied">පිටපත් කළා</string>
+  <string name="settings_storage_remove_named"><xliff:g id="item" example="Speech pack">%1$s</xliff:g> ඉවත් කරන්න</string>
+  <string name="licences_show_named"><xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> හි සම්පූර්ණ පෙළ පෙන්වන්න</string>
+  <string name="licences_hide_named"><xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> හි සම්පූර්ණ පෙළ සඟවන්න</string>
+  <string name="sheet_error_word">ගැටලුව</string>
+  <string name="action_find_similar">සමාන ඒවා සොයන්න</string>
+  <string name="action_find_similar_help">සමාන ඒවා සොයන්න මෙයට සමාන ඡායාරූප පෙන්වයි.</string>
+  <string name="similar_chip">%1$s ට සමාන</string>
+  <string name="similar_remove">සමාන ඒවා සෙවීම නවතන්න</string>
+  <string name="similar_nothing_body">ඔබේ ගොනු තුළ තවම %1$s වැනි කිසිවක් නැත.</string>
+  <string name="sort_best">හොඳම ගැලපීම</string>
+  <string name="sort_newest">වෙනස් කළ දිනය (අලුත්ම)</string>
+  <string name="sort_oldest">වෙනස් කළ දිනය (පැරණිම)</string>
+  <string name="sort_created_newest">සෑදූ දිනය (අලුත්ම)</string>
+  <string name="sort_created_oldest">සෑදූ දිනය (පැරණිම)</string>
+  <string name="sort_largest">විශාලම</string>
+  <string name="sort_smallest">කුඩාම</string>
+  <string name="sort_name">A සිට Z</string>
+  <string name="sort_chip_best">ගැලපීම</string>
+  <string name="sort_chip_newest">අලුත්ම</string>
+  <string name="sort_chip_oldest">පැරණිම</string>
+  <string name="sort_chip_created_newest">සෑදූ</string>
+  <string name="sort_chip_created_oldest">සෑදූ</string>
+  <string name="sort_chip_largest">විශාලම</string>
+  <string name="sort_chip_smallest">කුඩාම</string>
+  <string name="sort_chip_name">නම</string>
+  <string name="sort_group">පෙළගැස්වීම</string>
+  <string name="subtype_group">ගොනු වර්ගය</string>
+  <string name="subtype_all">සියලු වර්ග</string>
+  <string name="subtype_remove">ගොනු වර්ග පෙරහන ඉවත් කරන්න</string>
+  <string name="subtype_spreadsheet_menu">Excel සහ CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">පෙළ සහ Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">පෙළ / MD</string>
+  <string name="subtype_code_menu">කේත සහ දත්ත (.json, .xml, …)</string>
+  <string name="subtype_code_chip">කේත / දත්ත</string>
+  <string name="view_mode_group">දසුන් මාදිලිය</string>
+  <string name="view_grid">ජාලකය</string>
+  <string name="view_list">ලැයිස්තුව</string>
+  <string name="label_modified_short">වෙනස් %1$s</string>
+  <string name="label_created_short">සෑදූ %1$s</string>
+  <string name="date_any_time">දිනය</string>
+  <string name="date_group">දිනය</string>
+  <string name="date_today">අද</string>
+  <string name="date_yesterday">ඊයේ</string>
+  <string name="date_this_week">මෙම සතියේ</string>
+  <string name="date_last_week">පසුගිය සතියේ</string>
+  <string name="date_this_month">මෙම මාසයේ</string>
+  <string name="date_last_month">පසුගිය මාසයේ</string>
+  <string name="date_this_year">මෙම වසරේ</string>
+  <string name="date_last_year">පසුගිය වසරේ</string>
+  <string name="date_weekend">පසුගිය සති අන්තයේ</string>
+  <string name="date_last_night">ඊයේ රාත්‍රියේ</string>
+  <string name="date_this_morning">අද උදේ</string>
+  <string name="date_this_afternoon">අද දහවල්</string>
+  <string name="date_this_evening">අද සවස</string>
+  <string name="date_yesterday_morning">ඊයේ උදේ</string>
+  <string name="date_yesterday_afternoon">ඊයේ දහවල්</string>
+  <string name="date_yesterday_evening">ඊයේ සවස</string>
+  <string name="date_pick_range">දින තෝරන්න…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">දින පෙරහන ඉවත් කරන්න</string>
+  <string name="date_from_words">%1$s, ඔබේ සෙවුම් වචනවලින්</string>
+  <string name="date_picker_title">පළමු සහ අවසන් දිනය තෝරන්න</string>
+  <string name="date_picker_ok">යොදන්න</string>
+  <plurals name="date_past_days">
+    <item quantity="one">පසුගිය දින %d</item>
+    <item quantity="other">පසුගිය දින %d</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">පසුගිය සති %d</item>
+    <item quantity="other">පසුගිය සති %d</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">පසුගිය මාස %d</item>
+    <item quantity="other">පසුගිය මාස %d</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">පසුගිය වසර %d</item>
+    <item quantity="other">පසුගිය වසර %d</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">දින %d කට පෙර</item>
+    <item quantity="other">දින %d කට පෙර</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">සති %d කට පෙර</item>
+    <item quantity="other">සති %d කට පෙර</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">මාස %d කට පෙර</item>
+    <item quantity="other">මාස %d කට පෙර</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">වසර %d කට පෙර</item>
+    <item quantity="other">වසර %d කට පෙර</item>
+  </plurals>
+  <string name="action_select">තෝරන්න</string>
+  <plurals name="select_count">
+    <item quantity="one">%d තේරුවා</item>
+    <item quantity="other">%d තේරුවා</item>
+  </plurals>
+  <string name="select_all">සියල්ල තෝරන්න</string>
+  <string name="select_none">කිසිවක් නොතෝරන්න</string>
+  <string name="select_exit">තේරීම නවතන්න</string>
+  <string name="select_share_limit">ඔබට එකවර ගොනු %d ක් දක්වා බෙදාගත හැක.</string>
+  <string name="sensitive_share_body_many">මේවායින් සමහරක් සංවේදී ලෙස සලකුණු කර ඇත. ඒවා ලබන ඕනෑම අයෙකුට ඒවා තබාගැනීමට සහ ඉදිරියට යැවීමට හැක.</string>
+  <string name="sensitive_copy_body_many">මේවායින් සමහරක් සංවේදී ලෙස සලකුණු කර ඇත. ඔබ ඒවා අලවන ඕනෑම තැනකට ගොනුම ලැබේ.</string>
+  <string name="snack_marked_sensitive_many">සංවේදී ලෙස සලකුණු කළා. ඒවා දැන් ප්‍රතිඵලවලින් සඟවා ඇත.</string>
+  <string name="snack_unmarked_sensitive_many">සලකුණ ඉවත් කළා. ඒවා නැවත ප්‍රතිඵලවල පෙන්විය හැක.</string>
+  <string name="nothing_in_dates">%1$s තුළ කිසිවක් හමු නොවීය. වෙනත් දිනයක් උත්සාහ කරන්න.</string>
+  <string name="pack_speech_lg_name">ලුගන්ඩා කතා</string>
+  <string name="pack_speech_nyn_name">රුන්යැන්කෝලේ කතා</string>
+  <string name="pack_speech_ach_name">අචෝලි කතා</string>
+  <string name="pack_speech_sw_name">ස්වාහිලි කතා</string>
+  <string name="pack_speech_xog_name">ලුසෝගා කතා (බීටා)</string>
+  <string name="speech_language_lg">ලුගන්ඩා</string>
+  <string name="speech_language_nyn">රුන්යැන්කෝලේ</string>
+  <string name="speech_language_ach">අචෝලි</string>
+  <string name="speech_language_sw">ස්වාහිලි</string>
+  <string name="speech_language_xog">ලුසෝගා</string>
+  <string name="pack_speech_language_benefit">ඉංග්‍රීසි කතා සෙවීමට කියවිය නොහැකි %1$s හඬ සටහන් සහ වීඩියෝවල පැවසූ දේ සොයයි. අපගේ පරීක්ෂණවලදී මෙය නොමැතිව %3$d%% ට එරෙහිව %2$d%% වතාවක් නිවැරදි හඬ සටහන පළමුව පැමිණියේය.</string>
+  <string name="pack_speech_language_cost">ඉංග්‍රීසි නොවන කතා දෙවන වරටත් කියවන නිසා එම ගොනු කියවීමට වැඩි වේලාවක් ගතවන අතර එය පරිපූර්ණ නොවේ: සමහර වැරදි වචන අපේක්ෂා කරන්න. ඉංග්‍රීසි කතා පෙර පරිදිම කියවේ. එකවර එක් කතා භාෂාවක් පමණි; අමතර මතකය අවශ්‍ය වන්නේ එය ක්‍රියා කරන විට පමණි.</string>
+  <string name="switch_on">සක්‍රියයි</string>
+  <string name="switch_off">අක්‍රියයි</string>
+  <string name="language_title">ඔබේ භාෂාව තෝරන්න</string>
+  <string name="language_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> හි තිර මෙම භාෂාවෙන් පවතී. ඔබට පසුව සැකසුම් හිදී එය වෙනස් කළ හැක.</string>
+  <string name="language_system">දුරකථනයේ භාෂාව</string>
+  <string name="language_system_hint">ඔබේ දුරකථන සැකසුම් අනුගමනය කරයි</string>
+  <string name="language_preview">පෙරදසුන</string>
+  <string name="settings_language">භාෂාව</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">මේ දක්වා %1$d · මොහොතකින් අර්ථ සෙවීම</item>
+    <item quantity="other">මේ දක්වා %1$d · මොහොතකින් අර්ථ සෙවීම</item>
+  </plurals>
+  <string name="search_status_words">දැන් වචන · මොහොතකින් අර්ථ සෙවීම</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d හමු විය</item>
+    <item quantity="other">%1$d හමු විය</item>
+  </plurals>
+  <string name="action_share_file">%1$s බෙදාගන්න</string>
+  <string name="action_copy_file">%1$s පිටපත් කරන්න</string>
+  <string name="preview_hidden_words">පෞද්ගලික ලෙස පෙනේ · බැලීමට තට්ටු කරන්න</string>
+  <string name="preview_checking_words">පරීක්ෂා කරමින් · බැලීමට තට්ටු කරන්න</string>
+  <string name="filter_group">පෙන්විය යුතු ගොනු</string>
+  <string name="typing_learning">තවම ඉගෙනගනිමින්: %2$s න් %1$s · තවත් ප්‍රතිඵල පෙන්විය හැක</string>
+  <string name="typing_learning_charger">තවම ඉගෙනගනිමින්: %2$s න් %1$s · ඉතිරිය චාජ් කරන විට</string>
+  <string name="typing_learning_paused">මේ දක්වා %2$s න් %1$s ඉගෙනගත්තා · තවත් ප්‍රතිඵල පෙන්විය හැක</string>
+  <string name="settings_colours">වර්ණ</string>
+  <string name="colours_sunlight">හිරු එළිය</string>
+  <string name="colours_sunlight_hint">උණුසුම් කඩදාසි සහ එක් කහ වර්ණයක්, දීප්තිමත් හිරු එළියේ කියවීමට පහසුයි.</string>
+  <string name="colours_wallpaper">බිතුපත් වර්ණ</string>
+  <string name="colours_wallpaper_hint">ඔබේ බිතුපතෙන් වර්ණ ලබාගන්නා අතර එය වෙනස් වන විට වෙනස් වේ.</string>
+  <string name="settings_brightness">ආලෝක හෝ අඳුරු</string>
+  <string name="strip_group">%1$s අවට වීඩියෝවේ පින්තූර</string>
+  <string name="strip_open_at">%1$s දී වීඩියෝව විවෘත කරන්න</string>
+  <string name="strip_open_at_match">%1$s දී වීඩියෝව විවෘත කරන්න, ගැළපුණු මොහොත</string>
+  <string name="strip_peek_label">මෙම මොහොත අවට පින්තූර පෙන්වන්න</string>
+  <string name="strip_peek_around">%1$s අවට</string>
+  <string name="strip_peek_hint">එම ස්ථානයේදී වීඩියෝව විවෘත කිරීමට පින්තූරයක් තට්ටු කරන්න.</string>
+</resources>

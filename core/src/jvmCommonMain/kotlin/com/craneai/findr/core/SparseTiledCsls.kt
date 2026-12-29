@@ -851,4 +851,574 @@ object SparseTiledCsls {
     }
     return (a0 + a1) + (a2 + a3)
   }
+
+  // ---- Desktop raw-vector matrix clustering overload (OrganizeEngine) ----
+
+  data class VectorConfig(
+    val topK: Int = 32,
+    val cslsK: Int = 7,
+    val tileSize: Int = 64,
+    val tfidfW: Float = 0.40f,
+    val cslsW: Float = 0.40f,
+    val snnW: Float = 0.20f,
+    val kindPenalty: Float = 0.14f,
+    val mergeThresh: Float = 0.18f,
+    val stage2CentroidMerge: Float = 0.46f,
+    val singletonRescue: Float = 0.34f,
+    val pruneP: Float = 0.26f,
+    val minClusterSize: Int = 2,
+    val minTfIdfFiles: Int = 6,
+  )
+
+  data class VectorResult(
+    /** Each cluster is a sorted list of original input indices `0 until n`. */
+    val clusters: List<List<Int>>,
+    /** Sorted list of unclustered / pruned outlier indices. */
+    val untouched: List<Int>,
+    /** Working (possibly mean-centered) unit vectors aligned with input order. */
+    val workingVectors: Array<FloatArray>,
+  )
+
+  private data class VecPqEdge(
+    val u: Int,
+    val v: Int,
+    val sim: Float,
+    val verU: Int,
+    val verV: Int,
+  ) : Comparable<VecPqEdge> {
+    override fun compareTo(other: VecPqEdge): Int {
+      val c = other.sim.compareTo(this.sim)
+      if (c != 0) return c
+      val cu = this.u.compareTo(other.u)
+      return if (cu != 0) cu else this.v.compareTo(other.v)
+    }
+  }
+
+  /**
+   * Clusters [vectors] (`N` L2-normalized vectors of uniform dimension) with optional [coarseKinds] and
+   * per-item [tokenLists] (pre-tokenized lowercase unigrams + bigrams for optional sparse TF-IDF fusion).
+   * If [alreadyCentered] is true, [vectors] are used directly as working vectors without re-centering.
+   */
+  fun cluster(
+    vectors: Array<FloatArray>,
+    coarseKinds: Array<String>? = null,
+    tokenLists: Array<List<String>>? = null,
+    config: VectorConfig = VectorConfig(),
+    alreadyCentered: Boolean = false,
+  ): VectorResult {
+    val n = vectors.size
+    if (n == 0) return VectorResult(emptyList(), emptyList(), emptyArray())
+    if (n < config.minClusterSize) {
+      return VectorResult(emptyList(), (0 until n).toList(), vectors)
+    }
+
+    val dim = vectors[0].size
+    val workVecs: Array<FloatArray>
+    val centered: Boolean
+    if (alreadyCentered) {
+      workVecs = vectors
+      centered = true
+    } else {
+      val batchMean = FloatArray(dim)
+      for (i in 0 until n) {
+        val v = vectors[i]
+        if (v.size != dim) continue
+        for (d in 0 until dim) batchMean[d] += v[d]
+      }
+      val invN = 1f / n.toFloat()
+      var meanSq = 0.0
+      for (d in 0 until dim) {
+        batchMean[d] *= invN
+        meanSq += batchMean[d].toDouble() * batchMean[d].toDouble()
+      }
+      val meanNorm = sqrt(meanSq).toFloat()
+      centered = n >= 4 && meanNorm in 0.20f..0.96f
+      workVecs = if (centered) {
+        Array(n) { i -> subtractAndNormalize(vectors[i], batchMean) ?: vectors[i] }
+      } else {
+        vectors
+      }
+    }
+
+    val topK = config.topK.coerceIn(1, (n - 1).coerceAtLeast(1))
+    val tileSize = config.tileSize.coerceAtLeast(8)
+
+    // 1. Tiled exact top-K neighbor extraction (ZERO N×N dense matrix!)
+    val knnIdx = Array(n) { IntArray(topK) { -1 } }
+    val knnSim = Array(n) { FloatArray(topK) { Float.NEGATIVE_INFINITY } }
+    val knnCount = IntArray(n)
+
+    var t0 = 0
+    while (t0 < n) {
+      val end0 = minOf(n, t0 + tileSize)
+      var t1 = t0
+      while (t1 < n) {
+        val end1 = minOf(n, t1 + tileSize)
+        if (t0 == t1) {
+          for (i in t0 until end0) {
+            val vi = workVecs[i]
+            val idxsI = knnIdx[i]
+            val simsI = knnSim[i]
+            for (j in i + 1 until end0) {
+              val s = vecDotUnrolled(vi, workVecs[j])
+              if (knnCount[i] < topK || s > simsI[topK - 1]) {
+                offerNeighbor(idxsI, simsI, knnCount, i, j, s, topK)
+              }
+              val simsJ = knnSim[j]
+              if (knnCount[j] < topK || s > simsJ[topK - 1]) {
+                offerNeighbor(knnIdx[j], simsJ, knnCount, j, i, s, topK)
+              }
+            }
+          }
+        } else {
+          for (i in t0 until end0) {
+            val vi = workVecs[i]
+            val idxsI = knnIdx[i]
+            val simsI = knnSim[i]
+            for (j in t1 until end1) {
+              val s = vecDotUnrolled(vi, workVecs[j])
+              if (knnCount[i] < topK || s > simsI[topK - 1]) {
+                offerNeighbor(idxsI, simsI, knnCount, i, j, s, topK)
+              }
+              val simsJ = knnSim[j]
+              if (knnCount[j] < topK || s > simsJ[topK - 1]) {
+                offerNeighbor(knnIdx[j], simsJ, knnCount, j, i, s, topK)
+              }
+            }
+          }
+        }
+        t1 += tileSize
+      }
+      t0 += tileSize
+    }
+
+    // 2. Local CSLS hubness r_K(i) + sorted SNN sets (snnK <= cslsK)
+    val cslsK = minOf(config.cslsK, maxOf(2, n / 3), topK)
+    val rK = FloatArray(n)
+    val snnSets = Array(n) { i ->
+      val deg = minOf(cslsK, knnCount[i])
+      var sum = 0f
+      val arr = IntArray(deg + 1)
+      arr[0] = i
+      for (m in 0 until deg) {
+        sum += knnSim[i][m]
+        arr[m + 1] = knnIdx[i][m]
+      }
+      rK[i] = if (deg > 0) sum / deg.toFloat() else 0f
+      arr.sort()
+      arr
+    }
+
+    // 3. Optional sparse sublinear TF-IDF cosine over inverted index (ZERO N×N dense matrix!)
+    val tfidfPairs = if (tokenLists != null && tokenLists.size == n) {
+      computeSparseTfIdfPairs(tokenLists, n, config.minTfIdfFiles)
+    } else {
+      null
+    }
+    val useTfIdf = tfidfPairs != null
+
+    // 4. Build symmetric sparse adjacency graph with CSLS + SNN + optional TF-IDF + kindPenalty
+    val adj = Array(n) { HashMap<Int, Float>(topK * 2) }
+    val seenPairs = HashSet<Long>(n * minOf(topK, 16))
+    val useCslsSnn = centered && n >= 8
+    val semWeightSum = (config.cslsW + config.snnW).coerceAtLeast(1e-6f)
+    val normCslsW = config.cslsW / semWeightSum
+    val normSnnW = config.snnW / semWeightSum
+
+    fun edgeKey(a: Int, b: Int): Long {
+      val lo = if (a < b) a else b
+      val hi = if (a < b) b else a
+      return (lo.toLong() shl 32) or (hi.toLong() and 0xFFFFFFFFL)
+    }
+
+    fun addCandidateEdge(a: Int, b: Int, rawCosHint: Float?) {
+      if (a == b) return
+      val key = edgeKey(a, b)
+      if (!seenPairs.add(key)) return
+      val rawCos = rawCosHint ?: dot(workVecs[a], workVecs[b])
+      val csls = if (useCslsSnn) {
+        if (rawCos <= 0f) rawCos else 2f * rawCos - rK[a] - rK[b]
+      } else {
+        rawCos
+      }
+      val snn = if (useCslsSnn) jaccardSorted(snnSets[a], snnSets[b]) else 0f
+      val tfidf = tfidfPairs?.get(key) ?: 0f
+      val base = when {
+        useTfIdf && useCslsSnn -> config.cslsW * csls + config.snnW * snn + config.tfidfW * tfidf
+        useTfIdf -> (1f - config.tfidfW) * rawCos + config.tfidfW * tfidf
+        useCslsSnn -> normCslsW * csls + normSnnW * snn
+        else -> rawCos
+      }
+      val penalty = if (coarseKinds != null && coarseKinds[a] != coarseKinds[b]) config.kindPenalty else 0f
+      val sim = base - penalty
+      if (sim > 0f) {
+        adj[a][b] = sim
+        adj[b][a] = sim
+      }
+    }
+
+    for (i in 0 until n) {
+      val cnt = knnCount[i]
+      val idxs = knnIdx[i]
+      val sims = knnSim[i]
+      for (m in 0 until cnt) {
+        val j = idxs[m]
+        if (j >= 0) addCandidateEdge(i, j, sims[m])
+      }
+    }
+    // Also inject strong lexical twins from TF-IDF so text-identical files always enter the sparse graph.
+    if (tfidfPairs != null) {
+      for ((key, tfSim) in tfidfPairs) {
+        if (tfSim >= 0.25f) {
+          val a = (key ushr 32).toInt()
+          val b = (key and 0xFFFFFFFFL).toInt()
+          addCandidateEdge(a, b, null)
+        }
+      }
+    }
+
+    // 5. Exact small-to-large sparse average-linkage UPGMA with versioned max-heap
+    val active = BooleanArray(n) { true }
+    val sizes = IntArray(n) { 1 }
+    val version = IntArray(n)
+    val members = Array(n) { i -> ArrayList<Int>(4).apply { add(i) } }
+    val pq = PriorityQueue<VecPqEdge>(maxOf(16, seenPairs.size))
+
+    for (u in 0 until n) {
+      for ((v, sim) in adj[u]) {
+        if (v > u && sim >= config.mergeThresh) {
+          pq.add(VecPqEdge(u, v, sim, 0, 0))
+        }
+      }
+    }
+
+    while (pq.isNotEmpty()) {
+      val e = pq.poll()
+      if (e.sim < config.mergeThresh) break
+      if (!active[e.u] || !active[e.v]) continue
+      if (e.verU != version[e.u] || e.verV != version[e.v]) continue
+
+      // Small-to-large merge: absorb smaller adjacency map into larger for O(E log N) work
+      val a: Int
+      val b: Int
+      if (adj[e.u].size >= adj[e.v].size) {
+        a = e.u; b = e.v
+      } else {
+        a = e.v; b = e.u
+      }
+      val sa = sizes[a].toFloat()
+      val sb = sizes[b].toFloat()
+      val invSab = 1f / (sa + sb)
+
+      val adjA = adj[a]
+      val adjB = adj[b]
+      adjA.remove(b)
+      adjB.remove(a)
+
+      // Collect union of neighbor cluster IDs touching either a or b
+      val unionNeighbors = HashSet<Int>(adjA.size + adjB.size)
+      unionNeighbors.addAll(adjA.keys)
+      unionNeighbors.addAll(adjB.keys)
+
+      val newVer = version[a] + 1
+      version[a] = newVer
+      active[b] = false
+      sizes[a] += sizes[b]
+      members[a].addAll(members[b])
+      members[b].clear()
+      adjB.clear()
+
+      for (k in unionNeighbors) {
+        if (!active[k] || k == a) continue
+        val simAK = adjA[k] ?: 0f
+        val simBK = adj[k].remove(b) ?: 0f
+        val nextSim = (sa * simAK + sb * simBK) * invSab
+        if (nextSim > 1e-6f) {
+          adjA[k] = nextSim
+          adj[k][a] = nextSim
+          if (nextSim >= config.mergeThresh) {
+            pq.add(VecPqEdge(minOf(a, k), maxOf(a, k), nextSim, if (a < k) newVer else version[k], if (a < k) version[k] else newVer))
+          }
+        } else {
+          adjA.remove(k)
+          adj[k].remove(a)
+        }
+      }
+    }
+
+    // Separate initial clusters (>= minClusterSize) vs singletons (< minClusterSize)
+    val stageClusters = ArrayList<MutableList<Int>>()
+    val singletons = ArrayList<Int>()
+    for (i in 0 until n) {
+      if (!active[i]) continue
+      if (members[i].size >= config.minClusterSize) {
+        stageClusters += members[i]
+      } else {
+        singletons += members[i]
+      }
+    }
+
+    fun dominantKind(idxs: List<Int>): String? {
+      if (coarseKinds == null || idxs.isEmpty()) return null
+      val counts = HashMap<String, Int>(4)
+      var best = coarseKinds[idxs[0]]
+      var bestC = 0
+      for (idx in idxs) {
+        val k = coarseKinds[idx]
+        val c = (counts[k] ?: 0) + 1
+        counts[k] = c
+        if (c > bestC) {
+          bestC = c
+          best = k
+        }
+      }
+      return best
+    }
+
+    // 6. Stage-2 Centroid Merge (>= stage2CentroidMerge)
+    var mergedAny = true
+    while (mergedAny && stageClusters.size > 1) {
+      mergedAny = false
+      val k = stageClusters.size
+      val centroids = Array(k) { computeUnitCentroid(stageClusters[it], workVecs, dim) }
+      val domKinds = Array(k) { dominantKind(stageClusters[it]) }
+      var bestA = -1
+      var bestB = -1
+      var bestSim = config.stage2CentroidMerge
+      for (a in 0 until k) {
+        val ca = centroids[a] ?: continue
+        for (b in a + 1 until k) {
+          val cb = centroids[b] ?: continue
+          var sim = dot(ca, cb)
+          if (domKinds[a] != null && domKinds[a] != domKinds[b]) sim -= config.kindPenalty
+          if (sim >= bestSim) {
+            bestSim = sim
+            bestA = a
+            bestB = b
+          }
+        }
+      }
+      if (bestA >= 0 && bestB >= 0) {
+        stageClusters[bestA].addAll(stageClusters[bestB])
+        stageClusters.removeAt(bestB)
+        mergedAny = true
+      }
+    }
+
+    // 7. Singleton Rescue (>= singletonRescue)
+    if (stageClusters.isNotEmpty() && singletons.isNotEmpty()) {
+      val k = stageClusters.size
+      val centroids = Array(k) { computeUnitCentroid(stageClusters[it], workVecs, dim) }
+      val domKinds = Array(k) { dominantKind(stageClusters[it]) }
+      for (sIdx in singletons) {
+        val v = workVecs[sIdx]
+        val sk = coarseKinds?.get(sIdx)
+        var bestC = -1
+        var bestSim = config.singletonRescue
+        for (c in 0 until k) {
+          val cent = centroids[c] ?: continue
+          var sim = dot(v, cent)
+          if (sk != null && domKinds[c] != null && sk != domKinds[c]) sim -= config.kindPenalty
+          if (sim >= bestSim) {
+            bestSim = sim
+            bestC = c
+          }
+        }
+        if (bestC >= 0) {
+          stageClusters[bestC].add(sIdx)
+        }
+      }
+    }
+
+    // 8. Stage-2 Member Outlier Prune (< pruneP) + minClusterSize enforcement
+    val assigned = BooleanArray(n)
+    val finalClusters = ArrayList<List<Int>>(stageClusters.size)
+    for (idxs in stageClusters) {
+      if (idxs.size < config.minClusterSize) continue
+      val cent = computeUnitCentroid(idxs, workVecs, dim) ?: continue
+      val kept = if (centered && idxs.size >= 3) {
+        idxs.filter { dot(workVecs[it], cent) >= config.pruneP }
+      } else if (centered && idxs.size == 2 && dot(workVecs[idxs[0]], workVecs[idxs[1]]) < config.pruneP) {
+        emptyList()
+      } else {
+        idxs
+      }
+      if (kept.size >= config.minClusterSize) {
+        val sorted = kept.sorted()
+        for (idx in sorted) assigned[idx] = true
+        finalClusters += sorted
+      }
+    }
+
+    val untouched = ArrayList<Int>()
+    for (i in 0 until n) if (!assigned[i]) untouched += i
+
+    return VectorResult(finalClusters, untouched, workVecs)
+  }
+
+  private fun computeSparseTfIdfPairs(
+    tokenLists: Array<List<String>>,
+    n: Int,
+    minTfIdfFiles: Int,
+  ): HashMap<Long, Float>? {
+    val postings = HashMap<String, ArrayList<Pair<Int, Float>>>()
+    val dfCounts = HashMap<String, Int>()
+    var filesWithTokens = 0
+
+    for (i in 0 until n) {
+      val toks = tokenLists[i]
+      if (toks.isEmpty()) continue
+      filesWithTokens++
+      val tf = HashMap<String, Int>(toks.size * 2)
+      for (t in toks) tf[t] = (tf[t] ?: 0) + 1
+      for ((term, cnt) in tf) {
+        dfCounts[term] = (dfCounts[term] ?: 0) + 1
+        postings.getOrPut(term) { ArrayList(4) }.add(i to (1f + ln(cnt.toDouble()).toFloat()))
+      }
+    }
+    if (filesWithTokens < minTfIdfFiles) return null
+
+    val maxDf = (n * 0.85).toInt().coerceAtLeast(2)
+    val norms = DoubleArray(n)
+    val activePostings = ArrayList<Pair<Float, ArrayList<Pair<Int, Float>>>>()
+
+    for ((term, plist) in postings) {
+      val df = dfCounts[term] ?: continue
+      if (df < 2 || df > maxDf || plist.size > 160) continue
+      val idf = (ln((n + 1.0) / (df + 1.0)) + 1.0).toFloat()
+      val idf2 = idf.toDouble() * idf.toDouble()
+      for ((docIdx, subTf) in plist) {
+        norms[docIdx] += subTf.toDouble() * subTf.toDouble() * idf2
+      }
+      activePostings += idf to plist
+    }
+    val invNorm = FloatArray(n) { i -> if (norms[i] > 1e-12) (1.0 / sqrt(norms[i])).toFloat() else 0f }
+
+    val pairDots = HashMap<Long, Float>(n * 8)
+    for ((idf, plist) in activePostings) {
+      val idf2 = idf * idf
+      val m = plist.size
+      for (a in 0 until m) {
+        val (docA, tfA) = plist[a]
+        val wA = tfA * idf2 * invNorm[docA]
+        if (wA == 0f) continue
+        for (b in a + 1 until m) {
+          val (docB, tfB) = plist[b]
+          val prod = wA * tfB * invNorm[docB]
+          if (prod <= 0f) continue
+          val lo = if (docA < docB) docA else docB
+          val hi = if (docA < docB) docB else docA
+          val key = (lo.toLong() shl 32) or (hi.toLong() and 0xFFFFFFFFL)
+          pairDots[key] = (pairDots[key] ?: 0f) + prod
+        }
+      }
+    }
+    return pairDots
+  }
+
+  private fun jaccardSorted(a: IntArray, b: IntArray): Float {
+    var i = 0
+    var j = 0
+    var inter = 0
+    while (i < a.size && j < b.size) {
+      val va = a[i]
+      val vb = b[j]
+      when {
+        va == vb -> { inter++; i++; j++ }
+        va < vb -> i++
+        else -> j++
+      }
+    }
+    val union = a.size + b.size - inter
+    return if (union > 0) inter.toFloat() / union.toFloat() else 0f
+  }
+
+  private fun offerNeighbor(
+    idxs: IntArray,
+    sims: FloatArray,
+    knnCount: IntArray,
+    src: Int,
+    dst: Int,
+    sim: Float,
+    topK: Int,
+  ) {
+    val cnt = knnCount[src]
+    if (cnt < topK) {
+      var pos = cnt
+      while (pos > 0 && sim > sims[pos - 1]) {
+        sims[pos] = sims[pos - 1]
+        idxs[pos] = idxs[pos - 1]
+        pos--
+      }
+      sims[pos] = sim
+      idxs[pos] = dst
+      knnCount[src] = cnt + 1
+    } else if (sim > sims[topK - 1]) {
+      var pos = topK - 1
+      while (pos > 0 && sim > sims[pos - 1]) {
+        sims[pos] = sims[pos - 1]
+        idxs[pos] = idxs[pos - 1]
+        pos--
+      }
+      sims[pos] = sim
+      idxs[pos] = dst
+    }
+  }
+
+  private fun vecDotUnrolled(a: FloatArray, b: FloatArray): Float {
+    val len = a.size
+    if (len != b.size) return 0f
+    var s0 = 0f
+    var s1 = 0f
+    var s2 = 0f
+    var s3 = 0f
+    var i = 0
+    val limit = len - 3
+    while (i < limit) {
+      s0 += a[i] * b[i]
+      s1 += a[i + 1] * b[i + 1]
+      s2 += a[i + 2] * b[i + 2]
+      s3 += a[i + 3] * b[i + 3]
+      i += 4
+    }
+    var sum = (s0 + s1) + (s2 + s3)
+    while (i < len) {
+      sum += a[i] * b[i]
+      i++
+    }
+    return sum
+  }
+
+  private fun dot(a: FloatArray, b: FloatArray): Float = vecDotUnrolled(a, b)
+
+  private fun subtractAndNormalize(v: FloatArray, mean: FloatArray): FloatArray? {
+    if (v.size != mean.size) return null
+    val out = FloatArray(v.size)
+    var sq = 0.0
+    for (i in v.indices) {
+      val d = v[i] - mean[i]
+      out[i] = d
+      sq += d.toDouble() * d.toDouble()
+    }
+    if (sq <= 1e-12) return null
+    val inv = (1.0 / sqrt(sq)).toFloat()
+    for (i in out.indices) out[i] *= inv
+    return out
+  }
+
+  private fun computeUnitCentroid(idxs: List<Int>, vecs: Array<FloatArray>, dim: Int): FloatArray? {
+    if (idxs.isEmpty()) return null
+    val acc = DoubleArray(dim)
+    for (idx in idxs) {
+      val v = vecs[idx]
+      if (v.size != dim) continue
+      for (d in 0 until dim) acc[d] += v[d].toDouble()
+    }
+    var sq = 0.0
+    for (d in 0 until dim) sq += acc[d] * acc[d]
+    if (sq <= 1e-12) return null
+    val inv = (1.0 / sqrt(sq)).toFloat()
+    return FloatArray(dim) { d -> (acc[d] * inv).toFloat() }
+  }
+
 }

@@ -263,13 +263,15 @@ class IndexRecoveryTest {
     s.close()
   }
 
-  @Test fun anIndexFromANewerAppIsStartedFreshWithItsOwnReason() {
+  @Test fun anIndexFromANewerAppIsKeptUntouchedWithTooNew() {
     open().let { s -> fill(s, 5); s.close() }
     raw { it.exec("PRAGMA user_version = ${Schema.VERSION + 1}") }
-    val s = open()
-    assertTrue(logs.toString(), logs.any { it.contains("newer Trawl") && it.contains("deleting it and starting fresh") })
-    assertEquals(0L, count(s, "SELECT COUNT(*) FROM files"))
-    s.close()
+    val beforeBytes = java.io.File(dir, IndexStore.FILE_NAME).readBytes()
+    val ex = runCatching { open() }.exceptionOrNull()
+    assertTrue("expected IndexRecovery.TooNew, got $ex", ex is IndexRecovery.TooNew)
+    assertTrue(logs.toString(), logs.any { it.contains("newer Trawl") && it.contains("keeping it untouched") })
+    assertEquals(com.craneai.findr.core.IndexOpenProblem.TOO_NEW, IndexOpenProblems.classify(ex!!))
+    assertTrue("database bytes must remain untouched", beforeBytes.contentEquals(java.io.File(dir, IndexStore.FILE_NAME).readBytes()))
   }
 
   @Test fun leftoversFromEarlierBuildsAndHalfMadeSalvagesAreRemovedAtOpen() {

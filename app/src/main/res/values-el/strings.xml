@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Έγγραφο</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Φωτογραφία</string>
+  <string name="kind_screenshot">Στιγμιότυπο οθόνης</string>
+  <string name="kind_video">Βίντεο</string>
+  <string name="kind_audio">Ήχος</string>
+  <string name="kind_other">Αρχείο</string>
+  <string name="filter_all">Όλα</string>
+  <string name="filter_photos">Φωτογραφίες</string>
+  <string name="filter_screenshots">Στιγμιότυπα</string>
+  <string name="filter_videos">Βίντεο</string>
+  <string name="filter_documents">Έγγραφα</string>
+  <string name="filter_audio">Ήχος</string>
+  <string name="kind_plural_screenshots">Στιγμιότυπα οθόνης</string>
+  <string name="kind_plural_photos">Φωτογραφίες</string>
+  <string name="kind_plural_documents">Έγγραφα και PDF</string>
+  <string name="kind_plural_videos">Βίντεο</string>
+  <string name="kind_plural_audio">Ήχος</string>
+  <string name="section_photos_videos">Φωτογραφίες και βίντεο</string>
+  <string name="section_documents_text">Έγγραφα και κείμενο</string>
+  <string name="section_recent_documents">Πρόσφατα έγγραφα</string>
+  <string name="section_recent_photos_videos">Πρόσφατες φωτογραφίες και βίντεο</string>
+  <string name="badge_page">σ. %1$d</string>
+  <string name="badge_at_time">στο %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d σελίδα</item>
+    <item quantity="other">%d σελίδες</item>
+  </plurals>
+  <string name="action_open">Άνοιγμα</string>
+  <string name="action_share">Κοινοποίηση</string>
+  <string name="action_copy">Αντιγραφή</string>
+  <string name="action_show_folder">Εμφάνιση στον φάκελο</string>
+  <string name="action_more">Περισσότερες ενέργειες</string>
+  <string name="snack_copied">Αντιγράφηκε</string>
+  <string name="meter_title_not_started">Δεν διαβάζει ακόμα</string>
+  <string name="meter_title_scanning">Έλεγχος του τηλεφώνου σας</string>
+  <string name="meter_title_indexing">Εκμάθηση των αρχείων σας</string>
+  <string name="meter_title_needs_models">Αναμονή για τα μοντέλα αναζήτησης</string>
+  <string name="meter_title_up_to_date">Όλα ενημερωμένα</string>
+  <string name="meter_title_error">Κάτι πήγε στραβά</string>
+  <string name="meter_sub_not_started">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> θα ξεκινήσει μόλις μπορέσει να δει τα αρχεία σας.</string>
+  <string name="meter_sub_scanning">Βρέθηκαν %1$s αρχεία μέχρι στιγμής.</string>
+  <string name="meter_sub_names_first">Πρώτα ονόματα και λέξεις, ώστε να μπορείτε ήδη να αναζητήσετε.</string>
+  <string name="meter_sub_progress_eta">%1$s από %2$s κατανοήθηκαν · απομένουν περίπου %3$s</string>
+  <string name="meter_sub_progress_estimating">%1$s από %2$s κατανοήθηκαν · υπολογισμός χρόνου</string>
+  <string name="meter_sub_needs_charger">Ονόματα και λέξεις τώρα. Η κατανόηση νοήματος ξεκινά κατά τη φόρτιση.</string>
+  <string name="meter_sub_needs_models">Τα ονόματα και οι λέξεις λειτουργούν τώρα. Η αναζήτηση νοήματος ξεκινά μόλις μπουν τα μοντέλα στο τηλέφωνο.</string>
+  <string name="meter_sub_reembed">Ενημέρωση φωτογραφιών για το νέο μοντέλο: %1$s από %2$s. Η αναζήτηση συνεχίζει να λειτουργεί.</string>
+  <string name="meter_sub_reembed_eta">Ενημέρωση φωτογραφιών για το νέο μοντέλο: %1$s από %2$s · απομένουν περίπου %3$s</string>
+  <string name="meter_sub_reembed_battery">Ενημέρωση φωτογραφιών για το νέο μοντέλο: %1$s από %2$s. Τα υπόλοιπα συνεχίζουν κατά τη φόρτιση.</string>
+  <string name="meter_sub_light_reading">Ανάγνωση φωτογραφιών για γρήγορη αναζήτηση. Η πλήρης ποιότητα ολοκληρώνεται κατά τη φόρτιση.</string>
+  <string name="meter_sub_light_done">Όλα είναι πλέον αναζητήσιμα. Η πλήρης ποιότητα ολοκληρώνεται κατά τη φόρτιση.</string>
+  <string name="meter_sub_paused">%1$s από %2$s κατανοήθηκαν. Η αναζήτηση εξακολουθεί να λειτουργεί.</string>
+  <string name="meter_sub_up_to_date">%1$s αρχεία είναι έτοιμα για αναζήτηση.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">%1$s αρχεία είναι έτοιμα για αναζήτηση. %2$d δεν μπόρεσε να διαβαστεί, αλλά μπορείτε ακόμα να το βρείτε με το όνομά του.</item>
+    <item quantity="other">%1$s αρχεία είναι έτοιμα για αναζήτηση. %2$d δεν μπόρεσαν να διαβαστούν, αλλά μπορείτε ακόμα να τα βρείτε με το όνομά τους.</item>
+  </plurals>
+  <string name="meter_sub_error">Πατήστε για λεπτομέρειες.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d τοις εκατό κατανοήθηκε.</string>
+  <string name="meter_open_details">Εμφάνιση λεπτομερειών ανάγνωσης</string>
+  <string name="pause_not_charging">Αναμονή για τον φορτιστή</string>
+  <string name="pause_not_charging_detail">Η ανάγνωση όλων σε πλήρη ποιότητα καταναλώνει αρκετή μπαταρία, οπότε το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> το κάνει όταν φορτίζει το τηλέφωνο. Η αναζήτηση λειτουργεί στο μεταξύ.</string>
+  <string name="pause_too_hot">Ψύξη συσκευής</string>
+  <string name="pause_too_hot_detail">Το τηλέφωνο ζεστάθηκε, οπότε το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> κάνει ένα διάλειμμα για να το προστατέψει. Θα συνεχίσει μόνο του μόλις κρυώσει.</string>
+  <string name="pause_battery_low">Χαμηλή μπαταρία</string>
+  <string name="pause_battery_low_detail">Η μπαταρία είναι κάτω από 30%%, οπότε το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> διαβάζει μόνο ονόματα και λέξεις για εξοικονόμηση ενέργειας. Συνεχίζει μόνο του μόλις μπει στη φόρτιση.</string>
+  <string name="pause_user">Σε παύση από εσάς</string>
+  <string name="pause_user_detail">Η ανάγνωση είναι σε παύση. Η αναζήτηση συνεχίζει να λειτουργεί σε όσα έχει μάθει μέχρι τώρα το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="pause_no_permission">Χρειάζεται πρόσβαση στα αρχεία σας</string>
+  <string name="pause_no_permission_detail">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> δεν μπορεί να δει τα αρχεία σας μέχρι να επιτρέψετε την πρόσβαση σε όλα τα αρχεία. Μόνο τα διαβάζει και δεν αλλάζει ποτέ τίποτα.</string>
+  <string name="pause_storage_low">Ο χώρος αποθήκευσης είναι σχεδόν γεμάτος</string>
+  <string name="pause_storage_low_detail">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> χρειάζεται λίγο χώρο για το ευρετήριό του. Ελευθερώστε λίγο χώρο και θα συνεχίσει.</string>
+  <string name="action_pause">Παύση</string>
+  <string name="action_resume">Συνέχεια</string>
+  <string name="action_read_on_battery">Ανάγνωση με μπαταρία ούτως ή άλλως</string>
+  <string name="action_allow_access">Να επιτρέπεται η πρόσβαση</string>
+  <string name="action_free_space">Ελευθέρωση χώρου</string>
+  <string name="action_retry">Δοκιμή ξανά</string>
+  <string name="eta_under_minute">κάτω από ένα λεπτό</string>
+  <string name="eta_minutes">%d λεπ.</string>
+  <string name="eta_hours_single">%d ώρ.</string>
+  <string name="eta_hours_range">%1$d έως %2$d ώρ.</string>
+  <string name="eta_while_charging">%1$s στον φορτιστή</string>
+  <string name="sheet_title">Ανάγνωση των αρχείων σας</string>
+  <string name="sheet_detail_up_to_date">Κάθε αρχείο που βλέπει το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> είναι έτοιμο. Τα νέα προστίθενται αυτόματα μόλις εμφανιστούν.</string>
+  <string name="sheet_detail_scanning">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> φτιάχνει μια λίστα με τα αρχεία σας. Αυτό παίρνει ένα-δύο λεπτά.</string>
+  <string name="sheet_detail_light_on_battery">Τα ονόματα και οι λέξεις διαβάζονται τώρα και οι φωτογραφίες παίρνουν μια γρήγορη ματιά, οπότε η αναζήτηση λειτουργεί ήδη. Η πλήρης ποιότητα, που δίνει τα καλύτερα αποτελέσματα, ολοκληρώνεται κατά τη φόρτιση.</string>
+  <string name="sheet_detail_needs_charger">Τα ονόματα και οι λέξεις διαβάζονται τώρα, οπότε η αναζήτηση λειτουργεί ήδη. Η κατανόηση του περιεχομένου φωτογραφιών και εγγράφων ξεκινά όταν φορτίζει το τηλέφωνο.</string>
+  <string name="sheet_detail_needs_models">Τα ονόματα και οι λέξεις διαβάζονται τώρα, οπότε η αναζήτηση λειτουργεί ήδη. Η κατανόηση του περιεχομένου φωτογραφιών και εγγράφων ξεκινά μόλις μπουν τα μοντέλα αναζήτησης στο τηλέφωνο. Η φόρτιση δεν την ξεκινά πριν από αυτό.</string>
+  <string name="sheet_detail_indexing">Πρώτα έρχονται ονόματα και λέξεις, οπότε η αναζήτηση λειτουργεί σχεδόν αμέσως. Η κατανόηση φωτογραφιών και εγγράφων παίρνει περισσότερο χρόνο και γίνεται καλύτερα το βράδυ στον φορτιστή.</string>
+  <string name="sheet_detail_error">Η ανάγνωση σταμάτησε απρόσμενα. Τα προηγούμενα αποτελέσματά σας είναι ασφαλή.</string>
+  <string name="sheet_detail_not_started">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> δεν έχει ξεκινήσει ακόμα την ανάγνωση.</string>
+  <string name="sheet_by_kind">Κατά τύπο αρχείου</string>
+  <string name="sheet_reading_now">Διαβάζει τώρα</string>
+  <string name="sheet_resumes_by_itself">Συνεχίζει μόνο του μόλις λυθεί αυτό.</string>
+  <string name="level_searchable">Αναζήτηση με όνομα και λέξεις</string>
+  <string name="level_searchable_hint">Γρήγορο. Σας επιτρέπει να βρείτε ένα αρχείο από όσα γράφει μέσα.</string>
+  <string name="level_understood">Κατανοήθηκε κατά νόημα</string>
+  <string name="level_understood_hint">Πιο αργό. Σας επιτρέπει να βρείτε ένα αρχείο από το θέμα του.</string>
+  <string name="level_quicklook">Γρήγορη ματιά: φωτογραφίες και βίντεο</string>
+  <string name="level_quicklook_hint">Γρήγορο. Ένα μικρότερο μοντέλο βρίσκει φωτογραφίες από το περιεχόμενό τους, για αναζητήσεις στα αγγλικά. Η πλήρης λεπτομέρεια το αντικαθιστά καθώς κατανοείται κάθε φωτογραφία.</string>
+  <string name="meter_quicklook">Γρήγορη ματιά: %1$s από %3$s φωτογραφίες · Πλήρης λεπτομέρεια: %2$s από %3$s</string>
+  <string name="level_a11y">%1$s: %2$s από %3$s</string>
+  <string name="count_of">%1$s από %2$s</string>
+  <string name="stat_time_left">Υπόλοιπος χρόνος</string>
+  <string name="stat_speed">Ταχύτητα</string>
+  <string name="stat_index_size">Μέγεθος ευρετηρίου</string>
+  <string name="stat_model_size">Μέγεθος μοντέλου</string>
+  <string name="stat_when_charging">Ξεκινά στον φορτιστή</string>
+  <string name="stat_estimating">Υπολογισμός</string>
+  <string name="stat_measuring">Μέτρηση</string>
+  <string name="stat_done">Ολοκληρώθηκε</string>
+  <string name="stat_rate_value">%1$s αρχεία/ώρα</string>
+  <string name="onb_next">Επόμενο</string>
+  <string name="onb_back">Πίσω</string>
+  <string name="onb_start">Έναρξη <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> χρειάζεται πρόσβαση σε όλα τα αρχεία για να ξεκινήσει</string>
+  <string name="onb_allow_access">Να επιτρέπεται η πρόσβαση στα αρχεία</string>
+  <string name="onb_page_of">Βήμα %1$d από %2$d</string>
+  <string name="welcome_line">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> βρίσκει τα έγγραφα, τις φωτογραφίες και τα στιγμιότυπά σας από όσα λένε και δείχνουν.</string>
+  <string name="welcome_point_ai_body">Η τεχνητή νοημοσύνη που κατανοεί τα αρχεία σας τρέχει σε αυτό το τηλέφωνο. Τίποτα δεν στέλνεται σε διακομιστή.</string>
+  <string name="welcome_point_reads_title">Μόνο διαβάζει τα αρχεία σας</string>
+  <string name="welcome_point_reads_body">Δεν αλλάζει, δεν μετακινεί και δεν διαγράφει ποτέ τίποτα. Μπορείτε να διαγράψετε όσα έχει μάθει ανά πάσα στιγμή.</string>
+  <string name="onb_choose_folders">Επιλογή φακέλων</string>
+  <string name="onb1_eyebrow">Ιδιωτικό εκ κατασκευής</string>
+  <string name="onb1_title">Τα αρχεία σας δεν φεύγουν ποτέ από αυτό το τηλέφωνο.</string>
+  <string name="onb1_body">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> βρίσκει έγγραφα, PDF, στιγμιότυπα οθόνης, φωτογραφίες, memes και βίντεο από όσα λένε και όσα δείχνουν. Όλα γίνονται εδώ, σε αυτό το τηλέφωνο.</string>
+  <string name="onb1_point_internet_title">Χωρίς άδεια διαδικτύου</string>
+  <string name="onb1_point_internet_body">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> δεν μπορεί να συνδεθεί καθόλου στο διαδίκτυο. Το ίδιο το Android το εμποδίζει να στείλει οτιδήποτε έξω.</string>
+  <string name="onb1_point_model_title">Η AI ζει στο τηλέφωνό σας</string>
+  <string name="onb1_point_model_body">Το μοντέλο που κατανοεί τα αρχεία σας, το EmbeddingGemma 2 της Google, τρέχει σε αυτό το τηλέφωνο. Τίποτα δεν στέλνεται σε διακομιστή για επεξεργασία.</string>
+  <string name="onb1_point_delete_title">Εσείς έχετε τον έλεγχο</string>
+  <string name="onb1_point_delete_body">Παραλείψτε όποιον φάκελο θέλετε ή διαγράψτε όλα όσα έμαθε το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, όποτε το θελήσετε.</string>
+  <string name="onb2_eyebrow">Τι συμβαίνει στη συνέχεια</string>
+  <string name="onb2_title">Η αναζήτηση λειτουργεί σε λίγα λεπτά. Η κατανόηση θέλει μια νύχτα.</string>
+  <string name="onb2_step1_title">Σε λίγα λεπτά</string>
+  <string name="onb2_step1_body">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> φτιάχνει λίστα με τα αρχεία σας και μαθαίνει τα ονόματα και τις λέξεις μέσα τους. Μπορείτε να αναζητήσετε αμέσως.</string>
+  <string name="onb2_step2_title">Τις επόμενες ώρες</string>
+  <string name="onb2_step2_body">Έπειτα μαθαίνει τι αφορά κάθε φωτογραφία και έγγραφο, ώστε μια αναζήτηση όπως «απόδειξη διδάκτρων» να βρίσκει το σωστό αρχείο ακόμα κι αν δεν περιέχει αυτές τις λέξεις. Αυτό είναι απαιτητική δουλειά για ένα τηλέφωνο.</string>
+  <string name="onb2_step3_title">Κυρίως κατά τη φόρτιση</string>
+  <string name="onb2_step3_body">Για να εξοικονομεί μπαταρία, το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> κάνει το βαρύ κομμάτι στον φορτιστή. Αφήστε το στην πρίζα ένα βράδυ. Μπορείτε να βλέπετε την πρόοδο, να το βάζετε σε παύση ή να το αλλάζετε όποτε θέλετε.</string>
+  <string name="onb3_eyebrow">Δύο άδειες</string>
+  <string name="onb3_title">Επιτρέψτε στο <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> να βλέπει τα αρχεία σας</string>
+  <string name="onb3_files_title">Πρόσβαση σε όλα τα αρχεία</string>
+  <string name="onb3_files_body">Απαραίτητη για να βλέπει αρχεία σε κάθε φάκελο, όπως έγγραφα του WhatsApp. Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> μόνο διαβάζει. Δεν αλλάζει, δεν μετακινεί και δεν διαγράφει ποτέ τίποτα.</string>
+  <string name="onb3_files_action">Άνοιγμα ρυθμίσεων</string>
+  <string name="onb3_files_granted">Επιτράπηκε</string>
+  <string name="onb3_files_hint">Στη λίστα που ανοίγει, ενεργοποιήστε το «Να επιτρέπεται η πρόσβαση για διαχείριση όλων των αρχείων» και επιστρέψτε.</string>
+  <string name="onb3_notif_title">Ειδοποιήσεις (προαιρετικό)</string>
+  <string name="onb3_notif_body">Μόνο για να σας ειδοποιεί το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> όταν τελειώσει η ανάγνωση. Τίποτα άλλο.</string>
+  <string name="onb3_notif_action">Να επιτρέπεται</string>
+  <string name="onb3_notif_granted">Επιτράπηκε</string>
+  <string name="onb4_eyebrow">Προαιρετικά πρόσθετα</string>
+  <string name="onb4_title">Προσθήκη πρόσθετων;</string>
+  <string name="onb4_body">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> λειτουργεί και χωρίς αυτά. Κάθε ένα βελτιώνει κάτι συγκεκριμένο. Είναι αρχεία που αντιγράφετε στις Λήψεις, γιατί το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> δεν συνδέεται ποτέ στο διαδίκτυο.</string>
+  <string name="onb4_add">Προσθήκη</string>
+  <string name="onb4_not_now">Όχι τώρα</string>
+  <string name="onb4_added">Προστέθηκε</string>
+  <string name="onb4_skipped">Παραλείφθηκε. Μπορείτε να το προσθέσετε αργότερα.</string>
+  <string name="onb4_footer">Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις → Πρόσθετα.</string>
+  <string name="search_hint">Αναζήτηση στα αρχεία σας</string>
+  <string name="search_hint_a11y">Αναζητήστε στα αρχεία σας από όσα λένε ή δείχνουν</string>
+  <string name="search_clear">Εκκαθάριση αναζήτησης</string>
+  <string name="search_searching">Αναζήτηση</string>
+  <string name="search_settings">Ρυθμίσεις</string>
+  <string name="search_nothing_title">Δεν βρέθηκε τίποτα</string>
+  <string name="search_nothing_body">Κανένα αρχείο δεν ταιριάζει με «%1$s».</string>
+  <string name="search_nothing_try_all">Δοκιμάστε λιγότερες ή άλλες λέξεις, ή αναζητήστε σε Όλα.</string>
+  <string name="search_nothing_incomplete">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> μαθαίνει ακόμα τα αρχεία σας, οπότε αυτό μπορεί να αλλάξει. Δοκιμάστε ξανά λίγο αργότερα.</string>
+  <string name="search_repairing_note">Η αναζήτηση επιδιορθώνεται μόνη της. Τα ονόματα και οι λέξεις λειτουργούν ακόμα· η αναζήτηση νοήματος επιστρέφει σε λίγα λεπτά.</string>
+  <string name="search_incomplete_note">Τα ονόματα και οι λέξεις λειτουργούν τώρα. Η αναζήτηση νοήματος μαθαίνεται ακόμα, οπότε μπορεί να εμφανιστούν κι άλλα αποτελέσματα.</string>
+  <string name="search_incomplete_note_charger">Τα ονόματα και οι λέξεις λειτουργούν τώρα. Η αναζήτηση νοήματος (όπως «μηχανάκι» για μια φωτογραφία μοτοσικλέτας) ξεκινά μόλις φορτίσει το τηλέφωνο.</string>
+  <string name="search_weak_toggle">Πιο αδύναμα αποτελέσματα (%1$d)</string>
+  <string name="search_weak_only">Δεν υπάρχουν ισχυρά αποτελέσματα. Αυτά είναι τα πιο κοντινά.</string>
+  <string name="search_weak_expand">Εμφάνιση πιο αδύναμων αποτελεσμάτων</string>
+  <string name="search_weak_collapse">Απόκρυψη πιο αδύναμων αποτελεσμάτων</string>
+  <string name="search_fresh_title">Τίποτα για εμφάνιση ακόμα</string>
+  <string name="search_fresh_body">Μόλις το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> δει τα αρχεία σας, τα νεότερα εμφανίζονται εδώ. Πληκτρολογήστε παραπάνω για αναζήτηση.</string>
+  <string name="search_recent_empty_filter">Δεν υπάρχουν ακόμα αρχεία αυτού του τύπου.</string>
+  <string name="access_banner_title">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> δεν μπορεί ακόμα να δει τα αρχεία σας</string>
+  <string name="access_banner_body">Επιτρέψτε την πρόσβαση σε όλα τα αρχεία ώστε να μπορεί να τα διαβάσει. Δεν αλλάζει ποτέ τίποτα.</string>
+  <string name="snack_no_app">Καμία εφαρμογή σε αυτό το τηλέφωνο δεν μπορεί να ανοίξει αυτό το αρχείο.</string>
+  <string name="snack_sample">Αυτό είναι ένα αρχείο δείγματος και δεν μπορεί να ανοιχτεί.</string>
+  <string name="settings_title">Ρυθμίσεις</string>
+  <string name="settings_back">Πίσω</string>
+  <string name="settings_section_reading">Ανάγνωση</string>
+  <string name="learn_speed_title">Ταχύτητα εκμάθησης</string>
+  <string name="learn_gentle">Ήπια</string>
+  <string name="learn_gentle_hint">Διαβάζει μόνο κατά τη φόρτιση, με λιγότερα νήματα. Ελάχιστη μπαταρία και θερμότητα· ό,τι νέο περιμένει τον φορτιστή.</string>
+  <string name="learn_balanced">Ισορροπημένη</string>
+  <string name="learn_balanced_hint">Ο συνηθισμένος τρόπος. Στον φορτιστή διαβάζει όλη τη συλλογή σας· με μπαταρία τρέχουν μόνο τα νέα αρχεία και η γρήγορη ματιά.</string>
+  <string name="learn_fast">Γρήγορη</string>
+  <string name="learn_fast_hint">Διαβάζει τα πάντα και με μπαταρία και περιμένει μόνο όταν χρησιμοποιείτε άλλη εφαρμογή. Τελειώνει νωρίτερα, καταναλώνει περισσότερη μπαταρία και ζεσταίνεται περισσότερο.</string>
+  <string name="settings_section_kinds">Τι να διαβάζεται</string>
+  <string name="settings_recordings">Φωνητικά μηνύματα και ηχογραφήσεις</string>
+  <string name="settings_recordings_hint">Ανάγνωση όσων ειπώθηκαν και ακούγονται, ώστε να μπορείτε να τα αναζητήσετε.</string>
+  <string name="settings_deeper">Βαθύτερη αναζήτηση ήχου (αργή): μουσική και άλλοι ήχοι</string>
+  <string name="settings_deeper_hint">Βρίσκει ήχους από το πώς ακούγονται, όχι μόνο από λέξεις. Χρειάζεται περίπου 15 δευτερόλεπτα ανάγνωσης ανά λεπτό ήχου σε ένα απλό τηλέφωνο.</string>
+  <string name="settings_section_addons">Πρόσθετα</string>
+  <string name="addons_intro">Προαιρετικά πρόσθετα που κάνουν την αναζήτηση καλύτερη. Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> δεν συνδέεται ποτέ στο διαδίκτυο, οπότε κάθε πρόσθετο είναι ένα αρχείο που αντιγράφετε πρώτα στις Λήψεις. Όλα μένουν σε αυτό το τηλέφωνο.</string>
+  <string name="addons_status_not_added">Δεν προστέθηκε</string>
+  <string name="addons_status_adding">Προσθήκη</string>
+  <string name="addons_status_added">Προστέθηκε</string>
+  <string name="addons_status_soon">Σύντομα διαθέσιμο</string>
+  <string name="addons_size">Μέγεθος: %1$s</string>
+  <string name="addons_add">Προσθήκη</string>
+  <string name="addons_add_with_size">Προσθήκη (%1$s)</string>
+  <string name="addons_remove">Αφαίρεση, ελευθερώνει %1$s</string>
+  <string name="addons_on">Ενεργό</string>
+  <string name="addons_off">Ανενεργό</string>
+  <string name="addons_adding_pct">Έλεγχος και προσθήκη… %1$d%%</string>
+  <string name="addons_adding">Έλεγχος και προσθήκη…</string>
+  <string name="addons_try_again">Δοκιμή ξανά</string>
+  <string name="addons_soon_hint">Δεν είναι έτοιμο ακόμα. Θα εμφανιστεί εδώ όταν είναι διαθέσιμο.</string>
+  <string name="addons_problem_not_found">Το <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> δεν μπόρεσε να βρει το %1$s στις Λήψεις. Αντιγράψτε το εκεί και δοκιμάστε ξανά.</string>
+  <string name="addons_problem_access">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> χρειάζεται πρόσβαση σε όλα τα αρχεία για να διαβάσει τις Λήψεις. Ενεργοποιήστε την και δοκιμάστε ξανά.</string>
+  <string name="addons_problem_bad">Το αρχείο στις Λήψεις είναι κατεστραμμένο ή λάθος, οπότε το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> δεν το χρησιμοποίησε. Αντιγράψτε το ξανά και δοκιμάστε πάλι.</string>
+  <string name="addons_problem_unavailable">Αυτό το πρόσθετο δεν μπορεί να προστεθεί ακόμα σε αυτή την έκδοση.</string>
+  <string name="addons_add_title">Προσθήκη %1$s</string>
+  <string name="addons_add_install">Εγκατάσταση</string>
+  <string name="addons_download_browser">Λήψη στον περιηγητή</string>
+  <string name="addons_download_return_hint">Αφού ολοκληρωθεί η λήψη του αρχείου στις Λήψεις, επιστρέψτε εδώ και πατήστε Εγκατάσταση.</string>
+  <string name="addons_no_browser">Δεν βρέθηκε εφαρμογή περιηγητή για να ανοίξει ο σύνδεσμος λήψης.</string>
+  <string name="addons_remove_title">Αφαίρεση %1$s;</string>
+  <string name="addons_remove_body">Αυτό ελευθερώνει %1$s και το απενεργοποιεί. Οι λέξεις και τα νοήματα που έχει ήδη μάθει το <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> μένουν μέχρι να ξαναδιαβαστούν αυτά τα αρχεία. Μπορείτε να το προσθέσετε ξανά όποτε θέλετε.</string>
+  <string name="addons_remove_confirm">Αφαίρεση</string>
+  <string name="settings_section_excluded">Παραλειπόμενοι φάκελοι</string>
+  <string name="settings_excluded_hint">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> δεν θα διαβάζει τίποτα μέσα σε αυτούς τους φακέλους.</string>
+  <string name="settings_excluded_empty">Κανένας. Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> διαβάζει κάθε φάκελο που μπορεί να δει.</string>
+  <string name="settings_excluded_remove">Να μην παραλείπεται πλέον το %1$s</string>
+  <string name="settings_excluded_bad">Αυτός ο φάκελος δεν μπορεί να επιλεγεί από εδώ. Επιλέξτε έναν στον κύριο χώρο αποθήκευσης του τηλεφώνου.</string>
+  <string name="onb_scope_eyebrow">Η επιλογή σας</string>
+  <string name="scope_title">Τι να αναζητά το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>;</string>
+  <string name="scope_intro">Απενεργοποιήστε ό,τι δεν θέλετε να βρίσκεται. Τα αρχεία του φεύγουν αμέσως από την αναζήτηση και επιστρέφουν αν το ενεργοποιήσετε ξανά.</string>
+  <string name="scope_counts_unknown">Ο αριθμός αρχείων εμφανίζεται μόλις το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> μπορέσει να δει τα αρχεία σας.</string>
+  <string name="scope_private">Κρυφοί φάκελοι, φάκελοι με .nomedia και ιδιωτικοί φάκελοι άλλων εφαρμογών δεν διαβάζονται ποτέ.</string>
+  <string name="scope_added_title">Φάκελοι που προσθέσατε</string>
+  <string name="scope_add">Προσθήκη φακέλου</string>
+  <string name="scope_added_remove">Διακοπή αναζήτησης στο %1$s</string>
+  <string name="scope_exclude">Εξαίρεση φακέλου</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d αρχείο ήταν πολύ μεγάλο για τη μνήμη αυτού του τηλεφώνου και παραλείφθηκε. Όλα τα υπόλοιπα είναι αναζητήσιμα.</item>
+    <item quantity="other">%1$d αρχεία ήταν πολύ μεγάλα για τη μνήμη αυτού του τηλεφώνου και παραλείφθηκαν. Όλα τα υπόλοιπα είναι αναζητήσιμα.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d αρχείο δεν μπόρεσε να διαβαστεί (κατεστραμμένο ή μορφή που δεν ανοίγει αυτό το τηλέφωνο). Μπορείτε ακόμα να το βρείτε με το όνομά του.</item>
+    <item quantity="other">%1$d αρχεία δεν μπόρεσαν να διαβαστούν (κατεστραμμένα ή μορφή που δεν ανοίγει αυτό το τηλέφωνο). Μπορείτε ακόμα να τα βρείτε με το όνομά τους.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s αρχείο</item>
+    <item quantity="other">%1$s αρχεία</item>
+  </plurals>
+  <string name="scope_group_camera">Κάμερα</string>
+  <string name="scope_group_screenshots">Στιγμιότυπα οθόνης</string>
+  <string name="scope_group_whatsapp_images">Εικόνες WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Βίντεο WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Έγγραφα WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Φωνητικά μηνύματα WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Κατάσταση WhatsApp</string>
+  <string name="scope_group_downloads">Λήψεις</string>
+  <string name="scope_group_documents">Έγγραφα</string>
+  <string name="scope_group_music">Μουσική και ηχογραφήσεις</string>
+  <string name="scope_group_other">Άλλοι φάκελοι</string>
+  <string name="settings_section_storage">Χώρος που χρησιμοποιείται</string>
+  <string name="settings_storage_index">Ευρετήριο αναζήτησης</string>
+  <string name="settings_storage_model">Μοντέλο AI</string>
+  <string name="settings_delete">Διαγραφή όλων όσων γνωρίζει το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="settings_delete_hint">Διαγράφει όσα έχει διαβάσει το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> από τα αρχεία σας, καθώς και τα προσωρινά αρχεία του. Τα δικά σας αρχεία δεν αγγίζονται.</string>
+  <string name="settings_delete_title">Διαγραφή όλων όσων γνωρίζει το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>;</string>
+  <string name="settings_delete_body">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> διαγράφει τώρα το ευρετήριο των αρχείων σας: τα ονόματά τους, τις λέξεις στα έγγραφά σας, το κείμενο που διάβασε σε φωτογραφίες και στιγμιότυπα, την ομιλία από βίντεο και φωνητικά μηνύματα και όσα σημείωσε η AI για κάθε αρχείο. Διαγράφονται επίσης τα προσωρινά αρχεία και τυχόν αναφορές προβλημάτων.\n\nΤα δικά σας αρχεία δεν αγγίζονται. Οι ρυθμίσεις σας παραμένουν, συμπεριλαμβανομένων των φακέλων που εξαιρέσατε.\n\nΈπειτα το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> σταματά να διαβάζει. Η αναζήτηση παραμένει κενή μέχρι να πατήσετε Συνέχεια.</string>
+  <string name="settings_delete_done">Διαγράφηκαν %1$s. Το <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> είναι σε παύση μέχρι να πατήσετε Συνέχεια.</string>
+  <string name="settings_storage_model_hint">Απαραίτητο για αναζήτηση κατά νόημα.</string>
+  <string name="settings_storage_index_hint">Η βάση δεδομένων και το αρχείο καταγραφής της.</string>
+  <string name="settings_storage_estimate">Όταν διαβαστούν όλα τα αρχεία</string>
+  <string name="settings_storage_estimate_value">Περίπου %1$s</string>
+  <string name="settings_storage_memory">Μνήμη κατά την αναζήτηση</string>
+  <string name="settings_storage_memory_hint">Χρησιμοποιείται μόνο όσο το <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> είναι ανοιχτό. Περίπου %1$s όταν διαβαστούν όλα τα αρχεία.</string>
+  <string name="settings_storage_remove">Αφαίρεση</string>
+  <string name="settings_storage_no_data">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> δεν χρησιμοποιεί ποτέ δεδομένα κινητής: δεν έχει πρόσβαση στο διαδίκτυο.</string>
+  <string name="settings_delete_confirm">Διαγραφή</string>
+  <string name="settings_cancel">Ακύρωση</string>
+  <string name="settings_section_appearance">Εμφάνιση</string>
+  <string name="settings_theme_system">Σύστημα</string>
+  <string name="settings_theme_light">Ανοιχτό</string>
+  <string name="settings_theme_dark">Σκούρο</string>
+  <string name="report_card_title">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> σταμάτησε απρόσμενα. Να σταλεί αναφορά για να βοηθήσει στη διόρθωση;</string>
+  <string name="report_card_body">Η αναφορά δεν περιέχει ονόματα αρχείων, αναζητήσεις ή κείμενο από τα αρχεία σας. Τη διαβάζετε πρώτα και τίποτα δεν στέλνεται μέχρι να πατήσετε Αποστολή στην εφαρμογή email σας.</string>
+  <string name="report_send">Αποστολή</string>
+  <string name="report_not_now">Όχι τώρα</string>
+  <string name="report_view">Προβολή αναφοράς</string>
+  <string name="report_close">Κλείσιμο</string>
+  <string name="report_send_email">Αποστολή με email</string>
+  <string name="report_send_whatsapp">Αποστολή στο WhatsApp</string>
+  <string name="report_send_whatsapp_file">Αποστολή πλήρους αναφοράς στο WhatsApp</string>
+  <string name="report_no_email">Δεν βρέθηκε εφαρμογή email σε αυτό το τηλέφωνο. Χρησιμοποιήστε την Προβολή αναφοράς για να τη διαβάσετε ή εγκαταστήστε μια εφαρμογή email.</string>
+  <string name="report_no_whatsapp">Δεν ήταν δυνατό το άνοιγμα του WhatsApp.</string>
+  <string name="report_building">Προετοιμασία της αναφοράς…</string>
+  <string name="report_dialog_title">Αναφορά προβλήματος</string>
+  <string name="report_dialog_hint">Αυτά είναι όλα όσα θα σταλούν. Τα αρχεία, οι φάκελοι και οι αναζητήσεις σας δεν περιλαμβάνονται.</string>
+  <string name="settings_section_report">Αναφορά προβλήματος</string>
+  <string name="settings_report_hint">Ανοίγει την εφαρμογή email σας με μια έτοιμη αναφορά. Περιέχει την έκδοση του τηλεφώνου και του <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, καθώς και τυχόν σφάλματα που εντόπισε το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, χωρίς ονόματα αρχείων, αναζητήσεις ή κείμενο από τα αρχεία σας. Τη διαβάζετε πρώτα και τίποτα δεν στέλνεται μέχρι να πατήσετε Αποστολή εκεί.</string>
+  <string name="settings_report_note">Τι πήγε στραβά; (προαιρετικό)</string>
+  <string name="settings_report_kept">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> κρατά το πολύ 10 αναφορές σε αυτό το τηλέφωνο, περίπου 100 KB. Η επιλογή «Διαγραφή όλων όσων γνωρίζει το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>» τις αφαιρεί.</string>
+  <string name="settings_section_about">Σχετικά</string>
+  <string name="settings_about_version">Έκδοση %1$s</string>
+  <string name="settings_about_model">Η αναζήτηση λειτουργεί με το EmbeddingGemma 2 της Google (Apache 2.0), εξ ολοκλήρου σε αυτό το τηλέφωνο.</string>
+  <string name="settings_about_private">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> δεν έχει άδεια διαδικτύου. Τα αρχεία σας και όσα μαθαίνει από αυτά δεν φεύγουν ποτέ από το τηλέφωνο.</string>
+  <string name="settings_about_maker">Δημιουργήθηκε από την Crane AI Labs.</string>
+  <string name="settings_check_updates">Έλεγχος για ενημερώσεις</string>
+  <string name="settings_check_updates_hint">Ανοίγει τη σελίδα λήψεων στον περιηγητή σας.</string>
+  <string name="settings_licences">Άδειες και συντελεστές</string>
+  <string name="licences_title">Άδειες και συντελεστές</string>
+  <string name="licences_intro">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> βασίζεται στην παρακάτω δουλειά. Αυτές οι σημειώσεις απαιτούνται από τις άδειες και είναι επίσης ο τρόπος μας να πούμε ευχαριστώ.</string>
+  <string name="licences_section_required">Σημειώσεις</string>
+  <string name="licences_section_components">Όλα τα υπόλοιπα στο <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Πλήρη κείμενα αδειών</string>
+  <string name="licences_show">Εμφάνιση πλήρους κειμένου</string>
+  <string name="licences_hide">Απόκρυψη πλήρους κειμένου</string>
+  <string name="settings_close">Κλείσιμο</string>
+  <string name="section_apps">Εφαρμογές</string>
+  <string name="app_badge_label">Εφαρμογή</string>
+  <string name="app_open_failed">Δεν ήταν δυνατό το άνοιγμα του %1$s.</string>
+  <string name="bg_title">Αυτό το τηλέφωνο βάζει εφαρμογές σε παύση</string>
+  <string name="bg_body">Ορισμένα τηλέφωνα, όπως αυτό, βάζουν εφαρμογές σε παύση όταν σβήνει η οθόνη, οπότε το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> μαθαίνει όσο είναι ανοιχτό. Για μια μεγάλη συλλογή, χρησιμοποιήστε τη Συνέχιση εκμάθησης στον φορτιστή το βράδυ.</string>
+  <string name="bg_open">Άνοιγμα ρυθμίσεων τηλεφώνου</string>
+  <string name="bg_settings_section">Σε αυτό το τηλέφωνο</string>
+  <string name="bg_settings_hint">Ορισμένα τηλέφωνα, όπως αυτό, βάζουν εφαρμογές σε παύση όταν σβήνει η οθόνη, οπότε το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> μαθαίνει όσο είναι ανοιχτό. Για μεγάλη συλλογή, χρησιμοποιήστε τη Συνέχιση εκμάθησης στον φορτιστή. Η παρακάτω ρύθμιση επιτρέπει στην εφαρμογή να ξεκινά ξανά μόνο μετά από επανεκκίνηση.</string>
+  <string name="bgs_title">Η Samsung ενδέχεται να σταματά αυτή την εφαρμογή το βράδυ</string>
+  <string name="bgs_body">Τα τηλέφωνα Samsung μπορεί να βάζουν εφαρμογές σε αδράνεια ή να τις κλείνουν το βράδυ, οπότε το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> σταματά να μαθαίνει τα αρχεία σας. Στην Μπαταρία, επιλέξτε Χωρίς περιορισμούς για το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Άνοιγμα ρυθμίσεων μπαταρίας</string>
+  <string name="bgx_title">Αφήστε το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> να συνεχίζει την ανάγνωση όταν δεν το χρησιμοποιείτε</string>
+  <string name="bgx_body">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> διαβάζει τα αρχεία σας στο παρασκήνιο και σταματά κάθε φορά που χρησιμοποιείτε άλλη εφαρμογή. Αυτό απλώς εμποδίζει το Android να το βάζει σε αδράνεια.</string>
+  <string name="bgx_allow">Να επιτρέπεται η ανάγνωση στο παρασκήνιο</string>
+  <string name="bgx_not_now">Όχι τώρα</string>
+  <string name="bgx_granted">Επιτράπηκε. Το Android δεν θα το βάζει σε αδράνεια.</string>
+  <string name="bgx_denied">Δεν επιτράπηκε. Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις.</string>
+  <string name="bgx_page_hint">Στη σελίδα που άνοιξε, επιλέξτε «Χωρίς περιορισμούς» (σε ορισμένα τηλέφωνα «Χωρίς βελτιστοποίηση») και επιστρέψτε.</string>
+  <string name="bento_offline_badge">ΕΚΤΟΣ ΣΥΝΔΕΣΗΣ</string>
+  <string name="bento_filter_by_kind">ΦΙΛΤΡΑΡΙΣΜΑ ΚΑΤΑ ΤΥΠΟ</string>
+  <string name="bento_files_offline">%1$s ΑΡΧΕΙΑ ΤΟΠΙΚΑ</string>
+  <string name="bento_total_files_compact">%1$s αρχεία</string>
+  <string name="bento_open_filters">Άνοιγμα φίλτρων και ταξινόμησης</string>
+  <string name="bento_close_filters">Κλείσιμο φίλτρων</string>
+  <string name="bento_expand_search">Ανάπτυξη γραμμής αναζήτησης</string>
+  <string name="bento_search_placeholder_pill">Αναζήτηση</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Γραμμή αναζήτησης ελαχιστοποιημένη, %1$s, %2$s. Πατήστε για ανάπτυξη.</string>
+  <string name="bento_more_sorts">Περισσότερες επιλογές ταξινόμησης</string>
+  <string name="bento_sheet_dismiss_desc">Κλείσιμο πίνακα φίλτρων</string>
+  <string name="topics_title">Θέματα</string>
+  <string name="topics_subtitle">Αυτόματες συλλογές από τους φακέλους σας — κανένα αρχείο δεν μετακινείται</string>
+  <string name="topics_header_summary">%1$s θέματα · %2$s αρχεία</string>
+  <string name="topics_card_meta">%1$s αρχεία · %2$s φάκελοι</string>
+  <string name="topics_loading">Εύρεση θεμάτων στα αρχεία σας…</string>
+  <string name="topics_refresh">Ανανέωση θεμάτων</string>
+  <string name="topics_empty_title">Δεν υπάρχουν ακόμα θέματα</string>
+  <string name="topics_empty_body">Καθώς η βιβλιοθήκη σας ολοκληρώνει την ανάγνωση αρχείων, τα σχετικά έγγραφα και φωτογραφίες εμφανίζονται εδώ αυτόματα.</string>
+  <string name="clean_retry">Δοκιμή ξανά</string>
+  <string name="organize_title">Οργάνωση</string>
+  <string name="organize_subtitle">Προεπισκόπηση έξυπνων φακέλων πριν μετακινηθεί οτιδήποτε</string>
+  <string name="organize_storage_label">Αποθήκευση</string>
+  <string name="organize_strategy_smart">Έξυπνοι φάκελοι</string>
+  <string name="organize_strategy_type">Κατά τύπο αρχείου</string>
+  <string name="organize_strategy_date">Κατά ημερομηνία</string>
+  <string name="organize_access_needed">Επιτρέψτε την πρόσβαση σε όλα τα αρχεία ώστε το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> να μετακινεί τα αρχεία τακτοποιημένα σε φακέλους.</string>
+  <string name="organize_allow_access">Να επιτρέπεται η πρόσβαση</string>
+  <string name="organize_scanning">Προετοιμασία προτάσεων φακέλων…</string>
+  <string name="organize_no_folders">Δεν υπάρχουν ακόμα φάκελοι έτοιμοι για οργάνωση.</string>
+  <string name="organize_nothing_to_move">Αυτός ο φάκελος φαίνεται ήδη τακτοποιημένος.</string>
+  <string name="organize_plan_summary">%1$s αρχεία σε %2$s φακέλους</string>
+  <string name="organize_badge_existing">Υπάρχων φάκελος</string>
+  <string name="organize_badge_new">Νέος φάκελος</string>
+  <string name="organize_folder_count">%1$s αρχεία</string>
+  <string name="organize_apply_cta">Οργάνωση %1$s αρχείων</string>
+  <string name="organize_applying">Οργάνωση…</string>
+  <string name="organize_undo">Αναίρεση</string>
+  <string name="organize_applied_summary">Οργανώθηκαν %1$s αρχεία.</string>
+  <string name="organize_undone_summary">Επαναφέρθηκαν %1$s αρχεία πίσω στη θέση τους.</string>
+  <string name="datamap_title">Ο Χάρτης Δεδομένων σας</string>
+  <string name="datamap_counts">%1$s αρχεία · %2$s αστερισμοί</string>
+  <string name="datamap_controls_hint">Σύρετε για περιστροφή · Τσιμπήστε για ζουμ · Πατήστε ένα αστέρι</string>
+  <string name="datamap_reset_view">Επαναφορά προβολής</string>
+  <string name="datamap_close">Κλείσιμο χάρτη δεδομένων</string>
+  <string name="datamap_loading">Χαρτογράφηση της βιβλιοθήκης σας…</string>
+  <string name="datamap_empty_title">Ο ουρανός σας είναι ακόμα ήσυχος</string>
+  <string name="datamap_empty_body">Μόλις διαβαστούν περισσότερα αρχεία, οι αστερισμοί της βιβλιοθήκης σας θα εμφανιστούν εδώ.</string>
+  <string name="datamap_open_file">Άνοιγμα</string>
+  <string name="datamap_all_stars">Όλα</string>
+  <string name="datamap_zoom_in">Μεγέθυνση</string>
+  <string name="datamap_zoom_out">Σμίκρυνση</string>
+  <string name="bento_tools_heading">ΣΥΛΛΟΓΕΣ &amp; ΤΑΚΤΟΠΟΙΗΣΗ</string>
+  <string name="top_clean_action">Καθαρισμός</string>
+  <string name="clean_hub_title">Καθαρισμός</string>
+  <string name="clean_hub_tab_clean">Καθαρισμός</string>
+  <string name="clean_hub_tab_organize">Οργάνωση</string>
+  <string name="clean_hub_refresh">Σάρωση ξανά</string>
+  <string name="clean_scanning">Αναζήτηση χώρου που μπορείτε να ελευθερώσετε…</string>
+  <string name="clean_hero_reclaim_title">Ελευθερώστε έως %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s περιττά αντίγραφα &amp; παλιά στιγμιότυπα έτοιμα για έλεγχο</string>
+  <string name="clean_hero_large_only_title">%1$s σε μεγάλα αρχεία</string>
+  <string name="clean_hero_large_only_subtitle">Δεν βρέθηκαν διπλότυπα — ελέγξτε %1$s μεγάλα αρχεία αν χρειάζεστε χώρο</string>
+  <string name="clean_hero_tidy_title">Ο αποθηκευτικός χώρος σας είναι τακτοποιημένος</string>
+  <string name="clean_hero_tidy_subtitle">Δεν βρέθηκαν διπλότυπα, διαδοχικές λήψεις ή παλιά στιγμιότυπα.</string>
+  <string name="clean_hero_cta_duplicates">Έλεγχος διπλότυπων</string>
+  <string name="clean_hero_cta_similar">Έλεγχος παρόμοιων φωτογραφιών</string>
+  <string name="clean_hero_cta_screenshots">Έλεγχος παλιών στιγμιότυπων</string>
+  <string name="clean_hero_cta_large">Έλεγχος μεγάλων αρχείων</string>
+  <string name="clean_hero_cta_organize">Οργάνωση φακέλων</string>
+  <string name="clean_bucket_exact_title">Ακριβή διπλότυπα</string>
+  <string name="clean_bucket_exact_sub">Πανομοιότυπα αντίγραφα που πιάνουν περιττό χώρο</string>
+  <string name="clean_bucket_similar_title">Παρόμοιες φωτογραφίες</string>
+  <string name="clean_bucket_similar_sub">Διαδοχικές λήψεις και σχεδόν ίδιες φωτογραφίες</string>
+  <string name="clean_bucket_similar_go_note">Η οπτική σύγκριση φωτογραφιών διατίθεται στην πλήρη έκδοση</string>
+  <string name="clean_bucket_large_title">Μεγάλα αρχεία</string>
+  <string name="clean_bucket_large_sub">Αρχεία 25 MB ή μεγαλύτερα</string>
+  <string name="clean_bucket_screenshots_title">Παλιά στιγμιότυπα</string>
+  <string name="clean_bucket_screenshots_sub">Στιγμιότυπα οθόνης παλαιότερα από 30 ημέρες</string>
+  <string name="clean_bucket_groups_meta">%1$s ομάδες · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s αρχεία · %2$s</string>
+  <string name="clean_bucket_empty">Δεν βρέθηκε τίποτα</string>
+  <string name="clean_bucket_detail_empty">Δεν έμεινε τίποτα για καθαρισμό εδώ.</string>
+  <string name="clean_match_exact">Ακριβής αντιστοιχία</string>
+  <string name="clean_match_similar">%1$s%% όμοια</string>
+  <string name="clean_reclaim_amount">Ελευθερώνει %1$s</string>
+  <string name="clean_keep_project">ΔΙΑΤΗΡΗΣΗ · Αρχείο έργου</string>
+  <string name="clean_keep_quality">ΔΙΑΤΗΡΗΣΗ · Καλύτερη ποιότητα</string>
+  <string name="clean_keep_original">ΔΙΑΤΗΡΗΣΗ · Πρωτότυπο</string>
+  <string name="clean_keep_folder">ΔΙΑΤΗΡΗΣΗ · Οργανωμένος φάκελος</string>
+  <string name="clean_keep_name">ΔΙΑΤΗΡΗΣΗ · Αρχικό όνομα</string>
+  <string name="clean_keep_larger">ΔΙΑΤΗΡΗΣΗ · Μεγαλύτερο αρχείο</string>
+  <string name="clean_select_extras">Επιλογή περιττών</string>
+  <string name="clean_clear_selection">Εκκαθάριση</string>
+  <string name="clean_trash_cta">Μετακίνηση %1$s στον Κάδο (%2$s)</string>
+  <string name="clean_trashing">Μετακίνηση στον Κάδο…</string>
+  <string name="clean_trash_confirm_title">Μετακίνηση %1$s αρχείων στον Κάδο;</string>
+  <string name="clean_trash_confirm_body">Αυτό ελευθερώνει %1$s. Τα αρχεία που μετακινούνται στον Κάδο μπορούν να επαναφερθούν από τον Κάδο του τηλεφώνου για 30 ημέρες.</string>
+  <string name="clean_trash_confirm_direct_body">Αυτό διαγράφει οριστικά %1$s αρχείων που δεν μπορούν να χρησιμοποιήσουν τον Κάδο συστήματος. Ελέγξτε την επιλογή σας πριν συνεχίσετε.</string>
+  <string name="clean_trash_confirm_action">Μετακίνηση στον Κάδο</string>
+  <string name="clean_trash_cancel">Ακύρωση</string>
+  <string name="clean_trash_done">Μετακινήθηκαν %1$s αρχεία στον Κάδο (ελευθερώθηκαν %2$s).</string>
+  <string name="clean_trash_partial_error">Δεν ήταν δυνατή η μετακίνηση %1$s αρχείων. Ελέγξτε την πρόσβαση αποθήκευσης και δοκιμάστε ξανά.</string>
+  <string name="organize_folder_label">Φάκελος</string>
+  <string name="organize_choose_folder">Επιλογή φακέλου</string>
+  <string name="organize_strategy_short_smart">Έξυπνη</string>
+  <string name="organize_strategy_short_type">Τύπος</string>
+  <string name="organize_strategy_short_date">Ημερομ.</string>
+  <string name="clean_preview_action">Προεπισκόπηση αρχείου</string>
+  <string name="clean_preview_open_external">Άνοιγμα σε εφαρμογή</string>
+  <string name="clean_preview_share">Κοινοποίηση</string>
+  <string name="clean_preview_close">Κλείσιμο</string>
+  <string name="clean_preview_private_title">Ιδιωτική φωτογραφία κρυμμένη</string>
+  <string name="clean_preview_private_reveal">Πατήστε για εμφάνιση</string>
+  <string name="clean_preview_unavailable">Δεν υπάρχει οπτική προεπισκόπηση για αυτόν τον τύπο αρχείου.</string>
+  <string name="clean_bucket_one_group">1 ομάδα · %1$s</string>
+  <string name="clean_bucket_one_file">1 αρχείο · %1$s</string>
+  <string name="clean_badge_keep_short">ΔΙΑΤΗΡΗΣΗ</string>
+  <string name="clean_reason_project_short">Αρχείο έργου</string>
+  <string name="clean_reason_quality_short">Καλύτερη ποιότητα</string>
+  <string name="clean_reason_original_short">Πρωτότυπο</string>
+  <string name="clean_reason_folder_short">Οργανωμένος φάκελος</string>
+  <string name="clean_reason_name_short">Αρχικό όνομα</string>
+  <string name="clean_reason_larger_short">Μεγαλύτερο αρχείο</string>
+  <string name="clean_compare_action">Σύγκριση</string>
+  <string name="clean_compare_title">Σύγκριση φωτογραφιών</string>
+  <string name="clean_compare_top_label">ΠΑΝΩ</string>
+  <string name="clean_compare_bottom_label">ΚΑΤΩ</string>
+  <string name="clean_compare_copy_of">Αντίγραφο %1$s από %2$s</string>
+  <string name="clean_compare_pinch_hint">Τσιμπήστε για συγχρονισμένο ζουμ</string>
+  <string name="clean_compare_keep_top">Κράτημα πάνω</string>
+  <string name="clean_compare_keep_bottom">Κράτημα κάτω</string>
+  <string name="clean_compare_keep_both">Κράτημα και των δύο</string>
+  <string name="clean_compare_zoom_reset">Επαναφορά ζουμ</string>
+  <string name="clean_tile_select_trash">Επιλογή για Κάδο</string>
+  <string name="clean_tile_selected_trash">Επιλεγμένο για Κάδο</string>
+  <string name="clean_section_visual_media">Φωτογραφίες &amp; βίντεο</string>
+  <string name="clean_section_other_files">Έγγραφα &amp; άλλα αρχεία</string>
+  <string name="clean_deselect_all">Αποεπιλογή όλων</string>
+  <string name="clean_select_duplicates">Επιλογή διπλότυπων</string>
+  <string name="clean_select_all">Επιλογή όλων</string>
+  <string name="blur_first_hint">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> θολώνει προεπισκοπήσεις που μπορεί να είναι ιδιωτικές. Πατήστε για εμφάνιση. Μπορείτε να το απενεργοποιήσετε στις Ρυθμίσεις.</string>
+  <string name="models_eyebrow">Μία λήψη</string>
+  <string name="models_title">Λήψη των μοντέλων αναζήτησης</string>
+  <string name="models_body">Χρησιμοποιήστε Wi-Fi αν μπορείτε: ένα αρχείο %1$d MB, που κατεβαίνει μία φορά. Τα ονόματα και οι λέξεις λειτουργούν αμέσως. Η αναζήτηση νοήματος βελτιώνεται καθώς μαθαίνει το <xliff:g id="app_name" example="Trawl">%2$s</xliff:g>, ιδανικά μετά από ένα βράδυ στον φορτιστή.</string>
+  <string name="models_get">Λήψη μοντέλων (%1$d MB)</string>
+  <string name="models_search_installed">Το μοντέλο αναζήτησης είναι εγκατεστημένο.</string>
+  <string name="models_missing_packs">Το μοντέλο αναζήτησης είναι εγκατεστημένο. Πακέτα που λείπουν: %1$s.</string>
+  <string name="models_missing_full_bundle">Δεν υπάρχουν ξεχωριστές λήψεις για αυτά τα πακέτα εδώ. Κατεβάστε το πλήρες πακέτο για να τα προσθέσετε.</string>
+  <string name="models_get_full_bundle">Λήψη πλήρους πακέτου (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Το αρχείο που κατεβάσατε δεν μπόρεσε να χρησιμοποιηθεί. Το εγκατεστημένο μοντέλο αναζήτησής σας παραμένει άθικτο.</string>
+  <string name="models_choose">Επιλογή του αρχείου</string>
+  <string name="models_hint_choose">Έχετε ήδη το αρχείο; Επιλέξτε το από το τηλέφωνό σας.</string>
+  <string name="models_hint_access">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> προσθέτει το αρχείο μόνο του μόλις ολοκληρωθεί η λήψη, αφού επιτρέψετε πρόσβαση στα αρχεία σας. Ή χρησιμοποιήστε την Επιλογή του αρχείου.</string>
+  <string name="models_hint_wait">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> προσθέτει το αρχείο μόνο του όταν τελειώσει η λήψη. Μπορείτε να ξεκινήσετε τώρα.</string>
+  <string name="models_no_browser">Δεν βρέθηκε περιηγητής σε αυτό το τηλέφωνο. Αντιγράψτε το αρχείο με άλλον τρόπο και έπειτα επιλέξτε το εδώ.</string>
+  <string name="models_downloading">Λήψη… %1$s μέχρι στιγμής</string>
+  <string name="models_installing_pct">Έλεγχος και προσθήκη μοντέλων… %1$d%%</string>
+  <string name="models_installing">Έλεγχος και προσθήκη μοντέλων…</string>
+  <string name="models_cancel">Ακύρωση</string>
+  <string name="models_done">Τα μοντέλα εγκαταστάθηκαν. Η αναζήτηση είναι έτοιμη.</string>
+  <string name="models_done_already">Τα μοντέλα είναι ήδη εγκατεστημένα.</string>
+  <string name="models_ok">Εντάξει</string>
+  <string name="models_free_question">Αφαίρεση του ληφθέντος αρχείου για να ελευθερωθούν %1$s;</string>
+  <string name="models_free_yes">Ναι, αφαίρεση</string>
+  <string name="models_free_no">Όχι, διατήρηση</string>
+  <string name="models_try_again">Δοκιμή ξανά</string>
+  <string name="models_refused_wrong_class">Αυτό το αρχείο είναι για άλλο τύπο τηλεφώνου. Χρησιμοποιήστε τη Λήψη μοντέλων για να κατεβάσετε το σωστό για αυτό το τηλέφωνο.</string>
+  <string name="models_refused_damaged">Το ληφθέν αρχείο είναι κατεστραμμένο, οπότε το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> δεν το χρησιμοποίησε. Κατεβάστε το ξανά και δοκιμάστε πάλι.</string>
+  <string name="models_refused_incomplete">Η λήψη δεν ολοκληρώθηκε. Πατήστε ξανά το κουμπί λήψης ώστε ο περιηγητής σας να τη συνεχίσει.</string>
+  <string name="models_refused_incomplete_progress">Έφτασαν %1$d από %2$d MB.</string>
+  <string name="models_refused_unreadable">Το αρχείο δεν μπόρεσε να ανοιχτεί. Ελέγξτε ότι βρίσκεται ακόμα στο τηλέφωνό σας και δοκιμάστε ξανά.</string>
+  <string name="models_refused_not_signed">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> δεν μπόρεσε να επιβεβαιώσει ότι αυτό το αρχείο είναι γνήσιο, οπότε δεν το χρησιμοποίησε. Χρησιμοποιήστε τη Λήψη μοντέλων για να το κατεβάσετε ξανά.</string>
+  <string name="models_refused_older">Αυτό το αρχείο είναι παλαιότερο από τα μοντέλα που υπάρχουν ήδη στο τηλέφωνο, οπότε το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> κράτησε τα νεότερα.</string>
+  <string name="models_refused_no_space">Δεν υπάρχει αρκετός ελεύθερος χώρος σε αυτό το τηλέφωνο. Ελευθερώστε περίπου %1$d MB και δοκιμάστε ξανά.</string>
+  <string name="models_refused_cancelled">Σταμάτησε. Δεν άλλαξε τίποτα.</string>
+  <string name="models_choice_title">Επιλέξτε μέγεθος λήψης</string>
+  <string name="models_choice_standard">Τυπικό: %1$d MB (προτείνεται)</string>
+  <string name="models_choice_standard_hint">Η καλύτερη αναζήτηση σε κάθε γλώσσα, και ομιλία σε βίντεο και φωνητικά μηνύματα.</string>
+  <string name="models_choice_save">Εξοικονόμηση δεδομένων: %1$d MB</string>
+  <string name="models_choice_save_hint">Η αναζήτηση στα αγγλικά είναι εξίσου καλή· πιο αδύναμη αναζήτηση φωτογραφιών σε Λουγκάντα και Σουαχίλι· χωρίς ομιλία σε βίντεο ή φωνητικά. Μπορείτε να προσθέσετε τα υπόλοιπα αργότερα.</string>
+  <string name="models_choice_switch_standard">Χρήση Τυπικού (%1$d MB)</string>
+  <string name="models_choice_switch_save">Χρήση Εξοικονόμησης δεδομένων (%1$d MB)</string>
+  <string name="models_pack_title">Το πακέτο μοντέλων σας</string>
+  <string name="models_pack_save_body">Έχετε το πακέτο Εξοικονόμησης δεδομένων. Η αναζήτηση στα αγγλικά είναι εξίσου καλή· η αναζήτηση φωτογραφιών σε Λουγκάντα και Σουαχίλι είναι πιο αδύναμη και τα βίντεο και φωνητικά δεν διαβάζονται για ομιλία.</string>
+  <string name="models_pack_standard_body">Έχετε το Τυπικό πακέτο: η καλύτερη αναζήτηση σε κάθε γλώσσα, και ομιλία σε βίντεο και φωνητικά μηνύματα.</string>
+  <string name="models_pack_upgrade_note">Με την προσθήκη του Τυπικού πακέτου, το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> διαβάζει ξανά τα αρχεία σας με το καλύτερο μοντέλο. Η λίστα αρχείων σας παραμένει: η αναζήτηση με όνομα αρχείου και η γρήγορη ματιά φωτογραφιών συνεχίζουν να λειτουργούν. Οι λέξεις σε έγγραφα και στιγμιότυπα και η αναζήτηση νοήματος επιστρέφουν καθώς ξαναδιαβάζεται κάθε αρχείο, ιδανικά κατά τη φόρτιση.</string>
+  <string name="models_pack_get_standard">Λήψη Τυπικού πακέτου (%1$d MB)</string>
+  <string name="models_pack_upgraded">Το Τυπικό πακέτο εγκαταστάθηκε. Κλείστε το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> και ανοίξτε το ξανά για να το χρησιμοποιήσετε. Στη συνέχεια θα διαβάσει ξανά τα αρχεία σας με το καλύτερο μοντέλο. Τα ονόματα αρχείων και η γρήγορη αναζήτηση φωτογραφιών συνεχίζουν να λειτουργούν· οι λέξεις σε έγγραφα και στιγμιότυπα επιστρέφουν καθώς διαβάζονται τα αρχεία.</string>
+  <string name="models_update_title">Διατίθεται καλύτερο μοντέλο</string>
+  <string name="models_update_body_reread">Η προσθήκη του κάνει το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> να διαβάσει ξανά τα αρχεία σας. Αυτό γίνεται κατά τη φόρτιση και η αναζήτηση συνεχίζει να λειτουργεί στο μεταξύ.</string>
+  <string name="models_update_body_light">Η προσθήκη του δεν χρειάζεται να ξαναδιαβάσει το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> τα αρχεία σας.</string>
+  <string name="models_update_get">Λήψη ενημέρωσης (%1$d MB)</string>
+  <string name="models_update_not_now">Όχι τώρα</string>
+  <string name="err_out_of_memory">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> δεν είχε αρκετή μνήμη για αυτή την ενέργεια. Δοκιμάστε μικρότερο φάκελο ή κλείστε άλλες εφαρμογές και δοκιμάστε ξανά.</string>
+  <string name="err_permission_denied">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> δεν έχει άδεια πρόσβασης σε ένα από αυτά τα αρχεία ή φακέλους.</string>
+  <string name="err_file_missing">Ένα από αυτά τα αρχεία μετακινήθηκε ή αφαιρέθηκε πριν προλάβει να τελειώσει το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="err_disk_full">Αυτός ο αποθηκευτικός χώρος είναι γεμάτος. Ελευθερώστε λίγο χώρο και δοκιμάστε ξανά.</string>
+  <string name="err_index_busy">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ενημερώνει τη βιβλιοθήκη σας αυτή τη στιγμή. Περιμένετε λίγο και δοκιμάστε ξανά.</string>
+  <string name="err_generic_action_failed">Κάτι πήγε στραβά. Περιμένετε λίγο και δοκιμάστε ξανά.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Αναζήτηση ομιλίας</string>
+  <string name="pack_speech_benefit">Βρίσκει τι ειπώθηκε σε βίντεο και φωνητικά μηνύματα: το σωστό αρχείο πρώτο στο %1$d%% των περιπτώσεων αντί για %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Προσθέτει περίπου %1$d δευτερόλεπτο ανά λεπτό βίντεο κατά την ανάγνωση. Προς το παρόν μόνο αγγλική ομιλία.</item>
+    <item quantity="other">Προσθέτει περίπου %1$d δευτερόλεπτα ανά λεπτό βίντεο κατά την ανάγνωση. Προς το παρόν μόνο αγγλική ομιλία.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Γρήγορη ματιά για φωτογραφίες</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Κάνει όλη τη συλλογή σας αναζητήσιμη κατά νόημα σε λεπτά αντί για ώρες: περίπου %1$s φωτογραφία την ώρα αντί για %2$d σε ένα οικονομικό τηλέφωνο (αναζητήσεις στα αγγλικά). Η πλήρης λεπτομέρεια συμπληρώνεται από πίσω.</item>
+    <item quantity="other">Κάνει όλη τη συλλογή σας αναζητήσιμη κατά νόημα σε λεπτά αντί για ώρες: περίπου %1$s φωτογραφίες την ώρα αντί για %2$d σε ένα οικονομικό τηλέφωνο (αναζητήσεις στα αγγλικά). Η πλήρης λεπτομέρεια συμπληρώνεται από πίσω.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Μόνο αγγλικές αναζητήσεις: οι αναζητήσεις σε άλλες γλώσσες περιμένουν την πλήρη ανάγνωση. Η πλήρης ανάγνωση τρέχει περίπου %1$d%% πιο αργά όσο λειτουργεί και χρησιμοποιεί λίγη παραπάνω μνήμη.</string>
+  <string name="pack_privacy_name">Θόλωση ιδιωτικών προεπισκοπήσεων</string>
+  <string name="pack_privacy_benefit">Θολώνει τη μικρή προεπισκόπηση μιας φωτογραφίας που φαίνεται ιδιωτική (γυμνό, εσώρουχα), ώστε όποιος ρίξει μια ματιά στην οθόνη σας να βλέπει λιγότερα. Πατήστε την προεπισκόπηση για να την αποκαλύψετε. Μόνο θολώνει: τίποτα δεν κρύβεται ούτε μετακινείται στα αποτελέσματα.</string>
+  <string name="pack_privacy_cost">Μπορεί να κάνει λάθος και προς τις δύο κατευθύνσεις, και φωτογραφίες υγείας (εξάνθημα, μητέρα που θηλάζει) μπορεί να θολωθούν. Διαβάζει φωτογραφίες στο παρασκήνιο κατά τη φόρτιση και επιβραδύνει την πλήρη ανάγνωση περίπου κατά %1$d%% όσο λειτουργεί.</string>
+  <string name="pack_privacy_recommended">Προτείνεται αν χρησιμοποιείτε τον πίνακα γρήγορης αναζήτησης</string>
+  <string name="pack_how_to_add_downloads">Το <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> δεν συνδέεται ποτέ στο διαδίκτυο, οπότε δεν μπορεί να το κατεβάσει μόνο του. Πάρτε το αρχείο %1$s (%2$s) από την Crane AI Labs και αντιγράψτε το στον φάκελο Λήψεις αυτού του τηλεφώνου. Έπειτα πατήστε Εγκατάσταση: το <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> ελέγχει το αρχείο και το προσθέτει. Μετά μπορείτε να διαγράψετε το .zip.</string>
+  <string name="pack_how_to_add_play">Το Play θα παραδώσει το %1$s (%2$s) όταν πατήσετε Εγκατάσταση. Δεν χρειάζεται τίποτα άλλο.</string>
+  <string name="notif_channel_name">Εκμάθηση του τηλεφώνου σας</string>
+  <string name="notif_title">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> μαθαίνει το τηλέφωνό σας</string>
+  <string name="notif_getting_ready">Προετοιμασία…</string>
+  <string name="notif_reading_photo">Ανάγνωση φωτογραφίας</string>
+  <string name="notif_reading_screenshot">Ανάγνωση στιγμιότυπου οθόνης</string>
+  <string name="notif_reading_video">Ανάγνωση βίντεο</string>
+  <string name="notif_reading_document">Ανάγνωση εγγράφου</string>
+  <string name="notif_reading_recording">Ανάγνωση ηχογράφησης</string>
+  <string name="notif_reading_file">Ανάγνωση αρχείου</string>
+  <string name="notif_waiting_polite">Αναμονή όσο χρησιμοποιείτε το τηλέφωνό σας</string>
+  <string name="notif_waiting_other_app">Αναμονή όσο χρησιμοποιείτε άλλη εφαρμογή</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Άνοιγμα του ευρετηρίου σας</string>
+  <string name="index_opening_detail">Τα αποτελέσματα θα εμφανιστούν μόλις το ευρετήριο είναι έτοιμο.</string>
+  <string name="open_problem_title">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> δεν μπόρεσε να ανοίξει το ευρετήριό του· επανάληψη</string>
+  <string name="open_problem_busy">Το χρησιμοποιεί μια άλλη διεργασία. Θα ξαναδοκιμάσει σε λίγο.</string>
+  <string name="open_problem_storage_full">Ο αποθηκευτικός χώρος του τηλεφώνου είναι γεμάτος. Θα ξαναδοκιμάσει σε λίγο.</string>
+  <string name="open_problem_io">Το τηλέφωνο δεν μπόρεσε να το διαβάσει. Θα ξαναδοκιμάσει σε λίγο.</string>
+  <string name="open_problem_memory">Το τηλέφωνο έχει χαμηλή μνήμη. Θα ξαναδοκιμάσει σε λίγο.</string>
+  <string name="open_problem_other">Θα ξαναδοκιμάσει σε λίγο.</string>
+  <string name="open_problem_detail">Τα προηγούμενα αποτελέσματά σας είναι ασφαλή και δεν διαγράφηκε τίποτα. Δοκιμάζει ξανά μόνο του ή πατήστε Δοκιμή ξανά.</string>
+  <string name="keep_action">Συνέχιση εκμάθησης τώρα</string>
+  <string name="keep_action_hint">Κρατά την οθόνη αναμμένη, χαμηλωμένη, ώστε το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> να μαθαίνει όσο δεν χρησιμοποιείτε το τηλέφωνο. Καλύτερα στον φορτιστή. Το τηλέφωνο μένει ξεκλείδωτο όσο τρέχει, οπότε κάντε το μόνο σε μέρος που εμπιστεύεστε.</string>
+  <string name="keep_heading">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> μαθαίνει τα αρχεία σας</string>
+  <string name="keep_counts">%1$s από %2$s αρχεία κατανοήθηκαν</string>
+  <string name="keep_time_left">Υπόλοιπος χρόνος: %1$s</string>
+  <string name="keep_time_unknown">Υπολογισμός του πόση ώρα θα πάρει</string>
+  <string name="keep_charging">Φορτίζει</string>
+  <string name="keep_on_battery">Δεν φορτίζει. Πηγαίνει πιο γρήγορα στον φορτιστή.</string>
+  <string name="keep_unlocked">Η οθόνη μένει αναμμένη και το τηλέφωνο ξεκλείδωτο όσο μαθαίνει το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Αφήστε το μόνο σε μέρος που εμπιστεύεστε.</string>
+  <string name="keep_tap_to_stop">Πατήστε οπουδήποτε για διακοπή</string>
+  <string name="keep_stop_done_title">Όλα έτοιμα</string>
+  <string name="keep_stop_done">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> έμαθε όλα τα αρχεία σας. Η αναζήτηση τα γνωρίζει πλέον.</string>
+  <string name="keep_stop_battery_title">Σταμάτησε: χαμηλή μπαταρία</string>
+  <string name="keep_stop_battery">Η μπαταρία είναι κάτω από 20 τοις εκατό. Συνδέστε τον φορτιστή και ξεκινήστε ξανά από την οθόνη προόδου.</string>
+  <string name="keep_stop_hot_title">Σταμάτησε: το τηλέφωνο ζεστάθηκε</string>
+  <string name="keep_stop_hot">Το τηλέφωνο ζεστάθηκε πολύ, οπότε το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> σταμάτησε για να κρυώσει. Μπορείτε να ξεκινήσετε ξανά αργότερα.</string>
+  <string name="keep_stop_unplugged_title">Σταμάτησε: αποσυνδέθηκε ο φορτιστής</string>
+  <string name="keep_stop_unplugged">Συνδέστε ξανά τον φορτιστή και ξεκινήστε από την οθόνη προόδου.</string>
+  <string name="keep_stop_charger_title">Αναμονή για τον φορτιστή</string>
+  <string name="keep_stop_charger">Με μπαταρία το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> κάνει μόνο την ελαφριά δουλειά, και αυτή τελείωσε. Συνδέστε τον φορτιστή και ξεκινήστε ξανά.</string>
+  <string name="keep_stop_paused_title">Σταμάτησε: η εκμάθηση είναι σε παύση</string>
+  <string name="keep_stop_paused">Ανοίξτε την οθόνη προόδου στο <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> για να δείτε γιατί και να συνεχίσετε.</string>
+  <string name="keep_screen_will_sleep">Η οθόνη θα σβήσει πλέον μόνη της κανονικά.</string>
+  <string name="keep_close">Κλείσιμο</string>
+  <string name="section_photos_videos_count">Φωτογραφίες και βίντεο (%1$d)</string>
+  <string name="scope_add_files">Προσθήκη αρχείων</string>
+  <string name="scope_added_files_one">Προστέθηκε 1 φάκελος από τα επιλεγμένα αρχεία</string>
+  <string name="scope_added_files_many">Προστέθηκαν %1$d φάκελοι από τα επιλεγμένα αρχεία</string>
+  <string name="scope_added_files_partial">Προστέθηκαν %1$d φάκελοι· παραλείφθηκαν %2$d μη υποστηριζόμενα ή αρχεία cloud.</string>
+  <string name="scope_add_files_bad">Δεν ήταν δυνατή η ανάγνωση του φακέλου για αυτά τα αρχεία. Επιλέξτε αρχεία αποθηκευμένα σε αυτή τη συσκευή, όχι στοιχεία μόνο στο cloud.</string>
+  <string name="action_more_for_file">Περισσότερες ενέργειες για %1$s</string>
+  <string name="action_open_containing_folder">Άνοιγμα φακέλου προέλευσης</string>
+  <string name="action_copy_file_path">Αντιγραφή διαδρομής αρχείου</string>
+  <string name="action_open_with">Άνοιγμα με…</string>
+  <string name="snack_path_copied">Η διαδρομή αρχείου αντιγράφηκε</string>
+  <string name="snack_no_folder_app">Δεν βρέθηκε εφαρμογή διαχείρισης αρχείων για να ανοίξει αυτόν τον φάκελο.</string>
+  <string name="report_copy">Αντιγραφή αναφοράς</string>
+  <string name="report_copied">Η αναφορά αντιγράφηκε</string>
+  <string name="player_play">Αναπαραγωγή</string>
+  <string name="player_pause">Παύση</string>
+  <string name="player_rewind_10">10 δευτερόλεπτα πίσω</string>
+  <string name="player_forward_10">10 δευτερόλεπτα μπροστά</string>
+  <string name="player_jump_match">Μετάβαση στο %1$s</string>
+  <string name="player_open_external">Άνοιγμα σε εφαρμογή</string>
+  <string name="player_error">Αυτό το αρχείο δεν μπόρεσε να αναπαραχθεί εδώ.</string>
+  <string name="player_loading">Φόρτωση αναπαραγωγής…</string>
+  <string name="player_seek_position">Θέση αναπαραγωγής</string>
+  <string name="action_preview">Προεπισκόπηση</string>
+  <string name="action_show_preview">Εμφάνιση προεπισκόπησης</string>
+  <string name="preview_loading">Φόρτωση προεπισκόπησης…</string>
+  <string name="preview_unavailable">Δεν υπάρχει διαθέσιμη προεπισκόπηση για αυτό το αρχείο.</string>
+  <string name="preview_empty">Αυτό το αρχείο είναι κενό.</string>
+  <string name="preview_truncated">Εμφάνιση των πρώτων %1$d γραμμών</string>
+  <string name="preview_bytes_truncated">Εμφάνιση του πρώτου μέρους αυτού του αρχείου</string>
+  <string name="preview_rows_cols">%1$d γραμμές · %2$d στήλες</string>
+  <string name="lock_title">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> είναι κλειδωμένο</string>
+  <string name="lock_body">Ξεκλειδώστε με το δακτυλικό αποτύπωμα, το πρόσωπο, το PIN ή το μοτίβο του τηλεφώνου σας.</string>
+  <string name="lock_button">Ξεκλείδωμα</string>
+  <string name="quick_device_locked">Ξεκλειδώστε το τηλέφωνό σας για να αναζητήσετε.</string>
+  <string name="lock_prompt_title">Ξεκλείδωμα <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Χρησιμοποιήστε το κλείδωμα οθόνης του τηλεφώνου σας</string>
+  <string name="settings_section_privacy">Απόρρητο</string>
+  <string name="privacy_lock_title">Κλείδωμα <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Ζητά δακτυλικό αποτύπωμα, πρόσωπο, PIN ή μοτίβο πριν εμφανίσει οτιδήποτε.</string>
+  <string name="privacy_lock_needs_screen_lock">Ορίστε πρώτα κλείδωμα οθόνης στο τηλέφωνό σας (Ρυθμίσεις, Ασφάλεια). Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> χρησιμοποιεί το ίδιο ξεκλείδωμα.</string>
+  <string name="privacy_lock_on_prompt">Ενεργοποίηση κλειδώματος <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Απενεργοποίηση κλειδώματος <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Επανακλείδωμα μετά από</string>
+  <string name="privacy_lock_after_now">Κάθε φορά</string>
+  <string name="privacy_lock_after_minutes">%1$d λεπ.</string>
+  <string name="privacy_lock_after_hint">Πόση ώρα μπορεί να μείνει το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> στο παρασκήνιο πριν ξαναζητήσει ξεκλείδωμα. Κλειδώνει επίσης όταν σβήνει η οθόνη.</string>
+  <string name="privacy_recents_title">Απόκρυψη <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> από πρόσφατες εφαρμογές</string>
+  <string name="privacy_recents_hint">Η κάρτα του <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> εμφανίζεται κενή στη λίστα πρόσφατων εφαρμογών. Αντιστάθμισμα: μπλοκάρονται επίσης τα στιγμιότυπα οθόνης του <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="privacy_show_title">Εμφάνιση ευαίσθητων αποτελεσμάτων</string>
+  <string name="privacy_show_hint">Ανενεργό: τα αρχεία που σημειώνετε ως ευαίσθητα και τα αρχεία σε ιδιωτικούς φακέλους μένουν εκτός αποτελεσμάτων και γρήγορου πίνακα μέχρι να τα ξεκλειδώσετε.</string>
+  <string name="privacy_show_prompt">Εμφάνιση ευαίσθητων αποτελεσμάτων</string>
+  <string name="privacy_pin_note">Όποιος γνωρίζει το PIN του τηλεφώνου σας μπορεί να εμφανίσει τα ευαίσθητα αποτελέσματα. Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> δεν έχει δικό του PIN.</string>
+  <string name="privacy_no_screen_lock_note">Το τηλέφωνό σας δεν έχει κλείδωμα οθόνης, οπότε όποιος το κρατά μπορεί να ανοίξει το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> και να δει τα πάντα. Ορίστε κλείδωμα οθόνης για προστασία.</string>
+  <string name="privacy_folders_title">Ιδιωτικοί φάκελοι</string>
+  <string name="privacy_folders_hint">Όλα μέσα σε έναν ιδιωτικό φάκελο θεωρούνται ευαίσθητα. Σε αντίθεση με τους εξαιρεμένους φακέλους, διαβάζονται κανονικά ώστε να τα αναζητάτε μετά το ξεκλείδωμα.</string>
+  <string name="privacy_folders_empty">Δεν υπάρχουν ιδιωτικοί φάκελοι.</string>
+  <string name="privacy_folders_add">Προσθήκη ιδιωτικού φακέλου</string>
+  <string name="privacy_folders_bad">Αυτός ο φάκελος δεν μπορεί να οριστεί ως ιδιωτικός. Επιλέξτε έναν φάκελο στον κύριο χώρο αποθήκευσης του τηλεφώνου.</string>
+  <string name="privacy_folders_remove">Να μην θεωρείται πλέον ιδιωτικός ο φάκελος %1$s</string>
+  <string name="privacy_folders_remove_prompt">Κατάργηση ιδιωτικού φακέλου</string>
+  <string name="onb_lock_title">Κλείδωμα <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (προαιρετικό)</string>
+  <string name="onb_lock_body">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> μπορεί να ζητά το δακτυλικό αποτύπωμα, το πρόσωπο, το PIN ή το μοτίβο του τηλεφώνου πριν δείξει οτιδήποτε, ώστε όποιος κρατά το τηλέφωνό σας να μην μπορεί να κάνει αναζήτηση. Μπορείτε να το αλλάξετε στις Ρυθμίσεις.</string>
+  <string name="onb_lock_action">Ενεργοποίηση κλειδώματος</string>
+  <string name="onb_lock_on">Το κλείδωμα είναι ενεργό</string>
+  <string name="onb_lock_no_screen_lock">Το τηλέφωνό σας δεν έχει ακόμα κλείδωμα οθόνης. Ορίστε ένα στις Ρυθμίσεις του τηλεφώνου για να το χρησιμοποιήσετε.</string>
+  <string name="privacy_hidden_chip">%1$d κρυμμένα</string>
+  <string name="privacy_hidden_action">Εμφάνιση</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">%1$d ευαίσθητο αποτέλεσμα είναι κρυμμένο. Πατήστε δύο φορές για ξεκλείδωμα και εμφάνιση.</item>
+    <item quantity="other">%1$d ευαίσθητα αποτελέσματα είναι κρυμμένα. Πατήστε δύο φορές για ξεκλείδωμα και εμφάνιση.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Εμφανίζονται ευαίσθητα αποτελέσματα</string>
+  <string name="privacy_shown_action">Απόκρυψη</string>
+  <string name="privacy_reveal_title">Εμφάνιση ευαίσθητων αποτελεσμάτων</string>
+  <string name="privacy_reveal_subtitle">Χρησιμοποιήστε το κλείδωμα οθόνης του τηλεφώνου σας</string>
+  <string name="action_mark_sensitive">Σήμανση ως ευαίσθητο</string>
+  <string name="action_unmark_sensitive">Όχι ευαίσθητο</string>
+  <string name="snack_marked_sensitive">Σημάνθηκε ως ευαίσθητο. Είναι πλέον κρυμμένο από τα αποτελέσματα.</string>
+  <string name="snack_unmarked_sensitive">Δεν είναι πλέον ευαίσθητο.</string>
+  <string name="sensitive_share_title">Κοινοποίηση ευαίσθητου στοιχείου;</string>
+  <string name="sensitive_share_body">Το έχετε σημάνει ως ευαίσθητο. Όποιος το λάβει μπορεί να το κρατήσει και να το προωθήσει.</string>
+  <string name="sensitive_share_confirm">Κοινοποίηση</string>
+  <string name="sensitive_copy_title">Αντιγραφή ευαίσθητου στοιχείου;</string>
+  <string name="sensitive_copy_body">Το έχετε σημάνει ως ευαίσθητο. Όπου το επικολλήσετε θα λάβει το ίδιο το αρχείο.</string>
+  <string name="sensitive_copy_confirm">Αντιγραφή</string>
+  <string name="sensitive_cancel">Ακύρωση</string>
+  <string name="settings_section_previews">Προεπισκοπήσεις</string>
+  <string name="settings_blur_title">Θόλωση ιδιωτικών προεπισκοπήσεων</string>
+  <string name="settings_blur_hint">Αυτόματο, οπότε μπορεί να κάνει λάθος. Θολώνεται μόνο η μικρή εικόνα· το αρχείο εξακολουθεί να βρίσκεται. Πατήστε το μάτι για να τη δείτε.</string>
+  <string name="settings_blur_panel_title">Θόλωση στη γρήγορη αναζήτηση</string>
+  <string name="settings_blur_panel_hint">Αυτόματο, οπότε μπορεί να κάνει λάθος. Ενεργό από προεπιλογή εδώ, γιατί ο πίνακας ανοίγει πάνω από άλλες εφαρμογές. Για να δείτε μια εικόνα πρέπει να είναι ξεκλείδωτο το τηλέφωνο.</string>
+  <string name="settings_blur_needs_pack">Χρειάζεται το πρόσθετο «Θόλωση ιδιωτικών προεπισκοπήσεων» παρακάτω. Μέχρι να προστεθεί, τίποτα δεν θολώνεται.</string>
+  <string name="action_show_picture">Εμφάνιση εικόνας</string>
+  <string name="preview_hidden">κρυφή προεπισκόπηση, μπορεί να είναι ιδιωτική</string>
+  <string name="preview_checking">κρυφή προεπισκόπηση μέχρι να ελεγχθεί</string>
+  <string name="quick_unlock_to_show">Ξεκλειδώστε το τηλέφωνό σας για να δείτε αυτή την εικόνα.</string>
+  <string name="quick_name">Γρήγορη αναζήτηση</string>
+  <string name="quick_shortcut_long">Γρήγορη αναζήτηση στα αρχεία σας</string>
+  <string name="quick_widget_hint">Αναζήτηση στα αρχεία σας</string>
+  <string name="quick_widget_description">Μια γραμμή αναζήτησης που ανοίγει τη γρήγορη αναζήτηση του <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> πάνω από την εφαρμογή που χρησιμοποιείτε.</string>
+  <string name="quick_hint">Αναζήτηση στα αρχεία σας</string>
+  <string name="quick_close">Κλείσιμο γρήγορης αναζήτησης</string>
+  <string name="quick_clear">Εκκαθάριση</string>
+  <string name="quick_nothing">Δεν βρέθηκε τίποτα για «%1$s».</string>
+  <string name="quick_nothing_incomplete">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> μαθαίνει ακόμα τα αρχεία σας, οπότε αυτό μπορεί να αλλάξει.</string>
+  <string name="quick_not_set_up">Το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> δεν έχει διαβάσει ακόμα τα αρχεία σας. Ανοίξτε το <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> για να ξεκινήσετε.</string>
+  <string name="quick_open_findr">Άνοιγμα <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Αναζήτηση κατά νόημα…</string>
+  <string name="quick_copied">Αντιγράφηκε. Επικολλήστε το στη συνομιλία.</string>
+  <string name="quick_copy_failed">Δεν ήταν δυνατή η αντιγραφή αυτού του αρχείου.</string>
+  <string name="quick_no_app">Καμία εφαρμογή δεν μπορεί να ανοίξει αυτό το αρχείο.</string>
+  <string name="quick_add_tile_title">Προσθήκη Γρήγορης αναζήτησης στις γρήγορες ρυθμίσεις;</string>
+  <string name="quick_add_tile_body">Έτσι μπορείτε να αναζητάτε τα αρχεία σας από οποιαδήποτε εφαρμογή με δύο συρσίματα.</string>
+  <string name="quick_add_tile_yes">Προσθήκη πλακιδίου</string>
+  <string name="quick_add_tile_no">Όχι τώρα</string>
+  <string name="quick_widget_hint_expanded">Αναζήτηση φωτογραφιών, PDF, φωνής…</string>
+  <string name="quick_widget_chip_photos">Φωτό</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Οθόνη</string>
+  <string name="quick_widget_chip_voice">Φωνή</string>
+  <string name="quick_widget_chip_video">Βίντεο</string>
+  <string name="quick_full_app">Πλήρης εφαρμογή</string>
+  <string name="quick_settings_card_title">Αναζήτηση από την αρχική οθόνη</string>
+  <string name="quick_settings_card_body">Προσθέστε μια γραμμή αναζήτησης στην αρχική οθόνη για να βρίσκετε φωτογραφίες, αποδείξεις και σημειώσεις από κάθε εφαρμογή.</string>
+  <string name="quick_settings_add_widget">Προσθήκη στην αρχική οθόνη</string>
+  <string name="quick_settings_add_tile">Προσθήκη πλακιδίου γρήγορων ρυθμίσεων</string>
+  <string name="quick_settings_pin_manual_hint">Πατήστε παρατεταμένα την αρχική οθόνη, ανοίξτε τα Γραφικά στοιχεία και επιλέξτε <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Ελέγξτε την αρχική οθόνη για να τοποθετήσετε τη γραμμή αναζήτησης.</string>
+  <string name="quick_settings_tile_added">Το πλακίδιο γρήγορης αναζήτησης προστέθηκε.</string>
+  <string name="quick_share_action">Κοινοποίηση</string>
+  <string name="quick_calc_label">Αποτέλεσμα</string>
+  <string name="quick_calc_copy">Αντιγραφή</string>
+  <string name="quick_calc_copied">Αντιγράφηκε</string>
+  <string name="settings_storage_remove_named">Αφαίρεση <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Εμφάνιση πλήρους κειμένου του <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Απόκρυψη πλήρους κειμένου του <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Πρόβλημα</string>
+  <string name="action_find_similar">Εύρεση παρόμοιων</string>
+  <string name="action_find_similar_help">Η Εύρεση παρόμοιων δείχνει φωτογραφίες που μοιάζουν με αυτήν.</string>
+  <string name="similar_chip">Παρόμοια με %1$s</string>
+  <string name="similar_remove">Διακοπή εύρεσης παρόμοιων</string>
+  <string name="similar_nothing_body">Τίποτα στα αρχεία σας δεν μοιάζει ακόμα με το %1$s.</string>
+  <string name="sort_best">Καλύτερη αντιστοιχία</string>
+  <string name="sort_newest">Τροποποίηση (νεότερα)</string>
+  <string name="sort_oldest">Τροποποίηση (παλαιότερα)</string>
+  <string name="sort_created_newest">Δημιουργία (νεότερα)</string>
+  <string name="sort_created_oldest">Δημιουργία (παλαιότερα)</string>
+  <string name="sort_largest">Μεγαλύτερα</string>
+  <string name="sort_smallest">Μικρότερα</string>
+  <string name="sort_name">Α έως Ω</string>
+  <string name="sort_chip_best">Σχετικά</string>
+  <string name="sort_chip_newest">Νεότερα</string>
+  <string name="sort_chip_oldest">Παλαιότερα</string>
+  <string name="sort_chip_created_newest">Δημιουργία</string>
+  <string name="sort_chip_created_oldest">Δημιουργία</string>
+  <string name="sort_chip_largest">Μεγαλύτερα</string>
+  <string name="sort_chip_smallest">Μικρότερα</string>
+  <string name="sort_chip_name">Όνομα</string>
+  <string name="sort_group">Ταξινόμηση</string>
+  <string name="subtype_group">Τύπος αρχείου</string>
+  <string name="subtype_all">Όλοι οι τύποι</string>
+  <string name="subtype_remove">Αφαίρεση φίλτρου τύπου αρχείου</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Κείμενο &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Κείμενο / MD</string>
+  <string name="subtype_code_menu">Κώδικας &amp; δεδομένα (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Κώδικας / δεδομ.</string>
+  <string name="view_mode_group">Τρόπος προβολής</string>
+  <string name="view_grid">Πλέγμα</string>
+  <string name="view_list">Λίστα</string>
+  <string name="label_modified_short">Τροπ. %1$s</string>
+  <string name="label_created_short">Δημ. %1$s</string>
+  <string name="date_any_time">Ημερομηνία</string>
+  <string name="date_group">Ημερομηνία</string>
+  <string name="date_today">Σήμερα</string>
+  <string name="date_yesterday">Χθες</string>
+  <string name="date_this_week">Αυτή την εβδομάδα</string>
+  <string name="date_last_week">Την περασμένη εβδομάδα</string>
+  <string name="date_this_month">Αυτόν τον μήνα</string>
+  <string name="date_last_month">Τον περασμένο μήνα</string>
+  <string name="date_this_year">Φέτος</string>
+  <string name="date_last_year">Πέρυσι</string>
+  <string name="date_weekend">Το περασμένο Σαββατοκύριακο</string>
+  <string name="date_last_night">Χθες το βράδυ</string>
+  <string name="date_this_morning">Σήμερα το πρωί</string>
+  <string name="date_this_afternoon">Σήμερα το απόγευμα</string>
+  <string name="date_this_evening">Σήμερα το βράδυ</string>
+  <string name="date_yesterday_morning">Χθες το πρωί</string>
+  <string name="date_yesterday_afternoon">Χθες το απόγευμα</string>
+  <string name="date_yesterday_evening">Χθες το βράδυ</string>
+  <string name="date_pick_range">Επιλογή ημερομηνιών…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Αφαίρεση φίλτρου ημερομηνίας</string>
+  <string name="date_from_words">%1$s, από τις λέξεις αναζήτησής σας</string>
+  <string name="date_picker_title">Επιλέξτε την πρώτη και την τελευταία ημέρα</string>
+  <string name="date_picker_ok">Εφαρμογή</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Τελευταία %d ημέρα</item>
+    <item quantity="other">Τελευταίες %d ημέρες</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Τελευταία %d εβδομάδα</item>
+    <item quantity="other">Τελευταίες %d εβδομάδες</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Τελευταίος %d μήνας</item>
+    <item quantity="other">Τελευταίοι %d μήνες</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Τελευταίο %d έτος</item>
+    <item quantity="other">Τελευταία %d έτη</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">πριν από %d ημέρα</item>
+    <item quantity="other">πριν από %d ημέρες</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">πριν από %d εβδομάδα</item>
+    <item quantity="other">πριν από %d εβδομάδες</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">πριν από %d μήνα</item>
+    <item quantity="other">πριν από %d μήνες</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">πριν από %d έτος</item>
+    <item quantity="other">πριν από %d έτη</item>
+  </plurals>
+  <string name="action_select">Επιλογή</string>
+  <plurals name="select_count">
+    <item quantity="one">%d επιλεγμένο</item>
+    <item quantity="other">%d επιλεγμένα</item>
+  </plurals>
+  <string name="select_all">Επιλογή όλων</string>
+  <string name="select_none">Αποεπιλογή όλων</string>
+  <string name="select_exit">Τέλος επιλογής</string>
+  <string name="select_share_limit">Μπορείτε να κοινοποιήσετε έως %d αρχεία τη φορά.</string>
+  <string name="sensitive_share_body_many">Ορισμένα από αυτά είναι σημειωμένα ως ευαίσθητα. Όποιος τα λάβει μπορεί να τα κρατήσει και να τα προωθήσει.</string>
+  <string name="sensitive_copy_body_many">Ορισμένα από αυτά είναι σημειωμένα ως ευαίσθητα. Όπου τα επικολλήσετε θα λάβει τα ίδια τα αρχεία.</string>
+  <string name="snack_marked_sensitive_many">Σημάνθηκαν ως ευαίσθητα. Είναι πλέον κρυμμένα από τα αποτελέσματα.</string>
+  <string name="snack_unmarked_sensitive_many">Η σήμανση αφαιρέθηκε. Μπορούν να εμφανίζονται ξανά στα αποτελέσματα.</string>
+  <string name="nothing_in_dates">Δεν βρέθηκε τίποτα για %1$s. Δοκιμάστε άλλη ημερομηνία.</string>
+  <string name="pack_speech_lg_name">Ομιλία στα Λουγκάντα</string>
+  <string name="pack_speech_nyn_name">Ομιλία στα Ρουνιανκόλε</string>
+  <string name="pack_speech_ach_name">Ομιλία στα Ατσόλι</string>
+  <string name="pack_speech_sw_name">Ομιλία στα Σουαχίλι</string>
+  <string name="pack_speech_xog_name">Ομιλία στα Λουσόγκα (beta)</string>
+  <string name="speech_language_lg">Λουγκάντα</string>
+  <string name="speech_language_nyn">Ρουνιανκόλε</string>
+  <string name="speech_language_ach">Ατσόλι</string>
+  <string name="speech_language_sw">Σουαχίλι</string>
+  <string name="speech_language_xog">Λουσόγκα</string>
+  <string name="pack_speech_language_benefit">Βρίσκει τι ειπώθηκε σε φωνητικά μηνύματα και βίντεο στα %1$s, τα οποία δεν μπορεί να διαβάσει η αγγλική αναζήτηση ομιλίας. Στις δοκιμές μας το σωστό φωνητικό ήρθε πρώτο στο %2$d%% των περιπτώσεων, έναντι %3$d%% χωρίς αυτό.</string>
+  <string name="pack_speech_language_cost">Διαβάζει τη μη αγγλική ομιλία μια δεύτερη φορά, οπότε αυτά τα αρχεία παίρνουν περισσότερο χρόνο και δεν είναι τέλειο: περιμένετε μερικές λανθασμένες λέξεις. Η αγγλική ομιλία διαβάζεται ακριβώς όπως πριν. Μία γλώσσα ομιλίας τη φορά· χρειάζεται επιπλέον μνήμη μόνο όσο εργάζεται.</string>
+  <string name="switch_on">Ενεργό</string>
+  <string name="switch_off">Ανενεργό</string>
+  <string name="language_title">Επιλέξτε τη γλώσσα σας</string>
+  <string name="language_intro">Οι οθόνες του <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> θα είναι σε αυτή τη γλώσσα. Μπορείτε να την αλλάξετε αργότερα στις Ρυθμίσεις.</string>
+  <string name="language_system">Η γλώσσα του τηλεφώνου</string>
+  <string name="language_system_hint">Ακολουθεί τις ρυθμίσεις του τηλεφώνου σας</string>
+  <string name="language_preview">Προεπισκόπηση</string>
+  <string name="settings_language">Γλώσσα</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">%1$d μέχρι τώρα · νόημα σε λίγο</item>
+    <item quantity="other">%1$d μέχρι τώρα · νόημα σε λίγο</item>
+  </plurals>
+  <string name="search_status_words">Λέξεις τώρα · νόημα σε λίγο</string>
+  <plurals name="search_status_found">
+    <item quantity="one">Βρέθηκε %1$d</item>
+    <item quantity="other">Βρέθηκαν %1$d</item>
+  </plurals>
+  <string name="action_share_file">Κοινοποίηση %1$s</string>
+  <string name="action_copy_file">Αντιγραφή %1$s</string>
+  <string name="preview_hidden_words">Φαίνεται ιδιωτικό · πατήστε για προβολή</string>
+  <string name="preview_checking_words">Έλεγχος · πατήστε για προβολή</string>
+  <string name="filter_group">Εμφάνιση αρχείων</string>
+  <string name="typing_learning">Μαθαίνει ακόμα: %1$s από %2$s · μπορεί να εμφανιστούν κι άλλα αποτελέσματα</string>
+  <string name="typing_learning_charger">Μαθαίνει ακόμα: %1$s από %2$s · τα υπόλοιπα κατά τη φόρτιση</string>
+  <string name="typing_learning_paused">Έμαθε %1$s από %2$s μέχρι τώρα · μπορεί να εμφανιστούν κι άλλα αποτελέσματα</string>
+  <string name="settings_colours">Χρώματα</string>
+  <string name="colours_sunlight">Ηλιακό φως</string>
+  <string name="colours_sunlight_hint">Ζεστό χαρτί και ένα κίτρινο, ευανάγνωστο στον δυνατό ήλιο.</string>
+  <string name="colours_wallpaper">Χρώματα ταπετσαρίας</string>
+  <string name="colours_wallpaper_hint">Παίρνει τα χρώματά του από την ταπετσαρία σας και αλλάζει μαζί της.</string>
+  <string name="settings_brightness">Ανοιχτό ή σκούρο</string>
+  <string name="strip_group">Εικόνες από το βίντεο γύρω στο %1$s</string>
+  <string name="strip_open_at">Άνοιγμα βίντεο στο %1$s</string>
+  <string name="strip_open_at_match">Άνοιγμα βίντεο στο %1$s, το σημείο που ταιριάζει</string>
+  <string name="strip_peek_label">Εμφάνιση εικόνων γύρω από αυτή τη στιγμή</string>
+  <string name="strip_peek_around">Γύρω στο %1$s</string>
+  <string name="strip_peek_hint">Πατήστε μια εικόνα για να ανοίξετε το βίντεο σε εκείνο το σημείο.</string>
+</resources>

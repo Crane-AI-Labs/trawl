@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">დოკუმენტი</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">ფოტო</string>
+  <string name="kind_screenshot">ეკრანის სურათი</string>
+  <string name="kind_video">ვიდეო</string>
+  <string name="kind_audio">აუდიო</string>
+  <string name="kind_other">ფაილი</string>
+  <string name="filter_all">ყველა</string>
+  <string name="filter_photos">ფოტოები</string>
+  <string name="filter_screenshots">ეკრანის სურათები</string>
+  <string name="filter_videos">ვიდეოები</string>
+  <string name="filter_documents">დოკუმენტები</string>
+  <string name="filter_audio">აუდიო</string>
+  <string name="kind_plural_screenshots">ეკრანის სურათები</string>
+  <string name="kind_plural_photos">ფოტოები</string>
+  <string name="kind_plural_documents">დოკუმენტები და PDF-ები</string>
+  <string name="kind_plural_videos">ვიდეოები</string>
+  <string name="kind_plural_audio">აუდიო</string>
+  <string name="section_photos_videos">ფოტოები და ვიდეოები</string>
+  <string name="section_documents_text">დოკუმენტები და ტექსტი</string>
+  <string name="section_recent_documents">ბოლო დოკუმენტები</string>
+  <string name="section_recent_photos_videos">ბოლო ფოტოები და ვიდეოები</string>
+  <string name="badge_page">გვ. %1$d</string>
+  <string name="badge_at_time">%1$s-ზე</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d გვერდი</item>
+    <item quantity="other">%d გვერდი</item>
+  </plurals>
+  <string name="action_open">გახსნა</string>
+  <string name="action_share">გაზიარება</string>
+  <string name="action_copy">კოპირება</string>
+  <string name="action_show_folder">საქაღალდეში ჩვენება</string>
+  <string name="action_more">მეტი მოქმედება</string>
+  <string name="snack_copied">დაკოპირდა</string>
+  <string name="meter_title_not_started">ჯერ არ კითხულობს</string>
+  <string name="meter_title_scanning">თქვენს ტელეფონს ათვალიერებს</string>
+  <string name="meter_title_indexing">თქვენს ფაილებს სწავლობს</string>
+  <string name="meter_title_needs_models">ძიების მოდელებს ელოდება</string>
+  <string name="meter_title_up_to_date">ყველაფერი მზადაა</string>
+  <string name="meter_title_error">რაღაც არასწორად წავიდა</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> დაიწყებს, როგორც კი თქვენს ფაილებს დაინახავს.</string>
+  <string name="meter_sub_scanning">ამ დრომდე ნაპოვნია %1$s ფაილი.</string>
+  <string name="meter_sub_names_first">ჯერ სახელები და სიტყვები იკითხება, ასე რომ ძიება უკვე შეგიძლიათ.</string>
+  <string name="meter_sub_progress_eta">%2$s-დან %1$s გააზრებულია · დარჩა დაახლოებით %3$s</string>
+  <string name="meter_sub_progress_estimating">%2$s-დან %1$s გააზრებულია · დრო ითვლება</string>
+  <string name="meter_sub_needs_charger">ახლა სახელები და სიტყვები იკითხება. აზრობრივი შესწავლა დამუხტვისას დაიწყება.</string>
+  <string name="meter_sub_needs_models">სახელები და სიტყვები ახლა მუშაობს. აზრობრივი ძიება მოდელების დაყენების შემდეგ დაიწყება.</string>
+  <string name="meter_sub_reembed">ფოტოების განახლება ახალი მოდელისთვის: %2$s-დან %1$s. ძიება კვლავ მუშაობს.</string>
+  <string name="meter_sub_reembed_eta">ფოტოების განახლება ახალი მოდელისთვის: %2$s-დან %1$s · დარჩა დაახლოებით %3$s</string>
+  <string name="meter_sub_reembed_battery">ფოტოების განახლება ახალი მოდელისთვის: %2$s-დან %1$s. დანარჩენი დამუხტვისას გაგრძელდება.</string>
+  <string name="meter_sub_light_reading">თქვენი ფოტოები სწრაფი ძიებისთვის იკითხება. სრული ხარისხი დამუხტვისას დასრულდება.</string>
+  <string name="meter_sub_light_done">ახლა ყველაფრის მოძებნა შეიძლება. სრული ხარისხი დამუხტვისას დასრულდება.</string>
+  <string name="meter_sub_paused">%2$s-დან %1$s გააზრებულია. ძიება კვლავ მუშაობს.</string>
+  <string name="meter_sub_up_to_date">%1$s ფაილი მზადაა ძიებისთვის.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">%1$s ფაილი მზადაა ძიებისთვის. %2$d ფაილი ვერ წაიკითხა, მაგრამ მისი პოვნა სახელით მაინც შეგიძლიათ.</item>
+    <item quantity="other">%1$s ფაილი მზადაა ძიებისთვის. %2$d ფაილი ვერ წაიკითხა, მაგრამ მათი პოვნა სახელით მაინც შეგიძლიათ.</item>
+  </plurals>
+  <string name="meter_sub_error">დეტალებისთვის შეეხეთ.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d პროცენტი გააზრებულია.</string>
+  <string name="meter_open_details">წაკითხვის დეტალების ჩვენება</string>
+  <string name="pause_not_charging">დამტენს ელოდება</string>
+  <string name="pause_not_charging_detail">ყველაფრის სრული ხარისხით წაკითხვა ბევრ ელემენტს ხარჯავს, ამიტომ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ამ ნაწილს ტელეფონის დამუხტვისას აკეთებს. ძიება ამ დროსაც მუშაობს.</string>
+  <string name="pause_too_hot">გაგრილებას ელოდება</string>
+  <string name="pause_too_hot_detail">ტელეფონი გაცხელდა, ამიტომ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> მის დასაცავად ისვენებს. გაგრილების შემდეგ თავისით გაგრძელდება.</string>
+  <string name="pause_battery_low">ელემენტი დაბალია</string>
+  <string name="pause_battery_low_detail">ელემენტი 30%%-ზე ნაკლებია, ამიტომ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> მუხტის დასაზოგად მხოლოდ სახელებსა და სიტყვებს კითხულობს. დამუხტვისას თავისით გაგრძელდება.</string>
+  <string name="pause_user">თქვენ დააპაუზეთ</string>
+  <string name="pause_user_detail">წაკითხვა დაპაუზებულია. ძიება კვლავ მუშაობს იმაზე, რაც <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-მა უკვე ისწავლა.</string>
+  <string name="pause_no_permission">საჭიროებს წვდომას ფაილებზე</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ვერ ხედავს თქვენს ფაილებს, სანამ ყველა ფაილზე წვდომას არ დაუშვებთ. ის მხოლოდ კითხულობს და არაფერს ცვლის.</string>
+  <string name="pause_storage_low">ტელეფონის მეხსიერება თითქმის სავსეა</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ს ინდექსის შესანახად ცოტა თავისუფალი ადგილი სჭირდება. გაათავისუფლეთ ადგილი და თავისით გაგრძელდება.</string>
+  <string name="action_pause">პაუზა</string>
+  <string name="action_resume">გაგრძელება</string>
+  <string name="action_read_on_battery">ელემენტზეც წაიკითხე</string>
+  <string name="action_allow_access">წვდომის დაშვება</string>
+  <string name="action_free_space">ადგილის გათავისუფლება</string>
+  <string name="action_retry">ხელახლა ცდა</string>
+  <string name="eta_under_minute">ერთ წუთზე ნაკლები</string>
+  <string name="eta_minutes">%d წთ</string>
+  <string name="eta_hours_single">%d სთ</string>
+  <string name="eta_hours_range">%1$d–%2$d სთ</string>
+  <string name="eta_while_charging">%1$s დამტენზე</string>
+  <string name="sheet_title">თქვენი ფაილების წაკითხვა</string>
+  <string name="sheet_detail_up_to_date">ყველა ფაილი, რომელსაც <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ხედავს, მზადაა. ახალი ფაილები გამოჩენისთანავე ემატება.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> თქვენი ფაილების სიას ადგენს. ამას ერთი-ორი წუთი სჭირდება.</string>
+  <string name="sheet_detail_light_on_battery">სახელები და სიტყვები ახლა იკითხება, ფოტოები კი სწრაფად მოწმდება, ამიტომ ძიება უკვე მუშაობს. სრული ხარისხი, რომელიც საუკეთესო შედეგებს იძლევა, ტელეფონის დამუხტვისას დასრულდება.</string>
+  <string name="sheet_detail_needs_charger">სახელები და სიტყვები ახლა იკითხება, ამიტომ ძიება უკვე მუშაობს. ფოტოებისა და დოკუმენტების შინაარსის გაგება ტელეფონის დამუხტვისას დაიწყება.</string>
+  <string name="sheet_detail_needs_models">სახელები და სიტყვები ახლა იკითხება, ამიტომ ძიება უკვე მუშაობს. ფოტოებისა და დოკუმენტების შინაარსის გაგება ტელეფონში ძიების მოდელების დაყენების შემდეგ დაიწყება. მანამდე დამუხტვა მას არ დაიწყებს.</string>
+  <string name="sheet_detail_indexing">ჯერ სახელები და სიტყვები იკითხება, ამიტომ ძიება თითქმის მაშინვე მუშაობს. ფოტოებისა და დოკუმენტების შინაარსის გაგებას მეტი დრო სჭირდება და უმჯობესია ღამით დამტენზე გაკეთდეს.</string>
+  <string name="sheet_detail_error">წაკითხვა მოულოდნელად შეწყდა. თქვენი წინა შედეგები დაცულია.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ს წაკითხვა ჯერ არ დაუწყია.</string>
+  <string name="sheet_by_kind">ფაილის ტიპის მიხედვით</string>
+  <string name="sheet_reading_now">ახლა იკითხება</string>
+  <string name="sheet_resumes_by_itself">ამის გამოსწორების შემდეგ თავისით გაგრძელდება.</string>
+  <string name="level_searchable">ძიებადი სახელითა და სიტყვებით</string>
+  <string name="level_searchable_hint">სწრაფი. გაძლევთ ფაილის პოვნის საშუალებას მასში დაწერილი სიტყვებით.</string>
+  <string name="level_understood">გააზრებულია შინაარსით</string>
+  <string name="level_understood_hint">უფრო ნელი. გაძლევთ ფაილის პოვნის საშუალებას იმის მიხედვით, რაზეა იგი.</string>
+  <string name="level_quicklook">სწრაფი მიმოხილვა: ფოტოები და ვიდეოები</string>
+  <string name="level_quicklook_hint">სწრაფი. მცირე მოდელი ინგლისურენოვანი ძიებისთვის ფოტოებს გამოსახულებით პოულობს. თითოეული ფოტოს სრულად გააზრების შემდეგ მას სრული დეტალიზაცია ცვლის.</string>
+  <string name="meter_quicklook">სწრაფი მიმოხილვა: %1$s / %3$s ფოტო · სრული ხარისხი: %2$s / %3$s</string>
+  <string name="level_a11y">%1$s: %3$s-დან %2$s</string>
+  <string name="count_of">%2$s-დან %1$s</string>
+  <string name="stat_time_left">დარჩენილი დრო</string>
+  <string name="stat_speed">სიჩქარე</string>
+  <string name="stat_index_size">ინდექსის ზომა</string>
+  <string name="stat_model_size">მოდელის ზომა</string>
+  <string name="stat_when_charging">იწყება დამტენზე</string>
+  <string name="stat_estimating">ითვლება</string>
+  <string name="stat_measuring">იზომება</string>
+  <string name="stat_done">მზადაა</string>
+  <string name="stat_rate_value">%1$s ფაილი/სთ</string>
+  <string name="onb_next">შემდეგ</string>
+  <string name="onb_back">უკან</string>
+  <string name="onb_start"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ის დაწყება</string>
+  <string name="onb_start_locked">დასაწყებად <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ს სჭირდება წვდომა ყველა ფაილზე</string>
+  <string name="onb_allow_access">ფაილებზე წვდომის დაშვება</string>
+  <string name="onb_page_of">ნაბიჯი %1$d / %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> პოულობს თქვენს დოკუმენტებს, ფოტოებსა და ეკრანის სურათებს იმის მიხედვით, რაც მათში წერია და ჩანს.</string>
+  <string name="welcome_point_ai_body">ხელოვნური ინტელექტი, რომელიც თქვენს ფაილებს იგებს, ამავე ტელეფონზე მუშაობს. სერვერზე არაფერი იგზავნება.</string>
+  <string name="welcome_point_reads_title">მხოლოდ კითხულობს ფაილებს</string>
+  <string name="welcome_point_reads_body">არასდროს ცვლის, გადააქვს ან შლის არაფერს. მისი ნასწავლი მონაცემების წაშლა ნებისმიერ დროს შეგიძლიათ.</string>
+  <string name="onb_choose_folders">საქაღალდეების არჩევა</string>
+  <string name="onb1_eyebrow">კონფიდენციალური არსით</string>
+  <string name="onb1_title">თქვენი ფაილები ამ ტელეფონს არასდროს ტოვებს.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> პოულობს დოკუმენტებს, PDF-ებს, ეკრანის სურათებს, ფოტოებს, მიმებსა და ვიდეოებს იმით, რაც მათში წერია და ჩანს. ეს ყველაფერი აქ, ამ ტელეფონზე ხდება.</string>
+  <string name="onb1_point_internet_title">ინტერნეტის უფლება არ აქვს</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ინტერნეტს საერთოდ ვერ უკავშირდება. თავად Android ბლოკავს ნებისმიერ გარე გადაცემას.</string>
+  <string name="onb1_point_model_title">ხელოვნური ინტელექტი თქვენს ტელეფონშია</string>
+  <string name="onb1_point_model_body">მოდელი, რომელიც თქვენს ფაილებს იგებს — Google-ის EmbeddingGemma 2 — ამ ტელეფონზე მუშაობს. სერვერზე არაფერი იგზავნება.</string>
+  <string name="onb1_point_delete_title">მართვა თქვენს ხელშია</string>
+  <string name="onb1_point_delete_body">გამოტოვეთ ნებისმიერი საქაღალდე ან წაშალეთ ყველაფერი, რაც <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-მა ისწავლა, როცა მოისურვებთ.</string>
+  <string name="onb2_eyebrow">რა ხდება შემდეგ</string>
+  <string name="onb2_title">ძიება წუთებში იწყებს მუშაობას. გააზრებას ერთი ღამე სჭირდება.</string>
+  <string name="onb2_step1_title">რამდენიმე წუთში</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ადგენს თქვენი ფაილების სიას და სწავლობს მათ სახელებსა და შიგნით არსებულ სიტყვებს. ძიება მაშინვე შეგიძლიათ.</string>
+  <string name="onb2_step2_title">მომდევნო საათებში</string>
+  <string name="onb2_step2_body">შემდეგ სწავლობს, რაზეა თითოეული ფოტო და დოკუმენტი — ასე რომ ძიება „სკოლის გადასახადის ქვითარი“ სწორ ფაილს მაშინაც იპოვის, თუ ზუსტად ეს სიტყვები არ წერია. ტელეფონისთვის ეს ნელი პროცესია.</string>
+  <string name="onb2_step3_title">ძირითადად დამუხტვისას</string>
+  <string name="onb2_step3_body">ელემენტის დასაზოგად <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ნელ ნაწილს დამტენზე აკეთებს. ერთხელ დატოვეთ ღამით დამტენზე. პროგრესის ნახვა, დაპაუზება ან ამის შეცვლა ნებისმიერ დროს შეგიძლიათ.</string>
+  <string name="onb3_eyebrow">ორი ნებართვა</string>
+  <string name="onb3_title">მიეცით <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ს ფაილების ნახვის უფლება</string>
+  <string name="onb3_files_title">ყველა ფაილზე წვდომა</string>
+  <string name="onb3_files_body">საჭიროა ყველა საქაღალდეში, მაგალითად WhatsApp-ის დოკუმენტებში ფაილების სანახავად. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> მხოლოდ კითხულობს. არასდროს ცვლის, გადააქვს ან შლის არაფერს.</string>
+  <string name="onb3_files_action">პარამეტრების გახსნა</string>
+  <string name="onb3_files_granted">დაშვებულია</string>
+  <string name="onb3_files_hint">გახსნილ სიაში ჩართეთ „ყველა ფაილის მართვაზე წვდომის დაშვება“, შემდეგ კი დაბრუნდით.</string>
+  <string name="onb3_notif_title">შეტყობინებები (არასავალდებულო)</string>
+  <string name="onb3_notif_body">მხოლოდ იმისთვის, რომ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-მა გაცნობოთ, როცა წაკითხვას დაასრულებს. სხვა არაფრისთვის.</string>
+  <string name="onb3_notif_action">დაშვება</string>
+  <string name="onb3_notif_granted">დაშვებულია</string>
+  <string name="onb4_eyebrow">არასავალდებულო დამატებები</string>
+  <string name="onb4_title">დავამატოთ დამატებები?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ამათ გარეშეც მუშაობს. თითოეული ერთ რამეს აუმჯობესებს. რადგან <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> არასდროს შედის ინტერნეტში, თითოეული არის ფაილი, რომელსაც ჩამოტვირთვებში აკოპირებთ.</string>
+  <string name="onb4_add">დამატება</string>
+  <string name="onb4_not_now">ახლა არა</string>
+  <string name="onb4_added">დამატებულია</string>
+  <string name="onb4_skipped">გამოტოვებულია. მოგვიანებით შეგიძლიათ დაამატოთ.</string>
+  <string name="onb4_footer">ამის შეცვლა მოგვიანებით შეგიძლიათ: პარამეტრები → დამატებები.</string>
+  <string name="search_hint">მოძებნეთ თქვენს ფაილებში</string>
+  <string name="search_hint_a11y">მოძებნეთ ფაილები იმის მიხედვით, რაც წერია ან ჩანს</string>
+  <string name="search_clear">ძიების გასუფთავება</string>
+  <string name="search_searching">იძებნება</string>
+  <string name="search_settings">პარამეტრები</string>
+  <string name="search_nothing_title">ვერაფერი მოიძებნა</string>
+  <string name="search_nothing_body">„%1$s“-ს არცერთი ფაილი არ შეესაბამება.</string>
+  <string name="search_nothing_try_all">სცადეთ ნაკლები ან სხვა სიტყვები, ან მოძებნეთ „ყველა“ განყოფილებაში.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ჯერ კიდევ სწავლობს თქვენს ფაილებს, ამიტომ ეს შეიძლება შეიცვალოს. სცადეთ ცოტა მოგვიანებით.</string>
+  <string name="search_repairing_note">ძიება თავს იღდგენს. სახელები და სიტყვები კვლავ მუშაობს; აზრობრივი ძიება რამდენიმე წუთში დაბრუნდება.</string>
+  <string name="search_incomplete_note">სახელები და სიტყვები ახლა მუშაობს. აზრობრივი ძიება ჯერ კიდევ ისწავლება, ამიტომ მეტი შედეგი შეიძლება გამოჩნდეს.</string>
+  <string name="search_incomplete_note_charger">სახელები და სიტყვები ახლა მუშაობს. აზრობრივი ძიება (მაგალითად „მოტოციკლი“ მოტოციკლის ფოტოსთვის) ტელეფონის დამუხტვისას დაიწყება.</string>
+  <string name="search_weak_toggle">სუსტი დამთხვევები (%1$d)</string>
+  <string name="search_weak_only">ზუსტი დამთხვევები არ არის. ესენია ყველაზე ახლო.</string>
+  <string name="search_weak_expand">სუსტი დამთხვევების ჩვენება</string>
+  <string name="search_weak_collapse">სუსტი დამთხვევების დამალვა</string>
+  <string name="search_fresh_title">ჯერ არაფერია საჩვენებელი</string>
+  <string name="search_fresh_body">როგორც კი <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> თქვენს ფაილებს დაინახავს, უახლესები აქ გამოჩნდება. საძიებლად ზემოთ ჩაწერეთ.</string>
+  <string name="search_recent_empty_filter">ამ ტიპის ფაილები ჯერ არ არის.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ჯერ ვერ ხედავს თქვენს ფაილებს</string>
+  <string name="access_banner_body">დაუშვით ყველა ფაილზე წვდომა, რომ წაიკითხოს. ის არაფერს ცვლის.</string>
+  <string name="snack_no_app">ამ ტელეფონზე არ არის აპი, რომელიც ამ ფაილს გახსნის.</string>
+  <string name="snack_sample">ეს სანიმუშო ფაილია, ამიტომ ვერ გაიხსნება.</string>
+  <string name="settings_title">პარამეტრები</string>
+  <string name="settings_back">უკან</string>
+  <string name="settings_section_reading">წაკითხვა</string>
+  <string name="learn_speed_title">შესწავლის სიჩქარე</string>
+  <string name="learn_gentle">ფრთხილი</string>
+  <string name="learn_gentle_hint">კითხულობს მხოლოდ დამუხტვისას, ნაკლები ნაკადით. მინიმალური ელემენტი და გათბობა; ახალი ფაილები დამტენს ელოდება.</string>
+  <string name="learn_balanced">დაბალანსებული</string>
+  <string name="learn_balanced_hint">ჩვეულებრივი რეჟიმი. დამტენზე მთელი გალერეა იკითხება; ელემენტზე მხოლოდ ახალი ფაილები და სწრაფი მიმოხილვა მუშაობს.</string>
+  <string name="learn_fast">სწრაფი</string>
+  <string name="learn_fast_hint">ელემენტზეც ყველაფერს კითხულობს და მხოლოდ სხვა აპის გამოყენებისას ჩერდება. უფრო მალე სრულდება, მაგრამ მეტ ელემენტს ხარჯავს და ტელეფონი უფრო თბება.</string>
+  <string name="settings_section_kinds">რა წაიკითხოს</string>
+  <string name="settings_recordings">ხმოვანი შეტყობინებები და ჩანაწერები</string>
+  <string name="settings_recordings_hint">კითხულობს ნათქვამ სიტყვებსა და ხმებს, რათა მათი მოძებნა შეძლოთ.</string>
+  <string name="settings_deeper">ღრმა ხმოვანი ძიება (ნელი): მუსიკა და სხვა ხმები</string>
+  <string name="settings_deeper_hint">პოულობს ხმებს მათი ჟღერადობით და არა მხოლოდ სიტყვებით. უბრალო ტელეფონზე აუდიოს ყოველ წუთზე დაახლოებით 15 წამი წაკითხვა სჭირდება.</string>
+  <string name="settings_section_addons">დამატებები</string>
+  <string name="addons_intro">არასავალდებულო დამატებები ძიების გასაუმჯობესებლად. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> არასდროს შედის ინტერნეტში, ამიტომ თითოეული ფაილი ჯერ ჩამოტვირთვებში დააკოპირეთ. ყველაფერი ამ ტელეფონზე რჩება.</string>
+  <string name="addons_status_not_added">არ არის დამატებული</string>
+  <string name="addons_status_adding">ემატება</string>
+  <string name="addons_status_added">დამატებულია</string>
+  <string name="addons_status_soon">მალე</string>
+  <string name="addons_size">ზომა: %1$s</string>
+  <string name="addons_add">დამატება</string>
+  <string name="addons_add_with_size">დამატება (%1$s)</string>
+  <string name="addons_remove">წაშლა, გათავისუფლდება %1$s</string>
+  <string name="addons_on">ჩართულია</string>
+  <string name="addons_off">გამორთულია</string>
+  <string name="addons_adding_pct">მოწმდება და ემატება… %1$d%%</string>
+  <string name="addons_adding">მოწმდება და ემატება…</string>
+  <string name="addons_try_again">ხელახლა ცდა</string>
+  <string name="addons_soon_hint">ჯერ არ არის მზად. როცა მზად იქნება, აქ გამოჩნდება.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g>-მა ჩამოტვირთვებში %1$s ვერ იპოვა. დააკოპირეთ იქ და ხელახლა სცადეთ.</string>
+  <string name="addons_problem_access">ჩამოტვირთვების წასაკითხად <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ს სჭირდება ყველა ფაილზე წვდომა. ჩართეთ ის და ხელახლა სცადეთ.</string>
+  <string name="addons_problem_bad">ჩამოტვირთვებში არსებული ფაილი დაზიანებულია ან არასწორია, ამიტომ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-მა არ გამოიყენა. ხელახლა დააკოპირეთ და სცადეთ.</string>
+  <string name="addons_problem_unavailable">ამ ვერსიაში ეს დამატება ჯერ ვერ დაემატება.</string>
+  <string name="addons_add_title">%1$s-ის დამატება</string>
+  <string name="addons_add_install">დაყენება</string>
+  <string name="addons_download_browser">ბრაუზერში ჩამოტვირთვა</string>
+  <string name="addons_download_return_hint">როცა ფაილი ჩამოტვირთვებში ჩამოიტვირთება, დაბრუნდით აქ და დააჭირეთ „დაყენება“.</string>
+  <string name="addons_no_browser">ჩამოტვირთვის ბმულის გასახსნელად ბრაუზერი ვერ მოიძებნა.</string>
+  <string name="addons_remove_title">წაიშალოს %1$s?</string>
+  <string name="addons_remove_body">ეს გაათავისუფლებს %1$s ადგილს და გამორთავს მას. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g>-ის უკვე ნასწავლი სიტყვები და მნიშვნელობები დარჩება ამ ფაილების ხელახლა წაკითხვამდე. ნებისმიერ დროს შეგიძლიათ ისევ დაამატოთ.</string>
+  <string name="addons_remove_confirm">წაშლა</string>
+  <string name="settings_section_excluded">გამოტოვებული საქაღალდეები</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> არაფერს წაიკითხავს ამ საქაღალდეებში.</string>
+  <string name="settings_excluded_empty">არცერთი. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> კითხულობს ყველა საქაღალდეს, რომელსაც ხედავს.</string>
+  <string name="settings_excluded_remove">%1$s აღარ გამოტოვო</string>
+  <string name="settings_excluded_bad">ამ საქაღალდის არჩევა აქედან შეუძლებელია. აირჩიეთ საქაღალდე ტელეფონის ძირითადი მეხსიერებიდან.</string>
+  <string name="onb_scope_eyebrow">თქვენი არჩევანი</string>
+  <string name="scope_title">რა ეძებოს <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-მა?</string>
+  <string name="scope_intro">გამორთეთ ყველაფერი, რისი პოვნაც არ გსურთ. მისი ფაილები მაშინვე გავა ძიებიდან და კვლავ დაბრუნდება, თუ ისევ ჩართავთ.</string>
+  <string name="scope_counts_unknown">ფაილების რაოდენობა გამოჩნდება, როგორც კი <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> დაინახავს თქვენს ფაილებს.</string>
+  <string name="scope_private">დამალული საქაღალდეები, .nomedia-ით მონიშნული საქაღალდეები და სხვა აპების პირადი საქაღალდეები არასდროს იკითხება.</string>
+  <string name="scope_added_title">თქვენ მიერ დამატებული საქაღალდეები</string>
+  <string name="scope_add">საქაღალდის დამატება</string>
+  <string name="scope_added_remove">%1$s-ში ძიების შეწყვეტა</string>
+  <string name="scope_exclude">საქაღალდის გამორიცხვა</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d ფაილი ამ ტელეფონის მეხსიერებისთვის ზედმეტად დიდი აღმოჩნდა, ამიტომ გამოტოვებულია. დანარჩენი ყველაფერი ძიებადია.</item>
+    <item quantity="other">%1$d ფაილი ამ ტელეფონის მეხსიერებისთვის ზედმეტად დიდი აღმოჩნდა, ამიტომ გამოტოვებულია. დანარჩენი ყველაფერი ძიებადია.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d ფაილი ვერ წაიკითხა (დაზიანებულია ან ფორმატს ეს ტელეფონი ვერ ხსნის). მისი პოვნა სახელით მაინც შეგიძლიათ.</item>
+    <item quantity="other">%1$d ფაილი ვერ წაიკითხა (დაზიანებულია ან ფორმატს ეს ტელეფონი ვერ ხსნის). მათი პოვნა სახელით მაინც შეგიძლიათ.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s ფაილი</item>
+    <item quantity="other">%1$s ფაილი</item>
+  </plurals>
+  <string name="scope_group_camera">კამერა</string>
+  <string name="scope_group_screenshots">ეკრანის სურათები</string>
+  <string name="scope_group_whatsapp_images">WhatsApp-ის ფოტოები</string>
+  <string name="scope_group_whatsapp_video">WhatsApp-ის ვიდეოები</string>
+  <string name="scope_group_whatsapp_documents">WhatsApp-ის დოკუმენტები</string>
+  <string name="scope_group_whatsapp_voice">WhatsApp-ის ხმოვანი შეტყობინებები</string>
+  <string name="scope_group_whatsapp_status">WhatsApp-ის სტატუსი</string>
+  <string name="scope_group_downloads">ჩამოტვირთვები</string>
+  <string name="scope_group_documents">დოკუმენტები</string>
+  <string name="scope_group_music">მუსიკა და ჩანაწერები</string>
+  <string name="scope_group_other">სხვა საქაღალდეები</string>
+  <string name="settings_section_storage">გამოყენებული მეხსიერება</string>
+  <string name="settings_storage_index">ძიების ინდექსი</string>
+  <string name="settings_storage_model">ხელოვნური ინტელექტის მოდელი</string>
+  <string name="settings_delete">წაშალე ყველაფერი, რაც <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-მა იცის</string>
+  <string name="settings_delete_hint">შლის ყველაფერს, რაც <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-მა თქვენი ფაილებიდან წაიკითხა, და მის დროებით ფაილებს. თქვენს ფაილებს არ ეხება.</string>
+  <string name="settings_delete_title">წაიშალოს ყველაფერი, რაც <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-მა იცის?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ახლავე წაშლის თქვენი ფაილების ინდექსს: სახელებს, დოკუმენტებში არსებულ სიტყვებს, ფოტოებიდან და ეკრანის სურათებიდან წაკითხულ ტექსტს, ვიდეოებიდან და ხმოვანი ჩანაწერებიდან ამოცნობილ მეტყველებას და ხელოვნური ინტელექტის შენიშვნებს. დროებითი ფაილები და ხარვეზის ანგარიშებიც წაიშლება.\n\nთქვენს ფაილებს არაფერი ეხება. პარამეტრები, გამოტოვებული საქაღალდეების ჩათვლით, შენარჩუნდება.\n\nამის შემდეგ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> შეწყვეტს კითხვას. ძიება ცარიელი იქნება, სანამ „გაგრძელება“-ს არ დააჭერთ.</string>
+  <string name="settings_delete_done">წაიშალა %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> დაპაუზებულია, სანამ „გაგრძელება“-ს არ დააჭერთ.</string>
+  <string name="settings_storage_model_hint">საჭიროა აზრობრივი ძიებისთვის.</string>
+  <string name="settings_storage_index_hint">მონაცემთა ბაზა და მისი ჟურნალი.</string>
+  <string name="settings_storage_estimate">როცა ყველა ფაილი წაიკითხება</string>
+  <string name="settings_storage_estimate_value">დაახლოებით %1$s</string>
+  <string name="settings_storage_memory">მეხსიერება ძიებისას</string>
+  <string name="settings_storage_memory_hint">გამოიყენება მხოლოდ <xliff:g id="app_name" example="Trawl">%2$s</xliff:g>-ის გახსნისას. დაახლოებით %1$s ყველა ფაილის წაკითხვის შემდეგ.</string>
+  <string name="settings_storage_remove">წაშლა</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> არასდროს ხარჯავს მობილურ ინტერნეტს: მას ქსელზე წვდომა არ აქვს.</string>
+  <string name="settings_delete_confirm">წაშლა</string>
+  <string name="settings_cancel">გაუქმება</string>
+  <string name="settings_section_appearance">გარეგნობა</string>
+  <string name="settings_theme_system">სისტემური</string>
+  <string name="settings_theme_light">ნათელი</string>
+  <string name="settings_theme_dark">ბნელი</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> მოულოდნელად გაითიშა. გავაგზავნოთ ანგარიში გამოსასწორებლად?</string>
+  <string name="report_card_body">ანგარიშში არ არის ფაილის სახელები, ძიებები ან თქვენი ფაილების ტექსტი. ჯერ თავად წაიკითხავთ და არაფერი იგზავნება, სანამ თქვენს ელფოსტის აპში „გაგზავნა“-ს არ დააჭერთ.</string>
+  <string name="report_send">გაგზავნა</string>
+  <string name="report_not_now">ახლა არა</string>
+  <string name="report_view">ანგარიშის ნახვა</string>
+  <string name="report_close">დახურვა</string>
+  <string name="report_send_email">ელფოსტით გაგზავნა</string>
+  <string name="report_send_whatsapp">WhatsApp-ით გაგზავნა</string>
+  <string name="report_send_whatsapp_file">სრული ანგარიშის გაგზავნა WhatsApp-ში</string>
+  <string name="report_no_email">ამ ტელეფონზე ელფოსტის აპი ვერ მოიძებნა. წასაკითხად დააჭირეთ „ანგარიშის ნახვა“ ან დააყენეთ ელფოსტის აპი.</string>
+  <string name="report_no_whatsapp">WhatsApp ვერ გაიხსნა.</string>
+  <string name="report_building">ანგარიში მზადდება…</string>
+  <string name="report_dialog_title">ხარვეზის ანგარიში</string>
+  <string name="report_dialog_hint">ეს არის ყველაფერი, რაც გაიგზავნება. მასში არ არის თქვენი ფაილები, საქაღალდეები და ძიებები.</string>
+  <string name="settings_section_report">ხარვეზის შეტყობინება</string>
+  <string name="settings_report_hint">ხსნის თქვენს ელფოსტის აპს მზა ანგარიშით. მასშია ტელეფონისა და <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ის ვერსია და <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ის მიერ დაფიქსირებული შეცდომები — ფაილის სახელების, ძიებებისა და ტექსტის გარეშე. ჯერ თავად კითხულობთ და არაფერი იგზავნება, სანამ იქ „გაგზავნა“-ს არ დააჭერთ.</string>
+  <string name="settings_report_note">რა მოხდა? (არასავალდებულო)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ამ ტელეფონზე მაქსიმუმ 10 ანგარიშს ინახავს (დაახლოებით 100 კბ). „წაშალე ყველაფერი, რაც <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-მა იცის“ მათ შლის.</string>
+  <string name="settings_section_about">აპის შესახებ</string>
+  <string name="settings_about_version">ვერსია %1$s</string>
+  <string name="settings_about_model">ძიება მუშაობს Google-ის EmbeddingGemma 2 (Apache 2.0) მოდელზე, სრულად ამ ტელეფონზე.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ს არ აქვს ინტერნეტის უფლება. თქვენი ფაილები და მათგან ნასწავლი მონაცემები ტელეფონს არასდროს ტოვებს.</string>
+  <string name="settings_about_maker">შექმნილია Crane AI Labs-ის მიერ.</string>
+  <string name="settings_check_updates">განახლებების შემოწმება</string>
+  <string name="settings_check_updates_hint">ხსნის ჩამოტვირთვების გვერდს თქვენს ბრაუზერში.</string>
+  <string name="settings_licences">ლიცენზიები და მადლობა</string>
+  <string name="licences_title">ლიცენზიები და მადლობა</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> შექმნილია ქვემოთ ჩამოთვლილ ნაშრომებზე დაყრდნობით. ეს შეტყობინებები ლიცენზიებით მოითხოვება და ასევე ჩვენი მადლიერების გამოხატვაა.</string>
+  <string name="licences_section_required">შეტყობინებები</string>
+  <string name="licences_section_components">დანარჩენი <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ში</string>
+  <string name="licences_section_texts">ლიცენზიების სრული ტექსტები</string>
+  <string name="licences_show">სრული ტექსტის ჩვენება</string>
+  <string name="licences_hide">სრული ტექსტის დამალვა</string>
+  <string name="settings_close">დახურვა</string>
+  <string name="section_apps">აპები</string>
+  <string name="app_badge_label">აპი</string>
+  <string name="app_open_failed">%1$s ვერ გაიხსნა.</string>
+  <string name="bg_title">ეს ტელეფონი აპებს აპაუზებს</string>
+  <string name="bg_body">ზოგი ტელეფონი, მათ შორის ესეც, ეკრანის ჩაქრობისას აპებს აჩერებს, ამიტომ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> მხოლოდ გახსნისას სწავლობს. დიდი გალერეის შესასწავლად ღამით დამტენზე გამოიყენეთ „შესწავლის გაგრძელება ახლა“.</string>
+  <string name="bg_open">ტელეფონის პარამეტრების გახსნა</string>
+  <string name="bg_settings_section">ამ ტელეფონზე</string>
+  <string name="bg_settings_hint">ზოგი ტელეფონი, მათ შორის ესეც, ეკრანის ჩაქრობისას აპებს აჩერებს, ამიტომ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> მხოლოდ გახსნისას სწავლობს. დიდი გალერეისთვის დამტენზე გამოიყენეთ „შესწავლის გაგრძელება ახლა“. ქვემოთ მოცემული პარამეტრი მხოლოდ გადატვირთვის შემდეგ გაშვების უფლებას იძლევა.</string>
+  <string name="bgs_title">Samsung-მა შეიძლება ეს აპი ღამით გათიშოს</string>
+  <string name="bgs_body">Samsung-ის ტელეფონებმა შეიძლება ღამით აპები დააძინონ ან დახურონ, რის გამოც <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> წყვეტს ფაილების შესწავლას. „ელემენტში“ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-სთვის აირჩიეთ „შეუზღუდავი“.</string>
+  <string name="bgs_open">ელემენტის პარამეტრების გახსნა</string>
+  <string name="bgx_title">დაუშვით <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ის კითხვა, როცა არ იყენებთ</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ფაილებს ფონურ რეჟიმში კითხულობს და ჩერდება, როგორც კი სხვა აპს იყენებთ. ეს მხოლოდ Android-ს უშლის ხელს მის დაძინებაში.</string>
+  <string name="bgx_allow">ფონური წაკითხვის დაშვება</string>
+  <string name="bgx_not_now">ახლა არა</string>
+  <string name="bgx_granted">დაშვებულია. Android მას არ დააძინებს.</string>
+  <string name="bgx_denied">არ არის დაშვებული. ამის შეცვლა მოგვიანებით პარამეტრებში შეგიძლიათ.</string>
+  <string name="bgx_page_hint">გახსნილ გვერდზე აირჩიეთ „შეუზღუდავი“ (ზოგ ტელეფონზე „ოპტიმიზაციის გარეშე“), შემდეგ დაბრუნდით.</string>
+  <string name="bento_offline_badge">ოფლაინ</string>
+  <string name="bento_filter_by_kind">ფილტრი ტიპით</string>
+  <string name="bento_files_offline">%1$s ფაილი ოფლაინ</string>
+  <string name="bento_total_files_compact">%1$s ფაილი</string>
+  <string name="bento_open_filters">ფილტრებისა და დალაგების გახსნა</string>
+  <string name="bento_close_filters">ფილტრების დახურვა</string>
+  <string name="bento_expand_search">ძიების ველის გაშლა</string>
+  <string name="bento_search_placeholder_pill">ძიება</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">ძიების ველი ჩაკეცილია, %1$s, %2$s. გასაშლელად შეეხეთ.</string>
+  <string name="bento_more_sorts">დალაგების მეტი წესი</string>
+  <string name="bento_sheet_dismiss_desc">ფილტრის ფანჯრის დახურვა</string>
+  <string name="topics_title">თემები</string>
+  <string name="topics_subtitle">ავტომატური კოლექციები თქვენს საქაღალდეებში — ფაილების გადატანის გარეშე</string>
+  <string name="topics_header_summary">%1$s თემა · %2$s ფაილი</string>
+  <string name="topics_card_meta">%1$s ფაილი · %2$s საქაღალდე</string>
+  <string name="topics_loading">თემების პოვნა თქვენს ფაილებში…</string>
+  <string name="topics_refresh">თემების განახლება</string>
+  <string name="topics_empty_title">თემები ჯერ არ არის</string>
+  <string name="topics_empty_body">როგორც კი ბიბლიოთეკა ფაილების წაკითხვას დაასრულებს, დაკავშირებული დოკუმენტები და ფოტოები აქ ავტომატურად გამოჩნდება.</string>
+  <string name="clean_retry">ხელახლა ცდა</string>
+  <string name="organize_title">დალაგება</string>
+  <string name="organize_subtitle">წინასწარ ნახეთ ჭკვიანი საქაღალდეები რამის გადატანამდე</string>
+  <string name="organize_storage_label">მეხსიერება</string>
+  <string name="organize_strategy_smart">ჭკვიანი საქაღალდეები</string>
+  <string name="organize_strategy_type">ფაილის ტიპით</string>
+  <string name="organize_strategy_date">თარიღით</string>
+  <string name="organize_access_needed">დაუშვით ყველა ფაილზე წვდომა, რათა <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-მა ფაილები საქაღალდეებში აკურატულად გადაიტანოს.</string>
+  <string name="organize_allow_access">წვდომის დაშვება</string>
+  <string name="organize_scanning">საქაღალდეების შეთავაზებები მზადდება…</string>
+  <string name="organize_no_folders">დასალაგებლად მზა საქაღალდეები ჯერ არ არის.</string>
+  <string name="organize_nothing_to_move">ეს საქაღალდე უკვე მოწესრიგებულია.</string>
+  <string name="organize_plan_summary">%1$s ფაილი %2$s საქაღალდეში</string>
+  <string name="organize_badge_existing">არსებული საქაღალდე</string>
+  <string name="organize_badge_new">ახალი საქაღალდე</string>
+  <string name="organize_folder_count">%1$s ფაილი</string>
+  <string name="organize_apply_cta">%1$s ფაილის დალაგება</string>
+  <string name="organize_applying">ლაგდება…</string>
+  <string name="organize_undo">დაბრუნება</string>
+  <string name="organize_applied_summary">დალაგდა %1$s ფაილი.</string>
+  <string name="organize_undone_summary">%1$s ფაილი თავის ადგილზე დაბრუნდა.</string>
+  <string name="datamap_title">თქვენი მონაცემთა რუკა</string>
+  <string name="datamap_counts">%1$s ფაილი · %2$s თანავარსკვლავედი</string>
+  <string name="datamap_controls_hint">გადაიტანეთ საბრუნებლად · გაშალეთ თითებით გასადიდებლად · შეეხეთ ვარსკვლავს</string>
+  <string name="datamap_reset_view">ხედის განულება</string>
+  <string name="datamap_close">მონაცემთა რუკის დახურვა</string>
+  <string name="datamap_loading">თქვენი ბიბლიოთეკის რუკა იგება…</string>
+  <string name="datamap_empty_title">თქვენი ცა ჯერ მშვიდია</string>
+  <string name="datamap_empty_body">მეტი ფაილის წაკითხვის შემდეგ თქვენი ბიბლიოთეკის თანავარსკვლავედები აქ გამოჩნდება.</string>
+  <string name="datamap_open_file">გახსნა</string>
+  <string name="datamap_all_stars">ყველა</string>
+  <string name="datamap_zoom_in">გადიდება</string>
+  <string name="datamap_zoom_out">დაპატარავება</string>
+  <string name="bento_tools_heading">კოლექციები &amp; წესრიგი</string>
+  <string name="top_clean_action">გასუფთავება</string>
+  <string name="clean_hub_title">გასუფთავება</string>
+  <string name="clean_hub_tab_clean">გასუფთავება</string>
+  <string name="clean_hub_tab_organize">დალაგება</string>
+  <string name="clean_hub_refresh">ხელახლა სკანირება</string>
+  <string name="clean_scanning">ვეძებთ ადგილს, რომლის გათავისუფლებაც შეიძლება…</string>
+  <string name="clean_hero_reclaim_title">გაათავისუფლეთ %1$s-მდე</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s ზედმეტი ასლი &amp; ძველი ეკრანის სურათი მზადაა განსახილველად</string>
+  <string name="clean_hero_large_only_title">%1$s დიდ ფაილებში</string>
+  <string name="clean_hero_large_only_subtitle">დუბლიკატები არ მოიძებნა — თუ ადგილი გჭირდებათ, გადახედეთ %1$s დიდ ფაილს</string>
+  <string name="clean_hero_tidy_title">თქვენი მეხსიერება სუფთაა</string>
+  <string name="clean_hero_tidy_subtitle">დუბლიკატები, სერიული კადრები ან ძველი ეკრანის სურათები არ მოიძებნა.</string>
+  <string name="clean_hero_cta_duplicates">დუბლიკატების ნახვა</string>
+  <string name="clean_hero_cta_similar">მსგავსი ფოტოების ნახვა</string>
+  <string name="clean_hero_cta_screenshots">ძველი ეკრანის სურათების ნახვა</string>
+  <string name="clean_hero_cta_large">დიდი ფაილების ნახვა</string>
+  <string name="clean_hero_cta_organize">საქაღალდეების დალაგება</string>
+  <string name="clean_bucket_exact_title">ზუსტი დუბლიკატები</string>
+  <string name="clean_bucket_exact_sub">იდენტური ასლები, რომლებიც ზედმეტ ადგილს იკავებს</string>
+  <string name="clean_bucket_similar_title">მსგავსი ფოტოები</string>
+  <string name="clean_bucket_similar_sub">სერიული კადრები და თითქმის იდენტური ფოტოები</string>
+  <string name="clean_bucket_similar_go_note">ფოტოების ვიზუალური შედარება ხელმისაწვდომია სრულ ვერსიაში</string>
+  <string name="clean_bucket_large_title">დიდი ფაილები</string>
+  <string name="clean_bucket_large_sub">25 მბ ან უფრო დიდი ფაილები</string>
+  <string name="clean_bucket_screenshots_title">ძველი ეკრანის სურათები</string>
+  <string name="clean_bucket_screenshots_sub">30 დღეზე ძველი ეკრანის სურათები</string>
+  <string name="clean_bucket_groups_meta">%1$s ჯგუფი · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s ფაილი · %2$s</string>
+  <string name="clean_bucket_empty">ვერ მოიძებნა</string>
+  <string name="clean_bucket_detail_empty">აქ გასასუფთავებელი აღარაფერი დარჩა.</string>
+  <string name="clean_match_exact">ზუსტი დამთხვევა</string>
+  <string name="clean_match_similar">%1$s%% მსგავსი</string>
+  <string name="clean_reclaim_amount">%1$s გათავისუფლება</string>
+  <string name="clean_keep_project">დატოვება · პროექტის ფაილი</string>
+  <string name="clean_keep_quality">დატოვება · საუკეთესო ხარისხი</string>
+  <string name="clean_keep_original">დატოვება · ორიგინალი</string>
+  <string name="clean_keep_folder">დატოვება · დალაგებული საქაღალდე</string>
+  <string name="clean_keep_name">დატოვება · ორიგინალი სახელი</string>
+  <string name="clean_keep_larger">დატოვება · უფრო დიდი ფაილი</string>
+  <string name="clean_select_extras">ზედმეტების მონიშვნა</string>
+  <string name="clean_clear_selection">გასუფთავება</string>
+  <string name="clean_trash_cta">%1$s ნაგავში გადატანა (%2$s)</string>
+  <string name="clean_trashing">ნაგავში გადატანა…</string>
+  <string name="clean_trash_confirm_title">გადავიტანოთ %1$s ფაილი ნაგავში?</string>
+  <string name="clean_trash_confirm_body">ეს გაათავისუფლებს %1$s-ს. ნაგავში გადატანილი ფაილების აღდგენა 30 დღის განმავლობაში შეგიძლიათ ტელეფონის ნაგვიდან.</string>
+  <string name="clean_trash_confirm_direct_body">ეს სამუდამოდ წაშლის %1$s ფაილებს, რომლებიც სისტემურ ნაგავს ვერ იყენებს. გაგრძელებამდე შეამოწმეთ მონიშვნა.</string>
+  <string name="clean_trash_confirm_action">ნაგავში გადატანა</string>
+  <string name="clean_trash_cancel">გაუქმება</string>
+  <string name="clean_trash_done">%1$s ფაილი გადავიდა ნაგავში (გათავისუფლდა %2$s).</string>
+  <string name="clean_trash_partial_error">%1$s ფაილის გადატანა ვერ მოხერხდა. შეამოწმეთ მეხსიერებაზე წვდომა და სცადეთ ხელახლა.</string>
+  <string name="organize_folder_label">საქაღალდე</string>
+  <string name="organize_choose_folder">საქაღალდის არჩევა</string>
+  <string name="organize_strategy_short_smart">ჭკვიანი</string>
+  <string name="organize_strategy_short_type">ტიპი</string>
+  <string name="organize_strategy_short_date">თარიღი</string>
+  <string name="clean_preview_action">ფაილის წინასწარ ნახვა</string>
+  <string name="clean_preview_open_external">აპში გახსნა</string>
+  <string name="clean_preview_share">გაზიარება</string>
+  <string name="clean_preview_close">დახურვა</string>
+  <string name="clean_preview_private_title">პირადი ფოტო დამალულია</string>
+  <string name="clean_preview_private_reveal">სანახავად შეეხეთ</string>
+  <string name="clean_preview_unavailable">ამ ფაილის ტიპისთვის ვიზუალური წინასწარი ნახვა მიუწვდომელია.</string>
+  <string name="clean_bucket_one_group">1 ჯგუფი · %1$s</string>
+  <string name="clean_bucket_one_file">1 ფაილი · %1$s</string>
+  <string name="clean_badge_keep_short">დატოვება</string>
+  <string name="clean_reason_project_short">პროექტის ფაილი</string>
+  <string name="clean_reason_quality_short">საუკეთესო ხარისხი</string>
+  <string name="clean_reason_original_short">ორიგინალი</string>
+  <string name="clean_reason_folder_short">დალაგებული საქაღალდე</string>
+  <string name="clean_reason_name_short">ორიგინალი სახელი</string>
+  <string name="clean_reason_larger_short">უფრო დიდი ფაილი</string>
+  <string name="clean_compare_action">შედარება</string>
+  <string name="clean_compare_title">ფოტოების შედარება</string>
+  <string name="clean_compare_top_label">ზედა</string>
+  <string name="clean_compare_bottom_label">ქვედა</string>
+  <string name="clean_compare_copy_of">ასლი %1$s / %2$s</string>
+  <string name="clean_compare_pinch_hint">გაშალეთ თითებით სინქრონული გადიდებისთვის</string>
+  <string name="clean_compare_keep_top">ზედა დატოვება</string>
+  <string name="clean_compare_keep_bottom">ქვედა დატოვება</string>
+  <string name="clean_compare_keep_both">ორივეს დატოვება</string>
+  <string name="clean_compare_zoom_reset">მასშტაბის განულება</string>
+  <string name="clean_tile_select_trash">ნაგვისთვის მონიშვნა</string>
+  <string name="clean_tile_selected_trash">მონიშნულია ნაგვისთვის</string>
+  <string name="clean_section_visual_media">ფოტოები &amp; ვიდეოები</string>
+  <string name="clean_section_other_files">დოკუმენტები &amp; სხვა ფაილები</string>
+  <string name="clean_deselect_all">მონიშვნის მოხსნა</string>
+  <string name="clean_select_duplicates">დუბლიკატების მონიშვნა</string>
+  <string name="clean_select_all">ყველას მონიშვნა</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ბუნდოვნად აჩვენებს წინასწარ ხედებს, რომლებიც შეიძლება პირადი იყოს. სანახავად შეეხეთ. ამის გამორთვა პარამეტრებში შეგიძლიათ.</string>
+  <string name="models_eyebrow">ერთჯერადი ჩამოტვირთვა</string>
+  <string name="models_title">ძიების მოდელების მიღება</string>
+  <string name="models_body">თუ შეგიძლიათ, გამოიყენეთ Wi-Fi: ერთი %1$d მბ ფაილი ერთხელ ჩამოიტვირთება. სახელები და სიტყვები მაშინვე მუშაობს. აზრობრივი ძიება უმჯობესდება <xliff:g id="app_name" example="Trawl">%2$s</xliff:g>-ის სწავლასთან ერთად, განსაკუთრებით ღამით დამტენზე.</string>
+  <string name="models_get">მოდელების მიღება (%1$d მბ)</string>
+  <string name="models_search_installed">ძიების მოდელი დაყენებულია.</string>
+  <string name="models_missing_packs">ძიების მოდელი დაყენებულია. აკლია პაკეტები: %1$s.</string>
+  <string name="models_missing_full_bundle">ამ პაკეტების ცალ-ცალკე ჩამოტვირთვა აქ მიუწვდომელია. დასამატებლად აიღეთ სრული ნაკრები.</string>
+  <string name="models_get_full_bundle">სრული ნაკრების მიღება (%1$d მბ)</string>
+  <string name="models_refused_installed_safe">ჩამოტვირთული ფაილის გამოყენება ვერ მოხერხდა. თქვენი დაყენებული ძიების მოდელი უცვლელად დარჩა.</string>
+  <string name="models_choose">ფაილის არჩევა</string>
+  <string name="models_hint_choose">ფაილი უკვე გაქვთ? აირჩიეთ თქვენი ტელეფონიდან.</string>
+  <string name="models_hint_access">ფაილებზე წვდომის დაშვების შემდეგ, ჩამოტვირთვის დასრულებისთანავე <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ფაილს თავისით დაამატებს. ან გამოიყენეთ „ფაილის არჩევა“.</string>
+  <string name="models_hint_wait">ჩამოტვირთვის დასრულებისას <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ფაილს თავისით დაამატებს. შეგიძლიათ ახლავე დაიწყოთ.</string>
+  <string name="models_no_browser">ამ ტელეფონზე ბრაუზერი ვერ მოიძებნა. ფაილი სხვა გზით გადაიტანეთ და შემდეგ აქედან აირჩიეთ.</string>
+  <string name="models_downloading">იტვირთება… ამ დრომდე %1$s</string>
+  <string name="models_installing_pct">მოდელები მოწმდება და ემატება… %1$d%%</string>
+  <string name="models_installing">მოდელები მოწმდება და ემატება…</string>
+  <string name="models_cancel">გაუქმება</string>
+  <string name="models_done">მოდელები დაყენებულია. ძიება მზადაა.</string>
+  <string name="models_done_already">მოდელები უკვე დაყენებულია.</string>
+  <string name="models_ok">კარგი</string>
+  <string name="models_free_question">წაიშალოს ჩამოტვირთული ფაილი %1$s-ის გასათავისუფლებლად?</string>
+  <string name="models_free_yes">დიახ, წაშალე</string>
+  <string name="models_free_no">არა, დატოვე</string>
+  <string name="models_try_again">ხელახლა ცდა</string>
+  <string name="models_refused_wrong_class">ეს ფაილი სხვა ტიპის ტელეფონისთვისაა. ამ ტელეფონისთვის შესაბამისის ჩამოსატვირთად გამოიყენეთ „მოდელების მიღება“.</string>
+  <string name="models_refused_damaged">ჩამოტვირთული ფაილი დაზიანებულია, ამიტომ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-მა არ გამოიყენა. ჩამოტვირთეთ ხელახლა და სცადეთ.</string>
+  <string name="models_refused_incomplete">ჩამოტვირთვა არ დასრულდა. ხელახლა დააჭირეთ ჩამოტვირთვის ღილაკს, რომ ბრაუზერმა გააგრძელოს.</string>
+  <string name="models_refused_incomplete_progress">ჩამოიტვირთა %1$d / %2$d მბ.</string>
+  <string name="models_refused_unreadable">ფაილი ვერ გაიხსნა. შეამოწმეთ, რომ ის კვლავ ტელეფონშია, და ხელახლა სცადეთ.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-მა ვერ დაადასტურა, რომ ეს ფაილი ნამდვილია, ამიტომ არ გამოიყენა. ხელახლა ჩამოსატვირთად გამოიყენეთ „მოდელების მიღება“.</string>
+  <string name="models_refused_older">ეს ფაილი უფრო ძველია, ვიდრე ტელეფონში უკვე დაყენებული მოდელები, ამიტომ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-მა უფრო ახლები დატოვა.</string>
+  <string name="models_refused_no_space">ამ ტელეფონზე საკმარისი თავისუფალი ადგილი არ არის. გაათავისუფლეთ დაახლოებით %1$d მბ და ხელახლა სცადეთ.</string>
+  <string name="models_refused_cancelled">შეჩერდა. არაფერი შეცვლილა.</string>
+  <string name="models_choice_title">აირჩიეთ, რამდენი ჩამოიტვირთოს</string>
+  <string name="models_choice_standard">სტანდარტული: %1$d მბ (რეკომენდებული)</string>
+  <string name="models_choice_standard_hint">საუკეთესო ძიება ყველა ენაზე, მეტყველების ამოცნობა ვიდეოებსა და ხმოვან შეტყობინებებში.</string>
+  <string name="models_choice_save">ტრაფიკის დაზოგვა: %1$d მბ</string>
+  <string name="models_choice_save_hint">ინგლისურენოვანი ძიება ისევე კარგია; ლუგანდა და სუაჰილი ფოტოძიება სუსტია; ვიდეოებსა და ხმოვან შეტყობინებებში მეტყველება არ იკითხება. დანარჩენის დამატება მოგვიანებით შეგიძლიათ.</string>
+  <string name="models_choice_switch_standard">სტანდარტულის არჩევა (%1$d მბ)</string>
+  <string name="models_choice_switch_save">ტრაფიკის დაზოგვის არჩევა (%1$d მბ)</string>
+  <string name="models_pack_title">თქვენი მოდელის პაკეტი</string>
+  <string name="models_pack_save_body">დაყენებული გაქვთ „ტრაფიკის დაზოგვის“ პაკეტი. ინგლისურენოვანი ძიება ისევე კარგია; ლუგანდა და სუაჰილი ფოტოძიება სუსტია, ხოლო ვიდეოებსა და ხმოვან შეტყობინებებში მეტყველება არ იკითხება.</string>
+  <string name="models_pack_standard_body">დაყენებული გაქვთ „სტანდარტული“ პაკეტი: საუკეთესო ძიება ყველა ენაზე და მეტყველების ამოცნობა ვიდეოებსა და ხმოვან შეტყობინებებში.</string>
+  <string name="models_pack_upgrade_note">სტანდარტული პაკეტის დამატება <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ს თქვენს ფაილებს უკეთესი მოდელით ხელახლა წააკითხებს. ფაილების სია რჩება: სახელით ძიება და ფოტოების სწრაფი მიმოხილვა კვლავ მუშაობს. დოკუმენტებსა და ეკრანის სურათებში არსებული სიტყვები და აზრობრივი ძიება თითოეული ფაილის წაკითხვასთან ერთად დაბრუნდება — უმჯობესია დამუხტვისას.</string>
+  <string name="models_pack_get_standard">სტანდარტული პაკეტის მიღება (%1$d მბ)</string>
+  <string name="models_pack_upgraded">სტანდარტული პაკეტი დაყენდა. გამოყენების დასაწყებად დახურეთ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> და ხელახლა გახსენით. შემდეგ ის თქვენს ფაილებს უკეთესი მოდელით ხელახლა წაიკითხავს. ფაილების სახელები და ფოტოების სწრაფი ძიება მუშაობს; დოკუმენტებსა და ეკრანის სურათებში არსებული სიტყვები წაკითხვასთან ერთად დაბრუნდება.</string>
+  <string name="models_update_title">ხელმისაწვდომია უკეთესი მოდელი</string>
+  <string name="models_update_body_reread">მისი დამატებით <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> თქვენს ფაილებს ხელახლა წაიკითხავს. ეს ტელეფონის დამუხტვისას ხდება და ძიება კვლავ მუშაობს.</string>
+  <string name="models_update_body_light">მისი დამატება <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ს თქვენი ფაილების ხელახლა წაკითხვას არ დაავალებს.</string>
+  <string name="models_update_get">განახლების მიღება (%1$d მბ)</string>
+  <string name="models_update_not_now">ახლა არა</string>
+  <string name="err_out_of_memory">ამ მოქმედებისთვის <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ს მეხსიერება არ ეყო. სცადეთ მცირე საქაღალდე ან დახურეთ სხვა აპები და სცადეთ ხელახლა.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ს არ აქვს წვდომა ერთ-ერთ ამ ფაილზე ან საქაღალდეზე.</string>
+  <string name="err_file_missing">ერთ-ერთი ფაილი გადაადგილდა ან წაიშალა, სანამ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> დაასრულებდა.</string>
+  <string name="err_disk_full">ეს მეხსიერება სავსეა. გაათავისუფლეთ ცოტა ადგილი და ხელახლა სცადეთ.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> დაკავებულია თქვენი ბიბლიოთეკის განახლებით. დაიცადეთ ცოტა და ხელახლა სცადეთ.</string>
+  <string name="err_generic_action_failed">რაღაც არასწორად წავიდა. დაიცადეთ ცოტა და ხელახლა სცადეთ.</string>
+  <string name="pack_size_mb">%1$d მბ</string>
+  <string name="pack_speech_name">მეტყველების ძიება</string>
+  <string name="pack_speech_benefit">პოულობს ვიდეოებსა და ხმოვან შეტყობინებებში ნათქვამს: სწორი ფაილი %2$d%%-ის ნაცვლად %1$d%% შემთხვევაში პირველი გამოდის.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">წაკითხვისას ვიდეოს ყოველ წუთს დაახლოებით %1$d წამს უმატებს. ჯერჯერობით მხოლოდ ინგლისური მეტყველება.</item>
+    <item quantity="other">წაკითხვისას ვიდეოს ყოველ წუთს დაახლოებით %1$d წამს უმატებს. ჯერჯერობით მხოლოდ ინგლისური მეტყველება.</item>
+  </plurals>
+  <string name="pack_quicklook_name">ფოტოების სწრაფი მიმოხილვა</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">მთელ თქვენს გალერეას საათების ნაცვლად წუთებში ხდის აზრობრივად ძიებადს: ბიუჯეტურ ტელეფონზე საათში %2$d-ის ნაცვლად დაახლოებით %1$s ფოტო (ინგლისური ძიებები). სრული ხარისხი ფონზე ემატება.</item>
+    <item quantity="other">მთელ თქვენს გალერეას საათების ნაცვლად წუთებში ხდის აზრობრივად ძიებადს: ბიუჯეტურ ტელეფონზე საათში %2$d-ის ნაცვლად დაახლოებით %1$s ფოტო (ინგლისური ძიებები). სრული ხარისხი ფონზე ემატება.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">მხოლოდ ინგლისური ძიებები: სხვა ენებზე ძიება სრულ წაკითხვას ელოდება. მუშაობისას სრული წაკითხვა დაახლოებით %1$d%%-ით ნელდება და ცოტა მეტ მეხსიერებას იყენებს.</string>
+  <string name="pack_privacy_name">პირადულის მსგავსი წინასწარი ხედების დაბუნდოვნება</string>
+  <string name="pack_privacy_benefit">აბუნდოვნებს იმ ფოტოების მცირე ხედს, რომლებიც პირადულს ჰგავს (სიშიშვლე, საცვლები), რათა მხარს მიღმა შემხედველმა ნაკლები დაინახოს. სანახავად შეეხეთ. მხოლოდ აბუნდოვნებს: შედეგებიდან არაფერი იმალება ან გადადის.</string>
+  <string name="pack_privacy_cost">შეიძლება ორივე მხარეს შეცდეს და სამედიცინო ფოტოებიც (გამონაყარი, მეძუძური დედა) დაიბუნდოვნოს. დამუხტვისას ფონურად კითხულობს და მუშაობისას სრულ წაკითხვას დაახლოებით %1$d%%-ით ანელებს.</string>
+  <string name="pack_privacy_recommended">რეკომენდებულია, თუ სწრაფი ძიების პანელს იყენებთ</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> არასდროს შედის ინტერნეტში, ამიტომ ამას თავად ვერ ჩამოტვირთავს. მიიღეთ ფაილი %1$s (%2$s) Crane AI Labs-იდან და დააკოპირეთ ამ ტელეფონის ჩამოტვირთვების საქაღალდეში. შემდეგ დააჭირეთ „დაყენება“: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> შეამოწმებს და დაამატებს ფაილს. შემდეგ .zip შეგიძლიათ წაშალოთ.</string>
+  <string name="pack_how_to_add_play">„დაყენება“-ზე დაჭერისას Play გადმოგცემთ %1$s (%2$s)-ს. სხვა არაფერია საჭირო.</string>
+  <string name="notif_channel_name">თქვენი ტელეფონის შესწავლა</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> თქვენს ტელეფონს სწავლობს</string>
+  <string name="notif_getting_ready">მზადდება…</string>
+  <string name="notif_reading_photo">ფოტო იკითხება</string>
+  <string name="notif_reading_screenshot">ეკრანის სურათი იკითხება</string>
+  <string name="notif_reading_video">ვიდეო იკითხება</string>
+  <string name="notif_reading_document">დოკუმენტი იკითხება</string>
+  <string name="notif_reading_recording">ჩანაწერი იკითხება</string>
+  <string name="notif_reading_file">ფაილი იკითხება</string>
+  <string name="notif_waiting_polite">ელოდება, სანამ ტელეფონს იყენებთ</string>
+  <string name="notif_waiting_other_app">ელოდება, სანამ სხვა აპს იყენებთ</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">თქვენი ინდექსი იხსნება</string>
+  <string name="index_opening_detail">ინდექსის მომზადებისთანავე შედეგები გამოჩნდება.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-მა ინდექსი ვერ გახსნა; ხელახლა ცდის</string>
+  <string name="open_problem_busy">მას სხვა დავალება იყენებს. მალე ხელახლა სცდის.</string>
+  <string name="open_problem_storage_full">ტელეფონის მეხსიერება სავსეა. მალე ხელახლა სცდის.</string>
+  <string name="open_problem_io">ტელეფონმა ის ვერ წაიკითხა. მალე ხელახლა სცდის.</string>
+  <string name="open_problem_memory">ტელეფონს ოპერატიული მეხსიერება აკლია. მალე ხელახლა სცდის.</string>
+  <string name="open_problem_other">მალე ხელახლა სცდის.</string>
+  <string name="open_problem_detail">თქვენი წინა შედეგები დაცულია და არაფერი წაშლილა. თავისით ხელახლა ცდის, ან დააჭირეთ „ხელახლა ცდა“.</string>
+  <string name="keep_action">შესწავლის გაგრძელება ახლა</string>
+  <string name="keep_action_hint">ეკრანს ჩაბნელებულსა და ჩართულს ტოვებს, რომ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-მა ისწავლოს, სანამ ტელეფონს არ იყენებთ. უმჯობესია დამტენზე. მუშაობისას ტელეფონი განბლოკილი რჩება, ამიტომ ეს მხოლოდ სანდო ადგილას გააკეთეთ.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> თქვენს ფაილებს სწავლობს</string>
+  <string name="keep_counts">%2$s ფაილიდან %1$s გააზრებულია</string>
+  <string name="keep_time_left">დარჩენილი დრო: %1$s</string>
+  <string name="keep_time_unknown">ითვლება, რამდენი დრო დასჭირდება</string>
+  <string name="keep_charging">იმუხტება</string>
+  <string name="keep_on_battery">არ იმუხტება. დამტენზე უფრო სწრაფად მუშაობს.</string>
+  <string name="keep_unlocked">სანამ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> სწავლობს, ეკრანი ჩართულია და ტელეფონი განბლოკილია. დატოვეთ მხოლოდ სანდო ადგილას.</string>
+  <string name="keep_tap_to_stop">შესაჩერებლად შეეხეთ ნებისმიერ ადგილს</string>
+  <string name="keep_stop_done_title">ყველაფერი მზადაა</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-მა ყველა თქვენი ფაილი შეისწავლა. ძიებამ ახლა ყველა იცის.</string>
+  <string name="keep_stop_battery_title">შეჩერდა: ელემენტი დაბალია</string>
+  <string name="keep_stop_battery">ელემენტი 20 პროცენტზე ნაკლებია. შეაერთეთ დამტენი და პროგრესის ეკრანიდან ხელახლა დაიწყეთ.</string>
+  <string name="keep_stop_hot_title">შეჩერდა: ტელეფონი გაცხელდა</string>
+  <string name="keep_stop_hot">ტელეფონი ზედმეტად გაცხელდა, ამიტომ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> გაჩერდა გასაგრილებლად. მოგვიანებით შეგიძლიათ ხელახლა დაიწყოთ.</string>
+  <string name="keep_stop_unplugged_title">შეჩერდა: დამტენი გამოერთდა</string>
+  <string name="keep_stop_unplugged">შეაერთეთ დამტენი და პროგრესის ეკრანიდან ხელახლა დაიწყეთ.</string>
+  <string name="keep_stop_charger_title">დამტენს ელოდება</string>
+  <string name="keep_stop_charger">ელემენტზე <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> მხოლოდ მსუბუქ სამუშაოს ასრულებს და ის დასრულებულია. შეაერთეთ დამტენი და ხელახლა დაიწყეთ.</string>
+  <string name="keep_stop_paused_title">შეჩერდა: შესწავლა დაპაუზებულია</string>
+  <string name="keep_stop_paused">მიზეზის სანახავად და გასაგრძელებლად გახსენით პროგრესის ეკრანი <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ში.</string>
+  <string name="keep_screen_will_sleep">ეკრანი ახლა ჩვეულებრივად თავისით ჩაქრება.</string>
+  <string name="keep_close">დახურვა</string>
+  <string name="section_photos_videos_count">ფოტოები და ვიდეოები (%1$d)</string>
+  <string name="scope_add_files">ფაილების დამატება</string>
+  <string name="scope_added_files_one">მონიშნული ფაილებიდან დაემატა 1 საქაღალდე</string>
+  <string name="scope_added_files_many">მონიშნული ფაილებიდან დაემატა %1$d საქაღალდე</string>
+  <string name="scope_added_files_partial">დაემატა %1$d საქაღალდე; %2$d მხარდაუჭერელი ან ღრუბლოვანი ფაილი გამოტოვებულია.</string>
+  <string name="scope_add_files_bad">ამ ფაილების საქაღალდე ვერ წაიკითხა. აირჩიეთ ამ მოწყობილობაზე შენახული ფაილები და არა მხოლოდ ღრუბლოვანი.</string>
+  <string name="action_more_for_file">მეტი მოქმედება %1$s-სთვის</string>
+  <string name="action_open_containing_folder">მშობელი საქაღალდის გახსნა</string>
+  <string name="action_copy_file_path">ფაილის მისამართის კოპირება</string>
+  <string name="action_open_with">გახსნა სხვა აპით…</string>
+  <string name="snack_path_copied">ფაილის მისამართი დაკოპირდა</string>
+  <string name="snack_no_folder_app">ამ საქაღალდის გასახსნელად ფაილების მენეჯერი ვერ მოიძებნა.</string>
+  <string name="report_copy">ანგარიშის კოპირება</string>
+  <string name="report_copied">ანგარიში დაკოპირდა</string>
+  <string name="player_play">დაკვრა</string>
+  <string name="player_pause">პაუზა</string>
+  <string name="player_rewind_10">10 წამით უკან</string>
+  <string name="player_forward_10">10 წამით წინ</string>
+  <string name="player_jump_match">%1$s-ზე გადასვლა</string>
+  <string name="player_open_external">აპში გახსნა</string>
+  <string name="player_error">ამ ფაილის აქ დაკვრა ვერ მოხერხდა.</string>
+  <string name="player_loading">დაკვრა იტვირთება…</string>
+  <string name="player_seek_position">დაკვრის პოზიცია</string>
+  <string name="action_preview">წინასწარ ნახვა</string>
+  <string name="action_show_preview">წინასწარი ნახვის ჩვენება</string>
+  <string name="preview_loading">წინასწარი ნახვა იტვირთება…</string>
+  <string name="preview_unavailable">ამ ფაილისთვის წინასწარი ნახვა მიუწვდომელია.</string>
+  <string name="preview_empty">ეს ფაილი ცარიელია.</string>
+  <string name="preview_truncated">ნაჩვენებია პირველი %1$d მწკრივი</string>
+  <string name="preview_bytes_truncated">ნაჩვენებია ამ ფაილის საწყისი ნაწილი</string>
+  <string name="preview_rows_cols">%1$d მწკრივი · %2$d სვეტი</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> დაბლოკილია</string>
+  <string name="lock_body">განბლოკეთ ტელეფონის თითის ანაბეჭდით, სახით, PIN-ით ან გრაფიკული გასაღებით.</string>
+  <string name="lock_button">განბლოკვა</string>
+  <string name="quick_device_locked">საძიებლად განბლოკეთ თქვენი ტელეფონი.</string>
+  <string name="lock_prompt_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ის განბლოკვა</string>
+  <string name="lock_prompt_subtitle">გამოიყენეთ ტელეფონის ეკრანის ბლოკირება</string>
+  <string name="settings_section_privacy">კონფიდენციალურობა</string>
+  <string name="privacy_lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ის დაბლოკვა</string>
+  <string name="privacy_lock_hint">რამის ჩვენებამდე მოითხოვს თითის ანაბეჭდს, სახეს, PIN-ს ან გრაფიკულ გასაღებს.</string>
+  <string name="privacy_lock_needs_screen_lock">ჯერ დააყენეთ ეკრანის ბლოკირება თქვენს ტელეფონზე (პარამეტრები, უსაფრთხოება). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> იმავე ბლოკირებას იყენებს.</string>
+  <string name="privacy_lock_on_prompt"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ის ბლოკირების ჩართვა</string>
+  <string name="privacy_lock_off_prompt"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ის ბლოკირების გამორთვა</string>
+  <string name="privacy_lock_after_title">ხელახლა დაბლოკვის დრო</string>
+  <string name="privacy_lock_after_now">ყოველ ჯერზე</string>
+  <string name="privacy_lock_after_minutes">%1$d წთ</string>
+  <string name="privacy_lock_after_hint">რამდენ ხანს შეიძლება დარჩეს <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ფონურ რეჟიმში ხელახლა მოთხოვნამდე. ეკრანის ჩაქრობისასაც იბლოკება.</string>
+  <string name="privacy_recents_title">დამალე <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ბოლო აპებში</string>
+  <string name="privacy_recents_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ის ბარათი ბოლო აპების სიაში ცარიელი ჩანს. ამასთან ერთად <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ის ეკრანის სურათების გადაღებაც იბლოკება.</string>
+  <string name="privacy_show_title">პირადი შედეგების ჩვენება</string>
+  <string name="privacy_show_hint">გამორთულია: მგრძნობიარედ მონიშნული ფაილები და პირადი საქაღალდეების ფაილები განბლოკვამდე არ ჩანს შედეგებსა და სწრაფ პანელში.</string>
+  <string name="privacy_show_prompt">პირადი შედეგების ჩვენება</string>
+  <string name="privacy_pin_note">ვინც თქვენი ტელეფონის PIN იცის, შეძლებს პირადი შედეგების ნახვას. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ს საკუთარი PIN არ აქვს.</string>
+  <string name="privacy_no_screen_lock_note">თქვენს ტელეფონს ეკრანის ბლოკირება არ აქვს, ამიტომ ვისაც ხელში ჩაუვარდება, შეუძლია გახსნას <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> და ყველაფერი ნახოს. დასაცავად დააყენეთ ეკრანის ბლოკირება.</string>
+  <string name="privacy_folders_title">პირადი საქაღალდეები</string>
+  <string name="privacy_folders_hint">პირად საქაღალდეში არსებული ყველა ფაილი მგრძნობიარედ ითვლება. გამორიცხული საქაღალდეებისგან განსხვავებით, ის მაინც იკითხება, რათა განბლოკვის შემდეგ მოძებნოთ.</string>
+  <string name="privacy_folders_empty">პირადი საქაღალდეები არ არის.</string>
+  <string name="privacy_folders_add">პირადი საქაღალდის დამატება</string>
+  <string name="privacy_folders_bad">ეს საქაღალდე პირადად ვერ მოინიშნება. აირჩიეთ საქაღალდე ტელეფონის ძირითადი მეხსიერებიდან.</string>
+  <string name="privacy_folders_remove">%1$s აღარ იყოს პირადი</string>
+  <string name="privacy_folders_remove_prompt">საქაღალდე აღარ იყოს პირადი</string>
+  <string name="onb_lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ის დაბლოკვა (არასავალდებულო)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ს შეუძლია რამის ჩვენებამდე მოითხოვოს ტელეფონის თითის ანაბეჭდი, სახე, PIN ან გრაფიკული გასაღები, რათა სხვამ ვერ იძიოს. ამის შეცვლა პარამეტრებში შეგიძლიათ.</string>
+  <string name="onb_lock_action">ბლოკირების ჩართვა</string>
+  <string name="onb_lock_on">ბლოკირება ჩართულია</string>
+  <string name="onb_lock_no_screen_lock">თქვენს ტელეფონზე ეკრანის ბლოკირება ჯერ არ არის დაყენებული. გამოსაყენებლად დააყენეთ ტელეფონის პარამეტრებში.</string>
+  <string name="privacy_hidden_chip">%1$d დამალული</string>
+  <string name="privacy_hidden_action">ჩვენება</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">%1$d პირადი შედეგი დამალულია. განსაბლოკად და სანახავად ორჯერ შეეხეთ.</item>
+    <item quantity="other">%1$d პირადი შედეგი დამალულია. განსაბლოკად და სანახავად ორჯერ შეეხეთ.</item>
+  </plurals>
+  <string name="privacy_shown_chip">პირადი შედეგები ნაჩვენებია</string>
+  <string name="privacy_shown_action">დამალვა</string>
+  <string name="privacy_reveal_title">პირადი შედეგების ჩვენება</string>
+  <string name="privacy_reveal_subtitle">გამოიყენეთ ტელეფონის ეკრანის ბლოკირება</string>
+  <string name="action_mark_sensitive">პირადად მონიშვნა</string>
+  <string name="action_unmark_sensitive">არ არის პირადი</string>
+  <string name="snack_marked_sensitive">მონიშნულია პირადად. ახლა დამალულია შედეგებიდან.</string>
+  <string name="snack_unmarked_sensitive">აღარ არის პირადი.</string>
+  <string name="sensitive_share_title">გავაზიაროთ პირადი ფაილი?</string>
+  <string name="sensitive_share_body">ეს ფაილი პირადად გაქვთ მონიშნული. ვინც მიიღებს, შეუძლია შეინახოს და სხვებს გადაუგზავნოს.</string>
+  <string name="sensitive_share_confirm">გაზიარება</string>
+  <string name="sensitive_copy_title">დავაკოპიროთ პირადი ფაილი?</string>
+  <string name="sensitive_copy_body">ეს ფაილი პირადად გაქვთ მონიშნული. სადაც ჩასვამთ, თავად ფაილი გადაეცემა.</string>
+  <string name="sensitive_copy_confirm">კოპირება</string>
+  <string name="sensitive_cancel">გაუქმება</string>
+  <string name="settings_section_previews">წინასწარი ხედები</string>
+  <string name="settings_blur_title">პირადულის მსგავსი ხედების დაბუნდოვნება</string>
+  <string name="settings_blur_hint">ავტომატურია, ამიტომ შეიძლება შეცდეს. მხოლოდ მცირე სურათი ბუნდოვნდება; ფაილი მაინც იძებნება. სანახავად თვალის ხატულას შეეხეთ.</string>
+  <string name="settings_blur_panel_title">დაბუნდოვნება სწრაფ ძიებაში</string>
+  <string name="settings_blur_panel_hint">ავტომატურია, ამიტომ შეიძლება შეცდეს. ნაგულისხმევად ჩართულია, რადგან პანელი სხვა აპების ზემოთ იხსნება. სურათის სანახავად ტელეფონის განბლოკვაა საჭირო.</string>
+  <string name="settings_blur_needs_pack">საჭიროებს ქვემოთ მოცემულ დამატებას „პირადულის მსგავსი წინასწარი ხედების დაბუნდოვნება“. მის დამატებამდე არაფერი დაბუნდოვნდება.</string>
+  <string name="action_show_picture">სურათის ჩვენება</string>
+  <string name="preview_hidden">წინასწარი ხედი დამალულია, შეიძლება პირადი იყოს</string>
+  <string name="preview_checking">წინასწარი ხედი დამალულია შემოწმებამდე</string>
+  <string name="quick_unlock_to_show">ამ სურათის სანახავად განბლოკეთ ტელეფონი.</string>
+  <string name="quick_name">სწრაფი ძიება</string>
+  <string name="quick_shortcut_long">ფაილების სწრაფი ძიება</string>
+  <string name="quick_widget_hint">მოძებნეთ თქვენს ფაილებში</string>
+  <string name="quick_widget_description">ძიების ველი, რომელიც <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ის სწრაფ ძიებას მიმდინარე აპის ზემოთ ხსნის.</string>
+  <string name="quick_hint">მოძებნეთ თქვენს ფაილებში</string>
+  <string name="quick_close">სწრაფი ძიების დახურვა</string>
+  <string name="quick_clear">გასუფთავება</string>
+  <string name="quick_nothing">„%1$s“-ზე ვერაფერი მოიძებნა.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ჯერ კიდევ სწავლობს თქვენს ფაილებს, ამიტომ ეს შეიძლება შეიცვალოს.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ს თქვენი ფაილები ჯერ არ წაუკითხავს. დასაწყებად გახსენით <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_open_findr"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ის გახსნა</string>
+  <string name="quick_still_meaning">აზრობრივი ძიება…</string>
+  <string name="quick_copied">დაკოპირდა. ჩასვით ჩატში.</string>
+  <string name="quick_copy_failed">ამ ფაილის კოპირება ვერ მოხერხდა.</string>
+  <string name="quick_no_app">ამ ფაილს ვერცერთი აპი ვერ ხსნის.</string>
+  <string name="quick_add_tile_title">დავამატოთ „სწრაფი ძიება“ სწრაფ პარამეტრებში?</string>
+  <string name="quick_add_tile_body">ასე ნებისმიერი აპიდან ორი ჩამოსმით შეძლებთ ფაილების მოძებნას.</string>
+  <string name="quick_add_tile_yes">ღილაკის დამატება</string>
+  <string name="quick_add_tile_no">ახლა არა</string>
+  <string name="quick_widget_hint_expanded">მოძებნეთ ფოტო, PDF, ხმა…</string>
+  <string name="quick_widget_chip_photos">ფოტოები</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">ეკრანი</string>
+  <string name="quick_widget_chip_voice">ხმა</string>
+  <string name="quick_widget_chip_video">ვიდეო</string>
+  <string name="quick_full_app">სრული აპი</string>
+  <string name="quick_settings_card_title">ძიება მთავარი ეკრანიდან</string>
+  <string name="quick_settings_card_body">დაამატეთ ძიების ველი მთავარ ეკრანზე, რომ ფოტოები, ქვითრები და ჩანაწერები ნებისმიერი აპიდან იპოვოთ.</string>
+  <string name="quick_settings_add_widget">მთავარ ეკრანზე დამატება</string>
+  <string name="quick_settings_add_tile">სწრაფი პარამეტრების ღილაკის დამატება</string>
+  <string name="quick_settings_pin_manual_hint">დიდხანს დააჭირეთ მთავარ ეკრანს, გახსენით ვიჯეტები და აირჩიეთ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">ძიების ველის განსათავსებლად შეამოწმეთ მთავარი ეკრანი.</string>
+  <string name="quick_settings_tile_added">სწრაფი ძიების ღილაკი დაემატა.</string>
+  <string name="quick_share_action">გაზიარება</string>
+  <string name="quick_calc_label">შედეგი</string>
+  <string name="quick_calc_copy">კოპირება</string>
+  <string name="quick_calc_copied">დაკოპირდა</string>
+  <string name="settings_storage_remove_named"><xliff:g id="item" example="Speech pack">%1$s</xliff:g>-ის წაშლა</string>
+  <string name="licences_show_named"><xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g>-ის სრული ტექსტის ჩვენება</string>
+  <string name="licences_hide_named"><xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g>-ის სრული ტექსტის დამალვა</string>
+  <string name="sheet_error_word">ხარვეზი</string>
+  <string name="action_find_similar">მსგავსების პოვნა</string>
+  <string name="action_find_similar_help">„მსგავსების პოვნა“ აჩვენებს ამის მსგავს ფოტოებს.</string>
+  <string name="similar_chip">%1$s-ის მსგავსი</string>
+  <string name="similar_remove">მსგავსების ძიების შეწყვეტა</string>
+  <string name="similar_nothing_body">თქვენს ფაილებში %1$s-ის მსგავსი ჯერ არაფერია.</string>
+  <string name="sort_best">საუკეთესო დამთხვევა</string>
+  <string name="sort_newest">შეცვლის თარიღი (უახლესი)</string>
+  <string name="sort_oldest">შეცვლის თარიღი (უძველესი)</string>
+  <string name="sort_created_newest">შექმნის თარიღი (უახლესი)</string>
+  <string name="sort_created_oldest">შექმნის თარიღი (უძველესი)</string>
+  <string name="sort_largest">უდიდესი</string>
+  <string name="sort_smallest">უმცირესი</string>
+  <string name="sort_name">ა-დან ჰ-მდე</string>
+  <string name="sort_chip_best">დამთხვევა</string>
+  <string name="sort_chip_newest">უახლესი</string>
+  <string name="sort_chip_oldest">უძველესი</string>
+  <string name="sort_chip_created_newest">შექმნილი</string>
+  <string name="sort_chip_created_oldest">შექმნილი</string>
+  <string name="sort_chip_largest">უდიდესი</string>
+  <string name="sort_chip_smallest">უმცირესი</string>
+  <string name="sort_chip_name">სახელი</string>
+  <string name="sort_group">დალაგება</string>
+  <string name="subtype_group">ფაილის ტიპი</string>
+  <string name="subtype_all">ყველა ტიპი</string>
+  <string name="subtype_remove">ფაილის ტიპის ფილტრის მოხსნა</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">ტექსტი &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">ტექსტი / MD</string>
+  <string name="subtype_code_menu">კოდი &amp; მონაცემები (.json, .xml, …)</string>
+  <string name="subtype_code_chip">კოდი / მონაცემები</string>
+  <string name="view_mode_group">ჩვენების რეჟიმი</string>
+  <string name="view_grid">ბადე</string>
+  <string name="view_list">სია</string>
+  <string name="label_modified_short">შეცვლ. %1$s</string>
+  <string name="label_created_short">შექმნ. %1$s</string>
+  <string name="date_any_time">თარიღი</string>
+  <string name="date_group">თარიღი</string>
+  <string name="date_today">დღეს</string>
+  <string name="date_yesterday">გუშინ</string>
+  <string name="date_this_week">ამ კვირაში</string>
+  <string name="date_last_week">გასულ კვირას</string>
+  <string name="date_this_month">ამ თვეში</string>
+  <string name="date_last_month">გასულ თვეს</string>
+  <string name="date_this_year">წელს</string>
+  <string name="date_last_year">შარშან</string>
+  <string name="date_weekend">გასულ უქმეებზე</string>
+  <string name="date_last_night">გუშინ ღამით</string>
+  <string name="date_this_morning">დღეს დილით</string>
+  <string name="date_this_afternoon">დღეს შუადღეს</string>
+  <string name="date_this_evening">დღეს საღამოს</string>
+  <string name="date_yesterday_morning">გუშინ დილით</string>
+  <string name="date_yesterday_afternoon">გუშინ შუადღეს</string>
+  <string name="date_yesterday_evening">გუშინ საღამოს</string>
+  <string name="date_pick_range">თარიღების არჩევა…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">თარიღის ფილტრის მოხსნა</string>
+  <string name="date_from_words">%1$s, თქვენი საძიებო სიტყვებიდან</string>
+  <string name="date_picker_title">აირჩიეთ პირველი და ბოლო დღე</string>
+  <string name="date_picker_ok">გამოყენება</string>
+  <plurals name="date_past_days">
+    <item quantity="one">ბოლო %d დღე</item>
+    <item quantity="other">ბოლო %d დღე</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">ბოლო %d კვირა</item>
+    <item quantity="other">ბოლო %d კვირა</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">ბოლო %d თვე</item>
+    <item quantity="other">ბოლო %d თვე</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">ბოლო %d წელი</item>
+    <item quantity="other">ბოლო %d წელი</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">%d დღის წინ</item>
+    <item quantity="other">%d დღის წინ</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">%d კვირის წინ</item>
+    <item quantity="other">%d კვირის წინ</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">%d თვის წინ</item>
+    <item quantity="other">%d თვის წინ</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">%d წლის წინ</item>
+    <item quantity="other">%d წლის წინ</item>
+  </plurals>
+  <string name="action_select">მონიშვნა</string>
+  <plurals name="select_count">
+    <item quantity="one">მონიშნულია %d</item>
+    <item quantity="other">მონიშნულია %d</item>
+  </plurals>
+  <string name="select_all">ყველას მონიშვნა</string>
+  <string name="select_none">მონიშვნის მოხსნა</string>
+  <string name="select_exit">მონიშვნის დასრულება</string>
+  <string name="select_share_limit">ერთდროულად შეგიძლიათ გააზიაროთ მაქსიმუმ %d ფაილი.</string>
+  <string name="sensitive_share_body_many">ზოგი მათგანი პირადად არის მონიშნული. ვინც მიიღებს, შეუძლია შეინახოს და სხვებს გადაუგზავნოს.</string>
+  <string name="sensitive_copy_body_many">ზოგი მათგანი პირადად არის მონიშნული. სადაც ჩასვამთ, თავად ფაილები გადაეცემა.</string>
+  <string name="snack_marked_sensitive_many">მონიშნულია პირადად. ახლა დამალულია შედეგებიდან.</string>
+  <string name="snack_unmarked_sensitive_many">მონიშვნა მოიხსნა. შედეგებში კვლავ გამოჩნდება.</string>
+  <string name="nothing_in_dates">%1$s-ში ვერაფერი მოიძებნა. სცადეთ სხვა თარიღი.</string>
+  <string name="pack_speech_lg_name">მეტყველება ლუგანდაზე</string>
+  <string name="pack_speech_nyn_name">მეტყველება რუნიანკოლეზე</string>
+  <string name="pack_speech_ach_name">მეტყველება აჩოლიზე</string>
+  <string name="pack_speech_sw_name">მეტყველება სუაჰილიზე</string>
+  <string name="pack_speech_xog_name">მეტყველება ლუსოგაზე (ბეტა)</string>
+  <string name="speech_language_lg">ლუგანდა</string>
+  <string name="speech_language_nyn">რუნიანკოლე</string>
+  <string name="speech_language_ach">აჩოლი</string>
+  <string name="speech_language_sw">სუაჰილი</string>
+  <string name="speech_language_xog">ლუსოგა</string>
+  <string name="pack_speech_language_benefit">პოულობს %1$s ენაზე ხმოვან შეტყობინებებსა და ვიდეოებში ნათქვამს, რომელსაც ინგლისური მეტყველების ძიება ვერ კითხულობს. ჩვენს ტესტებში სწორი ჩანაწერი მის გარეშე %3$d%%-ის ნაცვლად %2$d%% შემთხვევაში პირველი გამოვიდა.</string>
+  <string name="pack_speech_language_cost">არაინგლისურ მეტყველებას მეორედ კითხულობს, ამიტომ ამ ფაილებს მეტი დრო სჭირდება და უნაკლო არ არის: ზოგი სიტყვა შეიძლება მცდარი იყოს. ინგლისური მეტყველება უწინდებურად იკითხება. ერთდროულად ერთი ენა; დამატებითი მეხსიერება მხოლოდ მუშაობისას სჭირდება.</string>
+  <string name="switch_on">ჩართული</string>
+  <string name="switch_off">გამორთული</string>
+  <string name="language_title">აირჩიეთ თქვენი ენა</string>
+  <string name="language_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ის ეკრანები ამ ენაზე იქნება. შეცვლა მოგვიანებით პარამეტრებში შეგიძლიათ.</string>
+  <string name="language_system">ტელეფონის ენა</string>
+  <string name="language_system_hint">მიჰყვება თქვენი ტელეფონის პარამეტრებს</string>
+  <string name="language_preview">წინასწარ ნახვა</string>
+  <string name="settings_language">ენა</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">ჯერჯერობით %1$d · აზრი წამში</item>
+    <item quantity="other">ჯერჯერობით %1$d · აზრი წამში</item>
+  </plurals>
+  <string name="search_status_words">ახლა სიტყვები · აზრი წამში</string>
+  <plurals name="search_status_found">
+    <item quantity="one">ნაპოვნია %1$d</item>
+    <item quantity="other">ნაპოვნია %1$d</item>
+  </plurals>
+  <string name="action_share_file">%1$s-ის გაზიარება</string>
+  <string name="action_copy_file">%1$s-ის კოპირება</string>
+  <string name="preview_hidden_words">პირადულს ჰგავს · სანახავად შეეხეთ</string>
+  <string name="preview_checking_words">მოწმდება · სანახავად შეეხეთ</string>
+  <string name="filter_group">რომელი ფაილები გამოჩნდეს</string>
+  <string name="typing_learning">ჯერ სწავლობს: %2$s-დან %1$s · მეტი შედეგი შეიძლება გამოჩნდეს</string>
+  <string name="typing_learning_charger">ჯერ სწავლობს: %2$s-დან %1$s · დანარჩენი დამუხტვისას</string>
+  <string name="typing_learning_paused">ამ დრომდე ნასწავლია %2$s-დან %1$s · მეტი შედეგი შეიძლება გამოჩნდეს</string>
+  <string name="settings_colours">ფერები</string>
+  <string name="colours_sunlight">მზის შუქი</string>
+  <string name="colours_sunlight_hint">თბილი ქაღალდის ფონი და ყვითელი აქცენტი — მზეზე მარტივად საკითხავი.</string>
+  <string name="colours_wallpaper">ფონის ფერები</string>
+  <string name="colours_wallpaper_hint">ფერებს თქვენი ფონიდან იღებს და მასთან ერთად იცვლება.</string>
+  <string name="settings_brightness">ნათელი ან ბნელი</string>
+  <string name="strip_group">ვიდეოს კადრები %1$s-ის გარშემო</string>
+  <string name="strip_open_at">ვიდეოს გახსნა %1$s-ზე</string>
+  <string name="strip_open_at_match">ვიდეოს გახსნა ნაპოვნ მომენტზე (%1$s)</string>
+  <string name="strip_peek_label">ამ მომენტის გარშემო კადრების ჩვენება</string>
+  <string name="strip_peek_around">%1$s-ის გარშემო</string>
+  <string name="strip_peek_hint">შეეხეთ კადრს, რომ ვიდეო იმ ადგილას გაიხსნას.</string>
+</resources>

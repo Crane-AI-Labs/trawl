@@ -9,6 +9,8 @@ object AppInfo {
   const val VERSION = "1.4.0"
   const val MAKER = "Crane AI Labs"
   const val MODEL = "EmbeddingGemma 2"
+  /** Manual updates page opened in the user's external browser on click (Trawl itself opens zero network sockets, D43). */
+  const val UPDATES_URL = "https://trawlsearch.com/"
 }
 
 /**

@@ -50,11 +50,17 @@ kotlin {
         compileOnly("org.json:json:20251224")
         // ... and org.xmlpull.v1 (the pull-parser API), which android.jar also carries; jvmMain brings the kxml2 implementation.
         compileOnly("net.sf.kxml:kxml2:2.3.0")
+        // Zstandard compression & on-device dictionary training (BSD-2-Clause, zero telemetry): JVM jar on jvmMain, AAR on androidMain.
+        compileOnly("com.github.luben:zstd-jni:1.5.7-2")
       }
     }
     jvmMain.dependencies {
       implementation("org.json:json:20251224")
       implementation("net.sf.kxml:kxml2:2.3.0")
+      api("com.github.luben:zstd-jni:1.5.7-2")
+    }
+    androidMain.dependencies {
+      api("com.github.luben:zstd-jni:1.5.7-2@aar")
     }
     // Tests in jvmCommonTest run twice, once per target (jvmTest and the Android host test), like the code they cover.
     named("jvmCommonTest") {
@@ -74,6 +80,7 @@ kotlin {
       implementation("org.json:json:20180813")
       implementation("net.sf.kxml:kxml2:2.3.0")
       implementation(libs.androidx.sqlite.bundled.jvm)
+      implementation("com.github.luben:zstd-jni:1.5.7-2")
     }
   }
 }
@@ -90,13 +97,15 @@ tasks.withType<Test>().configureEach {
   }
 }
 
-// Optional ARM64 NEON SDOT native library for SQ8 vector scoring (macOS ARM64; skipped on x86_64/Windows).
+// Optional ARM64 NEON SDOT native library for SQ8 vector scoring (macOS ARM64 .dylib and Linux ARM64 .so; skipped on x86_64/Windows).
 val buildNeonVecTest = tasks.register<Exec>("buildNeonVecTest") {
   val src = file("src/native/trawl_vec_neon.c")
-  val isMacArm64 = System.getProperty("os.name").startsWith("Mac") &&
-    System.getProperty("os.arch").let { it == "aarch64" || it == "arm64" }
-  val out = layout.buildDirectory.file("native/libtrawl_vec_neon.dylib")
-  onlyIf { isMacArm64 }
+  val osName = System.getProperty("os.name")
+  val isArm64 = System.getProperty("os.arch").let { it == "aarch64" || it == "arm64" }
+  val isMacArm64 = osName.startsWith("Mac") && isArm64
+  val isLinuxArm64 = osName.startsWith("Linux") && isArm64
+  val out = layout.buildDirectory.file(if (isLinuxArm64) "native/libtrawl_vec_neon.so" else "native/libtrawl_vec_neon.dylib")
+  onlyIf { isMacArm64 || isLinuxArm64 }
   inputs.file(src)
   outputs.file(out)
   doFirst {
@@ -106,13 +115,25 @@ val buildNeonVecTest = tasks.register<Exec>("buildNeonVecTest") {
       System.getenv("JAVA_HOME"),
     ).firstOrNull { File(it, "include/jni.h").isFile }
       ?: throw GradleException("JDK include/jni.h not found for buildNeonVecTest")
-    commandLine(
-      "clang", "-O3", "-shared", "-fPIC",
-      "-arch", "arm64", "-march=armv8.2-a+dotprod",
-      "-mmacosx-version-min=13.0",
-      "-I$jhome/include", "-I$jhome/include/darwin",
-      src.absolutePath, "-o", out.get().asFile.absolutePath,
-    )
+    if (isMacArm64) {
+      commandLine(
+        "clang", "-O3", "-shared", "-fPIC",
+        "-arch", "arm64", "-march=armv8.2-a+dotprod",
+        "-mmacosx-version-min=13.0",
+        "-install_name", "@rpath/libtrawl_vec_neon.dylib",
+        "-ffile-prefix-map=${src.parentFile.absolutePath}=.",
+        "-I$jhome/include", "-I$jhome/include/darwin",
+        src.absolutePath, "-o", out.get().asFile.absolutePath,
+      )
+    } else {
+      commandLine(
+        "cc", "-O3", "-shared", "-fPIC",
+        "-march=armv8.2-a+dotprod",
+        "-ffile-prefix-map=${src.parentFile.absolutePath}=.",
+        "-I$jhome/include", "-I$jhome/include/linux",
+        src.absolutePath, "-o", out.get().asFile.absolutePath,
+      )
+    }
   }
   commandLine("true")
 }

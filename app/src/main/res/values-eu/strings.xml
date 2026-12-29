@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Dokumentua</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Argazkia</string>
+  <string name="kind_screenshot">Pantaila-argazkia</string>
+  <string name="kind_video">Bideoa</string>
+  <string name="kind_audio">Audioa</string>
+  <string name="kind_other">Fitxategia</string>
+  <string name="filter_all">Guztiak</string>
+  <string name="filter_photos">Argazkiak</string>
+  <string name="filter_screenshots">Pantaila-argazkiak</string>
+  <string name="filter_videos">Bideoak</string>
+  <string name="filter_documents">Dokumentuak</string>
+  <string name="filter_audio">Audioa</string>
+  <string name="kind_plural_screenshots">Pantaila-argazkiak</string>
+  <string name="kind_plural_photos">Argazkiak</string>
+  <string name="kind_plural_documents">Dokumentuak eta PDFak</string>
+  <string name="kind_plural_videos">Bideoak</string>
+  <string name="kind_plural_audio">Audioa</string>
+  <string name="section_photos_videos">Argazkiak eta bideoak</string>
+  <string name="section_documents_text">Dokumentuak eta testua</string>
+  <string name="section_recent_documents">Azken dokumentuak</string>
+  <string name="section_recent_photos_videos">Azken argazkiak eta bideoak</string>
+  <string name="badge_page">%1$d. or.</string>
+  <string name="badge_at_time">%1$s unean</string>
+  <plurals name="pages_count">
+    <item quantity="one">Orrialde %d</item>
+    <item quantity="other">%d orrialde</item>
+  </plurals>
+  <string name="action_open">Ireki</string>
+  <string name="action_share">Partekatu</string>
+  <string name="action_copy">Kopiatu</string>
+  <string name="action_show_folder">Erakutsi karpetan</string>
+  <string name="action_more">Ekintza gehiago</string>
+  <string name="snack_copied">Kopiatuta</string>
+  <string name="meter_title_not_started">Oraindik ez da irakurtzen ari</string>
+  <string name="meter_title_scanning">Zure telefonoa arakatzen</string>
+  <string name="meter_title_indexing">Zure fitxategiak ikasten</string>
+  <string name="meter_title_needs_models">Bilaketa-ereduen zain</string>
+  <string name="meter_title_up_to_date">Dena eguneratuta</string>
+  <string name="meter_title_error">Zerbait gaizki atera da</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zure fitxategiak ikusi bezain laster hasiko da.</string>
+  <string name="meter_sub_scanning">%1$s fitxategi aurkitu dira orain arte.</string>
+  <string name="meter_sub_names_first">Izenak eta hitzak lehenengo, jada bilatu ahal izateko.</string>
+  <string name="meter_sub_progress_eta">%1$s / %2$s ulertuta · gutxi gorabehera %3$s falta dira</string>
+  <string name="meter_sub_progress_estimating">%1$s / %2$s ulertuta · zenbat falta den kalkulatzen</string>
+  <string name="meter_sub_needs_charger">Izenak eta hitzak orain. Esanahia kargatzean hasiko da.</string>
+  <string name="meter_sub_needs_models">Izenak eta hitzak dagoeneko badabiltza. Esanahia ereduak telefonoan daudenean hasiko da.</string>
+  <string name="meter_sub_reembed">Argazkiak eredu berrirako eguneratzen: %1$s / %2$s. Bilaketak lanean jarraitzen du.</string>
+  <string name="meter_sub_reembed_eta">Argazkiak eredu berrirako eguneratzen: %1$s / %2$s · gutxi gorabehera %3$s falta dira</string>
+  <string name="meter_sub_reembed_battery">Argazkiak eredu berrirako eguneratzen: %1$s / %2$s. Gainontzekoa kargatzean jarraituko du.</string>
+  <string name="meter_sub_light_reading">Zure argazkiak irakurtzen bilaketa azkarrerako. Kalitate osoa kargatzean osatuko da.</string>
+  <string name="meter_sub_light_done">Dena bilagarri dago orain. Kalitate osoa kargatzean osatuko da.</string>
+  <string name="meter_sub_paused">%1$s / %2$s ulertuta. Bilaketak lanean jarraitzen du.</string>
+  <string name="meter_sub_up_to_date">%1$s fitxategi bilatzeko prest daude.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">%1$s fitxategi bilatzeko prest daude. %2$d ezin izan da irakurri, baina izenagatik aurki dezakezu oraindik.</item>
+    <item quantity="other">%1$s fitxategi bilatzeko prest daude. %2$d ezin izan dira irakurri, baina izenagatik aurki ditzakezu oraindik.</item>
+  </plurals>
+  <string name="meter_sub_error">Sakatu xehetasunak ikusteko.</string>
+  <string name="meter_a11y">%1$s. %2$s. Ehuneko %3$d ulertuta.</string>
+  <string name="meter_open_details">Erakutsi irakurketaren xehetasunak</string>
+  <string name="pause_not_charging">Kargagailuaren zain</string>
+  <string name="pause_not_charging_detail">Dena kalitate osoan irakurtzeak bateria asko kontsumitzen du; beraz, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek telefonoa kargatzen ari denean egiten du. Bitartean bilaketak badabil.</string>
+  <string name="pause_too_hot">Hozten</string>
+  <string name="pause_too_hot_detail">Telefonoa bero dago, beraz <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek atseden bat hartu du babesteko. Hoztutakoan berez jarraituko du.</string>
+  <string name="pause_battery_low">Bateria baxua</string>
+  <string name="pause_battery_low_detail">Bateria %%30etik behera dago, beraz <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek izenak eta hitzak soilik irakurtzen ditu energia aurrezteko. Kargatzean berez jarraituko du.</string>
+  <string name="pause_user">Zuk pausatuta</string>
+  <string name="pause_user_detail">Irakurketa pausatuta dago. Bilaketak oraindik badabil <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek orain arte ikasitakoarekin.</string>
+  <string name="pause_no_permission">Zure fitxategietarako sarbidea behar du</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek ezin ditu zure fitxategiak ikusi fitxategi guztietarako sarbidea baimendu arte. Irakurtzen bakarrik ditu eta ez du inoiz ezer aldatzen.</string>
+  <string name="pause_storage_low">Telefonoaren biltegia ia beteta dago</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek leku pixka bat behar du indizea gordetzeko. Egin leku pixka bat eta jarraituko du.</string>
+  <string name="action_pause">Pausatu</string>
+  <string name="action_resume">Jarraitu</string>
+  <string name="action_read_on_battery">Irakurri bateriarekin halere</string>
+  <string name="action_allow_access">Baimendu sarbidea</string>
+  <string name="action_free_space">Egin lekua</string>
+  <string name="action_retry">Saiatu berriro</string>
+  <string name="eta_under_minute">minutu bat baino gutxiago</string>
+  <string name="eta_minutes">%d min</string>
+  <string name="eta_hours_single">%d h</string>
+  <string name="eta_hours_range">%1$d – %2$d h</string>
+  <string name="eta_while_charging">%1$s kargagailuan</string>
+  <string name="sheet_title">Zure fitxategiak irakurtzen</string>
+  <string name="sheet_detail_up_to_date"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek ikus dezakeen fitxategi oro prest dago. Berriak agertu ahala jasotzen dira.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zure fitxategien zerrenda egiten ari da. Minutu bat edo bi behar ditu.</string>
+  <string name="sheet_detail_light_on_battery">Izenak eta hitzak orain irakurtzen ari dira eta argazkiei begirada azkar bat ematen zaie, beraz bilaketak jada badabil. Kalitate osoa, emaitzarik onenak ematen dituena, kargatzean amaituko da.</string>
+  <string name="sheet_detail_needs_charger">Izenak eta hitzak orain irakurtzen ari dira, beraz bilaketak jada badabil. Argazkiak eta dokumentuak zertaz diren ulertzea telefonoa kargatzean hasiko da.</string>
+  <string name="sheet_detail_needs_models">Izenak eta hitzak orain irakurtzen ari dira, beraz bilaketak jada badabil. Argazkiak eta dokumentuak zertaz diren ulertzea bilaketa-ereduak telefonoan daudenean hasiko da. Kargatzeak ez du lehenago hasiko.</string>
+  <string name="sheet_detail_indexing">Izenak eta hitzak datoz lehenengo, beraz bilaketak ia berehala funtzionatzen du. Argazkiak eta dokumentuak ulertzeak denbora gehiago behar du, eta onena gauez kargagailuan egitea da.</string>
+  <string name="sheet_detail_error">Irakurketa ustekabean gelditu da. Zure aurreko emaitzak seguru daude.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oraindik ez da irakurtzen hasi.</string>
+  <string name="sheet_by_kind">Fitxategi motaren arabera</string>
+  <string name="sheet_reading_now">Orain irakurtzen</string>
+  <string name="sheet_resumes_by_itself">Hau konpontzean berez jarraituko du.</string>
+  <string name="level_searchable">Bilagarria izen eta hitzen bidez</string>
+  <string name="level_searchable_hint">Azkarra. Fitxategi bat barruan idatzitakoagatik aurkitzeko aukera ematen du.</string>
+  <string name="level_understood">Esanahiaren arabera ulertuta</string>
+  <string name="level_understood_hint">Mantsoagoa. Fitxategi bat zertaz den jakinda aurkitzeko aukera ematen du.</string>
+  <string name="level_quicklook">Begirada azkarra: argazkiak eta bideoak</string>
+  <string name="level_quicklook_hint">Azkarra. Eredu txikiago batek argazkiak barruan dutenagatik aurkitzen ditu ingelesezko bilaketetan. Xehetasun osoak ordezkatzen du argazki bakoitza ulertu ahala.</string>
+  <string name="meter_quicklook">Begirada azkarra: %1$s / %3$s argazki · Xehetasun osoa: %2$s / %3$s</string>
+  <string name="level_a11y">%1$s: %2$s / %3$s</string>
+  <string name="count_of">%1$s / %2$s</string>
+  <string name="stat_time_left">Falta den denbora</string>
+  <string name="stat_speed">Abiadura</string>
+  <string name="stat_index_size">Indizearen tamaina</string>
+  <string name="stat_model_size">Ereduaren tamaina</string>
+  <string name="stat_when_charging">Kargagailuan hasten da</string>
+  <string name="stat_estimating">Kalkulatzen</string>
+  <string name="stat_measuring">Neurtzen</string>
+  <string name="stat_done">Eginda</string>
+  <string name="stat_rate_value">%1$s fitxategi/h</string>
+  <string name="onb_next">Hurrengoa</string>
+  <string name="onb_back">Atzera</string>
+  <string name="onb_start">Hasi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek fitxategi guztietarako sarbidea behar du hasi aurretik</string>
+  <string name="onb_allow_access">Baimendu fitxategietarako sarbidea</string>
+  <string name="onb_page_of">%1$d. urratsa / %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek zure dokumentuak, argazkiak eta pantaila-argazkiak aurkitzen ditu diotenagatik eta erakusten dutenagatik.</string>
+  <string name="welcome_point_ai_body">Zure fitxategiak ulertzen dituen AA telefono honetan bertan dabil. Ez da ezer bidaltzen zerbitzarietara.</string>
+  <string name="welcome_point_reads_title">Zure fitxategiak irakurri soilik</string>
+  <string name="welcome_point_reads_body">Ez du inoiz ezer aldatzen, mugitzen edo ezabatzen. Ikasitako guztia nahi duzunean ezaba dezakezu.</string>
+  <string name="onb_choose_folders">Aukeratu karpetak</string>
+  <string name="onb1_eyebrow">Diseinuz pribatua</string>
+  <string name="onb1_title">Zure fitxategiak ez dira inoiz telefono honetatik ateratzen.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek dokumentuak, PDFak, pantaila-argazkiak, argazkiak, memeak eta bideoak aurkitzen ditu diotenagatik eta erakusten dutenagatik. Dena hemen gertatzen da, telefono honetan.</string>
+  <string name="onb1_point_internet_title">Interneteko baimenik gabe</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ezin da internetera konektatu inola ere. Androidek berak eragozten dio ezer kanpora bidaltzea.</string>
+  <string name="onb1_point_model_title">AA zure telefonoan bizi da</string>
+  <string name="onb1_point_model_body">Zure fitxategiak ulertzen dituen eredua, Googlen EmbeddingGemma 2, telefono honetan exekutatzen da. Ez da ezer bidaltzen zerbitzari batera ulertua izateko.</string>
+  <string name="onb1_point_delete_title">Zuk agintzen duzu</string>
+  <string name="onb1_point_delete_body">Saltatu nahi duzun karpeta edo ezabatu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek ikasitako guztia, nahi duzunean.</string>
+  <string name="onb2_eyebrow">Zer gertatzen da ondoren</string>
+  <string name="onb2_title">Bilaketak minututan funtzionatzen du. Ulertzeak gau bat behar du.</string>
+  <string name="onb2_step1_title">Minutu gutxitan</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek zure fitxategien zerrenda egiten du eta haien izenak eta barruko hitzak ikasten ditu. Berehala bila dezakezu.</string>
+  <string name="onb2_step2_title">Hurrengo orduetan</string>
+  <string name="onb2_step2_body">Ondoren argazki eta dokumentu bakoitza zertaz den ikasten du, «eskola-kuoten ordainagiria» bezalako bilaketa batek fitxategi egokia aurki dezan hitz horiek barruan egon ez arren. Lan mantsoa da telefono batentzat.</string>
+  <string name="onb2_step3_title">Batez ere kargatzean</string>
+  <string name="onb2_step3_body">Bateria aurrezteko, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek zati astuna kargagailuan egiten du. Utzi entxufatuta gau batez. Aurrerapena ikusi, pausatu edo aldatu dezakezu edonoiz.</string>
+  <string name="onb3_eyebrow">Bi baimen</string>
+  <string name="onb3_title">Utzi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-i zure fitxategiak ikusten</string>
+  <string name="onb3_files_title">Fitxategi guztietarako sarbidea</string>
+  <string name="onb3_files_body">Karpeta guztietako fitxategiak ikusteko behar da, WhatsApp dokumentuak esaterako. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek irakurri soilik egiten du. Ez du inoiz ezer aldatzen, mugitzen edo ezabatzen.</string>
+  <string name="onb3_files_action">Ireki ezarpenak</string>
+  <string name="onb3_files_granted">Baimenduta</string>
+  <string name="onb3_files_hint">Irekitzen den zerrendan, aktibatu «Baimendu fitxategi guztiak kudeatzeko sarbidea» eta itzuli hona.</string>
+  <string name="onb3_notif_title">Jakinarazpenak (aukerakoa)</string>
+  <string name="onb3_notif_body">Irakurtzen amaitutakoan <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek abisatu ahal izateko soilik. Besterik ez.</string>
+  <string name="onb3_notif_action">Baimendu</string>
+  <string name="onb3_notif_granted">Baimenduta</string>
+  <string name="onb4_eyebrow">Aukerako gehigarriak</string>
+  <string name="onb4_title">Gehigarriak gehitu?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hauek gabe ere badabil. Bakoitzak gauza bat hobetzen du. Bakoitza Deskargak karpetara kopiatzen duzun fitxategi bat da, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ez baita inoiz internetera konektatzen.</string>
+  <string name="onb4_add">Gehitu</string>
+  <string name="onb4_not_now">Orain ez</string>
+  <string name="onb4_added">Gehituta</string>
+  <string name="onb4_skipped">Saltatuta. Geroago gehi dezakezu.</string>
+  <string name="onb4_footer">Geroago alda dezakezu Ezarpenak → Gehigarriak atalean.</string>
+  <string name="search_hint">Bilatu zure fitxategietan</string>
+  <string name="search_hint_a11y">Bilatu zure fitxategietan diotenagatik edo erakusten dutenagatik</string>
+  <string name="search_clear">Garbitu bilaketa</string>
+  <string name="search_searching">Bilatzen</string>
+  <string name="search_settings">Ezarpenak</string>
+  <string name="search_nothing_title">Ez da ezer aurkitu</string>
+  <string name="search_nothing_body">Ez dago «%1$s» bilaketarekin bat datorren fitxategirik.</string>
+  <string name="search_nothing_try_all">Probatu hitz gutxiago edo desberdinak, edo bilatu Guztiak atalean.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oraindik zure fitxategiak ikasten ari da, beraz hau alda daiteke. Saiatu berriro geroago.</string>
+  <string name="search_repairing_note">Bilaketa bere burua konpontzen ari da. Izenek eta hitzek lanean jarraitzen dute; esanahi bidezko bilaketa minutu gutxitan itzuliko da.</string>
+  <string name="search_incomplete_note">Izenak eta hitzak dagoeneko badabiltza. Esanahi bidezko bilaketa ikasten ari da oraindik, beraz emaitza gehiago ager daitezke.</string>
+  <string name="search_incomplete_note_charger">Izenak eta hitzak dagoeneko badabiltza. Esanahi bidezko bilaketa (adibidez «motoa» moto baten argazkirako) telefonoa kargatzean hasiko da.</string>
+  <string name="search_weak_toggle">Bat-etortze ahulagoak (%1$d)</string>
+  <string name="search_weak_only">Ez dago bat-etortze sendorik. Hauek dira hurbilen daudenak.</string>
+  <string name="search_weak_expand">Erakutsi bat-etortze ahulagoak</string>
+  <string name="search_weak_collapse">Ezkutatu bat-etortze ahulagoak</string>
+  <string name="search_fresh_title">Oraindik ez dago erakusteko ezer</string>
+  <string name="search_fresh_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek zure fitxategiak ikusi bezain laster, berrienak hemen agertuko dira. Idatzi goian bilatzeko.</string>
+  <string name="search_recent_empty_filter">Oraindik ez dago mota honetako fitxategirik.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek ezin ditu zure fitxategiak ikusi oraindik</string>
+  <string name="access_banner_body">Baimendu fitxategi guztietarako sarbidea irakur ditzan. Ez du inoiz ezer aldatzen.</string>
+  <string name="snack_no_app">Telefono honetako aplikazio batek ere ezin du fitxategi hau ireki.</string>
+  <string name="snack_sample">Adibide-fitxategi bat da eta ezin da ireki.</string>
+  <string name="settings_title">Ezarpenak</string>
+  <string name="settings_back">Atzera</string>
+  <string name="settings_section_reading">Irakurketa</string>
+  <string name="learn_speed_title">Ikaste-abiadura</string>
+  <string name="learn_gentle">Leuna</string>
+  <string name="learn_gentle_hint">Kargatzean soilik irakurtzen du, hari gutxiagorekin. Bateria eta bero gutxien; fitxategi berriek kargagailuaren zain daude.</string>
+  <string name="learn_balanced">Orekatua</string>
+  <string name="learn_balanced_hint">Ohiko modua. Kargagailuan galeria osoa irakurtzen du; bateriarekin fitxategi berriak eta begirada azkarra bakarrik.</string>
+  <string name="learn_fast">Azkarra</string>
+  <string name="learn_fast_hint">Bateriarekin ere dena irakurtzen du eta beste aplikazio bat erabiltzen duzunean bakarrik itxaroten du. Lehenago amaitzen du, bateria gehiago gastatzen du eta gehiago berotzen da.</string>
+  <string name="settings_section_kinds">Zer irakurri</string>
+  <string name="settings_recordings">Ahots-oharrak eta grabazioak</string>
+  <string name="settings_recordings_hint">Esandakoa eta entzuten dena irakurtzen du, haietan bilatu ahal izateko.</string>
+  <string name="settings_deeper">Soinu-bilaketa sakonagoa (mantsoa): musika eta bestelako soinuak</string>
+  <string name="settings_deeper_hint">Soinuak nola entzuten diren arabera aurkitzen ditu, ez hitzen bidez soilik. Soinu-minutu bakoitzeko 15 segundo inguru behar ditu oinarrizko telefono batean.</string>
+  <string name="settings_section_addons">Gehigarriak</string>
+  <string name="addons_intro">Bilaketa hobetzen duten aukerako gehigarriak. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ez da inoiz internetera konektatzen; beraz, bakoitza lehenengo Deskargak karpetara kopiatzen duzun fitxategia da. Dena telefono honetan geratzen da.</string>
+  <string name="addons_status_not_added">Gehitu gabe</string>
+  <string name="addons_status_adding">Gehitzen</string>
+  <string name="addons_status_added">Gehituta</string>
+  <string name="addons_status_soon">Laster</string>
+  <string name="addons_size">Tamaina: %1$s</string>
+  <string name="addons_add">Gehitu</string>
+  <string name="addons_add_with_size">Gehitu (%1$s)</string>
+  <string name="addons_remove">Kendu, %1$s askatzen du</string>
+  <string name="addons_on">Aktibatuta</string>
+  <string name="addons_off">Desaktibatuta</string>
+  <string name="addons_adding_pct">Egiaztatzen eta gehitzen… %%%1$d</string>
+  <string name="addons_adding">Egiaztatzen eta gehitzen…</string>
+  <string name="addons_try_again">Saiatu berriro</string>
+  <string name="addons_soon_hint">Oraindik ez dago prest. Prest dagoenean hemen agertuko da.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g>-ek ezin izan du %1$s aurkitu Deskargak karpetan. Kopiatu hara eta saiatu berriro.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek fitxategi guztietarako sarbidea behar du Deskargak irakurtzeko. Aktibatu eta saiatu berriro.</string>
+  <string name="addons_problem_bad">Deskargak karpetako fitxategia hondatuta dago edo okerra da, beraz <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek ez du erabili. Kopiatu berriro eta saiatu ostera.</string>
+  <string name="addons_problem_unavailable">Gehigarri hau ezin da oraindik bertsio honetan gehitu.</string>
+  <string name="addons_add_title">Gehitu %1$s</string>
+  <string name="addons_add_install">Instalatu</string>
+  <string name="addons_download_browser">Deskargatu nabigatzailean</string>
+  <string name="addons_download_return_hint">Fitxategia Deskargak karpetara jaisten amaitutakoan, itzuli hona eta sakatu Instalatu.</string>
+  <string name="addons_no_browser">Ez da aurkitu nabigatzailerik deskarga-esteka irekitzeko.</string>
+  <string name="addons_remove_title">%1$s kendu?</string>
+  <string name="addons_remove_body">Honek %1$s askatzen du eta desaktibatzen du. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g>-ek dagoeneko ikasitako hitzak eta esanahiak mantentzen dira fitxategi horiek berriro irakurri arte. Edonoiz gehi dezakezu berriz.</string>
+  <string name="addons_remove_confirm">Kendu</string>
+  <string name="settings_section_excluded">Saltatutako karpetak</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek ez du karpeta hauen barruko ezer irakurriko.</string>
+  <string name="settings_excluded_empty">Bat ere ez. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek ikusten dituen karpeta guztiak irakurtzen ditu.</string>
+  <string name="settings_excluded_remove">Utzi %1$s saltatzeari</string>
+  <string name="settings_excluded_bad">Karpeta hori ezin da hemendik aukeratu. Aukeratu telefonoaren biltegi nagusiko bat.</string>
+  <string name="onb_scope_eyebrow">Zure aukera</string>
+  <string name="scope_title">Non bilatu behar du <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek?</string>
+  <string name="scope_intro">Desaktibatu aurkitzea nahi ez duzun guztia. Bere fitxategiak berehala aterako dira bilaketatik, eta berriro aktibatzen baduzu itzuliko dira.</string>
+  <string name="scope_counts_unknown">Fitxategi-kopuruak <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek zure fitxategiak ikusi bezain laster agertuko dira.</string>
+  <string name="scope_private">Ezkutuko karpetak, .nomedia dutenak eta beste aplikazioen karpeta pribatuak ez dira inoiz irakurtzen.</string>
+  <string name="scope_added_title">Zuk gehitutako karpetak</string>
+  <string name="scope_add">Gehitu karpeta bat</string>
+  <string name="scope_added_remove">Utzi %1$s karpetan bilatzeari</string>
+  <string name="scope_exclude">Baztertu karpeta bat</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">Fitxategi %1$d handiegia zen telefono honen memoriarako, beraz kanpoan utzi da. Beste guztia bilagarri dago.</item>
+    <item quantity="other">%1$d fitxategi handiegiak ziren telefono honen memoriarako, beraz kanpoan utzi dira. Beste guztia bilagarri dago.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">Fitxategi %1$d ezin izan da irakurri (hondatuta edo telefono honek ireki ezin duen formatua). Izenagatik aurki dezakezu oraindik.</item>
+    <item quantity="other">%1$d fitxategi ezin izan dira irakurri (hondatuta edo telefono honek ireki ezin duen formatua). Izenagatik aurki ditzakezu oraindik.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s fitxategi</item>
+    <item quantity="other">%1$s fitxategi</item>
+  </plurals>
+  <string name="scope_group_camera">Kamera</string>
+  <string name="scope_group_screenshots">Pantaila-argazkiak</string>
+  <string name="scope_group_whatsapp_images">WhatsApp irudiak</string>
+  <string name="scope_group_whatsapp_video">WhatsApp bideoak</string>
+  <string name="scope_group_whatsapp_documents">WhatsApp dokumentuak</string>
+  <string name="scope_group_whatsapp_voice">WhatsApp ahots-oharrak</string>
+  <string name="scope_group_whatsapp_status">WhatsApp egoera</string>
+  <string name="scope_group_downloads">Deskargak</string>
+  <string name="scope_group_documents">Dokumentuak</string>
+  <string name="scope_group_music">Musika eta grabazioak</string>
+  <string name="scope_group_other">Beste karpetak</string>
+  <string name="settings_section_storage">Erabilitako biltegia</string>
+  <string name="settings_storage_index">Bilaketa-indizea</string>
+  <string name="settings_storage_model">AA eredua</string>
+  <string name="settings_delete">Ezabatu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek dakien guztia</string>
+  <string name="settings_delete_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek zure fitxategietatik irakurritakoa eta aldi baterako fitxategiak ezabatzen ditu. Zure fitxategiak ez dira ukitzen.</string>
+  <string name="settings_delete_title">Ezabatu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek dakien guztia?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek zure fitxategien indizea ezabatzen du orain: haien izenak, dokumentuetako hitzak, argazki eta pantaila-argazkietan irakurritako testua, bideo eta ahots-oharretatik transkribatutako ahotsa eta AAk fitxategi bakoitzaz apuntatutakoa. Aldi baterako fitxategiak eta errore-txostenak ere ezabatzen dira.\n\nZure fitxategiak ez dira ukitzen. Zure ezarpenak mantentzen dira, saltatutako karpetak barne.\n\nOndoren <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek irakurtzeari uzten dio. Bilaketa hutsik geratzen da Jarraitu sakatu arte.</string>
+  <string name="settings_delete_done">%1$s ezabatu dira. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> pausatuta dago Jarraitu sakatu arte.</string>
+  <string name="settings_storage_model_hint">Esanahi bidezko bilaketarako beharrezkoa.</string>
+  <string name="settings_storage_index_hint">Datu-basea eta bere erregistroa.</string>
+  <string name="settings_storage_estimate">Fitxategi guztiak irakurritakoan</string>
+  <string name="settings_storage_estimate_value">%1$s inguru</string>
+  <string name="settings_storage_memory">Memoria bilatzean</string>
+  <string name="settings_storage_memory_hint"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> irekita dagoen bitartean soilik erabiltzen da. %1$s inguru fitxategi guztiak irakurritakoan.</string>
+  <string name="settings_storage_remove">Kendu</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek ez du inoiz datu mugikorrik erabiltzen: ez du interneterako sarbiderik.</string>
+  <string name="settings_delete_confirm">Ezabatu</string>
+  <string name="settings_cancel">Utzi</string>
+  <string name="settings_section_appearance">Itxura</string>
+  <string name="settings_theme_system">Sistema</string>
+  <string name="settings_theme_light">Argia</string>
+  <string name="settings_theme_dark">Iluna</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ustekabean gelditu da. Txosten bat bidali konpontzen laguntzeko?</string>
+  <string name="report_card_body">Txostenak ez du fitxategi-izenik, bilaketarik edo zure fitxategietako testurik. Zuk irakurtzen duzu lehenengo, eta ez da ezer bidaltzen zure posta-aplikazioan Bidali sakatu arte.</string>
+  <string name="report_send">Bidali</string>
+  <string name="report_not_now">Orain ez</string>
+  <string name="report_view">Ikusi txostena</string>
+  <string name="report_close">Itxi</string>
+  <string name="report_send_email">Bidali posta elektronikoz</string>
+  <string name="report_send_whatsapp">Bidali WhatsApp bidez</string>
+  <string name="report_send_whatsapp_file">Bidali txosten osoa WhatsApp-en</string>
+  <string name="report_no_email">Ez da posta-aplikaziorik aurkitu telefono honetan. Erabili Ikusi txostena irakurtzeko, edo instalatu posta-aplikazio bat.</string>
+  <string name="report_no_whatsapp">Ezin izan da WhatsApp ireki.</string>
+  <string name="report_building">Txostena prestatzen…</string>
+  <string name="report_dialog_title">Arazo-txostena</string>
+  <string name="report_dialog_hint">Hau da bidaliko litzatekeen guztia. Zure fitxategiak, karpetak eta bilaketak ez daude hemen.</string>
+  <string name="settings_section_report">Eman arazo baten berri</string>
+  <string name="settings_report_hint">Zure posta-aplikazioa irekitzen du bidaltzeko prest dagoen txosten batekin. Telefonoaren eta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-en bertsioak eta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek ikusitako erroreak ditu, fitxategi-izenik, bilaketarik eta zure fitxategietako testurik gabe. Zuk irakurtzen duzu lehenengo, eta ez da ezer bidaltzen han Bidali sakatu arte.</string>
+  <string name="settings_report_note">Zer atera da gaizki? (aukerakoa)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek gehienez 10 txosten gordetzen ditu telefono honetan, 100 KB inguru. «Ezabatu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek dakien guztia» aukerak kentzen ditu.</string>
+  <string name="settings_section_about">Honi buruz</string>
+  <string name="settings_about_version">%1$s bertsioa</string>
+  <string name="settings_about_model">Bilaketa Googlen EmbeddingGemma 2 (Apache 2.0) ereduarekin dabil, osorik telefono honetan.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek ez du interneteko baimenik. Zure fitxategiak eta haietatik ikasten duena ez dira inoiz telefonotik ateratzen.</string>
+  <string name="settings_about_maker">Crane AI Labs-ek egina.</string>
+  <string name="settings_check_updates">Bilatu eguneratzeak</string>
+  <string name="settings_check_updates_hint">Deskargen orria irekitzen du zure nabigatzailean.</string>
+  <string name="settings_licences">Lizentziak eta kredituak</string>
+  <string name="licences_title">Lizentziak eta kredituak</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> beheko lanetan oinarritzen da. Lizentziek ohar hauek eskatzen dituzte, eta eskerrak emateko gure modua ere badira.</string>
+  <string name="licences_section_required">Oharrak</string>
+  <string name="licences_section_components"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-eko gainontzeko guztia</string>
+  <string name="licences_section_texts">Lizentzien testu osoak</string>
+  <string name="licences_show">Erakutsi testu osoa</string>
+  <string name="licences_hide">Ezkutatu testu osoa</string>
+  <string name="settings_close">Itxi</string>
+  <string name="section_apps">Aplikazioak</string>
+  <string name="app_badge_label">App</string>
+  <string name="app_open_failed">Ezin izan da %1$s ireki.</string>
+  <string name="bg_title">Telefono honek aplikazioak pausatzen ditu</string>
+  <string name="bg_body">Telefono batzuek, hau barne, aplikazioak pausatzen dituzte pantaila itzalita dagoenean; beraz, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek irekita dagoenean ikasten du. Galeria handi baterako, erabili Jarraitu ikasten kargagailuan gauez.</string>
+  <string name="bg_open">Ireki telefonoaren ezarpenak</string>
+  <string name="bg_settings_section">Telefono honetan</string>
+  <string name="bg_settings_hint">Telefono batzuek, hau barne, aplikazioak pausatzen dituzte pantaila itzalita dagoenean; beraz, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek irekita dagoenean ikasten du. Galeria handi baterako, erabili Jarraitu ikasten kargagailuan. Beheko ezarpenak berrabiarazi ondoren aplikazioa berriz abiatzea bakarrik baimentzen du.</string>
+  <string name="bgs_title">Samsungek aplikazio hau gelditu dezake gauez</string>
+  <string name="bgs_body">Samsung telefonoek aplikazioak lotan jarri edo itxi ditzakete gauez, eta horregatik <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek zure fitxategiak ikasteari uzten dio. Bateria atalean, aukeratu Murrizketarik gabe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-entzat.</string>
+  <string name="bgs_open">Ireki bateriaren ezarpenak</string>
+  <string name="bgx_title">Utzi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-i irakurtzen jarraitzen erabiltzen ez duzunean</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek zure fitxategiak atzeko planoan irakurtzen ditu eta beste aplikazio bat erabiltzen duzun bakoitzean gelditzen da. Honek Androidi lotan jartzea eragozten dio soilik.</string>
+  <string name="bgx_allow">Baimendu atzeko planoko irakurketa</string>
+  <string name="bgx_not_now">Orain ez</string>
+  <string name="bgx_granted">Baimenduta. Androidek ez du lotan jarriko.</string>
+  <string name="bgx_denied">Ez dago baimenduta. Geroago alda dezakezu Ezarpenetan.</string>
+  <string name="bgx_page_hint">Ireki den orrian, aukeratu «Murrizketarik gabe» (telefono batzuetan «Optimizatu gabe») eta itzuli hona.</string>
+  <string name="bento_offline_badge">LINEAZ KANPO</string>
+  <string name="bento_filter_by_kind">IRAGAZI MOTAREN ARABERA</string>
+  <string name="bento_files_offline">%1$s FITXATEGI LINEAZ KANPO</string>
+  <string name="bento_total_files_compact">%1$s fitxategi</string>
+  <string name="bento_open_filters">Ireki iragazkiak eta ordena</string>
+  <string name="bento_close_filters">Itxi iragazkiak</string>
+  <string name="bento_expand_search">Zabaldu bilaketa-barra</string>
+  <string name="bento_search_placeholder_pill">Bilatu</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Bilaketa-barra txikitua, %1$s, %2$s. Sakatu zabaltzeko.</string>
+  <string name="bento_more_sorts">Ordenatzeko aukera gehiago</string>
+  <string name="bento_sheet_dismiss_desc">Itxi iragazki-panela</string>
+  <string name="topics_title">Gaiak</string>
+  <string name="topics_subtitle">Bilduma automatikoak zure karpetetan zehar — fitxategirik mugitu gabe</string>
+  <string name="topics_header_summary">%1$s gai · %2$s fitxategi</string>
+  <string name="topics_card_meta">%1$s fitxategi · %2$s karpeta</string>
+  <string name="topics_loading">Zure fitxategietan gaiak bilatzen…</string>
+  <string name="topics_refresh">Freskatu gaiak</string>
+  <string name="topics_empty_title">Oraindik ez dago gairik</string>
+  <string name="topics_empty_body">Liburutegiak fitxategiak irakurtzen amaitu ahala, lotutako dokumentuak eta argazkiak hemen agertuko dira automatikoki.</string>
+  <string name="clean_retry">Saiatu berriro</string>
+  <string name="organize_title">Antolatu</string>
+  <string name="organize_subtitle">Aurreikusi karpeta adimentsuak ezer mugitu aurretik</string>
+  <string name="organize_storage_label">Biltegia</string>
+  <string name="organize_strategy_smart">Karpeta adimentsuak</string>
+  <string name="organize_strategy_type">Fitxategi motaren arabera</string>
+  <string name="organize_strategy_date">Dataren arabera</string>
+  <string name="organize_access_needed">Baimendu fitxategi guztietarako sarbidea <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek fitxategiak karpetetara txukun mugitu ahal izateko.</string>
+  <string name="organize_allow_access">Baimendu sarbidea</string>
+  <string name="organize_scanning">Karpeta-iradokizunak prestatzen…</string>
+  <string name="organize_no_folders">Oraindik ez dago antolatzeko prest dagoen karpetarik.</string>
+  <string name="organize_nothing_to_move">Karpeta honek txukun dirudi dagoeneko.</string>
+  <string name="organize_plan_summary">%1$s fitxategi %2$s karpetatan</string>
+  <string name="organize_badge_existing">Dagoen karpeta</string>
+  <string name="organize_badge_new">Karpeta berria</string>
+  <string name="organize_folder_count">%1$s fitxategi</string>
+  <string name="organize_apply_cta">Antolatu %1$s fitxategi</string>
+  <string name="organize_applying">Antolatzen…</string>
+  <string name="organize_undo">Desegin</string>
+  <string name="organize_applied_summary">%1$s fitxategi antolatu dira.</string>
+  <string name="organize_undone_summary">%1$s fitxategi lehengo lekura itzuli dira.</string>
+  <string name="datamap_title">Zure Datu-mapa</string>
+  <string name="datamap_counts">%1$s fitxategi · %2$s konstelazio</string>
+  <string name="datamap_controls_hint">Arrastatu biratzeko · Atximurkatu zoomerako · Sakatu izar bat</string>
+  <string name="datamap_reset_view">Berrezarri ikuspegia</string>
+  <string name="datamap_close">Itxi datu-mapa</string>
+  <string name="datamap_loading">Zure liburutegia mapatzen…</string>
+  <string name="datamap_empty_title">Zure zerua lasai dago oraindik</string>
+  <string name="datamap_empty_body">Fitxategi gehiago irakurritakoan, zure liburutegiko konstelazioak hemen agertuko dira.</string>
+  <string name="datamap_open_file">Ireki</string>
+  <string name="datamap_all_stars">Guztiak</string>
+  <string name="datamap_zoom_in">Handitu</string>
+  <string name="datamap_zoom_out">Txikitu</string>
+  <string name="bento_tools_heading">BILDUMATZEA &amp; GARBIKETA</string>
+  <string name="top_clean_action">Garbitu</string>
+  <string name="clean_hub_title">Garbitu</string>
+  <string name="clean_hub_tab_clean">Garbitu</string>
+  <string name="clean_hub_tab_organize">Antolatu</string>
+  <string name="clean_hub_refresh">Eskaneatu berriro</string>
+  <string name="clean_scanning">Aska dezakezun leku bila…</string>
+  <string name="clean_hero_reclaim_title">Askatu %1$s arte</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s kopia gehigarri &amp; pantaila-argazki zahar berrikusteko prest</string>
+  <string name="clean_hero_large_only_title">%1$s fitxategi handietan</string>
+  <string name="clean_hero_large_only_subtitle">Ez da kopia bikoizturik aurkitu — berrikusi %1$s fitxategi handi lekua behar baduzu</string>
+  <string name="clean_hero_tidy_title">Zure biltegia txukun dago</string>
+  <string name="clean_hero_tidy_subtitle">Ez da kopia bikoizturik, argazki-segidarik edo pantaila-argazki zaharrik aurkitu.</string>
+  <string name="clean_hero_cta_duplicates">Berrikusi bikoiztuak</string>
+  <string name="clean_hero_cta_similar">Berrikusi antzeko argazkiak</string>
+  <string name="clean_hero_cta_screenshots">Berrikusi pantaila-argazki zaharrak</string>
+  <string name="clean_hero_cta_large">Berrikusi fitxategi handiak</string>
+  <string name="clean_hero_cta_organize">Antolatu karpetak</string>
+  <string name="clean_bucket_exact_title">Bikoiztu zehatzak</string>
+  <string name="clean_bucket_exact_sub">Leku gehigarria hartzen duten kopia berdin-berdinak</string>
+  <string name="clean_bucket_similar_title">Antzeko argazkiak</string>
+  <string name="clean_bucket_similar_sub">Segidako argazkiak eta ia berdinak direnak</string>
+  <string name="clean_bucket_similar_go_note">Argazkien parekatze bisuala bertsio osoan dago erabilgarri</string>
+  <string name="clean_bucket_large_title">Fitxategi handiak</string>
+  <string name="clean_bucket_large_sub">25 MB edo gehiagoko fitxategiak</string>
+  <string name="clean_bucket_screenshots_title">Pantaila-argazki zaharrak</string>
+  <string name="clean_bucket_screenshots_sub">30 egun baino gehiagoko pantaila-argazkiak</string>
+  <string name="clean_bucket_groups_meta">%1$s talde · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s fitxategi · %2$s</string>
+  <string name="clean_bucket_empty">Ez da bat ere aurkitu</string>
+  <string name="clean_bucket_detail_empty">Ez da garbitzeko ezer geratzen hemen.</string>
+  <string name="clean_match_exact">Bat-etortze zehatza</string>
+  <string name="clean_match_similar">%%%1$s antzekoa</string>
+  <string name="clean_reclaim_amount">Askatu %1$s</string>
+  <string name="clean_keep_project">GORDE · Proiektu-fitxategia</string>
+  <string name="clean_keep_quality">GORDE · Kalitate onena</string>
+  <string name="clean_keep_original">GORDE · Jatorrizkoa</string>
+  <string name="clean_keep_folder">GORDE · Antolatutako karpeta</string>
+  <string name="clean_keep_name">GORDE · Jatorrizko izena</string>
+  <string name="clean_keep_larger">GORDE · Fitxategi handiagoa</string>
+  <string name="clean_select_extras">Hautatu soberakoak</string>
+  <string name="clean_clear_selection">Garbitu</string>
+  <string name="clean_trash_cta">Eraman %1$s zakarrontzira (%2$s)</string>
+  <string name="clean_trashing">Zakarrontzira eramaten…</string>
+  <string name="clean_trash_confirm_title">%1$s fitxategi zakarrontzira eraman?</string>
+  <string name="clean_trash_confirm_body">Honek %1$s askatzen du. Zakarrontzira eramandako fitxategiak 30 egunez berreskura daitezke telefonoaren zakarrontzitik.</string>
+  <string name="clean_trash_confirm_direct_body">Honek betiko ezabatzen ditu sistemaren zakarrontzia erabili ezin duten %1$s fitxategi. Egiaztatu hautapena jarraitu aurretik.</string>
+  <string name="clean_trash_confirm_action">Eraman zakarrontzira</string>
+  <string name="clean_trash_cancel">Utzi</string>
+  <string name="clean_trash_done">%1$s fitxategi zakarrontzira eraman dira (%2$s askatuta).</string>
+  <string name="clean_trash_partial_error">Ezin izan dira %1$s fitxategi mugitu. Egiaztatu biltegirako sarbidea eta saiatu berriro.</string>
+  <string name="organize_folder_label">Karpeta</string>
+  <string name="organize_choose_folder">Aukeratu karpeta</string>
+  <string name="organize_strategy_short_smart">Adimentsua</string>
+  <string name="organize_strategy_short_type">Mota</string>
+  <string name="organize_strategy_short_date">Data</string>
+  <string name="clean_preview_action">Aurreikusi fitxategia</string>
+  <string name="clean_preview_open_external">Ireki aplikazioan</string>
+  <string name="clean_preview_share">Partekatu</string>
+  <string name="clean_preview_close">Itxi</string>
+  <string name="clean_preview_private_title">Argazki pribatua ezkutatuta</string>
+  <string name="clean_preview_private_reveal">Sakatu erakusteko</string>
+  <string name="clean_preview_unavailable">Aurreikuspen bisuala ez dago erabilgarri fitxategi mota honetarako.</string>
+  <string name="clean_bucket_one_group">Talde 1 · %1$s</string>
+  <string name="clean_bucket_one_file">Fitxategi 1 · %1$s</string>
+  <string name="clean_badge_keep_short">GORDE</string>
+  <string name="clean_reason_project_short">Proiektu-fitxategia</string>
+  <string name="clean_reason_quality_short">Kalitate onena</string>
+  <string name="clean_reason_original_short">Jatorrizkoa</string>
+  <string name="clean_reason_folder_short">Antolatutako karpeta</string>
+  <string name="clean_reason_name_short">Jatorrizko izena</string>
+  <string name="clean_reason_larger_short">Fitxategi handiagoa</string>
+  <string name="clean_compare_action">Konparatu</string>
+  <string name="clean_compare_title">Konparatu argazkiak</string>
+  <string name="clean_compare_top_label">GOIKOA</string>
+  <string name="clean_compare_bottom_label">BEHEKOA</string>
+  <string name="clean_compare_copy_of">%1$s / %2$s kopia</string>
+  <string name="clean_compare_pinch_hint">Atximurkatu biak batera handitzeko</string>
+  <string name="clean_compare_keep_top">Gorde goikoa</string>
+  <string name="clean_compare_keep_bottom">Gorde behekoa</string>
+  <string name="clean_compare_keep_both">Gorde biak</string>
+  <string name="clean_compare_zoom_reset">Berrezarri zooma</string>
+  <string name="clean_tile_select_trash">Hautatu zakarrontzirako</string>
+  <string name="clean_tile_selected_trash">Zakarrontzirako hautatuta</string>
+  <string name="clean_section_visual_media">Argazkiak &amp; bideoak</string>
+  <string name="clean_section_other_files">Dokumentuak &amp; beste fitxategiak</string>
+  <string name="clean_deselect_all">Desautatu guztiak</string>
+  <string name="clean_select_duplicates">Hautatu bikoiztuak</string>
+  <string name="clean_select_all">Hautatu guztiak</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek pribatuak izan daitezkeen aurreikuspenak lausotzen ditu. Sakatu erakusteko. Ezarpenetan desaktiba dezakezu.</string>
+  <string name="models_eyebrow">Deskarga bakarra</string>
+  <string name="models_title">Eskuratu bilaketa-ereduak</string>
+  <string name="models_body">Erabili Wi-Fia ahal baduzu: %1$d MB-eko fitxategi bat, behin bakarrik deskargatzen dena. Izenak eta hitzak berehala dabiltza. Esanahi bidezko bilaketa hobetzen doa <xliff:g id="app_name" example="Trawl">%2$s</xliff:g>-ek ikasi ahala, onena kargagailuan gau bat eman ondoren.</string>
+  <string name="models_get">Eskuratu ereduak (%1$d MB)</string>
+  <string name="models_search_installed">Bilaketa-eredua instalatuta dago.</string>
+  <string name="models_missing_packs">Bilaketa-eredua instalatuta dago. Falta diren paketeak: %1$s.</string>
+  <string name="models_missing_full_bundle">Pakete hauetarako deskarga bereiziak ez daude hemen eskuragarri. Eskuratu pakete osoa gehitzeko.</string>
+  <string name="models_get_full_bundle">Eskuratu pakete osoa (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Deskargatutako fitxategia ezin izan da erabili. Zure instalatutako bilaketa-ereduak bere horretan jarraitzen du.</string>
+  <string name="models_choose">Aukeratu fitxategia</string>
+  <string name="models_hint_choose">Dagoeneko baduzu fitxategia? Aukeratu zure telefonotik.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek berez gehitzen du fitxategia deskarga amaitzean, zure fitxategietarako sarbidea baimendutakoan. Edo erabili Aukeratu fitxategia.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek berez gehitzen du fitxategia deskarga amaitzean. Orain has zaitezke.</string>
+  <string name="models_no_browser">Ez da nabigatzailerik aurkitu telefono honetan. Kopiatu fitxategia beste modu batera eta aukeratu hemen.</string>
+  <string name="models_downloading">Deskargatzen… %1$s orain arte</string>
+  <string name="models_installing_pct">Ereduak egiaztatzen eta gehitzen… %%%1$d</string>
+  <string name="models_installing">Ereduak egiaztatzen eta gehitzen…</string>
+  <string name="models_cancel">Utzi</string>
+  <string name="models_done">Ereduak instalatuta daude. Bilaketa prest dago.</string>
+  <string name="models_done_already">Ereduak instalatuta daude jada.</string>
+  <string name="models_ok">Ados</string>
+  <string name="models_free_question">Deskargatutako fitxategia kendu %1$s askatzeko?</string>
+  <string name="models_free_yes">Bai, kendu</string>
+  <string name="models_free_no">Ez, gorde</string>
+  <string name="models_try_again">Saiatu berriro</string>
+  <string name="models_refused_wrong_class">Fitxategi hau beste telefono mota baterako da. Erabili Eskuratu ereduak telefono honetarako egokia deskargatzeko.</string>
+  <string name="models_refused_damaged">Deskargatutako fitxategia hondatuta dago, beraz <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek ez du erabili. Deskargatu berriro eta saiatu ostera.</string>
+  <string name="models_refused_incomplete">Deskarga ez da amaitu. Sakatu berriro deskarga-botoia nabigatzaileak jarrai dezan.</string>
+  <string name="models_refused_incomplete_progress">%1$d / %2$d MB iritsi dira.</string>
+  <string name="models_refused_unreadable">Ezin izan da fitxategia ireki. Egiaztatu oraindik telefonoan dagoela eta saiatu berriro.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek ezin izan du egiaztatu fitxategi hau benetakoa den, beraz ez du erabili. Erabili Eskuratu ereduak berriro deskargatzeko.</string>
+  <string name="models_refused_older">Fitxategi hau telefonoan dauden ereduak baino zaharragoa da, beraz <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek berrienak gorde ditu.</string>
+  <string name="models_refused_no_space">Ez dago nahikoa leku libre telefono honetan. Askatu %1$d MB inguru eta saiatu berriro.</string>
+  <string name="models_refused_cancelled">Geldituta. Ez da ezer aldatu.</string>
+  <string name="models_choice_title">Aukeratu zenbat deskargatu</string>
+  <string name="models_choice_standard">Estandarra: %1$d MB (gomendatua)</string>
+  <string name="models_choice_standard_hint">Bilaketarik onena hizkuntza guztietan, eta ahotsa bideoetan eta ahots-oharretan.</string>
+  <string name="models_choice_save">Aurreztu datuak: %1$d MB</string>
+  <string name="models_choice_save_hint">Ingelesezko bilaketa bezain ona; luganda eta swahilizko argazki-bilaketa ahulagoa; ahotsik ez bideo edo ahots-oharretan. Gainontzekoa geroago gehi dezakezu.</string>
+  <string name="models_choice_switch_standard">Erabili Estandarra (%1$d MB)</string>
+  <string name="models_choice_switch_save">Erabili Datu-aurreztea (%1$d MB)</string>
+  <string name="models_pack_title">Zure eredu-paketea</string>
+  <string name="models_pack_save_body">Datu-aurrezte paketea duzu. Ingelesezko bilaketa bezain ona da; luganda eta swahilizko argazki-bilaketa ahulagoa da, eta bideo eta ahots-oharretako ahotsa ez da irakurtzen.</string>
+  <string name="models_pack_standard_body">Pakete Estandarra duzu: bilaketarik onena hizkuntza guztietan, eta ahotsa bideoetan eta ahots-oharretan.</string>
+  <string name="models_pack_upgrade_note">Pakete Estandarra gehitzeak <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-i zure fitxategiak eredu hobearekin berriro irakurrarazten dio. Zure fitxategi-zerrenda mantentzen da: izenaren bidezko bilaketak eta argazkien begirada azkarrak lanean jarraitzen dute bitartean. Dokumentuetako eta pantaila-argazkietako hitzak eta esanahi bidezko bilaketa fitxategi bakoitza berriz irakurri ahala itzultzen dira, onena kargatzean.</string>
+  <string name="models_pack_get_standard">Eskuratu Pakete Estandarra (%1$d MB)</string>
+  <string name="models_pack_upgraded">Pakete Estandarra instalatuta dago. Itxi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> eta ireki berriro erabiltzen hasteko. Ondoren zure fitxategiak eredu hobearekin berriz irakurriko ditu. Fitxategi-izenek eta argazki-bilaketa azkarrak lanean jarraitzen dute bitartean; dokumentuetako eta pantaila-argazkietako hitzak fitxategiak irakurri ahala itzuliko dira.</string>
+  <string name="models_update_title">Eredu hobe bat dago eskuragarri</string>
+  <string name="models_update_body_reread">Gehitzeak <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-i zure fitxategiak berriro irakurrarazten dio. Telefonoa kargatzean gertatzen da, eta bilaketak lanean jarraitzen du bitartean.</string>
+  <string name="models_update_body_light">Gehitzeak ez dio <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-i zure fitxategiak berriro irakurtzea eskatzen.</string>
+  <string name="models_update_get">Eskuratu eguneratzea (%1$d MB)</string>
+  <string name="models_update_not_now">Orain ez</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> memoriarik gabe geratu da ekintza honetarako. Probatu karpeta txikiago bat edo itxi beste aplikazio batzuk eta saiatu berriro.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek ez du baimenik fitxategi edo karpeta horietako batera sartzeko.</string>
+  <string name="err_file_missing">Fitxategi horietako bat mugitu edo kendu egin da <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek amaitu aurretik.</string>
+  <string name="err_disk_full">Biltegi hau beteta dago. Egin leku pixka bat eta saiatu berriro.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zure liburutegia eguneratzen ari da. Itxaron une bat eta saiatu berriro.</string>
+  <string name="err_generic_action_failed">Zerbait gaizki atera da. Itxaron une bat eta saiatu berriro.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Ahots-bilaketa</string>
+  <string name="pack_speech_benefit">Bideoetan eta ahots-oharretan esandakoa aurkitzen du: fitxategi egokia lehenengo postuan kasuen %%%1$d-ean, %%%2$d-en ordez.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Irakurtzean bideo-minutu bakoitzeko %1$d segundo inguru gehitzen du. Oraingoz ingelesezko ahotsa bakarrik.</item>
+    <item quantity="other">Irakurtzean bideo-minutu bakoitzeko %1$d segundo inguru gehitzen ditu. Oraingoz ingelesezko ahotsa bakarrik.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Argazkietarako begirada azkarra</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Zure galeria osoa esanahiaren bidez bilagarri egiten du minututan orduen ordez: gutxi gorabehera %1$s argazki orduko %2$d-en ordez telefono merke batean (ingelesezko bilaketak). Xehetasun osoa atzetik betetzen jarraitzen du.</item>
+    <item quantity="other">Zure galeria osoa esanahiaren bidez bilagarri egiten du minututan orduen ordez: gutxi gorabehera %1$s argazki orduko %2$d-en ordez telefono merke batean (ingelesezko bilaketak). Xehetasun osoa atzetik betetzen jarraitzen du.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Ingelesezko bilaketak soilik: beste hizkuntzetako bilaketek irakurketa osoa itxaroten dute. Irakurketa osoa %%%1$d inguru mantsoago doa hau lanean ari denean, eta memoria gehigarri pixka bat behar du.</string>
+  <string name="pack_privacy_name">Lausotu itxura pribatuko aurreikuspenak</string>
+  <string name="pack_privacy_benefit">Pribatua dirudien argazki baten aurreikuspen txikia lausotzen du (biluztasuna, barruko arropa), sorbalda gainetik begiratzen duenak gutxiago ikus dezan. Sakatu aurreikuspena erakusteko. Lausotu soilik egiten du: ez da ezer ezkutatzen edo mugitzen emaitzetan.</string>
+  <string name="pack_privacy_cost">Bi norabideetan huts egin dezake, eta osasun-argazkiak (erupzio bat, bularra ematen ari den ama bat) lauso daitezke. Kargatzean argazkiak atzeko planoan irakurtzen ditu eta irakurketa osoa %%%1$d inguru moteltzen du lanean ari denean.</string>
+  <string name="pack_privacy_recommended">Gomendatua bilaketa azkarreko panela erabiltzen baduzu</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> ez da inoiz internetera konektatzen, beraz ezin du hau bere kabuz deskargatu. Eskuratu %1$s (%2$s) fitxategia Crane AI Labs-etik eta kopiatu telefono honetako Deskargak karpetara. Gero sakatu Instalatu: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g>-ek fitxategia egiaztatzen du eta gehitzen du. Ondoren .zip fitxategia ezaba dezakezu.</string>
+  <string name="pack_how_to_add_play">Play-k %1$s (%2$s) ekarriko du Instalatu sakatzean. Ez da beste ezer egin behar.</string>
+  <string name="notif_channel_name">Zure telefonoa ikasten</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zure telefonoa ikasten ari da</string>
+  <string name="notif_getting_ready">Prestatzen…</string>
+  <string name="notif_reading_photo">Argazki bat irakurtzen</string>
+  <string name="notif_reading_screenshot">Pantaila-argazki bat irakurtzen</string>
+  <string name="notif_reading_video">Bideo bat irakurtzen</string>
+  <string name="notif_reading_document">Dokumentu bat irakurtzen</string>
+  <string name="notif_reading_recording">Grabazio bat irakurtzen</string>
+  <string name="notif_reading_file">Fitxategi bat irakurtzen</string>
+  <string name="notif_waiting_polite">Zain zauden bitartean telefonoa erabiltzen</string>
+  <string name="notif_waiting_other_app">Zain beste aplikazio bat erabiltzen duzun bitartean</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Zure indizea irekitzen</string>
+  <string name="index_opening_detail">Indizea prest dagoenean agertuko dira emaitzak.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek ezin izan du bere indizea ireki; berriz saiatzen</string>
+  <string name="open_problem_busy">Beste zeregin bat erabiltzen ari da. Laster saiatuko da berriro.</string>
+  <string name="open_problem_storage_full">Telefonoaren biltegia beteta dago. Laster saiatuko da berriro.</string>
+  <string name="open_problem_io">Telefonoak ezin izan du irakurri. Laster saiatuko da berriro.</string>
+  <string name="open_problem_memory">Telefonoak memoria gutxi du. Laster saiatuko da berriro.</string>
+  <string name="open_problem_other">Laster saiatuko da berriro.</string>
+  <string name="open_problem_detail">Zure aurreko emaitzak seguru daude eta ez da ezer ezabatu. Berez saiatuko da berriro, edo sakatu Saiatu berriro.</string>
+  <string name="keep_action">Jarraitu ikasten orain</string>
+  <string name="keep_action_hint">Pantaila piztuta eta apalduta mantentzen du, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek telefonoa erabiltzen ez duzun bitartean ikas dezan. Onena kargagailuan. Telefonoa desblokeatuta geratzen da martxan dagoen bitartean; egin hau konfiantzazko leku batean soilik.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zure fitxategiak ikasten ari da</string>
+  <string name="keep_counts">%1$s / %2$s fitxategi ulertuta</string>
+  <string name="keep_time_left">Falta den denbora: %1$s</string>
+  <string name="keep_time_unknown">Zenbat beharko duen kalkulatzen</string>
+  <string name="keep_charging">Kargatzen</string>
+  <string name="keep_on_battery">Ez da kargatzen ari. Azkarrago doa kargagailuan.</string>
+  <string name="keep_unlocked">Pantaila piztuta eta telefonoa desblokeatuta geratzen da <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek ikasten duen bitartean. Utzi konfiantzazko leku batean soilik.</string>
+  <string name="keep_tap_to_stop">Sakatu edonon gelditzeko</string>
+  <string name="keep_stop_done_title">Dena eginda</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek zure fitxategi guztiak ikasi ditu. Bilaketak ezagutzen ditu jada.</string>
+  <string name="keep_stop_battery_title">Geldituta: bateria baxua</string>
+  <string name="keep_stop_battery">Bateria ehuneko 20tik behera dago. Konektatu kargagailua eta hasi berriro aurrerapen-pantailatik.</string>
+  <string name="keep_stop_hot_title">Geldituta: telefonoa bero dago</string>
+  <string name="keep_stop_hot">Telefonoa gehiegi berotu da, beraz <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gelditu egin da hozten uzteko. Geroago has zaitezke berriro.</string>
+  <string name="keep_stop_unplugged_title">Geldituta: kargagailua deskonektatu da</string>
+  <string name="keep_stop_unplugged">Konektatu kargagailua berriro eta hasi ostera aurrerapen-pantailatik.</string>
+  <string name="keep_stop_charger_title">Kargagailuaren zain</string>
+  <string name="keep_stop_charger">Bateriarekin, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek lan arina bakarrik egiten du, eta eginda dago. Konektatu kargagailua eta hasi berriro.</string>
+  <string name="keep_stop_paused_title">Geldituta: ikastea pausatuta dago</string>
+  <string name="keep_stop_paused">Ireki aurrerapen-pantaila <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-en zergatia ikusteko eta jarraitzeko.</string>
+  <string name="keep_screen_will_sleep">Pantaila ohi bezala itzaliko da orain berez.</string>
+  <string name="keep_close">Itxi</string>
+  <string name="section_photos_videos_count">Argazkiak eta bideoak (%1$d)</string>
+  <string name="scope_add_files">Gehitu fitxategiak</string>
+  <string name="scope_added_files_one">Karpeta 1 gehitu da hautatutako fitxategietatik</string>
+  <string name="scope_added_files_many">%1$d karpeta gehitu dira hautatutako fitxategietatik</string>
+  <string name="scope_added_files_partial">%1$d karpeta gehitu dira; onartzen ez diren edo hodeiko %2$d fitxategi saltatu dira.</string>
+  <string name="scope_add_files_bad">Ezin izan da fitxategi horien karpeta irakurri. Aukeratu gailu honetan gordetako fitxategiak, ez hodeian soilik daudenak.</string>
+  <string name="action_more_for_file">Ekintza gehiago %1$s fitxategirako</string>
+  <string name="action_open_containing_folder">Ireki dagokion karpeta</string>
+  <string name="action_copy_file_path">Kopiatu fitxategiaren bidea</string>
+  <string name="action_open_with">Ireki honekin…</string>
+  <string name="snack_path_copied">Fitxategiaren bidea kopiatuta</string>
+  <string name="snack_no_folder_app">Ez da fitxategi-kudeatzailerik aurkitu karpeta hau irekitzeko.</string>
+  <string name="report_copy">Kopiatu txostena</string>
+  <string name="report_copied">Txostena kopiatuta</string>
+  <string name="player_play">Erreproduzitu</string>
+  <string name="player_pause">Pausatu</string>
+  <string name="player_rewind_10">10 segundo atzera</string>
+  <string name="player_forward_10">10 segundo aurrera</string>
+  <string name="player_jump_match">Joan %1$s unera</string>
+  <string name="player_open_external">Ireki aplikazioan</string>
+  <string name="player_error">Fitxategi hau ezin izan da hemen erreproduzitu.</string>
+  <string name="player_loading">Erreprodukzioa kargatzen…</string>
+  <string name="player_seek_position">Erreprodukzio-posizioa</string>
+  <string name="action_preview">Aurreikusi</string>
+  <string name="action_show_preview">Erakutsi aurreikuspena</string>
+  <string name="preview_loading">Aurreikuspena kargatzen…</string>
+  <string name="preview_unavailable">Aurreikuspena ez dago erabilgarri fitxategi honetarako.</string>
+  <string name="preview_empty">Fitxategi hau hutsik dago.</string>
+  <string name="preview_truncated">Lehen %1$d errenkadak erakusten</string>
+  <string name="preview_bytes_truncated">Fitxategi honen lehen zatia erakusten</string>
+  <string name="preview_rows_cols">%1$d errenkada · %2$d zutabe</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> blokeatuta dago</string>
+  <string name="lock_body">Desblokeatu telefonoaren hatz-marka, aurpegi, PIN edo patroiarekin.</string>
+  <string name="lock_button">Desblokeatu</string>
+  <string name="quick_device_locked">Desblokeatu telefonoa bilatzeko.</string>
+  <string name="lock_prompt_title">Desblokeatu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Erabili telefonoaren pantaila-blokeoa</string>
+  <string name="settings_section_privacy">Pribatutasuna</string>
+  <string name="privacy_lock_title">Blokeatu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Eskatu hatz-marka, aurpegia, PINa edo patroia ezer erakutsi aurretik.</string>
+  <string name="privacy_lock_needs_screen_lock">Ezarri pantaila-blokeo bat telefonoan lehenengo (Ezarpenak, Segurtasuna). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek desblokeo bera erabiltzen du.</string>
+  <string name="privacy_lock_on_prompt">Aktibatu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> blokeoa</string>
+  <string name="privacy_lock_off_prompt">Desaktibatu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> blokeoa</string>
+  <string name="privacy_lock_after_title">Blokeatu berriro honen ondoren</string>
+  <string name="privacy_lock_after_now">Aldi bakoitzean</string>
+  <string name="privacy_lock_after_minutes">%1$d min</string>
+  <string name="privacy_lock_after_hint">Zenbat denbora egon daitekeen <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> atzeko planoan berriz eskatu aurretik. Pantaila itzaltzean ere blokeatzen da.</string>
+  <string name="privacy_recents_title">Ezkutatu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> azken aplikazioetan</string>
+  <string name="privacy_recents_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-en txartela zuriz agertzen da azken aplikazioen zerrendan. Ordaina: <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-en pantaila-argazkiak ere blokeatzen dira.</string>
+  <string name="privacy_show_title">Erakutsi emaitza sentikorrak</string>
+  <string name="privacy_show_hint">Desaktibatuta: sentikor gisa markatutako fitxategiak eta karpeta pribatuetakoak emaitzetatik eta panel azkarretik kanpo geratzen dira desblokeatu arte.</string>
+  <string name="privacy_show_prompt">Erakutsi emaitza sentikorrak</string>
+  <string name="privacy_pin_note">Zure telefonoaren PINa dakien edonork erakuts ditzake emaitza sentikorrak. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek ez du berezko PINik.</string>
+  <string name="privacy_no_screen_lock_note">Zure telefonoak ez du pantaila-blokeorik, beraz eskuan duen edonork <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ireki eta dena ikus dezake. Ezarri pantaila-blokeo bat babesteko.</string>
+  <string name="privacy_folders_title">Karpeta pribatuak</string>
+  <string name="privacy_folders_hint">Karpeta pribatu bateko guztia sentikor gisa tratatzen da. Baztertutako karpetetan ez bezala, irakurtzen jarraitzen da, desblokeatu ondoren bertan bilatu ahal izateko.</string>
+  <string name="privacy_folders_empty">Ez dago karpeta pribaturik.</string>
+  <string name="privacy_folders_add">Gehitu karpeta pribatua</string>
+  <string name="privacy_folders_bad">Karpeta hori ezin da pribatu gisa markatu. Aukeratu telefonoaren biltegi nagusiko karpeta bat.</string>
+  <string name="privacy_folders_remove">Utzi %1$s pribatu gisa tratatzeari</string>
+  <string name="privacy_folders_remove_prompt">Kendu karpeta pribatuetatik</string>
+  <string name="onb_lock_title">Blokeatu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (aukerakoa)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek telefonoaren hatz-marka, aurpegia, PINa edo patroia eska ditzake ezer erakutsi aurretik, telefonoa hartzen duen inork bilatu ez dezan. Ezarpenetan alda dezakezu.</string>
+  <string name="onb_lock_action">Aktibatu blokeoa</string>
+  <string name="onb_lock_on">Blokeoa aktibatuta</string>
+  <string name="onb_lock_no_screen_lock">Zure telefonoak ez du pantaila-blokeorik oraindik. Ezarri bat telefonoaren Ezarpenetan hau erabiltzeko.</string>
+  <string name="privacy_hidden_chip">%1$d ezkutatuta</string>
+  <string name="privacy_hidden_action">Erakutsi</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">Emaitza sentikor %1$d ezkutatuta dago. Sakatu bi aldiz desblokeatzeko eta erakusteko.</item>
+    <item quantity="other">%1$d emaitza sentikor ezkutatuta daude. Sakatu bi aldiz desblokeatzeko eta erakusteko.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Emaitza sentikorrak ikusgai</string>
+  <string name="privacy_shown_action">Ezkutatu</string>
+  <string name="privacy_reveal_title">Erakutsi emaitza sentikorrak</string>
+  <string name="privacy_reveal_subtitle">Erabili telefonoaren pantaila-blokeoa</string>
+  <string name="action_mark_sensitive">Markatu sentikor gisa</string>
+  <string name="action_unmark_sensitive">Ez da sentikorra</string>
+  <string name="snack_marked_sensitive">Sentikor gisa markatuta. Emaitzetatik ezkutatuta dago orain.</string>
+  <string name="snack_unmarked_sensitive">Jada ez da sentikorra.</string>
+  <string name="sensitive_share_title">Elementu sentikor bat partekatu?</string>
+  <string name="sensitive_share_body">Sentikor gisa markatu duzu hau. Jasotzen duenak gorde eta beste batzuei bidal diezaieke.</string>
+  <string name="sensitive_share_confirm">Partekatu</string>
+  <string name="sensitive_copy_title">Elementu sentikor bat kopiatu?</string>
+  <string name="sensitive_copy_body">Sentikor gisa markatu duzu hau. Itsasten duzun leku orok fitxategia bera jasoko du.</string>
+  <string name="sensitive_copy_confirm">Kopiatu</string>
+  <string name="sensitive_cancel">Utzi</string>
+  <string name="settings_section_previews">Aurreikuspenak</string>
+  <string name="settings_blur_title">Lausotu itxura pribatuko aurreikuspenak</string>
+  <string name="settings_blur_hint">Automatikoa da, beraz oker daiteke. Irudi txikia bakarrik lausotzen da; fitxategia aurkitzen jarraitzen du. Sakatu begia erakusteko.</string>
+  <string name="settings_blur_panel_title">Lausotu bilaketa azkarrean</string>
+  <string name="settings_blur_panel_hint">Automatikoa da, beraz oker daiteke. Lehenespenez aktibatuta dago hemen, panela beste aplikazioen gainean irekitzen baita. Irudi bat erakusteko telefonoa desblokeatuta egon behar da.</string>
+  <string name="settings_blur_needs_pack">Beheko «Lausotu itxura pribatuko aurreikuspenak» gehigarria behar du. Gehitu arte ez da ezer lausotzen.</string>
+  <string name="action_show_picture">Erakutsi irudia</string>
+  <string name="preview_hidden">aurreikuspena ezkutatuta, pribatua izan daiteke</string>
+  <string name="preview_checking">aurreikuspena ezkutatuta egiaztatu arte</string>
+  <string name="quick_unlock_to_show">Desblokeatu telefonoa irudi hau ikusteko.</string>
+  <string name="quick_name">Bilaketa azkarra</string>
+  <string name="quick_shortcut_long">Bilatu azkar zure fitxategietan</string>
+  <string name="quick_widget_hint">Bilatu zure fitxategietan</string>
+  <string name="quick_widget_description">Zauden aplikazioaren gainean <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-en bilaketa azkarra irekitzen duen bilaketa-barra.</string>
+  <string name="quick_hint">Bilatu zure fitxategietan</string>
+  <string name="quick_close">Itxi bilaketa azkarra</string>
+  <string name="quick_clear">Garbitu</string>
+  <string name="quick_nothing">Ez da ezer aurkitu «%1$s» bilaketarako.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oraindik zure fitxategiak ikasten ari da, beraz hau alda daiteke.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ek ez ditu zure fitxategiak irakurri oraindik. Ireki <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hasteko.</string>
+  <string name="quick_open_findr">Ireki <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Esanahia bilatzen…</string>
+  <string name="quick_copied">Kopiatuta. Itsatsi txatean.</string>
+  <string name="quick_copy_failed">Ezin izan da fitxategi hau kopiatu.</string>
+  <string name="quick_no_app">Aplikazio batek ere ezin du fitxategi hau ireki.</string>
+  <string name="quick_add_tile_title">Bilaketa azkarra ezarpen azkarretan gehitu?</string>
+  <string name="quick_add_tile_body">Horrela, bi irristatzearekin zure fitxategietan bila dezakezu edozein aplikaziotatik.</string>
+  <string name="quick_add_tile_yes">Gehitu lauza</string>
+  <string name="quick_add_tile_no">Orain ez</string>
+  <string name="quick_widget_hint_expanded">Bilatu argazkiak, PDFak, ahotsa…</string>
+  <string name="quick_widget_chip_photos">Argazkiak</string>
+  <string name="quick_widget_chip_docs">PDFak</string>
+  <string name="quick_widget_chip_screens">Pantaila</string>
+  <string name="quick_widget_chip_voice">Ahotsa</string>
+  <string name="quick_widget_chip_video">Bideoa</string>
+  <string name="quick_full_app">App osoa</string>
+  <string name="quick_settings_card_title">Bilatu hasierako pantailatik</string>
+  <string name="quick_settings_card_body">Gehitu bilaketa-barra bat hasierako pantailan argazkiak, ordainagiriak eta oharrak edozein aplikaziotatik aurkitzeko.</string>
+  <string name="quick_settings_add_widget">Gehitu hasierako pantailan</string>
+  <string name="quick_settings_add_tile">Gehitu ezarpen azkarren lauza</string>
+  <string name="quick_settings_pin_manual_hint">Sakatu luze hasierako pantaila, ireki Widgetak eta aukeratu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Begiratu hasierako pantaila bilaketa-barra kokatzeko.</string>
+  <string name="quick_settings_tile_added">Bilaketa azkarraren lauza gehituta.</string>
+  <string name="quick_share_action">Partekatu</string>
+  <string name="quick_calc_label">Emaitza</string>
+  <string name="quick_calc_copy">Kopiatu</string>
+  <string name="quick_calc_copied">Kopiatuta</string>
+  <string name="settings_storage_remove_named">Kendu <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Erakutsi <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> testu osoa</string>
+  <string name="licences_hide_named">Ezkutatu <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> testu osoa</string>
+  <string name="sheet_error_word">Arazoa</string>
+  <string name="action_find_similar">Bilatu antzekoak</string>
+  <string name="action_find_similar_help">Bilatu antzekoak aukerak honen itxura duten argazkiak erakusten ditu.</string>
+  <string name="similar_chip">%1$s bezalakoak</string>
+  <string name="similar_remove">Utzi antzekoak bilatzeari</string>
+  <string name="similar_nothing_body">Zure fitxategietan ez dago oraindik %1$s bezalako ezer.</string>
+  <string name="sort_best">Bat-etortze onena</string>
+  <string name="sort_newest">Aldatze-data (berrienak)</string>
+  <string name="sort_oldest">Aldatze-data (zaharrenak)</string>
+  <string name="sort_created_newest">Sortze-data (berrienak)</string>
+  <string name="sort_created_oldest">Sortze-data (zaharrenak)</string>
+  <string name="sort_largest">Handienak</string>
+  <string name="sort_smallest">Txikienak</string>
+  <string name="sort_name">Atik Zra</string>
+  <string name="sort_chip_best">Egokiena</string>
+  <string name="sort_chip_newest">Berrienak</string>
+  <string name="sort_chip_oldest">Zaharrenak</string>
+  <string name="sort_chip_created_newest">Sortua</string>
+  <string name="sort_chip_created_oldest">Sortua</string>
+  <string name="sort_chip_largest">Handienak</string>
+  <string name="sort_chip_smallest">Txikienak</string>
+  <string name="sort_chip_name">Izena</string>
+  <string name="sort_group">Ordenatu</string>
+  <string name="subtype_group">Fitxategi mota</string>
+  <string name="subtype_all">Mota guztiak</string>
+  <string name="subtype_remove">Kendu fitxategi motaren iragazkia</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Testua &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Testua / MD</string>
+  <string name="subtype_code_menu">Kodea &amp; datuak (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Kodea / datuak</string>
+  <string name="view_mode_group">Ikuspegi modua</string>
+  <string name="view_grid">Sareta</string>
+  <string name="view_list">Zerrenda</string>
+  <string name="label_modified_short">Ald. %1$s</string>
+  <string name="label_created_short">Sor. %1$s</string>
+  <string name="date_any_time">Data</string>
+  <string name="date_group">Data</string>
+  <string name="date_today">Gaur</string>
+  <string name="date_yesterday">Atzo</string>
+  <string name="date_this_week">Aste honetan</string>
+  <string name="date_last_week">Joan den astean</string>
+  <string name="date_this_month">Hil honetan</string>
+  <string name="date_last_month">Joan den hilean</string>
+  <string name="date_this_year">Aurten</string>
+  <string name="date_last_year">Iaz</string>
+  <string name="date_weekend">Joan den asteburuan</string>
+  <string name="date_last_night">Bart</string>
+  <string name="date_this_morning">Gaur goizean</string>
+  <string name="date_this_afternoon">Gaur arratsaldean</string>
+  <string name="date_this_evening">Gaur iluntzean</string>
+  <string name="date_yesterday_morning">Atzo goizean</string>
+  <string name="date_yesterday_afternoon">Atzo arratsaldean</string>
+  <string name="date_yesterday_evening">Atzo iluntzean</string>
+  <string name="date_pick_range">Aukeratu datak…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Kendu data-iragazkia</string>
+  <string name="date_from_words">%1$s, zure bilaketa-hitzetatik</string>
+  <string name="date_picker_title">Aukeratu lehen eta azken eguna</string>
+  <string name="date_picker_ok">Aplikatu</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Azken %d eguna</item>
+    <item quantity="other">Azken %d egunak</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Azken %d astea</item>
+    <item quantity="other">Azken %d asteak</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Azken %d hilabetea</item>
+    <item quantity="other">Azken %d hilabeteak</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Azken %d urtea</item>
+    <item quantity="other">Azken %d urteak</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">duela egun %d</item>
+    <item quantity="other">duela %d egun</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">duela aste %d</item>
+    <item quantity="other">duela %d aste</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">duela hilabete %d</item>
+    <item quantity="other">duela %d hilabete</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">duela urte %d</item>
+    <item quantity="other">duela %d urte</item>
+  </plurals>
+  <string name="action_select">Hautatu</string>
+  <plurals name="select_count">
+    <item quantity="one">%d hautatuta</item>
+    <item quantity="other">%d hautatuta</item>
+  </plurals>
+  <string name="select_all">Hautatu guztiak</string>
+  <string name="select_none">Ez hautatu ezer</string>
+  <string name="select_exit">Utzi hautatzeari</string>
+  <string name="select_share_limit">Gehienez %d fitxategi parteka ditzakezu aldi berean.</string>
+  <string name="sensitive_share_body_many">Hauetako batzuk sentikor gisa markatuta daude. Jasotzen dituenak gorde eta beste batzuei bidal diezazkieke.</string>
+  <string name="sensitive_copy_body_many">Hauetako batzuk sentikor gisa markatuta daude. Itsasten dituzun leku orok fitxategiak berak jasoko ditu.</string>
+  <string name="snack_marked_sensitive_many">Sentikor gisa markatuta. Emaitzetatik ezkutatuta daude orain.</string>
+  <string name="snack_unmarked_sensitive_many">Marka kenduta. Emaitzetan berriz ager daitezke.</string>
+  <string name="nothing_in_dates">Ez da ezer aurkitu %1$s tartean. Probatu beste data bat.</string>
+  <string name="pack_speech_lg_name">Ahotsa lugandaz</string>
+  <string name="pack_speech_nyn_name">Ahotsa runyankolez</string>
+  <string name="pack_speech_ach_name">Ahotsa acholiz</string>
+  <string name="pack_speech_sw_name">Ahotsa swahiliz</string>
+  <string name="pack_speech_xog_name">Ahotsa lusogaz (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Swahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">%1$s hizkuntzako ahots-oharretan eta bideoetan esandakoa aurkitzen du, ingelesezko ahots-bilaketak irakur ezin dezakeena. Gure probetan ahots-ohar egokia lehenengo postuan agertu zen kasuen %%%2$d-ean, hau gabe %%%3$d-en aurrean.</string>
+  <string name="pack_speech_language_cost">Ingelesa ez den ahotsa bigarren aldiz irakurtzen du, beraz fitxategi horiek denbora gehiago behar dute eta ez da perfektua: espero hitz oker batzuk. Ingelesezko ahotsa lehen bezala irakurtzen da. Ahots-hizkuntza bat aldi berean; memoria gehigarria lanean ari denean bakarrik behar du.</string>
+  <string name="switch_on">Aktibatuta</string>
+  <string name="switch_off">Desaktibatuta</string>
+  <string name="language_title">Aukeratu zure hizkuntza</string>
+  <string name="language_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-en pantailak hizkuntza honetan egongo dira. Geroago alda dezakezu Ezarpenetan.</string>
+  <string name="language_system">Telefonoaren hizkuntza</string>
+  <string name="language_system_hint">Zure telefonoaren ezarpenak jarraitzen ditu</string>
+  <string name="language_preview">Aurreikuspena</string>
+  <string name="settings_language">Hizkuntza</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">%1$d orain arte · esanahia berehala</item>
+    <item quantity="other">%1$d orain arte · esanahia berehala</item>
+  </plurals>
+  <string name="search_status_words">Hitzak orain · esanahia berehala</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d aurkituta</item>
+    <item quantity="other">%1$d aurkituta</item>
+  </plurals>
+  <string name="action_share_file">Partekatu %1$s</string>
+  <string name="action_copy_file">Kopiatu %1$s</string>
+  <string name="preview_hidden_words">Pribatua dirudi · sakatu ikusteko</string>
+  <string name="preview_checking_words">Egiaztatzen · sakatu ikusteko</string>
+  <string name="filter_group">Zein fitxategi erakutsi</string>
+  <string name="typing_learning">Oraindik ikasten: %1$s / %2$s · emaitza gehiago ager daitezke</string>
+  <string name="typing_learning_charger">Oraindik ikasten: %1$s / %2$s · gainontzekoa kargatzean</string>
+  <string name="typing_learning_paused">%1$s / %2$s ikasita orain arte · emaitza gehiago ager daitezke</string>
+  <string name="settings_colours">Koloreak</string>
+  <string name="colours_sunlight">Eguzki-argia</string>
+  <string name="colours_sunlight_hint">Paper beroa eta hori bat, eguzki bizitan irakurtzeko erraza.</string>
+  <string name="colours_wallpaper">Horma-paperaren koloreak</string>
+  <string name="colours_wallpaper_hint">Zure horma-paperetik hartzen ditu koloreak, eta harekin batera aldatzen da.</string>
+  <string name="settings_brightness">Argia edo iluna</string>
+  <string name="strip_group">Bideoko irudiak %1$s inguruan</string>
+  <string name="strip_open_at">Ireki bideoa %1$s unean</string>
+  <string name="strip_open_at_match">Ireki bideoa %1$s unean, bat datorren unea</string>
+  <string name="strip_peek_label">Erakutsi une honen inguruko irudiak</string>
+  <string name="strip_peek_around">%1$s inguruan</string>
+  <string name="strip_peek_hint">Sakatu irudi bat bideoa puntu horretan irekitzeko.</string>
+</resources>

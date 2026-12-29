@@ -13,7 +13,7 @@ import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.runDesktopComposeUiTest
+import trawl.desktop.runDesktopComposeUiTest
 import androidx.compose.ui.unit.dp
 import com.craneai.findr.core.FileKind
 import com.craneai.findr.core.IndexedFile
@@ -89,11 +89,11 @@ class QuickPanelV2ShotsTest {
   private val shy = file(4, "weekend-away.jpg", FileKind.IMAGE, "Pictures", 2_100_000, looks = 0.97f)
   private val notes = file(5, "Budget notes 2026.docx", FileKind.DOCUMENT, "Documents", 42_000)
   private val hits = listOf(
-    QuickHit(doc, "…the \u0001water pump\u0002 repair is quoted at 1,200,000 shillings including parts and a week of labour…"),
+    QuickHit(doc, "…the «water pump» repair is quoted at 1,200,000 shillings including parts and a week of labour…"),
     QuickHit(pic, null),
-    QuickHit(clip, "…and then we agreed the \u0001water pump\u0002 should be fixed before the rains…", startMs = 1_443_000),
+    QuickHit(clip, "…and then we agreed the «water pump» should be fixed before the rains…", startMs = 1_443_000),
     QuickHit(shy, null),
-    QuickHit(notes, "…set aside money for the \u0001water pump\u0002 and the new roof…"),
+    QuickHit(notes, "…set aside money for the «water pump» and the new roof…"),
   )
 
   private val leadText = "Quote for repair of the borehole water pump at the farm.\n\nThe pump stopped working in September. The technician found the impeller worn and the seals cracked. The water pump repair includes a new impeller, seals, and a week of labour. Payment is half now and half on completion."
@@ -113,7 +113,17 @@ class QuickPanelV2ShotsTest {
     override fun blurOn() = true
   }
 
-  private fun shot(name: String, screenW: Int, screenH: Int, dark: Boolean, select: Int?, os: Os = Os.LINUX, query: String = "water pump", full: Boolean = false) {
+  private fun shot(
+    name: String,
+    screenW: Int,
+    screenH: Int,
+    dark: Boolean,
+    select: Int?,
+    os: Os = Os.MAC,
+    query: String = "water pump",
+    full: Boolean = true,
+    compact: Boolean = false,
+  ) {
     val dir = System.getenv("TRAWL_SHOT_DIR")
     assumeTrue(!dir.isNullOrBlank(), "set TRAWL_SHOT_DIR to write the panel screenshots")
     Strings.use(Locale.ENGLISH)
@@ -124,7 +134,7 @@ class QuickPanelV2ShotsTest {
     )
     real.flush()
     val inset = SunPanel.ShadowInset
-    val size = QuickPanelSizing.of(screenW, screenH, select != null)
+    val size = QuickPanelSizing.of(screenW, screenH, preview = !compact && select != null, compact = compact)
     val w = size.width + inset.value.toInt() * 2
     val h = size.height + inset.value.toInt() * 2
     val x = QuickPanelSizing.left(0, screenW, w)
@@ -132,7 +142,8 @@ class QuickPanelV2ShotsTest {
     runDesktopComposeUiTest(width = screenW, height = screenH) {
       val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
       try {
-        val state = QuickPanelState(Api(hits, preview), scope, onClose = {}, debounceMs = 10)
+        // Even in State 1 compact mode, feed real non-empty recent files to prove compact summon activates in production!
+        val state = QuickPanelState(Api(hits, preview), scope, onClose = {}, debounceMs = 10, onOpenFullSearch = {})
         setContent {
           SunlightTheme(if (dark) ThemeChoice.DARK else ThemeChoice.LIGHT) {
             Box(
@@ -141,15 +152,20 @@ class QuickPanelV2ShotsTest {
               ),
             ) {
               Box(Modifier.offset(x.dp, y.dp).size(w.dp, h.dp)) {
-                QuickPanel(state, os, "Ctrl+Shift+Space", modifier = Modifier.size(w.dp, h.dp), blurOn = true)
+                QuickPanel(state, os, "⌘Space", modifier = Modifier.size(w.dp, h.dp), blurOn = true)
               }
             }
           }
         }
-        waitUntil(timeoutMillis = 3000) { state.hits.value.size == hits.size }
-        state.setQuery(query)
-        waitUntil(timeoutMillis = 3000) { state.answered.value == query }
-        if (select != null) { state.select(select); state.togglePreview() }
+        waitUntil(timeoutMillis = 3000) { state.hits.value.size == hits.size && state.answered.value == "" }
+        if (!compact) {
+          state.setQuery(query)
+          waitUntil(timeoutMillis = 3000) { state.answered.value == query }
+          if (select != null) {
+            state.select(select)
+            state.togglePreview()
+          }
+        }
         Thread.sleep(700)   // let the pictures arrive
         waitForIdle()
         val img = onRoot().captureToImage().toAwtImage()
@@ -159,6 +175,8 @@ class QuickPanelV2ShotsTest {
     }
   }
 
+  @Test fun compact1512Dark() = shot("compact", 1512, 982, true, null, query = "", compact = true)
+  @Test fun compact1512Light() = shot("compact", 1512, 982, false, null, query = "", compact = true)
   @Test fun list1512Light() = shot("list", 1512, 982, false, null)
   @Test fun list1512Dark() = shot("list", 1512, 982, true, null)
   @Test fun list1280Light() = shot("list", 1280, 800, false, null)

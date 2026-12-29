@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Dokumentum</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Fotó</string>
+  <string name="kind_screenshot">Képernyőkép</string>
+  <string name="kind_video">Videó</string>
+  <string name="kind_audio">Hang</string>
+  <string name="kind_other">Fájl</string>
+  <string name="filter_all">Összes</string>
+  <string name="filter_photos">Fotók</string>
+  <string name="filter_screenshots">Képernyőképek</string>
+  <string name="filter_videos">Videók</string>
+  <string name="filter_documents">Dokumentumok</string>
+  <string name="filter_audio">Hang</string>
+  <string name="kind_plural_screenshots">Képernyőképek</string>
+  <string name="kind_plural_photos">Fotók</string>
+  <string name="kind_plural_documents">Dokumentumok és PDF-ek</string>
+  <string name="kind_plural_videos">Videók</string>
+  <string name="kind_plural_audio">Hang</string>
+  <string name="section_photos_videos">Fotók és videók</string>
+  <string name="section_documents_text">Dokumentumok és szöveg</string>
+  <string name="section_recent_documents">Legutóbbi dokumentumok</string>
+  <string name="section_recent_photos_videos">Legutóbbi fotók és videók</string>
+  <string name="badge_page">%1$d. o.</string>
+  <string name="badge_at_time">%1$s-nál</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d oldal</item>
+    <item quantity="other">%d oldal</item>
+  </plurals>
+  <string name="action_open">Megnyitás</string>
+  <string name="action_share">Megosztás</string>
+  <string name="action_copy">Másolás</string>
+  <string name="action_show_folder">Megjelenítés mappában</string>
+  <string name="action_more">További műveletek</string>
+  <string name="snack_copied">Másolva</string>
+  <string name="meter_title_not_started">Még nem olvas</string>
+  <string name="meter_title_scanning">Telefon átvizsgálása</string>
+  <string name="meter_title_indexing">Fájlok megismerése</string>
+  <string name="meter_title_needs_models">Várakozás a keresési modellekre</string>
+  <string name="meter_title_up_to_date">Minden naprakész</string>
+  <string name="meter_title_error">Hiba történt</string>
+  <string name="meter_sub_not_started">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> elindul, amint látja a fájljait.</string>
+  <string name="meter_sub_scanning">Eddig %1$s fájl található.</string>
+  <string name="meter_sub_names_first">Először a nevek és szavak, hogy máris kereshessen.</string>
+  <string name="meter_sub_progress_eta">%1$s / %2$s megértve · kb. %3$s van hátra</string>
+  <string name="meter_sub_progress_estimating">%1$s / %2$s megértve · hátralévő idő becslése</string>
+  <string name="meter_sub_needs_charger">Nevek és szavak most. A jelentés töltéskor indul.</string>
+  <string name="meter_sub_needs_models">A nevek és szavak már működnek. A jelentés akkor indul, ha a modellek a telefonon vannak.</string>
+  <string name="meter_sub_reembed">Fotók frissítése az új modellhez: %1$s / %2$s. A keresés addig is működik.</string>
+  <string name="meter_sub_reembed_eta">Fotók frissítése az új modellhez: %1$s / %2$s · kb. %3$s van hátra</string>
+  <string name="meter_sub_reembed_battery">Fotók frissítése az új modellhez: %1$s / %2$s. A többi töltéskor folytatódik.</string>
+  <string name="meter_sub_light_reading">Fotók olvasása gyorskereséshez. A teljes minőség töltéskor fejeződik be.</string>
+  <string name="meter_sub_light_done">Minden kereshető már. A teljes minőség töltéskor fejeződik be.</string>
+  <string name="meter_sub_paused">%1$s / %2$s megértve. A keresés továbbra is működik.</string>
+  <string name="meter_sub_up_to_date">%1$s fájl készen áll a keresésre.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">%1$s fájl készen áll a keresésre. %2$d nem volt olvasható, de név alapján még megtalálható.</item>
+    <item quantity="other">%1$s fájl készen áll a keresésre. %2$d nem volt olvasható, de név alapján még megtalálhatók.</item>
+  </plurals>
+  <string name="meter_sub_error">Koppintson a részletekért.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d százalék megértve.</string>
+  <string name="meter_open_details">Olvasás részleteinek megjelenítése</string>
+  <string name="pause_not_charging">Várakozás a töltőre</string>
+  <string name="pause_not_charging_detail">Minden fájl teljes minőségű olvasása sok akkumulátort fogyaszt, ezért a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ezt töltés közben végzi. A keresés addig is működik.</string>
+  <string name="pause_too_hot">Lehűlés</string>
+  <string name="pause_too_hot_detail">A telefon meleg, ezért a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> szünetet tart a védelme érdekében. Ha lehűlt, magától folytatja.</string>
+  <string name="pause_battery_low">Alacsony akkumulátorszint</string>
+  <string name="pause_battery_low_detail">Az akkumulátor 30%% alatt van, ezért a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> csak neveket és szavakat olvas az energiatakarékosságért. Töltéskor magától folytatja.</string>
+  <string name="pause_user">Ön szüneteltette</string>
+  <string name="pause_user_detail">Az olvasás szünetel. A keresés továbbra is működik azon, amit a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> eddig megtanult.</string>
+  <string name="pause_no_permission">Hozzáférés szükséges a fájlokhoz</string>
+  <string name="pause_no_permission_detail">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nem látja a fájljait, amíg nem engedélyezi az összes fájl elérését. Csak olvassa őket, soha nem módosít semmit.</string>
+  <string name="pause_storage_low">A telefon tárhelye majdnem megtelt</string>
+  <string name="pause_storage_low_detail">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> alkalmazásnak egy kis helyre van szüksége az indexhez. Szabadítson fel helyet, és folytatja.</string>
+  <string name="action_pause">Szünet</string>
+  <string name="action_resume">Folytatás</string>
+  <string name="action_read_on_battery">Olvasás akkumulátorról is</string>
+  <string name="action_allow_access">Hozzáférés engedélyezése</string>
+  <string name="action_free_space">Hely felszabadítása</string>
+  <string name="action_retry">Újra</string>
+  <string name="eta_under_minute">kevesebb mint egy perc</string>
+  <string name="eta_minutes">%d perc</string>
+  <string name="eta_hours_single">%d óra</string>
+  <string name="eta_hours_range">%1$d–%2$d óra</string>
+  <string name="eta_while_charging">%1$s töltőn</string>
+  <string name="sheet_title">Fájlok olvasása</string>
+  <string name="sheet_detail_up_to_date">Minden fájl készen áll, amelyet a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lát. Az újak megjelenésükkor automatikusan bekerülnek.</string>
+  <string name="sheet_detail_scanning">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> listát készít a fájljairól. Ez egy-két percig tart.</string>
+  <string name="sheet_detail_light_on_battery">A nevek és szavak olvasása most zajlik, a fotók pedig gyors betekintést kapnak, így a keresés már működik. A legjobb találatokat adó teljes minőség töltéskor készül el.</string>
+  <string name="sheet_detail_needs_charger">A nevek és szavak olvasása most zajlik, így a keresés már működik. A fotók és dokumentumok tartalmának megértése töltés közben indul el.</string>
+  <string name="sheet_detail_needs_models">A nevek és szavak olvasása most zajlik, így a keresés már működik. A fotók és dokumentumok tartalmának megértése akkor indul el, ha a keresési modellek a telefonon vannak. A töltés önmagában nem indítja el.</string>
+  <string name="sheet_detail_indexing">A nevek és szavak jönnek először, így a keresés szinte azonnal működik. A fotók és dokumentumok megértése hosszabb időt vesz igénybe, a legjobb éjszaka töltőn végezni.</string>
+  <string name="sheet_detail_error">Az olvasás váratlanul leállt. A korábbi eredményei biztonságban vannak.</string>
+  <string name="sheet_detail_not_started">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> még nem kezdte el az olvasást.</string>
+  <string name="sheet_by_kind">Fájltípus szerint</string>
+  <string name="sheet_reading_now">Most olvasás alatt</string>
+  <string name="sheet_resumes_by_itself">A hiba elhárítása után magától folytatódik.</string>
+  <string name="level_searchable">Név és szavak alapján kereshető</string>
+  <string name="level_searchable_hint">Gyors. A fájlban szereplő szavak alapján találja meg.</string>
+  <string name="level_understood">Jelentés alapján megértve</string>
+  <string name="level_understood_hint">Lassabb. A fájl témája és tartalma alapján találja meg.</string>
+  <string name="level_quicklook">Gyors betekintés: fotók és videók</string>
+  <string name="level_quicklook_hint">Gyors. Egy kisebb modell a kép tartalma alapján találja meg a fotókat angol kereséseknél. Ahogy minden fotó megértésre kerül, a teljes részletesség veszi át a helyét.</string>
+  <string name="meter_quicklook">Gyors betekintés: %1$s / %3$s fotó · Teljes részletesség: %2$s / %3$s</string>
+  <string name="level_a11y">%1$s: %2$s / %3$s</string>
+  <string name="count_of">%1$s / %2$s</string>
+  <string name="stat_time_left">Hátralévő idő</string>
+  <string name="stat_speed">Sebesség</string>
+  <string name="stat_index_size">Index mérete</string>
+  <string name="stat_model_size">Modell mérete</string>
+  <string name="stat_when_charging">Töltőn indul</string>
+  <string name="stat_estimating">Számítás…</string>
+  <string name="stat_measuring">Mérés…</string>
+  <string name="stat_done">Kész</string>
+  <string name="stat_rate_value">%1$s fájl/óra</string>
+  <string name="onb_next">Tovább</string>
+  <string name="onb_back">Vissza</string>
+  <string name="onb_start">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> indítása</string>
+  <string name="onb_start_locked">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> elindításához engedélyezni kell az összes fájl elérését</string>
+  <string name="onb_allow_access">Fájlhozzáférés engedélyezése</string>
+  <string name="onb_page_of">%1$d / %2$d. lépés</string>
+  <string name="welcome_line">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> az alapján találja meg dokumentumait, fotóit és képernyőképeit, amit mondanak és mutatnak.</string>
+  <string name="welcome_point_ai_body">A fájljait megértő AI ezen a telefonon fut. Semmi nem kerül elküldésre szerverre.</string>
+  <string name="welcome_point_reads_title">Csak olvassa a fájljait</string>
+  <string name="welcome_point_reads_body">Soha nem módosít, helyez át vagy töröl semmit. A megtanult adatokat bármikor törölheti.</string>
+  <string name="onb_choose_folders">Mappák kiválasztása</string>
+  <string name="onb1_eyebrow">Alapból privát</string>
+  <string name="onb1_title">A fájljai soha nem hagyják el ezt a telefont.</string>
+  <string name="onb1_body">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dokumentumokat, PDF-eket, képernyőképeket, fotókat, mémeket és videókat talál meg az alapján, ami bennük és rajtuk van. Mindez itt, ezen a telefonon történik.</string>
+  <string name="onb1_point_internet_title">Nincs internet-hozzáférési engedély</string>
+  <string name="onb1_point_internet_body">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> egyáltalán nem tud csatlakozni az internethez. Maga az Android akadályozza meg, hogy bármit kiküldjön.</string>
+  <string name="onb1_point_model_title">Az AI a telefonján fut</string>
+  <string name="onb1_point_model_body">A fájljait megértő modell, a Google EmbeddingGemma 2 ezen a telefonon fut. Semmi nem kerül szerverre feldolgozásra.</string>
+  <string name="onb1_point_delete_title">Ön dönt mindenről</string>
+  <string name="onb1_point_delete_body">Bármikor kihagyhat egy mappát, vagy törölhet mindent, amit a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> megtanult.</string>
+  <string name="onb2_eyebrow">Mi történik ezután</string>
+  <string name="onb2_title">A keresés perceken belül működik. A megértés egy éjszakát vesz igénybe.</string>
+  <string name="onb2_step1_title">Néhány perc múlva</string>
+  <string name="onb2_step1_body">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> listázza a fájljait, és megtanulja a neveiket meg a bennük lévő szavakat. Azonnal kereshet.</string>
+  <string name="onb2_step2_title">A következő órákban</string>
+  <string name="onb2_step2_body">Ezután megtanulja, miről szól minden fotó és dokumentum, így például a „tandíj nyugta” keresés megtalálja a megfelelőt akkor is, ha ezek a szavak nem szerepelnek benne. Ez lassú munka egy telefonnak.</string>
+  <string name="onb2_step3_title">Főként töltés közben</string>
+  <string name="onb2_step3_body">Az akkumulátor kímélése érdekében a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a lassú részt töltőn végzi. Hagyja egyszer éjszakára töltőn. A folyamatot bármikor követheti, szüneteltetheti vagy módosíthatja.</string>
+  <string name="onb3_eyebrow">Két engedély</string>
+  <string name="onb3_title">Engedje, hogy a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lássa a fájljait</string>
+  <string name="onb3_files_title">Hozzáférés az összes fájlhoz</string>
+  <string name="onb3_files_body">Szükséges minden mappa – például a WhatsApp-dokumentumok – eléréséhez. A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> csak olvas. Soha nem változtat, helyez át vagy töröl semmit.</string>
+  <string name="onb3_files_action">Beállítások megnyitása</string>
+  <string name="onb3_files_granted">Engedélyezve</string>
+  <string name="onb3_files_hint">A megnyíló listában kapcsolja be a „Hozzáférés engedélyezése az összes fájl kezeléséhez” opciót, majd térjen vissza.</string>
+  <string name="onb3_notif_title">Értesítések (nem kötelező)</string>
+  <string name="onb3_notif_body">Csak azért, hogy a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> szólhasson, ha végzett az olvasással. Semmi másra.</string>
+  <string name="onb3_notif_action">Engedélyezés</string>
+  <string name="onb3_notif_granted">Engedélyezve</string>
+  <string name="onb4_eyebrow">Opcionális kiegészítők</string>
+  <string name="onb4_title">Hozzáad kiegészítőket?</string>
+  <string name="onb4_body">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ezek nélkül is működik. Mindegyik egy dolgot tesz jobbá. Mindegyik egy fájl, amelyet a Letöltések mappába másol, mivel a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> soha nem csatlakozik az internethez.</string>
+  <string name="onb4_add">Hozzáadás</string>
+  <string name="onb4_not_now">Most nem</string>
+  <string name="onb4_added">Hozzáadva</string>
+  <string name="onb4_skipped">Kihagyva. Később is hozzáadhatja.</string>
+  <string name="onb4_footer">Ezt később módosíthatja a Beállítások → Kiegészítők menüben.</string>
+  <string name="search_hint">Keresés a fájlokban</string>
+  <string name="search_hint_a11y">Keresés a fájlokban az alapján, amit mondanak vagy mutatnak</string>
+  <string name="search_clear">Keresés törlése</string>
+  <string name="search_searching">Keresés</string>
+  <string name="search_settings">Beállítások</string>
+  <string name="search_nothing_title">Nincs találat</string>
+  <string name="search_nothing_body">Egyetlen fájl sem felel meg a következőnek: „%1$s”.</string>
+  <string name="search_nothing_try_all">Próbáljon kevesebb vagy más szót, vagy keressen az Összes kategóriában.</string>
+  <string name="search_nothing_incomplete">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> még tanulja a fájljait, így ez változhat. Próbálja újra kicsit később.</string>
+  <string name="search_repairing_note">A keresés javítja önmagát. A nevek és szavak továbbra is működnek; a jelentés alapú keresés néhány perc múlva visszatér.</string>
+  <string name="search_incomplete_note">A nevek és szavak már működnek. A jelentés alapú keresés még tanul, így további találatok jelenhetnek meg.</string>
+  <string name="search_incomplete_note_charger">A nevek és szavak már működnek. A jelentés alapú keresés (pl. „motor” egy motorkerékpáros fotóhoz) a telefon töltésekor indul el.</string>
+  <string name="search_weak_toggle">Gyengébb találatok (%1$d)</string>
+  <string name="search_weak_only">Nincs erős találat. Ezek a legközelebbiek.</string>
+  <string name="search_weak_expand">Gyengébb találatok megjelenítése</string>
+  <string name="search_weak_collapse">Gyengébb találatok elrejtése</string>
+  <string name="search_fresh_title">Még nincs mit megjeleníteni</string>
+  <string name="search_fresh_body">Amint a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> látja a fájljait, a legújabbak itt jelennek meg. A kereséshez írjon fent.</string>
+  <string name="search_recent_empty_filter">Még nincs ilyen típusú fájl.</string>
+  <string name="access_banner_title">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> még nem látja a fájljait</string>
+  <string name="access_banner_body">Engedélyezze az összes fájl elérését az olvasáshoz. Soha nem módosít semmit.</string>
+  <string name="snack_no_app">Nincs olyan alkalmazás ezen a telefonon, amely meg tudná nyitni ezt a fájlt.</string>
+  <string name="snack_sample">Ez egy mintafájl, ezért nem nyitható meg.</string>
+  <string name="settings_title">Beállítások</string>
+  <string name="settings_back">Vissza</string>
+  <string name="settings_section_reading">Olvasás</string>
+  <string name="learn_speed_title">Tanulási sebesség</string>
+  <string name="learn_gentle">Kímélő</string>
+  <string name="learn_gentle_hint">Csak töltés közben olvas, kevesebb szálon. A legkevesebb akkumulátor-használat és melegedés; az új fájlok megvárják a töltőt.</string>
+  <string name="learn_balanced">Kiegyensúlyozott</string>
+  <string name="learn_balanced_hint">A megszokott mód. Töltőn a teljes galériát elolvassa; akkumulátorról csak az új fájlok és a gyors betekintés fut.</string>
+  <string name="learn_fast">Gyors</string>
+  <string name="learn_fast_hint">Akkumulátorról is mindent olvas, és csak akkor vár, amikor másik alkalmazást használ. Hamarabb végez, de többet fogyaszt és jobban melegszik.</string>
+  <string name="settings_section_kinds">Mit olvasson</string>
+  <string name="settings_recordings">Hangjegyzetek és felvételek</string>
+  <string name="settings_recordings_hint">Olvassa az elhangzottakat és a hallható hangokat, hogy kereshessen bennük.</string>
+  <string name="settings_deeper">Mélyebb hangkeresés (lassú): zene és egyéb hangok</string>
+  <string name="settings_deeper_hint">A hangzásuk alapján is megtalálja a hangokat, nem csak szavak alapján. Egy egyszerűbb telefonon percenként kb. 15 másodperc olvasási időt vesz igénybe.</string>
+  <string name="settings_section_addons">Kiegészítők</string>
+  <string name="addons_intro">Opcionális bővítmények, amelyek jobbá teszik a keresést. A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> soha nem csatlakozik az internethez, ezért előbb a Letöltések mappába kell másolni őket. Minden ezen a telefonon marad.</string>
+  <string name="addons_status_not_added">Nincs hozzáadva</string>
+  <string name="addons_status_adding">Hozzáadás</string>
+  <string name="addons_status_added">Hozzáadva</string>
+  <string name="addons_status_soon">Hamarosan</string>
+  <string name="addons_size">Méret: %1$s</string>
+  <string name="addons_add">Hozzáadás</string>
+  <string name="addons_add_with_size">Hozzáadás (%1$s)</string>
+  <string name="addons_remove">Eltávolítás, %1$s felszabadítása</string>
+  <string name="addons_on">Be</string>
+  <string name="addons_off">Ki</string>
+  <string name="addons_adding_pct">Ellenőrzés és hozzáadás… %1$d%%</string>
+  <string name="addons_adding">Ellenőrzés és hozzáadás…</string>
+  <string name="addons_try_again">Újra</string>
+  <string name="addons_soon_hint">Még nem készült el. Itt jelenik meg, amint elérhető lesz.</string>
+  <string name="addons_problem_not_found">A <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> nem találta a(z) %1$s fájlt a Letöltések mappában. Másolja oda, majd próbálja újra.</string>
+  <string name="addons_problem_access">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> alkalmazásnak az összes fájl elérésére van szüksége a Letöltések olvasásához. Kapcsolja be, majd próbálja újra.</string>
+  <string name="addons_problem_bad">A Letöltések mappában lévő fájl sérült vagy nem megfelelő, ezért a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nem használta fel. Másolja át újra, majd próbálja meg ismét.</string>
+  <string name="addons_problem_unavailable">Ez a kiegészítő ebben a verzióban még nem adható hozzá.</string>
+  <string name="addons_add_title">%1$s hozzáadása</string>
+  <string name="addons_add_install">Telepítés</string>
+  <string name="addons_download_browser">Letöltés böngészőben</string>
+  <string name="addons_download_return_hint">Miután a fájl letöltődött a Letöltések mappába, térjen vissza ide és koppintson a Telepítés gombra.</string>
+  <string name="addons_no_browser">Nem található böngésző a letöltési hivatkozás megnyitásához.</string>
+  <string name="addons_remove_title">Eltávolítja ezt: %1$s?</string>
+  <string name="addons_remove_body">Ez %1$s helyet szabadít fel és kikapcsolja a kiegészítőt. A szavak és jelentések, amelyeket a <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> már megtanult, megmaradnak a fájlok újbóli olvasásáig. Bármikor újra hozzáadhatja.</string>
+  <string name="addons_remove_confirm">Eltávolítás</string>
+  <string name="settings_section_excluded">Kihagyott mappák</string>
+  <string name="settings_excluded_hint">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> semmit nem olvas ezekben a mappákban.</string>
+  <string name="settings_excluded_empty">Nincs. A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> minden látható mappát elolvas.</string>
+  <string name="settings_excluded_remove">%1$s kihagyásának megszüntetése</string>
+  <string name="settings_excluded_bad">Ez a mappa innen nem választható ki. Válasszon egy mappát a telefon fő tárhelyéről.</string>
+  <string name="onb_scope_eyebrow">Az Ön választása</string>
+  <string name="scope_title">Mit keressen a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="scope_intro">Kapcsolja ki, amit nem szeretne megtalálni. A fájlok azonnal eltűnnek a keresésből, és visszatérnek, ha újra bekapcsolja.</string>
+  <string name="scope_counts_unknown">A fájlszámok akkor jelennek meg, ha a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> látja a fájljait.</string>
+  <string name="scope_private">A rejtett mappákat, a .nomedia jelölésű mappákat és más alkalmazások privát mappáit soha nem olvassa.</string>
+  <string name="scope_added_title">Ön által hozzáadott mappák</string>
+  <string name="scope_add">Mappa hozzáadása</string>
+  <string name="scope_added_remove">%1$s keresésének leállítása</string>
+  <string name="scope_exclude">Mappa kizárása</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d fájl túl nagy volt a telefon memóriájához, ezért kimaradt. Minden más kereshető.</item>
+    <item quantity="other">%1$d fájl túl nagy volt a telefon memóriájához, ezért kimaradtak. Minden más kereshető.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d fájl nem volt olvasható (sérült, vagy a telefon nem tudja megnyitni a formátumot). Név alapján még megtalálható.</item>
+    <item quantity="other">%1$d fájl nem volt olvasható (sérültek, vagy a telefon nem tudja megnyitni a formátumot). Név alapján még megtalálhatók.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s fájl</item>
+    <item quantity="other">%1$s fájl</item>
+  </plurals>
+  <string name="scope_group_camera">Kamera</string>
+  <string name="scope_group_screenshots">Képernyőképek</string>
+  <string name="scope_group_whatsapp_images">WhatsApp-képek</string>
+  <string name="scope_group_whatsapp_video">WhatsApp-videók</string>
+  <string name="scope_group_whatsapp_documents">WhatsApp-dokumentumok</string>
+  <string name="scope_group_whatsapp_voice">WhatsApp-hangjegyzetek</string>
+  <string name="scope_group_whatsapp_status">WhatsApp-állapotok</string>
+  <string name="scope_group_downloads">Letöltések</string>
+  <string name="scope_group_documents">Dokumentumok</string>
+  <string name="scope_group_music">Zene és felvételek</string>
+  <string name="scope_group_other">Egyéb mappák</string>
+  <string name="settings_section_storage">Felhasznált tárhely</string>
+  <string name="settings_storage_index">Keresési index</string>
+  <string name="settings_storage_model">AI-modell</string>
+  <string name="settings_delete">Minden törlése, amit a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tud</string>
+  <string name="settings_delete_hint">Törli, amit a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a fájljaiból kiolvasott, valamint az ideiglenes fájljait. Az Ön fájljai érintetlenek maradnak.</string>
+  <string name="settings_delete_title">Töröl mindent, amit a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tud?</string>
+  <string name="settings_delete_body">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> most törli a fájljai indexét: a neveket, a dokumentumok szavait, a fotókról és képernyőképekről olvasott szöveget, a videókból és hangjegyzetekből leírt beszédet, valamint az AI megjegyzéseit minden fájlról. Az ideiglenes fájlok és hibajelentések is törlődnek.\n\nAz Ön saját fájljai érintetlenek maradnak. A beállításai – a kihagyott mappákkal együtt – megmaradnak.\n\nA <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ezután leállítja az olvasást. A keresés üres marad, amíg a Folytatás gombra nem koppint.</string>
+  <string name="settings_delete_done">%1$s törölve. A <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> szünetel, amíg a Folytatás gombra nem koppint.</string>
+  <string name="settings_storage_model_hint">A jelentés alapú kereséshez szükséges.</string>
+  <string name="settings_storage_index_hint">Az adatbázis és a naplója.</string>
+  <string name="settings_storage_estimate">Ha minden fájl el van olvasva</string>
+  <string name="settings_storage_estimate_value">Kb. %1$s</string>
+  <string name="settings_storage_memory">Memória keresés közben</string>
+  <string name="settings_storage_memory_hint">Csak addig foglalja, amíg a <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> nyitva van. Kb. %1$s, ha minden fájl el van olvasva.</string>
+  <string name="settings_storage_remove">Eltávolítás</string>
+  <string name="settings_storage_no_data">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> soha nem használ mobiladatot: nincs internet-hozzáférése.</string>
+  <string name="settings_delete_confirm">Törlés</string>
+  <string name="settings_cancel">Mégse</string>
+  <string name="settings_section_appearance">Megjelenés</string>
+  <string name="settings_theme_system">Rendszer</string>
+  <string name="settings_theme_light">Világos</string>
+  <string name="settings_theme_dark">Sötét</string>
+  <string name="report_card_title">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> váratlanul leállt. Küld jelentést a javításhoz?</string>
+  <string name="report_card_body">A jelentés nem tartalmaz fájlneveket, kereséseket vagy szöveget a fájljaiból. Előbb elolvashatja, és semmi nem kerül elküldésre, amíg a saját e-mail alkalmazásában a Küldés gombra nem nyom.</string>
+  <string name="report_send">Küldés</string>
+  <string name="report_not_now">Most nem</string>
+  <string name="report_view">Jelentés megtekintése</string>
+  <string name="report_close">Bezárás</string>
+  <string name="report_send_email">Küldés e-mailben</string>
+  <string name="report_send_whatsapp">Küldés WhatsAppon</string>
+  <string name="report_send_whatsapp_file">Teljes jelentés küldése WhatsAppon</string>
+  <string name="report_no_email">Nem található e-mail alkalmazás ezen a telefonon. Olvassa el a Jelentés megtekintése gombbal, vagy telepítsen egy e-mail alkalmazást.</string>
+  <string name="report_no_whatsapp">A WhatsApp nem nyitható meg.</string>
+  <string name="report_building">Jelentés összeállítása…</string>
+  <string name="report_dialog_title">Hibajelentés</string>
+  <string name="report_dialog_hint">Minden, ami elküldésre kerülne, itt látható. Fájljai, mappái és keresései nem szerepelnek benne.</string>
+  <string name="settings_section_report">Probléma bejelentése</string>
+  <string name="settings_report_hint">Megnyitja az e-mail alkalmazást egy küldésre kész jelentéssel. Tartalmazza a telefon és a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> verzióját, valamint a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> által észlelt hibákat, fájlnevek, keresések és fájlszövegek nélkül. Előbb elolvashatja, és csak akkor küldi el, ha ott rányom a Küldés gombra.</string>
+  <string name="settings_report_note">Mi történt? (nem kötelező)</string>
+  <string name="settings_report_kept">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> legfeljebb 10 jelentést tárol ezen a telefonon, kb. 100 KB méretben. A „Minden törlése, amit a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tud” ezeket is eltávolítja.</string>
+  <string name="settings_section_about">Névjegy</string>
+  <string name="settings_about_version">%1$s verzió</string>
+  <string name="settings_about_model">A keresés a Google EmbeddingGemma 2 (Apache 2.0) modelljén fut, teljes egészében ezen a telefonon.</string>
+  <string name="settings_about_private">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nem rendelkezik internet-hozzáférési engedéllyel. Fájljai és a belőlük tanult adatok soha nem hagyják el a telefont.</string>
+  <string name="settings_about_maker">Készítette: Crane AI Labs.</string>
+  <string name="settings_check_updates">Frissítések keresése</string>
+  <string name="settings_check_updates_hint">Megnyitja a letöltési oldalt a böngészőjében.</string>
+  <string name="settings_licences">Licencek és köszönetnyilvánítás</string>
+  <string name="licences_title">Licencek és köszönetnyilvánítás</string>
+  <string name="licences_intro">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> az alábbi munkákra épül. Ezeket a közleményeket a licencek írják elő, és így mondunk köszönetet is.</string>
+  <string name="licences_section_required">Közlemények</string>
+  <string name="licences_section_components">Minden más a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> alkalmazásban</string>
+  <string name="licences_section_texts">Teljes licencszövegek</string>
+  <string name="licences_show">Teljes szöveg megjelenítése</string>
+  <string name="licences_hide">Teljes szöveg elrejtése</string>
+  <string name="settings_close">Bezárás</string>
+  <string name="section_apps">Alkalmazások</string>
+  <string name="app_badge_label">Alkalmazás</string>
+  <string name="app_open_failed">Nem sikerült megnyitni: %1$s.</string>
+  <string name="bg_title">Ez a telefon szünetelteti az alkalmazásokat</string>
+  <string name="bg_body">Néhány telefon – köztük ez is – kikapcsolt képernyőnél szünetelteti az alkalmazásokat, így a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> csak megnyitva tanul. Nagy galériához használja éjszaka töltőn a Tanulás folytatása most opciót.</string>
+  <string name="bg_open">Telefonbeállítások megnyitása</string>
+  <string name="bg_settings_section">Ezen a telefonon</string>
+  <string name="bg_settings_hint">Néhány telefon – köztük ez is – kikapcsolt képernyőnél szünetelteti az alkalmazásokat, így a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> csak megnyitva tanul. Nagy galériához használja a Tanulás folytatása most opciót töltőn. Az alábbi telefonbeállítás csak újraindítás után engedi újra elindulni az alkalmazást.</string>
+  <string name="bgs_title">A Samsung éjszaka leállíthatja ezt az alkalmazást</string>
+  <string name="bgs_body">A Samsung telefonok éjszaka alvó módba tehetik vagy bezárhatják az alkalmazásokat, így a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> abbahagyja a fájlok tanulását. Az Akkumulátor beállításban válassza a Korlátlan opciót a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> számára.</string>
+  <string name="bgs_open">Akkumulátor-beállítások megnyitása</string>
+  <string name="bgx_title">Hagyja, hogy a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> akkor is olvasson, ha nem használja</string>
+  <string name="bgx_body">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a háttérben olvassa a fájljait, és leáll, amikor másik alkalmazást használ. Ez csak megakadályozza, hogy az Android alvó módba tegye.</string>
+  <string name="bgx_allow">Háttérben történő olvasás engedélyezése</string>
+  <string name="bgx_not_now">Most nem</string>
+  <string name="bgx_granted">Engedélyezve. Az Android nem teszi alvó módba.</string>
+  <string name="bgx_denied">Nincs engedélyezve. Később a Beállításokban módosíthatja.</string>
+  <string name="bgx_page_hint">A megnyíló oldalon válassza a „Korlátlan” (egyes telefonokon „Nem optimalizált”) lehetőséget, majd térjen vissza.</string>
+  <string name="bento_offline_badge">OFFLINE</string>
+  <string name="bento_filter_by_kind">SZŰRÉS TÍPUS SZERINT</string>
+  <string name="bento_files_offline">%1$s FÁJL OFFLINE</string>
+  <string name="bento_total_files_compact">%1$s fájl</string>
+  <string name="bento_open_filters">Szűrők és rendezés megnyitása</string>
+  <string name="bento_close_filters">Szűrők bezárása</string>
+  <string name="bento_expand_search">Keresősáv kibontása</string>
+  <string name="bento_search_placeholder_pill">Keresés</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Keresősáv kis méretben, %1$s, %2$s. Koppintson a kibontáshoz.</string>
+  <string name="bento_more_sorts">További rendezési sorrendek</string>
+  <string name="bento_sheet_dismiss_desc">Szűrőlap bezárása</string>
+  <string name="topics_title">Témák</string>
+  <string name="topics_subtitle">Automatikus gyűjtemények a mappáiból — fájlok áthelyezése nélkül</string>
+  <string name="topics_header_summary">%1$s téma · %2$s fájl</string>
+  <string name="topics_card_meta">%1$s fájl · %2$s mappa</string>
+  <string name="topics_loading">Témák keresése a fájljai között…</string>
+  <string name="topics_refresh">Témák frissítése</string>
+  <string name="topics_empty_title">Még nincsenek témák</string>
+  <string name="topics_empty_body">Ahogy a könyvtára befejezi a fájlok olvasását, az összetartozó dokumentumok és fotók automatikusan megjelennek itt.</string>
+  <string name="clean_retry">Újra</string>
+  <string name="organize_title">Rendezés</string>
+  <string name="organize_subtitle">Tekintse meg az okos mappákat, mielőtt bármit áthelyezne</string>
+  <string name="organize_storage_label">Tárhely</string>
+  <string name="organize_strategy_smart">Okos mappák</string>
+  <string name="organize_strategy_type">Fájltípus szerint</string>
+  <string name="organize_strategy_date">Dátum szerint</string>
+  <string name="organize_access_needed">Engedélyezze az összes fájl elérését, hogy a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tisztán mappákba rendezhesse a fájlokat.</string>
+  <string name="organize_allow_access">Hozzáférés engedélyezése</string>
+  <string name="organize_scanning">Mappajavaslatok előkészítése…</string>
+  <string name="organize_no_folders">Még nincs rendezésre kész mappa.</string>
+  <string name="organize_nothing_to_move">Ez a mappa már rendezettnek tűnik.</string>
+  <string name="organize_plan_summary">%1$s fájl %2$s mappába</string>
+  <string name="organize_badge_existing">Meglévő mappa</string>
+  <string name="organize_badge_new">Új mappa</string>
+  <string name="organize_folder_count">%1$s fájl</string>
+  <string name="organize_apply_cta">%1$s fájl rendezése</string>
+  <string name="organize_applying">Rendezés…</string>
+  <string name="organize_undo">Visszavonás</string>
+  <string name="organize_applied_summary">%1$s fájl rendezve.</string>
+  <string name="organize_undone_summary">%1$s fájl visszaállítva az eredeti helyére.</string>
+  <string name="datamap_title">Az Ön adattérképe</string>
+  <string name="datamap_counts">%1$s fájl · %2$s csillagkép</string>
+  <string name="datamap_controls_hint">Húzza a forgatáshoz · Csípje a nagyításhoz · Koppintson egy csillagra</string>
+  <string name="datamap_reset_view">Nézet visszaállítása</string>
+  <string name="datamap_close">Adattérkép bezárása</string>
+  <string name="datamap_loading">Könyvtár feltérképezése…</string>
+  <string name="datamap_empty_title">Az égboltja még csendes</string>
+  <string name="datamap_empty_body">Ha több fájl el lett olvasva, itt megjelennek könyvtára csillagképei.</string>
+  <string name="datamap_open_file">Megnyitás</string>
+  <string name="datamap_all_stars">Összes</string>
+  <string name="datamap_zoom_in">Nagyítás</string>
+  <string name="datamap_zoom_out">Kicsinyítés</string>
+  <string name="bento_tools_heading">GYŰJTEMÉNYEK &amp; REND</string>
+  <string name="top_clean_action">Tisztítás</string>
+  <string name="clean_hub_title">Tisztítás</string>
+  <string name="clean_hub_tab_clean">Tisztítás</string>
+  <string name="clean_hub_tab_organize">Rendezés</string>
+  <string name="clean_hub_refresh">Újraolvasás</string>
+  <string name="clean_scanning">Felszabadítható tárhely keresése…</string>
+  <string name="clean_hero_reclaim_title">Akár %1$s felszabadítható</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s felesleges másolat &amp; régi képernyőkép vár átnézésre</string>
+  <string name="clean_hero_large_only_title">%1$s nagy fájlokban</string>
+  <string name="clean_hero_large_only_subtitle">Nem találhatók duplikátumok — nézzen át %1$s nagy fájlt, ha helyre van szüksége</string>
+  <string name="clean_hero_tidy_title">A tárhelye rendezettnek tűnik</string>
+  <string name="clean_hero_tidy_subtitle">Nem találhatók duplikált másolatok, sorozatfelvételek vagy régi képernyőképek.</string>
+  <string name="clean_hero_cta_duplicates">Duplikátumok átnézése</string>
+  <string name="clean_hero_cta_similar">Hasonló fotók átnézése</string>
+  <string name="clean_hero_cta_screenshots">Régi képernyőképek átnézése</string>
+  <string name="clean_hero_cta_large">Nagy fájlok átnézése</string>
+  <string name="clean_hero_cta_organize">Mappák rendezése</string>
+  <string name="clean_bucket_exact_title">Pontos duplikátumok</string>
+  <string name="clean_bucket_exact_sub">Azonos másolatok, amelyek felesleges helyet foglalnak</string>
+  <string name="clean_bucket_similar_title">Hasonló fotók</string>
+  <string name="clean_bucket_similar_sub">Sorozatfelvételek és szinte azonos fotók</string>
+  <string name="clean_bucket_similar_go_note">A vizuális fotó-összehasonlítás a teljes kiadásban érhető el</string>
+  <string name="clean_bucket_large_title">Nagy fájlok</string>
+  <string name="clean_bucket_large_sub">Legalább 25 MB méretű fájlok</string>
+  <string name="clean_bucket_screenshots_title">Régi képernyőképek</string>
+  <string name="clean_bucket_screenshots_sub">30 napnál régebbi képernyőképek</string>
+  <string name="clean_bucket_groups_meta">%1$s csoport · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s fájl · %2$s</string>
+  <string name="clean_bucket_empty">Nincs találat</string>
+  <string name="clean_bucket_detail_empty">Itt már nincs mit megtisztítani.</string>
+  <string name="clean_match_exact">Pontos egyezés</string>
+  <string name="clean_match_similar">%1$s%% hasonlóság</string>
+  <string name="clean_reclaim_amount">%1$s felszabadítása</string>
+  <string name="clean_keep_project">MEGTARTÁS · Projektfájl</string>
+  <string name="clean_keep_quality">MEGTARTÁS · Legjobb minőség</string>
+  <string name="clean_keep_original">MEGTARTÁS · Eredeti</string>
+  <string name="clean_keep_folder">MEGTARTÁS · Rendezett mappa</string>
+  <string name="clean_keep_name">MEGTARTÁS · Eredeti név</string>
+  <string name="clean_keep_larger">MEGTARTÁS · Nagyobb fájl</string>
+  <string name="clean_select_extras">Másolatok kijelölése</string>
+  <string name="clean_clear_selection">Törlés</string>
+  <string name="clean_trash_cta">%1$s áthelyezése a Kukába (%2$s)</string>
+  <string name="clean_trashing">Áthelyezés a Kukába…</string>
+  <string name="clean_trash_confirm_title">Áthelyez %1$s fájlt a Kukába?</string>
+  <string name="clean_trash_confirm_body">Ez %1$s helyet szabadít fel. A Kukába helyezett fájlok 30 napig visszaállíthatók a telefon Kukájából.</string>
+  <string name="clean_trash_confirm_direct_body">Ez véglegesen töröl %1$s méretű fájlt, amelyeknél nem használható a rendszer Kukája. Folytatás előtt ellenőrizze a kijelölést.</string>
+  <string name="clean_trash_confirm_action">Áthelyezés a Kukába</string>
+  <string name="clean_trash_cancel">Mégse</string>
+  <string name="clean_trash_done">%1$s fájl a Kukába helyezve (%2$s felszabadítva).</string>
+  <string name="clean_trash_partial_error">%1$s fájlt nem sikerült áthelyezni. Ellenőrizze a tárhely-hozzáférést, majd próbálja újra.</string>
+  <string name="organize_folder_label">Mappa</string>
+  <string name="organize_choose_folder">Mappa választása</string>
+  <string name="organize_strategy_short_smart">Okos</string>
+  <string name="organize_strategy_short_type">Típus</string>
+  <string name="organize_strategy_short_date">Dátum</string>
+  <string name="clean_preview_action">Fájl előnézete</string>
+  <string name="clean_preview_open_external">Megnyitás alkalmazásban</string>
+  <string name="clean_preview_share">Megosztás</string>
+  <string name="clean_preview_close">Bezárás</string>
+  <string name="clean_preview_private_title">Privát fotó elrejtve</string>
+  <string name="clean_preview_private_reveal">Koppintson a felfedéshez</string>
+  <string name="clean_preview_unavailable">Ehhez a fájltípushoz nem érhető el vizuális előnézet.</string>
+  <string name="clean_bucket_one_group">1 csoport · %1$s</string>
+  <string name="clean_bucket_one_file">1 fájl · %1$s</string>
+  <string name="clean_badge_keep_short">MEGTARTÁS</string>
+  <string name="clean_reason_project_short">Projektfájl</string>
+  <string name="clean_reason_quality_short">Legjobb minőség</string>
+  <string name="clean_reason_original_short">Eredeti</string>
+  <string name="clean_reason_folder_short">Rendezett mappa</string>
+  <string name="clean_reason_name_short">Eredeti név</string>
+  <string name="clean_reason_larger_short">Nagyobb fájl</string>
+  <string name="clean_compare_action">Összehasonlítás</string>
+  <string name="clean_compare_title">Fotók összehasonlítása</string>
+  <string name="clean_compare_top_label">FELSŐ</string>
+  <string name="clean_compare_bottom_label">ALSÓ</string>
+  <string name="clean_compare_copy_of">%1$s / %2$s. másolat</string>
+  <string name="clean_compare_pinch_hint">Csípéssel együtt nagyíthatók</string>
+  <string name="clean_compare_keep_top">Felső megtartása</string>
+  <string name="clean_compare_keep_bottom">Alsó megtartása</string>
+  <string name="clean_compare_keep_both">Mindkettő megtartása</string>
+  <string name="clean_compare_zoom_reset">Nagyítás alaphelyzetbe</string>
+  <string name="clean_tile_select_trash">Kijelölés a Kukába</string>
+  <string name="clean_tile_selected_trash">Kukába kijelölve</string>
+  <string name="clean_section_visual_media">Fotók &amp; videók</string>
+  <string name="clean_section_other_files">Dokumentumok &amp; egyéb fájlok</string>
+  <string name="clean_deselect_all">Kijelölés törlése</string>
+  <string name="clean_select_duplicates">Duplikátumok kijelölése</string>
+  <string name="clean_select_all">Összes kijelölése</string>
+  <string name="blur_first_hint">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> elhomályosítja az esetlegesen privát előnézeteket. Koppintson a megjelenítéshez. A Beállításokban kikapcsolhatja.</string>
+  <string name="models_eyebrow">Egyetlen letöltés</string>
+  <string name="models_title">Keresési modellek beszerzése</string>
+  <string name="models_body">Ha teheti, használjon Wi-Fi-t: egyetlen %1$d MB-os fájl, egyszer letöltve. A nevek és szavak azonnal működnek. A jelentés alapú keresés egyre jobb lesz, ahogy a <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> tanul, leginkább egy töltőn töltött éjszaka után.</string>
+  <string name="models_get">Modellek letöltése (%1$d MB)</string>
+  <string name="models_search_installed">A keresési modell telepítve van.</string>
+  <string name="models_missing_packs">A keresési modell telepítve van. Hiányzó csomagok: %1$s.</string>
+  <string name="models_missing_full_bundle">Ezekhez a csomagokhoz itt nincs külön letöltés. A hozzáadásukhoz szerezze be a teljes csomagot.</string>
+  <string name="models_get_full_bundle">Teljes csomag letöltése (%1$d MB)</string>
+  <string name="models_refused_installed_safe">A letöltött fájl nem használható. A telepített keresési modell továbbra is megmaradt.</string>
+  <string name="models_choose">Fájl kiválasztása</string>
+  <string name="models_hint_choose">Már megvan a fájl? Válassza ki a telefonjáról.</string>
+  <string name="models_hint_access">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> magától hozzáadja a fájlt a letöltés végén, ha engedélyezi a fájlhozzáférést. Vagy válassza a Fájl kiválasztása gombot.</string>
+  <string name="models_hint_wait">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> magától hozzáadja a fájlt, amint a letöltés befejeződik. Már el is indulhat.</string>
+  <string name="models_no_browser">Nem található böngésző ezen a telefonon. Másolja át a fájlt más módon, majd válassza ki itt.</string>
+  <string name="models_downloading">Letöltés… eddig %1$s</string>
+  <string name="models_installing_pct">Modellek ellenőrzése és hozzáadása… %1$d%%</string>
+  <string name="models_installing">Modellek ellenőrzése és hozzáadása…</string>
+  <string name="models_cancel">Mégse</string>
+  <string name="models_done">A modellek telepítve vannak. A keresés készen áll.</string>
+  <string name="models_done_already">A modellek már telepítve vannak.</string>
+  <string name="models_ok">OK</string>
+  <string name="models_free_question">Eltávolítja a letöltött fájlt %1$s felszabadításához?</string>
+  <string name="models_free_yes">Igen, eltávolítás</string>
+  <string name="models_free_no">Nem, maradjon</string>
+  <string name="models_try_again">Újra</string>
+  <string name="models_refused_wrong_class">Ez a fájl másik típusú telefonhoz készült. A Modellek letöltése gombbal töltse le az ehhez a telefonhoz valót.</string>
+  <string name="models_refused_damaged">A letöltött fájl sérült, ezért a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nem használta fel. Töltse le újra, majd próbálja meg ismét.</string>
+  <string name="models_refused_incomplete">A letöltés nem fejeződött be. Koppintson újra a letöltés gombra, hogy a böngésző folytathassa.</string>
+  <string name="models_refused_incomplete_progress">%1$d / %2$d MB érkezett meg.</string>
+  <string name="models_refused_unreadable">A fájl nem nyitható meg. Ellenőrizze, hogy még a telefonján van-e, majd próbálja újra.</string>
+  <string name="models_refused_not_signed">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nem tudta igazolni a fájl eredetiségét, ezért nem használta fel. Töltse le újra a Modellek letöltése gombbal.</string>
+  <string name="models_refused_older">Ez a fájl régebbi a telefonon már telepített modelleknél, ezért a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> az újabbakat tartotta meg.</string>
+  <string name="models_refused_no_space">Nincs elég szabad hely ezen a telefonon. Szabadítson fel kb. %1$d MB helyet, majd próbálja újra.</string>
+  <string name="models_refused_cancelled">Leállítva. Semmi sem változott.</string>
+  <string name="models_choice_title">Válassza ki a letöltendő méretet</string>
+  <string name="models_choice_standard">Normál: %1$d MB (ajánlott)</string>
+  <string name="models_choice_standard_hint">A legjobb keresés minden nyelven, valamint beszédfelismerés videókban és hangjegyzetekben.</string>
+  <string name="models_choice_save">Adattakarékos: %1$d MB</string>
+  <string name="models_choice_save_hint">Angol keresés ugyanolyan jó; luganda és szuahéli fotókeresés gyengébb; nincs beszéd videókban és hangjegyzetekben. A többit később is hozzáadhatja.</string>
+  <string name="models_choice_switch_standard">Normál használata (%1$d MB)</string>
+  <string name="models_choice_switch_save">Adattakarékos használata (%1$d MB)</string>
+  <string name="models_pack_title">Az Ön modellcsomagja</string>
+  <string name="models_pack_save_body">Az Adattakarékos csomagot használja. Az angol keresés ugyanolyan jó; a luganda és szuahéli fotókeresés gyengébb, a videók és hangjegyzetek beszédét pedig nem olvassa.</string>
+  <string name="models_pack_standard_body">A Normál csomagot használja: a legjobb keresés minden nyelven, beszédfelismeréssel videókban és hangjegyzetekben.</string>
+  <string name="models_pack_upgrade_note">A Normál csomag hozzáadásával a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> újra elolvassa a fájljait a jobb modellel. A fájllistája megmarad: a fájlnév alapú keresés és a gyors fotókeresés addig is működik. A dokumentumok és képernyőképek szavai, valamint a jelentés alapú keresés visszatérnek, ahogy a fájlok újraolvasása halad, lehetőleg töltés közben.</string>
+  <string name="models_pack_get_standard">Normál csomag letöltése (%1$d MB)</string>
+  <string name="models_pack_upgraded">A Normál csomag telepítve van. A használathoz zárja be és nyissa meg újra a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> alkalmazást. Ezután újra elolvassa a fájljait a jobb modellel. A fájlnevek és a gyors fotókeresés addig is működnek; a dokumentumok és képernyőképek szavai az olvasás során térnek vissza.</string>
+  <string name="models_update_title">Jobb modell érhető el</string>
+  <string name="models_update_body_reread">A hozzáadása miatt a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> újra elolvassa a fájljait. Ez töltés közben történik, a keresés addig is működik.</string>
+  <string name="models_update_body_light">A hozzáadása miatt a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nem olvassa újra a fájljait.</string>
+  <string name="models_update_get">Frissítés letöltése (%1$d MB)</string>
+  <string name="models_update_not_now">Most nem</string>
+  <string name="err_out_of_memory">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kevés memóriával rendelkezett ehhez a művelethez. Próbáljon kisebb mappát, vagy zárjon be más alkalmazásokat, majd próbálja újra.</string>
+  <string name="err_permission_denied">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nem rendelkezik engedéllyel az egyik fájl vagy mappa eléréséhez.</string>
+  <string name="err_file_missing">Az egyik fájlt áthelyezték vagy törölték, mielőtt a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> befejezhette volna.</string>
+  <string name="err_disk_full">Ez a tárhely megtelt. Szabadítson fel helyet, majd próbálja újra.</string>
+  <string name="err_index_busy">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> épp a könyvtárát frissíti. Várjon egy pillanatot, majd próbálja újra.</string>
+  <string name="err_generic_action_failed">Hiba történt. Várjon egy pillanatot, majd próbálja újra.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Beszédkeresés</string>
+  <string name="pack_speech_benefit">Megtalálja, mi hangzott el a videókban és hangjegyzetekben: a megfelelő fájl az esetek %1$d%%-ában első helyen jelenik meg %2$d%% helyett.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Olvasáskor percenként kb. %1$d másodperccel hosszabbítja meg a videók feldolgozását. Egyelőre csak angol beszédhez.</item>
+    <item quantity="other">Olvasáskor percenként kb. %1$d másodperccel hosszabbítja meg a videók feldolgozását. Egyelőre csak angol beszédhez.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Gyors betekintés fotókhoz</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Órák helyett percek alatt jelentés alapján kereshetővé teszi a teljes galériát: kb. %1$s fotó óránként %2$d helyett egy olcsóbb telefonon (angol keresések). A teljes részletesség a háttérben továbbra is elkészül.</item>
+    <item quantity="other">Órák helyett percek alatt jelentés alapján kereshetővé teszi a teljes galériát: kb. %1$s fotó óránként %2$d helyett egy olcsóbb telefonon (angol keresések). A teljes részletesség a háttérben továbbra is elkészül.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Csak angol keresésekhez: más nyelvű keresések megvárják a teljes olvasást. Működés közben kb. %1$d%%-kal lassítja a teljes olvasást, és kissé több memóriát használ.</string>
+  <string name="pack_privacy_name">Privátnak tűnő előnézetek elhomályosítása</string>
+  <string name="pack_privacy_benefit">Elhomályosítja a privátnak tűnő fotók (meztelenség, fehérnemű) kis előnézetét, így a válla fölött kevesebb látszik. Koppintson az előnézetre a felfedéshez. Csak elhomályosít: semmi nem rejtőzik el vagy mozdul el a találatokból.</string>
+  <string name="pack_privacy_cost">Mindkét irányban tévedhet, és egészségügyi fotókat (kiütés, szoptató édesanya) is elhomályosíthat. Töltéskor a háttérben olvassa a fotókat, és működés közben kb. %1$d%%-kal lassítja a teljes olvasást.</string>
+  <string name="pack_privacy_recommended">Ajánlott, ha a gyorskereső panelt használja</string>
+  <string name="pack_how_to_add_downloads">A <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> soha nem csatlakozik az internethez, ezért nem tudja maga letölteni. Szerezze be a(z) %1$s (%2$s) fájlt a Crane AI Labs oldaláról, és másolja a telefon Letöltések mappájába. Ezután koppintson a Telepítés gombra: a <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> ellenőrzi és hozzáadja. A .zip fájlt utána törölheti.</string>
+  <string name="pack_how_to_add_play">A Google Play kézbesíti a(z) %1$s (%2$s) csomagot, amikor a Telepítés gombra koppint. Más teendő nincs.</string>
+  <string name="notif_channel_name">Telefon megismerése</string>
+  <string name="notif_title">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> megismeri a telefonját</string>
+  <string name="notif_getting_ready">Előkészítés…</string>
+  <string name="notif_reading_photo">Fotó olvasása</string>
+  <string name="notif_reading_screenshot">Képernyőkép olvasása</string>
+  <string name="notif_reading_video">Videó olvasása</string>
+  <string name="notif_reading_document">Dokumentum olvasása</string>
+  <string name="notif_reading_recording">Felvétel olvasása</string>
+  <string name="notif_reading_file">Fájl olvasása</string>
+  <string name="notif_waiting_polite">Várakozás, amíg a telefont használja</string>
+  <string name="notif_waiting_other_app">Várakozás, amíg másik alkalmazást használ</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Index megnyitása</string>
+  <string name="index_opening_detail">A találatok megjelennek, amint az index elkészül.</string>
+  <string name="open_problem_title">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nem tudta megnyitni az indexét; újrapróbálkozás</string>
+  <string name="open_problem_busy">Egy másik feladat használja. Hamarosan újra megpróbálja.</string>
+  <string name="open_problem_storage_full">A telefon tárhelye megtelt. Hamarosan újra megpróbálja.</string>
+  <string name="open_problem_io">A telefon nem tudta elolvasni. Hamarosan újra megpróbálja.</string>
+  <string name="open_problem_memory">A telefonnak kevés a memóriája. Hamarosan újra megpróbálja.</string>
+  <string name="open_problem_other">Hamarosan újra megpróbálja.</string>
+  <string name="open_problem_detail">A korábbi eredményei biztonságban vannak, semmi nem törlődött. Magától újrapróbálja, vagy koppintson az Újra gombra.</string>
+  <string name="keep_action">Tanulás folytatása most</string>
+  <string name="keep_action_hint">Halványan bekapcsolva tartja a képernyőt, hogy a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tanulhasson, amikor nem használja a telefont. Legjobb töltőn. A telefon feloldva marad közben, ezért csak megbízható helyen használja.</string>
+  <string name="keep_heading">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tanulja a fájljait</string>
+  <string name="keep_counts">%1$s / %2$s fájl megértve</string>
+  <string name="keep_time_left">Hátralévő idő: %1$s</string>
+  <string name="keep_time_unknown">Hátralévő idő kiszámítása</string>
+  <string name="keep_charging">Töltés</string>
+  <string name="keep_on_battery">Nem tölt. Töltőn gyorsabban halad.</string>
+  <string name="keep_unlocked">A képernyő bekapcsolva, a telefon pedig feloldva marad, amíg a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tanul. Csak megbízható helyen hagyja.</string>
+  <string name="keep_tap_to_stop">Koppintson bárhová a leállításhoz</string>
+  <string name="keep_stop_done_title">Minden kész</string>
+  <string name="keep_stop_done">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> megtanulta az összes fájlját. A keresés már ismeri őket.</string>
+  <string name="keep_stop_battery_title">Leállt: alacsony akkumulátorszint</string>
+  <string name="keep_stop_battery">Az akkumulátor 20 százalék alatt van. Csatlakoztassa a töltőt, majd indítsa újra a folyamatképernyőről.</string>
+  <string name="keep_stop_hot_title">Leállt: a telefon meleg</string>
+  <string name="keep_stop_hot">A telefon túl meleg lett, ezért a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leállt, hogy lehűlhessen. Később újraindíthatja.</string>
+  <string name="keep_stop_unplugged_title">Leállt: a töltőt kihúzták</string>
+  <string name="keep_stop_unplugged">Csatlakoztassa vissza a töltőt, majd indítsa újra a folyamatképernyőről.</string>
+  <string name="keep_stop_charger_title">Várakozás a töltőre</string>
+  <string name="keep_stop_charger">Akkumulátorról a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> csak a könnyű munkát végzi el, és az kész van. Csatlakoztassa a töltőt, majd indítsa újra.</string>
+  <string name="keep_stop_paused_title">Leállt: a tanulás szünetel</string>
+  <string name="keep_stop_paused">Nyissa meg a folyamatképernyőt a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> alkalmazásban az ok megtekintéséhez és a folytatáshoz.</string>
+  <string name="keep_screen_will_sleep">A képernyő most a megszokott módon magától kikapcsol.</string>
+  <string name="keep_close">Bezárás</string>
+  <string name="section_photos_videos_count">Fotók és videók (%1$d)</string>
+  <string name="scope_add_files">Fájlok hozzáadása</string>
+  <string name="scope_added_files_one">1 mappa hozzáadva a kijelölt fájlokból</string>
+  <string name="scope_added_files_many">%1$d mappa hozzáadva a kijelölt fájlokból</string>
+  <string name="scope_added_files_partial">%1$d mappa hozzáadva; %2$d nem támogatott vagy felhős fájl kihagyva.</string>
+  <string name="scope_add_files_bad">Nem sikerült elolvasni ezeknek a fájloknak a mappáját. Olyan fájlokat válasszon, amelyek ezen az eszközön vannak tárolva, nem csak a felhőben.</string>
+  <string name="action_more_for_file">További műveletek: %1$s</string>
+  <string name="action_open_containing_folder">Tartalmazó mappa megnyitása</string>
+  <string name="action_copy_file_path">Fájl elérési útjának másolása</string>
+  <string name="action_open_with">Megnyitás ezzel…</string>
+  <string name="snack_path_copied">Elérési út másolva</string>
+  <string name="snack_no_folder_app">Nem található fájlkezelő a mappa megnyitásához.</string>
+  <string name="report_copy">Jelentés másolása</string>
+  <string name="report_copied">Jelentés másolva</string>
+  <string name="player_play">Lejátszás</string>
+  <string name="player_pause">Szünet</string>
+  <string name="player_rewind_10">Vissza 10 másodperccel</string>
+  <string name="player_forward_10">Előre 10 másodperccel</string>
+  <string name="player_jump_match">Ugrás ide: %1$s</string>
+  <string name="player_open_external">Megnyitás alkalmazásban</string>
+  <string name="player_error">Ez a fájl itt nem játszható le.</string>
+  <string name="player_loading">Lejátszás betöltése…</string>
+  <string name="player_seek_position">Lejátszási pozíció</string>
+  <string name="action_preview">Előnézet</string>
+  <string name="action_show_preview">Előnézet megjelenítése</string>
+  <string name="preview_loading">Előnézet betöltése…</string>
+  <string name="preview_unavailable">Ehhez a fájlhoz nem érhető el előnézet.</string>
+  <string name="preview_empty">Ez a fájl üres.</string>
+  <string name="preview_truncated">Az első %1$d sor látható</string>
+  <string name="preview_bytes_truncated">A fájl első része látható</string>
+  <string name="preview_rows_cols">%1$d sor · %2$d oszlop</string>
+  <string name="lock_title">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zárolva van</string>
+  <string name="lock_body">Oldja fel a telefon ujjlenyomatával, arcfelismerésével, PIN-kódjával vagy mintájával.</string>
+  <string name="lock_button">Feloldás</string>
+  <string name="quick_device_locked">A kereséshez oldja fel a telefont.</string>
+  <string name="lock_prompt_title">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> feloldása</string>
+  <string name="lock_prompt_subtitle">Használja a telefon képernyőzárát</string>
+  <string name="settings_section_privacy">Adatvédelem</string>
+  <string name="privacy_lock_title">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zárolása</string>
+  <string name="privacy_lock_hint">Ujjlenyomat, arc, PIN-kód vagy minta kérése bármi megjelenítése előtt.</string>
+  <string name="privacy_lock_needs_screen_lock">Előbb állítson be képernyőzárat a telefonján (Beállítások → Biztonság). A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ugyanazt a feloldást használja.</string>
+  <string name="privacy_lock_on_prompt">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zárolásának bekapcsolása</string>
+  <string name="privacy_lock_off_prompt">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zárolásának kikapcsolása</string>
+  <string name="privacy_lock_after_title">Újrazárolás ennyi idő után</string>
+  <string name="privacy_lock_after_now">Minden alkalommal</string>
+  <string name="privacy_lock_after_minutes">%1$d perc</string>
+  <string name="privacy_lock_after_hint">Mennyi ideig maradhat a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a háttérben, mielőtt újra feloldást kér. A képernyő kikapcsolásakor is zárol.</string>
+  <string name="privacy_recents_title">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> elrejtése a legutóbbi alkalmazásokban</string>
+  <string name="privacy_recents_hint">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kártyája üres lesz a legutóbbi alkalmazások között. Hátránya: a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> alkalmazásról készült képernyőképek is blokkolva lesznek.</string>
+  <string name="privacy_show_title">Érzékeny találatok megjelenítése</string>
+  <string name="privacy_show_hint">Ki: az érzékenynek jelölt fájlok és a privát mappák fájljai rejtve maradnak a találatokból és a gyorspanelből a feloldásig.</string>
+  <string name="privacy_show_prompt">Érzékeny találatok megjelenítése</string>
+  <string name="privacy_pin_note">Bárki, aki ismeri a telefon PIN-kódját, meg tudja jeleníteni az érzékeny találatokat. A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nem rendelkezik saját PIN-kóddal.</string>
+  <string name="privacy_no_screen_lock_note">A telefonján nincs képernyőzár, így bárki, aki a kezébe veszi, megnyithatja a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> alkalmazást és mindent láthat. A védelemhez állítson be képernyőzárat.</string>
+  <string name="privacy_folders_title">Privát mappák</string>
+  <string name="privacy_folders_hint">Egy privát mappában minden érzékenynek számít. A kizárt mappákkal ellentétben ezeket továbbra is olvassa, így feloldás után kereshet bennük.</string>
+  <string name="privacy_folders_empty">Nincsenek privát mappák.</string>
+  <string name="privacy_folders_add">Privát mappa hozzáadása</string>
+  <string name="privacy_folders_bad">Ez a mappa nem jelölhető privátnak. Válasszon mappát a telefon fő tárhelyéről.</string>
+  <string name="privacy_folders_remove">%1$s privát jelölésének megszüntetése</string>
+  <string name="privacy_folders_remove_prompt">Mappa ne legyen privát</string>
+  <string name="onb_lock_title">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zárolása (nem kötelező)</string>
+  <string name="onb_lock_body">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kérheti a telefon ujjlenyomatát, arcát, PIN-kódját vagy mintáját bármi megjelenítése előtt, hogy más ne kereshessen benne. Ezt a Beállításokban módosíthatja.</string>
+  <string name="onb_lock_action">Zárolás bekapcsolása</string>
+  <string name="onb_lock_on">A zárolás be van kapcsolva</string>
+  <string name="onb_lock_no_screen_lock">A telefonján még nincs képernyőzár. A használathoz állítson be egyet a telefon Beállításaiban.</string>
+  <string name="privacy_hidden_chip">%1$d rejtett</string>
+  <string name="privacy_hidden_action">Megjelenítés</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">%1$d érzékeny találat rejtve van. Koppintson duplán a feloldáshoz és a megjelenítéséhez.</item>
+    <item quantity="other">%1$d érzékeny találat rejtve van. Koppintson duplán a feloldáshoz és a megjelenítésükhöz.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Érzékeny találatok megjelenítve</string>
+  <string name="privacy_shown_action">Elrejtés</string>
+  <string name="privacy_reveal_title">Érzékeny találatok megjelenítése</string>
+  <string name="privacy_reveal_subtitle">Használja a telefon képernyőzárát</string>
+  <string name="action_mark_sensitive">Megjelölés érzékenyként</string>
+  <string name="action_unmark_sensitive">Nem érzékeny</string>
+  <string name="snack_marked_sensitive">Érzékenyként megjelölve. Mostantól rejtve van a találatokban.</string>
+  <string name="snack_unmarked_sensitive">Már nem érzékeny.</string>
+  <string name="sensitive_share_title">Megoszt egy érzékeny elemet?</string>
+  <string name="sensitive_share_body">Érzékenyként jelölte meg. Aki megkapja, megtarthatja és továbbküldheti.</string>
+  <string name="sensitive_share_confirm">Megosztás</string>
+  <string name="sensitive_copy_title">Másol egy érzékeny elemet?</string>
+  <string name="sensitive_copy_body">Érzékenyként jelölte meg. Bárhová beilleszti, maga a fájl kerül oda.</string>
+  <string name="sensitive_copy_confirm">Másolás</string>
+  <string name="sensitive_cancel">Mégse</string>
+  <string name="settings_section_previews">Előnézetek</string>
+  <string name="settings_blur_title">Privátnak tűnő előnézetek elhomályosítása</string>
+  <string name="settings_blur_hint">Automatikus, ezért tévedhet. Csak a kis kép homályosodik el; a fájl továbbra is megtalálható. Koppintson a szem ikonra a megjelenítéshez.</string>
+  <string name="settings_blur_panel_title">Elhomályosítás a gyorskeresésben</string>
+  <string name="settings_blur_panel_hint">Automatikus, ezért tévedhet. Itt alapértelmezetten be van kapcsolva, mert a panel más alkalmazások fölött nyílik meg. A kép megjelenítéséhez feloldott telefon szükséges.</string>
+  <string name="settings_blur_needs_pack">Szükséges hozzá az alábbi „Privátnak tűnő előnézetek elhomályosítása” kiegészítő. Amíg nincs hozzáadva, semmi nem homályosodik el.</string>
+  <string name="action_show_picture">Kép megjelenítése</string>
+  <string name="preview_hidden">előnézet rejtve, privát lehet</string>
+  <string name="preview_checking">előnézet ellenőrzésig rejtve</string>
+  <string name="quick_unlock_to_show">A kép megjelenítéséhez oldja fel a telefont.</string>
+  <string name="quick_name">Gyorskeresés</string>
+  <string name="quick_shortcut_long">Gyorskeresés a fájlokban</string>
+  <string name="quick_widget_hint">Keresés a fájlokban</string>
+  <string name="quick_widget_description">Keresősáv, amely megnyitja a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gyorskeresését az aktuális alkalmazás fölött.</string>
+  <string name="quick_hint">Keresés a fájlokban</string>
+  <string name="quick_close">Gyorskeresés bezárása</string>
+  <string name="quick_clear">Törlés</string>
+  <string name="quick_nothing">Nincs találat erre: „%1$s”.</string>
+  <string name="quick_nothing_incomplete">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> még tanulja a fájljait, így ez változhat.</string>
+  <string name="quick_not_set_up">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> még nem olvasta el a fájljait. A kezdéshez nyissa meg a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> alkalmazást.</string>
+  <string name="quick_open_findr">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> megnyitása</string>
+  <string name="quick_still_meaning">Jelentés keresése…</string>
+  <string name="quick_copied">Másolva. Illessze be a csevegésbe.</string>
+  <string name="quick_copy_failed">Nem sikerült másolni ezt a fájlt.</string>
+  <string name="quick_no_app">Egyetlen alkalmazás sem tudja megnyitni ezt a fájlt.</string>
+  <string name="quick_add_tile_title">Hozzáadja a Gyorskeresést a gyorsbeállításokhoz?</string>
+  <string name="quick_add_tile_body">Így két legyintéssel bármely alkalmazásból kereshet a fájljaiban.</string>
+  <string name="quick_add_tile_yes">Csempe hozzáadása</string>
+  <string name="quick_add_tile_no">Most nem</string>
+  <string name="quick_widget_hint_expanded">Fotók, PDF-ek, hang keresése…</string>
+  <string name="quick_widget_chip_photos">Fotók</string>
+  <string name="quick_widget_chip_docs">PDF-ek</string>
+  <string name="quick_widget_chip_screens">Képernyők</string>
+  <string name="quick_widget_chip_voice">Hang</string>
+  <string name="quick_widget_chip_video">Videó</string>
+  <string name="quick_full_app">Teljes alkalmazás</string>
+  <string name="quick_settings_card_title">Keresés a kezdőképernyőről</string>
+  <string name="quick_settings_card_body">Adjon hozzá keresősávot a kezdőképernyőhöz, hogy bármely alkalmazásból megtalálja fotóit, nyugtáit és jegyzeteit.</string>
+  <string name="quick_settings_add_widget">Hozzáadás a kezdőképernyőhöz</string>
+  <string name="quick_settings_add_tile">Gyorsbeállítás-csempe hozzáadása</string>
+  <string name="quick_settings_pin_manual_hint">Tartsa nyomva a kezdőképernyőt, nyissa meg a Widgeteket, és válassza a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> widgetet.</string>
+  <string name="quick_settings_widget_requested">Tekintse meg a kezdőképernyőt a keresősáv elhelyezéséhez.</string>
+  <string name="quick_settings_tile_added">Gyorskeresés csempe hozzáadva.</string>
+  <string name="quick_share_action">Megosztás</string>
+  <string name="quick_calc_label">Eredmény</string>
+  <string name="quick_calc_copy">Másolás</string>
+  <string name="quick_calc_copied">Másolva</string>
+  <string name="settings_storage_remove_named"><xliff:g id="item" example="Speech pack">%1$s</xliff:g> eltávolítása</string>
+  <string name="licences_show_named"><xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> teljes szövegének megjelenítése</string>
+  <string name="licences_hide_named"><xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> teljes szövegének elrejtése</string>
+  <string name="sheet_error_word">Probléma</string>
+  <string name="action_find_similar">Hasonlók keresése</string>
+  <string name="action_find_similar_help">A Hasonlók keresése ehhez hasonló fotókat jelenít meg.</string>
+  <string name="similar_chip">Hasonló ehhez: %1$s</string>
+  <string name="similar_remove">Hasonlók keresésének leállítása</string>
+  <string name="similar_nothing_body">A fájljai között még semmi nem hasonlít erre: %1$s.</string>
+  <string name="sort_best">Legjobb egyezés</string>
+  <string name="sort_newest">Módosítás dátuma (legújabb)</string>
+  <string name="sort_oldest">Módosítás dátuma (legrégebbi)</string>
+  <string name="sort_created_newest">Létrehozás dátuma (legújabb)</string>
+  <string name="sort_created_oldest">Létrehozás dátuma (legrégebbi)</string>
+  <string name="sort_largest">Legnagyobb</string>
+  <string name="sort_smallest">Legkisebb</string>
+  <string name="sort_name">A–Z</string>
+  <string name="sort_chip_best">Egyezés</string>
+  <string name="sort_chip_newest">Legújabb</string>
+  <string name="sort_chip_oldest">Legrégebbi</string>
+  <string name="sort_chip_created_newest">Létrehozva</string>
+  <string name="sort_chip_created_oldest">Létrehozva</string>
+  <string name="sort_chip_largest">Legnagyobb</string>
+  <string name="sort_chip_smallest">Legkisebb</string>
+  <string name="sort_chip_name">Név</string>
+  <string name="sort_group">Rendezés</string>
+  <string name="subtype_group">Fájltípus</string>
+  <string name="subtype_all">Minden típus</string>
+  <string name="subtype_remove">Fájltípus-szűrő eltávolítása</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Szöveg &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Szöveg / MD</string>
+  <string name="subtype_code_menu">Kód &amp; adatok (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Kód / adatok</string>
+  <string name="view_mode_group">Nézetmód</string>
+  <string name="view_grid">Rács</string>
+  <string name="view_list">Lista</string>
+  <string name="label_modified_short">Mód.: %1$s</string>
+  <string name="label_created_short">Létr.: %1$s</string>
+  <string name="date_any_time">Dátum</string>
+  <string name="date_group">Dátum</string>
+  <string name="date_today">Ma</string>
+  <string name="date_yesterday">Tegnap</string>
+  <string name="date_this_week">Ezen a héten</string>
+  <string name="date_last_week">Múlt héten</string>
+  <string name="date_this_month">Ebben a hónapban</string>
+  <string name="date_last_month">Múlt hónapban</string>
+  <string name="date_this_year">Idén</string>
+  <string name="date_last_year">Tavaly</string>
+  <string name="date_weekend">Múlt hétvégén</string>
+  <string name="date_last_night">Tegnap este</string>
+  <string name="date_this_morning">Ma reggel</string>
+  <string name="date_this_afternoon">Ma délután</string>
+  <string name="date_this_evening">Ma este</string>
+  <string name="date_yesterday_morning">Tegnap reggel</string>
+  <string name="date_yesterday_afternoon">Tegnap délután</string>
+  <string name="date_yesterday_evening">Tegnap este</string>
+  <string name="date_pick_range">Dátumok választása…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Dátumszűrő eltávolítása</string>
+  <string name="date_from_words">%1$s, a keresett szavakból</string>
+  <string name="date_picker_title">Válassza ki az első és az utolsó napot</string>
+  <string name="date_picker_ok">Alkalmaz</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Elmúlt %d nap</item>
+    <item quantity="other">Elmúlt %d nap</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Elmúlt %d hét</item>
+    <item quantity="other">Elmúlt %d hét</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Elmúlt %d hónap</item>
+    <item quantity="other">Elmúlt %d hónap</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Elmúlt %d év</item>
+    <item quantity="other">Elmúlt %d év</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">%d napja</item>
+    <item quantity="other">%d napja</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">%d hete</item>
+    <item quantity="other">%d hete</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">%d hónapja</item>
+    <item quantity="other">%d hónapja</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">%d éve</item>
+    <item quantity="other">%d éve</item>
+  </plurals>
+  <string name="action_select">Kijelölés</string>
+  <plurals name="select_count">
+    <item quantity="one">%d kijelölve</item>
+    <item quantity="other">%d kijelölve</item>
+  </plurals>
+  <string name="select_all">Összes kijelölése</string>
+  <string name="select_none">Kijelölés törlése</string>
+  <string name="select_exit">Kijelölés befejezése</string>
+  <string name="select_share_limit">Egyszerre legfeljebb %d fájlt oszthat meg.</string>
+  <string name="sensitive_share_body_many">Ezek közül néhány érzékenyként van megjelölve. Aki megkapja, megtarthatja és továbbküldheti őket.</string>
+  <string name="sensitive_copy_body_many">Ezek közül néhány érzékenyként van megjelölve. Bárhová beilleszti, maguk a fájlok kerülnek oda.</string>
+  <string name="snack_marked_sensitive_many">Érzékenyként megjelölve. Mostantól rejtve vannak a találatokban.</string>
+  <string name="snack_unmarked_sensitive_many">Megjelölés törölve. Ismét megjelenhetnek a találatokban.</string>
+  <string name="nothing_in_dates">Nincs találat ekkor: %1$s. Próbáljon másik dátumot.</string>
+  <string name="pack_speech_lg_name">Luganda beszéd</string>
+  <string name="pack_speech_nyn_name">Nyankole beszéd</string>
+  <string name="pack_speech_ach_name">Acsoli beszéd</string>
+  <string name="pack_speech_sw_name">Szuahéli beszéd</string>
+  <string name="pack_speech_xog_name">Szoga beszéd (béta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Nyankole</string>
+  <string name="speech_language_ach">Acsoli</string>
+  <string name="speech_language_sw">Szuahéli</string>
+  <string name="speech_language_xog">Szoga</string>
+  <string name="pack_speech_language_benefit">Megtalálja az elhangzottakat a(z) %1$s nyelvű hangjegyzetekben és videókban, amelyeket az angol beszédkeresés nem tud elolvasni. Tesztjeinkben a megfelelő hangjegyzet az esetek %2$d%%-ában első lett, szemben a nélküle mért %3$d%%-kal.</string>
+  <string name="pack_speech_language_cost">A nem angol beszédet másodszor is elolvassa, így ezek a fájlok tovább tartanak, és nem tökéletes: előfordulhatnak téves szavak. Az angol beszéd pontosan úgy működik, mint korábban. Egyszerre egy beszédnyelv; extra memóriát csak munka közben igényel.</string>
+  <string name="switch_on">Be</string>
+  <string name="switch_off">Ki</string>
+  <string name="language_title">Válasszon nyelvet</string>
+  <string name="language_intro">A <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> képernyői ezen a nyelven jelennek meg. Később a Beállításokban módosíthatja.</string>
+  <string name="language_system">A telefon nyelve</string>
+  <string name="language_system_hint">A telefon beállításait követi</string>
+  <string name="language_preview">Előnézet</string>
+  <string name="settings_language">Nyelv</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">Eddig %1$d · jelentés egy pillanat múlva</item>
+    <item quantity="other">Eddig %1$d · jelentés egy pillanat múlva</item>
+  </plurals>
+  <string name="search_status_words">Szavak most · jelentés egy pillanat múlva</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d találat</item>
+    <item quantity="other">%1$d találat</item>
+  </plurals>
+  <string name="action_share_file">%1$s megosztása</string>
+  <string name="action_copy_file">%1$s másolása</string>
+  <string name="preview_hidden_words">Privátnak tűnik · koppintson a megtekintéshez</string>
+  <string name="preview_checking_words">Ellenőrzés · koppintson a megtekintéshez</string>
+  <string name="filter_group">Mely fájlok jelenjenek meg</string>
+  <string name="typing_learning">Még tanul: %1$s / %2$s · további találatok érkezhetnek</string>
+  <string name="typing_learning_charger">Még tanul: %1$s / %2$s · a többi töltéskor</string>
+  <string name="typing_learning_paused">Eddig %1$s / %2$s megtanulva · további találatok érkezhetnek</string>
+  <string name="settings_colours">Színek</string>
+  <string name="colours_sunlight">Napfény</string>
+  <string name="colours_sunlight_hint">Meleg papírszín és egyetlen sárga, erős napsütésben is jól olvasható.</string>
+  <string name="colours_wallpaper">Háttérkép színei</string>
+  <string name="colours_wallpaper_hint">A háttérképe színeit veszi át, és vele együtt változik.</string>
+  <string name="settings_brightness">Világos vagy sötét</string>
+  <string name="strip_group">Képek a videóból %1$s körül</string>
+  <string name="strip_open_at">Videó megnyitása itt: %1$s</string>
+  <string name="strip_open_at_match">Videó megnyitása itt: %1$s, a talált pillanatnál</string>
+  <string name="strip_peek_label">Képek megjelenítése e pillanat körül</string>
+  <string name="strip_peek_around">%1$s körül</string>
+  <string name="strip_peek_hint">Koppintson egy képre a videó ottani megnyitásához.</string>
+</resources>

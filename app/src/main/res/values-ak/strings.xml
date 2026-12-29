@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Krataa</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Mfoni</string>
+  <string name="kind_screenshot">Skrin mfoni</string>
+  <string name="kind_video">Vidio</string>
+  <string name="kind_audio">Nne</string>
+  <string name="kind_other">Fael</string>
+  <string name="filter_all">Nyinaa</string>
+  <string name="filter_photos">Mfoni</string>
+  <string name="filter_screenshots">Skrin mfoni</string>
+  <string name="filter_videos">Vidio</string>
+  <string name="filter_documents">Nkrataa</string>
+  <string name="filter_audio">Nne</string>
+  <string name="kind_plural_screenshots">Skrin mfoni</string>
+  <string name="kind_plural_photos">Mfoni</string>
+  <string name="kind_plural_documents">Nkrataa ne PDF</string>
+  <string name="kind_plural_videos">Vidio</string>
+  <string name="kind_plural_audio">Nne</string>
+  <string name="section_photos_videos">Mfoni ne vidio</string>
+  <string name="section_documents_text">Nkrataa ne nkyerɛwee</string>
+  <string name="section_recent_documents">Nkrataa foforo</string>
+  <string name="section_recent_photos_videos">Mfoni ne vidio foforo</string>
+  <string name="badge_page">kr. %1$d</string>
+  <string name="badge_at_time">wɔ %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">kratafa %d</item>
+    <item quantity="other">nkratafa %d</item>
+  </plurals>
+  <string name="action_open">Bue</string>
+  <string name="action_share">Kyɛ</string>
+  <string name="action_copy">Fa bi</string>
+  <string name="action_show_folder">Kyerɛ wɔ fɔlda mu</string>
+  <string name="action_more">Nneyɛe foforo</string>
+  <string name="snack_copied">Wɔafa bi</string>
+  <string name="meter_title_not_started">Nhyɛɛ ase nkenkanee</string>
+  <string name="meter_title_scanning">Ɛrehwehwɛ wo fon mu</string>
+  <string name="meter_title_indexing">Ɛresua wo fael ahorow</string>
+  <string name="meter_title_needs_models">Ɛretwɛn nhwehwɛmu mɔdel ahorow</string>
+  <string name="meter_title_up_to_date">Ne nyinaa awie</string>
+  <string name="meter_title_error">Mfomso bi sii</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bɛhyɛ ase pɛ sɛ etumi hu wo fael ahorow.</string>
+  <string name="meter_sub_scanning">Ahu fael %1$s de besi seesei.</string>
+  <string name="meter_sub_names_first">Din ne nsɛmfua kan, na woatumi ahwehwɛ ntɛm.</string>
+  <string name="meter_sub_progress_eta">Ate %1$s wɔ %2$s mu ase · aka bɛyɛ %3$s</string>
+  <string name="meter_sub_progress_estimating">Ate %1$s wɔ %2$s mu ase · ɛrebu bere a aka</string>
+  <string name="meter_sub_needs_charger">Din ne nsɛmfua seesei. Ntease bɛhyɛ ase bere a worekyaje.</string>
+  <string name="meter_sub_needs_models">Din ne nsɛmfua yɛ adwuma seesei. Ntease bɛhyɛ ase pɛ sɛ mɔdel ahorow no wɔ wo fon so.</string>
+  <string name="meter_sub_reembed">Ɛreyɛ mfoni foforo ama mɔdel foforo no: %1$s wɔ %2$s mu. Nhwehwɛmu da so ara yɛ adwuma.</string>
+  <string name="meter_sub_reembed_eta">Ɛreyɛ mfoni foforo ama mɔdel foforo no: %1$s wɔ %2$s mu · aka bɛyɛ %3$s</string>
+  <string name="meter_sub_reembed_battery">Ɛreyɛ mfoni foforo ama mɔdel foforo no: %1$s wɔ %2$s mu. Nea aka no bɛtoa so bere a worekyaje.</string>
+  <string name="meter_sub_light_reading">Ɛrekenkan wo mfoni ama nhwehwɛmu ntɛm. Nea edi mu bɛwie bere a worekyaje.</string>
+  <string name="meter_sub_light_done">Wobetumi ahwehwɛ biribiara seesei. Nea edi mu bɛwie bere a worekyaje.</string>
+  <string name="meter_sub_paused">Ate %1$s wɔ %2$s mu ase. Nhwehwɛmu da so ara yɛ adwuma.</string>
+  <string name="meter_sub_up_to_date">Fael %1$s ayɛ krado sɛ wobɛhwehwɛ mu.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">Fael %1$s ayɛ krado sɛ wobɛhwehwɛ mu. Antumi ankenkan %2$d, nanso woda so ara betumi de ne din ahu.</item>
+    <item quantity="other">Fael %1$s ayɛ krado sɛ wobɛhwehwɛ mu. Antumi ankenkan %2$d, nanso woda so ara betumi de wɔn din ahu.</item>
+  </plurals>
+  <string name="meter_sub_error">Mia so na hwɛ nkyerɛkyerɛmu.</string>
+  <string name="meter_a11y">%1$s. %2$s. Ɔha mu nkyekyɛmu %3$d na wɔate ase.</string>
+  <string name="meter_open_details">Kyerɛ akenkan ho nsɛm</string>
+  <string name="pause_not_charging">Ɛretwɛn kyaja</string>
+  <string name="pause_not_charging_detail">Biribiara akenkan a edi mu no we batiri pii, enti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yɛ saa fa no bere a fon no rekyaje. Nhwehwɛmu yɛ adwuma saa bere no.</string>
+  <string name="pause_too_hot">Ɛredwo</string>
+  <string name="pause_too_hot_detail">Fon no ayɛ hyew, enti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> regye n\'ahome de abɔ ho ban. Ɛbɛtoa so ara ankasa pɛ sɛ fon no dwo.</string>
+  <string name="pause_battery_low">Batiri no sua</string>
+  <string name="pause_battery_low_detail">Batiri no nnu 30%%, enti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kenkan din ne nsɛmfua nko ara de kora nea aka no. Ɛbɛtoa so ankasa pɛ sɛ fon no kyaje.</string>
+  <string name="pause_user">Wo na wogyinaee</string>
+  <string name="pause_user_detail">Wɔagyina akenkan no. Nhwehwɛmu da so ara yɛ adwuma wɔ nea <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> asua de besi seesei no so.</string>
+  <string name="pause_no_permission">Ɛhia kwan akɔ wo fael mu</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> rentumi nhu wo fael ahorow gye sɛ woma Fael nyinaa ho kwan. Ɛkenkan nko ara na ɛnsesa hwee.</string>
+  <string name="pause_storage_low">Fon no kora-bea reyɛ ayɛ ma</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hia kwan ketewa bi de asie ne nsɛm-hyehyɛe. Yiyi nneɛma bi na ɛbɛtoa so.</string>
+  <string name="action_pause">Gyina</string>
+  <string name="action_resume">Toa so</string>
+  <string name="action_read_on_battery">Kenkan wɔ batiri so ara</string>
+  <string name="action_allow_access">Ma ho kwan</string>
+  <string name="action_free_space">Yiyi kwan</string>
+  <string name="action_retry">San sɔ hwɛ</string>
+  <string name="eta_under_minute">ennu simma biako</string>
+  <string name="eta_minutes">simma %d</string>
+  <string name="eta_hours_single">dɔnh. %d</string>
+  <string name="eta_hours_range">dɔnh. %1$d kosi %2$d</string>
+  <string name="eta_while_charging">%1$s wɔ kyaja so</string>
+  <string name="sheet_title">Ɛrekenkan wo fael ahorow</string>
+  <string name="sheet_detail_up_to_date">Fael biara a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tumi hu ayɛ krado. Wɔfa foforo biara ka ho pɛ sɛ ɛba.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> reyɛ wo fael ahorow din-krataa. Eyi gye simma biako anaa abien.</string>
+  <string name="sheet_detail_light_on_battery">Wɔrekenkan din ne nsɛmfua seesei na wɔhwɛ mfoni ntɛm, enti nhwehwɛmu yɛ adwuma dedaw. Nea edi mu, a ɛma mmuae pa paa no, bɛwie bere a fon no rekyaje.</string>
+  <string name="sheet_detail_needs_charger">Wɔrekenkan din ne nsɛmfua seesei, enti nhwehwɛmu yɛ adwuma dedaw. Mfoni ne nkrataa ase ntease bɛhyɛ ase bere a fon no rekyaje.</string>
+  <string name="sheet_detail_needs_models">Wɔrekenkan din ne nsɛmfua seesei, enti nhwehwɛmu yɛ adwuma dedaw. Mfoni ne nkrataa ase ntease bɛhyɛ ase pɛ sɛ nhwehwɛmu mɔdel ahorow no wɔ fon no so. Kyaje rentumi mfa nhyɛ ase ansa na saa bere no.</string>
+  <string name="sheet_detail_indexing">Din ne nsɛmfua di kan, enti nhwehwɛmu yɛ adwuma ntɛm ara. Mfoni ne nkrataa ase ntease gye bere tenten, na eye paa sɛ wode bɛto kyaja so anadwo.</string>
+  <string name="sheet_detail_error">Akenkan no gyinaee mpofirim. Wo mmuae dedaw no wɔ hɔ dwoodwoo.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nhyɛɛ ase nkenkanee ɛ.</string>
+  <string name="sheet_by_kind">Sɛnea fael no te</string>
+  <string name="sheet_reading_now">Ɛrekenkan seesei</string>
+  <string name="sheet_resumes_by_itself">Ɛbɛtoa so ankasa pɛ sɛ wosiesie eyi.</string>
+  <string name="level_searchable">Wotumi de din ne nsɛmfua hwehwɛ</string>
+  <string name="level_searchable_hint">Ɛyɛ ntɛm. Ɛboa ma wode nea wɔakyerɛw wom hu fael.</string>
+  <string name="level_understood">Wɔate ase wɔ ntease mu</string>
+  <string name="level_understood_hint">Ɛyɛ brɛoo. Ɛboa ma wode nea fael no fa ho hu no.</string>
+  <string name="level_quicklook">Ntɛm-hwɛ: mfoni ne vidio</string>
+  <string name="level_quicklook_hint">Ɛyɛ ntɛm. Mɔdel ketewa bi de nea ɛwɔ mfoni mu hu wɔn, ma Borɔfo nhwehwɛmu. Nkyerɛkyerɛmu a edi mu si ananmu bere a ɛte mfoni biara ase.</string>
+  <string name="meter_quicklook">Ntɛm-hwɛ: mfoni %1$s wɔ %3$s mu · Edi mu: %2$s wɔ %3$s mu</string>
+  <string name="level_a11y">%1$s: %2$s wɔ %3$s mu</string>
+  <string name="count_of">%1$s wɔ %2$s mu</string>
+  <string name="stat_time_left">Bere a aka</string>
+  <string name="stat_speed">Ahoɔhare</string>
+  <string name="stat_index_size">Nsɛm-hyehyɛe kɛse</string>
+  <string name="stat_model_size">Mɔdel kɛse</string>
+  <string name="stat_when_charging">Ɛhyɛ ase wɔ kyaja so</string>
+  <string name="stat_estimating">Ɛrebu ho akontaa</string>
+  <string name="stat_measuring">Ɛresusuw</string>
+  <string name="stat_done">Awie</string>
+  <string name="stat_rate_value">fael %1$s/dɔnh.</string>
+  <string name="onb_next">Nea edi so</string>
+  <string name="onb_back">San akyi</string>
+  <string name="onb_start">Hyɛ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ase</string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hia Fael nyinaa ho kwan ansa na atumi ahyɛ ase</string>
+  <string name="onb_allow_access">Ma fael ho kwan</string>
+  <string name="onb_page_of">Anammɔn %1$d wɔ %2$d mu</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> de nea wo nkrataa, mfoni ne skrin mfoni ka ne nea ɛkyerɛ hwehwɛ wɔn.</string>
+  <string name="welcome_point_ai_body">AI a ɛte wo fael ahorow ase no yɛ adwuma wɔ fon yi ara so. Wɔmfa biribiara nkɔ sɛva biara so.</string>
+  <string name="welcome_point_reads_title">Ɛkenkan wo fael nko ara</string>
+  <string name="welcome_point_reads_body">Ɛnsesa, ɛntu na ɛmpopa hwee da. Wubetumi apopa nea asua no bere biara.</string>
+  <string name="onb_choose_folders">Paw fɔlda ahorow</string>
+  <string name="onb1_eyebrow">Kokoam fi mfiase</string>
+  <string name="onb1_title">Wo fael ahorow mfi fon yi so da.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> de nea nkrataa, PDF, skrin mfoni, mfoni, aseresɛm mfoni ne vidio ka ne nea ɛkyerɛ hwehwɛ wɔn. Ne nyinaa kɔ so wɔ ha ara, wɔ fon yi so.</string>
+  <string name="onb1_point_internet_title">Intanɛt ho kwan biara nni mu</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> rentumi nkɔ intanɛt so koraa. Android ankasa siw no kwan sɛ ɛbɛsoma biribiara akɔ abɔnten.</string>
+  <string name="onb1_point_model_title">AI no te wo fon so</string>
+  <string name="onb1_point_model_body">Mɔdel a ɛte wo fael ahorow ase no, EmbeddingGemma 2 a efi Google, yɛ adwuma wɔ fon yi so. Wɔmfa hwee nkɔ sɛva so nkɔte ase.</string>
+  <string name="onb1_point_delete_title">Wo na wodi so</string>
+  <string name="onb1_point_delete_body">Huruw fɔlda biara, anaa popa biribiara a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> asua, bere biara a wopɛ.</string>
+  <string name="onb2_eyebrow">Nea edi so</string>
+  <string name="onb2_title">Nhwehwɛmu yɛ adwuma simma kakraa bi mu. Ntease gye anadwo.</string>
+  <string name="onb2_step1_title">Simma kakraa bi mu</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yɛ wo fael ahorow din-krataa na esua wɔn din ne nsɛmfua a ɛwɔ mu. Wubetumi ahwehwɛ ntɛm ara.</string>
+  <string name="onb2_step2_title">Nnɔnhwerew a ɛbɛba no mu</string>
+  <string name="onb2_step2_body">Afei esua nea mfoni ne krataa biara fa ho, sɛnea nhwehwɛmu te sɛ “sukuu ka risit” bɛhu nea ɛfata no mpo sɛ saa nsɛmfua no nni mu a. Eyi yɛ adwuma a ɛkɔ brɛoo wɔ fon so.</string>
+  <string name="onb2_step3_title">Titiriw bere a worekyaje</string>
+  <string name="onb2_step3_body">Sɛnea ɛbɛkora wo batiri no, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yɛ ɔfa a ɛkɔ brɛoo no wɔ kyaja so. Gyae to so anadwo prɛko. Wubetumi ahwɛ sɛnea ɛrekɔ so, agyina, anaa asesa eyi bere biara.</string>
+  <string name="onb3_eyebrow">Akwan abien</string>
+  <string name="onb3_title">Ma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nhu wo fael ahorow</string>
+  <string name="onb3_files_title">Fael nyinaa ho kwan</string>
+  <string name="onb3_files_body">Ɛhia na ahu fael wɔ fɔlda biara mu, te sɛ WhatsApp nkrataa. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kenkan nko ara. Ɛnsesa, ɛntu na ɛmpopa hwee da.</string>
+  <string name="onb3_files_action">Bue nhyehyɛe</string>
+  <string name="onb3_files_granted">Wɔama ho kwan</string>
+  <string name="onb3_files_hint">Wɔ din-krataa a ebue no mu no, sɔ “Ma kwan na hwɛ fael nyinaa so”, na san bra.</string>
+  <string name="onb3_notif_title">Nkaebɔ (sɛ wopɛ a)</string>
+  <string name="onb3_notif_body">Sɛnea <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> betumi abɔ wo amanneɛ bere a awie akenkan nko ara. Biribi foforo biara nni mu.</string>
+  <string name="onb3_notif_action">Ma ho kwan</string>
+  <string name="onb3_notif_granted">Wɔama ho kwan</string>
+  <string name="onb4_eyebrow">Nneɛma a wode ka ho</string>
+  <string name="onb4_title">Fa nneɛma foforo ka ho?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yɛ adwuma a eyinom nni mu mpo. Biara ma ade biako yɛ yiye. Biara yɛ fael a wokɔpi gu Downloads mu, efisɛ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nkɔ intanɛt so da.</string>
+  <string name="onb4_add">Fa ka ho</string>
+  <string name="onb4_not_now">Ɛnyɛ seesei</string>
+  <string name="onb4_added">Wɔde aka ho</string>
+  <string name="onb4_skipped">Wɔahuruw. Wubetumi de aka ho akyiri yi.</string>
+  <string name="onb4_footer">Wubetumi asesa eyi akyiri yi wɔ Nhyehyɛe → Nneɛma a wode ka ho.</string>
+  <string name="search_hint">Hwehwɛ wo fael mu</string>
+  <string name="search_hint_a11y">Hwehwɛ wo fael ahorow wɔ nea ɛka anaa ɛkyerɛ mu</string>
+  <string name="search_clear">Popa nhwehwɛmu</string>
+  <string name="search_searching">Ɛrehwehwɛ</string>
+  <string name="search_settings">Nhyehyɛe</string>
+  <string name="search_nothing_title">Wɔanhu hwee</string>
+  <string name="search_nothing_body">Fael biara ne “%1$s” nhyia.</string>
+  <string name="search_nothing_try_all">Sɔ nsɛmfua kakraa bi anaa foforo hwɛ, anaa hwehwɛ Nyinaa mu.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> da so ara resua wo fael ahorow, enti eyi betumi asesa. San sɔ hwɛ akyiri kakra.</string>
+  <string name="search_repairing_note">Nhwehwɛmu resiesie ne ho. Din ne nsɛmfua da so ara yɛ adwuma; ntease nhwehwɛmu bɛsan aba simma kakraa bi mu.</string>
+  <string name="search_incomplete_note">Din ne nsɛmfua yɛ adwuma seesei. Wɔda so ara resua ntease nhwehwɛmu, enti mmuae pii betumi aba.</string>
+  <string name="search_incomplete_note_charger">Din ne nsɛmfua yɛ adwuma seesei. Ntease nhwehwɛmu (te sɛ “okada” ma mɔtɔ mfoni) hyɛ ase pɛ sɛ fon no rekyaje.</string>
+  <string name="search_weak_toggle">Mmuae a emu nyɛ den (%1$d)</string>
+  <string name="search_weak_only">Mmuae a emu yɛ den biara nni hɔ. Eyinom na ɛbɛn paa.</string>
+  <string name="search_weak_expand">Kyerɛ mmuae a emu nyɛ den</string>
+  <string name="search_weak_collapse">Fa mmuae a emu nyɛ den sie</string>
+  <string name="search_fresh_title">Biribiara nni hɔ a wɔbɛkyerɛ ɛ</string>
+  <string name="search_fresh_body">Pɛ sɛ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hu wo fael ahorow no, nea ɛyɛ foforo paa no bɛba ha. Kyerɛw wɔ atifi hɔ hwehwɛ.</string>
+  <string name="search_recent_empty_filter">Saa fael yi bi nni hɔ ɛ.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ntumi nhu wo fael ahorow ɛ</string>
+  <string name="access_banner_body">Ma Fael nyinaa ho kwan na etumi akenkan. Ɛnsesa hwee da.</string>
+  <string name="snack_no_app">Ap biara nni fon yi so a etumi bue fael yi.</string>
+  <string name="snack_sample">Eyi yɛ nhwɛso fael, enti wontumi mmue.</string>
+  <string name="settings_title">Nhyehyɛe</string>
+  <string name="settings_back">San akyi</string>
+  <string name="settings_section_reading">Akenkan</string>
+  <string name="learn_speed_title">Adesua ahoɔhare</string>
+  <string name="learn_gentle">Brɛoo</string>
+  <string name="learn_gentle_hint">Ɛkenkan wɔ kyaja so nko ara, de ahoɔden kakraa bi. Ɛkora batiri na ɛmma fon nyɛ hyew; ade foforo biara twɛn kyaja.</string>
+  <string name="learn_balanced">Kari pɛ</string>
+  <string name="learn_balanced_hint">Ɔkwan a ɛtaa kɔ so. Kyaja kenkan wo mfoni nyinaa; wɔ batiri so no fael foforo ne ntɛm-hwɛ nko ara na ɛyɛ adwuma.</string>
+  <string name="learn_fast">Ntɛm</string>
+  <string name="learn_fast_hint">Ɛkenkan biribiara wɔ batiri so nso na egyina bere a worede ap foforo yɛ adwuma nko ara. Ewie ntɛm, ɛwe batiri pii na fon no yɛ hyew.</string>
+  <string name="settings_section_kinds">Nea wɔbɛkenkan</string>
+  <string name="settings_recordings">Nne nkrataa ne nne-kyere</string>
+  <string name="settings_recordings_hint">Kenkan nea wɔkae ne nea wɔtee, na woatumi ahwehwɛ mu.</string>
+  <string name="settings_deeper">Nne nhwehwɛmu a emu dɔ (brɛoo): nnwom ne nne foforo</string>
+  <string name="settings_deeper_hint">Ɛde sɛnea nne no te hwehwɛ, ɛnyɛ nsɛmfua nko ara. Egye bɛyɛ sikɔnd 15 akenkan wɔ nne simma biara ho wɔ fon ketewa so.</string>
+  <string name="settings_section_addons">Nneɛma a wode ka ho</string>
+  <string name="addons_intro">Nneɛma a wopɛ a wobetumi de aka ho ama nhwehwɛmu atu mpɔn. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nkɔ intanɛt so da, enti biara yɛ fael a wokɔpi gu Downloads mu kan. Biribiara ka fon yi so.</string>
+  <string name="addons_status_not_added">Wɔmfaa nkaa ho</string>
+  <string name="addons_status_adding">Ɛrede reka ho</string>
+  <string name="addons_status_added">Wɔde aka ho</string>
+  <string name="addons_status_soon">Ɛreba ntɛm</string>
+  <string name="addons_size">Kɛse: %1$s</string>
+  <string name="addons_add">Fa ka ho</string>
+  <string name="addons_add_with_size">Fa ka ho (%1$s)</string>
+  <string name="addons_remove">Yi fi hɔ, gyae %1$s</string>
+  <string name="addons_on">Asɔ</string>
+  <string name="addons_off">Adum</string>
+  <string name="addons_adding_pct">Ɛrehwɛ mu de reka ho… %1$d%%</string>
+  <string name="addons_adding">Ɛrehwɛ mu de reka ho…</string>
+  <string name="addons_try_again">San sɔ hwɛ</string>
+  <string name="addons_soon_hint">Ɛnyɛɛ krado ɛ. Ɛbɛba ha bere a ayɛ krado.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> anhu %1$s wɔ Downloads mu. Kɔpi gu hɔ, na san sɔ hwɛ.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hia Fael nyinaa ho kwan na akenkan Downloads. Sɔ no, na san sɔ hwɛ.</string>
+  <string name="addons_problem_bad">Fael a ɛwɔ Downloads mu no asɛe anaa ɛnyɛ nea ɛfata, enti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> amfa anyɛ adwuma. San kɔpi, na san sɔ hwɛ.</string>
+  <string name="addons_problem_unavailable">Wontumi mfa saa ade yi nka ho wɔ saa nhyehyɛe yi mu ɛ.</string>
+  <string name="addons_add_title">Fa %1$s ka ho</string>
+  <string name="addons_add_install">Hyehyɛ</string>
+  <string name="addons_download_browser">Twe wɔ brawsa mu</string>
+  <string name="addons_download_return_hint">Sɛ fael no wie twe gu Downloads mu a, san bra ha na mia Hyehyɛ.</string>
+  <string name="addons_no_browser">Wɔanhu brawsa ap biara a ebue twe link no.</string>
+  <string name="addons_remove_title">Yi %1$s fi hɔ?</string>
+  <string name="addons_remove_body">Eyi ma %1$s kwan na edum no. Nsɛmfua ne ntease a <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> asua dedaw no bɛka hɔ kosi sɛ wɔbɛsan akenkan saa fael no. Wubetumi asan de aka ho bere biara.</string>
+  <string name="addons_remove_confirm">Yi fi hɔ</string>
+  <string name="settings_section_excluded">Fɔlda a wɔahuruw</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> renkenkan biribiara a ɛwɔ saa fɔlda ahorow yi mu.</string>
+  <string name="settings_excluded_empty">Biara nni hɔ. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kenkan fɔlda biara a etumi hu.</string>
+  <string name="settings_excluded_remove">Gyae %1$s huruw</string>
+  <string name="settings_excluded_bad">Wontumi mpaw saa fɔlda no mfi ha. Paw biako wɔ fon no kora-bea titiriw so.</string>
+  <string name="onb_scope_eyebrow">Wo paw</string>
+  <string name="scope_title">Dɛn na ɛsɛ sɛ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hwehwɛ?</string>
+  <string name="scope_intro">Dum biribiara a wompɛ sɛ wɔhu. Ne fael ahorow fi nhwehwɛmu mu ntɛm ara, na ɛsan ba sɛ wosɔ no bio a.</string>
+  <string name="scope_counts_unknown">Fael dodow bɛda adi pɛ sɛ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tumi hu wo fael ahorow.</string>
+  <string name="scope_private">Wɔnkenkan fɔlda a wɔde asie, fɔlda a .nomedia hyɛ so ne ap foforo kokoam fɔlda da.</string>
+  <string name="scope_added_title">Fɔlda a wode aka ho</string>
+  <string name="scope_add">Fa fɔlda ka ho</string>
+  <string name="scope_added_remove">Gyae %1$s mu hwehwɛ</string>
+  <string name="scope_exclude">Yi fɔlda fi mu</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">Fael %1$d sõ dodo ma fon yi nkae-bea, enti wɔagyaw. Nea aka nyinaa wotumi hwehwɛ mu.</item>
+    <item quantity="other">Fael %1$d sõ dodo ma fon yi nkae-bea, enti wɔagyaw. Nea aka nyinaa wotumi hwehwɛ mu.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">Antumi ankenkan fael %1$d (asɛe, anaa ɔkwan a fon yi ntumi mmue). Woda so ara betumi de ne din ahu.</item>
+    <item quantity="other">Antumi ankenkan fael %1$d (asɛe, anaa ɔkwan a fon yi ntumi mmue). Woda so ara betumi de wɔn din ahu.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">fael %1$s</item>
+    <item quantity="other">fael %1$s</item>
+  </plurals>
+  <string name="scope_group_camera">Kamera</string>
+  <string name="scope_group_screenshots">Skrin mfoni</string>
+  <string name="scope_group_whatsapp_images">WhatsApp mfoni</string>
+  <string name="scope_group_whatsapp_video">WhatsApp vidio</string>
+  <string name="scope_group_whatsapp_documents">WhatsApp nkrataa</string>
+  <string name="scope_group_whatsapp_voice">WhatsApp nne nkrataa</string>
+  <string name="scope_group_whatsapp_status">WhatsApp Status</string>
+  <string name="scope_group_downloads">Downloads</string>
+  <string name="scope_group_documents">Nkrataa</string>
+  <string name="scope_group_music">Nnwom ne nne-kyere</string>
+  <string name="scope_group_other">Fɔlda foforo</string>
+  <string name="settings_section_storage">Kora-bea a wɔde di dwuma</string>
+  <string name="settings_storage_index">Nhwehwɛmu nsɛm-hyehyɛe</string>
+  <string name="settings_storage_model">AI mɔdel</string>
+  <string name="settings_delete">Popa biribiara a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nim</string>
+  <string name="settings_delete_hint">Ɛpopa nea <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> akenkan afi wo fael mu, ne ne fael nketewa. Wɔnka wo ankasa fael ahorow.</string>
+  <string name="settings_delete_title">Popa biribiara a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nim?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> repopa wo fael nsɛm-hyehyɛe no seesei: wɔn din, nsɛmfua a ɛwɔ wo nkrataa mu, nkyerɛwee a ekenkanee wɔ mfoni ne skrin mfoni mu, kasa a ekyerɛwee fii vidio ne nne nkrataa mu, ne nea ne AI no hyɛɛ no nsow wɔ fael biara ho. Ne fael nketewa ne ɔhaw nkaebɔ biara nso kɔ.\n\nWɔnka wo ankasa fael ahorow. Wo nhyehyɛe bɛka hɔ, de fɔlda a wuhuruwee no ka ho.\n\nAfei <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gyae akenkan. Nhwehwɛmu bɛyɛ pan kosi sɛ wobɛmia Toa so.</string>
+  <string name="settings_delete_done">Wɔapopa %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> agyina kosi sɛ wobɛmia Toa so.</string>
+  <string name="settings_storage_model_hint">Ɛhia ma ntease nhwehwɛmu.</string>
+  <string name="settings_storage_index_hint">Detabes no ne ne kyerɛwtohɔ.</string>
+  <string name="settings_storage_estimate">Sɛ wɔkenkan fael biara wie a</string>
+  <string name="settings_storage_estimate_value">Bɛyɛ %1$s</string>
+  <string name="settings_storage_memory">Nkae-bea bere a worehwehwɛ</string>
+  <string name="settings_storage_memory_hint">Ɛkora bere a <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> abue nko ara. Bɛyɛ %1$s sɛ wɔkenkan fael biara wie a.</string>
+  <string name="settings_storage_remove">Yi fi hɔ</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mfa fon data nyɛ adwuma da: enni intanɛt ho kwan.</string>
+  <string name="settings_delete_confirm">Popa</string>
+  <string name="settings_cancel">Gyae</string>
+  <string name="settings_section_appearance">Sɛnea ɛte</string>
+  <string name="settings_theme_system">Fon nhyehyɛe</string>
+  <string name="settings_theme_light">Hann</string>
+  <string name="settings_theme_dark">Sum</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gyinaee mpofirim. Soma amanneɛbɔ mfa mmoa nsiesie?</string>
+  <string name="report_card_body">Amanneɛbɔ no nni fael din, nhwehwɛmu anaa nkyerɛwee biara a efi wo fael mu. Wokenkan kan, na wɔnsoma hwee kosi sɛ wobɛmia Soma wɔ wo ankasa imel ap mu.</string>
+  <string name="report_send">Soma</string>
+  <string name="report_not_now">Ɛnyɛ seesei</string>
+  <string name="report_view">Hwɛ amanneɛbɔ</string>
+  <string name="report_close">To mu</string>
+  <string name="report_send_email">Fa imel soma</string>
+  <string name="report_send_whatsapp">Fa WhatsApp soma</string>
+  <string name="report_send_whatsapp_file">Soma amanneɛbɔ mũ no nyinaa wɔ WhatsApp mu</string>
+  <string name="report_no_email">Wɔanhu imel ap biara wɔ fon yi so. Fa Hwɛ amanneɛbɔ kenkan, anaa hyehyɛ imel ap bi.</string>
+  <string name="report_no_whatsapp">Antumi ammue WhatsApp.</string>
+  <string name="report_building">Ɛresiesie amanneɛbɔ no…</string>
+  <string name="report_dialog_title">Ɔhaw ho amanneɛbɔ</string>
+  <string name="report_dialog_hint">Eyi ne biribiara a wɔbɛsoma. Wo fael, fɔlda ne nhwehwɛmu nka ho.</string>
+  <string name="settings_section_report">Bɔ ɔhaw ho amanneɛ</string>
+  <string name="settings_report_hint">Ebue wo imel ap de amanneɛbɔ a ayɛ krado sɛ wɔbɛsoma. Ɛwɔ fon no ne <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nhyehyɛe, ne mfomso biara a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ahu, a fael din, nhwehwɛmu anaa nkyerɛwee biara nni mu. Wokenkan kan, na wɔnsoma hwee kosi sɛ wobɛmia Soma wɔ hɔ.</string>
+  <string name="settings_report_note">Dɛn na ɛkɔɔ bɔne? (sɛ wopɛ a)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sie amanneɛbɔ bɛyɛ 10 pɛ wɔ fon yi so, bɛyɛ 100 KB. “Popa biribiara a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nim” yi wɔn fi hɔ.</string>
+  <string name="settings_section_about">Ɛho nsɛm</string>
+  <string name="settings_about_version">Nhyehyɛe %1$s</string>
+  <string name="settings_about_model">Nhwehwɛmu nam EmbeddingGemma 2 a efi Google (Apache 2.0) so, wɔ fon yi ara so.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nni intanɛt ho kwan. Wo fael ahorow ne nea esua fi mu mfi fon no so da.</string>
+  <string name="settings_about_maker">Crane AI Labs na ɛyɛe.</string>
+  <string name="settings_check_updates">Hwɛ sɛ foforo aba anaa</string>
+  <string name="settings_check_updates_hint">Ebue twe kratafa no wɔ wo brawsa mu.</string>
+  <string name="settings_licences">Tumi nkrataa ne aseda</string>
+  <string name="licences_title">Tumi nkrataa ne aseda</string>
+  <string name="licences_intro">Wɔde adwuma a ɛwɔ ase ha na ɛkyekyeree <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Tumi nkrataa no hwehwɛ saa nkaebɔ yi, na ɛyɛ ɔkwan a yɛfa so da ase nso.</string>
+  <string name="licences_section_required">Nkaebɔ</string>
+  <string name="licences_section_components">Nea aka nyinaa wɔ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mu</string>
+  <string name="licences_section_texts">Tumi nkrataa nsɛm mũ</string>
+  <string name="licences_show">Kyerɛ nsɛm mũ no</string>
+  <string name="licences_hide">Fa nsɛm mũ no sie</string>
+  <string name="settings_close">To mu</string>
+  <string name="section_apps">Ap ahorow</string>
+  <string name="app_badge_label">Ap</string>
+  <string name="app_open_failed">Antumi ammue %1$s.</string>
+  <string name="bg_title">Fon yi gyina ap ahorow</string>
+  <string name="bg_body">Fon bi, a eyi ka ho, gyina ap ahorow bere a skrin no adum, enti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sua bere a abue. Sɛ wopɛ sɛ esua mfoni pii a, fa Toa adesua so wɔ kyaja so anadwo.</string>
+  <string name="bg_open">Bue fon nhyehyɛe</string>
+  <string name="bg_settings_section">Wɔ fon yi so</string>
+  <string name="bg_settings_hint">Fon bi, a eyi ka ho, gyina ap ahorow bere a skrin no adum, enti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sua bere a abue. Ma mfoni pii no, fa Toa adesua so wɔ kyaja so. Fon nhyehyɛe a ɛwɔ ase ha no ma ap no kwan sɛ ɛnsan nhyɛ ase bere a fon no asɔ foforo nko ara.</string>
+  <string name="bgs_title">Samsung betumi agyina ap yi anadwo</string>
+  <string name="bgs_body">Samsung fon ahorow betumi ama ap ahorow ada anaa ato mu anadwo, enti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gyae wo fael ahorow sua. Wɔ Batiri mu no, paw Nea anohyeto nni mu ma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Bue batiri nhyehyɛe</string>
+  <string name="bgx_title">Ma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ntoa akenkan so bere a womfa nyɛ adwuma</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kenkan wo fael ahorow wɔ akyi na egyina bere biara a wode ap foforo reyɛ adwuma. Eyi siw Android kwan sɛ ɛmma ɛnna nko ara.</string>
+  <string name="bgx_allow">Ma akyi akenkan ho kwan</string>
+  <string name="bgx_not_now">Ɛnyɛ seesei</string>
+  <string name="bgx_granted">Wɔama ho kwan. Android remma ɛnna.</string>
+  <string name="bgx_denied">Wɔamma ho kwan. Wubetumi asesa eyi akyiri yi wɔ Nhyehyɛe mu.</string>
+  <string name="bgx_page_hint">Wɔ kratafa a ebue no mu no, paw “Nea anohyeto nni mu” (wɔ fon bi so no “Wɔanyɛ no yiye”), na san bra.</string>
+  <string name="bento_offline_badge">INTANƐT NNI MU</string>
+  <string name="bento_filter_by_kind">YI WƆ SU SO</string>
+  <string name="bento_files_offline">FAEL %1$s A INTANƐT NNI MU</string>
+  <string name="bento_total_files_compact">fael %1$s</string>
+  <string name="bento_open_filters">Bue nneɛma-yi ne nhyehyɛe</string>
+  <string name="bento_close_filters">To nneɛma-yi mu</string>
+  <string name="bento_expand_search">Trɛw nhwehwɛmu adaka mu</string>
+  <string name="bento_search_placeholder_pill">Hwehwɛ</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Wɔatew nhwehwɛmu adaka so, %1$s, %2$s. Mia so na trɛw mu.</string>
+  <string name="bento_more_sorts">Nhyehyɛe akwan foforo</string>
+  <string name="bento_sheet_dismiss_desc">To nneɛma-yi kratafa mu</string>
+  <string name="topics_title">Asɛmti ahorow</string>
+  <string name="topics_subtitle">Nkabom a ɛyɛ ne ho wɔ wo fɔlda mu — wɔntu fael biara</string>
+  <string name="topics_header_summary">asɛmti %1$s · fael %2$s</string>
+  <string name="topics_card_meta">fael %1$s · fɔlda %2$s</string>
+  <string name="topics_loading">Ɛrehwehwɛ asɛmti wɔ wo fael mu…</string>
+  <string name="topics_refresh">San siesie asɛmti</string>
+  <string name="topics_empty_title">Asɛmti biara nni hɔ ɛ</string>
+  <string name="topics_empty_body">Bere a wo kora-bea wie fael akenkan no, nkrataa ne mfoni a ɛfa ho no bɛba ha ankasa.</string>
+  <string name="clean_retry">San sɔ hwɛ</string>
+  <string name="organize_title">Toto mu</string>
+  <string name="organize_subtitle">Hwɛ nyansa fɔlda ansa na woatu biribiara</string>
+  <string name="organize_storage_label">Kora-bea</string>
+  <string name="organize_strategy_smart">Nyansa fɔlda</string>
+  <string name="organize_strategy_type">Wɔ fael su so</string>
+  <string name="organize_strategy_date">Wɔ da so</string>
+  <string name="organize_access_needed">Ma fael nyinaa ho kwan na <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> atumi atu fael akɔ fɔlda mu fɛfɛɛfɛ.</string>
+  <string name="organize_allow_access">Ma ho kwan</string>
+  <string name="organize_scanning">Ɛresiesie fɔlda nyansahyɛ…</string>
+  <string name="organize_no_folders">Fɔlda biara nyɛɛ krado sɛ wɔbɛtoto mu ɛ.</string>
+  <string name="organize_nothing_to_move">Fɔlda yi ho tew dedaw.</string>
+  <string name="organize_plan_summary">fael %1$s kɔ fɔlda %2$s mu</string>
+  <string name="organize_badge_existing">Fɔlda a ɛwɔ hɔ</string>
+  <string name="organize_badge_new">Fɔlda foforo</string>
+  <string name="organize_folder_count">fael %1$s</string>
+  <string name="organize_apply_cta">Toto fael %1$s mu</string>
+  <string name="organize_applying">Ɛretoto mu…</string>
+  <string name="organize_undo">San dan</string>
+  <string name="organize_applied_summary">Wɔatoto fael %1$s mu.</string>
+  <string name="organize_undone_summary">Wɔasan de fael %1$s akɔ baabi a na ɛwɔ.</string>
+  <string name="datamap_title">Wo Data Mɛp</string>
+  <string name="datamap_counts">fael %1$s · nsoromma kuw %2$s</string>
+  <string name="datamap_controls_hint">Twe na twa ho · Mia abien na yɛ kɛse · Mia nsoromma so</string>
+  <string name="datamap_reset_view">San fa mfiase hwɛbea</string>
+  <string name="datamap_close">To data mɛp mu</string>
+  <string name="datamap_loading">Ɛretwa wo fael kora-bea mɛp…</string>
+  <string name="datamap_empty_title">Wo wiem da so ara yɛ komm</string>
+  <string name="datamap_empty_body">Sɛ wɔkenkan fael pii a, wo fael nsoromma kuw no bɛda adi wɔ ha.</string>
+  <string name="datamap_open_file">Bue</string>
+  <string name="datamap_all_stars">Nyinaa</string>
+  <string name="datamap_zoom_in">Yɛ kɛse</string>
+  <string name="datamap_zoom_out">Yɛ ketewa</string>
+  <string name="bento_tools_heading">NKABOM &amp; AHOƆTEW</string>
+  <string name="top_clean_action">Tew ho</string>
+  <string name="clean_hub_title">Tew ho</string>
+  <string name="clean_hub_tab_clean">Tew ho</string>
+  <string name="clean_hub_tab_organize">Toto mu</string>
+  <string name="clean_hub_refresh">San hwehwɛ</string>
+  <string name="clean_scanning">Ɛrehwehwɛ kwan a wubetumi ayiyi…</string>
+  <string name="clean_hero_reclaim_title">San nya kosi %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">fael abien-abien %1$s &amp; skrin mfoni dedaw ayɛ krado sɛ wobɛhwɛ</string>
+  <string name="clean_hero_large_only_title">%1$s wɔ fael akɛse mu</string>
+  <string name="clean_hero_large_only_subtitle">Wɔanhu fael a ɛyɛ abien-abien — hwɛ fael akɛse %1$s sɛ wuhia kwan a</string>
+  <string name="clean_hero_tidy_title">Wo kora-bea ho tew</string>
+  <string name="clean_hero_tidy_subtitle">Wɔanhu fael abien-abien, mfoni a wɔtwae ntɛm-ntɛm anaa skrin mfoni dedaw.</string>
+  <string name="clean_hero_cta_duplicates">Hwɛ abien-abien</string>
+  <string name="clean_hero_cta_similar">Hwɛ mfoni a ɛsɛ</string>
+  <string name="clean_hero_cta_screenshots">Hwɛ skrin mfoni dedaw</string>
+  <string name="clean_hero_cta_large">Hwɛ fael akɛse</string>
+  <string name="clean_hero_cta_organize">Toto fɔlda mu</string>
+  <string name="clean_bucket_exact_title">Abien-abien pɛpɛɛpɛ</string>
+  <string name="clean_bucket_exact_sub">Nea ɛsɛ pɛpɛɛpɛ a ɛgye kwan kwa</string>
+  <string name="clean_bucket_similar_title">Mfoni a ɛsɛ</string>
+  <string name="clean_bucket_similar_sub">Mfoni a wɔtwae ntɛm-ntɛm ne nea ɛreyɛ ayɛ pɛ</string>
+  <string name="clean_bucket_similar_go_note">Mfoni ntotoe wɔ nhyehyɛe mũ no nko ara mu</string>
+  <string name="clean_bucket_large_title">Fael akɛse</string>
+  <string name="clean_bucket_large_sub">Fael a ɛyɛ 25 MB anaa ɛboro so</string>
+  <string name="clean_bucket_screenshots_title">Skrin mfoni dedaw</string>
+  <string name="clean_bucket_screenshots_sub">Skrin mfoni a adi boro nna 30</string>
+  <string name="clean_bucket_groups_meta">akuw %1$s · %2$s</string>
+  <string name="clean_bucket_files_meta">fael %1$s · %2$s</string>
+  <string name="clean_bucket_empty">Wɔanhu biara</string>
+  <string name="clean_bucket_detail_empty">Biribiara nka hɔ a wobɛtew ho wɔ ha.</string>
+  <string name="clean_match_exact">Ɛyɛ pɛpɛɛpɛ</string>
+  <string name="clean_match_similar">ɛsɛ %1$s%%</string>
+  <string name="clean_reclaim_amount">Yiyi %1$s</string>
+  <string name="clean_keep_project">KORA · Adwuma fael</string>
+  <string name="clean_keep_quality">KORA · Nea eye paa</string>
+  <string name="clean_keep_original">KORA · Mfiase de</string>
+  <string name="clean_keep_folder">KORA · Fɔlda a wɔatoto mu</string>
+  <string name="clean_keep_name">KORA · Mfiase din</string>
+  <string name="clean_keep_larger">KORA · Fael kɛse</string>
+  <string name="clean_select_extras">Paw nea ɛboro so</string>
+  <string name="clean_clear_selection">Popa</string>
+  <string name="clean_trash_cta">Tu %1$s kɔ Sumina mu (%2$s)</string>
+  <string name="clean_trashing">Ɛretu akɔ Sumina mu…</string>
+  <string name="clean_trash_confirm_title">Tu fael %1$s kɔ Sumina mu?</string>
+  <string name="clean_trash_confirm_body">Eyi yiyi %1$s kwan. Fael a wɔatu akɔ Sumina mu no wubetumi asan agye afi wo fon Sumina mu nna 30 ntam.</string>
+  <string name="clean_trash_confirm_direct_body">Eyi popa fael %1$s koraa a entumi mfa fon Sumina nni dwuma. Hwɛ nea woapaw no yiye ansa na woatoa so.</string>
+  <string name="clean_trash_confirm_action">Tu kɔ Sumina mu</string>
+  <string name="clean_trash_cancel">Gyae</string>
+  <string name="clean_trash_done">Wɔatu fael %1$s akɔ Sumina mu (wɔayiyi %2$s).</string>
+  <string name="clean_trash_partial_error">Antumi antu fael %1$s. Hwɛ kora-bea ho kwan na san sɔ hwɛ.</string>
+  <string name="organize_folder_label">Fɔlda</string>
+  <string name="organize_choose_folder">Paw fɔlda</string>
+  <string name="organize_strategy_short_smart">Nyansa</string>
+  <string name="organize_strategy_short_type">Su</string>
+  <string name="organize_strategy_short_date">Da</string>
+  <string name="clean_preview_action">Hwɛ fael ansa</string>
+  <string name="clean_preview_open_external">Bue wɔ ap mu</string>
+  <string name="clean_preview_share">Kyɛ</string>
+  <string name="clean_preview_close">To mu</string>
+  <string name="clean_preview_private_title">Wɔde kokoam mfoni asie</string>
+  <string name="clean_preview_private_reveal">Mia so na yi adi</string>
+  <string name="clean_preview_unavailable">Mfoni nhwɛso nni hɔ mma saa fael su yi.</string>
+  <string name="clean_bucket_one_group">kuw 1 · %1$s</string>
+  <string name="clean_bucket_one_file">fael 1 · %1$s</string>
+  <string name="clean_badge_keep_short">KORA</string>
+  <string name="clean_reason_project_short">Adwuma fael</string>
+  <string name="clean_reason_quality_short">Nea eye paa</string>
+  <string name="clean_reason_original_short">Mfiase de</string>
+  <string name="clean_reason_folder_short">Fɔlda a wɔatoto mu</string>
+  <string name="clean_reason_name_short">Mfiase din</string>
+  <string name="clean_reason_larger_short">Fael kɛse</string>
+  <string name="clean_compare_action">Toto ho</string>
+  <string name="clean_compare_title">Toto mfoni ho</string>
+  <string name="clean_compare_top_label">ATIFI</string>
+  <string name="clean_compare_bottom_label">ASE</string>
+  <string name="clean_compare_copy_of">Nea %1$s wɔ %2$s mu</string>
+  <string name="clean_compare_pinch_hint">Mia abien na yɛ ne nyinaa kɛse prɛko</string>
+  <string name="clean_compare_keep_top">Kora Atifi de</string>
+  <string name="clean_compare_keep_bottom">Kora Ase de</string>
+  <string name="clean_compare_keep_both">Kora Abien no Nyinaa</string>
+  <string name="clean_compare_zoom_reset">San kɛse-yɛ</string>
+  <string name="clean_tile_select_trash">Paw ma Sumina</string>
+  <string name="clean_tile_selected_trash">Wɔapaw ama Sumina</string>
+  <string name="clean_section_visual_media">Mfoni &amp; vidio</string>
+  <string name="clean_section_other_files">Nkrataa &amp; fael foforo</string>
+  <string name="clean_deselect_all">Yi nyinaa paw fi hɔ</string>
+  <string name="clean_select_duplicates">Paw abien-abien</string>
+  <string name="clean_select_all">Paw nyinaa</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kata nhwɛso a ebetumi ayɛ kokoam so. Mia so na hwɛ. Wubetumi adum eyi wɔ Nhyehyɛe mu.</string>
+  <string name="models_eyebrow">Twe prɛko</string>
+  <string name="models_title">Fa nhwehwɛmu mɔdel ahorow</string>
+  <string name="models_body">Fa Wi-Fi di dwuma sɛ wubetumi a: fael biako a ɛyɛ %1$d MB, a wotwe prɛko. Din ne nsɛmfua yɛ adwuma ntɛm ara. Ntease nhwehwɛmu tu mpɔn bere a <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> sua no, eye paa wɔ anadwo biako wɔ kyaja so akyi.</string>
+  <string name="models_get">Fa mɔdel ahorow (%1$d MB)</string>
+  <string name="models_search_installed">Wɔahyehyɛ nhwehwɛmu mɔdel no.</string>
+  <string name="models_missing_packs">Wɔahyehyɛ nhwehwɛmu mɔdel no. Nneɛma a aka: %1$s.</string>
+  <string name="models_missing_full_bundle">Twe soronko mma saa nneɛma yi nni ha. Fa kuw mũ no nyinaa de ka ho.</string>
+  <string name="models_get_full_bundle">Fa kuw mũ no (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Antumi amfa fael a wɔtwee no anyɛ adwuma. Wo nhwehwɛmu mɔdel a wɔahyehyɛ no da so ara wɔ hɔ.</string>
+  <string name="models_choose">Paw fael no</string>
+  <string name="models_hint_choose">Wowɔ fael no dedaw? Paw fi wo fon so.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ankasa de fael no ka ho bere a ewie twe, pɛ sɛ woma wo fael ho kwan. Anaa fa Paw fael no.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ankasa de fael no ka ho bere a twe no wie. Wubetumi ahyɛ ase seesei.</string>
+  <string name="models_no_browser">Wɔanhu brawsa biara wɔ fon yi so. Fa ɔkwan foforo so kɔpi fael no gu so, na paw wɔ ha.</string>
+  <string name="models_downloading">Ɛretwe… %1$s de besi seesei</string>
+  <string name="models_installing_pct">Ɛrehwɛ mu de mɔdel reka ho… %1$d%%</string>
+  <string name="models_installing">Ɛrehwɛ mu de mɔdel reka ho…</string>
+  <string name="models_cancel">Gyae</string>
+  <string name="models_done">Wɔahyehyɛ mɔdel ahorow no. Nhwehwɛmu ayɛ krado.</string>
+  <string name="models_done_already">Wɔahyehyɛ mɔdel ahorow no dedaw.</string>
+  <string name="models_ok">Yoo</string>
+  <string name="models_free_question">Popa fael a wɔtwee no na ayiyi %1$s kwan?</string>
+  <string name="models_free_yes">Yiw, popa</string>
+  <string name="models_free_no">Daabi, kora</string>
+  <string name="models_try_again">San sɔ hwɛ</string>
+  <string name="models_refused_wrong_class">Saa fael yi yɛ fon foforo de. Fa Fa mɔdel ahorow twe nea ɛyɛ fon yi de.</string>
+  <string name="models_refused_damaged">Fael a wɔtwee no asɛe, enti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> amfa anyɛ adwuma. San twe, na san sɔ hwɛ.</string>
+  <string name="models_refused_incomplete">Twe no anwie. Mia twe bɔtɔn no bio na ma wo brawsa ntoa so.</string>
+  <string name="models_refused_incomplete_progress">%1$d wɔ %2$d MB mu na aba.</string>
+  <string name="models_refused_unreadable">Antumi ammue fael no. Hwɛ sɛ ɛda so ara wɔ wo fon so anaa, na san sɔ hwɛ.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> antumi ansi so dua sɛ saa fael yi yɛ nokware de, enti amfa anyɛ adwuma. Fa Fa mɔdel ahorow san twe.</string>
+  <string name="models_refused_older">Saa fael yi dedaw sen mɔdel ahorow a ɛwɔ fon yi so dedaw, enti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> koraa foforo no.</string>
+  <string name="models_refused_no_space">Kwan a ɛwɔ fon yi so nso. Yiyi bɛyɛ %1$d MB, na san sɔ hwɛ.</string>
+  <string name="models_refused_cancelled">Wɔagyina. Wɔansesa hwee.</string>
+  <string name="models_choice_title">Paw dodow a wobɛtwe</string>
+  <string name="models_choice_standard">Kɛse (Standard): %1$d MB (wɔkamfo kyerɛ)</string>
+  <string name="models_choice_standard_hint">Nhwehwɛmu pa paa wɔ kasa biara mu, kasa a ɛwɔ vidio ne nne nkrataa mu.</string>
+  <string name="models_choice_save">Kora data: %1$d MB</string>
+  <string name="models_choice_save_hint">Borɔfo nhwehwɛmu yɛ adwuma pɛpɛɛpɛ; Luganda ne Swahili mfoni nhwehwɛmu nyɛ den; kasa biara nni vidio anaa nne nkrataa mu. Wubetumi de nea aka no aka ho akyiri yi.</string>
+  <string name="models_choice_switch_standard">Fa Kɛse (Standard) (%1$d MB)</string>
+  <string name="models_choice_switch_save">Fa Kora data (%1$d MB)</string>
+  <string name="models_pack_title">Wo mɔdel kuw</string>
+  <string name="models_pack_save_body">Wowɔ Kora data kuw no. Borɔfo nhwehwɛmu yɛ adwuma pɛpɛɛpɛ; Luganda ne Swahili mfoni nhwehwɛmu nyɛ den, na wɔnkenkan vidio ne nne nkrataa mu kasa.</string>
+  <string name="models_pack_standard_body">Wowɔ Kɛse (Standard) kuw no: nhwehwɛmu pa paa wɔ kasa biara mu, ne kasa wɔ vidio ne nne nkrataa mu.</string>
+  <string name="models_pack_upgrade_note">Kɛse (Standard) kuw no deka ho ma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> san kenkan wo fael ahorow de mɔdel pa no. Wo fael din-krataa bɛka hɔ: fael din nhwehwɛmu ne mfoni ntɛm-hwɛ bɛkɔ so ayɛ adwuma saa bere no. Nsɛmfua a ɛwɔ nkrataa ne skrin mfoni mu, ne ntease nhwehwɛmu, bɛsan aba bere a wɔresan akenkan fael biara, eye paa bere a fon no rekyaje.</string>
+  <string name="models_pack_get_standard">Fa Kɛse (Standard) kuw (%1$d MB)</string>
+  <string name="models_pack_upgraded">Wɔahyehyɛ Kɛse (Standard) kuw no. To <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mu na san bue na hyɛ ase de yɛ adwuma. Afei ɛbɛsan akenkan wo fael ahorow de mɔdel pa no. Fael din ne mfoni ntɛm-nhwehwɛmu bɛkɔ so ayɛ adwuma saa bere no; nsɛmfua a ɛwɔ nkrataa ne skrin mfoni mu bɛsan aba bere a wɔrekenkan fael ahorow.</string>
+  <string name="models_update_title">Mɔdel pa foforo aba</string>
+  <string name="models_update_body_reread">Ne deka ho ma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> san kenkan wo fael ahorow. Ɛno kɔ so bere a fon no rekyaje, na nhwehwɛmu da so ara yɛ adwuma saa bere no.</string>
+  <string name="models_update_body_light">Ne deka ho mma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nsan nkenkan wo fael ahorow.</string>
+  <string name="models_update_get">Fa foforo no (%1$d MB)</string>
+  <string name="models_update_not_now">Ɛnyɛ seesei</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nkae-bea sua ma saa adwuma yi. Sɔ fɔlda ketewa hwɛ anaa to ap foforo mu na san sɔ hwɛ.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nni kwan sɛ ɛbɛkɔ saa fael anaa fɔlda no biako mu.</string>
+  <string name="err_file_missing">Wɔtuu anaa wɔpopaa saa fael no biako ansa na <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> rewie.</string>
+  <string name="err_disk_full">Kora-bea yi ayɛ ma. Yiyi kwan kakra na san sɔ hwɛ.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> reyɛ wo fael kora-bea foforo. Twɛn kakra na san sɔ hwɛ.</string>
+  <string name="err_generic_action_failed">Mfomso bi sii. Twɛn kakra na san sɔ hwɛ.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Kasa nhwehwɛmu</string>
+  <string name="pack_speech_benefit">Ɛhwehwɛ nea wɔkae wɔ vidio ne nne nkrataa mu: fael a ɛfata no di kan %1$d%% mmom sen %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Ɛde bɛyɛ sikɔnd %1$d ka vidio simma biara ho bere a ɛrekenkan. Borɔfo kasa nko ara seesei.</item>
+    <item quantity="other">Ɛde bɛyɛ sikɔnd %1$d ka vidio simma biara ho bere a ɛrekenkan. Borɔfo kasa nko ara seesei.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Ntɛm-hwɛ ma mfoni</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Ɛma wotumi de ntease hwehwɛ wo mfoni nyinaa mu simma kakraa bi mu sen nnɔnhwerew: bɛyɛ mfoni %1$s dɔnhwerew biara sen %2$d wɔ fon ketewa so (Borɔfo nhwehwɛmu). Nkyerɛkyerɛmu a edi mu da so ara hyehyɛ wɔ akyi.</item>
+    <item quantity="other">Ɛma wotumi de ntease hwehwɛ wo mfoni nyinaa mu simma kakraa bi mu sen nnɔnhwerew: bɛyɛ mfoni %1$s dɔnhwerew biara sen %2$d wɔ fon ketewa so (Borɔfo nhwehwɛmu). Nkyerɛkyerɛmu a edi mu da so ara hyehyɛ wɔ akyi.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Borɔfo nhwehwɛmu nko ara: kasa foforo nhwehwɛmu twɛn akenkan a edi mu. Akenkan a edi mu kɔ brɛoo bɛyɛ %1$d%% bere a ɛreyɛ adwuma, na ɛde nkae-bea kakra ka ho bere a ɛrekenkan.</string>
+  <string name="pack_privacy_name">Kata nhwɛso a ɛte sɛ kokoam so</string>
+  <string name="pack_privacy_benefit">Ɛkata mfoni nhwɛso ketewa a ɛte sɛ kokoam so (adagyaw, atade-ase), sɛnea obi a ɔrehwɛ wo skrin so mfi akyi renhu pii. Mia nhwɛso so na yi adi. Ɛkata so nko ara: wɔmfa hwee nsie na wɔntu hwee wɔ mmuae mu.</string>
+  <string name="pack_privacy_cost">Ebetumi afom akwan abien no nyinaa, na apɔwmuden mfoni (honam yare, maame a ɔrema nufu) betumi ayɛ nea wɔakata so. Ɛkenkan mfoni wɔ akyi bere a worekyaje, na ɛma akenkan a edi mu kɔ brɛoo bɛyɛ %1$d%% bere a ɛreyɛ adwuma.</string>
+  <string name="pack_privacy_recommended">Wɔkamfo kyerɛ sɛ wode ntɛm-nhwehwɛmu adaka yɛ adwuma a</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> nkɔ intanɛt so da, enti entumi ntwe eyi ankasa. Fa fael %1$s (%2$s) fi Crane AI Labs na kɔpi gu fon yi Downloads fɔlda mu. Afei mia Hyehyɛ: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> hwɛ fael no mu de ka ho. Wubetumi apopa .zip no akyiri yi.</string>
+  <string name="pack_how_to_add_play">Play de %1$s (%2$s) bɛba bere a wobɛmia Hyehyɛ. Biribi foforo biara nni hɔ a wobɛyɛ.</string>
+  <string name="notif_channel_name">Ɛresua wo fon</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> resua wo fon</string>
+  <string name="notif_getting_ready">Ɛresiesie ne ho…</string>
+  <string name="notif_reading_photo">Ɛrekenkan mfoni</string>
+  <string name="notif_reading_screenshot">Ɛrekenkan skrin mfoni</string>
+  <string name="notif_reading_video">Ɛrekenkan vidio</string>
+  <string name="notif_reading_document">Ɛrekenkan krataa</string>
+  <string name="notif_reading_recording">Ɛrekenkan nne-kyere</string>
+  <string name="notif_reading_file">Ɛrekenkan fael</string>
+  <string name="notif_waiting_polite">Ɛretwɛn bere a worede wo fon yɛ adwuma</string>
+  <string name="notif_waiting_other_app">Ɛretwɛn bere a worede ap foforo yɛ adwuma</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Ɛrebue wo nsɛm-hyehyɛe</string>
+  <string name="index_opening_detail">Mmuae bɛba bere a nsɛm-hyehyɛe no ayɛ krado.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> antumi ammue ne nsɛm-hyehyɛe; ɛresan asɔ ahwɛ</string>
+  <string name="open_problem_busy">Adwuma foforo de reyɛ adwuma. Ɛbɛsan asɔ ahwɛ ntɛm.</string>
+  <string name="open_problem_storage_full">Fon no kora-bea ayɛ ma. Ɛbɛsan asɔ ahwɛ ntɛm.</string>
+  <string name="open_problem_io">Fon no antumi ankenkan. Ɛbɛsan asɔ ahwɛ ntɛm.</string>
+  <string name="open_problem_memory">Fon no nkae-bea sua. Ɛbɛsan asɔ ahwɛ ntɛm.</string>
+  <string name="open_problem_other">Ɛbɛsan asɔ ahwɛ ntɛm.</string>
+  <string name="open_problem_detail">Wo mmuae dedaw no wɔ hɔ dwoodwoo na wɔampopa hwee. Ɛsan sɔ hwɛ ankasa, anaa mia San sɔ hwɛ.</string>
+  <string name="keep_action">Toa adesua so seesei</string>
+  <string name="keep_action_hint">Ɛma skrin no kɔ so sɔ, brɛoo, sɛnea <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> betumi asua bere a womfa fon no nyɛ adwuma. Eye paa wɔ kyaja so. Fon no bɛkɔ so abue bere a ɛreyɛ adwuma, enti yɛ eyi wɔ baabi a wugye di nko ara.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> resua wo fael ahorow</string>
+  <string name="keep_counts">Ate fael %1$s wɔ %2$s mu ase</string>
+  <string name="keep_time_left">Bere a aka: %1$s</string>
+  <string name="keep_time_unknown">Ɛrebu bere a eyi bɛgye</string>
+  <string name="keep_charging">Ɛrekyaje</string>
+  <string name="keep_on_battery">Ɛnkyaje. Ɛkɔ ntɛm wɔ kyaja so.</string>
+  <string name="keep_unlocked">Skrin no kɔ so sɔ na fon no kɔ so bue bere a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> resua. Gyae to baabi a wugye di nko ara.</string>
+  <string name="keep_tap_to_stop">Mia baabiara na gyina</string>
+  <string name="keep_stop_done_title">Ne nyinaa awie</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> asua wo fael nyinaa. Nhwehwɛmu nim wɔn seesei.</string>
+  <string name="keep_stop_battery_title">Agyina: batiri no sua</string>
+  <string name="keep_stop_battery">Batiri no nnu ɔha mu 20. Hyɛ kyaja no mu, na san hyɛ ase fi nkɔso skrin no so.</string>
+  <string name="keep_stop_hot_title">Agyina: fon no ayɛ hyew</string>
+  <string name="keep_stop_hot">Fon no yɛɛ hyew dodo, enti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gyinaee na adwo. Wubetumi asan ahyɛ ase akyiri yi.</string>
+  <string name="keep_stop_unplugged_title">Agyina: wɔayi kyaja no</string>
+  <string name="keep_stop_unplugged">San hyɛ kyaja no mu, na san hyɛ ase fi nkɔso skrin no so.</string>
+  <string name="keep_stop_charger_title">Ɛretwɛn kyaja</string>
+  <string name="keep_stop_charger">Wɔ batiri so no, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yɛ adwuma ketewa no nko ara, na ɛno awie. Hyɛ kyaja no mu, na san hyɛ ase.</string>
+  <string name="keep_stop_paused_title">Agyina: wɔagyina adesua</string>
+  <string name="keep_stop_paused">Bue nkɔso skrin no wɔ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mu na hu nea enti na toa so.</string>
+  <string name="keep_screen_will_sleep">Skrin no bɛdum ankasa seesei sɛnea ɛtaa yɛ.</string>
+  <string name="keep_close">To mu</string>
+  <string name="section_photos_videos_count">Mfoni ne vidio (%1$d)</string>
+  <string name="scope_add_files">Fa fael ka ho</string>
+  <string name="scope_added_files_one">Wɔde fɔlda 1 aka ho afi fael a woapaw mu</string>
+  <string name="scope_added_files_many">Wɔde fɔlda %1$d aka ho afi fael a woapaw mu</string>
+  <string name="scope_added_files_partial">Wɔde fɔlda %1$d aka ho; wɔahuruw fael %2$d a wɔnnye anaa ɛwɔ klaud so.</string>
+  <string name="scope_add_files_bad">Antumi ankenkan fɔlda no ama saa fael no. Paw fael a ɛwɔ afiri yi so, ɛnyɛ klaud nko ara de.</string>
+  <string name="action_more_for_file">Nneyɛe foforo ma %1$s</string>
+  <string name="action_open_containing_folder">Bue fɔlda a ɛwɔ mu</string>
+  <string name="action_copy_file_path">Kɔpi fael kwan</string>
+  <string name="action_open_with">Fa eyi bue…</string>
+  <string name="snack_path_copied">Wɔakɔpi fael kwan</string>
+  <string name="snack_no_folder_app">Wɔanhu fael sohwɛfo ap biara a ebue saa fɔlda yi.</string>
+  <string name="report_copy">Kɔpi amanneɛbɔ</string>
+  <string name="report_copied">Wɔakɔpi amanneɛbɔ</string>
+  <string name="player_play">Bɔ</string>
+  <string name="player_pause">Gyina</string>
+  <string name="player_rewind_10">San akyi sikɔnd 10</string>
+  <string name="player_forward_10">Kɔ anim sikɔnd 10</string>
+  <string name="player_jump_match">Huruw kɔ %1$s</string>
+  <string name="player_open_external">Bue wɔ ap mu</string>
+  <string name="player_error">Antumi ammɔ saa fael yi wɔ ha.</string>
+  <string name="player_loading">Ɛrehyɛ bɔ ase…</string>
+  <string name="player_seek_position">Bɔ beae</string>
+  <string name="action_preview">Hwɛ ansa</string>
+  <string name="action_show_preview">Kyerɛ nhwɛso</string>
+  <string name="preview_loading">Ɛrekyerɛ nhwɛso…</string>
+  <string name="preview_unavailable">Nhwɛso nni hɔ mma saa fael yi.</string>
+  <string name="preview_empty">Saa fael yi mu yɛ pan.</string>
+  <string name="preview_truncated">Ɛrekyerɛ nkyerɛw-santen %1$d a edi kan</string>
+  <string name="preview_bytes_truncated">Ɛrekyerɛ fael yi fa a edi kan</string>
+  <string name="preview_rows_cols">santen %1$d · kɔlɔm %2$d</string>
+  <string name="lock_title">Wɔato <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mu</string>
+  <string name="lock_body">Fa wo fon nsateaa, anim, PIN anaa nhwɛso bue.</string>
+  <string name="lock_button">Bue mu</string>
+  <string name="quick_device_locked">Bue wo fon na hwehwɛ.</string>
+  <string name="lock_prompt_title">Bue <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Fa wo fon skrin krado yɛ adwuma</string>
+  <string name="settings_section_privacy">Kokoam</string>
+  <string name="privacy_lock_title">To <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mu</string>
+  <string name="privacy_lock_hint">Bisa wo nsateaa, anim, PIN anaa nhwɛso ansa na akyerɛ biribiara.</string>
+  <string name="privacy_lock_needs_screen_lock">Hyɛ skrin krado wɔ wo fon so kan (Nhyehyɛe, Ahobammɔ). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> de saa bue korɔ no ara na ɛyɛ adwuma.</string>
+  <string name="privacy_lock_on_prompt">Sɔ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> krado</string>
+  <string name="privacy_lock_off_prompt">Dum <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> krado</string>
+  <string name="privacy_lock_after_title">San to mu wɔ akyi</string>
+  <string name="privacy_lock_after_now">Bere biara</string>
+  <string name="privacy_lock_after_minutes">simma %1$d</string>
+  <string name="privacy_lock_after_hint">Bere tenten a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> betumi atena akyi ansa na asan abisa. Ɛto mu nso bere a skrin no adum.</string>
+  <string name="privacy_recents_title">Fa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sie wɔ ap foforo mu</string>
+  <string name="privacy_recents_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kaad yɛ pan wɔ ap foforo din-krataa mu. Ne nsunsuanso: wɔsiw <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> skrin mfoni nso kwan.</string>
+  <string name="privacy_show_title">Kyerɛ kokoam mmuae</string>
+  <string name="privacy_show_hint">Adum: fael a wohyɛ no nsow sɛ kokoam, ne fael a ɛwɔ kokoam fɔlda mu, ka mmuae ne ntɛm-adaka akyi kosi sɛ wubebue mu.</string>
+  <string name="privacy_show_prompt">Kyerɛ kokoam mmuae</string>
+  <string name="privacy_pin_note">Obiara a onim wo fon PIN betumi ayi kokoam mmuae adi. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nni n\'ankasa PIN.</string>
+  <string name="privacy_no_screen_lock_note">Wo fon nni skrin krado, enti obiara a okura no betumi abue <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ahu biribiara. Hyɛ skrin krado de abɔ ho ban.</string>
+  <string name="privacy_folders_title">Kokoam fɔlda ahorow</string>
+  <string name="privacy_folders_hint">Biribiara a ɛwɔ kokoam fɔlda mu no wɔyɛ no sɛ kokoam. Ɛnte sɛ fɔlda a wɔayi afi mu, wɔda so ara kenkan, na woatumi ahwehwɛ mu wɔ bue akyi.</string>
+  <string name="privacy_folders_empty">Kokoam fɔlda biara nni hɔ.</string>
+  <string name="privacy_folders_add">Fa kokoam fɔlda ka ho</string>
+  <string name="privacy_folders_bad">Wontumi nhyɛ saa fɔlda no nsow sɛ kokoam. Paw fɔlda wɔ fon no kora-bea titiriw so.</string>
+  <string name="privacy_folders_remove">Gyae %1$s yɛ sɛ kokoam</string>
+  <string name="privacy_folders_remove_prompt">Yi fɔlda fi kokoam mu</string>
+  <string name="onb_lock_title">To <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mu (sɛ wopɛ a)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> betumi abisa wo fon nsateaa, anim, PIN anaa nhwɛso ansa na akyerɛ biribiara, sɛnea obi a okura wo fon rentumi nhwehwɛ mu. Wubetumi asesa eyi wɔ Nhyehyɛe mu.</string>
+  <string name="onb_lock_action">Sɔ krado</string>
+  <string name="onb_lock_on">Krado no asɔ</string>
+  <string name="onb_lock_no_screen_lock">Wo fon nni skrin krado ɛ. Hyɛ biako wɔ fon no Nhyehyɛe mu na fa eyi di dwuma.</string>
+  <string name="privacy_hidden_chip">%1$d wɔde asie</string>
+  <string name="privacy_hidden_action">Kyerɛ</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">Wɔde kokoam mmuae %1$d asie. Mia so mprenu na bue kyerɛ.</item>
+    <item quantity="other">Wɔde kokoam mmuae %1$d asie. Mia so mprenu na bue kyerɛ.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Wɔrekyerɛ kokoam mmuae</string>
+  <string name="privacy_shown_action">Fa sie</string>
+  <string name="privacy_reveal_title">Kyerɛ kokoam mmuae</string>
+  <string name="privacy_reveal_subtitle">Fa wo fon skrin krado yɛ adwuma</string>
+  <string name="action_mark_sensitive">Hyɛ nsow sɛ kokoam</string>
+  <string name="action_unmark_sensitive">Ɛnyɛ kokoam</string>
+  <string name="snack_marked_sensitive">Wɔahyɛ no nsow sɛ kokoam. Wɔde asie afi mmuae mu seesei.</string>
+  <string name="snack_unmarked_sensitive">Ɛnyɛ kokoam bio.</string>
+  <string name="sensitive_share_title">Kyɛ kokoam ade?</string>
+  <string name="sensitive_share_body">Wohyɛɛ eyi nsow sɛ kokoam. Obiara a obenya no betumi asie na wakyɛ ama afoforo.</string>
+  <string name="sensitive_share_confirm">Kyɛ</string>
+  <string name="sensitive_copy_title">Kɔpi kokoam ade?</string>
+  <string name="sensitive_copy_body">Wohyɛɛ eyi nsow sɛ kokoam. Biribiara a wode bɛtare mu no benya fael no ankasa.</string>
+  <string name="sensitive_copy_confirm">Fa bi</string>
+  <string name="sensitive_cancel">Gyae</string>
+  <string name="settings_section_previews">Nhwɛso ahorow</string>
+  <string name="settings_blur_title">Kata nhwɛso a ɛte sɛ kokoam so</string>
+  <string name="settings_blur_hint">Ɛyɛ ne ho, enti ebetumi afom. Mfoni ketewa no nko ara na wɔkata so; wɔda so ara hu fael no. Mia aniwa no so na yi adi.</string>
+  <string name="settings_blur_panel_title">Kata so wɔ ntɛm-nhwehwɛmu mu</string>
+  <string name="settings_blur_panel_hint">Ɛyɛ ne ho, enti ebetumi afom. Ɛsɔ fi mfiase wɔ ha, efisɛ adaka no bue wɔ ap foforo so. Mfoni kyerɛ hia sɛ wo fon bue.</string>
+  <string name="settings_blur_needs_pack">Ɛhia \"Kata nhwɛso a ɛte sɛ kokoam so\" ade a ɛwɔ ase ha. Kosi sɛ wɔde bɛka ho, wɔnkata hwee so.</string>
+  <string name="action_show_picture">Kyerɛ mfoni</string>
+  <string name="preview_hidden">wɔde nhwɛso asie, ebetumi ayɛ kokoam</string>
+  <string name="preview_checking">wɔde nhwɛso asie kosi sɛ wɔbɛhwɛ mu</string>
+  <string name="quick_unlock_to_show">Bue wo fon na kyerɛ saa mfoni yi.</string>
+  <string name="quick_name">Ntɛm-nhwehwɛmu</string>
+  <string name="quick_shortcut_long">Hwehwɛ wo fael mu ntɛm</string>
+  <string name="quick_widget_hint">Hwehwɛ wo fael mu</string>
+  <string name="quick_widget_description">Nhwehwɛmu adaka a ebue <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ntɛm-nhwehwɛmu wɔ ap a wowɔ mu no so.</string>
+  <string name="quick_hint">Hwehwɛ wo fael mu</string>
+  <string name="quick_close">To ntɛm-nhwehwɛmu mu</string>
+  <string name="quick_clear">Popa</string>
+  <string name="quick_nothing">Wɔanhu hwee amma “%1$s”.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> da so ara resua wo fael ahorow, enti eyi betumi asesa.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nkenkanee wo fael ahorow ɛ. Bue <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na hyɛ ase.</string>
+  <string name="quick_open_findr">Bue <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Ɛrehwehwɛ ntease…</string>
+  <string name="quick_copied">Wɔafa bi. Tare wɔ nkɔmmɔ no mu.</string>
+  <string name="quick_copy_failed">Antumi amfa saa fael yi bi.</string>
+  <string name="quick_no_app">Ap biara ntumi mmue saa fael yi.</string>
+  <string name="quick_add_tile_title">Fa Ntɛm-nhwehwɛmu ka wo ntɛm nhyehyɛe ho?</string>
+  <string name="quick_add_tile_body">Afei wubetumi ahwehwɛ wo fael mu afi ap biara mu wɔ twe abien pɛ mu.</string>
+  <string name="quick_add_tile_yes">Fa bɔtɔn ka ho</string>
+  <string name="quick_add_tile_no">Ɛnyɛ seesei</string>
+  <string name="quick_widget_hint_expanded">Hwehwɛ mfoni, PDF, nne…</string>
+  <string name="quick_widget_chip_photos">Mfoni</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Skrin</string>
+  <string name="quick_widget_chip_voice">Nne</string>
+  <string name="quick_widget_chip_video">Vidio</string>
+  <string name="quick_full_app">Ap mũ no</string>
+  <string name="quick_settings_card_title">Hwehwɛ fi wo fie skrin so</string>
+  <string name="quick_settings_card_body">Fa nhwehwɛmu adaka to wo fie skrin so na wode ahu mfoni, risit ne nkrataa afi ap biara mu.</string>
+  <string name="quick_settings_add_widget">Fa to Fie Skrin so</string>
+  <string name="quick_settings_add_tile">Fa Ntɛm Nhyehyɛe bɔtɔn ka ho</string>
+  <string name="quick_settings_pin_manual_hint">Mia wo fie skrin so kyɛ, bue Widgets, na paw <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Hwɛ wo fie skrin so na fa nhwehwɛmu adaka no si hɔ.</string>
+  <string name="quick_settings_tile_added">Wɔde ntɛm-nhwehwɛmu bɔtɔn aka ho.</string>
+  <string name="quick_share_action">Kyɛ</string>
+  <string name="quick_calc_label">Mmuae</string>
+  <string name="quick_calc_copy">Fa bi</string>
+  <string name="quick_calc_copied">Wɔafa bi</string>
+  <string name="settings_storage_remove_named">Yi <xliff:g id="item" example="Speech pack">%1$s</xliff:g> fi hɔ</string>
+  <string name="licences_show_named">Kyerɛ <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> nsɛm mũ</string>
+  <string name="licences_hide_named">Fa <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> nsɛm mũ sie</string>
+  <string name="sheet_error_word">Ɔhaw</string>
+  <string name="action_find_similar">Hwehwɛ nea ɛsɛ</string>
+  <string name="action_find_similar_help">Hwehwɛ nea ɛsɛ kyerɛ mfoni a ɛte sɛ eyi.</string>
+  <string name="similar_chip">Ɛsɛ %1$s</string>
+  <string name="similar_remove">Gyae nea ɛsɛ hwehwɛ</string>
+  <string name="similar_nothing_body">Biribiara nni wo fael mu a ɛte sɛ %1$s ɛ.</string>
+  <string name="sort_best">Nea ɛhyia paa</string>
+  <string name="sort_newest">Da a wɔsesae (foforo paa)</string>
+  <string name="sort_oldest">Da a wɔsesae (dedaw paa)</string>
+  <string name="sort_created_newest">Da a wɔyɛe (foforo paa)</string>
+  <string name="sort_created_oldest">Da a wɔyɛe (dedaw paa)</string>
+  <string name="sort_largest">Kɛse paa</string>
+  <string name="sort_smallest">Ketewa paa</string>
+  <string name="sort_name">A kosi Z</string>
+  <string name="sort_chip_best">Nhyia</string>
+  <string name="sort_chip_newest">Foforo paa</string>
+  <string name="sort_chip_oldest">Dedaw paa</string>
+  <string name="sort_chip_created_newest">Wɔyɛe</string>
+  <string name="sort_chip_created_oldest">Wɔyɛe</string>
+  <string name="sort_chip_largest">Kɛse paa</string>
+  <string name="sort_chip_smallest">Ketewa paa</string>
+  <string name="sort_chip_name">Din</string>
+  <string name="sort_group">Hyehyɛ wɔ</string>
+  <string name="subtype_group">Fael su</string>
+  <string name="subtype_all">Su nyinaa</string>
+  <string name="subtype_remove">Yi fael su yi fi hɔ</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Nkyerɛwee &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Nkyerɛwee / MD</string>
+  <string name="subtype_code_menu">Kood &amp; Data (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Kood / Data</string>
+  <string name="view_mode_group">Hwɛbea</string>
+  <string name="view_grid">Nkyekyɛmu</string>
+  <string name="view_list">Din-krataa</string>
+  <string name="label_modified_short">Sesae %1$s</string>
+  <string name="label_created_short">Yɛe %1$s</string>
+  <string name="date_any_time">Da</string>
+  <string name="date_group">Da</string>
+  <string name="date_today">Ɛnnɛ</string>
+  <string name="date_yesterday">Nnora</string>
+  <string name="date_this_week">Nnawɔtwe yi</string>
+  <string name="date_last_week">Nnawɔtwe a etwaam</string>
+  <string name="date_this_month">Bosome yi</string>
+  <string name="date_last_month">Bosome a etwaam</string>
+  <string name="date_this_year">Afe yi</string>
+  <string name="date_last_year">Afe a etwaam</string>
+  <string name="date_weekend">Nnawɔtwe awiei a etwaam</string>
+  <string name="date_last_night">Nnora anadwo</string>
+  <string name="date_this_morning">Ɛnnɛ anɔpa</string>
+  <string name="date_this_afternoon">Ɛnnɛ awia</string>
+  <string name="date_this_evening">Ɛnnɛ anwummere</string>
+  <string name="date_yesterday_morning">Nnora anɔpa</string>
+  <string name="date_yesterday_afternoon">Nnora awia</string>
+  <string name="date_yesterday_evening">Nnora anwummere</string>
+  <string name="date_pick_range">Paw nna…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Yi da nhyehyɛe fi hɔ</string>
+  <string name="date_from_words">%1$s, fi wo nhwehwɛmu nsɛmfua mu</string>
+  <string name="date_picker_title">Paw da a edi kan ne nea etwa to</string>
+  <string name="date_picker_ok">Fa di dwuma</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Da %d a etwaam</item>
+    <item quantity="other">Nna %d a etwaam</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Nnawɔtwe %d a etwaam</item>
+    <item quantity="other">Nnawɔtwe %d a etwaam</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Bosome %d a etwaam</item>
+    <item quantity="other">Abosome %d a etwaam</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Afe %d a etwaam</item>
+    <item quantity="other">Mfe %d a etwaam</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">da %d a atwam</item>
+    <item quantity="other">nna %d a atwam</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">nnawɔtwe %d a atwam</item>
+    <item quantity="other">nnawɔtwe %d a atwam</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">bosome %d a atwam</item>
+    <item quantity="other">abosome %d a atwam</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">afe %d a atwam</item>
+    <item quantity="other">mfe %d a atwam</item>
+  </plurals>
+  <string name="action_select">Paw</string>
+  <plurals name="select_count">
+    <item quantity="one">wɔapaw %d</item>
+    <item quantity="other">wɔapaw %d</item>
+  </plurals>
+  <string name="select_all">Paw nyinaa</string>
+  <string name="select_none">Mpaw biara</string>
+  <string name="select_exit">Gyae paw</string>
+  <string name="select_share_limit">Wubetumi akyɛ fael kosi %d prɛko.</string>
+  <string name="sensitive_share_body_many">Eyinom bi wɔahyɛ no nsow sɛ kokoam. Obiara a obenya wɔn betumi asie na wakyɛ ama afoforo.</string>
+  <string name="sensitive_copy_body_many">Eyinom bi wɔahyɛ no nsow sɛ kokoam. Biribiara a wode bɛtare mu no benya fael no ankasa.</string>
+  <string name="snack_marked_sensitive_many">Wɔahyɛ no nsow sɛ kokoam. Wɔde wɔn asie afi mmuae mu seesei.</string>
+  <string name="snack_unmarked_sensitive_many">Wɔayi nsowhyɛ no. Wobetumi ada adi wɔ mmuae mu bio.</string>
+  <string name="nothing_in_dates">Wɔanhu hwee wɔ %1$s mu. Sɔ da foforo hwɛ.</string>
+  <string name="pack_speech_lg_name">Kasa wɔ Luganda mu</string>
+  <string name="pack_speech_nyn_name">Kasa wɔ Runyankole mu</string>
+  <string name="pack_speech_ach_name">Kasa wɔ Acholi mu</string>
+  <string name="pack_speech_sw_name">Kasa wɔ Swahili mu</string>
+  <string name="pack_speech_xog_name">Kasa wɔ Lusoga mu (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Swahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Ɛhwehwɛ nea wɔkae wɔ %1$s nne nkrataa ne vidio mu, a Borɔfo kasa nhwehwɛmu ntumi nkenkan. Wɔ yɛn nsɔhwɛ mu no nne krataa a ɛfata no dii kan %2$d%%, wɔ %3$d%% a enni mu ho.</string>
+  <string name="pack_speech_language_cost">Ɛkenkan kasa a ɛnyɛ Borɔfo mprenu, enti saa fael no gye bere tenten wɔ akenkan mu, na enni mu pɛpɛɛpɛ: hwɛ nsɛmfua a afom bi kwan. Wɔkenkan Borɔfo kasa sɛnea na ɛte kan no ara. Kasa biako bere biara; ɛhia nkae-bea foforo bere a ɛreyɛ adwuma nko ara.</string>
+  <string name="switch_on">Asɔ</string>
+  <string name="switch_off">Adum</string>
+  <string name="language_title">Paw wo kasa</string>
+  <string name="language_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> skrin ahorow bɛyɛ wɔ saa kasa yi mu. Wubetumi asesa akyiri yi wɔ Nhyehyɛe mu.</string>
+  <string name="language_system">Fon no kasa</string>
+  <string name="language_system_hint">Edi wo fon nhyehyɛe akyi</string>
+  <string name="language_preview">Hwɛ ansa</string>
+  <string name="settings_language">Kasa</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">%1$d de besi seesei · ntease reba ntɛm</item>
+    <item quantity="other">%1$d de besi seesei · ntease reba ntɛm</item>
+  </plurals>
+  <string name="search_status_words">Nsɛmfua seesei · ntease reba ntɛm</string>
+  <plurals name="search_status_found">
+    <item quantity="one">Wɔahu %1$d</item>
+    <item quantity="other">Wɔahu %1$d</item>
+  </plurals>
+  <string name="action_share_file">Kyɛ %1$s</string>
+  <string name="action_copy_file">Fa %1$s bi</string>
+  <string name="preview_hidden_words">Ɛte sɛ kokoam · mia so na hwɛ</string>
+  <string name="preview_checking_words">Ɛrehwɛ mu · mia so na hwɛ</string>
+  <string name="filter_group">Kyerɛ fael bɛn</string>
+  <string name="typing_learning">Ɛda so ara resua: %1$s wɔ %2$s mu · mmuae pii betumi aba</string>
+  <string name="typing_learning_charger">Ɛda so ara resua: %1$s wɔ %2$s mu · nea aka bere a worekyaje</string>
+  <string name="typing_learning_paused">Asua %1$s wɔ %2$s mu de besi seesei · mmuae pii betumi aba</string>
+  <string name="settings_colours">Ahosu ahorow</string>
+  <string name="colours_sunlight">Owia hann</string>
+  <string name="colours_sunlight_hint">Krataa hyew ne kɔkɔɔ-akokɔsrade biako, ɛyɛ mmerɛw sɛ wobɛkenkan wɔ owia kɛse mu.</string>
+  <string name="colours_wallpaper">Skrin mfoni ahosu</string>
+  <string name="colours_wallpaper_hint">Efa n\'ahosu fi wo skrin mfoni mu, na ɛsesa bere a ɛno sesa.</string>
+  <string name="settings_brightness">Hann anaa sum</string>
+  <string name="strip_group">Mfoni a efi vidio no mu bɛyɛ %1$s</string>
+  <string name="strip_open_at">Bue vidio no wɔ %1$s</string>
+  <string name="strip_open_at_match">Bue vidio no wɔ %1$s, bere a ɛhyiae no</string>
+  <string name="strip_peek_label">Kyerɛ mfoni a ɛbɛn saa bere yi</string>
+  <string name="strip_peek_around">Bɛyɛ %1$s</string>
+  <string name="strip_peek_hint">Mia mfoni bi so na bue vidio no wɔ saa baabi no.</string>
+</resources>

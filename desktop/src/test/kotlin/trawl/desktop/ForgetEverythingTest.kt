@@ -2,7 +2,9 @@ package trawl.desktop
 
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.runComposeUiTest
 import com.craneai.findr.core.KindFilter
@@ -77,6 +79,8 @@ class ForgetEverythingTest {
     try {
       awaitReady(controller)
       setContent { SunlightTheme(ThemeChoice.LIGHT) { SettingsScreen(controller) } }
+      onNodeWithText(t("settings_nav_storage")).performClick()
+      waitForIdle()
       onUi { controller.forgetEverything() }
       assertTrue(entered.await(10, TimeUnit.SECONDS), "the background shred started")
       assertTrue(controller.forgetting.value)
@@ -95,7 +99,7 @@ class ForgetEverythingTest {
       awaitForgotten(controller)
       assertNotNull(controller.forgot.value)
       waitForIdle()
-      onNodeWithText(t("settings_forget")).performScrollTo().assertExists()
+      assertTrue(onAllNodesWithText(t("settings_forget")).fetchSemanticsNodes().isNotEmpty())
     } finally {
       release.countDown()
       controller.close()

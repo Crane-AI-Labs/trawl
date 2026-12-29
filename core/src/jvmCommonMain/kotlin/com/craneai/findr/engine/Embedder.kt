@@ -123,6 +123,34 @@ interface Embedder {
     const val SCREEN_OFF_SETTLE_MS = 30_000L
     const val VISION_TOKENS = 70   // same overall quality as 140, half the time (M2)
     const val QUERY_PREFIX = "task: search result | query: "
+
+    /**
+     * Strips optional Arabic harakat/tashkil (U+064B..U+065F, U+0670, tatweel U+0640) and Hebrew niqqud/cantillation
+     * (U+0591..U+05C7) right before text enters EmbeddingGemma 2. Verbatim text stays untouched in SQLite; stripping
+     * vocalization marks prevents SentencePiece subword fragmentation on vocalized Arabic/Hebrew documents while
+     * zero-allocating on every other script.
+     */
+    fun normalizeForEmbedding(text: String): String {
+      var hasMark = false
+      for (i in 0 until text.length) {
+        val code = text[i].code
+        if (code in 0x0591..0x0670 && isEmbedNoiseMark(code)) {
+          hasMark = true
+          break
+        }
+      }
+      if (!hasMark) return text
+      val sb = StringBuilder(text.length)
+      for (i in 0 until text.length) {
+        val ch = text[i]
+        val code = ch.code
+        if (!(code in 0x0591..0x0670 && isEmbedNoiseMark(code))) sb.append(ch)
+      }
+      return sb.toString()
+    }
+
+    private fun isEmbedNoiseMark(code: Int): Boolean =
+      (code in 0x064B..0x065F) || code == 0x0670 || code == 0x0640 || (code in 0x0591..0x05C7)
     /**
      * The lite profile's longest text input, prefix included: a token covers at least a character of ordinary text, so 480
      * chars stay inside the 512-token bucket. Measured on the A06 (text-270m, text engine PSS by the largest bucket used):

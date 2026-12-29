@@ -40,8 +40,23 @@ class AppLog(
     }
   }
 
+  /** Logs [tag] with [t]'s class name and a bounded, path-sanitized stack trace for local debugging. Never throws. */
+  fun logException(tag: String, t: Throwable) {
+    val causeNote = t.cause?.takeIf { it !== t }?.let { " causedBy=${it.javaClass.simpleName}" }.orEmpty()
+    log("$tag: ${t.javaClass.simpleName}$causeNote")
+    val frames = t.stackTrace.take(STACK_FRAMES).joinToString(" <- ") { f ->
+      "${f.className.substringAfterLast('.')}.${f.methodName}:${f.lineNumber}"
+    }
+    if (frames.isNotEmpty()) {
+      log("trace $tag: $frames")
+    }
+  }
+
   /** The newest error lines, oldest first, from this run. */
   @Synchronized fun recentErrors(max: Int = 8): List<String> = ring.filter(Diagnostics::isError).takeLast(max)
 
-  private companion object { const val RING = 300 }
+  private companion object {
+    const val RING = 300
+    const val STACK_FRAMES = 8
+  }
 }

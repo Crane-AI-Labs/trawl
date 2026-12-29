@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Tokumente</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Senepe</string>
+  <string name="kind_screenshot">Senepe sa sekirini</string>
+  <string name="kind_video">Bidio</string>
+  <string name="kind_audio">Modumo</string>
+  <string name="kind_other">Faele</string>
+  <string name="filter_all">Tsotlhe</string>
+  <string name="filter_photos">Dinepe</string>
+  <string name="filter_screenshots">Dinepe tsa sekirini</string>
+  <string name="filter_videos">Dibidio</string>
+  <string name="filter_documents">Ditokumente</string>
+  <string name="filter_audio">Medumo</string>
+  <string name="kind_plural_screenshots">Dinepe tsa sekirini</string>
+  <string name="kind_plural_photos">Dinepe</string>
+  <string name="kind_plural_documents">Ditokumente le di-PDF</string>
+  <string name="kind_plural_videos">Dibidio</string>
+  <string name="kind_plural_audio">Medumo</string>
+  <string name="section_photos_videos">Dinepe le dibidio</string>
+  <string name="section_documents_text">Ditokumente le mafoko</string>
+  <string name="section_recent_documents">Ditokumente tsa bosheng</string>
+  <string name="section_recent_photos_videos">Dinepe le dibidio tsa bosheng</string>
+  <string name="badge_page">ts. %1$d</string>
+  <string name="badge_at_time">ka %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">tsebe e le %d</item>
+    <item quantity="other">ditsebe di le %d</item>
+  </plurals>
+  <string name="action_open">Bula</string>
+  <string name="action_share">Abela</string>
+  <string name="action_copy">Kopolola</string>
+  <string name="action_show_folder">Bontsha mo folodareng</string>
+  <string name="action_more">Ditiro tse dingwe</string>
+  <string name="snack_copied">Go kopolotswe</string>
+  <string name="meter_title_not_started">Ga e ise e simolole go buisa</string>
+  <string name="meter_title_scanning">E sekaseka founo ya gago</string>
+  <string name="meter_title_indexing">E ithuta difaele tsa gago</string>
+  <string name="meter_title_needs_models">E letile dimodelo tsa patlo</string>
+  <string name="meter_title_up_to_date">Tsotlhe di siame</string>
+  <string name="meter_title_error">Go nnile le bothata</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e tla simolola fela fa e kgona go bona difaele tsa gago.</string>
+  <string name="meter_sub_scanning">Go bonwe difaele di le %1$s go fitlha jaanong.</string>
+  <string name="meter_sub_names_first">Maina le mafoko pele, gore o setse o kgona go batla.</string>
+  <string name="meter_sub_progress_eta">Di le %1$s mo go di le %2$s di tlhalogantswe · go setse mo e ka nnang %3$s</string>
+  <string name="meter_sub_progress_estimating">Di le %1$s mo go di le %2$s di tlhalogantswe · go balwa nako e e setseng</string>
+  <string name="meter_sub_needs_charger">Maina le mafoko jaanong. Tlhaloganyo e simolola fa o tshaja.</string>
+  <string name="meter_sub_needs_models">Maina le mafoko a a bereka jaanong. Tlhaloganyo e simolola fa dimodelo di le mo founong ya gago.</string>
+  <string name="meter_sub_reembed">E ntšhafatsa dinepe ka modielo o moša: %1$s mo go %2$s. Patlo e tswelela e bereka.</string>
+  <string name="meter_sub_reembed_eta">E ntšhafatsa dinepe ka modielo o moša: %1$s mo go %2$s · go setse mo e ka nnang %3$s</string>
+  <string name="meter_sub_reembed_battery">E ntšhafatsa dinepe ka modielo o moša: %1$s mo go %2$s. Tse di setseng di tla tswelela fa o tshaja.</string>
+  <string name="meter_sub_light_reading">E buisa dinepe tsa gago go dira patlo ya ka bonako. Boleng jo bo tletseng bo fela fa o tshaja.</string>
+  <string name="meter_sub_light_done">Sengwe le sengwe se a batlega jaanong. Boleng jo bo tletseng bo fela fa o tshaja.</string>
+  <string name="meter_sub_paused">Di le %1$s mo go di le %2$s di tlhalogantswe. Patlo e ntse e bereka.</string>
+  <string name="meter_sub_up_to_date">Difaele di le %1$s di siametse go batliwa.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">Difaele di le %1$s di siametse go batliwa. E le %2$d ga e a kgona go buisiwa, mme o sa ntse o ka e bona ka leina.</item>
+    <item quantity="other">Difaele di le %1$s di siametse go batliwa. Di le %2$d ga di a kgona go buisiwa, mme o sa ntse o ka di bona ka leina.</item>
+  </plurals>
+  <string name="meter_sub_error">Tobetsa go bona dintlha.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d mo lekgolong go tlhalogantswe.</string>
+  <string name="meter_open_details">Bontsha dintlha tsa puiso</string>
+  <string name="pause_not_charging">E letile tshaja</string>
+  <string name="pause_not_charging_detail">Go buisa sengwe le sengwe ka boleng jo bo tletseng go dirisa beteri thata, ka jalo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e dira karolo eo fa founo e tshaja. Patlo e bereka mo nakong eno.</string>
+  <string name="pause_too_hot">E a tsidifala</string>
+  <string name="pause_too_hot_detail">Founo e mogote, ka jalo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e khutla go e sireletsa. E tla itswelela pele fa founo e tsidifetse.</string>
+  <string name="pause_battery_low">Beteri e kwa tlase</string>
+  <string name="pause_battery_low_detail">Beteri e kwa tlase ga 30%%, ka jalo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e buisa maina le mafoko fela go boloka e e setseng. E tla itswelela pele fa founo e tshaja.</string>
+  <string name="pause_user">E emisitswe ke wena</string>
+  <string name="pause_user_detail">Puiso e emisitswe. Patlo e ntse e bereka mo go se <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e setseng e se ithutile.</string>
+  <string name="pause_no_permission">E tlhoka tetla ya difaele tsa gago</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga e kgone go bona difaele tsa gago go fitlha o letla Tetla ya difaele tsotlhe. E di buisa fela mme ga e fetole sepe.</string>
+  <string name="pause_storage_low">Polokelo ya founo e tloga e tlala</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e tlhoka sebaka se sennye go boloka lenaneo la yone. Dira sebaka mme e tla tswelela.</string>
+  <string name="action_pause">Emisa nakwana</string>
+  <string name="action_resume">Tswelela</string>
+  <string name="action_read_on_battery">Buisa mo betereng le fa go ntse jalo</string>
+  <string name="action_allow_access">Letla tsena</string>
+  <string name="action_free_space">Dira sebaka</string>
+  <string name="action_retry">Leka gape</string>
+  <string name="eta_under_minute">kwa tlase ga motsotso</string>
+  <string name="eta_minutes">mets. %d</string>
+  <string name="eta_hours_single">diura %d</string>
+  <string name="eta_hours_range">diura %1$d go ya go %2$d</string>
+  <string name="eta_while_charging">%1$s fa e tshaja</string>
+  <string name="sheet_title">E buisa difaele tsa gago</string>
+  <string name="sheet_detail_up_to_date">Faele nngwe le nngwe e <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e e bonang e siame. Tse dišwa di tsenngwa ka bonako fa di goroga.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e dira lenaneo la difaele tsa gago. Seno se tsaya motsotso o le mongwe kgotsa e mebedi.</string>
+  <string name="sheet_detail_light_on_battery">Maina le mafoko a buisiwa jaanong mme dinepe di lebiwa ka bonako, gore patlo e setse e bereka. Boleng jo bo tletseng, jo bo fang dipholo tse di molemo thata, bo fela fa founo e tshaja.</string>
+  <string name="sheet_detail_needs_charger">Maina le mafoko a buisiwa jaanong, gore patlo e setse e bereka. Go tlhaloganya se dinepe le ditokumente di buang ka sone go simolola fa founo e tshaja.</string>
+  <string name="sheet_detail_needs_models">Maina le mafoko a buisiwa jaanong, gore patlo e setse e bereka. Go tlhaloganya se dinepe le ditokumente di buang ka sone go simolola fa dimodelo tsa patlo di le mo founong. Go tshaja ga go ne go simolola seno pele ga moo.</string>
+  <string name="sheet_detail_indexing">Maina le mafoko a tla pele, gore patlo e bereke ka bonako. Go tlhaloganya se dinepe le ditokumente di buang ka sone go tsaya nako e telele, mme go siame thata bosigo fa e tshaja.</string>
+  <string name="sheet_detail_error">Puiso e emisitse ka tshoganyetso. Dipholo tsa gago tsa pele di bolokesegile.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga e ise e simolole go buisa.</string>
+  <string name="sheet_by_kind">Ka mofuta wa faele</string>
+  <string name="sheet_reading_now">E buisa jaanong</string>
+  <string name="sheet_resumes_by_itself">E tla itswelela pele fa seno se baakantswe.</string>
+  <string name="level_searchable">Di batlega ka leina le mafoko</string>
+  <string name="level_searchable_hint">Ka bonako. Go go letla go bona faele ka se se kwadilweng mo go yone.</string>
+  <string name="level_understood">Di tlhalogantswe ka bokao</string>
+  <string name="level_understood_hint">Go bonya. Go go letla go bona faele ka se e buang ka sone.</string>
+  <string name="level_quicklook">Tebogo ya ka bonako: dinepe le dibidio</string>
+  <string name="level_quicklook_hint">Ka bonako. Modielo o monnye o bona dinepe ka se se leng mo go tsone, mo dipatlong tsa Sekgoa. Dintlha tse di tletseng di e emisetsa fa senepe sengwe le sengwe se tlhaloganngwa.</string>
+  <string name="meter_quicklook">Tebogo ya bonako: dinepe %1$s mo go %3$s · Dintlha tse di tletseng: %2$s mo go %3$s</string>
+  <string name="level_a11y">%1$s: %2$s mo go %3$s</string>
+  <string name="count_of">%1$s mo go %2$s</string>
+  <string name="stat_time_left">Nako e e setseng</string>
+  <string name="stat_speed">Lobelo</string>
+  <string name="stat_index_size">Bogolo jwa lenaneo</string>
+  <string name="stat_model_size">Bogolo jwa modielo</string>
+  <string name="stat_when_charging">E simolola fa e tshaja</string>
+  <string name="stat_estimating">E a bala</string>
+  <string name="stat_measuring">E a lekanya</string>
+  <string name="stat_done">Go fedile</string>
+  <string name="stat_rate_value">difaele %1$s/ura</string>
+  <string name="onb_next">E e latelang</string>
+  <string name="onb_back">Kwa morago</string>
+  <string name="onb_start">Simolola <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e tlhoka Tetla ya difaele tsotlhe pele e ka simolola</string>
+  <string name="onb_allow_access">Letla tsena mo difaeleng</string>
+  <string name="onb_page_of">Kgato %1$d mo go %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e bona ditokumente, dinepe le dinepe tsa sekirini tsa gago ka se di se buang le se di se bontshang.</string>
+  <string name="welcome_point_ai_body">AI e e tlhaloganyang difaele tsa gago e bereka mo founong eno. Ga go sepe se se romelwang kwa sebeng.</string>
+  <string name="welcome_point_reads_title">E buisa difaele tsa gago fela</string>
+  <string name="welcome_point_reads_body">Ga e ke e fetola, e sutisa kgotsa e phimola sepe. O ka phimola se e se ithutileng nako nngwe le nngwe.</string>
+  <string name="onb_choose_folders">Tlhopha difolodara</string>
+  <string name="onb1_eyebrow">Sephiri ka popego</string>
+  <string name="onb1_title">Difaele tsa gago ga di ke di tswa mo founong eno.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e bona ditokumente, di-PDF, dinepe tsa sekirini, dinepe, dimimi le dibidio ka se di se buang le se di se bontshang. Tsotlhe di diragala fano, mo founong eno.</string>
+  <string name="onb1_point_internet_title">Ga e na tetla ya inthanete</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga e kgone go golagana le inthanete gotlhelele. Android ka boyone e e thibela go romela sepe kwa ntle.</string>
+  <string name="onb1_point_model_title">AI e nna mo founong ya gago</string>
+  <string name="onb1_point_model_body">Modielo o o tlhaloganyang difaele tsa gago, EmbeddingGemma 2 ya Google, o bereka mo founong eno. Ga go sepe se se romelwang kwa sebeng gore se tlhaloganngwe.</string>
+  <string name="onb1_point_delete_title">Ke wena molaodi</string>
+  <string name="onb1_point_delete_body">Tlola folodara nngwe le nngwe, kgotsa phimola sengwe le sengwe se <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e se ithutileng, nako nngwe le nngwe fa o batla.</string>
+  <string name="onb2_eyebrow">Se se latelang</string>
+  <string name="onb2_title">Patlo e bereka ka metsotso. Tlhaloganyo e tsaya bosigo bo le bongwe.</string>
+  <string name="onb2_step1_title">Mo metsotsong e se kae</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e dira lenaneo la difaele tsa gago mme e ithute maina a tsone le mafoko a a mo teng. O ka batla ka bonako.</string>
+  <string name="onb2_step2_title">Mo diureng tse di latelang</string>
+  <string name="onb2_step2_body">Go tswa foo e ithuta se senepe sengwe le sengwe le tokumente di buang ka sone, gore patlo jaaka “rasiti ya madi a sekolo” e bone e e nepagetseng le fa mafoko ao a seyo mo go yone. Seno ke tiro e e bonya mo founong.</string>
+  <string name="onb2_step3_title">Thata fa e tshaja</string>
+  <string name="onb2_step3_body">Go boloka beteri ya gago, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e dira karolo e e bonya fa e tshaja. E tlogele e tshaja bosigo bo le bongwe fela. O ka leba tswelelopele, wa emisa, kgotsa wa fetola seno nako nngwe le nngwe.</string>
+  <string name="onb3_eyebrow">Ditetla tse pedi</string>
+  <string name="onb3_title">Letla <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e bone difaele tsa gago</string>
+  <string name="onb3_files_title">Tetla ya difaele tsotlhe</string>
+  <string name="onb3_files_body">E tlhokega go bona difaele mo folodareng nngwe le nngwe, jaaka ditokumente tsa WhatsApp. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e buisa fela. Ga e ke e fetola, e sutisa kgotsa e phimola sepe.</string>
+  <string name="onb3_files_action">Bula dithulaganyo</string>
+  <string name="onb3_files_granted">Go letleletswe</string>
+  <string name="onb3_files_hint">Mo lenaneong le le bulang, tshuba “Letla tsena go laola difaele tsotlhe”, go tswa foo o boe.</string>
+  <string name="onb3_notif_title">Dikitsiso (boikgethelo)</string>
+  <string name="onb3_notif_body">Fela gore <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e go bolelele fa e feditse go buisa. Ga go sepe gape.</string>
+  <string name="onb3_notif_action">Letla</string>
+  <string name="onb3_notif_granted">Go letleletswe</string>
+  <string name="onb4_eyebrow">Ditlaleletso tsa boikgethelo</string>
+  <string name="onb4_title">Tsenya ditlaleletso?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e bereka kwa ntle ga tseno. Nngwe le nngwe e tokafatsa selo se le sengwe. Nngwe le nngwe ke faele e o e kopololelang mo Downloads, ka gonne <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga e ke e tsena mo inthaneteng.</string>
+  <string name="onb4_add">Tsenya</string>
+  <string name="onb4_not_now">E seng jaanong</string>
+  <string name="onb4_added">E tsentswe</string>
+  <string name="onb4_skipped">E tlodilwe. O ka e tsenya moragonyana.</string>
+  <string name="onb4_footer">O ka fetola seno moragonyana mo Dithulaganyo → Ditlaleletso.</string>
+  <string name="search_hint">Batla difaele tsa gago</string>
+  <string name="search_hint_a11y">Batla difaele tsa gago ka se di se buang kgotsa se di se bontshang</string>
+  <string name="search_clear">Phimola patlo</string>
+  <string name="search_searching">E a batla</string>
+  <string name="search_settings">Dithulaganyo</string>
+  <string name="search_nothing_title">Ga go a bonwa sepe</string>
+  <string name="search_nothing_body">Ga go faele e e tsamaelanang le “%1$s”.</string>
+  <string name="search_nothing_try_all">Leka mafoko a mannye kgotsa a sele, kgotsa o batle mo go Tsotlhe.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e sa ntse e ithuta difaele tsa gago, ka jalo seno se ka fetoga. Leka gape moragonyana.</string>
+  <string name="search_repairing_note">Patlo e a ipaakanya. Maina le mafoko a sa ntse a bereka; patlo ka bokao e boa mo metsotsong e se kae.</string>
+  <string name="search_incomplete_note">Maina le mafoko a a bereka jaanong. Patlo ka bokao e sa ntse e ithutiwa, ka jalo dipholo tse dingwe di ka tlhaga.</string>
+  <string name="search_incomplete_note_charger">Maina le mafoko a a bereka jaanong. Patlo ka bokao (jaaka “boda” ya senepe sa sethuthuthu) e simolola fa founo e tshaja.</string>
+  <string name="search_weak_toggle">Dipholo tse di bokoa (%1$d)</string>
+  <string name="search_weak_only">Ga go dipholo tse di nonofileng. Tseno ke tse di gaufi thata.</string>
+  <string name="search_weak_expand">Bontsha dipholo tse di bokoa</string>
+  <string name="search_weak_collapse">Fitlha dipholo tse di bokoa</string>
+  <string name="search_fresh_title">Ga go sepe go se bontsha jaanong</string>
+  <string name="search_fresh_body">Fela fa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e bona difaele tsa gago, tse dišwa thata di tla tlhaga fano. Kwala fa godimo go batla.</string>
+  <string name="search_recent_empty_filter">Ga go na difaele tsa mofuta ono jaanong.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga e ise e kgone go bona difaele tsa gago</string>
+  <string name="access_banner_body">Letla Tetla ya difaele tsotlhe gore e di buise. Ga e ke e fetola sepe.</string>
+  <string name="snack_no_app">Ga go porokeramo mo founong eno e e ka bulang faele eno.</string>
+  <string name="snack_sample">Eno ke faele ya sekai, ka jalo ga e kake ya bulwa.</string>
+  <string name="settings_title">Dithulaganyo</string>
+  <string name="settings_back">Kwa morago</string>
+  <string name="settings_section_reading">Go buisa</string>
+  <string name="learn_speed_title">Lobelo lwa go ithuta</string>
+  <string name="learn_gentle">Bonolo</string>
+  <string name="learn_gentle_hint">E buisa fela fa e tshaja, ka ditlhale tse dinnye. Beteri le mogote o monnye; se sešwa se leta tshaja.</string>
+  <string name="learn_balanced">E lekalekaneng</string>
+  <string name="learn_balanced_hint">Tsela e e tlwaelegileng. Tshaja e buisa dinepe tsotlhe tsa gago; mo betereng go bereka difaele tse dišwa le tebogo ya ka bonako fela.</string>
+  <string name="learn_fast">Bonako</string>
+  <string name="learn_fast_hint">E buisa tsotlhe le mo betereng mme e ema fela fa o dirisa porokeramo e nngwe. E fetsa ka bonako, e dirisa beteri thata e bile e gotela.</string>
+  <string name="settings_section_kinds">Se se buisiwang</string>
+  <string name="settings_recordings">Melaetsa ya lentswe le dikgatiso</string>
+  <string name="settings_recordings_hint">Buisa se se builweng le se se utlwilweng, gore o kgone go di batla.</string>
+  <string name="settings_deeper">Patlo e e tseneletseng ya modumo (bonya): mmino le medumo e mengwe</string>
+  <string name="settings_deeper_hint">E bona medumo ka fa e utlwalang ka teng, e seng ka mafoko fela. E tsaya metsotswana e e ka nnang 15 go buisa motsotso mongwe le mongwe wa modumo mo founong e e tlwaelegileng.</string>
+  <string name="settings_section_addons">Ditlaleletso</string>
+  <string name="addons_intro">Ditlaleletso tsa boikgethelo tse di tokafatsang patlo. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga e ke e tsena mo inthaneteng, ka jalo nngwe le nngwe ke faele e o e kopololelang mo Downloads pele. Tsotlhe di sala mo founong eno.</string>
+  <string name="addons_status_not_added">Ga e a tsenngwa</string>
+  <string name="addons_status_adding">E a tsenngwa</string>
+  <string name="addons_status_added">E tsentswe</string>
+  <string name="addons_status_soon">E tloga e tla</string>
+  <string name="addons_size">Bogolo: %1$s</string>
+  <string name="addons_add">Tsenya</string>
+  <string name="addons_add_with_size">Tsenya (%1$s)</string>
+  <string name="addons_remove">Ntsha, go golola %1$s</string>
+  <string name="addons_on">E tshubile</string>
+  <string name="addons_off">E timile</string>
+  <string name="addons_adding_pct">E tlhatlhoba e bile e tsenya… %1$d%%</string>
+  <string name="addons_adding">E tlhatlhoba e bile e tsenya…</string>
+  <string name="addons_try_again">Leka gape</string>
+  <string name="addons_soon_hint">Ga e ise e siame. E tla tlhaga fano fa e siame.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ga e a kgona go bona %1$s mo Downloads. E kopololele koo, go tswa foo o leke gape.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e tlhoka Tetla ya difaele tsotlhe go buisa Downloads. E tshube, go tswa foo o leke gape.</string>
+  <string name="addons_problem_bad">Faele e e mo Downloads e senyegile kgotsa ga se yone, ka jalo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga e a e dirisa. E kopolole gape, go tswa foo o leke gape.</string>
+  <string name="addons_problem_unavailable">Tlaleletso eno ga e kgone go tsenngwa mo mofuteng ono jaanong.</string>
+  <string name="addons_add_title">Tsenya %1$s</string>
+  <string name="addons_add_install">Tsenya</string>
+  <string name="addons_download_browser">Kopolola mo sebating</string>
+  <string name="addons_download_return_hint">Fa faele e feditse go kopololwa mo Downloads, boela fano o tobetse Tsenya.</string>
+  <string name="addons_no_browser">Ga go porokeramo ya sebati e e bonweng go bula kgokagano ya kopololo.</string>
+  <string name="addons_remove_title">Ntsha %1$s?</string>
+  <string name="addons_remove_body">Seno se golola %1$s mme se e time. Mafoko le bokao tse <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> e setseng e di ithutile di sala go fitlha difaele tseo di buisiwa gape. O ka e busetsa nako nngwe le nngwe.</string>
+  <string name="addons_remove_confirm">Ntsha</string>
+  <string name="settings_section_excluded">Difolodara tse di tlodilweng</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga e ne e buisa sepe mo teng ga difolodara tseno.</string>
+  <string name="settings_excluded_empty">Ga go na. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e buisa folodara nngwe le nngwe e e e bonang.</string>
+  <string name="settings_excluded_remove">Tlogela go tlola %1$s</string>
+  <string name="settings_excluded_bad">Folodara eo ga e kgone go tlhophiwa fano. Tlhopha e e mo polokelong e kgolo ya founo.</string>
+  <string name="onb_scope_eyebrow">Tlhopho ya gago</string>
+  <string name="scope_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e batle eng?</string>
+  <string name="scope_intro">Tima sengwe le sengwe se o sa batleng se bonwa. Difaele tsa sone di tswa mo patlong ka bonako, mme di boe fa o se tshuba gape.</string>
+  <string name="scope_counts_unknown">Palo ya difaele e tlhaga fela fa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e kgona go bona difaele tsa gago.</string>
+  <string name="scope_private">Difolodara tse di fitlhilweng, difolodara tse di nang le .nomedia le difolodara tsa sephiri tsa diporokeramo tse dingwe ga di ke di buisiwa.</string>
+  <string name="scope_added_title">Difolodara tse o di tsentseng</string>
+  <string name="scope_add">Tsenya folodara</string>
+  <string name="scope_added_remove">Emisa go batla mo %1$s</string>
+  <string name="scope_exclude">Tlola folodara</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">Faele e le %1$d e ne e le kgolo thata go memori ya founo eno, ka jalo e tlogetswe. Tse dingwe tsotlhe di a batlega.</item>
+    <item quantity="other">Difaele di le %1$d di ne di le dikgolo thata go memori ya founo eno, ka jalo di tlogetswe. Tse dingwe tsotlhe di a batlega.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">Faele e le %1$d ga e a kgona go buisiwa (e senyegile, kgotsa mofuta o founo eno e sa o buleng). O sa ntse o ka e bona ka leina.</item>
+    <item quantity="other">Difaele di le %1$d ga di a kgona go buisiwa (di senyegile, kgotsa mofuta o founo eno e sa o buleng). O sa ntse o ka di bona ka leina.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">faele e le %1$s</item>
+    <item quantity="other">difaele di le %1$s</item>
+  </plurals>
+  <string name="scope_group_camera">Khamera</string>
+  <string name="scope_group_screenshots">Dinepe tsa sekirini</string>
+  <string name="scope_group_whatsapp_images">Dinepe tsa WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Dibidio tsa WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Ditokumente tsa WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Melaetsa ya lentswe ya WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Maemo a WhatsApp</string>
+  <string name="scope_group_downloads">Dikopololo</string>
+  <string name="scope_group_documents">Ditokumente</string>
+  <string name="scope_group_music">Mmino le dikgatiso</string>
+  <string name="scope_group_other">Difolodara tse dingwe</string>
+  <string name="settings_section_storage">Polokelo e e dirisitsweng</string>
+  <string name="settings_storage_index">Lenaneo la patlo</string>
+  <string name="settings_storage_model">Modielo wa AI</string>
+  <string name="settings_delete">Phimola tsotlhe tse <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e di itseng</string>
+  <string name="settings_delete_hint">E phimola se <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e se buisitseng mo difaeleng tsa gago, le difaele tsa nakwana. Difaele tsa gago ga di angwe.</string>
+  <string name="settings_delete_title">Phimola tsotlhe tse <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e di itseng?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e phimola lenaneo la yone la difaele tsa gago jaanong: maina a tsone, mafoko a a mo ditokumenteng tsa gago, mokwalo o e o buisitseng mo dinepeng le dinepeng tsa sekirini, puo e e e kwadileng go tswa mo dibidiong le melaetseng ya lentswe, le se AI e se kwadileng ka faele nngwe le nngwe. Difaele tsa yone tsa nakwana le dipegelo tsa mathata le tsone di a phimolwa.\n\nDifaele tsa gago ga di angwe. Dithulaganyo tsa gago di a sala, go akaretsa difolodara tse o di tlodileng.\n\n<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e tla emisa go buisa. Patlo e sala e se na sepe go fitlha o tobetsa Tswelela.</string>
+  <string name="settings_delete_done">Go phimotswe %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> e emisitswe go fitlha o tobetsa Tswelela.</string>
+  <string name="settings_storage_model_hint">E tlhokega go patlo ka bokao.</string>
+  <string name="settings_storage_index_hint">Polokelotshedimosetso le log ya yone.</string>
+  <string name="settings_storage_estimate">Fa faele nngwe le nngwe e buisitswe</string>
+  <string name="settings_storage_estimate_value">Mo e ka nnang %1$s</string>
+  <string name="settings_storage_memory">Memori fa o batla</string>
+  <string name="settings_storage_memory_hint">E tshwerwe fela fa <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> e butswe. Mo e ka nnang %1$s fa faele nngwe le nngwe e buisitswe.</string>
+  <string name="settings_storage_remove">Ntsha</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga e ke e dirisa data ya founo: ga e na tsena ya inthanete.</string>
+  <string name="settings_delete_confirm">Phimola</string>
+  <string name="settings_cancel">Khansela</string>
+  <string name="settings_section_appearance">Tebego</string>
+  <string name="settings_theme_system">Thulaganyo</string>
+  <string name="settings_theme_light">Lesedi</string>
+  <string name="settings_theme_dark">Lefifi</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e emisitse ka tshoganyetso. Romela pegelo go thusa go e baakanya?</string>
+  <string name="report_card_body">Pegelo ga e na maina a difaele, dipatlo kgotsa mokwalo go tswa mo difaeleng tsa gago. O e buisa pele, mme ga go sepe se se romelwang go fitlha o tobetsa Romela mo porokeramong ya gago ya imeile.</string>
+  <string name="report_send">Romela</string>
+  <string name="report_not_now">E seng jaanong</string>
+  <string name="report_view">Leba pegelo</string>
+  <string name="report_close">Tswala</string>
+  <string name="report_send_email">Romela ka imeile</string>
+  <string name="report_send_whatsapp">Romela mo WhatsApp</string>
+  <string name="report_send_whatsapp_file">Romela pegelo e e tletseng mo WhatsApp</string>
+  <string name="report_no_email">Ga go porokeramo ya imeile e e bonweng mo founong eno. Dirisa Leba pegelo go e buisa, kgotsa tsenya porokeramo ya imeile.</string>
+  <string name="report_no_whatsapp">WhatsApp ga e a kgona go bulwa.</string>
+  <string name="report_building">E baakanya pegelo…</string>
+  <string name="report_dialog_title">Pegelo ya bothata</string>
+  <string name="report_dialog_hint">Seno ke sotlhe se se tla romelwang. Difaele, difolodara le dipatlo tsa gago ga diyo mo go yone.</string>
+  <string name="settings_section_report">Bega bothata</string>
+  <string name="settings_report_hint">E bula porokeramo ya gago ya imeile ka pegelo e e siametseng go romelwa. E na le mofuta wa founo le wa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, le diphoso tse <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e di boneng, kwa ntle ga maina a difaele, dipatlo kgotsa mokwalo go tswa mo difaeleng tsa gago. O e buisa pele, mme ga go sepe se se romelwang go fitlha o tobetsa Romela koo.</string>
+  <string name="settings_report_note">Go diragetse eng? (boikgethelo)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e boloka dipegelo tse di sa feteng 10 mo founong eno, mo e ka nnang 100 KB. “Phimola tsotlhe tse <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e di itseng” e a di ntsha.</string>
+  <string name="settings_section_about">Ka ga yone</string>
+  <string name="settings_about_version">Mofuta %1$s</string>
+  <string name="settings_about_model">Patlo e bereka ka EmbeddingGemma 2 ya Google (Apache 2.0), gotlhelele mo founong eno.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga e na tetla ya inthanete. Difaele tsa gago le se e se ithutang mo go tsone ga di ke di tswa mo founong.</string>
+  <string name="settings_about_maker">E dirilwe ke Crane AI Labs.</string>
+  <string name="settings_check_updates">Tlhola dintšhafatso</string>
+  <string name="settings_check_updates_hint">E bula tsebe ya dikopololo mo sebating sa gago.</string>
+  <string name="settings_licences">Dilaesense le ditebogo</string>
+  <string name="licences_title">Dilaesense le ditebogo</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e agilwe mo tirong e e fa tlase. Dikitsiso tseno di tlhokwa ke dilaesense, e bile ke tsela ya rona ya go leboga.</string>
+  <string name="licences_section_required">Dikitsiso</string>
+  <string name="licences_section_components">Tsotlhe tse dingwe mo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Mafoko a a tletseng a laesense</string>
+  <string name="licences_show">Bontsha mokwalo o o tletseng</string>
+  <string name="licences_hide">Fitlha mokwalo o o tletseng</string>
+  <string name="settings_close">Tswala</string>
+  <string name="section_apps">Diporokeramo</string>
+  <string name="app_badge_label">Porokeramo</string>
+  <string name="app_open_failed">Ga go a kgonagala go bula %1$s.</string>
+  <string name="bg_title">Founo eno e emisa diporokeramo</string>
+  <string name="bg_body">Difouno dingwe, go akaretsa eno, di emisa diporokeramo fa sekirini se timile, ka jalo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e ithuta fa e butswe. Go ithuta dinepe tse dintsi, dirisa Tswelela o ithuta mo tshajeng bosigo.</string>
+  <string name="bg_open">Bula dithulaganyo tsa founo</string>
+  <string name="bg_settings_section">Mo founong eno</string>
+  <string name="bg_settings_hint">Difouno dingwe, go akaretsa eno, di emisa diporokeramo fa sekirini se timile, ka jalo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e ithuta fa e butswe. Go dinepe tse dintsi, dirisa Tswelela o ithuta mo tshajeng. Thulaganyo ya founo e e fa tlase e letla porokeramo go simolola gape fela morago ga go tshuba founo sesha.</string>
+  <string name="bgs_title">Samsung e ka emisa porokeramo eno bosigo</string>
+  <string name="bgs_body">Difouno tsa Samsung di ka robatsa kgotsa tsa tswala diporokeramo bosigo, gore <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e emise go ithuta difaele tsa gago. Mo Betereng, tlhopha E sa thibelweng (Unrestricted) mo go <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Bula dithulaganyo tsa beteri</string>
+  <string name="bgx_title">Letla <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e tswelele e buisa fa o sa e dirise</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e buisa difaele tsa gago kwa morago mme e eme nako nngwe le nngwe fa o dirisa porokeramo e nngwe. Seno se letla Android fela go tlogela go e robatsa.</string>
+  <string name="bgx_allow">Letla puiso kwa morago</string>
+  <string name="bgx_not_now">E seng jaanong</string>
+  <string name="bgx_granted">Go letleletswe. Android ga e ne e e robatsa.</string>
+  <string name="bgx_denied">Ga go a letlelelwa. O ka fetola seno moragonyana mo Dithulaganyong.</string>
+  <string name="bgx_page_hint">Mo tsebeng e e bulang, tlhopha “Unrestricted” (mo difounong dingwe “Not optimised”), go tswa foo o boe.</string>
+  <string name="bento_offline_badge">KWA NTLE GA INTHANETE</string>
+  <string name="bento_filter_by_kind">KGAOGANYA KA MOFUTA</string>
+  <string name="bento_files_offline">DIFAELE DI LE %1$s KWA NTLE GA INTHANETE</string>
+  <string name="bento_total_files_compact">difaele %1$s</string>
+  <string name="bento_open_filters">Bula dikgaoganyo le thulaganyo</string>
+  <string name="bento_close_filters">Tswala dikgaoganyo</string>
+  <string name="bento_expand_search">Atolosa bara ya patlo</string>
+  <string name="bento_search_placeholder_pill">Batla</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Bara ya patlo e ngotlilwe, %1$s, %2$s. Tobetsa go e atolosa.</string>
+  <string name="bento_more_sorts">Dithulaganyo tse dingwe</string>
+  <string name="bento_sheet_dismiss_desc">Tswala letlhare la dikgaoganyo</string>
+  <string name="topics_title">Ditlhogo</string>
+  <string name="topics_subtitle">Dikgobokanyo tsa itirisano mo difolodareng tsa gago — ga go difaele tse di sutisiwang</string>
+  <string name="topics_header_summary">ditlhogo %1$s · difaele %2$s</string>
+  <string name="topics_card_meta">difaele %1$s · difolodara %2$s</string>
+  <string name="topics_loading">E batla ditlhogo mo difaeleng tsa gago…</string>
+  <string name="topics_refresh">Ntšhafatsa ditlhogo</string>
+  <string name="topics_empty_title">Ga go na ditlhogo jaanong</string>
+  <string name="topics_empty_body">Fa laeborari ya gago e fetsa go buisa difaele, ditokumente le dinepe tse di amananang di tlhaga fano ka botsone.</string>
+  <string name="clean_retry">Leka gape</string>
+  <string name="organize_title">Rulaganya</string>
+  <string name="organize_subtitle">Leba difolodara tse di botlhale pele o sutisa sepe</string>
+  <string name="organize_storage_label">Polokelo</string>
+  <string name="organize_strategy_smart">Difolodara tse di botlhale</string>
+  <string name="organize_strategy_type">Ka mofuta wa faele</string>
+  <string name="organize_strategy_date">Ka letlha</string>
+  <string name="organize_access_needed">Letla tetla ya difaele tsotlhe gore <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e kgone go sutisa difaele mo difolodareng ka botswerere.</string>
+  <string name="organize_allow_access">Letla tsena</string>
+  <string name="organize_scanning">E baakanya dikakantsho tsa difolodara…</string>
+  <string name="organize_no_folders">Ga go difolodara tse di siametseng go rulaganngwa jaanong.</string>
+  <string name="organize_nothing_to_move">Folodara eno e setse e lebega e rulagane.</string>
+  <string name="organize_plan_summary">difaele %1$s mo difolodareng %2$s</string>
+  <string name="organize_badge_existing">Folodara e e leng teng</string>
+  <string name="organize_badge_new">Folodara e ntšha</string>
+  <string name="organize_folder_count">difaele %1$s</string>
+  <string name="organize_apply_cta">Rulaganya difaele %1$s</string>
+  <string name="organize_applying">E a rulaganya…</string>
+  <string name="organize_undo">Busetsa morago</string>
+  <string name="organize_applied_summary">Go rulagantswe difaele di le %1$s.</string>
+  <string name="organize_undone_summary">Go buseditswe difaele di le %1$s kwa di neng di le teng.</string>
+  <string name="datamap_title">Mmapa wa gago wa Data</string>
+  <string name="datamap_counts">difaele %1$s · ditlhopha tsa dinaledi %2$s</string>
+  <string name="datamap_controls_hint">Goga go dikologa · Kopanya menwana go atametsa · Tobetsa naledi</string>
+  <string name="datamap_reset_view">Busetsa tebego</string>
+  <string name="datamap_close">Tswala mmapa wa data</string>
+  <string name="datamap_loading">E thala mmapa wa laeborari ya gago…</string>
+  <string name="datamap_empty_title">Loapi lwa gago lo sa ntse lo didimetse</string>
+  <string name="datamap_empty_body">Fa go buisitswe difaele tse dingwe, ditlhopha tsa laeborari ya gago di tla tlhaga fano.</string>
+  <string name="datamap_open_file">Bula</string>
+  <string name="datamap_all_stars">Tsotlhe</string>
+  <string name="datamap_zoom_in">Atametsa</string>
+  <string name="datamap_zoom_out">Katosa</string>
+  <string name="bento_tools_heading">DIKGOBOKANYO &amp; THULAGANYO</string>
+  <string name="top_clean_action">Phepafatsa</string>
+  <string name="clean_hub_title">Phepafatsa</string>
+  <string name="clean_hub_tab_clean">Phepafatsa</string>
+  <string name="clean_hub_tab_organize">Rulaganya</string>
+  <string name="clean_hub_refresh">Sekaseka gape</string>
+  <string name="clean_scanning">E batla sebaka se o ka se gololang…</string>
+  <string name="clean_hero_reclaim_title">Golola go fitlha go %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">dikopi tse di oketsegileng %1$s &amp; dinepe tsa sekirini tsa bogologolo di siametse go lebiwa</string>
+  <string name="clean_hero_large_only_title">%1$s mo difaeleng tse dikgolo</string>
+  <string name="clean_hero_large_only_subtitle">Ga go dikopi tse di tshwanang tse di bonweng — leba difaele tse dikgolo %1$s fa o tlhoka sebaka</string>
+  <string name="clean_hero_tidy_title">Polokelo ya gago e lebega e phepa</string>
+  <string name="clean_hero_tidy_subtitle">Ga go dikopi tse di tshwanang, dinepe tse di latelanang, kgotsa dinepe tsa sekirini tsa bogologolo tse di bonweng.</string>
+  <string name="clean_hero_cta_duplicates">Leba dikopi tse di tshwanang</string>
+  <string name="clean_hero_cta_similar">Leba dinepe tse di batlang di tshwana</string>
+  <string name="clean_hero_cta_screenshots">Leba dinepe tsa sekirini tsa bogologolo</string>
+  <string name="clean_hero_cta_large">Leba difaele tse dikgolo</string>
+  <string name="clean_hero_cta_organize">Rulaganya difolodara</string>
+  <string name="clean_bucket_exact_title">Dikopi tse di tshwanang kgo</string>
+  <string name="clean_bucket_exact_sub">Dikopi tse di tshwanang tse di jang sebaka se se oketsegileng</string>
+  <string name="clean_bucket_similar_title">Dinepe tse di batlang di tshwana</string>
+  <string name="clean_bucket_similar_sub">Dinepe tse di tserweng ka go latelana le tse di batlang di tshwana</string>
+  <string name="clean_bucket_similar_go_note">Go bapisa dinepe ka pono go teng mo mofuteng o o tletseng</string>
+  <string name="clean_bucket_large_title">Difaele tse dikgolo</string>
+  <string name="clean_bucket_large_sub">Difaele tsa 25 MB kgotsa go feta</string>
+  <string name="clean_bucket_screenshots_title">Dinepe tsa sekirini tsa bogologolo</string>
+  <string name="clean_bucket_screenshots_sub">Dinepe tsa sekirini tse di fetileng malatsi a le 30</string>
+  <string name="clean_bucket_groups_meta">ditlhopha %1$s · %2$s</string>
+  <string name="clean_bucket_files_meta">difaele %1$s · %2$s</string>
+  <string name="clean_bucket_empty">Ga go a bonwa sepe</string>
+  <string name="clean_bucket_detail_empty">Ga go na sepe se se setseng go phepafadiwa fano.</string>
+  <string name="clean_match_exact">E tshwana kgo</string>
+  <string name="clean_match_similar">Di tshwana ka %1$s%%</string>
+  <string name="clean_reclaim_amount">Golola %1$s</string>
+  <string name="clean_keep_project">BOLOKA · Faele ya porojeke</string>
+  <string name="clean_keep_quality">BOLOKA · Boleng jo bo gaisang</string>
+  <string name="clean_keep_original">BOLOKA · Ya ntlha</string>
+  <string name="clean_keep_folder">BOLOKA · Folodara e e rulagantsweng</string>
+  <string name="clean_keep_name">BOLOKA · Leina la ntlha</string>
+  <string name="clean_keep_larger">BOLOKA · Faele e kgolwane</string>
+  <string name="clean_select_extras">Tlhopha tse di oketsegileng</string>
+  <string name="clean_clear_selection">Phimola</string>
+  <string name="clean_trash_cta">Isa %1$s kwa Matlakaleng (%2$s)</string>
+  <string name="clean_trashing">E isa kwa Matlakaleng…</string>
+  <string name="clean_trash_confirm_title">Isa difaele %1$s kwa Matlakaleng?</string>
+  <string name="clean_trash_confirm_body">Seno se golola %1$s. Difaele tse di isitsweng kwa Matlakaleng di ka busediwa go tswa mo Matlakaleng a founo ya gago malatsi a le 30.</string>
+  <string name="clean_trash_confirm_direct_body">Seno se phimola ruri %1$s ya difaele tse di sa kgoneng go dirisa Matlakala a thulaganyo. Tlhola tlhopho ya gago pele o tswelela.</string>
+  <string name="clean_trash_confirm_action">Isa kwa Matlakaleng</string>
+  <string name="clean_trash_cancel">Khansela</string>
+  <string name="clean_trash_done">Go isitswe difaele %1$s kwa Matlakaleng (go golotswe %2$s).</string>
+  <string name="clean_trash_partial_error">Ga go a kgonagala go sutisa difaele %1$s. Tlhola tetla ya polokelo mme o leke gape.</string>
+  <string name="organize_folder_label">Folodara</string>
+  <string name="organize_choose_folder">Tlhopha folodara</string>
+  <string name="organize_strategy_short_smart">Botlhale</string>
+  <string name="organize_strategy_short_type">Mofuta</string>
+  <string name="organize_strategy_short_date">Letlha</string>
+  <string name="clean_preview_action">Leba faele pele</string>
+  <string name="clean_preview_open_external">Bula mo porokeramong</string>
+  <string name="clean_preview_share">Abela</string>
+  <string name="clean_preview_close">Tswala</string>
+  <string name="clean_preview_private_title">Senepe sa sephiri se fitlhilwe</string>
+  <string name="clean_preview_private_reveal">Tobetsa go se bontsha</string>
+  <string name="clean_preview_unavailable">Tebogo ya pono ga e yo mo mofuteng ono wa faele.</string>
+  <string name="clean_bucket_one_group">setlhopha se le 1 · %1$s</string>
+  <string name="clean_bucket_one_file">faele e le 1 · %1$s</string>
+  <string name="clean_badge_keep_short">BOLOKA</string>
+  <string name="clean_reason_project_short">Faele ya porojeke</string>
+  <string name="clean_reason_quality_short">Boleng jo bo gaisang</string>
+  <string name="clean_reason_original_short">Ya ntlha</string>
+  <string name="clean_reason_folder_short">Folodara e e rulagantsweng</string>
+  <string name="clean_reason_name_short">Leina la ntlha</string>
+  <string name="clean_reason_larger_short">Faele e kgolwane</string>
+  <string name="clean_compare_action">Bapisa</string>
+  <string name="clean_compare_title">Bapisa dinepe</string>
+  <string name="clean_compare_top_label">GODIMO</string>
+  <string name="clean_compare_bottom_label">TLASE</string>
+  <string name="clean_compare_copy_of">Kopi %1$s mo go %2$s</string>
+  <string name="clean_compare_pinch_hint">Kopanya menwana go atametsa mmogo</string>
+  <string name="clean_compare_keep_top">Boloka ya Godimo</string>
+  <string name="clean_compare_keep_bottom">Boloka ya Tlase</string>
+  <string name="clean_compare_keep_both">Boloka Tsotlhe</string>
+  <string name="clean_compare_zoom_reset">Busetsa katametso</string>
+  <string name="clean_tile_select_trash">Tlhopha go ya Matlakaleng</string>
+  <string name="clean_tile_selected_trash">E tlhophilwe go ya Matlakaleng</string>
+  <string name="clean_section_visual_media">Dinepe &amp; dibidio</string>
+  <string name="clean_section_other_files">Ditokumente &amp; difaele tse dingwe</string>
+  <string name="clean_deselect_all">Tlogela tsotlhe</string>
+  <string name="clean_select_duplicates">Tlhopha tse di tshwanang</string>
+  <string name="clean_select_all">Tlhopha tsotlhe</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e fifatsa ditebogo tse di ka nnang tsa sephiri. Tobetsa go bontsha. O ka tima seno mo Dithulaganyong.</string>
+  <string name="models_eyebrow">Kopololo e le nngwe</string>
+  <string name="models_title">Bona dimodelo tsa patlo</string>
+  <string name="models_body">Dirisa Wi-Fi fa o kgona: faele e le nngwe ya %1$d MB, e kopololwa gangwe fela. Maina le mafoko a bereka ka bonako. Patlo ka bokao e tokafala fa <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> e ntse e ithuta, bogolo jang morago ga bosigo mo tshajeng.</string>
+  <string name="models_get">Bona dimodelo (%1$d MB)</string>
+  <string name="models_search_installed">Modielo wa patlo o tsentswe.</string>
+  <string name="models_missing_packs">Modielo wa patlo o tsentswe. Dipaka tse di tlhaelang: %1$s.</string>
+  <string name="models_missing_full_bundle">Dikopololo tse di farologaneng tsa dipaka tseno ga di yo fano. Bona paka e e tletseng go di tsenya.</string>
+  <string name="models_get_full_bundle">Bona paka e e tletseng (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Faele e e kopolotsweng ga e a kgona go dirisiwa. Modielo wa gago wa patlo o o tsentsweng o ntse o le teng.</string>
+  <string name="models_choose">Tlhopha faele</string>
+  <string name="models_hint_choose">O setse o na le faele? E tlhophe mo founong ya gago.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e tsenya faele ka boyone fa e fetsa go kopololwa, fa o letlile tsena mo difaeleng tsa gago. Kgotsa dirisa Tlhopha faele.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e tsenya faele ka boyone fa kopololo e fela. O ka simolola jaanong.</string>
+  <string name="models_no_browser">Ga go sebati se se bonweng mo founong eno. Kopololela faele mo go yone ka tsela e nngwe, go tswa foo o e tlhophe fano.</string>
+  <string name="models_downloading">E a kopolola… %1$s go fitlha jaanong</string>
+  <string name="models_installing_pct">E tlhatlhoba e bile e tsenya dimodelo… %1$d%%</string>
+  <string name="models_installing">E tlhatlhoba e bile e tsenya dimodelo…</string>
+  <string name="models_cancel">Khansela</string>
+  <string name="models_done">Dimodelo di tsentswe. Patlo e siame.</string>
+  <string name="models_done_already">Dimodelo di setse di tsentswe.</string>
+  <string name="models_ok">Go siame</string>
+  <string name="models_free_question">Ntsha faele e e kopolotsweng go golola %1$s?</string>
+  <string name="models_free_yes">Ee, e ntshe</string>
+  <string name="models_free_no">Nnyaa, e boloke</string>
+  <string name="models_try_again">Leka gape</string>
+  <string name="models_refused_wrong_class">Faele eno ke ya mofuta o mongwe wa founo. Dirisa Bona dimodelo go kopolola e ya founo eno.</string>
+  <string name="models_refused_damaged">Faele e e kopolotsweng e senyegile, ka jalo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga e a e dirisa. E kopolole gape, go tswa foo o leke gape.</string>
+  <string name="models_refused_incomplete">Kopololo ga e a fela. Tobetsa konopo ya kopololo gape gore sebati sa gago se tswelele ka yone.</string>
+  <string name="models_refused_incomplete_progress">%1$d mo go %2$d MB di gorogile.</string>
+  <string name="models_refused_unreadable">Faele ga e a kgona go bulwa. Tlhola gore e sa ntse e le mo founong ya gago, go tswa foo o leke gape.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga e a kgona go netefatsa gore faele eno ke ya nnete, ka jalo ga e a e dirisa. Dirisa Bona dimodelo go e kopolola gape.</string>
+  <string name="models_refused_older">Faele eno e kgologolo go gaisa dimodelo tse di setseng di le mo founong eno, ka jalo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e bolokile tse dišwa.</string>
+  <string name="models_refused_no_space">Ga go na sebaka se se lekaneng mo founong eno. Golola mo e ka nnang %1$d MB, go tswa foo o leke gape.</string>
+  <string name="models_refused_cancelled">Go emisitswe. Ga go sepe se se fetogileng.</string>
+  <string name="models_choice_title">Tlhopha gore o kopolole go le kae</string>
+  <string name="models_choice_standard">Ya maemo: %1$d MB (e atlenegisiwa)</string>
+  <string name="models_choice_standard_hint">Patlo e e gaisang ka puo nngwe le nngwe, le puo mo dibidiong le melaetseng ya lentswe.</string>
+  <string name="models_choice_save">Boloka data: %1$d MB</string>
+  <string name="models_choice_save_hint">Patlo ya Sekgoa e ntle fela jaaka eo; patlo ya dinepe ya Luganda le Swahili e bokoa; ga go puo mo dibidiong kgotsa melaetseng ya lentswe. O ka tsenya tse dingwe moragonyana.</string>
+  <string name="models_choice_switch_standard">Dirisa Ya maemo (%1$d MB)</string>
+  <string name="models_choice_switch_save">Dirisa Boloka data (%1$d MB)</string>
+  <string name="models_pack_title">Paka ya gago ya dimodelo</string>
+  <string name="models_pack_save_body">O na le paka ya Boloka data. Patlo ya Sekgoa e ntle fela jaaka eo; patlo ya dinepe ya Luganda le Swahili e bokoa, mme dibidio le melaetsa ya lentswe ga di buisiwe puo.</string>
+  <string name="models_pack_standard_body">O na le paka ya Maemo: patlo e e gaisang ka puo nngwe le nngwe, le puo mo dibidiong le melaetseng ya lentswe.</string>
+  <string name="models_pack_upgrade_note">Go tsenya paka ya Maemo go dira gore <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e buise difaele tsa gago gape ka modielo o o botoka. Lenaneo la gago la difaele le a sala: go batla ka leina la faele le go bona dinepe ka tebogo ya bonako go tswelela go bereka mo nakong eno. Mafoko mo ditokumenteng le dinepeng tsa sekirini, le patlo ka bokao, di boa fa faele nngwe le nngwe e buisiwa gape, bogolo jang fa founo e tshaja.</string>
+  <string name="models_pack_get_standard">Bona paka ya Maemo (%1$d MB)</string>
+  <string name="models_pack_upgraded">Paka ya Maemo e tsentswe. Tswala <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> o e bule gape go simolola go e dirisa. Go tswa foo e buisa difaele tsa gago gape ka modielo o o botoka. Maina a difaele le patlo ya bonako ya dinepe di tswelela di bereka mo nakong eno; mafoko mo ditokumenteng le dinepeng tsa sekirini a boa fa difaele di buisiwa.</string>
+  <string name="models_update_title">Go na le modielo o o botoka</string>
+  <string name="models_update_body_reread">Go o tsenya go dira gore <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e buise difaele tsa gago gape. Seno se diragala fa founo e tshaja, mme patlo e tswelela e bereka mo nakong eno.</string>
+  <string name="models_update_body_light">Go o tsenya ga go dire gore <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e buise difaele tsa gago gape.</string>
+  <string name="models_update_get">Bona ntšhafatso (%1$d MB)</string>
+  <string name="models_update_not_now">E seng jaanong</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e feletswe ke memori go dira tiro eno. Leka folodara e nnye kgotsa tswala diporokeramo tse dingwe o leke gape.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga e na tetla ya go tsena mo nngweng ya difaele kgotsa difolodara tseo.</string>
+  <string name="err_file_missing">Nngwe ya difaele tseo e sutisitswe kgotsa e ntshitswe pele <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e fetsa.</string>
+  <string name="err_disk_full">Polokelo eno e tletse. Dira sebaka mme o leke gape.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e tshwaregile e ntšhafatsa laeborari ya gago. Leta nakwana mme o leke gape.</string>
+  <string name="err_generic_action_failed">Go nnile le bothata. Leta nakwana mme o leke gape.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Patlo ya puo</string>
+  <string name="pack_speech_benefit">E bona se se builweng mo dibidiong le melaetseng ya lentswe: faele e e nepagetseng e tla pele %1$d%% ya nako boemong jwa %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">E oketsa mo e ka nnang motsotswana o le %1$d mo motsotsong mongwe le mongwe wa bidio fa e buisa. Puo ya Sekgoa fela jaanong.</item>
+    <item quantity="other">E oketsa mo e ka nnang metsotswana e le %1$d mo motsotsong mongwe le mongwe wa bidio fa e buisa. Puo ya Sekgoa fela jaanong.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Tebogo ya bonako ya dinepe</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">E dira gore dinepe tsotlhe tsa gago di batlege ka bokao mo metsotsong boemong jwa diura: mo e ka nnang senepe se le %1$s ka ura boemong jwa %2$d mo founong ya tlhwatlhwa e e kwa tlase (dipatlo tsa Sekgoa). Dintlha tse di tletseng di tswelela di tsenngwa kwa morago.</item>
+    <item quantity="other">E dira gore dinepe tsotlhe tsa gago di batlege ka bokao mo metsotsong boemong jwa diura: mo e ka nnang dinepe di le %1$s ka ura boemong jwa %2$d mo founong ya tlhwatlhwa e e kwa tlase (dipatlo tsa Sekgoa). Dintlha tse di tletseng di tswelela di tsenngwa kwa morago.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Dipatlo tsa Sekgoa fela: dipatlo ka dipuo tse dingwe di leta puiso e e tletseng. Puiso e e tletseng e nna bonya ka mo e ka nnang %1$d%% fa e bereka, e bile e dirisa memori e e oketsegileng go se nene fa e buisa.</string>
+  <string name="pack_privacy_name">Fifatsa ditebogo tse di lebegang e le tsa sephiri</string>
+  <string name="pack_privacy_benefit">E fifatsa tebogo e nnye ya senepe se se lebegang e le sa sephiri (boikgolo, diaparo tsa ka fa teng), gore motho yo o lebang sekirini fa morago ga gago a bone go le gonnye. Tobetsa tebogo go e bontsha. E fifatsa fela: ga go sepe se se fitlhiwang kgotsa se sutisiwa mo dipholong.</string>
+  <string name="pack_privacy_cost">E ka fosa ka ditsela tsotlhe tse pedi, mme dinepe tsa boitekanelo (go ruruga, mme yo o amusang) di ka fifadiwa. E buisa dinepe kwa morago fa e tshaja, mme e dira gore puiso e e tletseng e nne bonya ka mo e ka nnang %1$d%% fa e bereka.</string>
+  <string name="pack_privacy_recommended">E atlenegisiwa fa o dirisa phanele ya patlo ya bonako</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> ga e ke e tsena mo inthaneteng, ka jalo ga e kgone go kopolola seno ka boyone. Bona faele %1$s (%2$s) go tswa kwa Crane AI Labs mme o e kopololele mo folodareng ya Downloads ya founo eno. Go tswa foo tobetsa Tsenya: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> e tlhatlhoba faele e bo e e tsenya. O ka phimola .zip morago ga moo.</string>
+  <string name="pack_how_to_add_play">Play e tla tlisa %1$s (%2$s) fa o tobetsa Tsenya. Ga go sepe gape se o tshwanetseng go se dira.</string>
+  <string name="notif_channel_name">E ithuta founo ya gago</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e ithuta founo ya gago</string>
+  <string name="notif_getting_ready">E a ipaakanya…</string>
+  <string name="notif_reading_photo">E buisa senepe</string>
+  <string name="notif_reading_screenshot">E buisa senepe sa sekirini</string>
+  <string name="notif_reading_video">E buisa bidio</string>
+  <string name="notif_reading_document">E buisa tokumente</string>
+  <string name="notif_reading_recording">E buisa kgatiso</string>
+  <string name="notif_reading_file">E buisa faele</string>
+  <string name="notif_waiting_polite">E letile fa o ntse o dirisa founo ya gago</string>
+  <string name="notif_waiting_other_app">E letile fa o ntse o dirisa porokeramo e nngwe</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">E bula lenaneo la gago</string>
+  <string name="index_opening_detail">Dipholo di tla tlhaga fa lenaneo le siame.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga e a kgona go bula lenaneo la yone; e leka gape</string>
+  <string name="open_problem_busy">Tiro e nngwe e a le dirisa. E tla leka gape go ise go ye kae.</string>
+  <string name="open_problem_storage_full">Polokelo ya founo e tletse. E tla leka gape go ise go ye kae.</string>
+  <string name="open_problem_io">Founo ga e a kgona go le buisa. E tla leka gape go ise go ye kae.</string>
+  <string name="open_problem_memory">Founo e tlhaela memori. E tla leka gape go ise go ye kae.</string>
+  <string name="open_problem_other">E tla leka gape go ise go ye kae.</string>
+  <string name="open_problem_detail">Dipholo tsa gago tsa pele di bolokesegile e bile ga go sepe se se phimotsweng. E leka gape ka boyone, kgotsa tobetsa Leka gape.</string>
+  <string name="keep_action">Tswelela o ithuta jaanong</string>
+  <string name="keep_action_hint">E boloka sekirini se tshubile, se le fifetse, gore <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e ithute fa o sa dirise founo. E siame thata mo tshajeng. Founo e sala e sa lotlelwa fa e bereka, ka jalo dira seno fela kwa o ikanyang teng.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e ithuta difaele tsa gago</string>
+  <string name="keep_counts">Difaele di le %1$s mo go %2$s di tlhalogantswe</string>
+  <string name="keep_time_left">Nako e e setseng: %1$s</string>
+  <string name="keep_time_unknown">E bala gore seno se tsaya nako e kae</string>
+  <string name="keep_charging">E a tshaja</string>
+  <string name="keep_on_battery">Ga e tshaje. E tsamaya ka bonako mo tshajeng.</string>
+  <string name="keep_unlocked">Sekirini se sala se tshubile mme founo e sala e sa lotlelwa fa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e ithuta. E tlogele fela kwa o ikanyang teng.</string>
+  <string name="keep_tap_to_stop">Tobetsa gongwe le gongwe go emisa</string>
+  <string name="keep_stop_done_title">Tsotlhe di fedile</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e ithutile difaele tsotlhe tsa gago. Patlo e a di itse jaanong.</string>
+  <string name="keep_stop_battery_title">E emisitse: beteri e kwa tlase</string>
+  <string name="keep_stop_battery">Beteri e kwa tlase ga 20 mo lekgolong. Tsenya tshaja, go tswa foo o simolole gape mo sekirining sa tswelelopele.</string>
+  <string name="keep_stop_hot_title">E emisitse: founo e mogote</string>
+  <string name="keep_stop_hot">Founo e gotetse thata, ka jalo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e emisitse gore e tsidifale. O ka simolola gape moragonyana.</string>
+  <string name="keep_stop_unplugged_title">E emisitse: tshaja e ntshitswe</string>
+  <string name="keep_stop_unplugged">Tsenya tshaja gape, go tswa foo o simolole gape mo sekirining sa tswelelopele.</string>
+  <string name="keep_stop_charger_title">E letile tshaja</string>
+  <string name="keep_stop_charger">Mo betereng, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e dira tiro e e motlhofo fela, mme eo e fedile. Tsenya tshaja, go tswa foo o simolole gape.</string>
+  <string name="keep_stop_paused_title">E emisitse: go ithuta go emisitswe</string>
+  <string name="keep_stop_paused">Bula sekirini sa tswelelopele mo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> go bona lebaka le go tswelela.</string>
+  <string name="keep_screen_will_sleep">Sekirini se tla tima ka bosone jaaka gale.</string>
+  <string name="keep_close">Tswala</string>
+  <string name="section_photos_videos_count">Dinepe le dibidio (%1$d)</string>
+  <string name="scope_add_files">Tsenya difaele</string>
+  <string name="scope_added_files_one">Go tsentswe folodara e le 1 go tswa mo difaeleng tse di tlhophilweng</string>
+  <string name="scope_added_files_many">Go tsentswe difolodara di le %1$d go tswa mo difaeleng tse di tlhophilweng</string>
+  <string name="scope_added_files_partial">Go tsentswe difolodara di le %1$d; difaele di le %2$d tse di sa tshegediweng kgotsa tsa leru di tlodilwe.</string>
+  <string name="scope_add_files_bad">Ga go a kgonagala go buisa folodara ya difaele tseo. Tlhopha difaele tse di bolokilweng mo sedirisweng seno, e seng tsa leru fela.</string>
+  <string name="action_more_for_file">Ditiro tse dingwe tsa %1$s</string>
+  <string name="action_open_containing_folder">Bula folodara e e nang le yone</string>
+  <string name="action_copy_file_path">Kopolola tsela ya faele</string>
+  <string name="action_open_with">Bula ka…</string>
+  <string name="snack_path_copied">Tsela ya faele e kopolotswe</string>
+  <string name="snack_no_folder_app">Ga go porokeramo ya go laola difaele e e bonweng go bula folodara eno.</string>
+  <string name="report_copy">Kopolola pegelo</string>
+  <string name="report_copied">Pegelo e kopolotswe</string>
+  <string name="player_play">Tshameka</string>
+  <string name="player_pause">Emisa</string>
+  <string name="player_rewind_10">Morago metsotswana e 10</string>
+  <string name="player_forward_10">Pele metsotswana e 10</string>
+  <string name="player_jump_match">Tlolela kwa %1$s</string>
+  <string name="player_open_external">Bula mo porokeramong</string>
+  <string name="player_error">Faele eno ga e a kgona go tshamekiwa fano.</string>
+  <string name="player_loading">E laisa tshameko…</string>
+  <string name="player_seek_position">Maemo a tshameko</string>
+  <string name="action_preview">Leba pele</string>
+  <string name="action_show_preview">Bontsha tebogo</string>
+  <string name="preview_loading">E laisa tebogo…</string>
+  <string name="preview_unavailable">Tebogo ga e yo mo faeleng eno.</string>
+  <string name="preview_empty">Faele eno ga e na sepe.</string>
+  <string name="preview_truncated">E bontsha mela ya ntlha e le %1$d</string>
+  <string name="preview_bytes_truncated">E bontsha karolo ya ntlha ya faele eno</string>
+  <string name="preview_rows_cols">mela %1$d · dikholomo %2$d</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e lotletswe</string>
+  <string name="lock_body">Lotlolola ka monwana, sefatlhego, PIN kgotsa paterone ya founo ya gago.</string>
+  <string name="lock_button">Lotlolola</string>
+  <string name="quick_device_locked">Lotlolola founo ya gago go batla.</string>
+  <string name="lock_prompt_title">Lotlolola <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Dirisa senotlolo sa sekirini sa founo ya gago</string>
+  <string name="settings_section_privacy">Sephiri</string>
+  <string name="privacy_lock_title">Lotlela <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Kopa monwana, sefatlhego, PIN kgotsa paterone ya gago pele e bontsha sepe.</string>
+  <string name="privacy_lock_needs_screen_lock">Baya senotlolo sa sekirini mo founong ya gago pele (Dithulaganyo, Tshireletso). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e dirisa tsela e e tshwanang ya go lotlolola.</string>
+  <string name="privacy_lock_on_prompt">Tshuba senotlolo sa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Tima senotlolo sa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Lotlela gape morago ga</string>
+  <string name="privacy_lock_after_now">Nako nngwe le nngwe</string>
+  <string name="privacy_lock_after_minutes">mets. %1$d</string>
+  <string name="privacy_lock_after_hint">Gore <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e ka nna lobaka lo lo kae kwa morago pele e kopa gape. E a lotlela gape fa sekirini se tima.</string>
+  <string name="privacy_recents_title">Fitlha <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mo diporokeramong tsa bosheng</string>
+  <string name="privacy_recents_hint">Karata ya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e nna e se na sepe mo lenaneong la diporokeramo tsa bosheng. Kamogelo: dinepe tsa sekirini tsa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> le tsone di a thibelwa.</string>
+  <string name="privacy_show_title">Bontsha dipholo tsa sephiri</string>
+  <string name="privacy_show_hint">E timile: difaele tse o di tshwaang jaaka tsa sephiri, le difaele mo difolodareng tsa sephiri, di sala kwa ntle ga dipholo le phanele ya bonako go fitlha o di lotlolola.</string>
+  <string name="privacy_show_prompt">Bontsha dipholo tsa sephiri</string>
+  <string name="privacy_pin_note">Mongwe le mongwe yo o itseng PIN ya founo ya gago a ka senola dipholo tsa sephiri. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga e na PIN ya yone.</string>
+  <string name="privacy_no_screen_lock_note">Founo ya gago ga e na senotlolo sa sekirini, ka jalo mongwe le mongwe yo o e tshwereng a ka bula <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a bona sengwe le sengwe. Baya senotlolo sa sekirini go e sireletsa.</string>
+  <string name="privacy_folders_title">Difolodara tsa sephiri</string>
+  <string name="privacy_folders_hint">Sengwe le sengwe mo folodareng ya sephiri se tsewa e le sa sephiri. Go farologana le difolodara tse di tlodilweng, e ntse e buisiwa, gore o kgone go e batla morago ga go lotlolola.</string>
+  <string name="privacy_folders_empty">Ga go difolodara tsa sephiri.</string>
+  <string name="privacy_folders_add">Tsenya folodara ya sephiri</string>
+  <string name="privacy_folders_bad">Folodara eo ga e kgone go tshwaiwa e le ya sephiri. Tlhopha folodara mo polokelong e kgolo ya founo.</string>
+  <string name="privacy_folders_remove">Tlogela go tsaya %1$s e le ya sephiri</string>
+  <string name="privacy_folders_remove_prompt">Dira gore folodara e se nne ya sephiri</string>
+  <string name="onb_lock_title">Lotlela <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (boikgethelo)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e ka kopa monwana, sefatlhego, PIN kgotsa paterone ya founo ya gago pele e bontsha sepe, gore motho yo o tshwereng founo ya gago a se kgone go e batla. O ka fetola seno mo Dithulaganyong.</string>
+  <string name="onb_lock_action">Tshuba senotlolo</string>
+  <string name="onb_lock_on">Senotlolo se tshubile</string>
+  <string name="onb_lock_no_screen_lock">Founo ya gago ga e ise e nne le senotlolo sa sekirini. Baya sengwe mo Dithulaganyong tsa founo go dirisa seno.</string>
+  <string name="privacy_hidden_chip">Di le %1$d di fitlhilwe</string>
+  <string name="privacy_hidden_action">Bontsha</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">Pholo e le %1$d ya sephiri e fitlhilwe. Tobetsa gabedi go lotlolola le go e bontsha.</item>
+    <item quantity="other">Dipholo di le %1$d tsa sephiri di fitlhilwe. Tobetsa gabedi go lotlolola le go di bontsha.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Dipholo tsa sephiri di bontshitswe</string>
+  <string name="privacy_shown_action">Fitlha</string>
+  <string name="privacy_reveal_title">Bontsha dipholo tsa sephiri</string>
+  <string name="privacy_reveal_subtitle">Dirisa senotlolo sa sekirini sa founo ya gago</string>
+  <string name="action_mark_sensitive">Tshwaa e le ya sephiri</string>
+  <string name="action_unmark_sensitive">Ga se ya sephiri</string>
+  <string name="snack_marked_sensitive">E tshwailwe e le ya sephiri. E fitlhilwe mo dipholong jaanong.</string>
+  <string name="snack_unmarked_sensitive">Ga e tlhole e le ya sephiri.</string>
+  <string name="sensitive_share_title">Abela selo sa sephiri?</string>
+  <string name="sensitive_share_body">O tshwaile seno e le sa sephiri. Yo o se amogelang a ka se boloka a bo a se fetisetsa kwa go ba bangwe.</string>
+  <string name="sensitive_share_confirm">Abela</string>
+  <string name="sensitive_copy_title">Kopolola selo sa sephiri?</string>
+  <string name="sensitive_copy_body">O tshwaile seno e le sa sephiri. Sengwe le sengwe se o se beang mo go sone se amogela faele ka boyone.</string>
+  <string name="sensitive_copy_confirm">Kopolola</string>
+  <string name="sensitive_cancel">Khansela</string>
+  <string name="settings_section_previews">Ditebogo</string>
+  <string name="settings_blur_title">Fifatsa ditebogo tse di lebegang e le tsa sephiri</string>
+  <string name="settings_blur_hint">Ka boyone, ka jalo e ka fosa. Senepe se sennye fela ke sone se fifadiwang; faele e ntse e bonwa. Tobetsa leitlho go se bontsha.</string>
+  <string name="settings_blur_panel_title">Fifatsa mo patlong ya bonako</string>
+  <string name="settings_blur_panel_hint">Ka boyone, ka jalo e ka fosa. E tshubile ka tlhago fano, ka gonne phanele e bula godimo ga diporokeramo tse dingwe. Go bontsha senepe go tlhoka founo ya gago e lotlolotswe.</string>
+  <string name="settings_blur_needs_pack">E tlhoka tlaleletso ya \"Fifatsa ditebogo tse di lebegang e le tsa sephiri\", fa tlase. Go fitlha e tsenngwa, ga go sepe se se fifadiwang.</string>
+  <string name="action_show_picture">Bontsha senepe</string>
+  <string name="preview_hidden">tebogo e fitlhilwe, e ka nna ya sephiri</string>
+  <string name="preview_checking">tebogo e fitlhilwe go fitlha e tlholwa</string>
+  <string name="quick_unlock_to_show">Lotlolola founo ya gago go bontsha senepe seno.</string>
+  <string name="quick_name">Patlo ya bonako</string>
+  <string name="quick_shortcut_long">Batla difaele tsa gago ka bonako</string>
+  <string name="quick_widget_hint">Batla difaele tsa gago</string>
+  <string name="quick_widget_description">Bara ya patlo e e bulang patlo ya bonako ya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> godimo ga porokeramo e o leng mo go yone.</string>
+  <string name="quick_hint">Batla difaele tsa gago</string>
+  <string name="quick_close">Tswala patlo ya bonako</string>
+  <string name="quick_clear">Phimola</string>
+  <string name="quick_nothing">Ga go a bonwa sepe go “%1$s”.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> e sa ntse e ithuta difaele tsa gago, ka jalo seno se ka fetoga.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga e ise e buise difaele tsa gago. Bula <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> go simolola.</string>
+  <string name="quick_open_findr">Bula <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">E batla bokao…</string>
+  <string name="quick_copied">Go kopolotswe. Go beye mo motlotlong.</string>
+  <string name="quick_copy_failed">Ga go a kgonagala go kopolola faele eno.</string>
+  <string name="quick_no_app">Ga go porokeramo e e ka bulang faele eno.</string>
+  <string name="quick_add_tile_title">Tsenya Patlo ya bonako mo dithulaganyong tsa gago tsa bonako?</string>
+  <string name="quick_add_tile_body">Go tswa foo o ka batla difaele tsa gago go tswa mo porokeramong nngwe le nngwe ka go goga gabedi.</string>
+  <string name="quick_add_tile_yes">Tsenya thaele</string>
+  <string name="quick_add_tile_no">E seng jaanong</string>
+  <string name="quick_widget_hint_expanded">Batla dinepe, di-PDF, lentswe…</string>
+  <string name="quick_widget_chip_photos">Dinepe</string>
+  <string name="quick_widget_chip_docs">Di-PDF</string>
+  <string name="quick_widget_chip_screens">Sekirini</string>
+  <string name="quick_widget_chip_voice">Lentswe</string>
+  <string name="quick_widget_chip_video">Bidio</string>
+  <string name="quick_full_app">Porokeramo yotlhe</string>
+  <string name="quick_settings_card_title">Batla go tswa mo sekirining sa gae</string>
+  <string name="quick_settings_card_body">Tsenya bara ya patlo mo sekirining sa gago sa gae go bona dinepe, dirasiti le dinoutu go tswa mo porokeramong nngwe le nngwe.</string>
+  <string name="quick_settings_add_widget">Tsenya mo Sekirining sa Gae</string>
+  <string name="quick_settings_add_tile">Tsenya thaele ya Dithulaganyo tsa Bonako</string>
+  <string name="quick_settings_pin_manual_hint">Tobetsa o tshware sekirini sa gago sa gae, bula Diwijete, mme o tlhophe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Tlhola sekirini sa gago sa gae go baya bara ya patlo.</string>
+  <string name="quick_settings_tile_added">Thaele ya patlo ya bonako e tsentswe.</string>
+  <string name="quick_share_action">Abela</string>
+  <string name="quick_calc_label">Pholo</string>
+  <string name="quick_calc_copy">Kopolola</string>
+  <string name="quick_calc_copied">Go kopolotswe</string>
+  <string name="settings_storage_remove_named">Ntsha <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Bontsha mokwalo o o tletseng wa <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Fitlha mokwalo o o tletseng wa <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Bothata</string>
+  <string name="action_find_similar">Batla tse di tshwanang</string>
+  <string name="action_find_similar_help">Batla tse di tshwanang e bontsha dinepe tse di lebegang jaaka seno.</string>
+  <string name="similar_chip">E tshwana le %1$s</string>
+  <string name="similar_remove">Emisa go batla tse di tshwanang</string>
+  <string name="similar_nothing_body">Ga go sepe mo difaeleng tsa gago se se lebegang jaaka %1$s jaanong.</string>
+  <string name="sort_best">E e tsamaelanang thata</string>
+  <string name="sort_newest">Letlha la phetolo (tse dišwa)</string>
+  <string name="sort_oldest">Letlha la phetolo (tsa bogologolo)</string>
+  <string name="sort_created_newest">Letlha la popo (tse dišwa)</string>
+  <string name="sort_created_oldest">Letlha la popo (tsa bogologolo)</string>
+  <string name="sort_largest">Tse dikgolo</string>
+  <string name="sort_smallest">Tse dinnye</string>
+  <string name="sort_name">A go ya go Z</string>
+  <string name="sort_chip_best">Tsamaelano</string>
+  <string name="sort_chip_newest">Tse dišwa</string>
+  <string name="sort_chip_oldest">Tsa pele</string>
+  <string name="sort_chip_created_newest">Di dirilwe</string>
+  <string name="sort_chip_created_oldest">Di dirilwe</string>
+  <string name="sort_chip_largest">Tse dikgolo</string>
+  <string name="sort_chip_smallest">Tse dinnye</string>
+  <string name="sort_chip_name">Leina</string>
+  <string name="sort_group">Rulaganya ka</string>
+  <string name="subtype_group">Mofuta wa faele</string>
+  <string name="subtype_all">Mefuta yotlhe</string>
+  <string name="subtype_remove">Ntsha kgaoganyo ya mofuta wa faele</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Mokwalo &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Mokwalo / MD</string>
+  <string name="subtype_code_menu">Khoutu &amp; Data (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Khoutu / Data</string>
+  <string name="view_mode_group">Mofuta wa tebego</string>
+  <string name="view_grid">Kerite</string>
+  <string name="view_list">Lenaneo</string>
+  <string name="label_modified_short">Fet. %1$s</string>
+  <string name="label_created_short">Dir. %1$s</string>
+  <string name="date_any_time">Letlha</string>
+  <string name="date_group">Letlha</string>
+  <string name="date_today">Gompieno</string>
+  <string name="date_yesterday">Maabane</string>
+  <string name="date_this_week">Beke eno</string>
+  <string name="date_last_week">Beke e e fetileng</string>
+  <string name="date_this_month">Kgwedi eno</string>
+  <string name="date_last_month">Kgwedi e e fetileng</string>
+  <string name="date_this_year">Ngwaga ono</string>
+  <string name="date_last_year">Ngwaga o o fetileng</string>
+  <string name="date_weekend">Mafelo a beke a a fetileng</string>
+  <string name="date_last_night">Maabane bosigo</string>
+  <string name="date_this_morning">Gompieno mo mosong</string>
+  <string name="date_this_afternoon">Gompieno motshegare</string>
+  <string name="date_this_evening">Gompieno maitseboa</string>
+  <string name="date_yesterday_morning">Maabane mo mosong</string>
+  <string name="date_yesterday_afternoon">Maabane motshegare</string>
+  <string name="date_yesterday_evening">Maabane maitseboa</string>
+  <string name="date_pick_range">Tlhopha matlha…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Ntsha kgaoganyo ya letlha</string>
+  <string name="date_from_words">%1$s, go tswa mo mafokong a gago a patlo</string>
+  <string name="date_picker_title">Tlhopha letsatsi la ntlha le la bofelo</string>
+  <string name="date_picker_ok">Dirisa</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Letsatsi le le %d le le fetileng</item>
+    <item quantity="other">Malatsi a le %d a a fetileng</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Beke e le %d e e fetileng</item>
+    <item quantity="other">Dibeke di le %d tse di fetileng</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Kgwedi e le %d e e fetileng</item>
+    <item quantity="other">Dikgwedi di le %d tse di fetileng</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Ngwaga o le %d o o fetileng</item>
+    <item quantity="other">Dingwaga di le %d tse di fetileng</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">letsatsi le le %d le le fetileng</item>
+    <item quantity="other">malatsi a le %d a a fetileng</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">beke e le %d e e fetileng</item>
+    <item quantity="other">dibeke di le %d tse di fetileng</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">kgwedi e le %d e e fetileng</item>
+    <item quantity="other">dikgwedi di le %d tse di fetileng</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">ngwaga o le %d o o fetileng</item>
+    <item quantity="other">dingwaga di le %d tse di fetileng</item>
+  </plurals>
+  <string name="action_select">Tlhopha</string>
+  <plurals name="select_count">
+    <item quantity="one">E le %d e tlhophilwe</item>
+    <item quantity="other">Di le %d di tlhophilwe</item>
+  </plurals>
+  <string name="select_all">Tlhopha tsotlhe</string>
+  <string name="select_none">Se tlhophe sepe</string>
+  <string name="select_exit">Emisa go tlhopha</string>
+  <string name="select_share_limit">O ka abela difaele go fitlha go di le %d ka nako e le nngwe.</string>
+  <string name="sensitive_share_body_many">Dingwe tsa tseno di tshwailwe e le tsa sephiri. Yo o di amogelang a ka di boloka a bo a di fetisetsa kwa go ba bangwe.</string>
+  <string name="sensitive_copy_body_many">Dingwe tsa tseno di tshwailwe e le tsa sephiri. Sengwe le sengwe se o di beang mo go sone se amogela difaele ka botsone.</string>
+  <string name="snack_marked_sensitive_many">Di tshwailwe e le tsa sephiri. Di fitlhilwe mo dipholong jaanong.</string>
+  <string name="snack_unmarked_sensitive_many">Tshwao e ntshitswe. Di ka tlhaga mo dipholong gape.</string>
+  <string name="nothing_in_dates">Ga go a bonwa sepe mo %1$s. Leka letlha le lengwe.</string>
+  <string name="pack_speech_lg_name">Puo ka Luganda</string>
+  <string name="pack_speech_nyn_name">Puo ka Runyankole</string>
+  <string name="pack_speech_ach_name">Puo ka Acholi</string>
+  <string name="pack_speech_sw_name">Puo ka Seswahili</string>
+  <string name="pack_speech_xog_name">Puo ka Lusoga (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Seswahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">E bona se se builweng mo melaetseng ya lentswe le dibidiong tsa %1$s, tse patlo ya puo ya Sekgoa e sa kgoneng go di buisa. Mo ditekong tsa rona molaetsa wa lentswe o o nepagetseng o tlile pele %2$d%% ya nako, fa go bapisiwa le %3$d%% kwa ntle ga yone.</string>
+  <string name="pack_speech_language_cost">E buisa puo e e seng ya Sekgoa labobedi, ka jalo difaele tseo di tsaya nako e telele go buisiwa, mme ga e a itekanela: lebelela mafoko mangwe a a fosagetseng. Puo ya Sekgoa e buisiwa fela jaaka pele. Puo e le nngwe ya puo ka nako; e tlhoka memori e e oketsegileng fela fa e bereka.</string>
+  <string name="switch_on">E tshubile</string>
+  <string name="switch_off">E timile</string>
+  <string name="language_title">Tlhopha puo ya gago</string>
+  <string name="language_intro">Dikirini tsa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> di tla nna ka puo eno. O ka e fetola moragonyana mo Dithulaganyong.</string>
+  <string name="language_system">Puo ya founo</string>
+  <string name="language_system_hint">E latela dithulaganyo tsa founo ya gago</string>
+  <string name="language_preview">Tebogo</string>
+  <string name="settings_language">Puo</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">%1$d go fitlha jaanong · bokao bo tla jaanong</item>
+    <item quantity="other">%1$d go fitlha jaanong · bokao bo tla jaanong</item>
+  </plurals>
+  <string name="search_status_words">Mafoko jaanong · bokao bo tla jaanong</string>
+  <plurals name="search_status_found">
+    <item quantity="one">Go bonwe %1$d</item>
+    <item quantity="other">Go bonwe %1$d</item>
+  </plurals>
+  <string name="action_share_file">Abela %1$s</string>
+  <string name="action_copy_file">Kopolola %1$s</string>
+  <string name="preview_hidden_words">E lebega e le ya sephiri · tobetsa go bona</string>
+  <string name="preview_checking_words">E a tlhola · tobetsa go bona</string>
+  <string name="filter_group">Bontsha difaele dife</string>
+  <string name="typing_learning">E sa ntse e ithuta: %1$s mo go %2$s · dipholo tse dingwe di ka tlhaga</string>
+  <string name="typing_learning_charger">E sa ntse e ithuta: %1$s mo go %2$s · tse di setseng fa o tshaja</string>
+  <string name="typing_learning_paused">E ithutile %1$s mo go %2$s go fitlha jaanong · dipholo tse dingwe di ka tlhaga</string>
+  <string name="settings_colours">Mebala</string>
+  <string name="colours_sunlight">Lesedi la letsatsi</string>
+  <string name="colours_sunlight_hint">Pampiri e e bothitho le serolwana se le sengwe, go bonolo go buisa mo letsatsing le le galalelang.</string>
+  <string name="colours_wallpaper">Mebala ya pampiri ya lobota</string>
+  <string name="colours_wallpaper_hint">E tsaya mebala ya yone mo pampiring ya gago ya lobota, mme e fetoge fa e fetoga.</string>
+  <string name="settings_brightness">Lesedi kgotsa lefifi</string>
+  <string name="strip_group">Dinepe go tswa mo bidiong gaufi le %1$s</string>
+  <string name="strip_open_at">Bula bidio ka %1$s</string>
+  <string name="strip_open_at_match">Bula bidio ka %1$s, nako e e tsamaelanang</string>
+  <string name="strip_peek_label">Bontsha dinepe gaufi le nako eno</string>
+  <string name="strip_peek_around">Gaufi le %1$s</string>
+  <string name="strip_peek_hint">Tobetsa senepe go bula bidio fa lefelong leo.</string>
+</resources>

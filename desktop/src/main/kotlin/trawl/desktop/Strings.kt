@@ -35,7 +35,7 @@ object Strings {
   fun get(key: String, vararg args: Any?): String {
     val raw = local?.getProperty(key) ?: english.getProperty(key) ?: return "[$key]"
     val fmtLocale = if (local?.getProperty(key) != null) activeLocale else Locale.ROOT
-    return if (args.isEmpty()) raw else String.format(fmtLocale, raw, *args)
+    return if (args.isEmpty()) raw.replace("%%", "%") else String.format(fmtLocale, raw, *args)
   }
 
   /**

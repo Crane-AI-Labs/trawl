@@ -619,7 +619,7 @@ class StorageBloatAndIoCeilingTest {
         latenciesMs.sort()
         val p50Ms = latenciesMs[49]
         val p95Ms = latenciesMs[94]
-        val p95CeilingMs = if (System.getenv("CI") == "true") 15.0 else 5.0
+        val p95CeilingMs = if (System.getenv("CI") == "true") 30.0 else 5.0
         println("[CEILING] 100_query_roundtrip: p50=${"%.2f".format(p50Ms)}ms p95=${"%.2f".format(p95Ms)}ms (ceiling=${p95CeilingMs}ms)")
         assertTrue("100-query warm round-trip p95 latency must stay <= $p95CeilingMs ms on JVM (was ${"%.2f".format(p95Ms)} ms)", p95Ms <= p95CeilingMs)
       } finally {

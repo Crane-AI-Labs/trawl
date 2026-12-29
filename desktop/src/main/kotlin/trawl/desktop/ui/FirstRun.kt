@@ -30,6 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.selection.selectableGroup
 import com.craneai.findr.core.ModelChoice
@@ -54,8 +55,13 @@ fun FirstRunScreen(c: AppController) {
   if (LanguagePage.pending) { LanguagePageScreen(c); return }   // hook (Package C): the language page comes first
   // Once the person starts choosing folders the demo has done its job and stays still.
   var engaged by remember { mutableStateOf(false) }
-  val setup = FirstSetup(choices, model, settings.modelsDeclined, canStart, onToggle = { engaged = true; c.toggleChoice(it) }, onAdd = { engaged = true; Pickers.folder()?.let(c::addChoice) },
-    onStart = { engaged = true; if (model.installed == null) c.declineModels(); c.start() })
+  val setup = FirstSetup(
+    choices, model, settings.modelsDeclined, canStart,
+    onToggle = { engaged = true; c.toggleChoice(it) },
+    onAdd = { engaged = true; Pickers.folder()?.let(c::addChoice) },
+    onStart = { engaged = true; if (model.installed == null) c.declineModels(); c.start() },
+    onSkip = { engaged = true; c.skipFirstRun() },
+  )
 
   BoxWithConstraints(Modifier.fillMaxSize()) {
     val wide = Layout.twoColumnFirstRun(maxWidth.value.toInt())
@@ -99,7 +105,7 @@ fun FirstRunScreen(c: AppController) {
 
 private class FirstSetup(
   val choices: List<trawl.desktop.FolderChoice>, val model: ModelUi, val modelsDeclined: Boolean, val canStart: Boolean,
-  val onToggle: (String) -> Unit, val onAdd: () -> Unit, val onStart: () -> Unit,
+  val onToggle: (String) -> Unit, val onAdd: () -> Unit, val onStart: () -> Unit, val onSkip: () -> Unit,
 )
 
 @Composable
@@ -153,17 +159,33 @@ private fun Setup(c: AppController, s: FirstSetup) {
   trawl.desktop.ui.settings.FirstRunAddOns(c.addOns, c.privacy)
 }
 
-/** Start sits under the setup, always in view, with the hint beside it while nothing is picked. */
+/** Start sits under the setup, always in view, beside a subtle Skip for now option and the hint while nothing is picked. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun StartBar(s: FirstSetup, modifier: Modifier = Modifier) {
   val tk = LocalSunlight.current
   Column {
     SunDivider()
-    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+    androidx.compose.foundation.layout.FlowRow(
+      modifier.fillMaxWidth(),
+      horizontalArrangement = Arrangement.spacedBy(Sun.S12),
+      verticalArrangement = Arrangement.spacedBy(Sun.S8, Alignment.CenterVertically),
+      itemVerticalAlignment = Alignment.CenterVertically,
+    ) {
       SunButton(onClick = s.onStart, enabled = s.canStart && !s.model.installing) { Text(t("action_start"), style = SunType.Label) }
+      SunTextButton(
+        onClick = s.onSkip,
+        enabled = !s.model.installing,
+        modifier = Modifier.testTag("firstrun_skip"),
+      ) {
+        Text(
+          t("firstrun_skip"),
+          style = SunType.Label,
+          color = if (!s.model.installing) tk.ink2 else tk.ink2.copy(alpha = 0.38f),
+        )
+      }
       if (!s.canStart) {
-        Spacer(Modifier.width(Sun.S16))
-        Text(t("first_start_hint"), style = SunType.Body, color = tk.ink2)
+        Text(t("first_start_hint"), style = SunType.Caption, color = tk.ink2)
       }
     }
   }
@@ -232,11 +254,16 @@ fun ModelsPanel(c: AppController, model: ModelUi) {
 }
 
 /** Standard (the default) or Save data, each with what it costs and what it gives up, in the person's words. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun ChoiceRows(c: AppController, model: ModelUi) {
   val tk = LocalSunlight.current
   Column(verticalArrangement = Arrangement.spacedBy(Sun.S8)) {
-    Row(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(Sun.S8)) {
+    androidx.compose.foundation.layout.FlowRow(
+      Modifier.selectableGroup(),
+      horizontalArrangement = Arrangement.spacedBy(Sun.S8),
+      verticalArrangement = Arrangement.spacedBy(Sun.S8),
+    ) {
       FilterChip(t("models_choice_standard", ModelSetup.STANDARD_MB), null, model.choice == ModelChoice.STANDARD, { c.setModelChoice(ModelChoice.STANDARD) })
       FilterChip(t("models_choice_save", ModelSetup.SAVE_DATA_MB), null, model.choice == ModelChoice.SAVE_DATA, { c.setModelChoice(ModelChoice.SAVE_DATA) })
     }

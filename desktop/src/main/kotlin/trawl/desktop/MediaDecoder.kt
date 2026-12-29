@@ -13,6 +13,19 @@ import org.json.JSONObject
 /** What a decoder found out about a file without reading it all. [durationMs] null: it does not say. */
 class MediaInfo(val durationMs: Long?, val hasVideo: Boolean, val hasAudio: Boolean)
 
+/** Audio format parameters: 16 kHz mono for Whisper ASR indexing vs 44.1 kHz stereo for crisp preview playback. */
+data class AudioSpec(val sampleRate: Int, val channels: Int) {
+  val frameSizeBytes: Int get() = channels * 2
+
+  companion object {
+    val ASR_16K_MONO = AudioSpec(16_000, 1)
+    val PLAYBACK_44K_STEREO = AudioSpec(44_100, 2)
+  }
+}
+
+/** Frame geometry and nominal cadence for a continuous decoded BGRA_8888 video stream. */
+data class VideoStreamSpec(val width: Int, val height: Int, val fps: Double)
+
 /**
  * The computer's own way of opening a video or a recording. A desktop JVM has no decoders (a phone's Android gives them away), so the
  * work is done by a program already on the computer, never one we ship:
@@ -32,11 +45,35 @@ interface MediaDecoder : AutoCloseable {
 
   /** Sound from [startMs] for at most [spanMs] as 16 kHz mono 16-bit little-endian PCM, handed to [sink] as it arrives. */
   fun audio(file: File, startMs: Long, spanMs: Long, sink: (bytes: ByteArray, length: Int) -> Unit)
+
+  /**
+   * High-quality preview playback sound (44.1 kHz stereo 16-bit little-endian PCM) from [startMs] for at most [spanMs].
+   * Returns `true` if handled (including silent videos emitting 0 bytes), or `false` when unsupported (caller falls back to 16 kHz [audio]).
+   */
+  fun audioPlay(file: File, startMs: Long, spanMs: Long, sink: (bytes: ByteArray, length: Int) -> Unit): Boolean = false
+
+  /**
+   * Continuous decoded video frames from [startMs] for at most [spanMs], upright, long side at most [maxSide], capped at [maxFps].
+   * Invokes [onHeader] once with frame dimensions, then invokes [onFrame] for each packed top-down BGRA_8888 frame (`width * height * 4` bytes).
+   * The [bgra] array may be reused across calls, so [onFrame] must copy or upload it before returning.
+   * Returns `false` if this decoder does not support continuous video streaming.
+   */
+  fun videoStream(
+    file: File,
+    startMs: Long,
+    spanMs: Long,
+    maxSide: Int = 854,
+    maxFps: Int = 30,
+    onHeader: (VideoStreamSpec) -> Unit,
+    onFrame: (ptsMs: Long, bgra: ByteArray, length: Int) -> Unit,
+  ): Boolean = false
 }
 
 /** The user's ffmpeg and ffprobe, run as separate programs (nothing of ffmpeg is in Trawl, so its licence is the person's own install's). */
 class FfmpegDecoder(private val ffmpeg: String = "ffmpeg", private val ffprobe: String = "ffprobe", private val timeoutS: Long = 300) : MediaDecoder {
   override val name = "ffmpeg"
+  @Volatile private var activeProc: Process? = null
+  @Volatile private var closed = false
 
   override fun probe(file: File): MediaInfo {
     val out = run(
@@ -56,31 +93,115 @@ class FfmpegDecoder(private val ffmpeg: String = "ffmpeg", private val ffprobe: 
   }
 
   override fun audio(file: File, startMs: Long, spanMs: Long, sink: (ByteArray, Int) -> Unit) {
+    streamAudioPcm(file, startMs, spanMs, AudioSpec.ASR_16K_MONO, sink)
+  }
+
+  override fun audioPlay(file: File, startMs: Long, spanMs: Long, sink: (ByteArray, Int) -> Unit): Boolean {
+    streamAudioPcm(file, startMs, spanMs, AudioSpec.PLAYBACK_44K_STEREO, sink)
+    return true
+  }
+
+  private fun streamAudioPcm(file: File, startMs: Long, spanMs: Long, spec: AudioSpec, sink: (ByteArray, Int) -> Unit) {
+    if (closed) return
     val cmd = listOf(ffmpeg, "-nostdin", "-v", "error", "-ss", seconds(startMs), "-t", seconds(spanMs), "-i", file.absolutePath,
-      "-vn", "-sn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-")
-    val p = try { ProcessBuilder(cmd).redirectError(ProcessBuilder.Redirect.DISCARD).start() } catch (e: java.io.IOException) { throw FormatNotReadable("ffmpeg is not installed", e) }
+      "-vn", "-sn", "-ac", spec.channels.toString(), "-ar", spec.sampleRate.toString(), "-f", "s16le", "-")
+    val p = try { HelperProcs.started(HelperProcs.builder(cmd).redirectError(ProcessBuilder.Redirect.DISCARD).start()) } catch (e: java.io.IOException) { throw FormatNotReadable("ffmpeg is not installed", e) }
+    activeProc = p
+    if (closed) { p.destroyForcibly(); return }
     var timedOut = false
     val watchdog = Thread { try { Thread.sleep(timeoutS * 1000); timedOut = true; p.destroyForcibly() } catch (_: InterruptedException) { } }.also { it.isDaemon = true; it.start() }
     try {
-      val buf = ByteArray(1 shl 16)
-      p.inputStream.use { input -> while (true) { val n = input.read(buf); if (n < 0) break; if (n > 0) sink(buf, n) } }
+      val buf = ByteArray(1 shl 14)
+      p.inputStream.use { input -> while (!closed) { val n = input.read(buf); if (n < 0) break; if (n > 0) sink(buf, n) } }
       p.waitFor(5, TimeUnit.SECONDS)
       if (timedOut) throw FormatNotReadable("ffmpeg did not finish in $timeoutS s")
-    } finally { watchdog.interrupt(); p.destroy() }
+    } finally {
+      watchdog.interrupt()
+      if (activeProc === p) activeProc = null
+      p.destroyForcibly()
+    }
+  }
+
+  override fun videoStream(
+    file: File,
+    startMs: Long,
+    spanMs: Long,
+    maxSide: Int,
+    maxFps: Int,
+    onHeader: (VideoStreamSpec) -> Unit,
+    onFrame: (ptsMs: Long, bgra: ByteArray, length: Int) -> Unit,
+  ): Boolean {
+    if (closed) return true
+    val probeOut = run(
+      listOf(ffprobe, "-v", "error", "-select_streams", "v:0", "-show_streams", "-print_format", "json", file.absolutePath),
+      timeoutS = 30,
+    )
+    val spec = parseVideoStreamSpec(probeOut.toString(Charsets.UTF_8), maxSide = maxSide, maxFps = maxFps)
+      ?: throw FormatNotReadable("no picture in it")
+    val frameBytesLong = spec.width.toLong() * spec.height.toLong() * 4L
+    if (frameBytesLong <= 0L || frameBytesLong > MAX_VIDEO_FRAME_BYTES) throw FormatNotReadable("video frame too large")
+    val frameBytes = frameBytesLong.toInt()
+    val fpsArg = String.format(Locale.ROOT, "%.3f", spec.fps)
+    val cmd = listOf(
+      ffmpeg, "-nostdin", "-v", "error", "-ss", seconds(startMs), "-t", seconds(spanMs), "-i", file.absolutePath,
+      "-an", "-sn", "-vf", "scale=${spec.width}:${spec.height},fps=$fpsArg", "-pix_fmt", "bgra", "-f", "rawvideo", "-",
+    )
+    val p = try { HelperProcs.started(HelperProcs.builder(cmd).redirectError(ProcessBuilder.Redirect.DISCARD).start()) } catch (e: java.io.IOException) { throw FormatNotReadable("ffmpeg is not installed", e) }
+    activeProc = p
+    if (closed) { p.destroyForcibly(); return true }
+    var timedOut = false
+    val watchdog = Thread { try { Thread.sleep(timeoutS * 1000); timedOut = true; p.destroyForcibly() } catch (_: InterruptedException) { } }.also { it.isDaemon = true; it.start() }
+    try {
+      onHeader(spec)
+      val buf = ByteArray(frameBytes)
+      val baseStart = startMs.coerceAtLeast(0L)
+      val frameStepMs = 1000.0 / spec.fps
+      var idx = 0L
+      p.inputStream.use { input ->
+        while (!closed) {
+          var got = 0
+          while (got < frameBytes) {
+            val n = input.read(buf, got, frameBytes - got)
+            if (n < 0) return true
+            got += n
+          }
+          val ptsMs = baseStart + Math.round(idx * frameStepMs)
+          onFrame(ptsMs, buf, frameBytes)
+          idx++
+        }
+      }
+      p.waitFor(5, TimeUnit.SECONDS)
+      if (timedOut) throw FormatNotReadable("ffmpeg did not finish in $timeoutS s")
+      return true
+    } finally {
+      watchdog.interrupt()
+      if (activeProc === p) activeProc = null
+      p.destroyForcibly()
+    }
   }
 
   private fun run(cmd: List<String>, timeoutS: Long): ByteArray {
-    val p = try { ProcessBuilder(cmd).redirectError(ProcessBuilder.Redirect.DISCARD).start() } catch (e: java.io.IOException) { throw FormatNotReadable("${cmd.first()} is not installed", e) }
+    if (closed) return ByteArray(0)
+    val p = try { HelperProcs.started(HelperProcs.builder(cmd).redirectError(ProcessBuilder.Redirect.DISCARD).start()) } catch (e: java.io.IOException) { throw FormatNotReadable("${cmd.first()} is not installed", e) }
+    activeProc = p
+    if (closed) { p.destroyForcibly(); runCatching { p.waitFor(1, TimeUnit.SECONDS) }; return ByteArray(0) }
     // A decoder stuck on a damaged file is killed when the time is up; that ends its output, so the read below returns.
     var timedOut = false
     val watchdog = Thread { try { Thread.sleep(timeoutS * 1000); timedOut = true; p.destroyForcibly() } catch (_: InterruptedException) { } }.also { it.isDaemon = true; it.start() }
     try {
       p.outputStream.close()
-      val out = p.inputStream.readBytes()
+      val out = p.inputStream.use { it.readBytes() }
       p.waitFor(5, TimeUnit.SECONDS)
       if (timedOut) throw FormatNotReadable("${File(cmd.first()).name} did not finish in $timeoutS s")
       return out
-    } finally { watchdog.interrupt(); p.destroy() }
+    } finally {
+      watchdog.interrupt()
+      if (activeProc === p) activeProc = null
+      if (p.isAlive) {
+        p.destroyForcibly()
+        runCatching { p.waitFor(1, TimeUnit.SECONDS) }
+      }
+    }
   }
 
   companion object {
@@ -103,9 +224,53 @@ class FfmpegDecoder(private val ffmpeg: String = "ffmpeg", private val ffprobe: 
       if (!video && !audio) throw FormatNotReadable("no picture or sound in it")
       return MediaInfo(d?.let { Math.round(it * 1000) }, video, audio)
     }
+
+    internal const val MAX_VIDEO_FRAME_BYTES = 32L * 1024L * 1024L
+
+    /** Parses ffprobe video stream geometry + rotation + nominal fps into upright even target dimensions <= [maxSide]. */
+    fun parseVideoStreamSpec(json: String, maxSide: Int = 854, maxFps: Int = 30): VideoStreamSpec? {
+      val o = try { JSONObject(json) } catch (_: Exception) { return null }
+      val s = o.optJSONArray("streams")?.optJSONObject(0) ?: return null
+      var w = s.optInt("width", 0)
+      var h = s.optInt("height", 0)
+      if (w <= 0 || h <= 0) return null
+      var rot = s.optJSONObject("tags")?.optString("rotate", "")?.toIntOrNull() ?: 0
+      if (rot == 0) {
+        val sides = s.optJSONArray("side_data_list")
+        if (sides != null) {
+          for (i in 0 until sides.length()) {
+            val r = sides.optJSONObject(i)?.optInt("rotation", 0) ?: 0
+            if (r != 0) { rot = r; break }
+          }
+        }
+      }
+      if (Math.abs(rot) % 180 == 90) { val tmp = w; w = h; h = tmp }
+      val clampedMaxSide = maxSide.coerceIn(64, 1280)
+      val scale = minOf(1.0, clampedMaxSide.toDouble() / maxOf(w, h).toDouble())
+      val outW = ((Math.round(w * scale).toInt() / 2) * 2).coerceAtLeast(2)
+      val outH = ((Math.round(h * scale).toInt() / 2) * 2).coerceAtLeast(2)
+      val rateStr = s.optString("r_frame_rate", "")
+      val srcFps = if (rateStr.contains('/')) {
+        val parts = rateStr.split('/')
+        val num = parts.getOrNull(0)?.toDoubleOrNull() ?: 0.0
+        val den = parts.getOrNull(1)?.toDoubleOrNull() ?: 0.0
+        if (num > 0 && den > 0) num / den else 24.0
+      } else {
+        rateStr.toDoubleOrNull()?.takeIf { it > 0 && it.isFinite() } ?: 24.0
+      }
+      val outFps = srcFps.coerceIn(1.0, maxFps.coerceIn(1, 60).toDouble())
+      return VideoStreamSpec(outW, outH, outFps)
+    }
   }
 
-  override fun close() {}
+  override fun close() {
+    closed = true
+    activeProc?.let { p ->
+      runCatching { p.inputStream.close() }
+      runCatching { p.destroyForcibly() }
+    }
+    activeProc = null
+  }
 }
 
 /**
@@ -116,14 +281,29 @@ class FfmpegDecoder(private val ffmpeg: String = "ffmpeg", private val ffprobe: 
  * serves both and the helper can be tried by hand: `echo -e "probe\t/some/file.mp4" | media-apple`.
  */
 class HelperDecoder(private val command: List<String>, override val name: String, private val timeoutS: Long = 300) : MediaDecoder {
-  private var proc: Process? = null
+  private val procLock = Any()
+  @Volatile private var proc: Process? = null
   private var input: DataInputStream? = null
+  @Volatile private var closed = false
 
   @Synchronized private fun ensure(): Pair<Process, DataInputStream> {
-    proc?.takeIf { it.isAlive }?.let { return it to input!! }
-    val p = ProcessBuilder(command).redirectError(ProcessBuilder.Redirect.DISCARD).start()
-    proc = p; input = DataInputStream(BufferedInputStream(p.inputStream, 1 shl 16))
-    return p to input!!
+    synchronized(procLock) {
+      if (closed) throw FormatNotReadable("$name helper closed")
+      proc?.takeIf { it.isAlive }?.let { return it to input!! }
+    }
+    val p = HelperProcs.started(HelperProcs.builder(command).redirectError(ProcessBuilder.Redirect.DISCARD).start())
+    val din = DataInputStream(BufferedInputStream(p.inputStream, 1 shl 16))
+    val keep = synchronized(procLock) {
+      if (closed) false else { proc = p; input = din; true }
+    }
+    if (!keep) {
+      runCatching { p.outputStream.close() }
+      runCatching { p.inputStream.close() }
+      runCatching { p.destroyForcibly() }
+      runCatching { p.waitFor(1, TimeUnit.SECONDS) }
+      throw FormatNotReadable("$name helper closed")
+    }
+    return p to din
   }
 
   @Synchronized private fun <T> call(request: String, readBody: (JSONObject, DataInputStream) -> T): T {
@@ -150,23 +330,95 @@ class HelperDecoder(private val command: List<String>, override val name: String
 
   private fun drainChunks(header: JSONObject, din: DataInputStream) { if (header.optBoolean("chunked", false)) chunks(din) { _, _ -> } }
 
-  override fun probe(file: File): MediaInfo = call("probe\t${file.absolutePath}") { h, _ ->
+  private fun safePath(file: File): String {
+    val path = file.absolutePath
+    if (path.any { it == '\n' || it == '\r' || it == '\t' }) {
+      throw FormatNotReadable("unsupported path characters")
+    }
+    return path
+  }
+
+  override fun probe(file: File): MediaInfo = call("probe\t${safePath(file)}") { h, _ ->
     MediaInfo(if (h.has("durationMs")) h.optLong("durationMs").takeIf { it > 0 } else null, h.optBoolean("hasVideo"), h.optBoolean("hasAudio"))
   }
 
-  override fun frame(file: File, timeMs: Long, maxSide: Int): ByteArray? = call("frame\t${file.absolutePath}\t$timeMs\t$maxSide") { h, din ->
+  override fun frame(file: File, timeMs: Long, maxSide: Int): ByteArray? = call("frame\t${safePath(file)}\t$timeMs\t$maxSide") { h, din ->
     val out = ByteArrayOutputStream()
     if (h.optBoolean("chunked", false)) chunks(din) { b, n -> out.write(b, 0, n) }
     out.toByteArray().takeIf { it.isNotEmpty() }
   }
 
   override fun audio(file: File, startMs: Long, spanMs: Long, sink: (ByteArray, Int) -> Unit) {
-    call("audio\t${file.absolutePath}\t$startMs\t$spanMs") { h, din -> if (h.optBoolean("chunked", false)) chunks(din, sink) }
+    call("audio\t${safePath(file)}\t$startMs\t$spanMs") { h, din -> if (h.optBoolean("chunked", false)) chunks(din, sink) }
   }
 
-  override fun close() { runCatching { proc?.outputStream?.close() }; runCatching { proc?.destroy() }; proc = null }
+  override fun audioPlay(file: File, startMs: Long, spanMs: Long, sink: (ByteArray, Int) -> Unit): Boolean {
+    return try {
+      call("audio_play\t${safePath(file)}\t$startMs\t$spanMs") { h, din -> if (h.optBoolean("chunked", false)) chunks(din, sink) }
+      true
+    } catch (e: FormatNotReadable) {
+      if (e.message == "bad request") false else throw e
+    }
+  }
+
+  override fun videoStream(
+    file: File,
+    startMs: Long,
+    spanMs: Long,
+    maxSide: Int,
+    maxFps: Int,
+    onHeader: (VideoStreamSpec) -> Unit,
+    onFrame: (ptsMs: Long, bgra: ByteArray, length: Int) -> Unit,
+  ): Boolean {
+    return try {
+      call("video_stream\t${safePath(file)}\t$startMs\t$spanMs\t$maxSide\t$maxFps") { h, din ->
+        val w = h.optInt("width", 0)
+        val hPx = h.optInt("height", 0)
+        val fps = h.optDouble("fps", 30.0).takeIf { it.isFinite() && it > 0.0 } ?: 30.0
+        val frameBytesLong = w.toLong() * hPx.toLong() * 4L
+        if (w !in 2..4096 || hPx !in 2..4096 || frameBytesLong <= 0L || frameBytesLong > FfmpegDecoder.MAX_VIDEO_FRAME_BYTES) {
+          drainChunks(h, din)
+          throw FormatNotReadable("invalid video stream dimensions ${w}x$hPx")
+        }
+        val frameBytes = frameBytesLong.toInt()
+        onHeader(VideoStreamSpec(w, hPx, fps))
+        if (h.optBoolean("chunked", false)) {
+          val expectedChunk = frameBytes + 8
+          val buf = ByteArray(frameBytes)
+          while (true) {
+            val n = din.readInt()
+            if (n <= 0) break
+            if (n != expectedChunk) throw java.io.IOException("unexpected video frame chunk $n != $expectedChunk")
+            val ptsMs = din.readLong()
+            din.readFully(buf, 0, frameBytes)
+            onFrame(ptsMs, buf, frameBytes)
+          }
+        }
+      }
+      true
+    } catch (e: FormatNotReadable) {
+      if (e.message == "bad request") false else throw e
+    }
+  }
+
+  override fun close() {
+    val p = synchronized(procLock) {
+      closed = true
+      val cur = proc
+      proc = null
+      cur
+    }
+    if (p != null) {
+      runCatching { p.outputStream.close() }
+      runCatching { p.inputStream.close() }
+      runCatching { p.destroyForcibly() }
+      runCatching { p.waitFor(1, TimeUnit.SECONDS) }
+    }
+  }
 
   companion object {
+    private const val MAX_LINE_BYTES = 64 * 1024
+
     /** One line of ASCII/UTF-8 up to the newline, byte by byte (a buffered reader would swallow the binary that follows). */
     fun readLine(din: InputStream): String? {
       val b = ByteArrayOutputStream()
@@ -174,6 +426,7 @@ class HelperDecoder(private val command: List<String>, override val name: String
         val c = din.read()
         if (c < 0) return if (b.size() == 0) null else b.toString(Charsets.UTF_8)
         if (c == '\n'.code) return b.toString(Charsets.UTF_8).trimEnd('\r')
+        if (b.size() >= MAX_LINE_BYTES) throw java.io.IOException("helper header exceeded $MAX_LINE_BYTES bytes")
         b.write(c)
       }
     }
@@ -214,10 +467,16 @@ object MediaDecoders {
 
   /** ffmpeg and ffprobe both answer `-version` (the two programs come together in every package; one without the other cannot read the length). */
   fun ffmpegPresent(): Boolean = listOf("ffmpeg", "ffprobe").all { tool ->
+    var proc: Process? = null
     try {
-      val p = ProcessBuilder(tool, "-version").redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD).start()
+      val p = Politeness.Cpu.track(ProcessBuilder(tool, "-version").redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD).start())
+      proc = p
       p.waitFor(5, TimeUnit.SECONDS) && p.exitValue() == 0
-    } catch (_: Exception) { false }
+    } catch (_: Exception) {
+      false
+    } finally {
+      proc?.let { p -> if (p.isAlive) p.destroyForcibly() }
+    }
   }
 
   private fun appleHelper(dir: File): File {
@@ -229,7 +488,7 @@ object MediaDecoders {
   private fun buildApple(source: File, dir: File): File {
     val bin = File(dir, "media-apple")
     if (!bin.exists() || bin.lastModified() < source.lastModified()) {
-      val p = ProcessBuilder("swiftc", "-O", source.absolutePath, "-o", bin.absolutePath).redirectErrorStream(true).start()
+      val p = Politeness.Cpu.track(ProcessBuilder("swiftc", "-O", source.absolutePath, "-o", bin.absolutePath).redirectErrorStream(true).start())
       val log = p.inputStream.bufferedReader().readText()
       check(p.waitFor() == 0) { "swiftc failed: $log" }
     }

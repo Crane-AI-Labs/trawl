@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Document</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Foto</string>
+  <string name="kind_screenshot">Captura de pantalla</string>
+  <string name="kind_video">Vídeo</string>
+  <string name="kind_audio">Àudio</string>
+  <string name="kind_other">Fitxer</string>
+  <string name="filter_all">Tot</string>
+  <string name="filter_photos">Fotos</string>
+  <string name="filter_screenshots">Captures</string>
+  <string name="filter_videos">Vídeos</string>
+  <string name="filter_documents">Documents</string>
+  <string name="filter_audio">Àudio</string>
+  <string name="kind_plural_screenshots">Captures de pantalla</string>
+  <string name="kind_plural_photos">Fotos</string>
+  <string name="kind_plural_documents">Documents i PDF</string>
+  <string name="kind_plural_videos">Vídeos</string>
+  <string name="kind_plural_audio">Àudio</string>
+  <string name="section_photos_videos">Fotos i vídeos</string>
+  <string name="section_documents_text">Documents i text</string>
+  <string name="section_recent_documents">Documents recents</string>
+  <string name="section_recent_photos_videos">Fotos i vídeos recents</string>
+  <string name="badge_page">p. %1$d</string>
+  <string name="badge_at_time">a %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d pàgina</item>
+    <item quantity="other">%d pàgines</item>
+  </plurals>
+  <string name="action_open">Obre</string>
+  <string name="action_share">Comparteix</string>
+  <string name="action_copy">Copia</string>
+  <string name="action_show_folder">Mostra a la carpeta</string>
+  <string name="action_more">Més accions</string>
+  <string name="snack_copied">Copiat</string>
+  <string name="meter_title_not_started">Encara no llegeix</string>
+  <string name="meter_title_scanning">Explorant el telèfon</string>
+  <string name="meter_title_indexing">Aprenent els teus fitxers</string>
+  <string name="meter_title_needs_models">Esperant els models de cerca</string>
+  <string name="meter_title_up_to_date">Tot al dia</string>
+  <string name="meter_title_error">Alguna cosa ha anat malament</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> començarà tan bon punt pugui veure els teus fitxers.</string>
+  <string name="meter_sub_scanning">S\'han trobat %1$s fitxers fins ara.</string>
+  <string name="meter_sub_names_first">Primer noms i paraules, perquè ja puguis cercar.</string>
+  <string name="meter_sub_progress_eta">%1$s de %2$s compresos · falten uns %3$s</string>
+  <string name="meter_sub_progress_estimating">%1$s de %2$s compresos · calculant quant falta</string>
+  <string name="meter_sub_needs_charger">Noms i paraules ara. El significat comença quan carreguis el telèfon.</string>
+  <string name="meter_sub_needs_models">Noms i paraules ja funcionen. El significat començarà quan els models siguin al telèfon.</string>
+  <string name="meter_sub_reembed">Actualitzant fotos per al nou model: %1$s de %2$s. La cerca continua funcionant.</string>
+  <string name="meter_sub_reembed_eta">Actualitzant fotos per al nou model: %1$s de %2$s · falten uns %3$s</string>
+  <string name="meter_sub_reembed_battery">Actualitzant fotos per al nou model: %1$s de %2$s. La resta continua quan carreguis.</string>
+  <string name="meter_sub_light_reading">Llegint les fotos per a una cerca ràpida. La qualitat completa acaba quan carreguis.</string>
+  <string name="meter_sub_light_done">Ja es pot cercar tot. La qualitat completa acaba quan carreguis.</string>
+  <string name="meter_sub_paused">%1$s de %2$s compresos. La cerca continua funcionant.</string>
+  <string name="meter_sub_up_to_date">%1$s fitxers llestos per cercar.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">%1$s fitxers llestos per cercar. %2$d no s\'ha pogut llegir, però encara el pots trobar pel nom.</item>
+    <item quantity="other">%1$s fitxers llestos per cercar. %2$d no s\'han pogut llegir, però encara els pots trobar pel nom.</item>
+  </plurals>
+  <string name="meter_sub_error">Toca per veure els detalls.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d per cent comprès.</string>
+  <string name="meter_open_details">Mostra els detalls de lectura</string>
+  <string name="pause_not_charging">Esperant el carregador</string>
+  <string name="pause_not_charging_detail">Llegir-ho tot a qualitat completa consumeix molta bateria, així que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fa aquesta part quan el telèfon carrega. Mentrestant la cerca funciona.</string>
+  <string name="pause_too_hot">Refredant-se</string>
+  <string name="pause_too_hot_detail">El telèfon està calent, així que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fa una pausa per protegir-lo. Continuarà tot sol quan es refredi.</string>
+  <string name="pause_battery_low">Bateria baixa</string>
+  <string name="pause_battery_low_detail">La bateria està per sota del 30%%, així que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> només llegeix noms i paraules per estalviar energia. Continuarà tot sol quan carregui.</string>
+  <string name="pause_user">En pausa per decisió teva</string>
+  <string name="pause_user_detail">La lectura està en pausa. La cerca continua funcionant amb el que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ha après fins ara.</string>
+  <string name="pause_no_permission">Cal accés als teus fitxers</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> no pot veure els teus fitxers fins que permetis l\'accés a tots els fitxers. Només els llegeix i mai no canvia res.</string>
+  <string name="pause_storage_low">L\'emmagatzematge del telèfon és gairebé ple</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> necessita una mica d\'espai per guardar l\'índex. Allibera espai i continuarà.</string>
+  <string name="action_pause">Pausa</string>
+  <string name="action_resume">Reprèn</string>
+  <string name="action_read_on_battery">Llegeix amb bateria igualment</string>
+  <string name="action_allow_access">Permet l\'accés</string>
+  <string name="action_free_space">Allibera espai</string>
+  <string name="action_retry">Torna-ho a provar</string>
+  <string name="eta_under_minute">menys d\'un minut</string>
+  <string name="eta_minutes">%d min</string>
+  <string name="eta_hours_single">%d h</string>
+  <string name="eta_hours_range">de %1$d a %2$d h</string>
+  <string name="eta_while_charging">%1$s carregant</string>
+  <string name="sheet_title">Llegint els teus fitxers</string>
+  <string name="sheet_detail_up_to_date">Cada fitxer que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pot veure està llest. Els nous s\'afegeixen a mesura que apareixen.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> està fent una llista dels teus fitxers. Això triga un o dos minuts.</string>
+  <string name="sheet_detail_light_on_battery">Ara es llegeixen noms i paraules i es fa una ullada ràpida a les fotos, així que la cerca ja funciona. La qualitat completa, que dona els millors resultats, acaba quan carreguis.</string>
+  <string name="sheet_detail_needs_charger">Ara es llegeixen noms i paraules, així que la cerca ja funciona. Entendre de què tracten fotos i documents comença quan el telèfon carrega.</string>
+  <string name="sheet_detail_needs_models">Ara es llegeixen noms i paraules, així que la cerca ja funciona. Entendre de què tracten fotos i documents comença quan els models de cerca siguin al telèfon. Carregar no ho començarà abans.</string>
+  <string name="sheet_detail_indexing">Els noms i paraules van primer, així que la cerca funciona gairebé de seguida. Entendre de què tracten fotos i documents triga més i es fa millor carregant durant la nit.</string>
+  <string name="sheet_detail_error">La lectura s\'ha aturat de manera inesperada. Els resultats anteriors estan segurs.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> encara no ha començat a llegir.</string>
+  <string name="sheet_by_kind">Per tipus de fitxer</string>
+  <string name="sheet_reading_now">Llegint ara</string>
+  <string name="sheet_resumes_by_itself">Continua tot sol quan això es resolgui.</string>
+  <string name="level_searchable">Cercable per nom i paraules</string>
+  <string name="level_searchable_hint">Ràpid. Et permet trobar un fitxer pel que hi ha escrit.</string>
+  <string name="level_understood">Comprès per significat</string>
+  <string name="level_understood_hint">Més lent. Et permet trobar un fitxer pel tema de què tracta.</string>
+  <string name="level_quicklook">Ullada ràpida: fotos i vídeos</string>
+  <string name="level_quicklook_hint">Ràpid. Un model més petit troba fotos pel que mostren, per a cerques en anglès. El detall complet el substitueix a mesura que es comprèn cada foto.</string>
+  <string name="meter_quicklook">Ullada ràpida: %1$s de %3$s fotos · Detall complet: %2$s de %3$s</string>
+  <string name="level_a11y">%1$s: %2$s de %3$s</string>
+  <string name="count_of">%1$s de %2$s</string>
+  <string name="stat_time_left">Temps restant</string>
+  <string name="stat_speed">Velocitat</string>
+  <string name="stat_index_size">Mida de l\'índex</string>
+  <string name="stat_model_size">Mida del model</string>
+  <string name="stat_when_charging">Comença en carregar</string>
+  <string name="stat_estimating">Calculant</string>
+  <string name="stat_measuring">Mesurant</string>
+  <string name="stat_done">Fet</string>
+  <string name="stat_rate_value">%1$s fitxers/h</string>
+  <string name="onb_next">Següent</string>
+  <string name="onb_back">Enrere</string>
+  <string name="onb_start">Inicia <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> necessita accés a tots els fitxers abans de començar</string>
+  <string name="onb_allow_access">Permet l\'accés als fitxers</string>
+  <string name="onb_page_of">Pas %1$d de %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> troba els teus documents, fotos i captures pel que diuen i mostren.</string>
+  <string name="welcome_point_ai_body">La IA que entén els teus fitxers funciona en aquest telèfon. No s\'envia res a cap servidor.</string>
+  <string name="welcome_point_reads_title">Només llegeix els teus fitxers</string>
+  <string name="welcome_point_reads_body">Mai no modifica, mou ni elimina res. Pots esborrar el que ha après en qualsevol moment.</string>
+  <string name="onb_choose_folders">Tria carpetes</string>
+  <string name="onb1_eyebrow">Privat per disseny</string>
+  <string name="onb1_title">Els teus fitxers mai no surten d\'aquest telèfon.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> troba documents, PDF, captures, fotos, mems i vídeos pel que diuen i pel que mostren. Tot passa aquí, en aquest telèfon.</string>
+  <string name="onb1_point_internet_title">Sense permís d\'internet</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> no es pot connectar a internet de cap manera. El mateix Android impedeix que enviï res fora.</string>
+  <string name="onb1_point_model_title">La IA viu al teu telèfon</string>
+  <string name="onb1_point_model_body">El model que entén els teus fitxers, EmbeddingGemma 2 de Google, s\'executa en aquest telèfon. No s\'envia res a cap servidor.</string>
+  <string name="onb1_point_delete_title">Tu tens el control</string>
+  <string name="onb1_point_delete_body">Omet qualsevol carpeta o esborra tot el que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ha après quan vulguis.</string>
+  <string name="onb2_eyebrow">Què passa després</string>
+  <string name="onb2_title">La cerca funciona en minuts. Entendre-ho tot porta una nit.</string>
+  <string name="onb2_step1_title">En pocs minuts</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fa una llista dels teus fitxers i n\'aprèn els noms i les paraules que contenen. Ja pots cercar de seguida.</string>
+  <string name="onb2_step2_title">Durant les hores següents</string>
+  <string name="onb2_step2_body">Després aprèn de què tracta cada foto i document, perquè una cerca com «rebut quotes escola» trobi el fitxer adequat encara que no contingui aquestes paraules. Això és una feina lenta per a un telèfon.</string>
+  <string name="onb2_step3_title">Sobretot mentre carrega</string>
+  <string name="onb2_step3_body">Per estalviar bateria, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fa la part pesada al carregador. Deixa\'l endollat una nit. Pots veure el progrés, pausar-ho o canviar-ho quan vulguis.</string>
+  <string name="onb3_eyebrow">Dos permisos</string>
+  <string name="onb3_title">Deixa que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vegi els teus fitxers</string>
+  <string name="onb3_files_title">Accés a tots els fitxers</string>
+  <string name="onb3_files_body">Necessari per veure fitxers de totes les carpetes, com els documents de WhatsApp. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> només llegeix. Mai no modifica, mou ni elimina res.</string>
+  <string name="onb3_files_action">Obre la configuració</string>
+  <string name="onb3_files_granted">Permès</string>
+  <string name="onb3_files_hint">A la llista que s\'obre, activa «Permet l\'accés per gestionar tots els fitxers» i torna enrere.</string>
+  <string name="onb3_notif_title">Notificacions (opcional)</string>
+  <string name="onb3_notif_body">Només perquè <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> t\'avisi quan acabi de llegir. Res més.</string>
+  <string name="onb3_notif_action">Permet</string>
+  <string name="onb3_notif_granted">Permès</string>
+  <string name="onb4_eyebrow">Extres opcionals</string>
+  <string name="onb4_title">Vols afegir extres?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> funciona sense ells. Cadascun millora una funció. Cada extra és un fitxer que copies a Baixades, perquè <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mai no es connecta a internet.</string>
+  <string name="onb4_add">Afegeix</string>
+  <string name="onb4_not_now">Ara no</string>
+  <string name="onb4_added">Afegit</string>
+  <string name="onb4_skipped">Omès. El pots afegir més endavant.</string>
+  <string name="onb4_footer">Ho pots canviar més endavant a Configuració → Complements.</string>
+  <string name="search_hint">Cerca als teus fitxers</string>
+  <string name="search_hint_a11y">Cerca als teus fitxers pel que diuen o mostren</string>
+  <string name="search_clear">Esborra la cerca</string>
+  <string name="search_searching">Cercant</string>
+  <string name="search_settings">Configuració</string>
+  <string name="search_nothing_title">No s\'ha trobat res</string>
+  <string name="search_nothing_body">Cap fitxer coincideix amb «%1$s».</string>
+  <string name="search_nothing_try_all">Prova amb menys paraules o unes altres, o cerca a Tot.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> encara està aprenent els teus fitxers, així que això pot canviar. Torna-ho a provar més tard.</string>
+  <string name="search_repairing_note">La cerca s\'està reparant sola. Els noms i paraules continuen funcionant; la cerca per significat tornarà en uns minuts.</string>
+  <string name="search_incomplete_note">Els noms i paraules ja funcionen. La cerca per significat encara s\'està aprenent, així que poden aparèixer més resultats.</string>
+  <string name="search_incomplete_note_charger">Els noms i paraules ja funcionen. La cerca per significat (com «moto» per a una foto d\'una motocicleta) comença quan carreguis el telèfon.</string>
+  <string name="search_weak_toggle">Coincidències més febles (%1$d)</string>
+  <string name="search_weak_only">Sense coincidències fortes. Aquestes són les més properes.</string>
+  <string name="search_weak_expand">Mostra coincidències més febles</string>
+  <string name="search_weak_collapse">Amaga coincidències més febles</string>
+  <string name="search_fresh_title">Encara no hi ha res per mostrar</string>
+  <string name="search_fresh_body">Tan bon punt <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vegi els teus fitxers, els més nous apareixeran aquí. Escriu a dalt per cercar.</string>
+  <string name="search_recent_empty_filter">Encara no hi ha fitxers d\'aquest tipus.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> encara no pot veure els teus fitxers</string>
+  <string name="access_banner_body">Permet l\'accés a tots els fitxers perquè els pugui llegir. Mai no canvia res.</string>
+  <string name="snack_no_app">Cap aplicació d\'aquest telèfon pot obrir aquest fitxer.</string>
+  <string name="snack_sample">Aquest és un fitxer de mostra i no es pot obrir.</string>
+  <string name="settings_title">Configuració</string>
+  <string name="settings_back">Enrere</string>
+  <string name="settings_section_reading">Lectura</string>
+  <string name="learn_speed_title">Velocitat d\'aprenentatge</string>
+  <string name="learn_gentle">Suau</string>
+  <string name="learn_gentle_hint">Només llegeix carregant, amb menys fils. Menys bateria i escalfor; els fitxers nous esperen el carregador.</string>
+  <string name="learn_balanced">Equilibrada</string>
+  <string name="learn_balanced_hint">L\'opció habitual. Al carregador llegeix tota la galeria; amb bateria només processa fitxers nous i ullada ràpida.</string>
+  <string name="learn_fast">Ràpida</string>
+  <string name="learn_fast_hint">Ho llegeix tot també amb bateria i només espera mentre fas servir una altra aplicació. Acaba abans, gasta més bateria i escalfa més.</string>
+  <string name="settings_section_kinds">Què cal llegir</string>
+  <string name="settings_recordings">Notes de veu i gravacions</string>
+  <string name="settings_recordings_hint">Llegeix el que s\'ha dit i el que se sent, perquè hi puguis cercar.</string>
+  <string name="settings_deeper">Cerca de so més profunda (lenta): música i altres sons</string>
+  <string name="settings_deeper_hint">Troba sons pel com sonen, no només per paraules. Costa uns 15 segons de lectura per cada minut de so en un telèfon bàsic.</string>
+  <string name="settings_section_addons">Complements</string>
+  <string name="addons_intro">Extres opcionals que milloren la cerca. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mai no es connecta a internet, així que cadascun és un fitxer que primer copies a Baixades. Tot es queda en aquest telèfon.</string>
+  <string name="addons_status_not_added">No afegit</string>
+  <string name="addons_status_adding">Afegint</string>
+  <string name="addons_status_added">Afegit</string>
+  <string name="addons_status_soon">Properament</string>
+  <string name="addons_size">Mida: %1$s</string>
+  <string name="addons_add">Afegeix</string>
+  <string name="addons_add_with_size">Afegeix (%1$s)</string>
+  <string name="addons_remove">Elimina, allibera %1$s</string>
+  <string name="addons_on">Activat</string>
+  <string name="addons_off">Desactivat</string>
+  <string name="addons_adding_pct">Comprovant i afegint… %1$d%%</string>
+  <string name="addons_adding">Comprovant i afegint…</string>
+  <string name="addons_try_again">Torna-ho a provar</string>
+  <string name="addons_soon_hint">Encara no està llest. Apareixerà aquí quan ho estigui.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> no ha trobat %1$s a Baixades. Copia\'l allà i torna-ho a provar.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> necessita accés a tots els fitxers per llegir Baixades. Activa\'l i torna-ho a provar.</string>
+  <string name="addons_problem_bad">El fitxer de Baixades està malmès o no és el correcte, així que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> no l\'ha fet servir. Torna\'l a copiar i prova-ho de nou.</string>
+  <string name="addons_problem_unavailable">Aquest complement encara no es pot afegir en aquesta versió.</string>
+  <string name="addons_add_title">Afegeix %1$s</string>
+  <string name="addons_add_install">Instal·la</string>
+  <string name="addons_download_browser">Baixa al navegador</string>
+  <string name="addons_download_return_hint">Quan el fitxer acabi de baixar-se a Baixades, torna aquí i toca Instal·la.</string>
+  <string name="addons_no_browser">No s\'ha trobat cap navegador per obrir l\'enllaç de baixada.</string>
+  <string name="addons_remove_title">Vols eliminar %1$s?</string>
+  <string name="addons_remove_body">Això allibera %1$s i el desactiva. Les paraules i significats que <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ja ha après es mantenen fins que aquests fitxers es tornin a llegir. El pots tornar a afegir quan vulguis.</string>
+  <string name="addons_remove_confirm">Elimina</string>
+  <string name="settings_section_excluded">Carpetes omeses</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> no llegirà res del que hi hagi dins d\'aquestes carpetes.</string>
+  <string name="settings_excluded_empty">Cap. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> llegeix totes les carpetes que pot veure.</string>
+  <string name="settings_excluded_remove">Deixa d\'ometre %1$s</string>
+  <string name="settings_excluded_bad">Aquesta carpeta no es pot triar des d\'aquí. Tria\'n una a l\'emmagatzematge principal del telèfon.</string>
+  <string name="onb_scope_eyebrow">La teva tria</string>
+  <string name="scope_title">On vols que cerqui <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="scope_intro">Desactiva tot allò que no vulguis trobar. Els seus fitxers surten de la cerca a l\'instant, i tornen si ho tornes a activar.</string>
+  <string name="scope_counts_unknown">El nombre de fitxers apareix tan bon punt <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pugui veure els teus fitxers.</string>
+  <string name="scope_private">Les carpetes ocultes, les carpetes amb .nomedia i les carpetes privades d\'altres aplicacions no es llegeixen mai.</string>
+  <string name="scope_added_title">Carpetes que has afegit</string>
+  <string name="scope_add">Afegeix una carpeta</string>
+  <string name="scope_added_remove">Deixa de cercar a %1$s</string>
+  <string name="scope_exclude">Exclou una carpeta</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d fitxer era massa gran per a la memòria d\'aquest telèfon i s\'ha omès. Tota la resta es pot cercar.</item>
+    <item quantity="other">%1$d fitxers eren massa grans per a la memòria d\'aquest telèfon i s\'han omès. Tota la resta es pot cercar.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d fitxer no s\'ha pogut llegir (malmès o un format que aquest telèfon no pot obrir). Encara el pots trobar pel nom.</item>
+    <item quantity="other">%1$d fitxers no s\'han pogut llegir (malmesos o un format que aquest telèfon no pot obrir). Encara els pots trobar pel nom.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s fitxer</item>
+    <item quantity="other">%1$s fitxers</item>
+  </plurals>
+  <string name="scope_group_camera">Càmera</string>
+  <string name="scope_group_screenshots">Captures de pantalla</string>
+  <string name="scope_group_whatsapp_images">Imatges de WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Vídeos de WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Documents de WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Notes de veu de WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Estat de WhatsApp</string>
+  <string name="scope_group_downloads">Baixades</string>
+  <string name="scope_group_documents">Documents</string>
+  <string name="scope_group_music">Música i gravacions</string>
+  <string name="scope_group_other">Altres carpetes</string>
+  <string name="settings_section_storage">Emmagatzematge usat</string>
+  <string name="settings_storage_index">Índex de cerca</string>
+  <string name="settings_storage_model">Model d\'IA</string>
+  <string name="settings_delete">Esborra tot el que sap <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="settings_delete_hint">Esborra el que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ha llegit dels teus fitxers i els fitxers temporals. Els teus fitxers no es toquen.</string>
+  <string name="settings_delete_title">Vols esborrar tot el que sap <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> esborra ara l\'índex dels teus fitxers: els noms, les paraules dels documents, el text llegit en fotos i captures, la veu transcrita de vídeos i notes de veu, i el que la IA ha anotat sobre cada fitxer. Els fitxers temporals i els informes de problemes també s\'eliminen.\n\nEls teus fitxers no es toquen. La configuració es manté, incloses les carpetes que vas ometre.\n\nDesprés <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> deixa de llegir. La cerca queda buida fins que toquis Reprèn.</string>
+  <string name="settings_delete_done">S\'han esborrat %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> està en pausa fins que toquis Reprèn.</string>
+  <string name="settings_storage_model_hint">Necessari per a la cerca per significat.</string>
+  <string name="settings_storage_index_hint">La base de dades i el seu registre.</string>
+  <string name="settings_storage_estimate">Quan s\'hagin llegit tots els fitxers</string>
+  <string name="settings_storage_estimate_value">Uns %1$s</string>
+  <string name="settings_storage_memory">Memòria en cercar</string>
+  <string name="settings_storage_memory_hint">Només s\'ocupa mentre <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> està obert. Uns %1$s quan s\'hagin llegit tots els fitxers.</string>
+  <string name="settings_storage_remove">Elimina</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mai no fa servir dades mòbils: no té accés a internet.</string>
+  <string name="settings_delete_confirm">Esborra</string>
+  <string name="settings_cancel">Cancel·la</string>
+  <string name="settings_section_appearance">Aparença</string>
+  <string name="settings_theme_system">Sistema</string>
+  <string name="settings_theme_light">Clar</string>
+  <string name="settings_theme_dark">Fosc</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> s\'ha aturat de manera inesperada. Vols enviar un informe per ajudar a arreglar-ho?</string>
+  <string name="report_card_body">L\'informe no conté noms de fitxer, cerques ni text dels teus fitxers. Primer el llegeixes tu, i no s\'envia res fins que premis Envia a la teva aplicació de correu.</string>
+  <string name="report_send">Envia</string>
+  <string name="report_not_now">Ara no</string>
+  <string name="report_view">Mostra l\'informe</string>
+  <string name="report_close">Tanca</string>
+  <string name="report_send_email">Envia per correu</string>
+  <string name="report_send_whatsapp">Envia per WhatsApp</string>
+  <string name="report_send_whatsapp_file">Envia l\'informe complet per WhatsApp</string>
+  <string name="report_no_email">No s\'ha trobat cap aplicació de correu en aquest telèfon. Fes servir Mostra l\'informe per llegir-lo o instal·la una aplicació de correu.</string>
+  <string name="report_no_whatsapp">No s\'ha pogut obrir WhatsApp.</string>
+  <string name="report_building">Preparant l\'informe…</string>
+  <string name="report_dialog_title">Informe de problema</string>
+  <string name="report_dialog_hint">Això és tot el que s\'enviaria. Els teus fitxers, carpetes i cerques no hi són.</string>
+  <string name="settings_section_report">Informa d\'un problema</string>
+  <string name="settings_report_hint">Obre la teva aplicació de correu amb un informe llest per enviar. Conté la versió del telèfon i de <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, i qualsevol error que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hagi vist, sense noms de fitxer, cerques ni text dels teus fitxers. Primer el llegeixes tu i no s\'envia res fins que premis Envia allà.</string>
+  <string name="settings_report_note">Què ha anat malament? (opcional)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> guarda com a màxim 10 informes en aquest telèfon, uns 100 KB. «Esborra tot el que sap <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>» els elimina.</string>
+  <string name="settings_section_about">Quant a</string>
+  <string name="settings_about_version">Versió %1$s</string>
+  <string name="settings_about_model">La cerca funciona amb EmbeddingGemma 2 de Google (Apache 2.0), totalment en aquest telèfon.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> no té permís d\'internet. Els teus fitxers i el que n\'aprèn mai no surten del telèfon.</string>
+  <string name="settings_about_maker">Fet per Crane AI Labs.</string>
+  <string name="settings_check_updates">Cerca actualitzacions</string>
+  <string name="settings_check_updates_hint">Obre la pàgina de baixades al navegador.</string>
+  <string name="settings_licences">Llicències i crèdits</string>
+  <string name="licences_title">Llicències i crèdits</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> es basa en la feina de sota. Aquests avisos són obligatoris per les llicències, i també són la nostra manera de donar les gràcies.</string>
+  <string name="licences_section_required">Avisos</string>
+  <string name="licences_section_components">Tota la resta a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Textos complets de les llicències</string>
+  <string name="licences_show">Mostra el text complet</string>
+  <string name="licences_hide">Amaga el text complet</string>
+  <string name="settings_close">Tanca</string>
+  <string name="section_apps">Aplicacions</string>
+  <string name="app_badge_label">App</string>
+  <string name="app_open_failed">No s\'ha pogut obrir %1$s.</string>
+  <string name="bg_title">Aquest telèfon posa aplicacions en pausa</string>
+  <string name="bg_body">Alguns telèfons, inclòs aquest, posen les aplicacions en pausa quan s\'apaga la pantalla, així que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aprèn mentre està obert. Per aprendre una galeria gran, fes servir Continua aprenent al carregador durant la nit.</string>
+  <string name="bg_open">Obre la configuració del telèfon</string>
+  <string name="bg_settings_section">En aquest telèfon</string>
+  <string name="bg_settings_hint">Alguns telèfons, inclòs aquest, posen les aplicacions en pausa quan s\'apaga la pantalla, així que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aprèn mentre està obert. Per a una galeria gran, fes servir Continua aprenent al carregador. La configuració del telèfon de sota només deixa que l\'aplicació torni a iniciar-se després d\'un reinici.</string>
+  <string name="bgs_title">Samsung pot aturar aquesta aplicació a la nit</string>
+  <string name="bgs_body">Els telèfons Samsung poden adormir o tancar aplicacions a la nit, fent que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> deixi d\'aprendre els teus fitxers. A Bateria, tria Sense restriccions per a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Obre la configuració de bateria</string>
+  <string name="bgx_title">Deixa que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> continuï llegint quan no l\'uses</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> llegeix els teus fitxers en segon pla i s\'atura cada vegada que fas servir una altra aplicació. Això només evita que Android l\'adormi.</string>
+  <string name="bgx_allow">Permet la lectura en segon pla</string>
+  <string name="bgx_not_now">Ara no</string>
+  <string name="bgx_granted">Permès. Android no l\'adormirà.</string>
+  <string name="bgx_denied">No permès. Ho pots canviar més endavant a Configuració.</string>
+  <string name="bgx_page_hint">A la pàgina que s\'ha obert, tria «Sense restriccions» (en alguns telèfons «No optimitzada») i torna enrere.</string>
+  <string name="bento_offline_badge">FORA DE LÍNIA</string>
+  <string name="bento_filter_by_kind">FILTRA PER TIPUS</string>
+  <string name="bento_files_offline">%1$s FITXERS FORA DE LÍNIA</string>
+  <string name="bento_total_files_compact">%1$s fitxers</string>
+  <string name="bento_open_filters">Obre filtres i ordre</string>
+  <string name="bento_close_filters">Tanca els filtres</string>
+  <string name="bento_expand_search">Desplega la barra de cerca</string>
+  <string name="bento_search_placeholder_pill">Cerca</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Barra de cerca minimitzada, %1$s, %2$s. Toca per desplegar.</string>
+  <string name="bento_more_sorts">Més opcions d\'ordre</string>
+  <string name="bento_sheet_dismiss_desc">Tanca el panell de filtres</string>
+  <string name="topics_title">Temes</string>
+  <string name="topics_subtitle">Col·leccions automàtiques entre les teves carpetes — sense moure cap fitxer</string>
+  <string name="topics_header_summary">%1$s temes · %2$s fitxers</string>
+  <string name="topics_card_meta">%1$s fitxers · %2$s carpetes</string>
+  <string name="topics_loading">Buscant temes entre els teus fitxers…</string>
+  <string name="topics_refresh">Actualitza els temes</string>
+  <string name="topics_empty_title">Encara no hi ha temes</string>
+  <string name="topics_empty_body">A mesura que la biblioteca acabi de llegir fitxers, els documents i fotos relacionats apareixeran aquí automàticament.</string>
+  <string name="clean_retry">Torna-ho a provar</string>
+  <string name="organize_title">Organitza</string>
+  <string name="organize_subtitle">Previsualitza carpetes intel·ligents abans de moure res</string>
+  <string name="organize_storage_label">Emmagatzematge</string>
+  <string name="organize_strategy_smart">Carpetes intel·ligents</string>
+  <string name="organize_strategy_type">Per tipus de fitxer</string>
+  <string name="organize_strategy_date">Per data</string>
+  <string name="organize_access_needed">Permet l\'accés a tots els fitxers perquè <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pugui moure fitxers dins de carpetes de manera neta.</string>
+  <string name="organize_allow_access">Permet l\'accés</string>
+  <string name="organize_scanning">Preparant suggeriments de carpetes…</string>
+  <string name="organize_no_folders">Encara no hi ha carpetes llestes per organitzar.</string>
+  <string name="organize_nothing_to_move">Aquesta carpeta ja sembla ben ordenada.</string>
+  <string name="organize_plan_summary">%1$s fitxers en %2$s carpetes</string>
+  <string name="organize_badge_existing">Carpeta existent</string>
+  <string name="organize_badge_new">Carpeta nova</string>
+  <string name="organize_folder_count">%1$s fitxers</string>
+  <string name="organize_apply_cta">Organitza %1$s fitxers</string>
+  <string name="organize_applying">Organitzant…</string>
+  <string name="organize_undo">Desfés</string>
+  <string name="organize_applied_summary">S\'han organitzat %1$s fitxers.</string>
+  <string name="organize_undone_summary">S\'han retornat %1$s fitxers on eren.</string>
+  <string name="datamap_title">El teu mapa de dades</string>
+  <string name="datamap_counts">%1$s fitxers · %2$s constel·lacions</string>
+  <string name="datamap_controls_hint">Arrossega per girar · Pessiga per fer zoom · Toca una estrella</string>
+  <string name="datamap_reset_view">Restableix la vista</string>
+  <string name="datamap_close">Tanca el mapa de dades</string>
+  <string name="datamap_loading">Cartografiant la teva biblioteca…</string>
+  <string name="datamap_empty_title">El teu cel encara està tranquil</string>
+  <string name="datamap_empty_body">Quan s\'hagin llegit més fitxers, les constel·lacions de la teva biblioteca apareixeran aquí.</string>
+  <string name="datamap_open_file">Obre</string>
+  <string name="datamap_all_stars">Tot</string>
+  <string name="datamap_zoom_in">Apropa</string>
+  <string name="datamap_zoom_out">Allunya</string>
+  <string name="bento_tools_heading">COL·LECCIONS &amp; NETEJA</string>
+  <string name="top_clean_action">Neteja</string>
+  <string name="clean_hub_title">Neteja</string>
+  <string name="clean_hub_tab_clean">Neteja</string>
+  <string name="clean_hub_tab_organize">Organitza</string>
+  <string name="clean_hub_refresh">Torna a escanejar</string>
+  <string name="clean_scanning">Buscant espai que pots alliberar…</string>
+  <string name="clean_hero_reclaim_title">Allibera fins a %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s còpies extra &amp; captures antigues llestes per revisar</string>
+  <string name="clean_hero_large_only_title">%1$s en fitxers grans</string>
+  <string name="clean_hero_large_only_subtitle">No s\'han trobat duplicats — revisa %1$s fitxers grans si necessites espai</string>
+  <string name="clean_hero_tidy_title">El teu emmagatzematge sembla net</string>
+  <string name="clean_hero_tidy_subtitle">No s\'han trobat còpies duplicades, ràfegues ni captures antigues.</string>
+  <string name="clean_hero_cta_duplicates">Revisa duplicats</string>
+  <string name="clean_hero_cta_similar">Revisa fotos semblants</string>
+  <string name="clean_hero_cta_screenshots">Revisa captures antigues</string>
+  <string name="clean_hero_cta_large">Revisa fitxers grans</string>
+  <string name="clean_hero_cta_organize">Organitza carpetes</string>
+  <string name="clean_bucket_exact_title">Duplicats exactes</string>
+  <string name="clean_bucket_exact_sub">Còpies idèntiques que ocupen espai extra</string>
+  <string name="clean_bucket_similar_title">Fotos semblants</string>
+  <string name="clean_bucket_similar_sub">Ràfegues i fotos gairebé idèntiques</string>
+  <string name="clean_bucket_similar_go_note">La comparació visual de fotos és disponible a l\'edició completa</string>
+  <string name="clean_bucket_large_title">Fitxers grans</string>
+  <string name="clean_bucket_large_sub">Fitxers de 25 MB o més</string>
+  <string name="clean_bucket_screenshots_title">Captures antigues</string>
+  <string name="clean_bucket_screenshots_sub">Captures de pantalla de més de 30 dies</string>
+  <string name="clean_bucket_groups_meta">%1$s grups · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s fitxers · %2$s</string>
+  <string name="clean_bucket_empty">No se n\'ha trobat cap</string>
+  <string name="clean_bucket_detail_empty">No queda res per netejar aquí.</string>
+  <string name="clean_match_exact">Coincidència exacta</string>
+  <string name="clean_match_similar">%1$s%% semblant</string>
+  <string name="clean_reclaim_amount">Allibera %1$s</string>
+  <string name="clean_keep_project">CONSERVA · Fitxer de projecte</string>
+  <string name="clean_keep_quality">CONSERVA · Millor qualitat</string>
+  <string name="clean_keep_original">CONSERVA · Original</string>
+  <string name="clean_keep_folder">CONSERVA · Carpeta organitzada</string>
+  <string name="clean_keep_name">CONSERVA · Nom original</string>
+  <string name="clean_keep_larger">CONSERVA · Fitxer més gran</string>
+  <string name="clean_select_extras">Selecciona sobrants</string>
+  <string name="clean_clear_selection">Neteja</string>
+  <string name="clean_trash_cta">Mou %1$s a la paperera (%2$s)</string>
+  <string name="clean_trashing">Movent a la paperera…</string>
+  <string name="clean_trash_confirm_title">Vols moure %1$s fitxers a la paperera?</string>
+  <string name="clean_trash_confirm_body">Això allibera %1$s. Els fitxers moguts a la paperera es poden restaurar des de la paperera del telèfon durant 30 dies.</string>
+  <string name="clean_trash_confirm_direct_body">Això elimina permanentment %1$s de fitxers que no poden fer servir la paperera del sistema. Revisa la selecció abans de continuar.</string>
+  <string name="clean_trash_confirm_action">Mou a la paperera</string>
+  <string name="clean_trash_cancel">Cancel·la</string>
+  <string name="clean_trash_done">S\'han mogut %1$s fitxers a la paperera (%2$s alliberats).</string>
+  <string name="clean_trash_partial_error">No s\'han pogut moure %1$s fitxers. Comprova l\'accés a l\'emmagatzematge i torna-ho a provar.</string>
+  <string name="organize_folder_label">Carpeta</string>
+  <string name="organize_choose_folder">Tria carpeta</string>
+  <string name="organize_strategy_short_smart">Intel·ligent</string>
+  <string name="organize_strategy_short_type">Tipus</string>
+  <string name="organize_strategy_short_date">Data</string>
+  <string name="clean_preview_action">Previsualitza el fitxer</string>
+  <string name="clean_preview_open_external">Obre en una app</string>
+  <string name="clean_preview_share">Comparteix</string>
+  <string name="clean_preview_close">Tanca</string>
+  <string name="clean_preview_private_title">Foto privada oculta</string>
+  <string name="clean_preview_private_reveal">Toca per mostrar</string>
+  <string name="clean_preview_unavailable">La previsualització visual no està disponible per a aquest tipus de fitxer.</string>
+  <string name="clean_bucket_one_group">1 grup · %1$s</string>
+  <string name="clean_bucket_one_file">1 fitxer · %1$s</string>
+  <string name="clean_badge_keep_short">CONSERVA</string>
+  <string name="clean_reason_project_short">Fitxer de projecte</string>
+  <string name="clean_reason_quality_short">Millor qualitat</string>
+  <string name="clean_reason_original_short">Original</string>
+  <string name="clean_reason_folder_short">Carpeta organitzada</string>
+  <string name="clean_reason_name_short">Nom original</string>
+  <string name="clean_reason_larger_short">Fitxer més gran</string>
+  <string name="clean_compare_action">Compara</string>
+  <string name="clean_compare_title">Compara fotos</string>
+  <string name="clean_compare_top_label">DALT</string>
+  <string name="clean_compare_bottom_label">BAIX</string>
+  <string name="clean_compare_copy_of">Còpia %1$s de %2$s</string>
+  <string name="clean_compare_pinch_hint">Pessiga per fer zoom sincronitzat</string>
+  <string name="clean_compare_keep_top">Conserva la de dalt</string>
+  <string name="clean_compare_keep_bottom">Conserva la de baix</string>
+  <string name="clean_compare_keep_both">Conserva totes dues</string>
+  <string name="clean_compare_zoom_reset">Restableix el zoom</string>
+  <string name="clean_tile_select_trash">Selecciona per a la paperera</string>
+  <string name="clean_tile_selected_trash">Seleccionat per a la paperera</string>
+  <string name="clean_section_visual_media">Fotos &amp; vídeos</string>
+  <string name="clean_section_other_files">Documents &amp; altres fitxers</string>
+  <string name="clean_deselect_all">Desselecciona-ho tot</string>
+  <string name="clean_select_duplicates">Selecciona duplicats</string>
+  <string name="clean_select_all">Selecciona-ho tot</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> difumina previsualitzacions que poden ser privades. Toca per mostrar-les. Ho pots desactivar a Configuració.</string>
+  <string name="models_eyebrow">Una sola baixada</string>
+  <string name="models_title">Obtén els models de cerca</string>
+  <string name="models_body">Fes servir Wi-Fi si pots: un fitxer de %1$d MB, baixat un sol cop. Els noms i paraules funcionen de seguida. La cerca per significat millora a mesura que <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> aprèn, sobretot després d\'una nit al carregador.</string>
+  <string name="models_get">Obtén els models (%1$d MB)</string>
+  <string name="models_search_installed">El model de cerca està instal·lat.</string>
+  <string name="models_missing_packs">El model de cerca està instal·lat. Paquets que falten: %1$s.</string>
+  <string name="models_missing_full_bundle">Aquí no hi ha baixades separades per a aquests paquets. Obtén el paquet complet per afegir-los.</string>
+  <string name="models_get_full_bundle">Obtén el paquet complet (%1$d MB)</string>
+  <string name="models_refused_installed_safe">El fitxer baixat no s\'ha pogut fer servir. El teu model de cerca instal·lat segueix al seu lloc.</string>
+  <string name="models_choose">Tria el fitxer</string>
+  <string name="models_hint_choose">Ja tens el fitxer? Tria\'l des del telèfon.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> afegeix el fitxer tot sol quan acabi de baixar, un cop permetis accés als fitxers. O fes servir Tria el fitxer.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> afegeix el fitxer tot sol quan acabi la baixada. Ja pots començar.</string>
+  <string name="models_no_browser">No s\'ha trobat cap navegador en aquest telèfon. Copia-hi el fitxer d\'una altra manera i després tria\'l aquí.</string>
+  <string name="models_downloading">Baixant… %1$s fins ara</string>
+  <string name="models_installing_pct">Comprovant i afegint els models… %1$d%%</string>
+  <string name="models_installing">Comprovant i afegint els models…</string>
+  <string name="models_cancel">Cancel·la</string>
+  <string name="models_done">Els models estan instal·lats. La cerca està llesta.</string>
+  <string name="models_done_already">Els models ja estan instal·lats.</string>
+  <string name="models_ok">D\'acord</string>
+  <string name="models_free_question">Vols eliminar el fitxer baixat per alliberar %1$s?</string>
+  <string name="models_free_yes">Sí, elimina\'l</string>
+  <string name="models_free_no">No, conserva\'l</string>
+  <string name="models_try_again">Torna-ho a provar</string>
+  <string name="models_refused_wrong_class">Aquest fitxer és per a un altre tipus de telèfon. Fes servir Obtén els models per baixar el correcte per a aquest telèfon.</string>
+  <string name="models_refused_damaged">El fitxer baixat està malmès, així que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> no l\'ha fet servir. Baixa\'l de nou i torna-ho a provar.</string>
+  <string name="models_refused_incomplete">La baixada no s\'ha completat. Torna a tocar el botó de baixada perquè el navegador continuï.</string>
+  <string name="models_refused_incomplete_progress">Han arribat %1$d de %2$d MB.</string>
+  <string name="models_refused_unreadable">El fitxer no s\'ha pogut obrir. Comprova que encara sigui al telèfon i torna-ho a provar.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> no ha pogut confirmar que aquest fitxer sigui autèntic i no l\'ha fet servir. Fes servir Obtén els models per tornar-lo a baixar.</string>
+  <string name="models_refused_older">Aquest fitxer és més antic que els models que ja tens al telèfon, així que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ha mantingut els més nous.</string>
+  <string name="models_refused_no_space">No hi ha prou espai lliure en aquest telèfon. Allibera uns %1$d MB i torna-ho a provar.</string>
+  <string name="models_refused_cancelled">Aturat. No s\'ha canviat res.</string>
+  <string name="models_choice_title">Tria quant vols baixar</string>
+  <string name="models_choice_standard">Estàndard: %1$d MB (recomanat)</string>
+  <string name="models_choice_standard_hint">La millor cerca en cada idioma, i veu en vídeos i notes de veu.</string>
+  <string name="models_choice_save">Estalvi de dades: %1$d MB</string>
+  <string name="models_choice_save_hint">Cerca en anglès igual de bona; cerca de fotos en luganda i suahili més feble; sense veu en vídeos o notes de veu. Pots afegir la resta més endavant.</string>
+  <string name="models_choice_switch_standard">Fes servir Estàndard (%1$d MB)</string>
+  <string name="models_choice_switch_save">Fes servir Estalvi de dades (%1$d MB)</string>
+  <string name="models_pack_title">El teu paquet de models</string>
+  <string name="models_pack_save_body">Tens el paquet d\'Estalvi de dades. La cerca en anglès és igual de bona; la cerca de fotos en luganda i suahili és més feble, i no es llegeix la veu dels vídeos i notes de veu.</string>
+  <string name="models_pack_standard_body">Tens el paquet Estàndard: la millor cerca en cada idioma, i veu en vídeos i notes de veu.</string>
+  <string name="models_pack_upgrade_note">Afegir el paquet Estàndard fa que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> torni a llegir els teus fitxers amb el model millor. La llista de fitxers es manté: cercar pel nom i l\'ullada ràpida de fotos continuen funcionant mentrestant. Les paraules de documents i captures i la cerca per significat tornen a mesura que es llegeix cada fitxer, millor mentre el telèfon carrega.</string>
+  <string name="models_pack_get_standard">Obtén el paquet Estàndard (%1$d MB)</string>
+  <string name="models_pack_upgraded">El paquet Estàndard està instal·lat. Tanca <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> i torna\'l a obrir per començar a fer-lo servir. Llavors rellegirà els fitxers amb el model millor. Els noms de fitxer i la cerca ràpida de fotos continuen funcionant mentrestant; les paraules de documents i captures tornen a mesura que es llegeixen els fitxers.</string>
+  <string name="models_update_title">Hi ha un model millor disponible</string>
+  <string name="models_update_body_reread">Afegir-lo fa que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> torni a llegir els teus fitxers. Això passa mentre el telèfon carrega, i la cerca continua funcionant mentrestant.</string>
+  <string name="models_update_body_light">Afegir-lo no fa que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hagi de rellegir els fitxers.</string>
+  <string name="models_update_get">Obtén l\'actualització (%1$d MB)</string>
+  <string name="models_update_not_now">Ara no</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> s\'ha quedat sense prou memòria per a aquesta acció. Prova amb una carpeta més petita o tanca altres aplicacions i torna-ho a provar.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> no té permís per accedir a un d\'aquests fitxers o carpetes.</string>
+  <string name="err_file_missing">Un d\'aquests fitxers s\'ha mogut o eliminat abans que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pogués acabar.</string>
+  <string name="err_disk_full">Aquest emmagatzematge és ple. Allibera una mica d\'espai i torna-ho a provar.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> està ocupat actualitzant la biblioteca. Espera un moment i torna-ho a provar.</string>
+  <string name="err_generic_action_failed">Alguna cosa ha anat malament. Espera un moment i torna-ho a provar.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Cerca de veu</string>
+  <string name="pack_speech_benefit">Troba el que s\'ha dit en vídeos i notes de veu: el fitxer correcte el primer un %1$d%% de les vegades en lloc d\'un %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Afegeix uns %1$d segon per minut de vídeo durant la lectura. De moment només veu en anglès.</item>
+    <item quantity="other">Afegeix uns %1$d segons per minut de vídeo durant la lectura. De moment només veu en anglès.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Ullada ràpida per a fotos</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Fa que tota la galeria es pugui cercar per significat en minuts en lloc d\'hores: unes %1$s foto per hora en lloc de %2$d en un telèfon senzill (cerques en anglès). El detall complet es continua omplint darrere.</item>
+    <item quantity="other">Fa que tota la galeria es pugui cercar per significat en minuts en lloc d\'hores: unes %1$s fotos per hora en lloc de %2$d en un telèfon senzill (cerques en anglès). El detall complet es continua omplint darrere.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Només cerques en anglès: les cerques en altres idiomes esperen la lectura completa. La lectura completa va un %1$d%% més lenta mentre treballa, i fa servir una mica més de memòria.</string>
+  <string name="pack_privacy_name">Difumina previsualitzacions privades</string>
+  <string name="pack_privacy_benefit">Difumina la previsualització petita d\'una foto que sembla privada (nuesa, roba interior), perquè qui miri de reüll vegi menys. Toca una previsualització per revelar-la. Només difumina: res no s\'amaga ni es mou dels resultats.</string>
+  <string name="pack_privacy_cost">Es pot equivocar en tots dos sentits, i fotos de salut (una erupció, una mare alletant) poden sortir difuminades. Llegeix fotos en segon pla carregant i alenteix la lectura completa un %1$d%% mentre treballa.</string>
+  <string name="pack_privacy_recommended">Recomanat si fas servir el panell de cerca ràpida</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> mai no es connecta a internet, així que no ho pot baixar tot sol. Obtén el fitxer %1$s (%2$s) de Crane AI Labs i copia\'l a la carpeta Baixades d\'aquest telèfon. Després toca Instal·la: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> comprova el fitxer i l\'afegeix. Pots esborrar el .zip després.</string>
+  <string name="pack_how_to_add_play">Play lliurarà %1$s (%2$s) quan toquis Instal·la. No cal fer res més.</string>
+  <string name="notif_channel_name">Aprenent el teu telèfon</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> està aprenent el teu telèfon</string>
+  <string name="notif_getting_ready">Preparant…</string>
+  <string name="notif_reading_photo">Llegint una foto</string>
+  <string name="notif_reading_screenshot">Llegint una captura</string>
+  <string name="notif_reading_video">Llegint un vídeo</string>
+  <string name="notif_reading_document">Llegint un document</string>
+  <string name="notif_reading_recording">Llegint una gravació</string>
+  <string name="notif_reading_file">Llegint un fitxer</string>
+  <string name="notif_waiting_polite">Esperant mentre fas servir el telèfon</string>
+  <string name="notif_waiting_other_app">Esperant mentre fas servir una altra aplicació</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Obrint l\'índex</string>
+  <string name="index_opening_detail">Els resultats apareixeran quan l\'índex estigui llest.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> no ha pogut obrir l\'índex; reintentant</string>
+  <string name="open_problem_busy">Una altra tasca l\'està fent servir. Tornarà a provar-ho aviat.</string>
+  <string name="open_problem_storage_full">L\'emmagatzematge del telèfon és ple. Tornarà a provar-ho aviat.</string>
+  <string name="open_problem_io">El telèfon no l\'ha pogut llegir. Tornarà a provar-ho aviat.</string>
+  <string name="open_problem_memory">El telèfon té poca memòria. Tornarà a provar-ho aviat.</string>
+  <string name="open_problem_other">Tornarà a provar-ho aviat.</string>
+  <string name="open_problem_detail">Els teus resultats anteriors estan segurs i no s\'ha esborrat res. Ho torna a provar tot sol, o toca Torna-ho a provar.</string>
+  <string name="keep_action">Continua aprenent ara</string>
+  <string name="keep_action_hint">Manté la pantalla encesa i atenuada perquè <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pugui aprendre mentre no fas servir el telèfon. Millor al carregador. El telèfon queda desbloquejat mentre funciona, així que fes-ho només en un lloc de confiança.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> està aprenent els teus fitxers</string>
+  <string name="keep_counts">%1$s de %2$s fitxers compresos</string>
+  <string name="keep_time_left">Temps restant: %1$s</string>
+  <string name="keep_time_unknown">Calculant quant trigarà això</string>
+  <string name="keep_charging">Carregant</string>
+  <string name="keep_on_battery">No carrega. Va més ràpid al carregador.</string>
+  <string name="keep_unlocked">La pantalla es manté encesa i el telèfon desbloquejat mentre <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aprèn. Deixa\'l només en un lloc de confiança.</string>
+  <string name="keep_tap_to_stop">Toca qualsevol lloc per aturar</string>
+  <string name="keep_stop_done_title">Tot llest</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ha après tots els teus fitxers. La cerca ja els coneix.</string>
+  <string name="keep_stop_battery_title">Aturat: bateria baixa</string>
+  <string name="keep_stop_battery">La bateria està per sota del 20 per cent. Connecta el carregador i torna a començar des de la pantalla de progrés.</string>
+  <string name="keep_stop_hot_title">Aturat: el telèfon està calent</string>
+  <string name="keep_stop_hot">El telèfon s\'ha escalfat massa, així que <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> s\'ha aturat per deixar-lo refredar. Pots tornar a començar més tard.</string>
+  <string name="keep_stop_unplugged_title">Aturat: s\'ha desconnectat el carregador</string>
+  <string name="keep_stop_unplugged">Torna a connectar el carregador i reprèn-ho des de la pantalla de progrés.</string>
+  <string name="keep_stop_charger_title">Esperant el carregador</string>
+  <string name="keep_stop_charger">Amb bateria, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> només fa la feina lleugera, i ja està feta. Connecta el carregador i torna a començar.</string>
+  <string name="keep_stop_paused_title">Aturat: l\'aprenentatge és en pausa</string>
+  <string name="keep_stop_paused">Obre la pantalla de progrés a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> per veure per què i continuar.</string>
+  <string name="keep_screen_will_sleep">La pantalla s\'apagarà sola com de costum.</string>
+  <string name="keep_close">Tanca</string>
+  <string name="section_photos_videos_count">Fotos i vídeos (%1$d)</string>
+  <string name="scope_add_files">Afegeix fitxers</string>
+  <string name="scope_added_files_one">S\'ha afegit 1 carpeta dels fitxers seleccionats</string>
+  <string name="scope_added_files_many">S\'han afegit %1$d carpetes dels fitxers seleccionats</string>
+  <string name="scope_added_files_partial">S\'han afegit %1$d carpetes; s\'han omès %2$d fitxers no compatibles o del núvol.</string>
+  <string name="scope_add_files_bad">No s\'ha pogut llegir la carpeta d\'aquests fitxers. Tria fitxers guardats en aquest dispositiu, no elements només al núvol.</string>
+  <string name="action_more_for_file">Més accions per a %1$s</string>
+  <string name="action_open_containing_folder">Obre la carpeta contenidora</string>
+  <string name="action_copy_file_path">Copia el camí del fitxer</string>
+  <string name="action_open_with">Obre amb…</string>
+  <string name="snack_path_copied">Camí del fitxer copiat</string>
+  <string name="snack_no_folder_app">No s\'ha trobat cap gestor de fitxers per obrir aquesta carpeta.</string>
+  <string name="report_copy">Copia l\'informe</string>
+  <string name="report_copied">Informe copiat</string>
+  <string name="player_play">Reprodueix</string>
+  <string name="player_pause">Pausa</string>
+  <string name="player_rewind_10">10 segons enrere</string>
+  <string name="player_forward_10">10 segons endavant</string>
+  <string name="player_jump_match">Salta a %1$s</string>
+  <string name="player_open_external">Obre en una app</string>
+  <string name="player_error">Aquest fitxer no s\'ha pogut reproduir aquí.</string>
+  <string name="player_loading">Carregant reproducció…</string>
+  <string name="player_seek_position">Posició de reproducció</string>
+  <string name="action_preview">Previsualitza</string>
+  <string name="action_show_preview">Mostra la previsualització</string>
+  <string name="preview_loading">Carregant previsualització…</string>
+  <string name="preview_unavailable">La previsualització no està disponible per a aquest fitxer.</string>
+  <string name="preview_empty">Aquest fitxer és buit.</string>
+  <string name="preview_truncated">Mostrant les primeres %1$d files</string>
+  <string name="preview_bytes_truncated">Mostrant la primera part d\'aquest fitxer</string>
+  <string name="preview_rows_cols">%1$d files · %2$d columnes</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> està bloquejat</string>
+  <string name="lock_body">Desbloqueja amb l\'empremta, la cara, el PIN o el patró del telèfon.</string>
+  <string name="lock_button">Desbloqueja</string>
+  <string name="quick_device_locked">Desbloqueja el telèfon per cercar.</string>
+  <string name="lock_prompt_title">Desbloqueja <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Fes servir el bloqueig de pantalla del telèfon</string>
+  <string name="settings_section_privacy">Privadesa</string>
+  <string name="privacy_lock_title">Bloqueja <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Demana l\'empremta, la cara, el PIN o el patró abans de mostrar res.</string>
+  <string name="privacy_lock_needs_screen_lock">Configura primer un bloqueig de pantalla al telèfon (Configuració, Seguretat). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fa servir el mateix desbloqueig.</string>
+  <string name="privacy_lock_on_prompt">Activa el bloqueig de <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Desactiva el bloqueig de <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Torna a bloquejar després de</string>
+  <string name="privacy_lock_after_now">Cada vegada</string>
+  <string name="privacy_lock_after_minutes">%1$d min</string>
+  <string name="privacy_lock_after_hint">Quant de temps pot estar <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> en segon pla abans de tornar a preguntar. També es bloqueja quan s\'apaga la pantalla.</string>
+  <string name="privacy_recents_title">Amaga <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a les apps recents</string>
+  <string name="privacy_recents_hint">La targeta de <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> surt en blanc a la llista d\'aplicacions recents. Contrapartida: també es bloquegen les captures de pantalla de <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="privacy_show_title">Mostra resultats sensibles</string>
+  <string name="privacy_show_hint">Desactivat: els fitxers marcats com a sensibles i els de carpetes privades queden fora dels resultats i del panell ràpid fins que els desbloquegis.</string>
+  <string name="privacy_show_prompt">Mostra resultats sensibles</string>
+  <string name="privacy_pin_note">Qualsevol persona que sàpiga el PIN del teu telèfon pot mostrar resultats sensibles. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> no té PIN propi.</string>
+  <string name="privacy_no_screen_lock_note">El teu telèfon no té bloqueig de pantalla, així que qualsevol que l\'agafi pot obrir <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> i veure-ho tot. Configura un bloqueig de pantalla per protegir-lo.</string>
+  <string name="privacy_folders_title">Carpetes privades</string>
+  <string name="privacy_folders_hint">Tot el que hi ha en una carpeta privada es tracta com a sensible. A diferència de les carpetes excloses, encara es llegeix perquè hi puguis cercar després de desbloquejar.</string>
+  <string name="privacy_folders_empty">Cap carpeta privada.</string>
+  <string name="privacy_folders_add">Afegeix carpeta privada</string>
+  <string name="privacy_folders_bad">Aquesta carpeta no es pot marcar com a privada. Tria una carpeta a l\'emmagatzematge principal del telèfon.</string>
+  <string name="privacy_folders_remove">Deixa de tractar %1$s com a privada</string>
+  <string name="privacy_folders_remove_prompt">Treu la carpeta de privades</string>
+  <string name="onb_lock_title">Bloqueja <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (opcional)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pot demanar l\'empremta, la cara, el PIN o el patró del telèfon abans de mostrar res, perquè algú que agafi el teu telèfon no hi pugui cercar. Ho pots canviar a Configuració.</string>
+  <string name="onb_lock_action">Activa el bloqueig</string>
+  <string name="onb_lock_on">Bloqueig activat</string>
+  <string name="onb_lock_no_screen_lock">El teu telèfon encara no té bloqueig de pantalla. Configura\'n un a la Configuració del telèfon per fer servir això.</string>
+  <string name="privacy_hidden_chip">%1$d ocults</string>
+  <string name="privacy_hidden_action">Mostra</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">%1$d resultat sensible està ocult. Fes doble toc per desbloquejar i mostrar-lo.</item>
+    <item quantity="other">%1$d resultats sensibles estan ocults. Fes doble toc per desbloquejar i mostrar-los.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Resultats sensibles visibles</string>
+  <string name="privacy_shown_action">Amaga</string>
+  <string name="privacy_reveal_title">Mostra resultats sensibles</string>
+  <string name="privacy_reveal_subtitle">Fes servir el bloqueig de pantalla del telèfon</string>
+  <string name="action_mark_sensitive">Marca com a sensible</string>
+  <string name="action_unmark_sensitive">No és sensible</string>
+  <string name="snack_marked_sensitive">Marcat com a sensible. Ara està ocult dels resultats.</string>
+  <string name="snack_unmarked_sensitive">Ja no és sensible.</string>
+  <string name="sensitive_share_title">Vols compartir un element sensible?</string>
+  <string name="sensitive_share_body">Ho has marcat com a sensible. Qui ho rebi s\'ho pot quedar i reenviar-ho.</string>
+  <string name="sensitive_share_confirm">Comparteix</string>
+  <string name="sensitive_copy_title">Vols copiar un element sensible?</string>
+  <string name="sensitive_copy_body">Ho has marcat com a sensible. Qualsevol lloc on ho enganxis rebrà el fitxer mateix.</string>
+  <string name="sensitive_copy_confirm">Copia</string>
+  <string name="sensitive_cancel">Cancel·la</string>
+  <string name="settings_section_previews">Previsualitzacions</string>
+  <string name="settings_blur_title">Difumina previsualitzacions privades</string>
+  <string name="settings_blur_hint">És automàtic i pot equivocar-se. Només es difumina la miniatura; el fitxer es continua trobant. Toca l\'ull per mostrar-lo.</string>
+  <string name="settings_blur_panel_title">Difumina a la cerca ràpida</string>
+  <string name="settings_blur_panel_hint">És automàtic i pot equivocar-se. Activat per defecte aquí, perquè el panell s\'obre sobre altres aplicacions. Mostrar una imatge requereix el telèfon desbloquejat.</string>
+  <string name="settings_blur_needs_pack">Necessita el complement «Difumina previsualitzacions privades» de sota. Fins que no s\'afegeixi, no es difumina res.</string>
+  <string name="action_show_picture">Mostra la imatge</string>
+  <string name="preview_hidden">previsualització oculta, pot ser privada</string>
+  <string name="preview_checking">previsualització oculta fins que es comprovi</string>
+  <string name="quick_unlock_to_show">Desbloqueja el telèfon per mostrar aquesta imatge.</string>
+  <string name="quick_name">Cerca ràpida</string>
+  <string name="quick_shortcut_long">Cerca ràpida als teus fitxers</string>
+  <string name="quick_widget_hint">Cerca als teus fitxers</string>
+  <string name="quick_widget_description">Una barra de cerca que obre la cerca ràpida de <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sobre l\'aplicació on ets.</string>
+  <string name="quick_hint">Cerca als teus fitxers</string>
+  <string name="quick_close">Tanca la cerca ràpida</string>
+  <string name="quick_clear">Esborra</string>
+  <string name="quick_nothing">No s\'ha trobat res per a «%1$s».</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> encara està aprenent els teus fitxers, així que això pot canviar.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> encara no ha llegit els teus fitxers. Obre <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> per començar.</string>
+  <string name="quick_open_findr">Obre <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Cercant significat…</string>
+  <string name="quick_copied">Copiat. Enganxa-ho al xat.</string>
+  <string name="quick_copy_failed">No s\'ha pogut copiar aquest fitxer.</string>
+  <string name="quick_no_app">Cap aplicació pot obrir aquest fitxer.</string>
+  <string name="quick_add_tile_title">Vols afegir Cerca ràpida als ajustaments ràpids?</string>
+  <string name="quick_add_tile_body">Així podràs cercar als teus fitxers des de qualsevol aplicació amb dos lliscaments.</string>
+  <string name="quick_add_tile_yes">Afegeix mosaic</string>
+  <string name="quick_add_tile_no">Ara no</string>
+  <string name="quick_widget_hint_expanded">Cerca fotos, PDF, veu…</string>
+  <string name="quick_widget_chip_photos">Fotos</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Captures</string>
+  <string name="quick_widget_chip_voice">Veu</string>
+  <string name="quick_widget_chip_video">Vídeo</string>
+  <string name="quick_full_app">App completa</string>
+  <string name="quick_settings_card_title">Cerca des de la pantalla d\'inici</string>
+  <string name="quick_settings_card_body">Afegeix una barra de cerca a la pantalla d\'inici per trobar fotos, rebuts i notes des de qualsevol aplicació.</string>
+  <string name="quick_settings_add_widget">Afegeix a la pantalla d\'inici</string>
+  <string name="quick_settings_add_tile">Afegeix mosaic als ajustaments ràpids</string>
+  <string name="quick_settings_pin_manual_hint">Mantén premuda la pantalla d\'inici, obre Ginys i tria <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Comprova la pantalla d\'inici per col·locar la barra de cerca.</string>
+  <string name="quick_settings_tile_added">Mosaic de cerca ràpida afegit.</string>
+  <string name="quick_share_action">Comparteix</string>
+  <string name="quick_calc_label">Resultat</string>
+  <string name="quick_calc_copy">Copia</string>
+  <string name="quick_calc_copied">Copiat</string>
+  <string name="settings_storage_remove_named">Elimina <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Mostra el text complet de <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Amaga el text complet de <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Problema</string>
+  <string name="action_find_similar">Cerca semblants</string>
+  <string name="action_find_similar_help">Cerca semblants mostra fotos que s\'assemblen a aquesta.</string>
+  <string name="similar_chip">Semblants a %1$s</string>
+  <string name="similar_remove">Deixa de cercar semblants</string>
+  <string name="similar_nothing_body">Encara no hi ha res als teus fitxers que s\'assembli a %1$s.</string>
+  <string name="sort_best">Millor coincidència</string>
+  <string name="sort_newest">Modificat (més nou)</string>
+  <string name="sort_oldest">Modificat (més antic)</string>
+  <string name="sort_created_newest">Creat (més nou)</string>
+  <string name="sort_created_oldest">Creat (més antic)</string>
+  <string name="sort_largest">Més gran</string>
+  <string name="sort_smallest">Més petit</string>
+  <string name="sort_name">De la A a la Z</string>
+  <string name="sort_chip_best">Rellevància</string>
+  <string name="sort_chip_newest">Més nou</string>
+  <string name="sort_chip_oldest">Més antic</string>
+  <string name="sort_chip_created_newest">Creat</string>
+  <string name="sort_chip_created_oldest">Creat</string>
+  <string name="sort_chip_largest">Més gran</string>
+  <string name="sort_chip_smallest">Més petit</string>
+  <string name="sort_chip_name">Nom</string>
+  <string name="sort_group">Ordena per</string>
+  <string name="subtype_group">Tipus de fitxer</string>
+  <string name="subtype_all">Tots els tipus</string>
+  <string name="subtype_remove">Treu el filtre de tipus de fitxer</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Text &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Text / MD</string>
+  <string name="subtype_code_menu">Codi &amp; dades (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Codi / dades</string>
+  <string name="view_mode_group">Mode de vista</string>
+  <string name="view_grid">Graella</string>
+  <string name="view_list">Llista</string>
+  <string name="label_modified_short">Mod. %1$s</string>
+  <string name="label_created_short">Creat %1$s</string>
+  <string name="date_any_time">Data</string>
+  <string name="date_group">Data</string>
+  <string name="date_today">Avui</string>
+  <string name="date_yesterday">Ahir</string>
+  <string name="date_this_week">Aquesta setmana</string>
+  <string name="date_last_week">La setmana passada</string>
+  <string name="date_this_month">Aquest mes</string>
+  <string name="date_last_month">El mes passat</string>
+  <string name="date_this_year">Enguany</string>
+  <string name="date_last_year">L\'any passat</string>
+  <string name="date_weekend">El cap de setmana passat</string>
+  <string name="date_last_night">Ahir a la nit</string>
+  <string name="date_this_morning">Aquest matí</string>
+  <string name="date_this_afternoon">Aquesta tarda</string>
+  <string name="date_this_evening">Aquest vespre</string>
+  <string name="date_yesterday_morning">Ahir al matí</string>
+  <string name="date_yesterday_afternoon">Ahir a la tarda</string>
+  <string name="date_yesterday_evening">Ahir al vespre</string>
+  <string name="date_pick_range">Tria dates…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Treu el filtre de data</string>
+  <string name="date_from_words">%1$s, de les teves paraules de cerca</string>
+  <string name="date_picker_title">Tria el primer i l\'últim dia</string>
+  <string name="date_picker_ok">Aplica</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Últim %d dia</item>
+    <item quantity="other">Últims %d dies</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Última %d setmana</item>
+    <item quantity="other">Últimes %d setmanes</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Últim %d mes</item>
+    <item quantity="other">Últims %d mesos</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Últim %d any</item>
+    <item quantity="other">Últims %d anys</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">fa %d dia</item>
+    <item quantity="other">fa %d dies</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">fa %d setmana</item>
+    <item quantity="other">fa %d setmanes</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">fa %d mes</item>
+    <item quantity="other">fa %d mesos</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">fa %d any</item>
+    <item quantity="other">fa %d anys</item>
+  </plurals>
+  <string name="action_select">Selecciona</string>
+  <plurals name="select_count">
+    <item quantity="one">%d seleccionat</item>
+    <item quantity="other">%d seleccionats</item>
+  </plurals>
+  <string name="select_all">Selecciona-ho tot</string>
+  <string name="select_none">No seleccionis res</string>
+  <string name="select_exit">Deixa de seleccionar</string>
+  <string name="select_share_limit">Pots compartir fins a %d fitxers alhora.</string>
+  <string name="sensitive_share_body_many">Alguns d\'aquests estan marcats com a sensibles. Qui els rebi se\'ls pot quedar i reenviar-los.</string>
+  <string name="sensitive_copy_body_many">Alguns d\'aquests estan marcats com a sensibles. Qualsevol lloc on els enganxis rebrà els fitxers mateixos.</string>
+  <string name="snack_marked_sensitive_many">Marcats com a sensibles. Ara estan ocults dels resultats.</string>
+  <string name="snack_unmarked_sensitive_many">Marca retirada. Poden tornar a aparèixer als resultats.</string>
+  <string name="nothing_in_dates">No s\'ha trobat res a %1$s. Prova una altra data.</string>
+  <string name="pack_speech_lg_name">Veu en luganda</string>
+  <string name="pack_speech_nyn_name">Veu en runyankole</string>
+  <string name="pack_speech_ach_name">Veu en acholi</string>
+  <string name="pack_speech_sw_name">Veu en suahili</string>
+  <string name="pack_speech_xog_name">Veu en lusoga (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Suahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Troba el que s\'ha dit en notes de veu i vídeos en %1$s, que la cerca de veu en anglès no pot llegir. A les nostres proves la nota de veu correcta va sortir primera un %2$d%% de les vegades, davant d\'un %3$d%% sense aquest paquet.</string>
+  <string name="pack_speech_language_cost">Llegeix la veu que no és en anglès una segona vegada, així que aquests fitxers triguen més i no és perfecte: espera algunes paraules errònies. La veu en anglès es llegeix exactament com abans. Un idioma de veu alhora; només necessita memòria extra mentre treballa.</string>
+  <string name="switch_on">Activat</string>
+  <string name="switch_off">Desactivat</string>
+  <string name="language_title">Tria el teu idioma</string>
+  <string name="language_intro">Les pantalles de <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> seran en aquest idioma. El pots canviar més endavant a Configuració.</string>
+  <string name="language_system">L\'idioma del telèfon</string>
+  <string name="language_system_hint">Segueix la configuració del telèfon</string>
+  <string name="language_preview">Previsualització</string>
+  <string name="settings_language">Idioma</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">%1$d fins ara · significat en un moment</item>
+    <item quantity="other">%1$d fins ara · significat en un moment</item>
+  </plurals>
+  <string name="search_status_words">Paraules ara · significat en un moment</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d trobat</item>
+    <item quantity="other">%1$d trobats</item>
+  </plurals>
+  <string name="action_share_file">Comparteix %1$s</string>
+  <string name="action_copy_file">Copia %1$s</string>
+  <string name="preview_hidden_words">Sembla privat · toca per veure</string>
+  <string name="preview_checking_words">Comprovant · toca per veure</string>
+  <string name="filter_group">Mostra quins fitxers</string>
+  <string name="typing_learning">Encara aprenent: %1$s de %2$s · poden aparèixer més resultats</string>
+  <string name="typing_learning_charger">Encara aprenent: %1$s de %2$s · la resta en carregar</string>
+  <string name="typing_learning_paused">Apresos %1$s de %2$s fins ara · poden aparèixer més resultats</string>
+  <string name="settings_colours">Colors</string>
+  <string name="colours_sunlight">Llum del sol</string>
+  <string name="colours_sunlight_hint">Paper càlid i un groc, fàcil de llegir a ple sol.</string>
+  <string name="colours_wallpaper">Colors del fons de pantalla</string>
+  <string name="colours_wallpaper_hint">Agafa els colors del teu fons de pantalla i canvia quan aquest canvia.</string>
+  <string name="settings_brightness">Clar o fosc</string>
+  <string name="strip_group">Imatges del vídeo al voltant de %1$s</string>
+  <string name="strip_open_at">Obre el vídeo a %1$s</string>
+  <string name="strip_open_at_match">Obre el vídeo a %1$s, el moment coincident</string>
+  <string name="strip_peek_label">Mostra imatges al voltant d\'aquest moment</string>
+  <string name="strip_peek_around">Al voltant de %1$s</string>
+  <string name="strip_peek_hint">Toca una imatge per obrir el vídeo en aquell punt.</string>
+</resources>

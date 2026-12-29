@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Hujjat</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Surat</string>
+  <string name="kind_screenshot">Skrinshot</string>
+  <string name="kind_video">Video</string>
+  <string name="kind_audio">Audio</string>
+  <string name="kind_other">Fayl</string>
+  <string name="filter_all">Barchasi</string>
+  <string name="filter_photos">Suratlar</string>
+  <string name="filter_screenshots">Skrinshotlar</string>
+  <string name="filter_videos">Videolar</string>
+  <string name="filter_documents">Hujjatlar</string>
+  <string name="filter_audio">Audio</string>
+  <string name="kind_plural_screenshots">Skrinshotlar</string>
+  <string name="kind_plural_photos">Suratlar</string>
+  <string name="kind_plural_documents">Hujjatlar va PDF fayllar</string>
+  <string name="kind_plural_videos">Videolar</string>
+  <string name="kind_plural_audio">Audio</string>
+  <string name="section_photos_videos">Suratlar va videolar</string>
+  <string name="section_documents_text">Hujjatlar va matn</string>
+  <string name="section_recent_documents">Soʻnggi hujjatlar</string>
+  <string name="section_recent_photos_videos">Soʻnggi suratlar va videolar</string>
+  <string name="badge_page">%1$d-bet</string>
+  <string name="badge_at_time">%1$s da</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d bet</item>
+    <item quantity="other">%d bet</item>
+  </plurals>
+  <string name="action_open">Ochish</string>
+  <string name="action_share">Ulashish</string>
+  <string name="action_copy">Nusxalash</string>
+  <string name="action_show_folder">Jildda koʻrsatish</string>
+  <string name="action_more">Boshqa amallar</string>
+  <string name="snack_copied">Nusxalandi</string>
+  <string name="meter_title_not_started">Hali oʻqilmagan</string>
+  <string name="meter_title_scanning">Telefoningiz koʻrib chiqilmoqda</string>
+  <string name="meter_title_indexing">Fayllaringiz oʻrganilmoqda</string>
+  <string name="meter_title_needs_models">Qidiruv modellari kutilmoqda</string>
+  <string name="meter_title_up_to_date">Hammasi tayyor</string>
+  <string name="meter_title_error">Xatolik yuz berdi</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fayllaringizni koʻra olgach ishga tushadi.</string>
+  <string name="meter_sub_scanning">Hozircha %1$s ta fayl topildi.</string>
+  <string name="meter_sub_names_first">Avval nomlar va soʻzlar oʻqiladi, shuning uchun hoziroq qidirishingiz mumkin.</string>
+  <string name="meter_sub_progress_eta">%2$s dan %1$s tushunildi · taxminan %3$s qoldi</string>
+  <string name="meter_sub_progress_estimating">%2$s dan %1$s tushunildi · vaqt hisoblanmoqda</string>
+  <string name="meter_sub_needs_charger">Hozir nomlar va soʻzlar oʻqiladi. Maʼno boʻyicha oʻrganish quvvatlashga qoʻyganda boshlanadi.</string>
+  <string name="meter_sub_needs_models">Nomlar va soʻzlar hozir ishlaydi. Maʼno boʻyicha oʻrganish modellar telefonga oʻrnatilgach boshlanadi.</string>
+  <string name="meter_sub_reembed">Suratlar yangi model uchun yangilanmoqda: %2$s dan %1$s. Qidiruv ishlashda davom etadi.</string>
+  <string name="meter_sub_reembed_eta">Suratlar yangi model uchun yangilanmoqda: %2$s dan %1$s · taxminan %3$s qoldi</string>
+  <string name="meter_sub_reembed_battery">Suratlar yangi model uchun yangilanmoqda: %2$s dan %1$s. Qolgani quvvatlashga qoʻyganda davom etadi.</string>
+  <string name="meter_sub_light_reading">Tez qidiruv uchun suratlaringiz oʻqilmoqda. Toʻliq sifat quvvatlashga qoʻyganda yakunlanadi.</string>
+  <string name="meter_sub_light_done">Endi hamma narsani qidirish mumkin. Toʻliq sifat quvvatlashga qoʻyganda yakunlanadi.</string>
+  <string name="meter_sub_paused">%2$s dan %1$s tushunildi. Qidiruv baribir ishlaydi.</string>
+  <string name="meter_sub_up_to_date">%1$s ta fayl qidiruvga tayyor.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">%1$s ta fayl qidiruvga tayyor. %2$d ta fayl oʻqilmadi, lekin uni nomi boʻyicha topishingiz mumkin.</item>
+    <item quantity="other">%1$s ta fayl qidiruvga tayyor. %2$d ta fayl oʻqilmadi, lekin ularni nomi boʻyicha topishingiz mumkin.</item>
+  </plurals>
+  <string name="meter_sub_error">Tafsilotlar uchun bosing.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d foiz tushunildi.</string>
+  <string name="meter_open_details">Oʻqish tafsilotlarini koʻrsatish</string>
+  <string name="pause_not_charging">Quvvatlagich kutilmoqda</string>
+  <string name="pause_not_charging_detail">Hammasini toʻliq sifatda oʻqish koʻp quvvat sarflaydi, shuning uchun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bu qismini telefon quvvatlanayotganda bajaradi. Qidiruv esa ishlayveradi.</string>
+  <string name="pause_too_hot">Sovishi kutilmoqda</string>
+  <string name="pause_too_hot_detail">Telefon qizib ketdi, shuning uchun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uni himoya qilish uchun tanaffus qildi. Telefon sovigach oʻzi davom etadi.</string>
+  <string name="pause_battery_low">Batareya quvvati kam</string>
+  <string name="pause_battery_low_detail">Batareya 30%% dan kam, shuning uchun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> quvvatni tejash maqsadida faqat nomlar va soʻzlarni oʻqiydi. Telefon quvvatlashga qoʻyilganda oʻzi davom etadi.</string>
+  <string name="pause_user">Siz toʻxtatib turibsiz</string>
+  <string name="pause_user_detail">Oʻqish vaqtincha toʻxtatilgan. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hozirgacha oʻrgangan fayllarda qidiruv ishlayveradi.</string>
+  <string name="pause_no_permission">Fayllaringizga ruxsat kerak</string>
+  <string name="pause_no_permission_detail">Barcha fayllarga ruxsat bermaguningizcha <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fayllaringizni koʻra olmaydi. U faqat oʻqiydi va hech narsani oʻzgartirmaydi.</string>
+  <string name="pause_storage_low">Telefon xotirasi deyarli toʻldi</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> indeksini saqlash uchun biroz boʻsh joy kerak. Biroz joy boʻshating, shunda oʻzi davom etadi.</string>
+  <string name="action_pause">Toʻxtatib turish</string>
+  <string name="action_resume">Davom ettirish</string>
+  <string name="action_read_on_battery">Batareyada ham oʻqish</string>
+  <string name="action_allow_access">Ruxsat berish</string>
+  <string name="action_free_space">Joy boʻshatish</string>
+  <string name="action_retry">Qayta urinish</string>
+  <string name="eta_under_minute">bir daqiqadan kam</string>
+  <string name="eta_minutes">%d daq</string>
+  <string name="eta_hours_single">%d soat</string>
+  <string name="eta_hours_range">%1$d–%2$d soat</string>
+  <string name="eta_while_charging">quvvatlashda %1$s</string>
+  <string name="sheet_title">Fayllaringiz oʻqilmoqda</string>
+  <string name="sheet_detail_up_to_date"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> koʻradigan barcha fayl tayyor. Yangilari paydo boʻlishi bilan avtomatik qoʻshiladi.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fayllaringiz roʻyxatini tuzmoqda. Bu bir-ikki daqiqa oladi.</string>
+  <string name="sheet_detail_light_on_battery">Nomlar va soʻzlar hozir oʻqiladi, suratlar esa tez koʻzdan kechiriladi — shuning uchun qidiruv hoziroq ishlaydi. Eng aniq natija beradigan toʻliq sifat telefon quvvatlanayotganda yakunlanadi.</string>
+  <string name="sheet_detail_needs_charger">Nomlar va soʻzlar hozir oʻqilmoqda, shuning uchun qidiruv ishlayapti. Suratlar va hujjatlar nima haqida ekanini tushunish telefon quvvatlashga qoʻyilganda boshlanadi.</string>
+  <string name="sheet_detail_needs_models">Nomlar va soʻzlar hozir oʻqilmoqda, shuning uchun qidiruv ishlayapti. Suratlar va hujjatlar nima haqida ekanini tushunish qidiruv modellari telefonga tushgach boshlanadi. Ungacha quvvatlashga qoʻyish uni boshlamaydi.</string>
+  <string name="sheet_detail_indexing">Avval nomlar va soʻzlar oʻqiladi, shuning uchun qidiruv deyarli darhol ishlaydi. Suratlar va hujjatlar nima haqida ekanini tushunish koʻproq vaqt oladi va buni tunda quvvatlagichda bajargan maʼqul.</string>
+  <string name="sheet_detail_error">Oʻqish kutilmaganda toʻxtadi. Avvalgi natijalaringiz saqlangan.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hali oʻqishni boshlamagan.</string>
+  <string name="sheet_by_kind">Fayl turi boʻyicha</string>
+  <string name="sheet_reading_now">Hozir oʻqilmoqda</string>
+  <string name="sheet_resumes_by_itself">Bu hal boʻlgach oʻzi davom etadi.</string>
+  <string name="level_searchable">Nomi va soʻzlari boʻyicha qidirish</string>
+  <string name="level_searchable_hint">Tez. Faylni ichida yozilgan soʻzlar orqali topish imkonini beradi.</string>
+  <string name="level_understood">Maʼnosi boʻyicha tushunilgan</string>
+  <string name="level_understood_hint">Sekinroq. Faylni nima haqida ekani orqali topish imkonini beradi.</string>
+  <string name="level_quicklook">Tez koʻrish: suratlar va videolar</string>
+  <string name="level_quicklook_hint">Tez. Kichikroq model inglizcha qidiruvlar uchun suratlarni ichidagi tasvirlar boʻyicha topadi. Har bir surat toʻliq tushunilgani sayin uning oʻrnini egallaydi.</string>
+  <string name="meter_quicklook">Tez koʻrish: %3$s suratdan %1$s · Toʻliq sifat: %3$s suratdan %2$s</string>
+  <string name="level_a11y">%1$s: %3$s dan %2$s</string>
+  <string name="count_of">%2$s dan %1$s</string>
+  <string name="stat_time_left">Qolgan vaqt</string>
+  <string name="stat_speed">Tezlik</string>
+  <string name="stat_index_size">Indeks hajmi</string>
+  <string name="stat_model_size">Model hajmi</string>
+  <string name="stat_when_charging">Quvvatlagichda boshlanadi</string>
+  <string name="stat_estimating">Hisoblanmoqda</string>
+  <string name="stat_measuring">Oʻlchanmoqda</string>
+  <string name="stat_done">Tayyor</string>
+  <string name="stat_rate_value">%1$s fayl/soat</string>
+  <string name="onb_next">Keyingi</string>
+  <string name="onb_back">Orqaga</string>
+  <string name="onb_start"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ni boshlash</string>
+  <string name="onb_start_locked">Ishni boshlash uchun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga barcha fayllarga ruxsat kerak</string>
+  <string name="onb_allow_access">Fayllarga ruxsat berish</string>
+  <string name="onb_page_of">%2$d qadamdan %1$d-si</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hujjat, surat va skrinshotlaringizni yozilgani hamda tasvirlangani boʻyicha topadi.</string>
+  <string name="welcome_point_ai_body">Fayllaringizni tushunadigan SI shu telefonning oʻzida ishlaydi. Serverga hech narsa yuborilmaydi.</string>
+  <string name="welcome_point_reads_title">Fayllaringizni faqat oʻqiydi</string>
+  <string name="welcome_point_reads_body">Hech narsani oʻzgartirmaydi, koʻchirmaydi va oʻchirmaydi. Oʻrgangan maʼlumotlarini istalgan payt oʻchirishingiz mumkin.</string>
+  <string name="onb_choose_folders">Jildlarni tanlash</string>
+  <string name="onb1_eyebrow">Asli maxfiy</string>
+  <string name="onb1_title">Fayllaringiz bu telefondan chiqmaydi.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hujjat, PDF, skrinshot, surat, mem va videolarni ularda yozilgani hamda koʻrsatilgani boʻyicha topadi. Barchasi shu yerda, telefoningizning oʻzida bajariladi.</string>
+  <string name="onb1_point_internet_title">Internetga ruxsati yoʻq</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> internetga umuman ulana olmaydi. Android tizimining oʻzi tashqariga hech narsa yuborishga yoʻl qoʻymaydi.</string>
+  <string name="onb1_point_model_title">SI telefoningizda ishlaydi</string>
+  <string name="onb1_point_model_body">Fayllaringizni tushunadigan Google EmbeddingGemma 2 modeli shu telefonda ishlaydi. Tushunish uchun serverga hech narsa yuborilmaydi.</string>
+  <string name="onb1_point_delete_title">Nazorat sizning qoʻlingizda</string>
+  <string name="onb1_point_delete_body">Istalgan jildni chetlab oʻting yoki <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oʻrgangan barcha maʼlumotni xohlagan paytda oʻchirib tashlang.</string>
+  <string name="onb2_eyebrow">Keyin nima boʻladi</string>
+  <string name="onb2_title">Qidiruv bir necha daqiqada ishlaydi. Tushunish bir tun oladi.</string>
+  <string name="onb2_step1_title">Bir necha daqiqada</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fayllaringiz roʻyxatini tuzadi va ularning nomlari hamda ichidagi soʻzlarni oʻrganadi. Darhol qidirishni boshlashingiz mumkin.</string>
+  <string name="onb2_step2_title">Keyingi soatlarda</string>
+  <string name="onb2_step2_body">Soʻng har bir surat va hujjat nima haqida ekanini oʻrganadi — masalan, «maktab toʻlovi kvitansiyasi» qidiruvi aynan oʻsha soʻzlar yozilmagan boʻlsa ham kerakli faylni topadi. Telefon uchun bu sekin ish.</string>
+  <string name="onb2_step3_title">Asosan quvvatlanayotganda</string>
+  <string name="onb2_step3_body">Batareyangizni tejash uchun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sekin qismni quvvatlagichda bajaradi. Bir marta tunda quvvatlashga qoʻying. Jarayonni kuzatish, toʻxtatish yoki buni istalgan payt oʻzgartirish mumkin.</string>
+  <string name="onb3_eyebrow">Ikki ruxsat</string>
+  <string name="onb3_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga fayllaringizni koʻrishga ruxsat bering</string>
+  <string name="onb3_files_title">Barcha fayllarga ruxsat</string>
+  <string name="onb3_files_body">WhatsApp hujjatlari kabi barcha jildlardagi fayllarni koʻrish uchun zarur. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> faqat oʻqiydi. Hech narsani oʻzgartirmaydi, koʻchirmaydi va oʻchirmaydi.</string>
+  <string name="onb3_files_action">Sozlamalarni ochish</string>
+  <string name="onb3_files_granted">Ruxsat berildi</string>
+  <string name="onb3_files_hint">Ochilgan roʻyxatda «Barcha fayllarni boshqarishga ruxsat berish» tugmasini yoqing, soʻng ortga qayting.</string>
+  <string name="onb3_notif_title">Bildirishnomalar (ixtiyoriy)</string>
+  <string name="onb3_notif_body">Faqat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oʻqishni tugatganini xabar qilishi uchun. Boshqa hech narsa emas.</string>
+  <string name="onb3_notif_action">Ruxsat berish</string>
+  <string name="onb3_notif_granted">Ruxsat berildi</string>
+  <string name="onb4_eyebrow">Ixtiyoriy qoʻshimchalar</string>
+  <string name="onb4_title">Qoʻshimchalar qoʻshasizmi?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bularsiz ham ishlaydi. Har biri bitta jihatni yaxshilaydi. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hech qachon internetga chiqmagani uchun, har bir qoʻshimcha Yuklanmalar jildiga nusxalanadigan fayl koʻrinishida beriladi.</string>
+  <string name="onb4_add">Qoʻshish</string>
+  <string name="onb4_not_now">Hozir emas</string>
+  <string name="onb4_added">Qoʻshildi</string>
+  <string name="onb4_skipped">Oʻtkazib yuborildi. Keyinroq qoʻshishingiz mumkin.</string>
+  <string name="onb4_footer">Buni keyinroq Sozlamalar → Qoʻshimchalar boʻlimida oʻzgartirishingiz mumkin.</string>
+  <string name="search_hint">Fayllaringizdan qidirish</string>
+  <string name="search_hint_a11y">Fayllaringizni yozilgani yoki tasvirlangani boʻyicha qidiring</string>
+  <string name="search_clear">Qidiruvni tozalash</string>
+  <string name="search_searching">Qidirilmoqda</string>
+  <string name="search_settings">Sozlamalar</string>
+  <string name="search_nothing_title">Hech narsa topilmadi</string>
+  <string name="search_nothing_body">«%1$s» ga mos fayl topilmadi.</string>
+  <string name="search_nothing_try_all">Kamroq yoki boshqa soʻzlarni sinab koʻring, yoxud «Barchasi» boʻlimidan qidiring.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hali fayllaringizni oʻrganmoqda, shuning uchun natija oʻzgarishi mumkin. Birozdan soʻng qayta urinib koʻring.</string>
+  <string name="search_repairing_note">Qidiruv oʻzini tiklamoqda. Nomlar va soʻzlar ishlayveradi; maʼno boʻyicha qidiruv bir necha daqiqada qaytadi.</string>
+  <string name="search_incomplete_note">Nomlar va soʻzlar hozir ishlaydi. Maʼno boʻyicha qidiruv hali oʻrganilmoqda, shuning uchun koʻproq natija chiqishi mumkin.</string>
+  <string name="search_incomplete_note_charger">Nomlar va soʻzlar hozir ishlaydi. Maʼno boʻyicha qidiruv (masalan, mototsikl surati uchun «mototsikl») telefon quvvatlashga qoʻyilganda boshlanadi.</string>
+  <string name="search_weak_toggle">Kuchsizroq mosliklar (%1$d)</string>
+  <string name="search_weak_only">Aniq moslik topilmadi. Eng yaqinlari shular.</string>
+  <string name="search_weak_expand">Kuchsizroq mosliklarni koʻrsatish</string>
+  <string name="search_weak_collapse">Kuchsizroq mosliklarni yashirish</string>
+  <string name="search_fresh_title">Hozircha koʻrsatadigan narsa yoʻq</string>
+  <string name="search_fresh_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fayllaringizni koʻrishi bilan eng yangilari shu yerda chiqadi. Qidirish uchun yuqoriga yozing.</string>
+  <string name="search_recent_empty_filter">Bu turdagi fayllar hali yoʻq.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hali fayllaringizni koʻra olmaydi</string>
+  <string name="access_banner_body">Oʻqiy olishi uchun barcha fayllarga ruxsat bering. U hech narsani oʻzgartirmaydi.</string>
+  <string name="snack_no_app">Bu telefonda ushbu faylni ochadigan ilova yoʻq.</string>
+  <string name="snack_sample">Bu namuna fayl, shuning uchun ochilmaydi.</string>
+  <string name="settings_title">Sozlamalar</string>
+  <string name="settings_back">Orqaga</string>
+  <string name="settings_section_reading">Oʻqish</string>
+  <string name="learn_speed_title">Oʻrganish tezligi</string>
+  <string name="learn_gentle">Tejamkor</string>
+  <string name="learn_gentle_hint">Faqat quvvatlanayotganda va kamroq oqim bilan oʻqiydi. Eng kam quvvat va qizish; yangi fayllar quvvatlagichni kutadi.</string>
+  <string name="learn_balanced">Muvozanatli</string>
+  <string name="learn_balanced_hint">Odatiy usul. Quvvatlagichda butun galereya oʻqiladi; batareyada faqat yangi fayllar va tez koʻrish ishlaydi.</string>
+  <string name="learn_fast">Tezkor</string>
+  <string name="learn_fast_hint">Batareyada ham hammasini oʻqiydi va faqat boshqa ilovadan foydalanganda kutadi. Tezroq tugatadi, lekin koʻproq quvvat sarflaydi va telefon koʻproq qiziydi.</string>
+  <string name="settings_section_kinds">Nimani oʻqish kerak</string>
+  <string name="settings_recordings">Ovozli xabarlar va yozuvlar</string>
+  <string name="settings_recordings_hint">Qidira olishingiz uchun aytilgan gaplar va eshitilgan tovushlarni oʻqiydi.</string>
+  <string name="settings_deeper">Chuqur tovush qidiruvi (sekin): musiqa va boshqa tovushlar</string>
+  <string name="settings_deeper_hint">Tovushlarni faqat soʻzlar emas, oʻxshashligi boʻyicha topadi. Oddiy telefonda har bir daqiqa audio uchun taxminan 15 soniya oʻqish ketadi.</string>
+  <string name="settings_section_addons">Qoʻshimchalar</string>
+  <string name="addons_intro">Qidiruvni yaxshilaydigan ixtiyoriy qoʻshimchalar. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hech qachon internetga chiqmaydi, shuning uchun har bir faylni avval Yuklanmalar jildiga nusxalang. Hammasi shu telefonda qoladi.</string>
+  <string name="addons_status_not_added">Qoʻshilmagan</string>
+  <string name="addons_status_adding">Qoʻshilmoqda</string>
+  <string name="addons_status_added">Qoʻshilgan</string>
+  <string name="addons_status_soon">Tez orada</string>
+  <string name="addons_size">Hajmi: %1$s</string>
+  <string name="addons_add">Qoʻshish</string>
+  <string name="addons_add_with_size">Qoʻshish (%1$s)</string>
+  <string name="addons_remove">Oʻchirish, %1$s boʻshaydi</string>
+  <string name="addons_on">Yoqilgan</string>
+  <string name="addons_off">Oʻchirilgan</string>
+  <string name="addons_adding_pct">Tekshirilmoqda va qoʻshilmoqda… %1$d%%</string>
+  <string name="addons_adding">Tekshirilmoqda va qoʻshilmoqda…</string>
+  <string name="addons_try_again">Qayta urinish</string>
+  <string name="addons_soon_hint">Hali tayyor emas. Tayyor boʻlganda shu yerda paydo boʻladi.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> Yuklanmalar ichidan %1$s faylini topa olmadi. Uni oʻsha yerga nusxalab, qayta urinib koʻring.</string>
+  <string name="addons_problem_access">Yuklanmalarni oʻqish uchun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga barcha fayllarga ruxsat kerak. Uni yoqib, qayta urinib koʻring.</string>
+  <string name="addons_problem_bad">Yuklanmalardagi fayl shikastlangan yoki notoʻgʻri fayl, shuning uchun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> undan foydalanmadi. Qayta nusxalab, yana urinib koʻring.</string>
+  <string name="addons_problem_unavailable">Ushbu versiyada bu qoʻshimchani hali qoʻshib boʻlmaydi.</string>
+  <string name="addons_add_title">%1$s qoʻshish</string>
+  <string name="addons_add_install">Oʻrnatish</string>
+  <string name="addons_download_browser">Brauzerda yuklab olish</string>
+  <string name="addons_download_return_hint">Fayl Yuklanmalar jildiga yuklab boʻlingach, bu yerga qaytib «Oʻrnatish» tugmasini bosing.</string>
+  <string name="addons_no_browser">Yuklab olish havolasini ochadigan brauzer topilmadi.</string>
+  <string name="addons_remove_title">%1$s oʻchirilsinmi?</string>
+  <string name="addons_remove_body">Bu %1$s joyni boʻshatadi va uni oʻchiradi. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> avval oʻrgangan soʻzlar va maʼnolar oʻsha fayllar qayta oʻqilmaguncha saqlanadi. Istalgan vaqtda qayta qoʻshishingiz mumkin.</string>
+  <string name="addons_remove_confirm">Oʻchirish</string>
+  <string name="settings_section_excluded">Oʻtkazib yuborilgan jildlar</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bu jildlar ichidagi hech narsani oʻqimaydi.</string>
+  <string name="settings_excluded_empty">Yoʻq. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> koʻra oladigan barcha jildni oʻqiydi.</string>
+  <string name="settings_excluded_remove">%1$s jildini oʻtkazib yubormaslik</string>
+  <string name="settings_excluded_bad">Bu jildni shu yerdan tanlab boʻlmaydi. Telefonning asosiy xotirasidan jild tanlang.</string>
+  <string name="onb_scope_eyebrow">Tanlovingiz</string>
+  <string name="scope_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nimalarni qidirsin?</string>
+  <string name="scope_intro">Topilishini istamagan narsalarni oʻchirib qoʻying. Ularning fayllari darhol qidiruvdan chiqadi, qayta yoqsangiz yana qaytadi.</string>
+  <string name="scope_counts_unknown">Fayllar soni <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fayllaringizni koʻra olgach chiqadi.</string>
+  <string name="scope_private">Yashirin jildlar, .nomedia belgili jildlar va boshqa ilovalarning shaxsiy jildlari hech qachon oʻqilmaydi.</string>
+  <string name="scope_added_title">Siz qoʻshgan jildlar</string>
+  <string name="scope_add">Jild qoʻshish</string>
+  <string name="scope_added_remove">%1$s ichidan qidirishni toʻxtatish</string>
+  <string name="scope_exclude">Jildni chetlatish</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d ta fayl bu telefon xotirasi uchun juda katta boʻlgani sababli qoldirib ketildi. Qolgan hammasi qidiruvga tayyor.</item>
+    <item quantity="other">%1$d ta fayl bu telefon xotirasi uchun juda katta boʻlgani sababli qoldirib ketildi. Qolgan hammasi qidiruvga tayyor.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d ta fayl oʻqilmadi (shikastlangan yoki telefon ocha olmaydigan formatda). Uni nomi boʻyicha topishingiz mumkin.</item>
+    <item quantity="other">%1$d ta fayl oʻqilmadi (shikastlangan yoki telefon ocha olmaydigan formatda). Ularni nomi boʻyicha topishingiz mumkin.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s ta fayl</item>
+    <item quantity="other">%1$s ta fayl</item>
+  </plurals>
+  <string name="scope_group_camera">Kamera</string>
+  <string name="scope_group_screenshots">Skrinshotlar</string>
+  <string name="scope_group_whatsapp_images">WhatsApp suratlari</string>
+  <string name="scope_group_whatsapp_video">WhatsApp videolari</string>
+  <string name="scope_group_whatsapp_documents">WhatsApp hujjatlari</string>
+  <string name="scope_group_whatsapp_voice">WhatsApp ovozli xabarlari</string>
+  <string name="scope_group_whatsapp_status">WhatsApp holati</string>
+  <string name="scope_group_downloads">Yuklanmalar</string>
+  <string name="scope_group_documents">Hujjatlar</string>
+  <string name="scope_group_music">Musiqa va yozuvlar</string>
+  <string name="scope_group_other">Boshqa jildlar</string>
+  <string name="settings_section_storage">Band qilingan xotira</string>
+  <string name="settings_storage_index">Qidiruv indeksi</string>
+  <string name="settings_storage_model">SI modeli</string>
+  <string name="settings_delete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> biladigan hammasini oʻchirish</string>
+  <string name="settings_delete_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fayllaringizdan oʻqigan maʼlumotlarni va vaqtinchalik fayllarini oʻchiradi. Oʻz fayllaringizga tegilmaydi.</string>
+  <string name="settings_delete_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> biladigan hammasi oʻchirilsinmi?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fayllaringiz indeksini hozir oʻchiradi: nomlarini, hujjatlardagi soʻzlarni, surat va skrinshotlardan oʻqilgan matnni, video va ovozli xabarlardan yozib olingan nutqni hamda SI har bir fayl haqida qayd etganini. Vaqtinchalik fayllar va muammo hisobotlari ham oʻchiriladi.\n\nOʻz fayllaringizga tegilmaydi. Sozlamalaringiz, jumladan oʻtkazib yuborilgan jildlar saqlanib qoladi.\n\nShundan soʻng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oʻqishni toʻxtatadi. «Davom ettirish» tugmasini bosmaguningizcha qidiruv boʻsh turadi.</string>
+  <string name="settings_delete_done">%1$s oʻchirildi. «Davom ettirish» tugmasini bosmaguningizcha <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> toʻxtab turadi.</string>
+  <string name="settings_storage_model_hint">Maʼno boʻyicha qidirish uchun zarur.</string>
+  <string name="settings_storage_index_hint">Maʼlumotlar bazasi va uning jurnali.</string>
+  <string name="settings_storage_estimate">Barcha fayl oʻqilganda</string>
+  <string name="settings_storage_estimate_value">Taxminan %1$s</string>
+  <string name="settings_storage_memory">Qidiruv paytidagi xotira</string>
+  <string name="settings_storage_memory_hint">Faqat <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ochiq turganda ishlatiladi. Barcha fayl oʻqilganda taxminan %1$s.</string>
+  <string name="settings_storage_remove">Oʻchirish</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hech qachon mobil trafik sarflamaydi: uning internetga ruxsati yoʻq.</string>
+  <string name="settings_delete_confirm">Oʻchirish</string>
+  <string name="settings_cancel">Bekor qilish</string>
+  <string name="settings_section_appearance">Koʻrinish</string>
+  <string name="settings_theme_system">Tizim</string>
+  <string name="settings_theme_light">Yorugʻ</string>
+  <string name="settings_theme_dark">Qorongʻi</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kutilmaganda toʻxtadi. Tuzatishga yordam berish uchun hisobot yuborasizmi?</string>
+  <string name="report_card_body">Hisobotda fayl nomlari, qidiruvlar yoki fayllaringizdagi matn boʻlmaydi. Avval oʻzingiz oʻqib chiqasiz va pochta ilovangizda «Yuborish» tugmasini bosmaguningizcha hech narsa yuborilmaydi.</string>
+  <string name="report_send">Yuborish</string>
+  <string name="report_not_now">Hozir emas</string>
+  <string name="report_view">Hisobotni koʻrish</string>
+  <string name="report_close">Yopish</string>
+  <string name="report_send_email">Pochta orqali yuborish</string>
+  <string name="report_send_whatsapp">WhatsApp orqali yuborish</string>
+  <string name="report_send_whatsapp_file">Toʻliq hisobotni WhatsApp da yuborish</string>
+  <string name="report_no_email">Bu telefonda pochta ilovasi topilmadi. Oʻqish uchun «Hisobotni koʻrish» tugmasidan foydalaning yoki pochta ilovasini oʻrnating.</string>
+  <string name="report_no_whatsapp">WhatsApp ochilmadi.</string>
+  <string name="report_building">Hisobot tayyorlanmoqda…</string>
+  <string name="report_dialog_title">Muammo hisoboti</string>
+  <string name="report_dialog_hint">Yuboriladigan barcha maʼlumot shu. Unda fayllaringiz, jildlaringiz va qidiruvlaringiz yoʻq.</string>
+  <string name="settings_section_report">Muammo haqida xabar berish</string>
+  <string name="settings_report_hint">Yuborishga tayyor hisobot bilan pochta ilovangizni ochadi. Unda telefon va <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> versiyasi hamda <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> duch kelgan xatolar boʻladi — fayl nomlari, qidiruvlar yoki fayl matni yoʻq. Avval oʻzingiz oʻqiysiz va u yerda «Yuborish» tugmasini bosmaguningizcha hech narsa yuborilmaydi.</string>
+  <string name="settings_report_note">Nima xato ketdi? (ixtiyoriy)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bu telefonda koʻpi bilan 10 ta hisobot (taxminan 100 KB) saqlaydi. «<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> biladigan hammasini oʻchirish» ularni oʻchiradi.</string>
+  <string name="settings_section_about">Ilova haqida</string>
+  <string name="settings_about_version">Versiya %1$s</string>
+  <string name="settings_about_model">Qidiruv Google EmbeddingGemma 2 (Apache 2.0) modelida toʻliq shu telefonda ishlaydi.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> internetga ruxsatga ega emas. Fayllaringiz va ulardan oʻrgangan maʼlumotlari telefondan hech qachon chiqmaydi.</string>
+  <string name="settings_about_maker">Crane AI Labs tomonidan yaratilgan.</string>
+  <string name="settings_check_updates">Yangilanishlarni tekshirish</string>
+  <string name="settings_check_updates_hint">Brauzeringizda yuklab olish sahifasini ochadi.</string>
+  <string name="settings_licences">Litsenziyalar va minnatdorlik</string>
+  <string name="licences_title">Litsenziyalar va minnatdorlik</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> quyidagi ishlar asosida yaratilgan. Ushbu eslatmalar litsenziyalar talabi va bizning minnatdorligimizdir.</string>
+  <string name="licences_section_required">Eslatmalar</string>
+  <string name="licences_section_components"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ichidagi boshqa qismlar</string>
+  <string name="licences_section_texts">Toʻliq litsenziya matnlari</string>
+  <string name="licences_show">Toʻliq matnni koʻrsatish</string>
+  <string name="licences_hide">Toʻliq matnni yashirish</string>
+  <string name="settings_close">Yopish</string>
+  <string name="section_apps">Ilovalar</string>
+  <string name="app_badge_label">Ilova</string>
+  <string name="app_open_failed">%1$s ochilmadi.</string>
+  <string name="bg_title">Bu telefon ilovalarni toʻxtatib turadi</string>
+  <string name="bg_body">Baʼzi telefonlar, jumladan bunisi ham, ekran oʻchganda ilovalarni toʻxtatadi, shuning uchun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> faqat ochiq turganda oʻrganadi. Katta galereyani oʻrganish uchun tunda quvvatlagichda «Hozir oʻrganishni davom ettirish» funksiyasidan foydalaning.</string>
+  <string name="bg_open">Telefon sozlamalarini ochish</string>
+  <string name="bg_settings_section">Ushbu telefonda</string>
+  <string name="bg_settings_hint">Baʼzi telefonlar, jumladan bunisi ham, ekran oʻchganda ilovalarni toʻxtatadi, shuning uchun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> faqat ochiq turganda oʻrganadi. Katta galereya uchun quvvatlagichda «Hozir oʻrganishni davom ettirish» funksiyasidan foydalaning. Quyidagi sozlama ilovaga faqat qayta ishga tushirishdan keyin yana ochilishiga ruxsat beradi.</string>
+  <string name="bgs_title">Samsung bu ilovani tunda toʻxtatishi mumkin</string>
+  <string name="bgs_body">Samsung telefonlari ilovalarni tunda uyquga yuborishi yoki yopishi mumkin, shunda <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fayllaringizni oʻrganishni toʻxtatadi. Batareya boʻlimida <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uchun «Cheklanmagan» rejimini tanlang.</string>
+  <string name="bgs_open">Batareya sozlamalarini ochish</string>
+  <string name="bgx_title">Foydalanmayotganingizda ham <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oʻqishda davom etsin</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fayllaringizni fonda oʻqiydi va boshqa ilovadan foydalanganingizda toʻxtaydi. Bu faqat Android tizimi uni uyquga yubormasligiga ruxsat beradi.</string>
+  <string name="bgx_allow">Fonda oʻqishga ruxsat berish</string>
+  <string name="bgx_not_now">Hozir emas</string>
+  <string name="bgx_granted">Ruxsat berildi. Android uni uyquga yubormaydi.</string>
+  <string name="bgx_denied">Ruxsat berilmadi. Buni keyinroq Sozlamalarda oʻzgartirishingiz mumkin.</string>
+  <string name="bgx_page_hint">Ochilgan sahifada «Cheklanmagan» (baʼzi telefonlarda «Optimallashtirilmagan») bandini tanlab, ortga qayting.</string>
+  <string name="bento_offline_badge">OFLAYN</string>
+  <string name="bento_filter_by_kind">TURI BOʻYICHA FILTR</string>
+  <string name="bento_files_offline">%1$s TA FAYL OFLAYN</string>
+  <string name="bento_total_files_compact">%1$s ta fayl</string>
+  <string name="bento_open_filters">Filtrlar va saralashni ochish</string>
+  <string name="bento_close_filters">Filtrlarni yopish</string>
+  <string name="bento_expand_search">Qidiruv satrini kengaytirish</string>
+  <string name="bento_search_placeholder_pill">Qidirish</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Qidiruv satri yigʻilgan, %1$s, %2$s. Kengaytirish uchun bosing.</string>
+  <string name="bento_more_sorts">Boshqa saralash turlari</string>
+  <string name="bento_sheet_dismiss_desc">Filtr oynasini yopish</string>
+  <string name="topics_title">Mavzular</string>
+  <string name="topics_subtitle">Jildlaringiz boʻylab avtomatik toʻplamlar — fayllar koʻchirilmaydi</string>
+  <string name="topics_header_summary">%1$s mavzu · %2$s fayl</string>
+  <string name="topics_card_meta">%1$s fayl · %2$s jild</string>
+  <string name="topics_loading">Fayllaringiz boʻylab mavzular qidirilmoqda…</string>
+  <string name="topics_refresh">Mavzularni yangilash</string>
+  <string name="topics_empty_title">Hozircha mavzular yoʻq</string>
+  <string name="topics_empty_body">Kutubxonangiz fayllarni oʻqib tugatgach, oʻzaro bogʻliq hujjatlar va suratlar bu yerda avtomatik paydo boʻladi.</string>
+  <string name="clean_retry">Qayta urinish</string>
+  <string name="organize_title">Tartiblash</string>
+  <string name="organize_subtitle">Biror narsa koʻchirishdan oldin aqlli jildlarni koʻrib chiqing</string>
+  <string name="organize_storage_label">Xotira</string>
+  <string name="organize_strategy_smart">Aqlli jildlar</string>
+  <string name="organize_strategy_type">Fayl turi boʻyicha</string>
+  <string name="organize_strategy_date">Sana boʻyicha</string>
+  <string name="organize_access_needed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fayllarni jildlarga tartibli koʻchirishi uchun barcha fayllarga ruxsat bering.</string>
+  <string name="organize_allow_access">Ruxsat berish</string>
+  <string name="organize_scanning">Jild takliflari tayyorlanmoqda…</string>
+  <string name="organize_no_folders">Hali tartiblashga tayyor jildlar yoʻq.</string>
+  <string name="organize_nothing_to_move">Bu jild allaqachon tartibli koʻrinadi.</string>
+  <string name="organize_plan_summary">%1$s ta fayl %2$s ta jildga</string>
+  <string name="organize_badge_existing">Mavjud jild</string>
+  <string name="organize_badge_new">Yangi jild</string>
+  <string name="organize_folder_count">%1$s ta fayl</string>
+  <string name="organize_apply_cta">%1$s ta faylni tartiblash</string>
+  <string name="organize_applying">Tartiblanmoqda…</string>
+  <string name="organize_undo">Bekor qilish</string>
+  <string name="organize_applied_summary">%1$s ta fayl tartiblandi.</string>
+  <string name="organize_undone_summary">%1$s ta fayl avvalgi joyiga qaytarildi.</string>
+  <string name="datamap_title">Maʼlumotlar xaritangiz</string>
+  <string name="datamap_counts">%1$s fayl · %2$s yulduz turkumi</string>
+  <string name="datamap_controls_hint">Aylantirish uchun suring · Kattalashtirish uchun chimchilang · Yulduzni bosing</string>
+  <string name="datamap_reset_view">Koʻrinishni tiklash</string>
+  <string name="datamap_close">Maʼlumotlar xaritasini yopish</string>
+  <string name="datamap_loading">Kutubxonangiz xaritaga tushirilmoqda…</string>
+  <string name="datamap_empty_title">Osmoningiz hali sokin</string>
+  <string name="datamap_empty_body">Koʻproq fayl oʻqilgach, kutubxonangiz yulduz turkumlari shu yerda koʻrinadi.</string>
+  <string name="datamap_open_file">Ochish</string>
+  <string name="datamap_all_stars">Barchasi</string>
+  <string name="datamap_zoom_in">Kattalashtirish</string>
+  <string name="datamap_zoom_out">Kichiklashtirish</string>
+  <string name="bento_tools_heading">TOʻPLAMLAR &amp; TARTIB</string>
+  <string name="top_clean_action">Tozalash</string>
+  <string name="clean_hub_title">Tozalash</string>
+  <string name="clean_hub_tab_clean">Tozalash</string>
+  <string name="clean_hub_tab_organize">Tartiblash</string>
+  <string name="clean_hub_refresh">Qayta tekshirish</string>
+  <string name="clean_scanning">Boʻshatish mumkin boʻlgan joy qidirilmoqda…</string>
+  <string name="clean_hero_reclaim_title">%1$s gacha joy boʻshating</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s ta ortiqcha nusxa &amp; eski skrinshot koʻrib chiqishga tayyor</string>
+  <string name="clean_hero_large_only_title">Katta fayllarda %1$s</string>
+  <string name="clean_hero_large_only_subtitle">Takroriy fayllar topilmadi — joy kerak boʻlsa, %1$s ta katta faylni koʻrib chiqing</string>
+  <string name="clean_hero_tidy_title">Xotirangiz ozoda koʻrinadi</string>
+  <string name="clean_hero_tidy_subtitle">Takroriy nusxalar, ketma-ket kadrlar yoki eski skrinshotlar topilmadi.</string>
+  <string name="clean_hero_cta_duplicates">Nusxalarni koʻrish</string>
+  <string name="clean_hero_cta_similar">Oʻxshash suratlarni koʻrish</string>
+  <string name="clean_hero_cta_screenshots">Eski skrinshotlarni koʻrish</string>
+  <string name="clean_hero_cta_large">Katta fayllarni koʻrish</string>
+  <string name="clean_hero_cta_organize">Jildlarni tartiblash</string>
+  <string name="clean_bucket_exact_title">Aniq nusxalar</string>
+  <string name="clean_bucket_exact_sub">Ortiqcha joy egallab turgan bir xil nusxalar</string>
+  <string name="clean_bucket_similar_title">Oʻxshash suratlar</string>
+  <string name="clean_bucket_similar_sub">Ketma-ket kadrlar va deyarli bir xil suratlar</string>
+  <string name="clean_bucket_similar_go_note">Suratlarni vizual solishtirish toʻliq versiyada mavjud</string>
+  <string name="clean_bucket_large_title">Katta fayllar</string>
+  <string name="clean_bucket_large_sub">25 MB va undan katta fayllar</string>
+  <string name="clean_bucket_screenshots_title">Eski skrinshotlar</string>
+  <string name="clean_bucket_screenshots_sub">30 kundan eski skrinshotlar</string>
+  <string name="clean_bucket_groups_meta">%1$s guruh · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s fayl · %2$s</string>
+  <string name="clean_bucket_empty">Topilmadi</string>
+  <string name="clean_bucket_detail_empty">Bu yerda tozalaydigan narsa qolmadi.</string>
+  <string name="clean_match_exact">Aniq moslik</string>
+  <string name="clean_match_similar">%1$s%% oʻxshash</string>
+  <string name="clean_reclaim_amount">%1$s boʻshatish</string>
+  <string name="clean_keep_project">SAQLASH · Loyiha fayli</string>
+  <string name="clean_keep_quality">SAQLASH · Eng yaxshi sifat</string>
+  <string name="clean_keep_original">SAQLASH · Asl nusxa</string>
+  <string name="clean_keep_folder">SAQLASH · Tartibli jild</string>
+  <string name="clean_keep_name">SAQLASH · Asl nom</string>
+  <string name="clean_keep_larger">SAQLASH · Kattaroq fayl</string>
+  <string name="clean_select_extras">Ortiqchalarini tanlash</string>
+  <string name="clean_clear_selection">Tozalash</string>
+  <string name="clean_trash_cta">%1$s ni savatga oʻtkazish (%2$s)</string>
+  <string name="clean_trashing">Savatga oʻtkazilmoqda…</string>
+  <string name="clean_trash_confirm_title">%1$s ta fayl savatga oʻtkazilsinmi?</string>
+  <string name="clean_trash_confirm_body">Bu %1$s joy boʻshatadi. Savatga oʻtkazilgan fayllarni 30 kun ichida telefon savatidan tiklash mumkin.</string>
+  <string name="clean_trash_confirm_direct_body">Bu tizim savatidan foydalana olmaydigan %1$s hajmdagi fayllarni butunlay oʻchiradi. Davom etishdan oldin tanlovingizni tekshiring.</string>
+  <string name="clean_trash_confirm_action">Savatga oʻtkazish</string>
+  <string name="clean_trash_cancel">Bekor qilish</string>
+  <string name="clean_trash_done">%1$s ta fayl savatga oʻtkazildi (%2$s boʻshatildi).</string>
+  <string name="clean_trash_partial_error">%1$s ta faylni koʻchirib boʻlmadi. Xotira ruxsatini tekshirib, qayta urinib koʻring.</string>
+  <string name="organize_folder_label">Jild</string>
+  <string name="organize_choose_folder">Jild tanlash</string>
+  <string name="organize_strategy_short_smart">Aqlli</string>
+  <string name="organize_strategy_short_type">Tur</string>
+  <string name="organize_strategy_short_date">Sana</string>
+  <string name="clean_preview_action">Faylni oldindan koʻrish</string>
+  <string name="clean_preview_open_external">Ilovada ochish</string>
+  <string name="clean_preview_share">Ulashish</string>
+  <string name="clean_preview_close">Yopish</string>
+  <string name="clean_preview_private_title">Shaxsiy surat yashirilgan</string>
+  <string name="clean_preview_private_reveal">Koʻrish uchun bosing</string>
+  <string name="clean_preview_unavailable">Bu fayl turi uchun vizual oldindan koʻrish mavjud emas.</string>
+  <string name="clean_bucket_one_group">1 guruh · %1$s</string>
+  <string name="clean_bucket_one_file">1 fayl · %1$s</string>
+  <string name="clean_badge_keep_short">SAQLASH</string>
+  <string name="clean_reason_project_short">Loyiha fayli</string>
+  <string name="clean_reason_quality_short">Eng yaxshi sifat</string>
+  <string name="clean_reason_original_short">Asl nusxa</string>
+  <string name="clean_reason_folder_short">Tartibli jild</string>
+  <string name="clean_reason_name_short">Asl nom</string>
+  <string name="clean_reason_larger_short">Kattaroq fayl</string>
+  <string name="clean_compare_action">Solishtirish</string>
+  <string name="clean_compare_title">Suratlarni solishtirish</string>
+  <string name="clean_compare_top_label">YUQORI</string>
+  <string name="clean_compare_bottom_label">PASTKI</string>
+  <string name="clean_compare_copy_of">%2$s dan %1$s-nusxa</string>
+  <string name="clean_compare_pinch_hint">Sinxron kattalashtirish uchun chimchilang</string>
+  <string name="clean_compare_keep_top">Yuqorisini saqlash</string>
+  <string name="clean_compare_keep_bottom">Pastkisini saqlash</string>
+  <string name="clean_compare_keep_both">Ikkalasini ham saqlash</string>
+  <string name="clean_compare_zoom_reset">Masshtabni tiklash</string>
+  <string name="clean_tile_select_trash">Savat uchun tanlash</string>
+  <string name="clean_tile_selected_trash">Savat uchun tanlandi</string>
+  <string name="clean_section_visual_media">Suratlar &amp; videolar</string>
+  <string name="clean_section_other_files">Hujjatlar &amp; boshqa fayllar</string>
+  <string name="clean_deselect_all">Tanlovni bekor qilish</string>
+  <string name="clean_select_duplicates">Nusxalarni tanlash</string>
+  <string name="clean_select_all">Barchasini tanlash</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> shaxsiy boʻlishi mumkin boʻlgan koʻrinishlarni xiralashtiradi. Koʻrish uchun bosing. Buni Sozlamalarda oʻchirishingiz mumkin.</string>
+  <string name="models_eyebrow">Bir marta yuklab olish</string>
+  <string name="models_title">Qidiruv modellarini olish</string>
+  <string name="models_body">Imkon boʻlsa Wi-Fi ishlating: %1$d MB lik bitta fayl bir marta yuklanadi. Nomlar va soʻzlar darhol ishlaydi. Maʼno boʻyicha qidiruv <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> oʻrgangani sayin yaxshilanadi, ayniqsa tunda quvvatlagichda qoʻygandan keyin.</string>
+  <string name="models_get">Modellarni yuklab olish (%1$d MB)</string>
+  <string name="models_search_installed">Qidiruv modeli oʻrnatildi.</string>
+  <string name="models_missing_packs">Qidiruv modeli oʻrnatildi. Yetishmayotgan toʻplamlar: %1$s.</string>
+  <string name="models_missing_full_bundle">Bu toʻplamlarni alohida yuklab olish bu yerda mavjud emas. Ularni qoʻshish uchun toʻliq paketni oling.</string>
+  <string name="models_get_full_bundle">Toʻliq paketni olish (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Yuklab olingan fayldan foydalanib boʻlmadi. Oʻrnatilgan qidiruv modelingiz oʻz joyida qoldi.</string>
+  <string name="models_choose">Faylni tanlash</string>
+  <string name="models_hint_choose">Fayl allaqachon bormi? Uni telefoningizdan tanlang.</string>
+  <string name="models_hint_access">Fayllaringizga ruxsat bergach, yuklab olish tugaganda <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> faylni oʻzi qoʻshadi. Yoki «Faylni tanlash» dan foydalaning.</string>
+  <string name="models_hint_wait">Yuklab olish tugagach <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> faylni oʻzi qoʻshadi. Hoziroq boshlashingiz mumkin.</string>
+  <string name="models_no_browser">Bu telefonda brauzer topilmadi. Faylni boshqa yoʻl bilan koʻchirib oling, soʻng shu yerdan tanlang.</string>
+  <string name="models_downloading">Yuklab olinmoqda… hozircha %1$s</string>
+  <string name="models_installing_pct">Modellar tekshirilmoqda va qoʻshilmoqda… %1$d%%</string>
+  <string name="models_installing">Modellar tekshirilmoqda va qoʻshilmoqda…</string>
+  <string name="models_cancel">Bekor qilish</string>
+  <string name="models_done">Modellar oʻrnatildi. Qidiruv tayyor.</string>
+  <string name="models_done_already">Modellar allaqachon oʻrnatilgan.</string>
+  <string name="models_ok">OK</string>
+  <string name="models_free_question">%1$s boʻshatish uchun yuklab olingan fayl oʻchirilsinmi?</string>
+  <string name="models_free_yes">Ha, oʻchirish</string>
+  <string name="models_free_no">Yoʻq, qoldirish</string>
+  <string name="models_try_again">Qayta urinish</string>
+  <string name="models_refused_wrong_class">Bu fayl boshqa turdagi telefon uchun. Shu telefonga mosini yuklab olish uchun «Modellarni yuklab olish» tugmasidan foydalaning.</string>
+  <string name="models_refused_damaged">Yuklab olingan fayl shikastlangan, shuning uchun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> undan foydalanmadi. Qayta yuklab olib, yana urinib koʻring.</string>
+  <string name="models_refused_incomplete">Yuklab olish tugamadi. Brauzer uni davom ettirishi uchun yuklab olish tugmasini qayta bosing.</string>
+  <string name="models_refused_incomplete_progress">%2$d MB dan %1$d MB yuklandi.</string>
+  <string name="models_refused_unreadable">Faylni ochib boʻlmadi. U hali telefoningizda borligini tekshiring va qayta urinib koʻring.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bu faylning aslligini tasdiqlay olmadi, shuning uchun undan foydalanmadi. Qayta yuklab olish uchun «Modellarni yuklab olish» tugmasidan foydalaning.</string>
+  <string name="models_refused_older">Bu fayl telefonda mavjud modellardan eskiroq, shuning uchun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yangiroqlarini saqlab qoldi.</string>
+  <string name="models_refused_no_space">Bu telefonda yetarli boʻsh joy yoʻq. Taxminan %1$d MB boʻshatib, qayta urinib koʻring.</string>
+  <string name="models_refused_cancelled">Toʻxtatildi. Hech narsa oʻzgartirilmadi.</string>
+  <string name="models_choice_title">Qancha yuklab olishni tanlang</string>
+  <string name="models_choice_standard">Standart: %1$d MB (tavsiya etiladi)</string>
+  <string name="models_choice_standard_hint">Har bir tilda eng yaxshi qidiruv, video va ovozli xabarlardagi nutqni tanish.</string>
+  <string name="models_choice_save">Trafik tejash: %1$d MB</string>
+  <string name="models_choice_save_hint">Inglizcha qidiruv xuddi shunday yaxshi; luganda va suahili tillarida surat qidiruvi zaifroq; video va ovozli xabarlarda nutq oʻqilmaydi. Qolganini keyinroq qoʻshishingiz mumkin.</string>
+  <string name="models_choice_switch_standard">Standartni tanlash (%1$d MB)</string>
+  <string name="models_choice_switch_save">Trafik tejashni tanlash (%1$d MB)</string>
+  <string name="models_pack_title">Model paketingiz</string>
+  <string name="models_pack_save_body">Sizda «Trafik tejash» paketi oʻrnatilgan. Inglizcha qidiruv xuddi shunday yaxshi; luganda va suahili tillarida surat qidiruvi zaifroq, video va ovozli xabarlarda nutq oʻqilmaydi.</string>
+  <string name="models_pack_standard_body">Sizda «Standart» paketi oʻrnatilgan: har bir tilda eng yaxshi qidiruv hamda video va ovozli xabarlarda nutqni tanish.</string>
+  <string name="models_pack_upgrade_note">Standart paketni qoʻshish <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga fayllaringizni yaxshiroq model bilan qayta oʻqish imkonini beradi. Fayllar roʻyxati saqlanadi: nom boʻyicha qidiruv va suratlarni tez koʻrish ishlashda davom etadi. Hujjat va skrinshotlardagi soʻzlar hamda maʼno boʻyicha qidiruv har bir fayl qayta oʻqilgani sayin qaytadi — quvvatlashda bajargan maʼqul.</string>
+  <string name="models_pack_get_standard">Standart paketni olish (%1$d MB)</string>
+  <string name="models_pack_upgraded">Standart paketi oʻrnatildi. Foydalanishni boshlash uchun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ni yopib, qayta oching. Shundan soʻng u fayllaringizni yaxshiroq model bilan qayta oʻqiydi. Fayl nomlari va tez surat qidiruvi ishlayveradi; hujjat va skrinshotlardagi soʻzlar fayllar oʻqilgani sayin qaytadi.</string>
+  <string name="models_update_title">Yaxshiroq model mavjud</string>
+  <string name="models_update_body_reread">Uni qoʻshsangiz, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fayllaringizni qayta oʻqiydi. Bu telefon quvvatlanayotganda bajariladi, qidiruv esa ishlayveradi.</string>
+  <string name="models_update_body_light">Uni qoʻshish <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ni fayllaringizni qayta oʻqishga majburlamaydi.</string>
+  <string name="models_update_get">Yangilanishni olish (%1$d MB)</string>
+  <string name="models_update_not_now">Hozir emas</string>
+  <string name="err_out_of_memory">Bu amal uchun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> da xotira yetishmadi. Kichikroq jildni sinab koʻring yoki boshqa ilovalarni yopib, qayta urinib koʻring.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> da oʻsha fayl yoki jildlardan biriga kirish ruxsati yoʻq.</string>
+  <string name="err_file_missing"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tugatishidan oldin oʻsha fayllardan biri koʻchirilgan yoki oʻchirilgan.</string>
+  <string name="err_disk_full">Xotira toʻlgan. Biroz joy boʻshatib, qayta urinib koʻring.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kutubxonangizni yangilamoqda. Biroz kutib, qayta urinib koʻring.</string>
+  <string name="err_generic_action_failed">Xatolik yuz berdi. Biroz kutib, qayta urinib koʻring.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Nutq qidiruvi</string>
+  <string name="pack_speech_benefit">Video va ovozli xabarlarda aytilgan gaplarni topadi: kerakli fayl %2$d%% oʻrniga %1$d%% hollarda birinchi boʻlib chiqadi.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Oʻqish paytida videoning har bir daqiqasiga taxminan %1$d soniya qoʻshadi. Hozircha faqat inglizcha nutq.</item>
+    <item quantity="other">Oʻqish paytida videoning har bir daqiqasiga taxminan %1$d soniya qoʻshadi. Hozircha faqat inglizcha nutq.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Suratlarni tez koʻrish</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Butun galereyangizni soatlar emas, daqiqalar ichida maʼno boʻyicha qidirishga tayyorlaydi: oddiy telefonda soatiga %2$d oʻrniga taxminan %1$s ta surat (inglizcha qidiruvlar). Toʻliq sifat ortidan toʻldirib boriladi.</item>
+    <item quantity="other">Butun galereyangizni soatlar emas, daqiqalar ichida maʼno boʻyicha qidirishga tayyorlaydi: oddiy telefonda soatiga %2$d oʻrniga taxminan %1$s ta surat (inglizcha qidiruvlar). Toʻliq sifat ortidan toʻldirib boriladi.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Faqat inglizcha qidiruvlar: boshqa tillardagi qidiruvlar toʻliq oʻqishni kutadi. Ishlayotganida toʻliq oʻqish taxminan %1$d%% sekinlashadi va oʻqish paytida biroz koʻproq xotira ishlatadi.</string>
+  <string name="pack_privacy_name">Shaxsiy koʻrinadigan oldindan koʻrinishlarni xiralashtirish</string>
+  <string name="pack_privacy_benefit">Shaxsiy koʻrinadigan suratlar (yalangʻochlik, ichki kiyim) kichik koʻrinishini xiralashtiradi, shunda yelkangiz osha qaragan kishi ortiqcha narsa koʻrmaydi. Ochish uchun bosing. Faqat xiralashtiradi: natijalardan hech narsa yashirilmaydi va koʻchirilmaydi.</string>
+  <string name="pack_privacy_cost">Har ikki tomonga ham xato qilishi mumkin, tibbiy suratlar (toshma, emizikli ona) ham xiralashishi ehtimoli bor. Quvvatlanayotganda fonda oʻqiydi va ishlayotganda toʻliq oʻqishni taxminan %1$d%% sekinlashtiradi.</string>
+  <string name="pack_privacy_recommended">Tez qidiruv panelidan foydalansangiz tavsiya etiladi</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> hech qachon internetga chiqmaydi, shuning uchun buni oʻzi yuklab ololmaydi. Crane AI Labs saytidan %1$s (%2$s) faylini oling va bu telefonning Yuklanmalar jildiga nusxalang. Soʻng «Oʻrnatish» tugmasini bosing: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> faylni tekshirib qoʻshadi. Keyin .zip faylni oʻchirishingiz mumkin.</string>
+  <string name="pack_how_to_add_play">«Oʻrnatish» tugmasini bosganingizda Play %1$s (%2$s) faylini yetkazib beradi. Boshqa hech narsa qilish shart emas.</string>
+  <string name="notif_channel_name">Telefoningizni oʻrganish</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> telefoningizni oʻrganmoqda</string>
+  <string name="notif_getting_ready">Tayyorlanmoqda…</string>
+  <string name="notif_reading_photo">Surat oʻqilmoqda</string>
+  <string name="notif_reading_screenshot">Skrinshot oʻqilmoqda</string>
+  <string name="notif_reading_video">Video oʻqilmoqda</string>
+  <string name="notif_reading_document">Hujjat oʻqilmoqda</string>
+  <string name="notif_reading_recording">Yozuv oʻqilmoqda</string>
+  <string name="notif_reading_file">Fayl oʻqilmoqda</string>
+  <string name="notif_waiting_polite">Telefondan foydalanayotganingizda kutmoqda</string>
+  <string name="notif_waiting_other_app">Boshqa ilovadan foydalanayotganingizda kutmoqda</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Indeksingiz ochilmoqda</string>
+  <string name="index_opening_detail">Indeks tayyor boʻlganda natijalar koʻrinadi.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> indeksini ocha olmadi; qayta urinmoqda</string>
+  <string name="open_problem_busy">Undan boshqa vazifa foydalanmoqda. Birozdan soʻng qayta urinadi.</string>
+  <string name="open_problem_storage_full">Telefon xotirasi toʻla. Birozdan soʻng qayta urinadi.</string>
+  <string name="open_problem_io">Telefon uni oʻqiy olmadi. Birozdan soʻng qayta urinadi.</string>
+  <string name="open_problem_memory">Telefonda xotira yetishmayapti. Birozdan soʻng qayta urinadi.</string>
+  <string name="open_problem_other">Birozdan soʻng qayta urinadi.</string>
+  <string name="open_problem_detail">Avvalgi natijalaringiz xavfsiz va hech narsa oʻchirilmadi. Oʻzi qayta urinadi yoki «Qayta urinish» tugmasini bosing.</string>
+  <string name="keep_action">Hozir oʻrganishni davom ettirish</string>
+  <string name="keep_action_hint">Telefondan foydalanmayotganingizda <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oʻrganishi uchun ekranni xiralashtirib yoniq saqlaydi. Quvvatlagichda bajargan maʼqul. Ishlayotganda telefon qulflanmaydi, shuning uchun buni faqat ishonchli joyda bajaring.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fayllaringizni oʻrganmoqda</string>
+  <string name="keep_counts">%2$s fayldan %1$s tushunildi</string>
+  <string name="keep_time_left">Qolgan vaqt: %1$s</string>
+  <string name="keep_time_unknown">Qancha vaqt ketishi hisoblanmoqda</string>
+  <string name="keep_charging">Quvvatlanmoqda</string>
+  <string name="keep_on_battery">Quvvatlanmayapti. Quvvatlagichda tezroq ishlaydi.</string>
+  <string name="keep_unlocked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oʻrganayotganda ekran yoniq va telefon qulfsiz qoladi. Faqat ishonchli joyda qoldiring.</string>
+  <string name="keep_tap_to_stop">Toʻxtatish uchun istalgan joyni bosing</string>
+  <string name="keep_stop_done_title">Hammasi bajarildi</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> barcha fayllaringizni oʻrganib boʻldi. Endi qidiruv ularni biladi.</string>
+  <string name="keep_stop_battery_title">Toʻxtatildi: batareya quvvati kam</string>
+  <string name="keep_stop_battery">Batareya 20 foizdan kam. Quvvatlagichni ulang, soʻng jarayon ekranidan qayta boshlang.</string>
+  <string name="keep_stop_hot_title">Toʻxtatildi: telefon qizib ketdi</string>
+  <string name="keep_stop_hot">Telefon haddan tashqari qizib ketdi, shuning uchun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sovishi uchun toʻxtadi. Keyinroq qayta boshlashingiz mumkin.</string>
+  <string name="keep_stop_unplugged_title">Toʻxtatildi: quvvatlagich uzildi</string>
+  <string name="keep_stop_unplugged">Quvvatlagichni qayta ulang, soʻng jarayon ekranidan qayta boshlang.</string>
+  <string name="keep_stop_charger_title">Quvvatlagich kutilmoqda</string>
+  <string name="keep_stop_charger">Batareyada <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> faqat yengil ishni bajaradi va u tugadi. Quvvatlagichni ulang, soʻng qayta boshlang.</string>
+  <string name="keep_stop_paused_title">Toʻxtatildi: oʻrganish pauzada</string>
+  <string name="keep_stop_paused">Sababini koʻrish va davom ettirish uchun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dagi jarayon ekranini oching.</string>
+  <string name="keep_screen_will_sleep">Ekran endi odatdagidek oʻzi oʻchadi.</string>
+  <string name="keep_close">Yopish</string>
+  <string name="section_photos_videos_count">Suratlar va videolar (%1$d)</string>
+  <string name="scope_add_files">Fayllar qoʻshish</string>
+  <string name="scope_added_files_one">Tanlangan fayllardan 1 ta jild qoʻshildi</string>
+  <string name="scope_added_files_many">Tanlangan fayllardan %1$d ta jild qoʻshildi</string>
+  <string name="scope_added_files_partial">%1$d ta jild qoʻshildi; qoʻllab-quvvatlanmaydigan yoki bulutli %2$d ta fayl oʻtkazib yuborildi.</string>
+  <string name="scope_add_files_bad">Bu fayllarning jildini oʻqib boʻlmadi. Faqat bulutda emas, shu qurilmada saqlangan fayllarni tanlang.</string>
+  <string name="action_more_for_file">%1$s uchun boshqa amallar</string>
+  <string name="action_open_containing_folder">Joylashgan jildni ochish</string>
+  <string name="action_copy_file_path">Fayl yoʻlini nusxalash</string>
+  <string name="action_open_with">Boshqa ilovada ochish…</string>
+  <string name="snack_path_copied">Fayl yoʻli nusxalandi</string>
+  <string name="snack_no_folder_app">Bu jildni ochadigan fayl menejeri topilmadi.</string>
+  <string name="report_copy">Hisobotni nusxalash</string>
+  <string name="report_copied">Hisobot nusxalandi</string>
+  <string name="player_play">Ijro etish</string>
+  <string name="player_pause">Pauza</string>
+  <string name="player_rewind_10">10 soniya orqaga</string>
+  <string name="player_forward_10">10 soniya oldinga</string>
+  <string name="player_jump_match">%1$s ga oʻtish</string>
+  <string name="player_open_external">Ilovada ochish</string>
+  <string name="player_error">Bu faylni shu yerda ijro etib boʻlmadi.</string>
+  <string name="player_loading">Ijro yuklanmoqda…</string>
+  <string name="player_seek_position">Ijro joyi</string>
+  <string name="action_preview">Oldindan koʻrish</string>
+  <string name="action_show_preview">Oldindan koʻrishni ochish</string>
+  <string name="preview_loading">Oldindan koʻrish yuklanmoqda…</string>
+  <string name="preview_unavailable">Bu fayl uchun oldindan koʻrish mavjud emas.</string>
+  <string name="preview_empty">Bu fayl boʻsh.</string>
+  <string name="preview_truncated">Dastlabki %1$d qator koʻrsatilmoqda</string>
+  <string name="preview_bytes_truncated">Bu faylning bosh qismi koʻrsatilmoqda</string>
+  <string name="preview_rows_cols">%1$d qator · %2$d ustun</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> qulflangan</string>
+  <string name="lock_body">Telefonning barmoq izi, yuz, PIN yoki grafik kaliti bilan oching.</string>
+  <string name="lock_button">Qulfni ochish</string>
+  <string name="quick_device_locked">Qidirish uchun telefoningiz qulfini oching.</string>
+  <string name="lock_prompt_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> qulfini ochish</string>
+  <string name="lock_prompt_subtitle">Telefoningizning ekran qulfidan foydalaning</string>
+  <string name="settings_section_privacy">Maxfiylik</string>
+  <string name="privacy_lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ni qulflash</string>
+  <string name="privacy_lock_hint">Biror narsa koʻrsatishdan oldin barmoq izi, yuz, PIN yoki grafik kalitni soʻraydi.</string>
+  <string name="privacy_lock_needs_screen_lock">Avval telefoningizga ekran qulfini oʻrnating (Sozlamalar, Xavfsizlik). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aynan shu qulfdan foydalanadi.</string>
+  <string name="privacy_lock_on_prompt"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> qulfini yoqish</string>
+  <string name="privacy_lock_off_prompt"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> qulfini oʻchirish</string>
+  <string name="privacy_lock_after_title">Qayta qulflash vaqti</string>
+  <string name="privacy_lock_after_now">Har safar</string>
+  <string name="privacy_lock_after_minutes">%1$d daq</string>
+  <string name="privacy_lock_after_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> qayta soʻramasdan fonda qancha turishi mumkin. Ekran oʻchganda ham qulflanadi.</string>
+  <string name="privacy_recents_title">Soʻnggi ilovalarda <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ni yashirish</string>
+  <string name="privacy_recents_hint">Soʻnggi ilovalar roʻyxatida <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kartasi boʻsh koʻrinadi. Shu bilan birga <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> skrinshotlari ham bloklanadi.</string>
+  <string name="privacy_show_title">Maxfiy natijalarni koʻrsatish</string>
+  <string name="privacy_show_hint">Oʻchirilgan: maxfiy deb belgilangan va shaxsiy jildlardagi fayllar qulfni ochmaguningizcha natijalarda va tez panelda koʻrinmaydi.</string>
+  <string name="privacy_show_prompt">Maxfiy natijalarni koʻrsatish</string>
+  <string name="privacy_pin_note">Telefoningizning PIN kodini biladigan har kim maxfiy natijalarni koʻrishi mumkin. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ning alohida PIN kodi yoʻq.</string>
+  <string name="privacy_no_screen_lock_note">Telefoningizda ekran qulfi yoʻq, shuning uchun uni qoʻliga olgan har kim <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ni ochib hammasini koʻrishi mumkin. Himoyalash uchun ekran qulfi oʻrnating.</string>
+  <string name="privacy_folders_title">Shaxsiy jildlar</string>
+  <string name="privacy_folders_hint">Shaxsiy jilddagi hamma narsa maxfiy hisoblanadi. Chetlatilgan jildlardan farqli ravishda, u oʻqiladi, shuning uchun qulfni ochgach qidira olasiz.</string>
+  <string name="privacy_folders_empty">Shaxsiy jildlar yoʻq.</string>
+  <string name="privacy_folders_add">Shaxsiy jild qoʻshish</string>
+  <string name="privacy_folders_bad">Bu jildni shaxsiy deb belgilab boʻlmaydi. Telefonning asosiy xotirasidan jild tanlang.</string>
+  <string name="privacy_folders_remove">%1$s ni shaxsiy deb hisoblamaslik</string>
+  <string name="privacy_folders_remove_prompt">Jildni shaxsiy emas qilish</string>
+  <string name="onb_lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ni qulflash (ixtiyoriy)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> biror narsa koʻrsatishdan oldin telefonning barmoq izi, yuz, PIN yoki grafik kalitini soʻrashi mumkin, shunda telefoningizni ushlab turgan odam undan qidira olmaydi. Buni Sozlamalarda oʻzgartirishingiz mumkin.</string>
+  <string name="onb_lock_action">Qulfni yoqish</string>
+  <string name="onb_lock_on">Qulf yoqilgan</string>
+  <string name="onb_lock_no_screen_lock">Telefoningizda hali ekran qulfi yoʻq. Bundan foydalanish uchun telefon Sozlamalarida uni oʻrnating.</string>
+  <string name="privacy_hidden_chip">%1$d ta yashirilgan</string>
+  <string name="privacy_hidden_action">Koʻrsatish</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">%1$d ta maxfiy natija yashirilgan. Qulfni ochib koʻrish uchun ikki marta bosing.</item>
+    <item quantity="other">%1$d ta maxfiy natija yashirilgan. Qulfni ochib koʻrish uchun ikki marta bosing.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Maxfiy natijalar koʻrsatilmoqda</string>
+  <string name="privacy_shown_action">Yashirish</string>
+  <string name="privacy_reveal_title">Maxfiy natijalarni koʻrsatish</string>
+  <string name="privacy_reveal_subtitle">Telefoningizning ekran qulfidan foydalaning</string>
+  <string name="action_mark_sensitive">Maxfiy deb belgilash</string>
+  <string name="action_unmark_sensitive">Maxfiy emas</string>
+  <string name="snack_marked_sensitive">Maxfiy deb belgilandi. Endi natijalardan yashirildi.</string>
+  <string name="snack_unmarked_sensitive">Endi maxfiy emas.</string>
+  <string name="sensitive_share_title">Maxfiy elementni ulashasizmi?</string>
+  <string name="sensitive_share_body">Siz buni maxfiy deb belgiladingiz. Uni olgan kishi saqlab qoʻyishi va boshqalarga uzatishi mumkin.</string>
+  <string name="sensitive_share_confirm">Ulashish</string>
+  <string name="sensitive_copy_title">Maxfiy elementdan nusxa olasizmi?</string>
+  <string name="sensitive_copy_body">Siz buni maxfiy deb belgiladingiz. Qayerga joylashtirsangiz, faylning oʻzi oʻsha yerga oʻtadi.</string>
+  <string name="sensitive_copy_confirm">Nusxalash</string>
+  <string name="sensitive_cancel">Bekor qilish</string>
+  <string name="settings_section_previews">Oldindan koʻrinishlar</string>
+  <string name="settings_blur_title">Shaxsiy koʻrinadigan koʻrinishlarni xiralashtirish</string>
+  <string name="settings_blur_hint">Avtomatik ishlaydi, shuning uchun xato qilishi mumkin. Faqat kichik surat xiralashadi; fayl baribir topiladi. Koʻrish uchun koʻz belgisini bosing.</string>
+  <string name="settings_blur_panel_title">Tez qidiruvda xiralashtirish</string>
+  <string name="settings_blur_panel_hint">Avtomatik ishlaydi, shuning uchun xato qilishi mumkin. Panel boshqa ilovalar ustida ochilgani sababli sukut boʻyicha yoqilgan. Suratni koʻrish uchun telefon qulfini ochish kerak.</string>
+  <string name="settings_blur_needs_pack">Quyidagi «Shaxsiy koʻrinadigan oldindan koʻrinishlarni xiralashtirish» qoʻshimchasi kerak. U qoʻshilmaguncha hech narsa xiralashtirilmaydi.</string>
+  <string name="action_show_picture">Suratni koʻrsatish</string>
+  <string name="preview_hidden">oldindan koʻrish yashirilgan, shaxsiy boʻlishi mumkin</string>
+  <string name="preview_checking">tekshirilgunga qadar oldindan koʻrish yashirilgan</string>
+  <string name="quick_unlock_to_show">Bu suratni koʻrish uchun telefoningiz qulfini oching.</string>
+  <string name="quick_name">Tez qidiruv</string>
+  <string name="quick_shortcut_long">Fayllaringizdan tez qidirish</string>
+  <string name="quick_widget_hint">Fayllaringizdan qidirish</string>
+  <string name="quick_widget_description">Ochiq turgan ilova ustidan <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tez qidiruvini ochadigan satr.</string>
+  <string name="quick_hint">Fayllaringizdan qidirish</string>
+  <string name="quick_close">Tez qidiruvni yopish</string>
+  <string name="quick_clear">Tozalash</string>
+  <string name="quick_nothing">«%1$s» boʻyicha hech narsa topilmadi.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hali fayllaringizni oʻrganmoqda, shuning uchun bu oʻzgarishi mumkin.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hali fayllaringizni oʻqimagan. Boshlash uchun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ni oching.</string>
+  <string name="quick_open_findr"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ni ochish</string>
+  <string name="quick_still_meaning">Maʼnosi boʻyicha qidirilmoqda…</string>
+  <string name="quick_copied">Nusxalandi. Chatga joylashtiring.</string>
+  <string name="quick_copy_failed">Bu fayldan nusxa olib boʻlmadi.</string>
+  <string name="quick_no_app">Bu faylni ochadigan ilova yoʻq.</string>
+  <string name="quick_add_tile_title">Tez sozlamalarga «Tez qidiruv» qoʻshilsinmi?</string>
+  <string name="quick_add_tile_body">Shunda istalgan ilovadan ikki surish bilan fayllaringizdan qidira olasiz.</string>
+  <string name="quick_add_tile_yes">Tugmani qoʻshish</string>
+  <string name="quick_add_tile_no">Hozir emas</string>
+  <string name="quick_widget_hint_expanded">Surat, PDF, ovoz qidirish…</string>
+  <string name="quick_widget_chip_photos">Suratlar</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Skrinshot</string>
+  <string name="quick_widget_chip_voice">Ovoz</string>
+  <string name="quick_widget_chip_video">Video</string>
+  <string name="quick_full_app">Toʻliq ilova</string>
+  <string name="quick_settings_card_title">Bosh ekrandan qidirish</string>
+  <string name="quick_settings_card_body">Istalgan ilovadan surat, kvitansiya va qaydlar topish uchun bosh ekranga qidiruv satrini qoʻshing.</string>
+  <string name="quick_settings_add_widget">Bosh ekranga qoʻshish</string>
+  <string name="quick_settings_add_tile">Tez sozlamalar tugmasini qoʻshish</string>
+  <string name="quick_settings_pin_manual_hint">Bosh ekranni bosib turing, Vidjetlarni oching va <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ni tanlang.</string>
+  <string name="quick_settings_widget_requested">Qidiruv satrini joylashtirish uchun bosh ekraningizni tekshiring.</string>
+  <string name="quick_settings_tile_added">Tez qidiruv tugmasi qoʻshildi.</string>
+  <string name="quick_share_action">Ulashish</string>
+  <string name="quick_calc_label">Natija</string>
+  <string name="quick_calc_copy">Nusxalash</string>
+  <string name="quick_calc_copied">Nusxalandi</string>
+  <string name="settings_storage_remove_named"><xliff:g id="item" example="Speech pack">%1$s</xliff:g> ni oʻchirish</string>
+  <string name="licences_show_named"><xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> toʻliq matnini koʻrsatish</string>
+  <string name="licences_hide_named"><xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> toʻliq matnini yashirish</string>
+  <string name="sheet_error_word">Muammo</string>
+  <string name="action_find_similar">Oʻxshashini topish</string>
+  <string name="action_find_similar_help">«Oʻxshashini topish» shunga oʻxshaydigan suratlarni koʻrsatadi.</string>
+  <string name="similar_chip">%1$s ga oʻxshash</string>
+  <string name="similar_remove">Oʻxshashlarni qidirishni toʻxtatish</string>
+  <string name="similar_nothing_body">Fayllaringizda hali %1$s ga oʻxshaydigan hech narsa yoʻq.</string>
+  <string name="sort_best">Eng mos</string>
+  <string name="sort_newest">Oʻzgartirilgan sana (yangi)</string>
+  <string name="sort_oldest">Oʻzgartirilgan sana (eski)</string>
+  <string name="sort_created_newest">Yaratilgan sana (yangi)</string>
+  <string name="sort_created_oldest">Yaratilgan sana (eski)</string>
+  <string name="sort_largest">Eng katta</string>
+  <string name="sort_smallest">Eng kichik</string>
+  <string name="sort_name">A dan Z gacha</string>
+  <string name="sort_chip_best">Moslik</string>
+  <string name="sort_chip_newest">Eng yangi</string>
+  <string name="sort_chip_oldest">Eng eski</string>
+  <string name="sort_chip_created_newest">Yaratilgan</string>
+  <string name="sort_chip_created_oldest">Yaratilgan</string>
+  <string name="sort_chip_largest">Eng katta</string>
+  <string name="sort_chip_smallest">Eng kichik</string>
+  <string name="sort_chip_name">Nom</string>
+  <string name="sort_group">Saralash</string>
+  <string name="subtype_group">Fayl turi</string>
+  <string name="subtype_all">Barcha turlar</string>
+  <string name="subtype_remove">Fayl turi filtrini olib tashlash</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Matn &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Matn / MD</string>
+  <string name="subtype_code_menu">Kod &amp; maʼlumotlar (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Kod / Maʼlumot</string>
+  <string name="view_mode_group">Koʻrinish rejimi</string>
+  <string name="view_grid">Toʻr</string>
+  <string name="view_list">Roʻyxat</string>
+  <string name="label_modified_short">Oʻzg. %1$s</string>
+  <string name="label_created_short">Yar. %1$s</string>
+  <string name="date_any_time">Sana</string>
+  <string name="date_group">Sana</string>
+  <string name="date_today">Bugun</string>
+  <string name="date_yesterday">Kecha</string>
+  <string name="date_this_week">Shu hafta</string>
+  <string name="date_last_week">Oʻtgan hafta</string>
+  <string name="date_this_month">Shu oy</string>
+  <string name="date_last_month">Oʻtgan oy</string>
+  <string name="date_this_year">Shu yil</string>
+  <string name="date_last_year">Oʻtgan yil</string>
+  <string name="date_weekend">Oʻtgan dam olish kunlari</string>
+  <string name="date_last_night">Kecha tunda</string>
+  <string name="date_this_morning">Bugun ertalab</string>
+  <string name="date_this_afternoon">Bugun tushdan keyin</string>
+  <string name="date_this_evening">Bugun kechqurun</string>
+  <string name="date_yesterday_morning">Kecha ertalab</string>
+  <string name="date_yesterday_afternoon">Kecha tushdan keyin</string>
+  <string name="date_yesterday_evening">Kecha kechqurun</string>
+  <string name="date_pick_range">Sanalarni tanlash…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Sana filtrini olib tashlash</string>
+  <string name="date_from_words">%1$s, qidiruv soʻzlaringizdan</string>
+  <string name="date_picker_title">Birinchi va oxirgi kunni tanlang</string>
+  <string name="date_picker_ok">Qoʻllash</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Soʻnggi %d kun</item>
+    <item quantity="other">Soʻnggi %d kun</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Soʻnggi %d hafta</item>
+    <item quantity="other">Soʻnggi %d hafta</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Soʻnggi %d oy</item>
+    <item quantity="other">Soʻnggi %d oy</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Soʻnggi %d yil</item>
+    <item quantity="other">Soʻnggi %d yil</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">%d kun oldin</item>
+    <item quantity="other">%d kun oldin</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">%d hafta oldin</item>
+    <item quantity="other">%d hafta oldin</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">%d oy oldin</item>
+    <item quantity="other">%d oy oldin</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">%d yil oldin</item>
+    <item quantity="other">%d yil oldin</item>
+  </plurals>
+  <string name="action_select">Tanlash</string>
+  <plurals name="select_count">
+    <item quantity="one">%d ta tanlandi</item>
+    <item quantity="other">%d ta tanlandi</item>
+  </plurals>
+  <string name="select_all">Barchasini tanlash</string>
+  <string name="select_none">Hech birini tanlamaslik</string>
+  <string name="select_exit">Tanlashni toʻxtatish</string>
+  <string name="select_share_limit">Bir vaqtning oʻzida koʻpi bilan %d ta fayl ulashishingiz mumkin.</string>
+  <string name="sensitive_share_body_many">Ularning baʼzilari maxfiy deb belgilangan. Ularni olgan kishi saqlab qoʻyishi va boshqalarga uzatishi mumkin.</string>
+  <string name="sensitive_copy_body_many">Ularning baʼzilari maxfiy deb belgilangan. Qayerga joylashtirsangiz, fayllarning oʻzi oʻsha yerga oʻtadi.</string>
+  <string name="snack_marked_sensitive_many">Maxfiy deb belgilandi. Endi natijalardan yashirildi.</string>
+  <string name="snack_unmarked_sensitive_many">Belgi olib tashlandi. Endi natijalarda yana koʻrinishi mumkin.</string>
+  <string name="nothing_in_dates">%1$s oraligʻida hech narsa topilmadi. Boshqa sanani sinab koʻring.</string>
+  <string name="pack_speech_lg_name">Luganda tilidagi nutq</string>
+  <string name="pack_speech_nyn_name">Runyankole tilidagi nutq</string>
+  <string name="pack_speech_ach_name">Acholi tilidagi nutq</string>
+  <string name="pack_speech_sw_name">Suahili tilidagi nutq</string>
+  <string name="pack_speech_xog_name">Lusoga tilidagi nutq (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Suahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Inglizcha nutq qidiruvi oʻqiy olmaydigan %1$s tilidagi ovozli xabar va videolarda aytilgan gaplarni topadi. Sinovlarimizda kerakli ovozli xabar usiz %3$d%% oʻrniga %2$d%% hollarda birinchi chiqdi.</string>
+  <string name="pack_speech_language_cost">Inglizcha boʻlmagan nutqni ikkinchi marta oʻqiydi, shuning uchun bunday fayllarni oʻqish koʻproq vaqt oladi va mukammal emas: baʼzi xato soʻzlar boʻlishi mumkin. Inglizcha nutq avvalgidek oʻqiladi. Bir vaqtda bitta nutq tili; qoʻshimcha xotira faqat ish paytida kerak boʻladi.</string>
+  <string name="switch_on">Yoqilgan</string>
+  <string name="switch_off">Oʻchirilgan</string>
+  <string name="language_title">Tilingizni tanlang</string>
+  <string name="language_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ekranlari shu tilda boʻladi. Buni keyinroq Sozlamalarda oʻzgartirishingiz mumkin.</string>
+  <string name="language_system">Telefon tili</string>
+  <string name="language_system_hint">Telefoningiz sozlamalariga moslashadi</string>
+  <string name="language_preview">Oldindan koʻrish</string>
+  <string name="settings_language">Til</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">Hozircha %1$d ta · maʼno bir lahzada</item>
+    <item quantity="other">Hozircha %1$d ta · maʼno bir lahzada</item>
+  </plurals>
+  <string name="search_status_words">Hozir soʻzlar · maʼno bir lahzada</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d ta topildi</item>
+    <item quantity="other">%1$d ta topildi</item>
+  </plurals>
+  <string name="action_share_file">%1$s ni ulashish</string>
+  <string name="action_copy_file">%1$s ni nusxalash</string>
+  <string name="preview_hidden_words">Shaxsiyga oʻxshaydi · koʻrish uchun bosing</string>
+  <string name="preview_checking_words">Tekshirilmoqda · koʻrish uchun bosing</string>
+  <string name="filter_group">Qaysi fayllarni koʻrsatish</string>
+  <string name="typing_learning">Hali oʻrganilmoqda: %2$s dan %1$s · koʻproq natija chiqishi mumkin</string>
+  <string name="typing_learning_charger">Hali oʻrganilmoqda: %2$s dan %1$s · qolgani quvvatlashga qoʻyganda</string>
+  <string name="typing_learning_paused">Hozircha %2$s dan %1$s oʻrganildi · koʻproq natija chiqishi mumkin</string>
+  <string name="settings_colours">Ranglar</string>
+  <string name="colours_sunlight">Quyosh nuri</string>
+  <string name="colours_sunlight_hint">Iliq qogʻoz rangi va bitta sariq tus — yorugʻ quyoshda oʻqishga qulay.</string>
+  <string name="colours_wallpaper">Fon rasmi ranglari</string>
+  <string name="colours_wallpaper_hint">Ranglarni fon rasmingizdan oladi va u oʻzgarganda yangilanadi.</string>
+  <string name="settings_brightness">Yorugʻ yoki qorongʻi</string>
+  <string name="strip_group">%1$s atrofidagi video kadrlari</string>
+  <string name="strip_open_at">Videoni %1$s dan ochish</string>
+  <string name="strip_open_at_match">Videoni topilgan %1$s lahzadan ochish</string>
+  <string name="strip_peek_label">Shu lahza atrofidagi kadrlarni koʻrsatish</string>
+  <string name="strip_peek_around">%1$s atrofida</string>
+  <string name="strip_peek_hint">Videoni oʻsha joydan ochish uchun kadrni bosing.</string>
+</resources>

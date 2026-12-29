@@ -1,0 +1,882 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Tài liệu</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Ảnh</string>
+  <string name="kind_screenshot">Ảnh chụp màn hình</string>
+  <string name="kind_video">Video</string>
+  <string name="kind_audio">Âm thanh</string>
+  <string name="kind_other">Tệp</string>
+  <string name="filter_all">Tất cả</string>
+  <string name="filter_photos">Ảnh</string>
+  <string name="filter_screenshots">Ảnh chụp màn hình</string>
+  <string name="filter_videos">Video</string>
+  <string name="filter_documents">Tài liệu</string>
+  <string name="filter_audio">Âm thanh</string>
+  <string name="kind_plural_screenshots">Ảnh chụp màn hình</string>
+  <string name="kind_plural_photos">Ảnh</string>
+  <string name="kind_plural_documents">Tài liệu và PDF</string>
+  <string name="kind_plural_videos">Video</string>
+  <string name="kind_plural_audio">Âm thanh</string>
+  <string name="section_photos_videos">Ảnh và video</string>
+  <string name="section_documents_text">Tài liệu và văn bản</string>
+  <string name="section_recent_documents">Tài liệu gần đây</string>
+  <string name="section_recent_photos_videos">Ảnh và video gần đây</string>
+  <string name="badge_page">tr. %1$d</string>
+  <string name="badge_at_time">lúc %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="other">%d trang</item>
+  </plurals>
+  <string name="action_open">Mở</string>
+  <string name="action_share">Chia sẻ</string>
+  <string name="action_copy">Sao chép</string>
+  <string name="action_show_folder">Hiện trong thư mục</string>
+  <string name="action_more">Thêm thao tác</string>
+  <string name="snack_copied">Đã sao chép</string>
+  <string name="meter_title_not_started">Chưa bắt đầu đọc</string>
+  <string name="meter_title_scanning">Đang quét điện thoại của bạn</string>
+  <string name="meter_title_indexing">Đang học tệp của bạn</string>
+  <string name="meter_title_needs_models">Đang chờ mô hình tìm kiếm</string>
+  <string name="meter_title_up_to_date">Đã cập nhật xong</string>
+  <string name="meter_title_error">Đã xảy ra lỗi</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sẽ bắt đầu ngay khi có thể xem tệp của bạn.</string>
+  <string name="meter_sub_scanning">Đã tìm thấy %1$s tệp.</string>
+  <string name="meter_sub_names_first">Đọc tên và chữ trước để bạn có thể tìm ngay.</string>
+  <string name="meter_sub_progress_eta">Đã hiểu %1$s/%2$s · còn khoảng %3$s</string>
+  <string name="meter_sub_progress_estimating">Đã hiểu %1$s/%2$s · đang ước tính thời gian</string>
+  <string name="meter_sub_needs_charger">Đã có tên và chữ. Tìm theo nghĩa sẽ chạy khi bạn cắm sạc.</string>
+  <string name="meter_sub_needs_models">Đã có thể tìm theo tên và chữ. Tìm theo nghĩa sẽ bắt đầu khi có mô hình trên điện thoại.</string>
+  <string name="meter_sub_reembed">Đang cập nhật ảnh cho mô hình mới: %1$s/%2$s. Bạn vẫn tìm được bình thường.</string>
+  <string name="meter_sub_reembed_eta">Đang cập nhật ảnh cho mô hình mới: %1$s/%2$s · còn khoảng %3$s</string>
+  <string name="meter_sub_reembed_battery">Đang cập nhật ảnh cho mô hình mới: %1$s/%2$s. Phần còn lại sẽ chạy khi cắm sạc.</string>
+  <string name="meter_sub_light_reading">Đang đọc nhanh ảnh để tìm ngay. Chất lượng đầy đủ sẽ xong khi cắm sạc.</string>
+  <string name="meter_sub_light_done">Tất cả đều đã tìm được. Chất lượng đầy đủ sẽ hoàn tất khi cắm sạc.</string>
+  <string name="meter_sub_paused">Đã hiểu %1$s/%2$s. Bạn vẫn tìm được bình thường.</string>
+  <string name="meter_sub_up_to_date">%1$s tệp đã sẵn sàng để tìm.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="other">%1$s tệp đã sẵn sàng để tìm. Có %2$d tệp không đọc được, nhưng bạn vẫn tìm được theo tên.</item>
+  </plurals>
+  <string name="meter_sub_error">Chạm để xem chi tiết.</string>
+  <string name="meter_a11y">%1$s. %2$s. Đã hiểu %3$d phần trăm.</string>
+  <string name="meter_open_details">Xem chi tiết quá trình đọc</string>
+  <string name="pause_not_charging">Đang chờ cắm sạc</string>
+  <string name="pause_not_charging_detail">Đọc toàn bộ ở chất lượng đầy đủ tốn khá nhiều pin, nên <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sẽ làm phần đó khi điện thoại đang sạc. Trong lúc đó bạn vẫn tìm được bình thường.</string>
+  <string name="pause_too_hot">Đang làm mát</string>
+  <string name="pause_too_hot_detail">Điện thoại đang nóng nên <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tạm nghỉ để bảo vệ máy. Ứng dụng sẽ tự chạy tiếp khi máy nguội.</string>
+  <string name="pause_battery_low">Pin yếu</string>
+  <string name="pause_battery_low_detail">Pin dưới 30%% nên <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> chỉ đọc tên và chữ để tiết kiệm pin. Ứng dụng sẽ tự chạy tiếp khi bạn cắm sạc.</string>
+  <string name="pause_user">Bạn đã tạm dừng</string>
+  <string name="pause_user_detail">Quá trình đọc đang tạm dừng. Bạn vẫn tìm được những gì <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> đã học.</string>
+  <string name="pause_no_permission">Cần quyền truy cập tệp</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> chưa thể xem tệp cho đến khi bạn cấp quyền truy cập tất cả tệp. Ứng dụng chỉ đọc và không bao giờ sửa đổi bất cứ gì.</string>
+  <string name="pause_storage_low">Bộ nhớ điện thoại sắp đầy</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> cần một chút dung lượng trống để lưu chỉ mục. Hãy giải phóng bộ nhớ rồi ứng dụng sẽ tự chạy tiếp.</string>
+  <string name="action_pause">Tạm dừng</string>
+  <string name="action_resume">Tiếp tục</string>
+  <string name="action_read_on_battery">Vẫn đọc khi dùng pin</string>
+  <string name="action_allow_access">Cấp quyền</string>
+  <string name="action_free_space">Giải phóng dung lượng</string>
+  <string name="action_retry">Thử lại</string>
+  <string name="eta_under_minute">dưới 1 phút</string>
+  <string name="eta_minutes">%d phút</string>
+  <string name="eta_hours_single">%d giờ</string>
+  <string name="eta_hours_range">%1$d đến %2$d giờ</string>
+  <string name="eta_while_charging">%1$s khi đang sạc</string>
+  <string name="sheet_title">Đang đọc tệp của bạn</string>
+  <string name="sheet_detail_up_to_date">Mọi tệp mà <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> thấy đều đã sẵn sàng. Tệp mới sẽ được tự động cập nhật.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> đang lập danh sách tệp của bạn. Việc này mất khoảng một hai phút.</string>
+  <string name="sheet_detail_light_on_battery">Tên, chữ và bản xem nhanh ảnh đang được đọc nên bạn đã có thể tìm ngay. Chất lượng đầy đủ cho kết quả chính xác nhất sẽ hoàn tất khi điện thoại sạc.</string>
+  <string name="sheet_detail_needs_charger">Tên và chữ đang được đọc nên bạn đã tìm được ngay. Việc hiểu nội dung ảnh và tài liệu sẽ bắt đầu khi điện thoại sạc.</string>
+  <string name="sheet_detail_needs_models">Tên và chữ đang được đọc nên bạn đã tìm được ngay. Việc hiểu nội dung ảnh và tài liệu sẽ bắt đầu khi có mô hình tìm kiếm trên máy. Cắm sạc trước lúc đó cũng chưa bắt đầu được.</string>
+  <string name="sheet_detail_indexing">Tên và chữ được đọc trước để bạn tìm gần như ngay lập tức. Hiểu nội dung ảnh và tài liệu mất nhiều thời gian hơn, tốt nhất là cắm sạc qua đêm.</string>
+  <string name="sheet_detail_error">Quá trình đọc dừng đột ngột. Các kết quả trước đó của bạn vẫn an toàn.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> chưa bắt đầu đọc.</string>
+  <string name="sheet_by_kind">Theo loại tệp</string>
+  <string name="sheet_reading_now">Đang đọc</string>
+  <string name="sheet_resumes_by_itself">Sẽ tự chạy tiếp khi vấn đề được khắc phục.</string>
+  <string name="level_searchable">Tìm được theo tên và chữ</string>
+  <string name="level_searchable_hint">Nhanh. Giúp bạn tìm tệp dựa theo chữ viết bên trong.</string>
+  <string name="level_understood">Đã hiểu theo nghĩa</string>
+  <string name="level_understood_hint">Chậm hơn. Giúp bạn tìm tệp theo nội dung nói về điều gì.</string>
+  <string name="level_quicklook">Xem nhanh: ảnh và video</string>
+  <string name="level_quicklook_hint">Nhanh. Mô hình nhỏ hơn giúp tìm ảnh theo hình ảnh bên trong khi tìm bằng tiếng Anh. Dữ liệu đầy đủ sẽ thay thế khi từng ảnh được hiểu xong.</string>
+  <string name="meter_quicklook">Xem nhanh: %1$s/%3$s ảnh · Đầy đủ: %2$s/%3$s</string>
+  <string name="level_a11y">%1$s: %2$s/%3$s</string>
+  <string name="count_of">%1$s/%2$s</string>
+  <string name="stat_time_left">Thời gian còn lại</string>
+  <string name="stat_speed">Tốc độ</string>
+  <string name="stat_index_size">Dung lượng chỉ mục</string>
+  <string name="stat_model_size">Dung lượng mô hình</string>
+  <string name="stat_when_charging">Bắt đầu khi sạc</string>
+  <string name="stat_estimating">Đang ước tính</string>
+  <string name="stat_measuring">Đang đo</string>
+  <string name="stat_done">Xong</string>
+  <string name="stat_rate_value">%1$s tệp/giờ</string>
+  <string name="onb_next">Tiếp</string>
+  <string name="onb_back">Quay lại</string>
+  <string name="onb_start">Bắt đầu dùng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> cần quyền truy cập tất cả tệp trước khi bắt đầu</string>
+  <string name="onb_allow_access">Cho phép truy cập tệp</string>
+  <string name="onb_page_of">Bước %1$d/%2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tìm tài liệu, ảnh và ảnh chụp màn hình theo chữ viết và hình ảnh bên trong.</string>
+  <string name="welcome_point_ai_body">AI hiểu tệp của bạn chạy ngay trên điện thoại này. Không có gì được gửi lên máy chủ.</string>
+  <string name="welcome_point_reads_title">Chỉ đọc tệp của bạn</string>
+  <string name="welcome_point_reads_body">Ứng dụng không bao giờ sửa, di chuyển hay xóa bất cứ tệp nào. Bạn có thể xóa những gì ứng dụng đã học bất cứ lúc nào.</string>
+  <string name="onb_choose_folders">Chọn thư mục</string>
+  <string name="onb1_eyebrow">Riêng tư từ thiết kế</string>
+  <string name="onb1_title">Tệp của bạn không bao giờ rời khỏi điện thoại này.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tìm tài liệu, PDF, ảnh chụp màn hình, ảnh, meme và video theo chữ viết và hình ảnh bên trong. Mọi thứ đều diễn ra ngay trên chiếc điện thoại này.</string>
+  <string name="onb1_point_internet_title">Không có quyền Internet</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hoàn toàn không thể kết nối mạng. Chính hệ điều hành Android ngăn không cho ứng dụng gửi bất cứ dữ liệu nào ra ngoài.</string>
+  <string name="onb1_point_model_title">AI nằm ngay trên điện thoại</string>
+  <string name="onb1_point_model_body">Mô hình hiểu tệp của bạn, EmbeddingGemma 2 của Google, chạy trực tiếp trên điện thoại này. Không có gì được gửi đến máy chủ để xử lý.</string>
+  <string name="onb1_point_delete_title">Bạn hoàn toàn làm chủ</string>
+  <string name="onb1_point_delete_body">Bỏ qua bất kỳ thư mục nào, hoặc xóa sạch mọi thứ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> đã học bất cứ lúc nào bạn muốn.</string>
+  <string name="onb2_eyebrow">Chuyện gì xảy ra tiếp theo</string>
+  <string name="onb2_title">Tìm được sau vài phút. Hiểu sâu trong một đêm.</string>
+  <string name="onb2_step1_title">Trong vài phút</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lập danh sách tệp, đọc tên và chữ viết bên trong. Bạn có thể tìm kiếm ngay.</string>
+  <string name="onb2_step2_title">Trong vài giờ tiếp theo</string>
+  <string name="onb2_step2_body">Sau đó ứng dụng học nội dung từng ảnh và tài liệu, để tìm kiểu “biên lai học phí” vẫn ra đúng tệp dù trong đó không ghi mấy chữ này. Việc này tốn thời gian trên điện thoại.</string>
+  <string name="onb2_step3_title">Chủ yếu khi đang sạc</string>
+  <string name="onb2_step3_body">Để tiết kiệm pin, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> làm phần nặng nhất lúc máy đang sạc. Chỉ cần cắm sạc qua đêm một lần. Bạn có thể xem tiến độ, tạm dừng hoặc đổi cài đặt bất cứ lúc nào.</string>
+  <string name="onb3_eyebrow">Hai quyền cần thiết</string>
+  <string name="onb3_title">Cho <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> xem tệp của bạn</string>
+  <string name="onb3_files_title">Quyền truy cập tất cả tệp</string>
+  <string name="onb3_files_body">Cần để xem tệp trong mọi thư mục, như tài liệu WhatsApp. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> chỉ đọc, không bao giờ sửa, di chuyển hay xóa bất cứ gì.</string>
+  <string name="onb3_files_action">Mở cài đặt</string>
+  <string name="onb3_files_granted">Đã cấp</string>
+  <string name="onb3_files_hint">Trong danh sách hiện ra, hãy bật “Cho phép quyền truy cập để quản lý tất cả tệp”, rồi quay lại.</string>
+  <string name="onb3_notif_title">Thông báo (tùy chọn)</string>
+  <string name="onb3_notif_body">Chỉ để <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> báo khi đã đọc xong. Không gửi gì khác.</string>
+  <string name="onb3_notif_action">Cho phép</string>
+  <string name="onb3_notif_granted">Đã cấp</string>
+  <string name="onb4_eyebrow">Tiện ích tùy chọn</string>
+  <string name="onb4_title">Thêm tiện ích mở rộng?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vẫn chạy tốt mà không cần các gói này. Mỗi gói giúp một tính năng tốt hơn và là tệp bạn chép vào Tải xuống, vì <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> không bao giờ lên mạng.</string>
+  <string name="onb4_add">Thêm</string>
+  <string name="onb4_not_now">Để sau</string>
+  <string name="onb4_added">Đã thêm</string>
+  <string name="onb4_skipped">Đã bỏ qua. Bạn có thể thêm sau.</string>
+  <string name="onb4_footer">Bạn có thể đổi lại sau trong Cài đặt → Tiện ích bổ sung.</string>
+  <string name="search_hint">Tìm trong tệp của bạn</string>
+  <string name="search_hint_a11y">Tìm tệp theo chữ viết hoặc hình ảnh bên trong</string>
+  <string name="search_clear">Xóa tìm kiếm</string>
+  <string name="search_searching">Đang tìm</string>
+  <string name="search_settings">Cài đặt</string>
+  <string name="search_nothing_title">Không tìm thấy gì</string>
+  <string name="search_nothing_body">Không có tệp nào khớp với “%1$s”.</string>
+  <string name="search_nothing_try_all">Hãy thử ít từ hơn, từ khác hoặc tìm trong Tất cả.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vẫn đang học tệp của bạn nên kết quả có thể thay đổi. Hãy thử lại sau một lát.</string>
+  <string name="search_repairing_note">Tìm kiếm đang tự sửa lỗi. Tìm theo tên và chữ vẫn hoạt động; tìm theo nghĩa sẽ có lại sau vài phút.</string>
+  <string name="search_incomplete_note">Đã tìm được theo tên và chữ. Tìm theo nghĩa vẫn đang học nên sẽ có thêm kết quả.</string>
+  <string name="search_incomplete_note_charger">Đã tìm được theo tên và chữ. Tìm theo nghĩa (ví dụ “xe máy” để tìm ảnh xe) sẽ bắt đầu khi cắm sạc.</string>
+  <string name="search_weak_toggle">Kết quả gần đúng (%1$d)</string>
+  <string name="search_weak_only">Không có kết quả khớp sát. Đây là những tệp gần giống nhất.</string>
+  <string name="search_weak_expand">Hiện kết quả gần đúng</string>
+  <string name="search_weak_collapse">Ẩn kết quả gần đúng</string>
+  <string name="search_fresh_title">Chưa có gì để hiện</string>
+  <string name="search_fresh_body">Ngay khi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> thấy tệp của bạn, các tệp mới nhất sẽ hiện ở đây. Nhập vào ô trên để tìm.</string>
+  <string name="search_recent_empty_filter">Chưa có tệp nào thuộc loại này.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> chưa thể xem tệp của bạn</string>
+  <string name="access_banner_body">Hãy cấp quyền truy cập tất cả tệp để ứng dụng đọc được. Ứng dụng không bao giờ sửa đổi gì.</string>
+  <string name="snack_no_app">Không có ứng dụng nào trên điện thoại mở được tệp này.</string>
+  <string name="snack_sample">Đây là tệp mẫu nên không mở được.</string>
+  <string name="settings_title">Cài đặt</string>
+  <string name="settings_back">Quay lại</string>
+  <string name="settings_section_reading">Đọc tệp</string>
+  <string name="learn_speed_title">Tốc độ học</string>
+  <string name="learn_gentle">Nhẹ nhàng</string>
+  <string name="learn_gentle_hint">Chỉ đọc khi cắm sạc với ít luồng hơn. Ít tốn pin và ít nóng nhất; tệp mới sẽ đợi đến lúc sạc.</string>
+  <string name="learn_balanced">Cân bằng</string>
+  <string name="learn_balanced_hint">Mức thông thường. Đọc cả thư viện khi sạc; dùng pin chỉ đọc tệp mới và xem nhanh.</string>
+  <string name="learn_fast">Nhanh</string>
+  <string name="learn_fast_hint">Đọc tất cả kể cả khi dùng pin và chỉ tạm nghỉ khi bạn mở ứng dụng khác. Xong sớm hơn nhưng tốn pin và ấm máy hơn.</string>
+  <string name="settings_section_kinds">Nội dung cần đọc</string>
+  <string name="settings_recordings">Tin nhắn thoại và bản ghi âm</string>
+  <string name="settings_recordings_hint">Đọc lời nói và âm thanh nghe thấy để bạn có thể tìm kiếm.</string>
+  <string name="settings_deeper">Tìm âm thanh chuyên sâu (chậm): nhạc và tiếng động khác</string>
+  <string name="settings_deeper_hint">Tìm âm thanh theo đặc trưng âm nghe thấy, không chỉ theo lời nói. Mất khoảng 15 giây đọc cho mỗi phút âm thanh trên máy phổ thông.</string>
+  <string name="settings_section_addons">Tiện ích bổ sung</string>
+  <string name="addons_intro">Các gói tùy chọn giúp tìm kiếm tốt hơn. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> không bao giờ lên mạng nên bạn chép tệp vào thư mục Tải xuống trước. Mọi thứ ở lại trên điện thoại này.</string>
+  <string name="addons_status_not_added">Chưa thêm</string>
+  <string name="addons_status_adding">Đang thêm</string>
+  <string name="addons_status_added">Đã thêm</string>
+  <string name="addons_status_soon">Sắp có</string>
+  <string name="addons_size">Dung lượng: %1$s</string>
+  <string name="addons_add">Thêm</string>
+  <string name="addons_add_with_size">Thêm (%1$s)</string>
+  <string name="addons_remove">Gỡ, giải phóng %1$s</string>
+  <string name="addons_on">Bật</string>
+  <string name="addons_off">Tắt</string>
+  <string name="addons_adding_pct">Đang kiểm tra và thêm… %1$d%%</string>
+  <string name="addons_adding">Đang kiểm tra và thêm…</string>
+  <string name="addons_try_again">Thử lại</string>
+  <string name="addons_soon_hint">Chưa sẵn sàng. Tiện ích sẽ hiện ở đây khi có.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> không thấy %1$s trong Tải xuống. Hãy chép tệp vào đó rồi thử lại.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> cần quyền truy cập tất cả tệp để đọc thư mục Tải xuống. Hãy bật quyền rồi thử lại.</string>
+  <string name="addons_problem_bad">Tệp trong Tải xuống bị hỏng hoặc không đúng loại nên <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> không dùng. Hãy chép lại rồi thử lại.</string>
+  <string name="addons_problem_unavailable">Phiên bản này chưa hỗ trợ thêm tiện ích này.</string>
+  <string name="addons_add_title">Thêm %1$s</string>
+  <string name="addons_add_install">Cài đặt</string>
+  <string name="addons_download_browser">Tải trong trình duyệt</string>
+  <string name="addons_download_return_hint">Sau khi tệp tải xong vào thư mục Tải xuống, hãy quay lại đây và chạm Cài đặt.</string>
+  <string name="addons_no_browser">Không tìm thấy trình duyệt nào để mở liên kết tải về.</string>
+  <string name="addons_remove_title">Gỡ %1$s?</string>
+  <string name="addons_remove_body">Thao tác này giải phóng %1$s và tắt tiện ích. Chữ và nghĩa mà <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> đã học vẫn giữ nguyên đến khi tệp được đọc lại. Bạn có thể thêm lại bất cứ lúc nào.</string>
+  <string name="addons_remove_confirm">Gỡ</string>
+  <string name="settings_section_excluded">Thư mục bỏ qua</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sẽ không đọc bất cứ gì trong các thư mục này.</string>
+  <string name="settings_excluded_empty">Chưa có. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> đọc mọi thư mục nó nhìn thấy.</string>
+  <string name="settings_excluded_remove">Ngừng bỏ qua %1$s</string>
+  <string name="settings_excluded_bad">Không thể chọn thư mục đó từ đây. Hãy chọn một thư mục trên bộ nhớ chính của điện thoại.</string>
+  <string name="onb_scope_eyebrow">Tùy chọn của bạn</string>
+  <string name="scope_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nên tìm những gì?</string>
+  <string name="scope_intro">Tắt những mục bạn không muốn tìm thấy. Tệp trong mục đó sẽ biến mất khỏi kết quả ngay lập tức và quay lại nếu bạn bật lên.</string>
+  <string name="scope_counts_unknown">Số lượng tệp sẽ hiện khi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> có thể xem tệp của bạn.</string>
+  <string name="scope_private">Thư mục ẩn, thư mục có tệp .nomedia và thư mục riêng của ứng dụng khác không bao giờ bị đọc.</string>
+  <string name="scope_added_title">Thư mục bạn đã thêm</string>
+  <string name="scope_add">Thêm thư mục</string>
+  <string name="scope_added_remove">Ngừng tìm %1$s</string>
+  <string name="scope_exclude">Loại trừ thư mục</string>
+  <plurals name="sheet_too_large">
+    <item quantity="other">Có %1$d tệp quá lớn so với bộ nhớ máy nên đã được bỏ qua. Tất cả tệp còn lại đều tìm được.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="other">Có %1$d tệp không đọc được (bị hỏng hoặc định dạng máy không mở được). Bạn vẫn có thể tìm theo tên.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="other">%1$s tệp</item>
+  </plurals>
+  <string name="scope_group_camera">Máy ảnh</string>
+  <string name="scope_group_screenshots">Ảnh chụp màn hình</string>
+  <string name="scope_group_whatsapp_images">Ảnh WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Video WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Tài liệu WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Tin nhắn thoại WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Trạng thái WhatsApp</string>
+  <string name="scope_group_downloads">Tải xuống</string>
+  <string name="scope_group_documents">Tài liệu</string>
+  <string name="scope_group_music">Nhạc và ghi âm</string>
+  <string name="scope_group_other">Thư mục khác</string>
+  <string name="settings_section_storage">Dung lượng đã dùng</string>
+  <string name="settings_storage_index">Chỉ mục tìm kiếm</string>
+  <string name="settings_storage_model">Mô hình AI</string>
+  <string name="settings_delete">Xóa mọi thứ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> đã biết</string>
+  <string name="settings_delete_hint">Xóa dữ liệu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> đã đọc từ tệp của bạn và các tệp tạm. Tệp gốc của bạn không bị đụng tới.</string>
+  <string name="settings_delete_title">Xóa mọi thứ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> đã biết?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sẽ xóa ngay chỉ mục tệp của bạn: tên tệp, chữ trong tài liệu, văn bản đã đọc từ ảnh và ảnh chụp màn hình, lời nói chép từ video và ghi âm, cùng ghi chú của AI về từng tệp. Tệp tạm và báo cáo sự cố cũng sẽ bị xóa.\n\nTệp gốc của bạn không hề bị chạm tới. Các cài đặt của bạn vẫn được giữ, kể cả các thư mục bạn đã bỏ qua.\n\nSau đó <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sẽ dừng đọc. Tìm kiếm sẽ trống cho đến khi bạn chạm Tiếp tục.</string>
+  <string name="settings_delete_done">Đã xóa %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> đang tạm dừng cho đến khi bạn chạm Tiếp tục.</string>
+  <string name="settings_storage_model_hint">Cần thiết cho tìm kiếm theo nghĩa.</string>
+  <string name="settings_storage_index_hint">Cơ sở dữ liệu và nhật ký của nó.</string>
+  <string name="settings_storage_estimate">Khi mọi tệp đã được đọc</string>
+  <string name="settings_storage_estimate_value">Khoảng %1$s</string>
+  <string name="settings_storage_memory">Bộ nhớ RAM khi tìm kiếm</string>
+  <string name="settings_storage_memory_hint">Chỉ dùng khi <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> đang mở. Khoảng %1$s khi mọi tệp đã được đọc.</string>
+  <string name="settings_storage_remove">Gỡ</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> không bao giờ dùng dữ liệu di động vì không có quyền truy cập mạng.</string>
+  <string name="settings_delete_confirm">Xóa</string>
+  <string name="settings_cancel">Hủy</string>
+  <string name="settings_section_appearance">Giao diện</string>
+  <string name="settings_theme_system">Theo hệ thống</string>
+  <string name="settings_theme_light">Sáng</string>
+  <string name="settings_theme_dark">Tối</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> đã dừng đột ngột. Gửi báo cáo để giúp khắc phục?</string>
+  <string name="report_card_body">Báo cáo không chứa tên tệp, nội dung tìm kiếm hay chữ trong tệp của bạn. Bạn xem trước rồi tự bấm Gửi trong ứng dụng email.</string>
+  <string name="report_send">Gửi</string>
+  <string name="report_not_now">Để sau</string>
+  <string name="report_view">Xem báo cáo</string>
+  <string name="report_close">Đóng</string>
+  <string name="report_send_email">Gửi qua email</string>
+  <string name="report_send_whatsapp">Gửi qua WhatsApp</string>
+  <string name="report_send_whatsapp_file">Gửi toàn bộ báo cáo qua WhatsApp</string>
+  <string name="report_no_email">Không tìm thấy ứng dụng email trên máy. Hãy dùng Xem báo cáo để đọc hoặc cài ứng dụng email.</string>
+  <string name="report_no_whatsapp">Không mở được WhatsApp.</string>
+  <string name="report_building">Đang chuẩn bị báo cáo…</string>
+  <string name="report_dialog_title">Báo cáo sự cố</string>
+  <string name="report_dialog_hint">Đây là tất cả nội dung sẽ được gửi. Tệp, thư mục và lịch sử tìm kiếm của bạn không có trong đây.</string>
+  <string name="settings_section_report">Báo cáo sự cố</string>
+  <string name="settings_report_hint">Mở ứng dụng email với báo cáo sẵn sàng để gửi. Báo cáo chỉ chứa tên máy, phiên bản <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> và các lỗi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gặp phải, không có tên tệp, từ khóa tìm kiếm hay nội dung tệp của bạn. Bạn đọc trước và không có gì được gửi cho đến khi bạn tự bấm Gửi.</string>
+  <string name="settings_report_note">Đã xảy ra vấn đề gì? (không bắt buộc)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> giữ tối đa 10 báo cáo trên máy này, khoảng 100 KB. Chọn “Xóa mọi thứ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> đã biết” để xóa sạch.</string>
+  <string name="settings_section_about">Giới thiệu</string>
+  <string name="settings_about_version">Phiên bản %1$s</string>
+  <string name="settings_about_model">Tìm kiếm chạy trên mô hình EmbeddingGemma 2 của Google (Apache 2.0), hoàn toàn trên điện thoại này.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> không có quyền Internet. Tệp của bạn và dữ liệu học được không bao giờ rời khỏi điện thoại.</string>
+  <string name="settings_about_maker">Sản phẩm của Crane AI Labs.</string>
+  <string name="settings_check_updates">Kiểm tra bản cập nhật</string>
+  <string name="settings_check_updates_hint">Mở trang tải xuống trong trình duyệt của bạn.</string>
+  <string name="settings_licences">Giấy phép và ghi công</string>
+  <string name="licences_title">Giấy phép và ghi công</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> được xây dựng từ những công trình dưới đây. Các thông báo này theo yêu cầu giấy phép và cũng là lời cảm ơn của chúng tôi.</string>
+  <string name="licences_section_required">Thông báo</string>
+  <string name="licences_section_components">Các thành phần khác trong <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Toàn văn giấy phép</string>
+  <string name="licences_show">Hiện toàn văn</string>
+  <string name="licences_hide">Ẩn toàn văn</string>
+  <string name="settings_close">Đóng</string>
+  <string name="section_apps">Ứng dụng</string>
+  <string name="app_badge_label">Ứng dụng</string>
+  <string name="app_open_failed">Không thể mở %1$s.</string>
+  <string name="bg_title">Điện thoại này tạm dừng ứng dụng</string>
+  <string name="bg_body">Một số điện thoại, kể cả máy này, sẽ tạm dừng ứng dụng khi tắt màn hình nên <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> chỉ học khi đang mở. Với thư viện ảnh lớn, hãy dùng Tiếp tục học ngay lúc cắm sạc qua đêm.</string>
+  <string name="bg_open">Mở cài đặt điện thoại</string>
+  <string name="bg_settings_section">Trên điện thoại này</string>
+  <string name="bg_settings_hint">Một số điện thoại, kể cả máy này, tạm dừng ứng dụng khi tắt màn hình nên <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> chỉ học khi đang mở. Với thư viện lớn, hãy dùng Tiếp tục học ngay lúc sạc. Cài đặt bên dưới chỉ giúp ứng dụng tự chạy lại sau khi khởi động máy.</string>
+  <string name="bgs_title">Samsung có thể dừng ứng dụng này vào ban đêm</string>
+  <string name="bgs_body">Điện thoại Samsung có thể cho ứng dụng ngủ hoặc đóng qua đêm, khiến <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ngừng học tệp của bạn. Trong mục Pin, hãy chọn Không hạn chế cho <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Mở cài đặt pin</string>
+  <string name="bgx_title">Cho <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tiếp tục đọc khi bạn không dùng máy</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> đọc tệp trong nền và tự dừng mỗi khi bạn mở ứng dụng khác. Cài đặt này chỉ ngăn Android cho ứng dụng ngủ.</string>
+  <string name="bgx_allow">Cho phép đọc trong nền</string>
+  <string name="bgx_not_now">Để sau</string>
+  <string name="bgx_granted">Đã cho phép. Android sẽ không đặt ứng dụng vào trạng thái ngủ.</string>
+  <string name="bgx_denied">Chưa cho phép. Bạn có thể đổi sau trong Cài đặt.</string>
+  <string name="bgx_page_hint">Trong trang vừa mở, hãy chọn “Không hạn chế” (trên một số máy là “Không tối ưu hóa”), rồi quay lại.</string>
+  <string name="bento_offline_badge">NGOẠI TUYẾN</string>
+  <string name="bento_filter_by_kind">LỌC THEO LOẠI</string>
+  <string name="bento_files_offline">%1$s TỆP NGOẠI TUYẾN</string>
+  <string name="bento_total_files_compact">%1$s tệp</string>
+  <string name="bento_open_filters">Mở bộ lọc và sắp xếp</string>
+  <string name="bento_close_filters">Đóng bộ lọc</string>
+  <string name="bento_expand_search">Mở rộng thanh tìm kiếm</string>
+  <string name="bento_search_placeholder_pill">Tìm kiếm</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Thanh tìm kiếm đang thu gọn, %1$s, %2$s. Chạm để mở rộng.</string>
+  <string name="bento_more_sorts">Thêm cách sắp xếp</string>
+  <string name="bento_sheet_dismiss_desc">Đóng bảng lọc</string>
+  <string name="topics_title">Chủ đề</string>
+  <string name="topics_subtitle">Bộ sưu tập tự động trên các thư mục — không di chuyển tệp</string>
+  <string name="topics_header_summary">%1$s chủ đề · %2$s tệp</string>
+  <string name="topics_card_meta">%1$s tệp · %2$s thư mục</string>
+  <string name="topics_loading">Đang tìm chủ đề từ tệp của bạn…</string>
+  <string name="topics_refresh">Làm mới chủ đề</string>
+  <string name="topics_empty_title">Chưa có chủ đề nào</string>
+  <string name="topics_empty_body">Khi thư viện đọc xong tệp, các tài liệu và ảnh liên quan sẽ tự động xuất hiện ở đây.</string>
+  <string name="clean_retry">Thử lại</string>
+  <string name="organize_title">Sắp xếp</string>
+  <string name="organize_subtitle">Xem trước thư mục thông minh trước khi di chuyển bất cứ gì</string>
+  <string name="organize_storage_label">Bộ nhớ</string>
+  <string name="organize_strategy_smart">Thư mục thông minh</string>
+  <string name="organize_strategy_type">Theo loại tệp</string>
+  <string name="organize_strategy_date">Theo ngày</string>
+  <string name="organize_access_needed">Hãy cấp quyền truy cập tất cả tệp để <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> di chuyển tệp vào thư mục gọn gàng.</string>
+  <string name="organize_allow_access">Cấp quyền</string>
+  <string name="organize_scanning">Đang chuẩn bị gợi ý thư mục…</string>
+  <string name="organize_no_folders">Chưa có thư mục nào sẵn sàng để sắp xếp.</string>
+  <string name="organize_nothing_to_move">Thư mục này đã khá gọn gàng rồi.</string>
+  <string name="organize_plan_summary">%1$s tệp vào %2$s thư mục</string>
+  <string name="organize_badge_existing">Thư mục có sẵn</string>
+  <string name="organize_badge_new">Thư mục mới</string>
+  <string name="organize_folder_count">%1$s tệp</string>
+  <string name="organize_apply_cta">Sắp xếp %1$s tệp</string>
+  <string name="organize_applying">Đang sắp xếp…</string>
+  <string name="organize_undo">Hoàn tác</string>
+  <string name="organize_applied_summary">Đã sắp xếp %1$s tệp.</string>
+  <string name="organize_undone_summary">Đã đưa %1$s tệp trở về vị trí cũ.</string>
+  <string name="datamap_title">Bản đồ dữ liệu của bạn</string>
+  <string name="datamap_counts">%1$s tệp · %2$s chòm sao</string>
+  <string name="datamap_controls_hint">Kéo để xoay · Chụm để thu phóng · Chạm vào một ngôi sao</string>
+  <string name="datamap_reset_view">Đặt lại góc nhìn</string>
+  <string name="datamap_close">Đóng bản đồ dữ liệu</string>
+  <string name="datamap_loading">Đang vẽ bản đồ thư viện…</string>
+  <string name="datamap_empty_title">Bầu trời của bạn vẫn còn tĩnh lặng</string>
+  <string name="datamap_empty_body">Khi có thêm tệp được đọc, các chòm sao thư viện của bạn sẽ hiện ở đây.</string>
+  <string name="datamap_open_file">Mở</string>
+  <string name="datamap_all_stars">Tất cả</string>
+  <string name="datamap_zoom_in">Phóng to</string>
+  <string name="datamap_zoom_out">Thu nhỏ</string>
+  <string name="bento_tools_heading">BỘ SƯU TẬP &amp; DỌN DẸP</string>
+  <string name="top_clean_action">Dọn dẹp</string>
+  <string name="clean_hub_title">Dọn dẹp</string>
+  <string name="clean_hub_tab_clean">Dọn dẹp</string>
+  <string name="clean_hub_tab_organize">Sắp xếp</string>
+  <string name="clean_hub_refresh">Quét lại</string>
+  <string name="clean_scanning">Đang quét dung lượng có thể giải phóng…</string>
+  <string name="clean_hero_reclaim_title">Giải phóng đến %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s bản sao thừa &amp; ảnh chụp màn hình cũ cần xem lại</string>
+  <string name="clean_hero_large_only_title">%1$s trong các tệp lớn</string>
+  <string name="clean_hero_large_only_subtitle">Không thấy tệp trùng lặp — xem %1$s tệp lớn nếu bạn cần thêm chỗ trống</string>
+  <string name="clean_hero_tidy_title">Bộ nhớ của bạn rất gọn gàng</string>
+  <string name="clean_hero_tidy_subtitle">Không tìm thấy tệp trùng lặp, ảnh chụp liên tiếp thừa hay ảnh chụp màn hình cũ.</string>
+  <string name="clean_hero_cta_duplicates">Xem tệp trùng lặp</string>
+  <string name="clean_hero_cta_similar">Xem ảnh tương tự</string>
+  <string name="clean_hero_cta_screenshots">Xem ảnh chụp màn hình cũ</string>
+  <string name="clean_hero_cta_large">Xem tệp lớn</string>
+  <string name="clean_hero_cta_organize">Sắp xếp thư mục</string>
+  <string name="clean_bucket_exact_title">Bản sao giống hệt</string>
+  <string name="clean_bucket_exact_sub">Các bản sao y hệt đang chiếm thêm bộ nhớ</string>
+  <string name="clean_bucket_similar_title">Ảnh tương tự</string>
+  <string name="clean_bucket_similar_sub">Ảnh chụp liên tiếp và ảnh gần giống nhau</string>
+  <string name="clean_bucket_similar_go_note">Tính năng tìm ảnh tương tự có trên phiên bản đầy đủ</string>
+  <string name="clean_bucket_large_title">Tệp lớn</string>
+  <string name="clean_bucket_large_sub">Tệp từ 25 MB trở lên</string>
+  <string name="clean_bucket_screenshots_title">Ảnh chụp màn hình cũ</string>
+  <string name="clean_bucket_screenshots_sub">Ảnh chụp màn hình cũ hơn 30 ngày</string>
+  <string name="clean_bucket_groups_meta">%1$s nhóm · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s tệp · %2$s</string>
+  <string name="clean_bucket_empty">Không tìm thấy</string>
+  <string name="clean_bucket_detail_empty">Không còn gì để dọn ở đây.</string>
+  <string name="clean_match_exact">Giống hệt</string>
+  <string name="clean_match_similar">Giống %1$s%%</string>
+  <string name="clean_reclaim_amount">Giải phóng %1$s</string>
+  <string name="clean_keep_project">GIỮ · Tệp dự án</string>
+  <string name="clean_keep_quality">GIỮ · Chất lượng tốt nhất</string>
+  <string name="clean_keep_original">GIỮ · Bản gốc</string>
+  <string name="clean_keep_folder">GIỮ · Thư mục gọn gàng</string>
+  <string name="clean_keep_name">GIỮ · Tên gốc</string>
+  <string name="clean_keep_larger">GIỮ · Tệp lớn hơn</string>
+  <string name="clean_select_extras">Chọn bản thừa</string>
+  <string name="clean_clear_selection">Bỏ chọn</string>
+  <string name="clean_trash_cta">Chuyển %1$s vào Thùng rác (%2$s)</string>
+  <string name="clean_trashing">Đang chuyển vào Thùng rác…</string>
+  <string name="clean_trash_confirm_title">Chuyển %1$s tệp vào Thùng rác?</string>
+  <string name="clean_trash_confirm_body">Thao tác này giải phóng %1$s. Tệp chuyển vào Thùng rác có thể khôi phục từ Thùng rác của điện thoại trong 30 ngày.</string>
+  <string name="clean_trash_confirm_direct_body">Thao tác này xóa vĩnh viễn %1$s tệp không thể dùng Thùng rác hệ thống. Hãy kiểm tra lại trước khi tiếp tục.</string>
+  <string name="clean_trash_confirm_action">Chuyển vào Thùng rác</string>
+  <string name="clean_trash_cancel">Hủy</string>
+  <string name="clean_trash_done">Đã chuyển %1$s tệp vào Thùng rác (giải phóng %2$s).</string>
+  <string name="clean_trash_partial_error">Không thể chuyển %1$s tệp. Hãy kiểm tra quyền bộ nhớ rồi thử lại.</string>
+  <string name="organize_folder_label">Thư mục</string>
+  <string name="organize_choose_folder">Chọn thư mục</string>
+  <string name="organize_strategy_short_smart">Thông minh</string>
+  <string name="organize_strategy_short_type">Loại</string>
+  <string name="organize_strategy_short_date">Ngày</string>
+  <string name="clean_preview_action">Xem trước tệp</string>
+  <string name="clean_preview_open_external">Mở trong ứng dụng</string>
+  <string name="clean_preview_share">Chia sẻ</string>
+  <string name="clean_preview_close">Đóng</string>
+  <string name="clean_preview_private_title">Đã ẩn ảnh riêng tư</string>
+  <string name="clean_preview_private_reveal">Chạm để hiện</string>
+  <string name="clean_preview_unavailable">Không có bản xem trước trực quan cho loại tệp này.</string>
+  <string name="clean_bucket_one_group">1 nhóm · %1$s</string>
+  <string name="clean_bucket_one_file">1 tệp · %1$s</string>
+  <string name="clean_badge_keep_short">GIỮ</string>
+  <string name="clean_reason_project_short">Tệp dự án</string>
+  <string name="clean_reason_quality_short">Chất lượng tốt nhất</string>
+  <string name="clean_reason_original_short">Bản gốc</string>
+  <string name="clean_reason_folder_short">Thư mục gọn gàng</string>
+  <string name="clean_reason_name_short">Tên gốc</string>
+  <string name="clean_reason_larger_short">Tệp lớn hơn</string>
+  <string name="clean_compare_action">So sánh</string>
+  <string name="clean_compare_title">So sánh ảnh</string>
+  <string name="clean_compare_top_label">TRÊN</string>
+  <string name="clean_compare_bottom_label">DƯỚI</string>
+  <string name="clean_compare_copy_of">Bản %1$s/%2$s</string>
+  <string name="clean_compare_pinch_hint">Chụm để thu phóng đồng bộ</string>
+  <string name="clean_compare_keep_top">Giữ ảnh trên</string>
+  <string name="clean_compare_keep_bottom">Giữ ảnh dưới</string>
+  <string name="clean_compare_keep_both">Giữ cả hai</string>
+  <string name="clean_compare_zoom_reset">Đặt lại thu phóng</string>
+  <string name="clean_tile_select_trash">Chọn để xóa</string>
+  <string name="clean_tile_selected_trash">Đã chọn để xóa</string>
+  <string name="clean_section_visual_media">Ảnh &amp; video</string>
+  <string name="clean_section_other_files">Tài liệu &amp; tệp khác</string>
+  <string name="clean_deselect_all">Bỏ chọn tất cả</string>
+  <string name="clean_select_duplicates">Chọn bản trùng</string>
+  <string name="clean_select_all">Chọn tất cả</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> làm mờ các ảnh xem trước có vẻ riêng tư. Chạm để xem. Bạn có thể tắt trong Cài đặt.</string>
+  <string name="models_eyebrow">Tải một lần</string>
+  <string name="models_title">Tải mô hình tìm kiếm</string>
+  <string name="models_body">Nên dùng Wi-Fi nếu có: chỉ một tệp %1$d MB, tải một lần. Tìm theo tên và chữ dùng được ngay. Tìm theo nghĩa sẽ ngày càng chính xác khi <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> học, tốt nhất sau một đêm cắm sạc.</string>
+  <string name="models_get">Tải mô hình (%1$d MB)</string>
+  <string name="models_search_installed">Mô hình tìm kiếm đã được cài.</string>
+  <string name="models_missing_packs">Mô hình tìm kiếm đã được cài. Còn thiếu gói: %1$s.</string>
+  <string name="models_missing_full_bundle">Hiện chưa có bản tải riêng cho các gói này. Hãy tải gói đầy đủ để thêm chúng.</string>
+  <string name="models_get_full_bundle">Tải gói đầy đủ (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Không dùng được tệp đã tải. Mô hình tìm kiếm đang cài của bạn vẫn nguyên vẹn.</string>
+  <string name="models_choose">Chọn tệp</string>
+  <string name="models_hint_choose">Đã có sẵn tệp? Chọn từ điện thoại của bạn.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sẽ tự thêm tệp khi tải xong, ngay khi bạn cấp quyền truy cập tệp. Hoặc bấm Chọn tệp.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sẽ tự thêm tệp ngay khi tải xong. Bạn có thể bắt đầu ngay bây giờ.</string>
+  <string name="models_no_browser">Không tìm thấy trình duyệt trên máy này. Hãy chép tệp sang máy bằng cách khác rồi chọn tại đây.</string>
+  <string name="models_downloading">Đang tải… đã được %1$s</string>
+  <string name="models_installing_pct">Đang kiểm tra và thêm mô hình… %1$d%%</string>
+  <string name="models_installing">Đang kiểm tra và thêm mô hình…</string>
+  <string name="models_cancel">Hủy</string>
+  <string name="models_done">Đã cài mô hình. Tìm kiếm đã sẵn sàng.</string>
+  <string name="models_done_already">Các mô hình đã được cài sẵn rồi.</string>
+  <string name="models_ok">OK</string>
+  <string name="models_free_question">Xóa tệp đã tải để giải phóng %1$s?</string>
+  <string name="models_free_yes">Có, xóa đi</string>
+  <string name="models_free_no">Không, giữ lại</string>
+  <string name="models_try_again">Thử lại</string>
+  <string name="models_refused_wrong_class">Tệp này dành cho dòng điện thoại khác. Hãy dùng Tải mô hình để tải bản phù hợp cho máy này.</string>
+  <string name="models_refused_damaged">Tệp đã tải bị hỏng nên <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> không dùng. Hãy tải lại rồi thử lại.</string>
+  <string name="models_refused_incomplete">Quá trình tải chưa xong. Chạm lại nút tải để trình duyệt tải tiếp.</string>
+  <string name="models_refused_incomplete_progress">Đã tải được %1$d/%2$d MB.</string>
+  <string name="models_refused_unreadable">Không mở được tệp. Hãy kiểm tra xem tệp còn trên máy không rồi thử lại.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> không xác nhận được tệp này là bản chính thức nên đã không dùng. Hãy dùng Tải mô hình để tải lại.</string>
+  <string name="models_refused_older">Tệp này cũ hơn mô hình đang có trên máy, nên <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> giữ lại bản mới hơn.</string>
+  <string name="models_refused_no_space">Không đủ dung lượng trống trên điện thoại. Hãy giải phóng khoảng %1$d MB rồi thử lại.</string>
+  <string name="models_refused_cancelled">Đã dừng. Không có gì thay đổi.</string>
+  <string name="models_choice_title">Chọn dung lượng tải về</string>
+  <string name="models_choice_standard">Chuẩn: %1$d MB (khuyên dùng)</string>
+  <string name="models_choice_standard_hint">Tìm kiếm tốt nhất ở mọi ngôn ngữ, có lời nói trong video và tin nhắn thoại.</string>
+  <string name="models_choice_save">Tiết kiệm dữ liệu: %1$d MB</string>
+  <string name="models_choice_save_hint">Tìm bằng tiếng Anh vẫn tốt như vậy; tìm ảnh bằng tiếng Luganda và Swahili yếu hơn; không có lời nói trong video hay ghi âm. Bạn có thể thêm phần còn lại sau.</string>
+  <string name="models_choice_switch_standard">Dùng bản Chuẩn (%1$d MB)</string>
+  <string name="models_choice_switch_save">Dùng bản Tiết kiệm (%1$d MB)</string>
+  <string name="models_pack_title">Gói mô hình của bạn</string>
+  <string name="models_pack_save_body">Bạn đang dùng gói Tiết kiệm dữ liệu. Tìm bằng tiếng Anh vẫn tốt như vậy; tìm ảnh bằng tiếng Luganda và Swahili yếu hơn, và video hay ghi âm không được đọc lời nói.</string>
+  <string name="models_pack_standard_body">Bạn đang dùng gói Chuẩn: tìm kiếm tốt nhất ở mọi ngôn ngữ, kèm nhận dạng lời nói trong video và tin nhắn thoại.</string>
+  <string name="models_pack_upgrade_note">Thêm gói Chuẩn sẽ khiến <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> đọc lại tệp bằng mô hình tốt hơn. Danh sách tệp vẫn giữ nguyên: tìm theo tên tệp và xem nhanh ảnh vẫn hoạt động. Chữ trong tài liệu, ảnh chụp màn hình và tìm theo nghĩa sẽ có lại khi từng tệp được đọc lại, tốt nhất khi đang sạc.</string>
+  <string name="models_pack_get_standard">Tải gói Chuẩn (%1$d MB)</string>
+  <string name="models_pack_upgraded">Đã cài gói Chuẩn. Hãy đóng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> rồi mở lại để bắt đầu dùng. Ứng dụng sẽ đọc lại tệp bằng mô hình tốt hơn. Tìm theo tên và xem nhanh ảnh vẫn chạy bình thường; chữ trong tài liệu và ảnh chụp màn hình sẽ hiện lại khi đọc xong.</string>
+  <string name="models_update_title">Đã có mô hình tốt hơn</string>
+  <string name="models_update_body_reread">Cập nhật sẽ khiến <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> đọc lại tệp của bạn. Việc này diễn ra khi máy sạc và bạn vẫn tìm được bình thường.</string>
+  <string name="models_update_body_light">Cập nhật này không khiến <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> phải đọc lại tệp của bạn.</string>
+  <string name="models_update_get">Tải bản cập nhật (%1$d MB)</string>
+  <string name="models_update_not_now">Để sau</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> thiếu bộ nhớ để thực hiện thao tác này. Hãy thử thư mục nhỏ hơn hoặc đóng bớt ứng dụng khác rồi thử lại.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> không có quyền truy cập vào một trong các tệp hoặc thư mục đó.</string>
+  <string name="err_file_missing">Một trong các tệp đó đã bị di chuyển hoặc xóa trước khi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> xử lý xong.</string>
+  <string name="err_disk_full">Bộ nhớ này đã đầy. Hãy giải phóng dung lượng rồi thử lại.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> đang bận cập nhật thư viện của bạn. Đợi một lát rồi thử lại.</string>
+  <string name="err_generic_action_failed">Đã xảy ra lỗi. Đợi một lát rồi thử lại.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Tìm theo lời nói</string>
+  <string name="pack_speech_benefit">Tìm nội dung được nói trong video và tin nhắn thoại: đưa đúng tệp lên đầu %1$d%% số lần thay vì %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="other">Tăng thêm khoảng %1$d giây đọc cho mỗi phút video. Hiện chỉ hỗ trợ lời nói tiếng Anh.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Xem nhanh cho ảnh</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="other">Giúp cả thư viện ảnh tìm được theo nghĩa trong vài phút thay vì vài giờ: khoảng %1$s ảnh mỗi giờ thay vì %2$d trên máy phổ thông (tìm bằng tiếng Anh). Dữ liệu đầy đủ vẫn được bổ sung sau đó.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Chỉ hỗ trợ tìm bằng tiếng Anh: các ngôn ngữ khác cần chờ đọc đầy đủ. Đọc đầy đủ sẽ chậm hơn khoảng %1$d%% trong khi chạy và dùng thêm một chút RAM.</string>
+  <string name="pack_privacy_name">Làm mờ ảnh xem trước có vẻ riêng tư</string>
+  <string name="pack_privacy_benefit">Làm mờ hình thu nhỏ của ảnh có vẻ riêng tư (khỏa thân, đồ lót) để người nhìn lướt qua màn hình khó thấy. Chạm để xem rõ. Chỉ làm mờ, không ẩn hay di chuyển tệp trong kết quả.</string>
+  <string name="pack_privacy_cost">Có thể nhận nhầm cả hai chiều, và ảnh sức khỏe (phát ban, cho con bú) cũng có thể bị mờ. Đọc ảnh ngầm khi sạc và làm chậm quá trình đọc đầy đủ khoảng %1$d%% khi chạy.</string>
+  <string name="pack_privacy_recommended">Khuyên dùng nếu bạn hay dùng bảng tìm kiếm nhanh</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> không bao giờ lên mạng nên không tự tải được. Hãy lấy tệp %1$s (%2$s) từ Crane AI Labs và chép vào thư mục Tải xuống của điện thoại. Rồi chạm Cài đặt: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> sẽ kiểm tra và thêm tệp. Sau đó bạn có thể xóa tệp .zip.</string>
+  <string name="pack_how_to_add_play">Google Play sẽ tự tải %1$s (%2$s) khi bạn chạm Cài đặt. Bạn không cần làm gì thêm.</string>
+  <string name="notif_channel_name">Đang học điện thoại của bạn</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> đang học điện thoại của bạn</string>
+  <string name="notif_getting_ready">Đang chuẩn bị…</string>
+  <string name="notif_reading_photo">Đang đọc ảnh</string>
+  <string name="notif_reading_screenshot">Đang đọc ảnh chụp màn hình</string>
+  <string name="notif_reading_video">Đang đọc video</string>
+  <string name="notif_reading_document">Đang đọc tài liệu</string>
+  <string name="notif_reading_recording">Đang đọc bản ghi âm</string>
+  <string name="notif_reading_file">Đang đọc tệp</string>
+  <string name="notif_waiting_polite">Đang chờ khi bạn dùng điện thoại</string>
+  <string name="notif_waiting_other_app">Đang chờ khi bạn dùng ứng dụng khác</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Đang mở chỉ mục của bạn</string>
+  <string name="index_opening_detail">Kết quả sẽ hiện khi chỉ mục sẵn sàng.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> chưa mở được chỉ mục; đang thử lại</string>
+  <string name="open_problem_busy">Một tác vụ khác đang dùng chỉ mục. Ứng dụng sẽ thử lại ngay.</string>
+  <string name="open_problem_storage_full">Bộ nhớ điện thoại đã đầy. Ứng dụng sẽ thử lại ngay.</string>
+  <string name="open_problem_io">Điện thoại không đọc được chỉ mục. Ứng dụng sẽ thử lại ngay.</string>
+  <string name="open_problem_memory">Điện thoại đang thiếu bộ nhớ. Ứng dụng sẽ thử lại ngay.</string>
+  <string name="open_problem_other">Ứng dụng sẽ thử lại ngay.</string>
+  <string name="open_problem_detail">Các kết quả cũ vẫn an toàn và không gì bị xóa. Ứng dụng tự thử lại, hoặc bạn chạm Thử lại.</string>
+  <string name="keep_action">Tiếp tục học ngay</string>
+  <string name="keep_action_hint">Giữ màn hình sáng nhẹ để <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tiếp tục học khi bạn không dùng máy. Tốt nhất khi cắm sạc. Máy sẽ mở khóa trong lúc chạy nên chỉ dùng ở nơi bạn tin tưởng.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> đang học tệp của bạn</string>
+  <string name="keep_counts">Đã hiểu %1$s/%2$s tệp</string>
+  <string name="keep_time_left">Còn lại: %1$s</string>
+  <string name="keep_time_unknown">Đang ước tính thời gian cần thiết</string>
+  <string name="keep_charging">Đang sạc</string>
+  <string name="keep_on_battery">Không sạc. Quá trình sẽ nhanh hơn khi cắm sạc.</string>
+  <string name="keep_unlocked">Màn hình luôn bật và điện thoại không khóa khi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> đang học. Chỉ đặt máy ở nơi an toàn.</string>
+  <string name="keep_tap_to_stop">Chạm bất kỳ đâu để dừng</string>
+  <string name="keep_stop_done_title">Đã hoàn tất</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> đã học xong tất cả tệp của bạn. Giờ bạn có thể tìm mọi thứ.</string>
+  <string name="keep_stop_battery_title">Đã dừng: pin yếu</string>
+  <string name="keep_stop_battery">Pin dưới 20 phần trăm. Hãy cắm sạc rồi bắt đầu lại từ màn hình tiến độ.</string>
+  <string name="keep_stop_hot_title">Đã dừng: điện thoại nóng</string>
+  <string name="keep_stop_hot">Điện thoại quá nóng nên <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> đã dừng để máy nguội. Bạn có thể chạy lại sau.</string>
+  <string name="keep_stop_unplugged_title">Đã dừng: đã rút sạc</string>
+  <string name="keep_stop_unplugged">Hãy cắm sạc lại rồi bắt đầu lại từ màn hình tiến độ.</string>
+  <string name="keep_stop_charger_title">Đang chờ cắm sạc</string>
+  <string name="keep_stop_charger">Khi dùng pin, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> chỉ làm phần nhẹ và đã xong. Hãy cắm sạc rồi chạy tiếp.</string>
+  <string name="keep_stop_paused_title">Đã dừng: quá trình học đang tạm dừng</string>
+  <string name="keep_stop_paused">Mở màn hình tiến độ trong <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> để xem lý do và tiếp tục.</string>
+  <string name="keep_screen_will_sleep">Màn hình giờ sẽ tự tắt như bình thường.</string>
+  <string name="keep_close">Đóng</string>
+  <string name="section_photos_videos_count">Ảnh và video (%1$d)</string>
+  <string name="scope_add_files">Thêm tệp</string>
+  <string name="scope_added_files_one">Đã thêm 1 thư mục từ các tệp đã chọn</string>
+  <string name="scope_added_files_many">Đã thêm %1$d thư mục từ các tệp đã chọn</string>
+  <string name="scope_added_files_partial">Đã thêm %1$d thư mục; bỏ qua %2$d tệp không hỗ trợ hoặc chỉ lưu trên đám mây.</string>
+  <string name="scope_add_files_bad">Không đọc được thư mục của các tệp đó. Hãy chọn tệp lưu trên máy này, không phải mục chỉ có trên đám mây.</string>
+  <string name="action_more_for_file">Thêm thao tác cho %1$s</string>
+  <string name="action_open_containing_folder">Mở thư mục chứa tệp</string>
+  <string name="action_copy_file_path">Sao chép đường dẫn tệp</string>
+  <string name="action_open_with">Mở bằng…</string>
+  <string name="snack_path_copied">Đã sao chép đường dẫn tệp</string>
+  <string name="snack_no_folder_app">Không tìm thấy ứng dụng quản lý tệp để mở thư mục này.</string>
+  <string name="report_copy">Sao chép báo cáo</string>
+  <string name="report_copied">Đã sao chép báo cáo</string>
+  <string name="player_play">Phát</string>
+  <string name="player_pause">Tạm dừng</string>
+  <string name="player_rewind_10">Tua lùi 10 giây</string>
+  <string name="player_forward_10">Tua tới 10 giây</string>
+  <string name="player_jump_match">Tới mốc %1$s</string>
+  <string name="player_open_external">Mở trong ứng dụng</string>
+  <string name="player_error">Không thể phát tệp này tại đây.</string>
+  <string name="player_loading">Đang tải trình phát…</string>
+  <string name="player_seek_position">Vị trí phát</string>
+  <string name="action_preview">Xem trước</string>
+  <string name="action_show_preview">Hiện bản xem trước</string>
+  <string name="preview_loading">Đang tải bản xem trước…</string>
+  <string name="preview_unavailable">Không có bản xem trước cho tệp này.</string>
+  <string name="preview_empty">Tệp này trống.</string>
+  <string name="preview_truncated">Đang hiện %1$d dòng đầu tiên</string>
+  <string name="preview_bytes_truncated">Đang hiện phần đầu của tệp này</string>
+  <string name="preview_rows_cols">%1$d hàng · %2$d cột</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> đang bị khóa</string>
+  <string name="lock_body">Mở khóa bằng vân tay, khuôn mặt, mã PIN hoặc hình vẽ của điện thoại.</string>
+  <string name="lock_button">Mở khóa</string>
+  <string name="quick_device_locked">Mở khóa điện thoại để tìm kiếm.</string>
+  <string name="lock_prompt_title">Mở khóa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Dùng khóa màn hình điện thoại của bạn</string>
+  <string name="settings_section_privacy">Quyền riêng tư</string>
+  <string name="privacy_lock_title">Khóa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Yêu cầu vân tay, khuôn mặt, mã PIN hoặc hình vẽ trước khi hiển thị bất kỳ nội dung nào.</string>
+  <string name="privacy_lock_needs_screen_lock">Hãy đặt khóa màn hình cho điện thoại trước (Cài đặt, Bảo mật). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dùng chung cách mở khóa đó.</string>
+  <string name="privacy_lock_on_prompt">Bật khóa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Tắt khóa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Khóa lại sau</string>
+  <string name="privacy_lock_after_now">Mỗi lần rời khỏi</string>
+  <string name="privacy_lock_after_minutes">%1$d phút</string>
+  <string name="privacy_lock_after_hint">Thời gian <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> có thể ở trong nền trước khi yêu cầu mở khóa lại. Ứng dụng cũng tự khóa khi màn hình tắt.</string>
+  <string name="privacy_recents_title">Ẩn <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> trong ứng dụng gần đây</string>
+  <string name="privacy_recents_hint">Thẻ của <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sẽ hiện trắng trong danh sách ứng dụng gần đây. Đổi lại, ảnh chụp màn hình trong <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> cũng bị chặn.</string>
+  <string name="privacy_show_title">Hiện kết quả nhạy cảm</string>
+  <string name="privacy_show_hint">Khi tắt: tệp bạn đánh dấu nhạy cảm và tệp trong thư mục riêng tư sẽ không hiện trong kết quả hay bảng tìm nhanh cho đến khi bạn mở khóa.</string>
+  <string name="privacy_show_prompt">Hiện kết quả nhạy cảm</string>
+  <string name="privacy_pin_note">Bất kỳ ai biết mã PIN điện thoại của bạn đều có thể hiện kết quả nhạy cảm. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> không có mã PIN riêng.</string>
+  <string name="privacy_no_screen_lock_note">Điện thoại chưa có khóa màn hình nên ai cầm máy cũng mở được <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> và thấy mọi thứ. Hãy đặt khóa màn hình để bảo vệ.</string>
+  <string name="privacy_folders_title">Thư mục riêng tư</string>
+  <string name="privacy_folders_hint">Mọi thứ trong thư mục riêng tư đều được coi là nhạy cảm. Khác với thư mục bỏ qua, chúng vẫn được đọc để bạn tìm sau khi mở khóa.</string>
+  <string name="privacy_folders_empty">Chưa có thư mục riêng tư.</string>
+  <string name="privacy_folders_add">Thêm thư mục riêng tư</string>
+  <string name="privacy_folders_bad">Không thể đánh dấu thư mục đó là riêng tư. Hãy chọn thư mục trên bộ nhớ chính của điện thoại.</string>
+  <string name="privacy_folders_remove">Ngừng coi %1$s là riêng tư</string>
+  <string name="privacy_folders_remove_prompt">Bỏ trạng thái riêng tư cho thư mục</string>
+  <string name="onb_lock_title">Khóa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (tùy chọn)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> có thể yêu cầu vân tay, khuôn mặt, mã PIN hoặc hình vẽ của máy trước khi hiển thị bất cứ gì, để người cầm máy bạn không tìm được. Bạn có thể đổi trong Cài đặt.</string>
+  <string name="onb_lock_action">Bật khóa</string>
+  <string name="onb_lock_on">Đã bật khóa</string>
+  <string name="onb_lock_no_screen_lock">Điện thoại chưa có khóa màn hình. Hãy thiết lập trong Cài đặt điện thoại để dùng tính năng này.</string>
+  <string name="privacy_hidden_chip">Đã ẩn %1$d mục</string>
+  <string name="privacy_hidden_action">Hiện</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="other">Có %1$d kết quả nhạy cảm đang ẩn. Chạm hai lần để mở khóa và xem.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Đang hiện kết quả nhạy cảm</string>
+  <string name="privacy_shown_action">Ẩn</string>
+  <string name="privacy_reveal_title">Hiện kết quả nhạy cảm</string>
+  <string name="privacy_reveal_subtitle">Dùng khóa màn hình điện thoại của bạn</string>
+  <string name="action_mark_sensitive">Đánh dấu nhạy cảm</string>
+  <string name="action_unmark_sensitive">Không nhạy cảm</string>
+  <string name="snack_marked_sensitive">Đã đánh dấu nhạy cảm. Tệp này hiện đã ẩn khỏi kết quả.</string>
+  <string name="snack_unmarked_sensitive">Không còn là mục nhạy cảm.</string>
+  <string name="sensitive_share_title">Chia sẻ mục nhạy cảm?</string>
+  <string name="sensitive_share_body">Bạn đã đánh dấu mục này là nhạy cảm. Người nhận có thể lưu giữ và gửi tiếp cho người khác.</string>
+  <string name="sensitive_share_confirm">Chia sẻ</string>
+  <string name="sensitive_copy_title">Sao chép mục nhạy cảm?</string>
+  <string name="sensitive_copy_body">Bạn đã đánh dấu mục này là nhạy cảm. Bất kỳ nơi nào bạn dán đều sẽ nhận bản sao của tệp này.</string>
+  <string name="sensitive_copy_confirm">Sao chép</string>
+  <string name="sensitive_cancel">Hủy</string>
+  <string name="settings_section_previews">Bản xem trước</string>
+  <string name="settings_blur_title">Làm mờ ảnh xem trước có vẻ riêng tư</string>
+  <string name="settings_blur_hint">Hoạt động tự động nên đôi khi có thể nhầm. Chỉ làm mờ ảnh nhỏ; tệp vẫn hiện trong kết quả. Chạm biểu tượng con mắt để xem.</string>
+  <string name="settings_blur_panel_title">Làm mờ trong tìm kiếm nhanh</string>
+  <string name="settings_blur_panel_hint">Hoạt động tự động nên có thể nhầm. Mặc định bật vì bảng này hiện đè lên ứng dụng khác. Cần mở khóa điện thoại để xem ảnh.</string>
+  <string name="settings_blur_needs_pack">Cần tiện ích “Làm mờ ảnh xem trước có vẻ riêng tư” ở bên dưới. Trước khi thêm gói này, sẽ không có ảnh nào bị làm mờ.</string>
+  <string name="action_show_picture">Hiện ảnh</string>
+  <string name="preview_hidden">đã ẩn ảnh xem trước, có thể riêng tư</string>
+  <string name="preview_checking">đã ẩn ảnh xem trước trong khi kiểm tra</string>
+  <string name="quick_unlock_to_show">Mở khóa điện thoại để xem ảnh này.</string>
+  <string name="quick_name">Tìm nhanh</string>
+  <string name="quick_shortcut_long">Tìm nhanh tệp của bạn</string>
+  <string name="quick_widget_hint">Tìm trong tệp của bạn</string>
+  <string name="quick_widget_description">Thanh tìm kiếm mở cửa sổ tìm nhanh của <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ngay trên ứng dụng bạn đang dùng.</string>
+  <string name="quick_hint">Tìm trong tệp của bạn</string>
+  <string name="quick_close">Đóng tìm nhanh</string>
+  <string name="quick_clear">Xóa</string>
+  <string name="quick_nothing">Không tìm thấy gì cho “%1$s”.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vẫn đang học tệp của bạn nên kết quả có thể thay đổi.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> chưa đọc tệp của bạn. Hãy mở <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> để bắt đầu.</string>
+  <string name="quick_open_findr">Mở <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Đang tìm theo nghĩa…</string>
+  <string name="quick_copied">Đã sao chép. Dán vào cuộc trò chuyện.</string>
+  <string name="quick_copy_failed">Không thể sao chép tệp này.</string>
+  <string name="quick_no_app">Không có ứng dụng nào mở được tệp này.</string>
+  <string name="quick_add_tile_title">Thêm Tìm nhanh vào Cài đặt nhanh?</string>
+  <string name="quick_add_tile_body">Khi đó bạn có thể tìm tệp từ bất kỳ ứng dụng nào chỉ bằng hai lần vuốt.</string>
+  <string name="quick_add_tile_yes">Thêm ô</string>
+  <string name="quick_add_tile_no">Để sau</string>
+  <string name="quick_widget_hint_expanded">Tìm ảnh, PDF, ghi âm…</string>
+  <string name="quick_widget_chip_photos">Ảnh</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Màn hình</string>
+  <string name="quick_widget_chip_voice">Ghi âm</string>
+  <string name="quick_widget_chip_video">Video</string>
+  <string name="quick_full_app">Ứng dụng đầy đủ</string>
+  <string name="quick_settings_card_title">Tìm ngay từ màn hình chính</string>
+  <string name="quick_settings_card_body">Thêm thanh tìm kiếm lên màn hình chính để tìm ảnh, hóa đơn và ghi chú từ bất kỳ ứng dụng nào.</string>
+  <string name="quick_settings_add_widget">Thêm vào màn hình chính</string>
+  <string name="quick_settings_add_tile">Thêm ô Cài đặt nhanh</string>
+  <string name="quick_settings_pin_manual_hint">Nhấn giữ màn hình chính, mở Tiện ích (Widgets) rồi chọn <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Kiểm tra màn hình chính để đặt thanh tìm kiếm.</string>
+  <string name="quick_settings_tile_added">Đã thêm ô Tìm nhanh.</string>
+  <string name="quick_share_action">Chia sẻ</string>
+  <string name="quick_calc_label">Kết quả</string>
+  <string name="quick_calc_copy">Sao chép</string>
+  <string name="quick_calc_copied">Đã sao chép</string>
+  <string name="settings_storage_remove_named">Gỡ <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Hiện toàn văn <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Ẩn toàn văn <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Sự cố</string>
+  <string name="action_find_similar">Tìm ảnh tương tự</string>
+  <string name="action_find_similar_help">Tìm ảnh tương tự sẽ hiện những bức ảnh giống ảnh này.</string>
+  <string name="similar_chip">Tương tự %1$s</string>
+  <string name="similar_remove">Ngừng tìm tương tự</string>
+  <string name="similar_nothing_body">Chưa có tệp nào giống %1$s.</string>
+  <string name="sort_best">Khớp nhất</string>
+  <string name="sort_newest">Ngày sửa (mới nhất)</string>
+  <string name="sort_oldest">Ngày sửa (cũ nhất)</string>
+  <string name="sort_created_newest">Ngày tạo (mới nhất)</string>
+  <string name="sort_created_oldest">Ngày tạo (cũ nhất)</string>
+  <string name="sort_largest">Lớn nhất</string>
+  <string name="sort_smallest">Nhỏ nhất</string>
+  <string name="sort_name">A đến Z</string>
+  <string name="sort_chip_best">Khớp nhất</string>
+  <string name="sort_chip_newest">Mới nhất</string>
+  <string name="sort_chip_oldest">Cũ nhất</string>
+  <string name="sort_chip_created_newest">Ngày tạo</string>
+  <string name="sort_chip_created_oldest">Ngày tạo</string>
+  <string name="sort_chip_largest">Lớn nhất</string>
+  <string name="sort_chip_smallest">Nhỏ nhất</string>
+  <string name="sort_chip_name">Tên</string>
+  <string name="sort_group">Sắp xếp theo</string>
+  <string name="subtype_group">Định dạng tệp</string>
+  <string name="subtype_all">Mọi định dạng</string>
+  <string name="subtype_remove">Bỏ lọc định dạng tệp</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Văn bản &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Văn bản / MD</string>
+  <string name="subtype_code_menu">Mã nguồn &amp; Dữ liệu (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Mã / Dữ liệu</string>
+  <string name="view_mode_group">Chế độ xem</string>
+  <string name="view_grid">Lưới</string>
+  <string name="view_list">Danh sách</string>
+  <string name="label_modified_short">Sửa %1$s</string>
+  <string name="label_created_short">Tạo %1$s</string>
+  <string name="date_any_time">Ngày</string>
+  <string name="date_group">Ngày</string>
+  <string name="date_today">Hôm nay</string>
+  <string name="date_yesterday">Hôm qua</string>
+  <string name="date_this_week">Tuần này</string>
+  <string name="date_last_week">Tuần trước</string>
+  <string name="date_this_month">Tháng này</string>
+  <string name="date_last_month">Tháng trước</string>
+  <string name="date_this_year">Năm nay</string>
+  <string name="date_last_year">Năm ngoái</string>
+  <string name="date_weekend">Cuối tuần trước</string>
+  <string name="date_last_night">Tối qua</string>
+  <string name="date_this_morning">Sáng nay</string>
+  <string name="date_this_afternoon">Chiều nay</string>
+  <string name="date_this_evening">Tối nay</string>
+  <string name="date_yesterday_morning">Sáng hôm qua</string>
+  <string name="date_yesterday_afternoon">Chiều hôm qua</string>
+  <string name="date_yesterday_evening">Tối hôm qua</string>
+  <string name="date_pick_range">Chọn ngày…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Bỏ lọc theo ngày</string>
+  <string name="date_from_words">%1$s, từ khóa bạn tìm</string>
+  <string name="date_picker_title">Chọn ngày đầu và ngày cuối</string>
+  <string name="date_picker_ok">Áp dụng</string>
+  <plurals name="date_past_days">
+    <item quantity="other">%d ngày qua</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="other">%d tuần qua</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="other">%d tháng qua</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="other">%d năm qua</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="other">%d ngày trước</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="other">%d tuần trước</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="other">%d tháng trước</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="other">%d năm trước</item>
+  </plurals>
+  <string name="action_select">Chọn</string>
+  <plurals name="select_count">
+    <item quantity="other">Đã chọn %d</item>
+  </plurals>
+  <string name="select_all">Chọn tất cả</string>
+  <string name="select_none">Bỏ chọn tất cả</string>
+  <string name="select_exit">Ngừng chọn</string>
+  <string name="select_share_limit">Bạn có thể chia sẻ tối đa %d tệp cùng lúc.</string>
+  <string name="sensitive_share_body_many">Một số mục trong này được đánh dấu nhạy cảm. Người nhận có thể lưu giữ và gửi tiếp cho người khác.</string>
+  <string name="sensitive_copy_body_many">Một số mục trong này được đánh dấu nhạy cảm. Bất kỳ nơi nào bạn dán đều sẽ nhận bản sao của các tệp này.</string>
+  <string name="snack_marked_sensitive_many">Đã đánh dấu nhạy cảm. Các mục này hiện đã ẩn khỏi kết quả.</string>
+  <string name="snack_unmarked_sensitive_many">Đã bỏ đánh dấu. Các mục này có thể hiện lại trong kết quả.</string>
+  <string name="nothing_in_dates">Không tìm thấy gì trong %1$s. Hãy thử ngày khác.</string>
+  <string name="pack_speech_lg_name">Lời nói tiếng Luganda</string>
+  <string name="pack_speech_nyn_name">Lời nói tiếng Runyankole</string>
+  <string name="pack_speech_ach_name">Lời nói tiếng Acholi</string>
+  <string name="pack_speech_sw_name">Lời nói tiếng Swahili</string>
+  <string name="pack_speech_xog_name">Lời nói tiếng Lusoga (thử nghiệm)</string>
+  <string name="speech_language_lg">Tiếng Luganda</string>
+  <string name="speech_language_nyn">Tiếng Runyankole</string>
+  <string name="speech_language_ach">Tiếng Acholi</string>
+  <string name="speech_language_sw">Tiếng Swahili</string>
+  <string name="speech_language_xog">Tiếng Lusoga</string>
+  <string name="pack_speech_language_benefit">Tìm nội dung được nói trong tin nhắn thoại và video bằng %1$s mà tìm kiếm lời nói tiếng Anh không đọc được. Trong thử nghiệm, bản ghi âm đúng đứng đầu %2$d%% số lần, so với %3$d%% khi không có gói này.</string>
+  <string name="pack_speech_language_cost">Đọc lời nói không phải tiếng Anh thêm một lượt nữa nên các tệp này mất nhiều thời gian hơn và không hoàn hảo: có thể có vài từ sai. Lời nói tiếng Anh vẫn đọc như cũ. Chỉ dùng một ngôn ngữ lời nói mỗi lần; chỉ cần thêm RAM khi đang chạy.</string>
+  <string name="switch_on">Bật</string>
+  <string name="switch_off">Tắt</string>
+  <string name="language_title">Chọn ngôn ngữ của bạn</string>
+  <string name="language_intro">Các màn hình của <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sẽ hiển thị bằng ngôn ngữ này. Bạn có thể đổi lại sau trong Cài đặt.</string>
+  <string name="language_system">Ngôn ngữ của điện thoại</string>
+  <string name="language_system_hint">Theo cài đặt điện thoại của bạn</string>
+  <string name="language_preview">Xem trước</string>
+  <string name="settings_language">Ngôn ngữ</string>
+  <plurals name="search_status_so_far">
+    <item quantity="other">Tạm có %1$d · đang tìm theo nghĩa</item>
+  </plurals>
+  <string name="search_status_words">Kết quả theo chữ · đang tìm theo nghĩa</string>
+  <plurals name="search_status_found">
+    <item quantity="other">Tìm thấy %1$d</item>
+  </plurals>
+  <string name="action_share_file">Chia sẻ %1$s</string>
+  <string name="action_copy_file">Sao chép %1$s</string>
+  <string name="preview_hidden_words">Có vẻ riêng tư · chạm để xem</string>
+  <string name="preview_checking_words">Đang kiểm tra · chạm để xem</string>
+  <string name="filter_group">Hiển thị loại tệp</string>
+  <string name="typing_learning">Vẫn đang học: %1$s/%2$s · có thể hiện thêm kết quả</string>
+  <string name="typing_learning_charger">Vẫn đang học: %1$s/%2$s · phần còn lại khi sạc</string>
+  <string name="typing_learning_paused">Đã học %1$s/%2$s · có thể hiện thêm kết quả</string>
+  <string name="settings_colours">Màu sắc</string>
+  <string name="colours_sunlight">Ánh nắng</string>
+  <string name="colours_sunlight_hint">Màu giấy ấm và một tông vàng, dễ đọc dưới trời nắng gắt.</string>
+  <string name="colours_wallpaper">Màu hình nền</string>
+  <string name="colours_wallpaper_hint">Lấy màu từ hình nền điện thoại và tự đổi khi bạn thay hình nền.</string>
+  <string name="settings_brightness">Sáng hay tối</string>
+  <string name="strip_group">Hình ảnh từ video quanh mốc %1$s</string>
+  <string name="strip_open_at">Mở video tại mốc %1$s</string>
+  <string name="strip_open_at_match">Mở video tại mốc %1$s, khoảnh khắc khớp</string>
+  <string name="strip_peek_label">Hiện các khung hình quanh khoảnh khắc này</string>
+  <string name="strip_peek_around">Quanh mốc %1$s</string>
+  <string name="strip_peek_hint">Chạm vào một hình để mở video ngay tại đoạn đó.</string>
+</resources>

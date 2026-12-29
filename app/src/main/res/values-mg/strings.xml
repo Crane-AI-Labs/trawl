@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Antontan-taratasy</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Sary</string>
+  <string name="kind_screenshot">Pikantsary</string>
+  <string name="kind_video">Lahatsary</string>
+  <string name="kind_audio">Feo</string>
+  <string name="kind_other">Rakitra</string>
+  <string name="filter_all">Rehetra</string>
+  <string name="filter_photos">Sary</string>
+  <string name="filter_screenshots">Pikantsary</string>
+  <string name="filter_videos">Lahatsary</string>
+  <string name="filter_documents">Antontan-taratasy</string>
+  <string name="filter_audio">Feo</string>
+  <string name="kind_plural_screenshots">Pikantsary</string>
+  <string name="kind_plural_photos">Sary</string>
+  <string name="kind_plural_documents">Antontan-taratasy sy PDF</string>
+  <string name="kind_plural_videos">Lahatsary</string>
+  <string name="kind_plural_audio">Feo</string>
+  <string name="section_photos_videos">Sary sy lahatsary</string>
+  <string name="section_documents_text">Antontan-taratasy sy soratra</string>
+  <string name="section_recent_documents">Antontan-taratasy vao haingana</string>
+  <string name="section_recent_photos_videos">Sary sy lahatsary vao haingana</string>
+  <string name="badge_page">pj. %1$d</string>
+  <string name="badge_at_time">amin\'ny %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">pejy %d</item>
+    <item quantity="other">pejy %d</item>
+  </plurals>
+  <string name="action_open">Sokafy</string>
+  <string name="action_share">Zarao</string>
+  <string name="action_copy">Adikao</string>
+  <string name="action_show_folder">Asehoy ao amin\'ny lahatahiry</string>
+  <string name="action_more">Hetsika hafa</string>
+  <string name="snack_copied">Nadika</string>
+  <string name="meter_title_not_started">Tsy mbola mamaky</string>
+  <string name="meter_title_scanning">Mikaroka ny findainao</string>
+  <string name="meter_title_indexing">Mianatra ny rakitrao</string>
+  <string name="meter_title_needs_models">Miandry ny maodely fikarohana</string>
+  <string name="meter_title_up_to_date">Voaray daholo</string>
+  <string name="meter_title_error">Nisy olana nitranga</string>
+  <string name="meter_sub_not_started">Hanomboka ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> raha vao mahita ny rakitrao.</string>
+  <string name="meter_sub_scanning">Rakitra %1$s no hita hatreto.</string>
+  <string name="meter_sub_names_first">Anarana sy teny aloha, mba hahafahanao mikaroka avy hatrany.</string>
+  <string name="meter_sub_progress_eta">%1$s amin\'ny %2$s no takatra · manodidina ny %3$s sisa</string>
+  <string name="meter_sub_progress_estimating">%1$s amin\'ny %2$s no takatra · manombatombana ny fotoana sisa</string>
+  <string name="meter_sub_needs_charger">Anarana sy teny aloha. Manomboka ny fahazoana hevitra rehefa mameno bateria.</string>
+  <string name="meter_sub_needs_models">Mandeha ny anarana sy teny izao. Manomboka ny fahazoana hevitra rehefa ao amin\'ny findainao ny maodely.</string>
+  <string name="meter_sub_reembed">Manavao ny sary amin\'ny maodely vaovao: %1$s amin\'ny %2$s. Mandeha foana ny fikarohana.</string>
+  <string name="meter_sub_reembed_eta">Manavao ny sary amin\'ny maodely vaovao: %1$s amin\'ny %2$s · manodidina ny %3$s sisa</string>
+  <string name="meter_sub_reembed_battery">Manavao ny sary amin\'ny maodely vaovao: %1$s amin\'ny %2$s. Mitohy ny ambiny rehefa mameno bateria.</string>
+  <string name="meter_sub_light_reading">Mamaky ny sarinao mba hikarohana haingana. Vita ny kalitao feno rehefa mameno bateria.</string>
+  <string name="meter_sub_light_done">Azo karohina daholo izao. Vita ny kalitao feno rehefa mameno bateria.</string>
+  <string name="meter_sub_paused">%1$s amin\'ny %2$s no takatra. Mandeha foana ny fikarohana.</string>
+  <string name="meter_sub_up_to_date">Rakitra %1$s no vonona hokarohina.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">Rakitra %1$s no vonona hokarohina. %2$d no tsy voavaky, saingy mbola hitanao amin\'ny anarany.</item>
+    <item quantity="other">Rakitra %1$s no vonona hokarohina. %2$d no tsy voavaky, saingy mbola hitanao amin\'ny anarany.</item>
+  </plurals>
+  <string name="meter_sub_error">Tsindrio hijerena ny antsipiriany.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d isan-jato no takatra.</string>
+  <string name="meter_open_details">Asehoy ny antsipirian\'ny famakiana</string>
+  <string name="pause_not_charging">Miandry ny famenoana bateria</string>
+  <string name="pause_not_charging_detail">Mandany bateria betsaka ny famakiana ny zava-drehetra amin\'ny kalitao feno, koa rehefa mameno bateria ny finday vao ataon\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> izany. Mandeha ny fikarohana mandritra izany.</string>
+  <string name="pause_too_hot">Miandry hangatsiaka</string>
+  <string name="pause_too_hot_detail">Mafana ny finday, koa miato kely ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mba hiarovana azy. Hitohy ho azy izy rehefa mangatsiaka ny finday.</string>
+  <string name="pause_battery_low">Kely ny bateria</string>
+  <string name="pause_battery_low_detail">Latsaky ny 30%% ny bateria, koa anarana sy teny ihany no vakian\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mba hitsitsiana ny ambiny. Hitohy ho azy izy rehefa mameno bateria ny finday.</string>
+  <string name="pause_user">Naatonao</string>
+  <string name="pause_user_detail">Miato ny famakiana. Mbola mandeha ny fikarohana amin\'izay efa nianaran\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hatreto.</string>
+  <string name="pause_no_permission">Mila fahazoan-dalana hijery ny rakitrao</string>
+  <string name="pause_no_permission_detail">Tsy mahita ny rakitrao ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> raha tsy omenao fahazoan-dalana amin\'ny rakitra rehetra. Mamaky fotsiny izy fa tsy manova na inona na inona.</string>
+  <string name="pause_storage_low">Efa ho feno ny fitahirizan\'ny finday</string>
+  <string name="pause_storage_low_detail">Mila toerana kely ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hitahirizana ny tondrony. Manalà toerana kely dia hitohy izy.</string>
+  <string name="action_pause">Ajanony kely</string>
+  <string name="action_resume">Tohizo</string>
+  <string name="action_read_on_battery">Vakio amin\'ny bateria ihany</string>
+  <string name="action_allow_access">Omeo alalana</string>
+  <string name="action_free_space">Manalà toerana</string>
+  <string name="action_retry">Andramo indray</string>
+  <string name="eta_under_minute">latsaky ny iray minitra</string>
+  <string name="eta_minutes">%d min</string>
+  <string name="eta_hours_single">%d ora</string>
+  <string name="eta_hours_range">%1$d hatramin\'ny %2$d ora</string>
+  <string name="eta_while_charging">%1$s eo amin\'ny famenoana</string>
+  <string name="sheet_title">Mamaky ny rakitrao</string>
+  <string name="sheet_detail_up_to_date">Vonona daholo ny rakitra rehetra hitan\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Hita ho azy ny vaovao raha vao tonga.</string>
+  <string name="sheet_detail_scanning">Manao lisitra ny rakitrao ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Maharitra iray na roa minitra izany.</string>
+  <string name="sheet_detail_light_on_battery">Vakiana izao ny anarana sy teny ary jerena haingana ny sary, ka efa mandeha ny fikarohana. Vita rehefa mameno bateria ny finday ny kalitao feno izay manome vokatra tsara indrindra.</string>
+  <string name="sheet_detail_needs_charger">Vakiana izao ny anarana sy teny, ka efa mandeha ny fikarohana. Manomboka rehefa mameno bateria ny finday ny fahazoana ny votoatin\'ny sary sy antontan-taratasy.</string>
+  <string name="sheet_detail_needs_models">Vakiana izao ny anarana sy teny, ka efa mandeha ny fikarohana. Manomboka rehefa ao amin\'ny finday ny maodely fikarohana ny fahazoana ny votoatin\'ny sary sy antontan-taratasy. Tsy hanomboka izany ny famenoana bateria alohan\'izay.</string>
+  <string name="sheet_detail_indexing">Ny anarana sy teny no mandeha aloha, ka mandeha avy hatrany ny fikarohana. Maharitra kokoa ny fahazoana ny votoatin\'ny sary sy antontan-taratasy, ary tsara atao mandritra ny alina eo amin\'ny famenoana bateria.</string>
+  <string name="sheet_detail_error">Niato tampoka ny famakiana. Voatahiry tsara ny vokatrao taloha.</string>
+  <string name="sheet_detail_not_started">Tsy mbola nanomboka namaky ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="sheet_by_kind">Araka ny karazana rakitra</string>
+  <string name="sheet_reading_now">Mamaky izao</string>
+  <string name="sheet_resumes_by_itself">Hitohy ho azy rehefa voavaha izany.</string>
+  <string name="level_searchable">Azo karohina amin\'ny anarana sy teny</string>
+  <string name="level_searchable_hint">Haingana. Ahafahanao mahita rakitra amin\'izay voasoratra ao anatiny.</string>
+  <string name="level_understood">Takatra amin\'ny heviny</string>
+  <string name="level_understood_hint">Miadana kokoa. Ahafahanao mahita rakitra amin\'ny lohahevitra resahiny.</string>
+  <string name="level_quicklook">Jery haingana: sary sy lahatsary</string>
+  <string name="level_quicklook_hint">Haingana. Maodely kely kokoa no mahita sary amin\'izay hita ao anatiny, ho an\'ny fikarohana amin\'ny teny anglisy. Soloin\'ny antsipiriany feno izany rehefa takatra ny sary tsirairay.</string>
+  <string name="meter_quicklook">Jery haingana: sary %1$s amin\'ny %3$s · Antsipiriany feno: %2$s amin\'ny %3$s</string>
+  <string name="level_a11y">%1$s: %2$s amin\'ny %3$s</string>
+  <string name="count_of">%1$s amin\'ny %2$s</string>
+  <string name="stat_time_left">Fotoana sisa</string>
+  <string name="stat_speed">Hafainganam-pandeha</string>
+  <string name="stat_index_size">Haben\'ny tondro</string>
+  <string name="stat_model_size">Haben\'ny maodely</string>
+  <string name="stat_when_charging">Manomboka rehefa mameno bateria</string>
+  <string name="stat_estimating">Manombatombana</string>
+  <string name="stat_measuring">Mandrefy</string>
+  <string name="stat_done">Vita</string>
+  <string name="stat_rate_value">rakitra %1$s/ora</string>
+  <string name="onb_next">Manaraka</string>
+  <string name="onb_back">Miverina</string>
+  <string name="onb_start">Atombohy ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked">Mila fahazoan-dalana amin\'ny rakitra rehetra ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vao afaka manomboka</string>
+  <string name="onb_allow_access">Omeo alalana ny rakitra</string>
+  <string name="onb_page_of">Dingana %1$d amin\'ny %2$d</string>
+  <string name="welcome_line">Mahita ny antontan-taratasy, sary ary pikantsarinao ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> amin\'izay lazainy sy asehon\'izy ireo.</string>
+  <string name="welcome_point_ai_body">Miasa eto amin\'ity finday ity ny AI izay mahazo ny rakitrao. Tsy misy zavatra alefa any amin\'ny lohamilina.</string>
+  <string name="welcome_point_reads_title">Mamaky ny rakitrao ihany</string>
+  <string name="welcome_point_reads_body">Tsy manova, mamindra na mamafa na inona na inona mihitsy izy. Azonao fafana amin\'ny fotoana rehetra izay nianarany.</string>
+  <string name="onb_choose_folders">Misafidiana lahatahiry</string>
+  <string name="onb1_eyebrow">Tsiambaratelo hatrany am-potony</string>
+  <string name="onb1_title">Tsy mivoaka ity finday ity mihitsy ny rakitrao.</string>
+  <string name="onb1_body">Mahita antontan-taratasy, PDF, pikantsary, sary, meme ary lahatsary ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> amin\'izay lazainy sy asehon\'izy ireo. Eto amin\'ity finday ity daholo no anaovana izany.</string>
+  <string name="onb1_point_internet_title">Tsy misy alalana amin\'ny aterineto</string>
+  <string name="onb1_point_internet_body">Tsy afaka mifandray amin\'ny aterineto mihitsy ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Ny Android mihitsy no manakana azy tsy handefa na inona na inona any ivelany.</string>
+  <string name="onb1_point_model_title">Ao amin\'ny findainao ny AI</string>
+  <string name="onb1_point_model_body">Miasa eto amin\'ity finday ity ny maodely mahazo ny rakitrao, EmbeddingGemma 2 an\'ny Google. Tsy misy zavatra alefa any amin\'ny lohamilina mba ho takatra.</string>
+  <string name="onb1_point_delete_title">Ianao no tompon-teny</string>
+  <string name="onb1_point_delete_body">Avelao izay lahatahiry tianao, na fafao daholo izay nianaran\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, amin\'ny fotoana rehetra tianao.</string>
+  <string name="onb2_eyebrow">Ny dingana manaraka</string>
+  <string name="onb2_title">Mandeha ao anatin\'ny minitra vitsy ny fikarohana. Maharitra alina iray ny fahazoana hevitra.</string>
+  <string name="onb2_step1_title">Ao anatin\'ny minitra vitsy</string>
+  <string name="onb2_step1_body">Manao lisitra ny rakitrao ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ary mianatra ny anarany sy ny teny ao anatiny. Afaka mikaroka avy hatrany ianao.</string>
+  <string name="onb2_step2_title">Mandritra ny ora manaraka</string>
+  <string name="onb2_step2_body">Avy eo izy mianatra ny votoatin\'ny sary sy antontan-taratasy tsirairay, mba hahitan\'ny fikarohana toy ny “rosia saram-pianarana” ny tena izy na dia tsy ao anatiny aza ireo teny ireo. Asa miadana ho an\'ny finday izany.</string>
+  <string name="onb2_step3_title">Indrindra rehefa mameno bateria</string>
+  <string name="onb2_step3_body">Mba hitsitsiana ny baterianao, rehefa mameno bateria no anaovan\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ny ampahany miadana. Avelao ho eo amin\'ny famenoana indray alina fotsiny. Azonao jerena ny fandrosoana, ajanony, na ovaina izany amin\'ny fotoana rehetra.</string>
+  <string name="onb3_eyebrow">Fahazoan-dalana roa</string>
+  <string name="onb3_title">Avelao ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hahita ny rakitrao</string>
+  <string name="onb3_files_title">Alalana amin\'ny rakitra rehetra</string>
+  <string name="onb3_files_body">Ilaina mba hahitana ny rakitra ao amin\'ny lahatahiry rehetra, toy ny antontan-taratasy WhatsApp. Mamaky fotsiny ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Tsy manova, mamindra na mamafa na inona na inona izy.</string>
+  <string name="onb3_files_action">Sokafy ny fikirana</string>
+  <string name="onb3_files_granted">Nomena alalana</string>
+  <string name="onb3_files_hint">Ao amin\'ny lisitra misokatra, velomy ny “Avelao ny fidirana hitantanana ny rakitra rehetra”, dia miverena eto.</string>
+  <string name="onb3_notif_title">Fampandrenesana (tsy voatery)</string>
+  <string name="onb3_notif_body">Mba hampandrenesan\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> anao fotsiny rehefa vita ny famakiana. Tsy misy zavatra hafa.</string>
+  <string name="onb3_notif_action">Ekeo</string>
+  <string name="onb3_notif_granted">Nomena alalana</string>
+  <string name="onb4_eyebrow">Fanampiny tsy voatery</string>
+  <string name="onb4_title">Hanampy fanampiny?</string>
+  <string name="onb4_body">Mandeha tsara ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na tsy misy ireto aza. Ny tsirairay dia manatsara zavatra iray. Rakitra adikanao ao amin\'ny Downloads ny tsirairay, satria tsy miditra aterineto mihitsy ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="onb4_add">Ampio</string>
+  <string name="onb4_not_now">Tsy izao</string>
+  <string name="onb4_added">Voaray</string>
+  <string name="onb4_skipped">Nodinganina. Azonao ampidirina aty aoriana.</string>
+  <string name="onb4_footer">Azonao ovaina aty aoriana ao amin\'ny Fikirana → Fanampiny.</string>
+  <string name="search_hint">Karohy ny rakitrao</string>
+  <string name="search_hint_a11y">Karohy ny rakitrao amin\'izay lazainy na asehon\'izy ireo</string>
+  <string name="search_clear">Fafao ny fikarohana</string>
+  <string name="search_searching">Mikaroka</string>
+  <string name="search_settings">Fikirana</string>
+  <string name="search_nothing_title">Tsy nahita na inona na inona</string>
+  <string name="search_nothing_body">Tsy misy rakitra mifanaraka amin\'ny “%1$s”.</string>
+  <string name="search_nothing_try_all">Andramo teny vitsy kokoa na hafa, na karohy ao amin\'ny Rehetra.</string>
+  <string name="search_nothing_incomplete">Mbola mianatra ny rakitrao ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, koa mety hiova izany. Andramo indray afaka kelikely.</string>
+  <string name="search_repairing_note">Manamboatra ny tenany ny fikarohana. Mandeha foana ny anarana sy teny; hiverina afaka minitra vitsy ny fikarohana amin\'ny hevitra.</string>
+  <string name="search_incomplete_note">Mandeha izao ny anarana sy teny. Mbola ianarana ny fikarohana amin\'ny hevitra, koa mety hisy vokatra hafa hiseho.</string>
+  <string name="search_incomplete_note_charger">Mandeha izao ny anarana sy teny. Manomboka rehefa mameno bateria ny finday ny fikarohana amin\'ny hevitra (toy ny “môtô” ho an\'ny sarin\'ny môtô).</string>
+  <string name="search_weak_toggle">Vokatra malemy kokoa (%1$d)</string>
+  <string name="search_weak_only">Tsy misy vokatra tena mifanaraka. Ireto no akaiky indrindra.</string>
+  <string name="search_weak_expand">Asehoy ny vokatra malemy kokoa</string>
+  <string name="search_weak_collapse">Afeno ny vokatra malemy kokoa</string>
+  <string name="search_fresh_title">Tsy mbola misy aseho</string>
+  <string name="search_fresh_body">Raha vao mahita ny rakitrao ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, dia hiseho eto ny vaovao indrindra. Manorata etsy ambony hikarohana.</string>
+  <string name="search_recent_empty_filter">Tsy mbola misy rakitra toy izany.</string>
+  <string name="access_banner_title">Tsy mbola mahita ny rakitrao ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="access_banner_body">Omeo alalana amin\'ny rakitra rehetra mba hahafahany mamaky azy. Tsy manova na inona na inona izy.</string>
+  <string name="snack_no_app">Tsy misy rindranasa eto amin\'ity finday ity afaka manokatra ity rakitra ity.</string>
+  <string name="snack_sample">Rakitra ohatra ity, koa tsy azo sokafana.</string>
+  <string name="settings_title">Fikirana</string>
+  <string name="settings_back">Miverina</string>
+  <string name="settings_section_reading">Famakiana</string>
+  <string name="learn_speed_title">Hafainganam-pianarana</string>
+  <string name="learn_gentle">Malemy</string>
+  <string name="learn_gentle_hint">Mamaky rehefa mameno bateria ihany, amin\'ny kofehy vitsy kokoa. Kely ny bateria sy ny hafanana; miandry ny famenoana bateria izay vaovao.</string>
+  <string name="learn_balanced">Voalanjalanja</string>
+  <string name="learn_balanced_hint">Ny fomba mahazatra. Mamaky ny tahirin-tsarinao manontolo ny famenoana bateria; ny rakitra vaovao sy ny jery haingana ihany no mandeha amin\'ny bateria.</string>
+  <string name="learn_fast">Haingana</string>
+  <string name="learn_fast_hint">Mamaky ny zava-drehetra na amin\'ny bateria aza ary tsy miato raha tsy mampiasa rindranasa hafa ianao. Vita haingana kokoa, mandany bateria bebe kokoa ary mafana kokoa.</string>
+  <string name="settings_section_kinds">Izay vakiana</string>
+  <string name="settings_recordings">Hafatra am-peo sy rakipeo</string>
+  <string name="settings_recordings_hint">Vakio izay voalaza sy izay re, mba hahafahanao mikaroka azy ireo.</string>
+  <string name="settings_deeper">Fikarohana feo lalina kokoa (miadana): mozika sy feo hafa</string>
+  <string name="settings_deeper_hint">Mahita feo amin\'ny endriny, fa tsy amin\'ny teny ihany. Mandany manodidina ny 15 segondra famakiana isaky ny iray minitra feo amin\'ny finday tsotra.</string>
+  <string name="settings_section_addons">Fanampiny</string>
+  <string name="addons_intro">Fanampiny tsy voatery manatsara ny fikarohana. Tsy miditra aterineto mihitsy ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, koa rakitra adikanao ao amin\'ny Downloads aloha ny tsirairay. Mijanona eto amin\'ity finday ity daholo.</string>
+  <string name="addons_status_not_added">Tsy mbola nampiana</string>
+  <string name="addons_status_adding">Eo am-panampiana</string>
+  <string name="addons_status_added">Voaray</string>
+  <string name="addons_status_soon">Ho avy tsy ho ela</string>
+  <string name="addons_size">Habe: %1$s</string>
+  <string name="addons_add">Ampio</string>
+  <string name="addons_add_with_size">Ampio (%1$s)</string>
+  <string name="addons_remove">Esory, manala %1$s</string>
+  <string name="addons_on">Mandeha</string>
+  <string name="addons_off">Mikatona</string>
+  <string name="addons_adding_pct">Manamarina sy manampy… %1$d%%</string>
+  <string name="addons_adding">Manamarina sy manampy…</string>
+  <string name="addons_try_again">Andramo indray</string>
+  <string name="addons_soon_hint">Tsy mbola vonona. Hiseho eto izany rehefa vonona.</string>
+  <string name="addons_problem_not_found">Tsy hitan\'ny <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> tao amin\'ny Downloads ny %1$s. Adikao ao izy, dia andramo indray.</string>
+  <string name="addons_problem_access">Mila alalana amin\'ny rakitra rehetra ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mba hamakiana ny Downloads. Velomy izany, dia andramo indray.</string>
+  <string name="addons_problem_bad">Simba na tsy mety ny rakitra ao amin\'ny Downloads, koa tsy nampiasain\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Adikao indray, dia andramo indray.</string>
+  <string name="addons_problem_unavailable">Tsy mbola azo ampiana eto amin\'ity kinova ity io fanampiny io.</string>
+  <string name="addons_add_title">Ampio %1$s</string>
+  <string name="addons_add_install">Apetraho</string>
+  <string name="addons_download_browser">Ampidino amin\'ny mpitety</string>
+  <string name="addons_download_return_hint">Rehefa vita ny fampidinana ny rakitra ao amin\'ny Downloads, miverena eto dia tsindrio ny Apetraho.</string>
+  <string name="addons_no_browser">Tsy misy rindranasa mpitety hita hanokafana ny rohy fampidinana.</string>
+  <string name="addons_remove_title">Esory ny %1$s?</string>
+  <string name="addons_remove_body">Manala %1$s izany ary manakatona azy. Mijanona ny teny sy hevitra efa nianaran\'ny <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> mandra-pamaky indray ireo rakitra ireo. Azonao ampidirina indray amin\'ny fotoana rehetra.</string>
+  <string name="addons_remove_confirm">Esory</string>
+  <string name="settings_section_excluded">Lahatahiry nodinganina</string>
+  <string name="settings_excluded_hint">Tsy hamaky na inona na inona ao anatin\'ireo lahatahiry ireo ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="settings_excluded_empty">Tsy misy. Mamaky ny lahatahiry rehetra hitany ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="settings_excluded_remove">Ajanony ny fanodinana ny %1$s</string>
+  <string name="settings_excluded_bad">Tsy azo fidiana eto io lahatahiry io. Misafidiana iray ao amin\'ny fitahirizana fototry ny finday.</string>
+  <string name="onb_scope_eyebrow">Ny safidinao</string>
+  <string name="scope_title">Inona no tokony hokarohin\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="scope_intro">Vonoy izay tsy tianao ho hita. Miala avy hatrany amin\'ny fikarohana ny rakiny, ary miverina raha velominao indray.</string>
+  <string name="scope_counts_unknown">Hiseho ny isan\'ny rakitra raha vao mahita ny rakitrao ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="scope_private">Tsy vakiana mihitsy ny lahatahiry miafina, ny lahatahiry misy .nomedia ary ny lahatahiry manokan\'ny rindranasa hafa.</string>
+  <string name="scope_added_title">Lahatahiry nampianao</string>
+  <string name="scope_add">Manampia lahatahiry</string>
+  <string name="scope_added_remove">Ajanony ny fikarohana ao amin\'ny %1$s</string>
+  <string name="scope_exclude">Dingano ny lahatahiry</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">Rakitra %1$d no lehibe loatra ho an\'ny fitadidian\'ity finday ity, koa najanona. Azo karohina daholo ny ambiny.</item>
+    <item quantity="other">Rakitra %1$d no lehibe loatra ho an\'ny fitadidian\'ity finday ity, koa najanona. Azo karohina daholo ny ambiny.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">Rakitra %1$d no tsy voavaky (simba, na endrika tsy vitan\'ity finday ity sokafana). Mbola hitanao amin\'ny anarany izy.</item>
+    <item quantity="other">Rakitra %1$d no tsy voavaky (simba, na endrika tsy vitan\'ity finday ity sokafana). Mbola hitanao amin\'ny anarany izy ireo.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">rakitra %1$s</item>
+    <item quantity="other">rakitra %1$s</item>
+  </plurals>
+  <string name="scope_group_camera">Fakan-tsary</string>
+  <string name="scope_group_screenshots">Pikantsary</string>
+  <string name="scope_group_whatsapp_images">Sary WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Lahatsary WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Antontan-taratasy WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Hafatra am-peo WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Status WhatsApp</string>
+  <string name="scope_group_downloads">Fampidinana</string>
+  <string name="scope_group_documents">Antontan-taratasy</string>
+  <string name="scope_group_music">Mozika sy rakipeo</string>
+  <string name="scope_group_other">Lahatahiry hafa</string>
+  <string name="settings_section_storage">Fitahirizana ampiasaina</string>
+  <string name="settings_storage_index">Tondro fikarohana</string>
+  <string name="settings_storage_model">Maodely AI</string>
+  <string name="settings_delete">Fafao daholo izay fantatry ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="settings_delete_hint">Mamafa izay novakian\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tamin\'ny rakitrao, sy ny rakitra vonjimaika. Tsy voakitika ny rakitrao.</string>
+  <string name="settings_delete_title">Fafao daholo izay fantatry ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="settings_delete_body">Mamafa ny tondrony momba ny rakitrao izao ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>: ny anarany, ny teny ao amin\'ny antontan-taratasinao, ny soratra novakiany tao amin\'ny sary sy pikantsary, ny kabary nosoratany avy amin\'ny lahatsary sy hafatra am-peo, ary izay noraisina tamin\'ny AI momba ny rakitra tsirairay. Miala koa ny rakitra vonjimaika sy ny tatitra momba ny olana.\n\nTsy voakitika ny rakitrao. Mijanona ny fikiranao, anisan\'izany ny lahatahiry nodinganinao.\n\nAvy eo miato tsy mamaky ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Mijanona ho foana ny fikarohana mandra-panindrinao ny Tohizo.</string>
+  <string name="settings_delete_done">Voafafa %1$s. Miato ny <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> mandra-panindrinao ny Tohizo.</string>
+  <string name="settings_storage_model_hint">Ilaina amin\'ny fikarohana amin\'ny hevitra.</string>
+  <string name="settings_storage_index_hint">Ny angon-drakitra sy ny diary ao aminy.</string>
+  <string name="settings_storage_estimate">Rehefa voavaky ny rakitra rehetra</string>
+  <string name="settings_storage_estimate_value">Manodidina ny %1$s</string>
+  <string name="settings_storage_memory">Fitadidiana rehefa mikaroka</string>
+  <string name="settings_storage_memory_hint">Tazonina ihany rehefa misokatra ny <xliff:g id="app_name" example="Trawl">%2$s</xliff:g>. Manodidina ny %1$s rehefa voavaky ny rakitra rehetra.</string>
+  <string name="settings_storage_remove">Esory</string>
+  <string name="settings_storage_no_data">Tsy mampiasa angon-drakitra finday mihitsy ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>: tsy misy fidirana aterineto izy.</string>
+  <string name="settings_delete_confirm">Fafao</string>
+  <string name="settings_cancel">Aoka ihany</string>
+  <string name="settings_section_appearance">Endrika</string>
+  <string name="settings_theme_system">Rafitra</string>
+  <string name="settings_theme_light">Mazava</string>
+  <string name="settings_theme_dark">Maizina</string>
+  <string name="report_card_title">Niato tampoka ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Handefa tatitra hanampiana ny fanamboarana?</string>
+  <string name="report_card_body">Tsy misy anaran-drakitra, fikarohana na soratra avy amin\'ny rakitrao ny tatitra. Vakinao aloha izy, ary tsy misy alefa mandra-panindrinao ny Alefaso ao amin\'ny rindranasa mailakao.</string>
+  <string name="report_send">Alefaso</string>
+  <string name="report_not_now">Tsy izao</string>
+  <string name="report_view">Jereo ny tatitra</string>
+  <string name="report_close">Hidio</string>
+  <string name="report_send_email">Alefaso amin\'ny mailaka</string>
+  <string name="report_send_whatsapp">Alefaso amin\'ny WhatsApp</string>
+  <string name="report_send_whatsapp_file">Alefaso amin\'ny WhatsApp ny tatitra feno</string>
+  <string name="report_no_email">Tsy nisy rindranasa mailaka hita eto amin\'ity finday ity. Ampiasao ny Jereo ny tatitra hamakiana azy, na mametraha rindranasa mailaka.</string>
+  <string name="report_no_whatsapp">Tsy azo sokafana ny WhatsApp.</string>
+  <string name="report_building">Manomana ny tatitra…</string>
+  <string name="report_dialog_title">Tatitra olana</string>
+  <string name="report_dialog_hint">Ity daholo izay halefa. Tsy ao anatiny ny rakitrao, lahatahirinao ary fikarohanao.</string>
+  <string name="settings_section_report">Hitatitra olana</string>
+  <string name="settings_report_hint">Manokatra ny rindranasa mailakao miaraka amin\'ny tatitra vonona halefa. Mirakitra ny kinovan\'ny finday sy ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, ary ny fahadisoana hitan\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, fa tsy misy anaran-drakitra, fikarohana na soratra avy amin\'ny rakitrao. Vakinao aloha izy, ary tsy misy alefa mandra-panindrinao ny Alefaso ao.</string>
+  <string name="settings_report_note">Inona no olana nitranga? (tsy voatery)</string>
+  <string name="settings_report_kept">Mitahiry tatitra farafahabetsany 10 eto amin\'ity finday ity ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, manodidina ny 100 KB. Manala azy ireo ny “Fafao daholo izay fantatry ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>”.</string>
+  <string name="settings_section_about">Mombamomba</string>
+  <string name="settings_about_version">Kinova %1$s</string>
+  <string name="settings_about_model">Miasa amin\'ny EmbeddingGemma 2 an\'ny Google (Apache 2.0) ny fikarohana, eto amin\'ity finday ity tanteraka.</string>
+  <string name="settings_about_private">Tsy misy alalana amin\'ny aterineto ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Tsy mivoaka ny finday mihitsy ny rakitrao sy izay ianarany avy aminy.</string>
+  <string name="settings_about_maker">Nataon\'ny Crane AI Labs.</string>
+  <string name="settings_check_updates">Jereo ny fanavaozana</string>
+  <string name="settings_check_updates_hint">Manokatra ny pejy fampidinana ao amin\'ny mpitety anao.</string>
+  <string name="settings_licences">Lisansa sy fisaorana</string>
+  <string name="licences_title">Lisansa sy fisaorana</string>
+  <string name="licences_intro">Miorina amin\'ireto asa eto ambany ireto ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Takin\'ny lisansa ireto fampandrenesana ireto, ary fomba fisaoranay koa izany.</string>
+  <string name="licences_section_required">Fampandrenesana</string>
+  <string name="licences_section_components">Ny ambiny rehetra ao amin\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Lahatsoratra feno momba ny lisansa</string>
+  <string name="licences_show">Asehoy ny lahatsoratra feno</string>
+  <string name="licences_hide">Afeno ny lahatsoratra feno</string>
+  <string name="settings_close">Hidio</string>
+  <string name="section_apps">Rindranasa</string>
+  <string name="app_badge_label">Rindranasa</string>
+  <string name="app_open_failed">Tsy nahasokatra ny %1$s.</string>
+  <string name="bg_title">Mampiato rindranasa ity finday ity</string>
+  <string name="bg_body">Misy finday sasany, anisan\'izany ity, mampiato rindranasa rehefa maty ny efijery, koa mianatra rehefa misokatra ihany ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Mba hianarana tahirin-tsary lehibe, ampiasao ny Tohizo ny fianarana eo amin\'ny famenoana bateria mandritra ny alina.</string>
+  <string name="bg_open">Sokafy ny fikirana finday</string>
+  <string name="bg_settings_section">Eto amin\'ity finday ity</string>
+  <string name="bg_settings_hint">Misy finday sasany, anisan\'izany ity, mampiato rindranasa rehefa maty ny efijery, koa mianatra rehefa misokatra ihany ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Ho an\'ny tahirin-tsary lehibe, ampiasao ny Tohizo ny fianarana eo amin\'ny famenoana bateria. Ny fikirana finday eto ambany dia mamela ny rindranasa hanomboka indray aorian\'ny famerenana velona ihany.</string>
+  <string name="bgs_title">Mety hanajanona ity rindranasa ity amin\'ny alina ny Samsung</string>
+  <string name="bgs_body">Mety hampatory na hanakatona rindranasa amin\'ny alina ny finday Samsung, ka miato tsy mianatra ny rakitrao ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Ao amin\'ny Bateria, safidio ny Tsy voafetra (Unrestricted) ho an\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Sokafy ny fikirana bateria</string>
+  <string name="bgx_title">Avelao ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hanohy hamaky rehefa tsy ampiasainao</string>
+  <string name="bgx_body">Mamaky ny rakitrao ao ambadika ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ary miato isaky ny mampiasa rindranasa hafa ianao. Izany dia mamela ny Android tsy hampatory azy fotsiny.</string>
+  <string name="bgx_allow">Avelao ny famakiana ao ambadika</string>
+  <string name="bgx_not_now">Tsy izao</string>
+  <string name="bgx_granted">Nomena alalana. Tsy hampatory azy ny Android.</string>
+  <string name="bgx_denied">Tsy nomena alalana. Azonao ovaina aty aoriana ao amin\'ny Fikirana.</string>
+  <string name="bgx_page_hint">Ao amin\'ny pejy misokatra, safidio ny “Unrestricted” (amin\'ny finday sasany “Not optimised”), dia miverena eto.</string>
+  <string name="bento_offline_badge">TSY MISY ATERINETO</string>
+  <string name="bento_filter_by_kind">SIVANO ARAKA NY KARAZANA</string>
+  <string name="bento_files_offline">RAKITRA %1$s TSY MISY ATERINETO</string>
+  <string name="bento_total_files_compact">rakitra %1$s</string>
+  <string name="bento_open_filters">Sokafy ny sivana sy ny filaharana</string>
+  <string name="bento_close_filters">Hidio ny sivana</string>
+  <string name="bento_expand_search">Velaro ny bara fikarohana</string>
+  <string name="bento_search_placeholder_pill">Karoka</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Nahena ny bara fikarohana, %1$s, %2$s. Tsindrio hanitarana azy.</string>
+  <string name="bento_more_sorts">Filaharana hafa</string>
+  <string name="bento_sheet_dismiss_desc">Hidio ny takelaka sivana</string>
+  <string name="topics_title">Lohahevitra</string>
+  <string name="topics_subtitle">Fanangonana mandeha ho azy amin\'ny lahatahirinao — tsy misy rakitra afindra</string>
+  <string name="topics_header_summary">lohahevitra %1$s · rakitra %2$s</string>
+  <string name="topics_card_meta">rakitra %1$s · lahatahiry %2$s</string>
+  <string name="topics_loading">Mitady lohahevitra ao amin\'ny rakitrao…</string>
+  <string name="topics_refresh">Havaozy ny lohahevitra</string>
+  <string name="topics_empty_title">Tsy mbola misy lohahevitra</string>
+  <string name="topics_empty_body">Rehefa vita ny famakian\'ny tranombokinao ny rakitra, dia hiseho ho azy eto ny antontan-taratasy sy sary mifandray.</string>
+  <string name="clean_retry">Andramo indray</string>
+  <string name="organize_title">Alamino</string>
+  <string name="organize_subtitle">Jereo aloha ny lahatahiry marani-tsaina vao mamindra na inona na inona</string>
+  <string name="organize_storage_label">Fitahirizana</string>
+  <string name="organize_strategy_smart">Lahatahiry marani-tsaina</string>
+  <string name="organize_strategy_type">Araka ny karazana rakitra</string>
+  <string name="organize_strategy_date">Araka ny daty</string>
+  <string name="organize_access_needed">Omeo alalana amin\'ny rakitra rehetra mba hahafahan\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mamindra rakitra tsara ao anaty lahatahiry.</string>
+  <string name="organize_allow_access">Omeo alalana</string>
+  <string name="organize_scanning">Manomana soso-kevitra lahatahiry…</string>
+  <string name="organize_no_folders">Tsy mbola misy lahatahiry vonona halamina.</string>
+  <string name="organize_nothing_to_move">Efa milamina tsara ity lahatahiry ity.</string>
+  <string name="organize_plan_summary">rakitra %1$s ao anaty lahatahiry %2$s</string>
+  <string name="organize_badge_existing">Lahatahiry efa misy</string>
+  <string name="organize_badge_new">Lahatahiry vaovao</string>
+  <string name="organize_folder_count">rakitra %1$s</string>
+  <string name="organize_apply_cta">Alamino ny rakitra %1$s</string>
+  <string name="organize_applying">Eo am-pandaminana…</string>
+  <string name="organize_undo">Avereno</string>
+  <string name="organize_applied_summary">Rakitra %1$s no voalamina.</string>
+  <string name="organize_undone_summary">Rakitra %1$s no naverina tamin\'ny toerany taloha.</string>
+  <string name="datamap_title">Sarintanin\'ny angon-drakitrao</string>
+  <string name="datamap_counts">rakitra %1$s · antokon-kintana %2$s</string>
+  <string name="datamap_controls_hint">Tariho hanodina · Tsongoina hanakaiky · Tsindrio kintana iray</string>
+  <string name="datamap_reset_view">Avereno ny fijery</string>
+  <string name="datamap_close">Hidio ny sarintanin\'ny angon-drakitra</string>
+  <string name="datamap_loading">Manao sarintany ny tranombokinao…</string>
+  <string name="datamap_empty_title">Mbola mangina ny lanitrao</string>
+  <string name="datamap_empty_body">Rehefa betsaka kokoa ny rakitra voavaky, dia hiseho eto ny antokon-kintan\'ny tranombokinao.</string>
+  <string name="datamap_open_file">Sokafy</string>
+  <string name="datamap_all_stars">Rehetra</string>
+  <string name="datamap_zoom_in">Hanakaiky</string>
+  <string name="datamap_zoom_out">Hanalavitra</string>
+  <string name="bento_tools_heading">FANANGONANA &amp; FANDAMINANA</string>
+  <string name="top_clean_action">Diovy</string>
+  <string name="clean_hub_title">Diovy</string>
+  <string name="clean_hub_tab_clean">Diovy</string>
+  <string name="clean_hub_tab_organize">Alamino</string>
+  <string name="clean_hub_refresh">Mikaroka indray</string>
+  <string name="clean_scanning">Mitady toerana azonao alana…</string>
+  <string name="clean_hero_reclaim_title">Manalà hatramin\'ny %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">dika fanampiny %1$s &amp; pikantsary taloha vonona hojerena</string>
+  <string name="clean_hero_large_only_title">%1$s amin\'ny rakitra lehibe</string>
+  <string name="clean_hero_large_only_subtitle">Tsy nahita dika mitovy — jereo ny rakitra lehibe %1$s raha mila toerana ianao</string>
+  <string name="clean_hero_tidy_title">Madio tsara ny fitahirizanao</string>
+  <string name="clean_hero_tidy_subtitle">Tsy nahita dika mitovy, sary mifanesy, na pikantsary taloha.</string>
+  <string name="clean_hero_cta_duplicates">Jereo ny dika mitovy</string>
+  <string name="clean_hero_cta_similar">Jereo ny sary mitovitovy</string>
+  <string name="clean_hero_cta_screenshots">Jereo ny pikantsary taloha</string>
+  <string name="clean_hero_cta_large">Jereo ny rakitra lehibe</string>
+  <string name="clean_hero_cta_organize">Alamino ny lahatahiry</string>
+  <string name="clean_bucket_exact_title">Dika mitovy tanteraka</string>
+  <string name="clean_bucket_exact_sub">Dika mitovy mibodo toerana fanampiny</string>
+  <string name="clean_bucket_similar_title">Sary mitovitovy</string>
+  <string name="clean_bucket_similar_sub">Sary nalaina mifanesy sy sary saika mitovy</string>
+  <string name="clean_bucket_similar_go_note">Hita ao amin\'ny kinova feno ny fampitahana sary</string>
+  <string name="clean_bucket_large_title">Rakitra lehibe</string>
+  <string name="clean_bucket_large_sub">Rakitra 25 MB na mihoatra</string>
+  <string name="clean_bucket_screenshots_title">Pikantsary taloha</string>
+  <string name="clean_bucket_screenshots_sub">Pikantsary mihoatra ny 30 andro</string>
+  <string name="clean_bucket_groups_meta">vondrona %1$s · %2$s</string>
+  <string name="clean_bucket_files_meta">rakitra %1$s · %2$s</string>
+  <string name="clean_bucket_empty">Tsy nahita</string>
+  <string name="clean_bucket_detail_empty">Tsy misy hodiovina intsony eto.</string>
+  <string name="clean_match_exact">Mitovy tanteraka</string>
+  <string name="clean_match_similar">Mitovy %1$s%%</string>
+  <string name="clean_reclaim_amount">Manalà %1$s</string>
+  <string name="clean_keep_project">TAHIRIZO · Rakitra tetikasa</string>
+  <string name="clean_keep_quality">TAHIRIZO · Kalitao tsara indrindra</string>
+  <string name="clean_keep_original">TAHIRIZO · Ny tena izy</string>
+  <string name="clean_keep_folder">TAHIRIZO · Lahatahiry voalamina</string>
+  <string name="clean_keep_name">TAHIRIZO · Anarana voalohany</string>
+  <string name="clean_keep_larger">TAHIRIZO · Rakitra lehibe kokoa</string>
+  <string name="clean_select_extras">Safidio ny fanampiny</string>
+  <string name="clean_clear_selection">Fafao</string>
+  <string name="clean_trash_cta">Alefaso any amin\'ny Fako ny %1$s (%2$s)</string>
+  <string name="clean_trashing">Mandefa any amin\'ny Fako…</string>
+  <string name="clean_trash_confirm_title">Alefaso any amin\'ny Fako ny rakitra %1$s?</string>
+  <string name="clean_trash_confirm_body">Manala %1$s izany. Azo averina avy ao amin\'ny Fakon\'ny findainao mandritra ny 30 andro ny rakitra nalefa tany amin\'ny Fako.</string>
+  <string name="clean_trash_confirm_direct_body">Mamafa tanteraka %1$s amin\'ny rakitra tsy afaka mampiasa ny Fakon\'ny rafitra izany. Hamarino ny safidinao alohan\'ny hanohizana.</string>
+  <string name="clean_trash_confirm_action">Alefaso any amin\'ny Fako</string>
+  <string name="clean_trash_cancel">Aoka ihany</string>
+  <string name="clean_trash_done">Rakitra %1$s no nalefa tany amin\'ny Fako (%2$s no afaka).</string>
+  <string name="clean_trash_partial_error">Tsy afaka namindra rakitra %1$s. Hamarino ny alalana fitahirizana dia andramo indray.</string>
+  <string name="organize_folder_label">Lahatahiry</string>
+  <string name="organize_choose_folder">Misafidiana lahatahiry</string>
+  <string name="organize_strategy_short_smart">Marani-tsaina</string>
+  <string name="organize_strategy_short_type">Karazana</string>
+  <string name="organize_strategy_short_date">Daty</string>
+  <string name="clean_preview_action">Topi-maso ny rakitra</string>
+  <string name="clean_preview_open_external">Sokafy amin\'ny rindranasa</string>
+  <string name="clean_preview_share">Zarao</string>
+  <string name="clean_preview_close">Hidio</string>
+  <string name="clean_preview_private_title">Sary manokana nafenina</string>
+  <string name="clean_preview_private_reveal">Tsindrio hanehoana azy</string>
+  <string name="clean_preview_unavailable">Tsy misy topi-maso sary ho an\'ity karazana rakitra ity.</string>
+  <string name="clean_bucket_one_group">vondrona 1 · %1$s</string>
+  <string name="clean_bucket_one_file">rakitra 1 · %1$s</string>
+  <string name="clean_badge_keep_short">TAHIRIZO</string>
+  <string name="clean_reason_project_short">Rakitra tetikasa</string>
+  <string name="clean_reason_quality_short">Kalitao tsara indrindra</string>
+  <string name="clean_reason_original_short">Ny tena izy</string>
+  <string name="clean_reason_folder_short">Lahatahiry voalamina</string>
+  <string name="clean_reason_name_short">Anarana voalohany</string>
+  <string name="clean_reason_larger_short">Rakitra lehibe kokoa</string>
+  <string name="clean_compare_action">Ampitahao</string>
+  <string name="clean_compare_title">Ampitahao ny sary</string>
+  <string name="clean_compare_top_label">AMBONY</string>
+  <string name="clean_compare_bottom_label">AMBANY</string>
+  <string name="clean_compare_copy_of">Dika %1$s amin\'ny %2$s</string>
+  <string name="clean_compare_pinch_hint">Tsongoina hanakaiky miaraka</string>
+  <string name="clean_compare_keep_top">Tahirizo ny Ambony</string>
+  <string name="clean_compare_keep_bottom">Tahirizo ny Ambany</string>
+  <string name="clean_compare_keep_both">Tahirizo ny Roa</string>
+  <string name="clean_compare_zoom_reset">Avereno ny habe</string>
+  <string name="clean_tile_select_trash">Safidio ho any amin\'ny Fako</string>
+  <string name="clean_tile_selected_trash">Voafidy ho any amin\'ny Fako</string>
+  <string name="clean_section_visual_media">Sary &amp; lahatsary</string>
+  <string name="clean_section_other_files">Antontan-taratasy &amp; rakitra hafa</string>
+  <string name="clean_deselect_all">Esory daholo ny safidy</string>
+  <string name="clean_select_duplicates">Safidio ny dika mitovy</string>
+  <string name="clean_select_all">Safidio daholo</string>
+  <string name="blur_first_hint">Manjavozavo ny topi-maso mety ho tsiambaratelo ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Tsindrio hanehoana azy. Azonao vonoina izany ao amin\'ny Fikirana.</string>
+  <string name="models_eyebrow">Fampidinana indray mandeha</string>
+  <string name="models_title">Alao ny maodely fikarohana</string>
+  <string name="models_body">Ampiasao ny Wi-Fi raha azo atao: rakitra iray %1$d MB, ampidinina indray mandeha. Mandeha avy hatrany ny anarana sy teny. Mihatsara ny fikarohana amin\'ny hevitra arakaraka ny fianaran\'ny <xliff:g id="app_name" example="Trawl">%2$s</xliff:g>, indrindra aorian\'ny alina iray eo amin\'ny famenoana bateria.</string>
+  <string name="models_get">Alao ny maodely (%1$d MB)</string>
+  <string name="models_search_installed">Efa napetraka ny maodely fikarohana.</string>
+  <string name="models_missing_packs">Efa napetraka ny maodely fikarohana. Fonosana tsy ampy: %1$s.</string>
+  <string name="models_missing_full_bundle">Tsy misy fampidinana misaraka eto ho an\'ireto fonosana ireto. Alao ny fonosana feno mba hanampiana azy.</string>
+  <string name="models_get_full_bundle">Alao ny fonosana feno (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Tsy azo nampiasaina ny rakitra nampidinina. Mbola eo ihany ny maodely fikarohana efa napetrakao.</string>
+  <string name="models_choose">Safidio ny rakitra</string>
+  <string name="models_hint_choose">Efa manana ny rakitra ve ianao? Safidio avy ao amin\'ny findainao izy.</string>
+  <string name="models_hint_access">Ampidirin\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ho azy ny rakitra rehefa vita ny fampidinana, raha vao omenao alalana amin\'ny rakitrao. Na ampiasao ny Safidio ny rakitra.</string>
+  <string name="models_hint_wait">Ampidirin\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ho azy ny rakitra rehefa vita ny fampidinana. Afaka manomboka ianao izao.</string>
+  <string name="models_no_browser">Tsy nisy mpitety hita eto amin\'ity finday ity. Adikao amin\'ny fomba hafa ao aminy ny rakitra, dia safidio eto.</string>
+  <string name="models_downloading">Eo am-pampidinana… %1$s hatreto</string>
+  <string name="models_installing_pct">Manamarina sy manampy ny maodely… %1$d%%</string>
+  <string name="models_installing">Manamarina sy manampy ny maodely…</string>
+  <string name="models_cancel">Aoka ihany</string>
+  <string name="models_done">Voapetraka ny maodely. Vonona ny fikarohana.</string>
+  <string name="models_done_already">Efa napetraka ny maodely.</string>
+  <string name="models_ok">Eny</string>
+  <string name="models_free_question">Esory ny rakitra nampidinina mba hanafahana %1$s?</string>
+  <string name="models_free_yes">Eny, esory</string>
+  <string name="models_free_no">Tsia, tahirizo</string>
+  <string name="models_try_again">Andramo indray</string>
+  <string name="models_refused_wrong_class">Ho an\'ny karazana finday hafa ity rakitra ity. Ampiasao ny Alao ny maodely hampidinana ny an\'ity finday ity.</string>
+  <string name="models_refused_damaged">Simba ny rakitra nampidinina, koa tsy nampiasain\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Ampidino indray, dia andramo indray.</string>
+  <string name="models_refused_incomplete">Tsy vita ny fampidinana. Tsindrio indray ny bokotra fampidinana mba hanohizan\'ny mpitety anao azy.</string>
+  <string name="models_refused_incomplete_progress">%1$d amin\'ny %2$d MB no tonga.</string>
+  <string name="models_refused_unreadable">Tsy azo sokafana ny rakitra. Hamarino fa mbola ao amin\'ny findainao izy, dia andramo indray.</string>
+  <string name="models_refused_not_signed">Tsy afaka nanamarina ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> fa tena izy ity rakitra ity, koa tsy nampiasainy. Ampiasao ny Alao ny maodely hampidinana azy indray.</string>
+  <string name="models_refused_older">Taloha kokoa noho ny maodely efa ao amin\'ity finday ity io rakitra io, koa notazonin\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ny vaovao kokoa.</string>
+  <string name="models_refused_no_space">Tsy ampy ny toerana malalaka eto amin\'ity finday ity. Manalà manodidina ny %1$d MB, dia andramo indray.</string>
+  <string name="models_refused_cancelled">Najanona. Tsy nisy zavatra niova.</string>
+  <string name="models_choice_title">Safidio izay hampidinina</string>
+  <string name="models_choice_standard">Mahazatra: %1$d MB (soso-kevitra)</string>
+  <string name="models_choice_standard_hint">Fikarohana tsara indrindra amin\'ny fiteny rehetra, ary kabary ao amin\'ny lahatsary sy hafatra am-peo.</string>
+  <string name="models_choice_save">Mitsitsy angon-drakitra: %1$d MB</string>
+  <string name="models_choice_save_hint">Mitovy hatsarana ny fikarohana teny anglisy; malemy kokoa ny fikarohana sary Luganda sy Swahili; tsy misy kabary ao amin\'ny lahatsary na hafatra am-peo. Azonao ampiana aty aoriana ny ambiny.</string>
+  <string name="models_choice_switch_standard">Ampiasao ny Mahazatra (%1$d MB)</string>
+  <string name="models_choice_switch_save">Ampiasao ny Mitsitsy angon-drakitra (%1$d MB)</string>
+  <string name="models_pack_title">Ny fonosana maodelinao</string>
+  <string name="models_pack_save_body">Manana ny fonosana Mitsitsy angon-drakitra ianao. Mitovy hatsarana ny fikarohana teny anglisy; malemy kokoa ny fikarohana sary Luganda sy Swahili, ary tsy vakiana kabary ny lahatsary sy hafatra am-peo.</string>
+  <string name="models_pack_standard_body">Manana ny fonosana Mahazatra ianao: ny fikarohana tsara indrindra amin\'ny fiteny rehetra, ary kabary ao amin\'ny lahatsary sy hafatra am-peo.</string>
+  <string name="models_pack_upgrade_note">Ny fanampiana ny fonosana Mahazatra dia mahatonga ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hamaky indray ny rakitrao amin\'ny maodely tsara kokoa. Mijanona ny lisitry ny rakitrao: mandeha foana mandritra izany ny fikarohana amin\'ny anaran-drakitra sy ny jery haingana sary. Miverina ny teny ao anaty antontan-taratasy sy pikantsary ary ny fikarohana amin\'ny hevitra rehefa vakiana indray ny rakitra tsirairay, indrindra rehefa mameno bateria ny finday.</string>
+  <string name="models_pack_get_standard">Alao ny fonosana Mahazatra (%1$d MB)</string>
+  <string name="models_pack_upgraded">Voapetraka ny fonosana Mahazatra. Hidio ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dia sokafy indray mba hanombohana mampiasa azy. Avy eo izy mamaky indray ny rakitrao amin\'ny maodely tsara kokoa. Mandeha foana mandritra izany ny anaran-drakitra sy ny fikarohana sary haingana; miverina ny teny ao anaty antontan-taratasy sy pikantsary rehefa vakiana ny rakitra.</string>
+  <string name="models_update_title">Misy maodely tsara kokoa</string>
+  <string name="models_update_body_reread">Ny fanampiana azy dia mahatonga ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hamaky indray ny rakitrao. Rehefa mameno bateria ny finday no anaovana izany, ary mandeha foana ny fikarohana mandritra izany.</string>
+  <string name="models_update_body_light">Tsy mahatonga ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hamaky indray ny rakitrao ny fanampiana azy.</string>
+  <string name="models_update_get">Alao ny fanavaozana (%1$d MB)</string>
+  <string name="models_update_not_now">Tsy izao</string>
+  <string name="err_out_of_memory">Tsy ampy fitadidiana ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hanaovana ity hetsika ity. Andramo lahatahiry kely kokoa na hidio ny rindranasa hafa dia andramo indray.</string>
+  <string name="err_permission_denied">Tsy manana alalana hiditra amin\'ny iray amin\'ireo rakitra na lahatahiry ireo ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="err_file_missing">Nisy iray tamin\'ireo rakitra ireo nafindra na nesorina talohan\'ny nahavitan\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="err_disk_full">Feno ity fitahirizana ity. Manalà toerana kely dia andramo indray.</string>
+  <string name="err_index_busy">Sahirana manavao ny tranombokinao ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Miandrasa kely dia andramo indray.</string>
+  <string name="err_generic_action_failed">Nisy olana nitranga. Miandrasa kely dia andramo indray.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Fikarohana kabary</string>
+  <string name="pack_speech_benefit">Mahita izay voalaza tao amin\'ny lahatsary sy hafatra am-peo: tonga voalohany ny rakitra tena izy amin\'ny %1$d%% raha oharina amin\'ny %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Manampy manodidina ny %1$d segondra isaky ny iray minitra lahatsary mandritra ny famakiana. Kabary anglisy ihany aloha.</item>
+    <item quantity="other">Manampy manodidina ny %1$d segondra isaky ny iray minitra lahatsary mandritra ny famakiana. Kabary anglisy ihany aloha.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Jery haingana ho an\'ny sary</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Mahatonga ny tahirin-tsarinao manontolo ho azo karohina amin\'ny hevitra ao anatin\'ny minitra vitsy fa tsy ora maro: manodidina ny sary %1$s isan\'ora raha oharina amin\'ny %2$d amin\'ny finday tsotra (fikarohana anglisy). Mbola mameno ny antsipiriany feno ao aoriana.</item>
+    <item quantity="other">Mahatonga ny tahirin-tsarinao manontolo ho azo karohina amin\'ny hevitra ao anatin\'ny minitra vitsy fa tsy ora maro: manodidina ny sary %1$s isan\'ora raha oharina amin\'ny %2$d amin\'ny finday tsotra (fikarohana anglisy). Mbola mameno ny antsipiriany feno ao aoriana.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Fikarohana anglisy ihany: miandry ny famakiana feno ny fikarohana amin\'ny fiteny hafa. Miadana manodidina ny %1$d%% ny famakiana feno raha mbola miasa izy, ary mila fitadidiana fanampiny kely mandritra ny famakiana.</string>
+  <string name="pack_privacy_name">Manjavozavo ny topi-maso toa tsiambaratelo</string>
+  <string name="pack_privacy_benefit">Manjavozavo ny topi-maso kelin\'ny sary toa tsiambaratelo (fitanjahana, akanjo anatiny), mba ho kely kokoa ny hitan\'ny olona mijery ny efijerinao. Tsindrio ny topi-maso hanehoana azy. Manjavozavo fotsiny izy: tsy misy miafina na afindra amin\'ny vokatra.</string>
+  <string name="pack_privacy_cost">Mety ho diso amin\'ny lafiny roa izy, ary mety hanjavozavo ny sary ara-pahasalamana (mavo-koditra, reny mampinono). Mamaky sary ao ambadika rehefa mameno bateria, ary mampiadana ny famakiana feno manodidina ny %1$d%% raha mbola miasa.</string>
+  <string name="pack_privacy_recommended">Atolotra raha mampiasa ny tontonana fikarohana haingana ianao</string>
+  <string name="pack_how_to_add_downloads">Tsy miditra aterineto mihitsy ny <xliff:g id="app_name" example="Trawl">%3$s</xliff:g>, koa tsy afaka mampidina izany irery izy. Alao ny rakitra %1$s (%2$s) avy amin\'ny Crane AI Labs ary adikao ao amin\'ny lahatahiry Downloads eto amin\'ity finday ity. Dia tsindrio ny Apetraho: hamarinin\'ny <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> ny rakitra dia ampiany. Azonao fafana ny .zip aorian\'izay.</string>
+  <string name="pack_how_to_add_play">Hanatitra ny %1$s (%2$s) ny Play rehefa manindry Apetraho ianao. Tsy misy zavatra hafa atao.</string>
+  <string name="notif_channel_name">Mianatra ny findainao</string>
+  <string name="notif_title">Mianatra ny findainao ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="notif_getting_ready">Miomana…</string>
+  <string name="notif_reading_photo">Mamaky sary</string>
+  <string name="notif_reading_screenshot">Mamaky pikantsary</string>
+  <string name="notif_reading_video">Mamaky lahatsary</string>
+  <string name="notif_reading_document">Mamaky antontan-taratasy</string>
+  <string name="notif_reading_recording">Mamaky rakipeo</string>
+  <string name="notif_reading_file">Mamaky rakitra</string>
+  <string name="notif_waiting_polite">Miandry raha mbola mampiasa ny findainao ianao</string>
+  <string name="notif_waiting_other_app">Miandry raha mbola mampiasa rindranasa hafa ianao</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Manokatra ny tondronao</string>
+  <string name="index_opening_detail">Hiseho ny vokatra rehefa vonona ny tondro.</string>
+  <string name="open_problem_title">Tsy nahasokatra ny tondrony ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>; manandrana indray</string>
+  <string name="open_problem_busy">Misy asa hafa mampiasa azy. Hanandrana indray tsy ho ela izy.</string>
+  <string name="open_problem_storage_full">Feno ny fitahirizan\'ny finday. Hanandrana indray tsy ho ela izy.</string>
+  <string name="open_problem_io">Tsy nahavaky azy ny finday. Hanandrana indray tsy ho ela izy.</string>
+  <string name="open_problem_memory">Tsy ampy fitadidiana ny finday. Hanandrana indray tsy ho ela izy.</string>
+  <string name="open_problem_other">Hanandrana indray tsy ho ela izy.</string>
+  <string name="open_problem_detail">Voatahiry tsara ny vokatrao taloha ary tsy nisy voafafa. Manandrana indray ho azy izy, na tsindrio ny Andramo indray.</string>
+  <string name="keep_action">Tohizo ny fianarana izao</string>
+  <string name="keep_action_hint">Mitazona ny efijery hirehitra, somary maizina, mba hianaran\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> rehefa tsy mampiasa ny finday ianao. Tsara indrindra eo amin\'ny famenoana bateria. Mijanona tsy mihidy ny finday raha mbola mandeha izy, koa any amin\'ny toerana azo itokisana ihany no anaovana izany.</string>
+  <string name="keep_heading">Mianatra ny rakitrao ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="keep_counts">Rakitra %1$s amin\'ny %2$s no takatra</string>
+  <string name="keep_time_left">Fotoana sisa: %1$s</string>
+  <string name="keep_time_unknown">Manombatombana ny faharetan\'izany</string>
+  <string name="keep_charging">Mameno bateria</string>
+  <string name="keep_on_battery">Tsy mameno bateria. Haingana kokoa eo amin\'ny famenoana bateria.</string>
+  <string name="keep_unlocked">Mijanona hirehitra ny efijery ary tsy mihidy ny finday raha mbola mianatra ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Any amin\'ny toerana azo itokisana ihany no hametrahana azy.</string>
+  <string name="keep_tap_to_stop">Tsindrio na aiza na aiza hanajanona</string>
+  <string name="keep_stop_done_title">Vita daholo</string>
+  <string name="keep_stop_done">Efa nianaran\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> daholo ny rakitrao. Fantatry ny fikarohana izy ireo izao.</string>
+  <string name="keep_stop_battery_title">Niato: kely ny bateria</string>
+  <string name="keep_stop_battery">Latsaky ny 20 isan-jato ny bateria. Ampifandraiso ny famenoana bateria, dia atombohy indray avy ao amin\'ny efijery fandrosoana.</string>
+  <string name="keep_stop_hot_title">Niato: mafana ny finday</string>
+  <string name="keep_stop_hot">Nafana loatra ny finday, koa niato ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mba hangatsiaka izy. Azonao atomboka indray aty aoriana.</string>
+  <string name="keep_stop_unplugged_title">Niato: nesorina ny famenoana bateria</string>
+  <string name="keep_stop_unplugged">Ampifandraiso indray ny famenoana bateria, dia atombohy indray avy ao amin\'ny efijery fandrosoana.</string>
+  <string name="keep_stop_charger_title">Miandry ny famenoana bateria</string>
+  <string name="keep_stop_charger">Amin\'ny bateria, ny asa maivana ihany no ataon\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, ary efa vita izany. Ampifandraiso ny famenoana bateria, dia atombohy indray.</string>
+  <string name="keep_stop_paused_title">Niato: najanona ny fianarana</string>
+  <string name="keep_stop_paused">Sokafy ny efijery fandrosoana ao amin\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hijerena ny antony sy hanohizana.</string>
+  <string name="keep_screen_will_sleep">Ho faty ho azy toy ny mahazatra ny efijery izao.</string>
+  <string name="keep_close">Hidio</string>
+  <string name="section_photos_videos_count">Sary sy lahatsary (%1$d)</string>
+  <string name="scope_add_files">Manampia rakitra</string>
+  <string name="scope_added_files_one">Lahatahiry 1 nampiana avy amin\'ny rakitra voafidy</string>
+  <string name="scope_added_files_many">Lahatahiry %1$d nampiana avy amin\'ny rakitra voafidy</string>
+  <string name="scope_added_files_partial">Lahatahiry %1$d nampiana; rakitra %2$d tsy tohana na ao amin\'ny rahona no nodinganina.</string>
+  <string name="scope_add_files_bad">Tsy nahavaky ny lahatahirin\'ireo rakitra ireo. Safidio ny rakitra voatahiry eto amin\'ity fitaovana ity, fa tsy ny ao amin\'ny rahona ihany.</string>
+  <string name="action_more_for_file">Hetsika hafa ho an\'ny %1$s</string>
+  <string name="action_open_containing_folder">Sokafy ny lahatahiry misy azy</string>
+  <string name="action_copy_file_path">Adikao ny lalan\'ny rakitra</string>
+  <string name="action_open_with">Sokafy amin\'ny…</string>
+  <string name="snack_path_copied">Nadika ny lalan\'ny rakitra</string>
+  <string name="snack_no_folder_app">Tsy nisy rindranasa mpitantana rakitra hita hanokafana ity lahatahiry ity.</string>
+  <string name="report_copy">Adikao ny tatitra</string>
+  <string name="report_copied">Nadika ny tatitra</string>
+  <string name="player_play">Alefaso</string>
+  <string name="player_pause">Ajanony kely</string>
+  <string name="player_rewind_10">Miverina 10 segondra</string>
+  <string name="player_forward_10">Mandroso 10 segondra</string>
+  <string name="player_jump_match">Mitsambikina eo amin\'ny %1$s</string>
+  <string name="player_open_external">Sokafy amin\'ny rindranasa</string>
+  <string name="player_error">Tsy azo nalefa eto ity rakitra ity.</string>
+  <string name="player_loading">Manomana ny fandefasana…</string>
+  <string name="player_seek_position">Toerana fandefasana</string>
+  <string name="action_preview">Topi-maso</string>
+  <string name="action_show_preview">Asehoy ny topi-maso</string>
+  <string name="preview_loading">Manokatra ny topi-maso…</string>
+  <string name="preview_unavailable">Tsy misy topi-maso ho an\'ity rakitra ity.</string>
+  <string name="preview_empty">Foana ity rakitra ity.</string>
+  <string name="preview_truncated">Mampiseho ny andalana %1$d voalohany</string>
+  <string name="preview_bytes_truncated">Mampiseho ny ampahany voalohany amin\'ity rakitra ity</string>
+  <string name="preview_rows_cols">andalana %1$d · tsanganana %2$d</string>
+  <string name="lock_title">Mihidy ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_body">Vohay amin\'ny rantsantanana, tarehy, PIN na sary fanidiana ny findainao.</string>
+  <string name="lock_button">Vohay</string>
+  <string name="quick_device_locked">Vohay ny findainao mba hikaroka.</string>
+  <string name="lock_prompt_title">Vohay ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Ampiasao ny hidin-efijerin\'ny findainao</string>
+  <string name="settings_section_privacy">Tsiambaratelo</string>
+  <string name="privacy_lock_title">Hidio ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Mangataka ny rantsantananao, tarehinao, PIN na sary fanidiana alohan\'ny hanehoana na inona na inona.</string>
+  <string name="privacy_lock_needs_screen_lock">Mametraha hidin-efijery amin\'ny findainao aloha (Fikirana, Fiarovana). Izany ihany no ampiasain\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="privacy_lock_on_prompt">Velomy ny hidin\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Vonoy ny hidin\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Mihidy indray aorian\'ny</string>
+  <string name="privacy_lock_after_now">Isaky ny miditra</string>
+  <string name="privacy_lock_after_minutes">%1$d min</string>
+  <string name="privacy_lock_after_hint">Ny faharetan\'ny fijanonan\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ao ambadika alohan\'ny hangatahany indray. Mihidy koa izy rehefa maty ny efijery.</string>
+  <string name="privacy_recents_title">Afeno ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ao amin\'ny rindranasa vao nampiasaina</string>
+  <string name="privacy_recents_hint">Mijanona ho fotsy ny karatry ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ao amin\'ny lisitry ny rindranasa vao nampiasaina. Voka-dratsiny: voasakana koa ny pikantsarin\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="privacy_show_title">Asehoy ny vokatra saro-pady</string>
+  <string name="privacy_show_hint">Mikatona: mijanona any ivelan\'ny vokatra sy ny tontonana haingana ny rakitra nasianao marika saro-pady sy ny rakitra ao anaty lahatahiry manokana mandra-pamohanao azy.</string>
+  <string name="privacy_show_prompt">Asehoy ny vokatra saro-pady</string>
+  <string name="privacy_pin_note">Izay rehetra mahalala ny PIN-n\'ny findainao dia afaka maneho ny vokatra saro-pady. Tsy manana PIN manokana ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="privacy_no_screen_lock_note">Tsy manana hidin-efijery ny findainao, koa izay rehetra mitazona azy dia afaka manokatra ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sy mahita ny zava-drehetra. Mametraha hidin-efijery hiarovana azy.</string>
+  <string name="privacy_folders_title">Lahatahiry manokana</string>
+  <string name="privacy_folders_hint">Raisina ho saro-pady ny zava-drehetra ao anaty lahatahiry manokana. Tsy toy ny lahatahiry nodinganina, mbola vakiana izy, mba hahafahanao mikaroka azy aorian\'ny famohana.</string>
+  <string name="privacy_folders_empty">Tsy misy lahatahiry manokana.</string>
+  <string name="privacy_folders_add">Manampia lahatahiry manokana</string>
+  <string name="privacy_folders_bad">Tsy azo asiana marika manokana io lahatahiry io. Misafidiana lahatahiry ao amin\'ny fitahirizana fototry ny finday.</string>
+  <string name="privacy_folders_remove">Ajanony ny fiheverana ny %1$s ho manokana</string>
+  <string name="privacy_folders_remove_prompt">Ataovy tsy manokana ny lahatahiry</string>
+  <string name="onb_lock_title">Hidio ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (tsy voatery)</string>
+  <string name="onb_lock_body">Afaka mangataka ny rantsantanana, tarehy, PIN na sary fanidiana ny findainao ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> alohan\'ny hanehoana na inona na inona, mba tsy hahafahan\'ny olona mitazona ny findainao mikaroka ao. Azonao ovaina izany ao amin\'ny Fikirana.</string>
+  <string name="onb_lock_action">Velomy ny hidy</string>
+  <string name="onb_lock_on">Mandeha ny hidy</string>
+  <string name="onb_lock_no_screen_lock">Tsy mbola manana hidin-efijery ny findainao. Mametraha iray ao amin\'ny Fikirana finday mba hampiasana izany.</string>
+  <string name="privacy_hidden_chip">%1$d miafina</string>
+  <string name="privacy_hidden_action">Asehoy</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">Vokatra saro-pady %1$d no miafina. Tsindrio indroa hamohana sy hanehoana azy.</item>
+    <item quantity="other">Vokatra saro-pady %1$d no miafina. Tsindrio indroa hamohana sy hanehoana azy ireo.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Aseho ny vokatra saro-pady</string>
+  <string name="privacy_shown_action">Afeno</string>
+  <string name="privacy_reveal_title">Asehoy ny vokatra saro-pady</string>
+  <string name="privacy_reveal_subtitle">Ampiasao ny hidin-efijerin\'ny findainao</string>
+  <string name="action_mark_sensitive">Asio marika saro-pady</string>
+  <string name="action_unmark_sensitive">Tsy saro-pady</string>
+  <string name="snack_marked_sensitive">Nasiana marika saro-pady. Miafina amin\'ny vokatra izy izao.</string>
+  <string name="snack_unmarked_sensitive">Tsy saro-pady intsony.</string>
+  <string name="sensitive_share_title">Hizara zavatra saro-pady?</string>
+  <string name="sensitive_share_body">Nasianao marika saro-pady ity. Izay mandray azy dia afaka mitahiry sy mampita azy amin\'ny hafa.</string>
+  <string name="sensitive_share_confirm">Zarao</string>
+  <string name="sensitive_copy_title">Handika zavatra saro-pady?</string>
+  <string name="sensitive_copy_body">Nasianao marika saro-pady ity. Izay ametrahanao azy dia handray ny rakitra mihitsy.</string>
+  <string name="sensitive_copy_confirm">Adikao</string>
+  <string name="sensitive_cancel">Aoka ihany</string>
+  <string name="settings_section_previews">Topi-maso</string>
+  <string name="settings_blur_title">Manjavozavo ny topi-maso toa tsiambaratelo</string>
+  <string name="settings_blur_hint">Mandeha ho azy, koa mety ho diso. Ny sary kely ihany no manjavozavo; mbola hita ny rakitra. Tsindrio ny maso hanehoana azy.</string>
+  <string name="settings_blur_panel_title">Manjavozavo amin\'ny fikarohana haingana</string>
+  <string name="settings_blur_panel_hint">Mandeha ho azy, koa mety ho diso. Mandeha hatrany eto, satria misokatra ambonin\'ny rindranasa hafa ny tontonana. Mila vohana ny findainao mba hanehoana sary.</string>
+  <string name="settings_blur_needs_pack">Mila ny fanampiny \"Manjavozavo ny topi-maso toa tsiambaratelo\", etsy ambany. Tsy misy manjavozavo raha tsy efa nampiana izy.</string>
+  <string name="action_show_picture">Asehoy ny sary</string>
+  <string name="preview_hidden">miafina ny topi-maso, mety ho tsiambaratelo</string>
+  <string name="preview_checking">miafina ny topi-maso mandra-panamarinana</string>
+  <string name="quick_unlock_to_show">Vohay ny findainao hanehoana ity sary ity.</string>
+  <string name="quick_name">Fikarohana haingana</string>
+  <string name="quick_shortcut_long">Karohy haingana ny rakitrao</string>
+  <string name="quick_widget_hint">Karohy ny rakitrao</string>
+  <string name="quick_widget_description">Bara fikarohana manokatra ny fikarohana haingan\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ambonin\'ny rindranasa ampiasainao.</string>
+  <string name="quick_hint">Karohy ny rakitrao</string>
+  <string name="quick_close">Hidio ny fikarohana haingana</string>
+  <string name="quick_clear">Fafao</string>
+  <string name="quick_nothing">Tsy nahita na inona na inona ho an\'ny “%1$s”.</string>
+  <string name="quick_nothing_incomplete">Mbola mianatra ny rakitrao ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, koa mety hiova izany.</string>
+  <string name="quick_not_set_up">Tsy mbola namaky ny rakitrao ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Sokafy ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hanombohana.</string>
+  <string name="quick_open_findr">Sokafy ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Mitady hevitra…</string>
+  <string name="quick_copied">Nadika. Apetaho ao amin\'ny resaka.</string>
+  <string name="quick_copy_failed">Tsy nahadika ity rakitra ity.</string>
+  <string name="quick_no_app">Tsy misy rindranasa afaka manokatra ity rakitra ity.</string>
+  <string name="quick_add_tile_title">Hanampy Fikarohana haingana amin\'ny fikirana haingana?</string>
+  <string name="quick_add_tile_body">Dia afaka mikaroka ny rakitrao avy amin\'ny rindranasa rehetra ianao amin\'ny fisintonana indroa.</string>
+  <string name="quick_add_tile_yes">Ampio ny bokotra</string>
+  <string name="quick_add_tile_no">Tsy izao</string>
+  <string name="quick_widget_hint_expanded">Karohy sary, PDF, feo…</string>
+  <string name="quick_widget_chip_photos">Sary</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Pikantsary</string>
+  <string name="quick_widget_chip_voice">Feo</string>
+  <string name="quick_widget_chip_video">Lahatsary</string>
+  <string name="quick_full_app">Rindranasa feno</string>
+  <string name="quick_settings_card_title">Karohy avy eo amin\'ny efijery fandraisana</string>
+  <string name="quick_settings_card_body">Manampia bara fikarohana eo amin\'ny efijery fandraisanao mba hahitana sary, rosia ary naoty avy amin\'ny rindranasa rehetra.</string>
+  <string name="quick_settings_add_widget">Ampio eo amin\'ny Efijery Fandraisana</string>
+  <string name="quick_settings_add_tile">Ampio bokotra Fikirana Haingana</string>
+  <string name="quick_settings_pin_manual_hint">Tsindrio ela ny efijery fandraisanao, sokafy ny Widget, dia safidio ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Jereo ny efijery fandraisanao hametrahana ny bara fikarohana.</string>
+  <string name="quick_settings_tile_added">Nampiana ny bokotra fikarohana haingana.</string>
+  <string name="quick_share_action">Zarao</string>
+  <string name="quick_calc_label">Vokatra</string>
+  <string name="quick_calc_copy">Adikao</string>
+  <string name="quick_calc_copied">Nadika</string>
+  <string name="settings_storage_remove_named">Esory ny <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Asehoy ny lahatsoratra fenon\'ny <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Afeno ny lahatsoratra fenon\'ny <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Olana</string>
+  <string name="action_find_similar">Hitady mitovitovy</string>
+  <string name="action_find_similar_help">Ny Hitady mitovitovy dia mampiseho sary mitovy endrika amin\'ity.</string>
+  <string name="similar_chip">Mitovitovy amin\'ny %1$s</string>
+  <string name="similar_remove">Ajanony ny fitadiavana mitovitovy</string>
+  <string name="similar_nothing_body">Tsy mbola misy zavatra ao amin\'ny rakitrao mitovy endrika amin\'ny %1$s.</string>
+  <string name="sort_best">Mifanaraka indrindra</string>
+  <string name="sort_newest">Daty nanovana (vaovao indrindra)</string>
+  <string name="sort_oldest">Daty nanovana (taloha indrindra)</string>
+  <string name="sort_created_newest">Daty namoronana (vaovao indrindra)</string>
+  <string name="sort_created_oldest">Daty namoronana (taloha indrindra)</string>
+  <string name="sort_largest">Lehibe indrindra</string>
+  <string name="sort_smallest">Kely indrindra</string>
+  <string name="sort_name">A hatramin\'ny Z</string>
+  <string name="sort_chip_best">Mifanaraka</string>
+  <string name="sort_chip_newest">Vaovao indrindra</string>
+  <string name="sort_chip_oldest">Taloha indrindra</string>
+  <string name="sort_chip_created_newest">Noforonina</string>
+  <string name="sort_chip_created_oldest">Noforonina</string>
+  <string name="sort_chip_largest">Lehibe indrindra</string>
+  <string name="sort_chip_smallest">Kely indrindra</string>
+  <string name="sort_chip_name">Anarana</string>
+  <string name="sort_group">Alaharo araka ny</string>
+  <string name="subtype_group">Karazana rakitra</string>
+  <string name="subtype_all">Karazana rehetra</string>
+  <string name="subtype_remove">Esory ny sivana karazana rakitra</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Soratra &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Soratra / MD</string>
+  <string name="subtype_code_menu">Kaody &amp; Angon-drakitra (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Kaody / Angona</string>
+  <string name="view_mode_group">Fomba fijery</string>
+  <string name="view_grid">Efamira</string>
+  <string name="view_list">Lisitra</string>
+  <string name="label_modified_short">Ov. %1$s</string>
+  <string name="label_created_short">For. %1$s</string>
+  <string name="date_any_time">Daty</string>
+  <string name="date_group">Daty</string>
+  <string name="date_today">Anio</string>
+  <string name="date_yesterday">Omaly</string>
+  <string name="date_this_week">Ity herinandro ity</string>
+  <string name="date_last_week">Tamin\'ny herinandro lasa</string>
+  <string name="date_this_month">Ity volana ity</string>
+  <string name="date_last_month">Tamin\'ny volana lasa</string>
+  <string name="date_this_year">Ity taona ity</string>
+  <string name="date_last_year">Tamin\'ny taon-dasa</string>
+  <string name="date_weekend">Tamin\'ny faran\'ny herinandro lasa</string>
+  <string name="date_last_night">Omaly alina</string>
+  <string name="date_this_morning">Anio maraina</string>
+  <string name="date_this_afternoon">Anio tolakandro</string>
+  <string name="date_this_evening">Anio hariva</string>
+  <string name="date_yesterday_morning">Omaly maraina</string>
+  <string name="date_yesterday_afternoon">Omaly tolakandro</string>
+  <string name="date_yesterday_evening">Omaly hariva</string>
+  <string name="date_pick_range">Safidio ny daty…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Esory ny sivana daty</string>
+  <string name="date_from_words">%1$s, avy amin\'ny teny nokarohinao</string>
+  <string name="date_picker_title">Safidio ny andro voalohany sy farany</string>
+  <string name="date_picker_ok">Ampiharo</string>
+  <plurals name="date_past_days">
+    <item quantity="one">%d andro lasa</item>
+    <item quantity="other">%d andro lasa</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">%d herinandro lasa</item>
+    <item quantity="other">%d herinandro lasa</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">%d volana lasa</item>
+    <item quantity="other">%d volana lasa</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">%d taona lasa</item>
+    <item quantity="other">%d taona lasa</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">%d andro lasa izay</item>
+    <item quantity="other">%d andro lasa izay</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">%d herinandro lasa izay</item>
+    <item quantity="other">%d herinandro lasa izay</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">%d volana lasa izay</item>
+    <item quantity="other">%d volana lasa izay</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">%d taona lasa izay</item>
+    <item quantity="other">%d taona lasa izay</item>
+  </plurals>
+  <string name="action_select">Safidio</string>
+  <plurals name="select_count">
+    <item quantity="one">%d voafidy</item>
+    <item quantity="other">%d voafidy</item>
+  </plurals>
+  <string name="select_all">Safidio daholo</string>
+  <string name="select_none">Tsy misy fidiana</string>
+  <string name="select_exit">Ajanony ny fisafidianana</string>
+  <string name="select_share_limit">Afaka mizara rakitra hatramin\'ny %d indray mandeha ianao.</string>
+  <string name="sensitive_share_body_many">Ny sasany amin\'ireto dia nasiana marika saro-pady. Izay mandray azy ireo dia afaka mitahiry sy mampita azy amin\'ny hafa.</string>
+  <string name="sensitive_copy_body_many">Ny sasany amin\'ireto dia nasiana marika saro-pady. Izay ametrahanao azy dia handray ny rakitra mihitsy.</string>
+  <string name="snack_marked_sensitive_many">Nasiana marika saro-pady. Miafina amin\'ny vokatra izy ireo izao.</string>
+  <string name="snack_unmarked_sensitive_many">Nesorina ny marika. Afaka miseho amin\'ny vokatra indray izy ireo.</string>
+  <string name="nothing_in_dates">Tsy nahita na inona na inona tamin\'ny %1$s. Andramo daty hafa.</string>
+  <string name="pack_speech_lg_name">Kabary amin\'ny teny Luganda</string>
+  <string name="pack_speech_nyn_name">Kabary amin\'ny teny Runyankole</string>
+  <string name="pack_speech_ach_name">Kabary amin\'ny teny Acholi</string>
+  <string name="pack_speech_sw_name">Kabary amin\'ny teny Swahili</string>
+  <string name="pack_speech_xog_name">Kabary amin\'ny teny Lusoga (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Swahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Mahita izay voalaza tao amin\'ny hafatra am-peo sy lahatsary %1$s, izay tsy vitan\'ny fikarohana kabary anglisy vakiana. Tamin\'ny fitsapanay dia tonga voalohany ny hafatra am-peo tena izy tamin\'ny %2$d%%, raha %3$d%% rehefa tsy misy azy.</string>
+  <string name="pack_speech_language_cost">Mamaky fanindroany ny kabary tsy anglisy, koa maharitra kokoa ny famakiana ireo rakitra ireo, ary tsy tonga lafatra izany: mety hisy teny diso sasany. Vakiana toy ny taloha ihany ny kabary anglisy. Fiteny kabary iray ihany isaky ny mandeha; mila fitadidiana fanampiny ihany rehefa miasa izy.</string>
+  <string name="switch_on">Mandeha</string>
+  <string name="switch_off">Mikatona</string>
+  <string name="language_title">Safidio ny fiteninao</string>
+  <string name="language_intro">Ho amin\'ity fiteny ity ny efijerin\'ny <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Azonao ovaina aty aoriana ao amin\'ny Fikirana izany.</string>
+  <string name="language_system">Ny fitenin\'ny finday</string>
+  <string name="language_system_hint">Manaraka ny fikirana ao amin\'ny findainao</string>
+  <string name="language_preview">Topi-maso</string>
+  <string name="settings_language">Fiteny</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">%1$d hatreto · ho avy izao ny hevitra</item>
+    <item quantity="other">%1$d hatreto · ho avy izao ny hevitra</item>
+  </plurals>
+  <string name="search_status_words">Teny izao · ho avy izao ny hevitra</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d hita</item>
+    <item quantity="other">%1$d hita</item>
+  </plurals>
+  <string name="action_share_file">Zarao ny %1$s</string>
+  <string name="action_copy_file">Adikao ny %1$s</string>
+  <string name="preview_hidden_words">Toa tsiambaratelo · tsindrio hijerena</string>
+  <string name="preview_checking_words">Manamarina · tsindrio hijerena</string>
+  <string name="filter_group">Asehoy izay rakitra</string>
+  <string name="typing_learning">Mbola mianatra: %1$s amin\'ny %2$s · mety hisy vokatra hafa hiseho</string>
+  <string name="typing_learning_charger">Mbola mianatra: %1$s amin\'ny %2$s · ny ambiny rehefa mameno bateria</string>
+  <string name="typing_learning_paused">Nianatra %1$s amin\'ny %2$s hatreto · mety hisy vokatra hafa hiseho</string>
+  <string name="settings_colours">Loko</string>
+  <string name="colours_sunlight">Hazavan\'ny masoandro</string>
+  <string name="colours_sunlight_hint">Taratasy mafana sy mavo iray, mora vakiana amin\'ny masoandro mamirapiratra.</string>
+  <string name="colours_wallpaper">Lokon\'ny sary lafika</string>
+  <string name="colours_wallpaper_hint">Maka ny lokony avy amin\'ny sary lafikao, ary miova rehefa miova izy.</string>
+  <string name="settings_brightness">Mazava na maizina</string>
+  <string name="strip_group">Sary avy amin\'ny lahatsary manodidina ny %1$s</string>
+  <string name="strip_open_at">Sokafy ny lahatsary eo amin\'ny %1$s</string>
+  <string name="strip_open_at_match">Sokafy ny lahatsary eo amin\'ny %1$s, ny fotoana mifanaraka</string>
+  <string name="strip_peek_label">Asehoy ny sary manodidina ity fotoana ity</string>
+  <string name="strip_peek_around">Manodidina ny %1$s</string>
+  <string name="strip_peek_hint">Tsindrio sary iray hanokafana ny lahatsary eo amin\'io toerana io.</string>
+</resources>

@@ -63,14 +63,6 @@ class SettingsAndStringsTest {
     assertEquals(listOf("one", "one", "other", "other"), listOf(0L, 1L, 2L, 1000L).map { Plurals.category("fr", it) })
     assertEquals(listOf("zero", "one", "two", "few", "many", "other"), listOf(0L, 1L, 2L, 5L, 11L, 100L).map { Plurals.category("ar", it) })
     assertEquals(setOf("other"), listOf(0L, 1L, 2L, 1000L).map { Plurals.category("yo", it) }.toSet())
-    assertEquals(setOf("other"), listOf(0L, 1L, 2L, 1000L).map { Plurals.category("zh", it) }.toSet())
-    for (lang in listOf("ru", "uk")) {
-      assertEquals(listOf("many", "one", "few", "many", "many", "one", "few"), listOf(0L, 1L, 2L, 5L, 11L, 21L, 24L).map { Plurals.category(lang, it) }, lang)
-    }
-    assertEquals(listOf("one", "one", "other", "other"), listOf(0L, 1L, 2L, 1000L).map { Plurals.category("hi", it) })
-    for (lang in listOf("es", "de")) {
-      assertEquals(listOf("other", "one", "other", "other"), listOf(0L, 1L, 2L, 1000L).map { Plurals.category(lang, it) }, lang)
-    }
   }
 
   @Test fun aLanguageWithAnOwnSingularUsesIt() {

@@ -1,0 +1,920 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">מסמך</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">תמונה</string>
+  <string name="kind_screenshot">צילום מסך</string>
+  <string name="kind_video">וידאו</string>
+  <string name="kind_audio">שמע</string>
+  <string name="kind_other">קובץ</string>
+  <string name="filter_all">הכול</string>
+  <string name="filter_photos">תמונות</string>
+  <string name="filter_screenshots">צילומי מסך</string>
+  <string name="filter_videos">סרטונים</string>
+  <string name="filter_documents">מסמכים</string>
+  <string name="filter_audio">שמע</string>
+  <string name="kind_plural_screenshots">צילומי מסך</string>
+  <string name="kind_plural_photos">תמונות</string>
+  <string name="kind_plural_documents">מסמכים וקובצי PDF</string>
+  <string name="kind_plural_videos">סרטונים</string>
+  <string name="kind_plural_audio">שמע</string>
+  <string name="section_photos_videos">תמונות וסרטונים</string>
+  <string name="section_documents_text">מסמכים וטקסט</string>
+  <string name="section_recent_documents">מסמכים אחרונים</string>
+  <string name="section_recent_photos_videos">תמונות וסרטונים אחרונים</string>
+  <string name="badge_page">עמ׳ %1$d</string>
+  <string name="badge_at_time">ב־%1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">עמוד %d</item>
+    <item quantity="two">%d עמודים</item>
+    <item quantity="other">%d עמודים</item>
+  </plurals>
+  <string name="action_open">פתח</string>
+  <string name="action_share">שתף</string>
+  <string name="action_copy">העתק</string>
+  <string name="action_show_folder">הצג בתיקייה</string>
+  <string name="action_more">פעולות נוספות</string>
+  <string name="snack_copied">הועתק</string>
+  <string name="meter_title_not_started">עדיין לא קורא</string>
+  <string name="meter_title_scanning">סורק את הטלפון שלך</string>
+  <string name="meter_title_indexing">לומד את הקבצים שלך</string>
+  <string name="meter_title_needs_models">ממתין למודלים של החיפוש</string>
+  <string name="meter_title_up_to_date">הכול מעודכן</string>
+  <string name="meter_title_error">משהו השתבש</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> תתחיל ברגע שתוכל לראות את הקבצים שלך.</string>
+  <string name="meter_sub_scanning">נמצאו %1$s קבצים עד כה.</string>
+  <string name="meter_sub_names_first">קודם שמות ומילים, כדי שכבר תוכל לחפש.</string>
+  <string name="meter_sub_progress_eta">%1$s מתוך %2$s הובנו · נותרו כ־%3$s</string>
+  <string name="meter_sub_progress_estimating">%1$s מתוך %2$s הובנו · מחשב כמה זמן נותר</string>
+  <string name="meter_sub_needs_charger">שמות ומילים זמינים עכשיו. הבנת המשמעות מתחילה בזמן טעינה.</string>
+  <string name="meter_sub_needs_models">שמות ומילים עובדים עכשיו. הבנת המשמעות מתחילה כשהמודלים נמצאים בטלפון שלך.</string>
+  <string name="meter_sub_reembed">מעדכן תמונות למודל החדש: %1$s מתוך %2$s. החיפוש ממשיך לעבוד.</string>
+  <string name="meter_sub_reembed_eta">מעדכן תמונות למודל החדש: %1$s מתוך %2$s · נותרו כ־%3$s</string>
+  <string name="meter_sub_reembed_battery">מעדכן תמונות למודל החדש: %1$s מתוך %2$s. ההמשך ירוץ בזמן טעינה.</string>
+  <string name="meter_sub_light_reading">קורא את התמונות שלך לחיפוש מהיר. האיכות המלאה תסתיים בזמן טעינה.</string>
+  <string name="meter_sub_light_done">הכול ניתן לחיפוש עכשיו. האיכות המלאה תסתיים בזמן טעינה.</string>
+  <string name="meter_sub_paused">%1$s מתוך %2$s הובנו. החיפוש עדיין עובד.</string>
+  <string name="meter_sub_up_to_date">%1$s קבצים מוכנים לחיפוש.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">%1$s קבצים מוכנים לחיפוש. קובץ %2$d לא ניתן לקריאה, אבל עדיין אפשר למצוא אותו לפי שם.</item>
+    <item quantity="two">%1$s קבצים מוכנים לחיפוש. %2$d קבצים לא ניתנים לקריאה, אבל עדיין אפשר למצוא אותם לפי שם.</item>
+    <item quantity="other">%1$s קבצים מוכנים לחיפוש. %2$d קבצים לא ניתנים לקריאה, אבל עדיין אפשר למצוא אותם לפי שם.</item>
+  </plurals>
+  <string name="meter_sub_error">הקש לפרטים.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d אחוז הובנו.</string>
+  <string name="meter_open_details">הצג פרטי קריאה</string>
+  <string name="pause_not_charging">ממתין למטען</string>
+  <string name="pause_not_charging_detail">קריאת הכול באיכות מלאה צורכת הרבה סוללה, ולכן <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> עושה את החלק הזה כשהטלפון בטעינה. החיפוש עובד בינתיים.</string>
+  <string name="pause_too_hot">מתקרר</string>
+  <string name="pause_too_hot_detail">הטלפון חם, ולכן <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> לוקחת הפסקה כדי להגן עליו. היא ממשיכה מעצמה ברגע שהטלפון מתקרר.</string>
+  <string name="pause_battery_low">הסוללה חלשה</string>
+  <string name="pause_battery_low_detail">הסוללה מתחת ל־30%%, ולכן <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> קוראת רק שמות ומילים כדי לשמור על מה שנשאר. היא ממשיכה מעצמה ברגע שהטלפון נטען.</string>
+  <string name="pause_user">הושהה על ידך</string>
+  <string name="pause_user_detail">הקריאה מושהית. החיפוש עדיין עובד על מה ש־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> למדה עד כה.</string>
+  <string name="pause_no_permission">נדרשת גישה לקבצים שלך</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> לא יכולה לראות את הקבצים שלך עד שתאפשר גישה לכל הקבצים. היא רק קוראת אותם ולעולם לא משנה דבר.</string>
+  <string name="pause_storage_low">אחסון הטלפון כמעט מלא</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> צריכה מעט מקום כדי לשמור את האינדקס שלה. פנה מעט מקום והיא תמשיך.</string>
+  <string name="action_pause">השהה</string>
+  <string name="action_resume">המשך</string>
+  <string name="action_read_on_battery">קרא על סוללה בכל זאת</string>
+  <string name="action_allow_access">אפשר גישה</string>
+  <string name="action_free_space">פנה מקום</string>
+  <string name="action_retry">נסה שוב</string>
+  <string name="eta_under_minute">פחות מדקה</string>
+  <string name="eta_minutes">%d דק׳</string>
+  <string name="eta_hours_single">%d שע׳</string>
+  <string name="eta_hours_range">%1$d עד %2$d שע׳</string>
+  <string name="eta_while_charging">%1$s בטעינה</string>
+  <string name="sheet_title">קורא את הקבצים שלך</string>
+  <string name="sheet_detail_up_to_date">כל קובץ ש־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> יכולה לראות מוכן. קבצים חדשים נקלטים ברגע שהם מופיעים.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> עורכת רשימה של הקבצים שלך. זה לוקח דקה או שתיים.</string>
+  <string name="sheet_detail_light_on_battery">שמות ומילים נקראים עכשיו והתמונות מקבלות מבט מהיר, כך שהחיפוש כבר עובד. האיכות המלאה, שנותנת את ההתאמות הטובות ביותר, מסתיימת כשהטלפון בטעינה.</string>
+  <string name="sheet_detail_needs_charger">שמות ומילים נקראים עכשיו, כך שהחיפוש כבר עובד. הבנת התוכן של תמונות ומסמכים מתחילה כשהטלפון בטעינה.</string>
+  <string name="sheet_detail_needs_models">שמות ומילים נקראים עכשיו, כך שהחיפוש כבר עובד. הבנת התוכן של תמונות ומסמכים מתחילה ברגע שמודלי החיפוש נמצאים בטלפון. טעינה לא תתחיל זאת לפני כן.</string>
+  <string name="sheet_detail_indexing">שמות ומילים מגיעים ראשונים, כך שהחיפוש עובד כמעט מיד. הבנת התוכן של תמונות ומסמכים לוקחת יותר זמן, ועדיף לעשות זאת בלילה בטעינה.</string>
+  <string name="sheet_detail_error">הקריאה נעצרה באופן בלתי צפוי. התוצאות הקודמות שלך שמורות.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> עדיין לא התחילה לקרוא.</string>
+  <string name="sheet_by_kind">לפי סוג קובץ</string>
+  <string name="sheet_reading_now">קורא עכשיו</string>
+  <string name="sheet_resumes_by_itself">ממשיך מעצמו ברגע שזה מתוקן.</string>
+  <string name="level_searchable">ניתן לחיפוש לפי שם ומילים</string>
+  <string name="level_searchable_hint">מהיר. מאפשר למצוא קובץ לפי מה שכתוב בו.</string>
+  <string name="level_understood">מובן לפי משמעות</string>
+  <string name="level_understood_hint">איטי יותר. מאפשר למצוא קובץ לפי הנושא שלו.</string>
+  <string name="level_quicklook">מבט מהיר: תמונות וסרטונים</string>
+  <string name="level_quicklook_hint">מהיר. מודל קטן יותר מוצא תמונות לפי מה שמופיע בהן, לחיפושים באנגלית. הפירוט המלא מחליף אותו עם הבנת כל תמונה.</string>
+  <string name="meter_quicklook">מבט מהיר: %1$s מתוך %3$s תמונות · פירוט מלא: %2$s מתוך %3$s</string>
+  <string name="level_a11y">%1$s: %2$s מתוך %3$s</string>
+  <string name="count_of">%1$s מתוך %2$s</string>
+  <string name="stat_time_left">זמן שנותר</string>
+  <string name="stat_speed">מהירות</string>
+  <string name="stat_index_size">גודל האינדקס</string>
+  <string name="stat_model_size">גודל המודל</string>
+  <string name="stat_when_charging">מתחיל בטעינה</string>
+  <string name="stat_estimating">מחשב</string>
+  <string name="stat_measuring">מודד</string>
+  <string name="stat_done">הושלם</string>
+  <string name="stat_rate_value">%1$s קבצים/שעה</string>
+  <string name="onb_next">הבא</string>
+  <string name="onb_back">חזרה</string>
+  <string name="onb_start">הפעל את <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> צריכה גישה לכל הקבצים לפני שתוכל להתחיל</string>
+  <string name="onb_allow_access">אפשר גישה לקבצים</string>
+  <string name="onb_page_of">שלב %1$d מתוך %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> מוצאת את המסמכים, התמונות וצילומי המסך שלך לפי מה שכתוב ומוצג בהם.</string>
+  <string name="welcome_point_ai_body">הבינה המלאכותית שמבינה את הקבצים שלך רצה בטלפון הזה. שום דבר לא נשלח לשרת.</string>
+  <string name="welcome_point_reads_title">רק קוראת את הקבצים שלך</string>
+  <string name="welcome_point_reads_body">היא לעולם לא משנה, מעבירה או מוחקת דבר. תוכל למחוק את מה שלמדה בכל עת.</string>
+  <string name="onb_choose_folders">בחר תיקיות</string>
+  <string name="onb1_eyebrow">פרטיות מהיסוד</string>
+  <string name="onb1_title">הקבצים שלך לעולם לא עוזבים את הטלפון הזה.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> מוצאת מסמכים, קובצי PDF, צילומי מסך, תמונות, ממים וסרטונים לפי מה שנאמר ומוצג בהם. הכול קורה כאן, בטלפון הזה.</string>
+  <string name="onb1_point_internet_title">ללא הרשאת אינטרנט</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> לא יכולה להתחבר לאינטרנט כלל. מערכת Android עצמה מונעת ממנה לשלוח דבר החוצה.</string>
+  <string name="onb1_point_model_title">הבינה המלאכותית נמצאת בטלפון שלך</string>
+  <string name="onb1_point_model_body">המודל שמבין את הקבצים שלך, EmbeddingGemma 2 של Google, רץ בטלפון הזה. שום דבר לא נשלח לשרת כדי להבין אותו.</string>
+  <string name="onb1_point_delete_title">השליטה בידיים שלך</string>
+  <string name="onb1_point_delete_body">דלג על כל תיקייה, או מחק כל מה ש־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> למדה, מתי שתרצה.</string>
+  <string name="onb2_eyebrow">מה קורה הלאה</string>
+  <string name="onb2_title">החיפוש עובד תוך דקות. ההבנה לוקחת לילה.</string>
+  <string name="onb2_step1_title">תוך כמה דקות</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> עורכת רשימה של הקבצים שלך ולומדת את שמותיהם והמילים שבהם. תוכל לחפש מיד.</string>
+  <string name="onb2_step2_title">בשעות הקרובות</string>
+  <string name="onb2_step2_body">לאחר מכן היא לומדת במה עוסקת כל תמונה וכל מסמך, כך שחיפוש כמו “קבלה לשכר לימוד” מוצא את הקובץ הנכון גם כשהמילים האלו לא מופיעות בו. זו עבודה איטית לטלפון.</string>
+  <string name="onb2_step3_title">בעיקר בזמן טעינה</string>
+  <string name="onb2_step3_body">כדי לשמור על הסוללה, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> עושה את החלק האיטי במטען. השאר אותו מחובר לטעינה לילה אחד. תוכל לעקוב אחר ההתקדמות, להשהות או לשנות זאת בכל עת.</string>
+  <string name="onb3_eyebrow">שתי הרשאות</string>
+  <string name="onb3_title">אפשר ל־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> לראות את הקבצים שלך</string>
+  <string name="onb3_files_title">גישה לכל הקבצים</string>
+  <string name="onb3_files_body">נדרשת כדי לראות קבצים בכל תיקייה, כמו מסמכי WhatsApp. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> רק קוראת. היא לעולם לא משנה, מעבירה או מוחקת דבר.</string>
+  <string name="onb3_files_action">פתח הגדרות</string>
+  <string name="onb3_files_granted">מותר</string>
+  <string name="onb3_files_hint">ברשימה שנפתחת, הפעל את “אפשר גישה לניהול כל הקבצים”, ואז חזור לכאן.</string>
+  <string name="onb3_notif_title">התראות (אופציונלי)</string>
+  <string name="onb3_notif_body">רק כדי ש־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> תוכל להודיע לך כשסיימה לקרוא. שום דבר אחר.</string>
+  <string name="onb3_notif_action">אפשר</string>
+  <string name="onb3_notif_granted">מותר</string>
+  <string name="onb4_eyebrow">תוספות אופציונליות</string>
+  <string name="onb4_title">להוסיף תוספות?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> עובדת גם בלי אלה. כל אחת משפרת יכולת אחת. כל תוספת היא קובץ שאתה מעתיק אל תיקיית ההורדות, כי <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> לעולם לא מתחברת לרשת.</string>
+  <string name="onb4_add">הוסף</string>
+  <string name="onb4_not_now">לא עכשיו</string>
+  <string name="onb4_added">נוסף</string>
+  <string name="onb4_skipped">דולג. אפשר להוסיף מאוחר יותר.</string>
+  <string name="onb4_footer">אפשר לשנות זאת מאוחר יותר בהגדרות ← תוספים.</string>
+  <string name="search_hint">חפש בקבצים שלך</string>
+  <string name="search_hint_a11y">חפש בקבצים שלך לפי מה שכתוב או מוצג בהם</string>
+  <string name="search_clear">נקה חיפוש</string>
+  <string name="search_searching">מחפש</string>
+  <string name="search_settings">הגדרות</string>
+  <string name="search_nothing_title">לא נמצא דבר</string>
+  <string name="search_nothing_body">אין קובץ שמתאים ל־“%1$s”.</string>
+  <string name="search_nothing_try_all">נסה פחות מילים או מילים אחרות, או חפש בהכול.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> עדיין לומדת את הקבצים שלך, כך שזה עשוי להשתנות. נסה שוב קצת מאוחר יותר.</string>
+  <string name="search_repairing_note">החיפוש מתקן את עצמו. שמות ומילים עדיין עובדים; החיפוש לפי משמעות יחזור בעוד כמה דקות.</string>
+  <string name="search_incomplete_note">שמות ומילים עובדים עכשיו. חיפוש המשמעות עדיין נלמד, כך שעשויות להופיע עוד תוצאות.</string>
+  <string name="search_incomplete_note_charger">שמות ומילים עובדים עכשיו. חיפוש לפי משמעות (כמו “אופנוע” לתמונת קטנוע) מתחיל ברגע שהטלפון בטעינה.</string>
+  <string name="search_weak_toggle">התאמות חלשות יותר (%1$d)</string>
+  <string name="search_weak_only">אין התאמות חזקות. אלו הקרובות ביותר.</string>
+  <string name="search_weak_expand">הצג התאמות חלשות יותר</string>
+  <string name="search_weak_collapse">הסתר התאמות חלשות יותר</string>
+  <string name="search_fresh_title">עדיין אין מה להציג</string>
+  <string name="search_fresh_body">ברגע ש־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> תראה את הקבצים שלך, החדשים ביותר יופיעו כאן. הקלד למעלה כדי לחפש.</string>
+  <string name="search_recent_empty_filter">אין עדיין קבצים מסוג זה.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> עדיין לא יכולה לראות את הקבצים שלך</string>
+  <string name="access_banner_body">אפשר גישה לכל הקבצים כדי שתוכל לקרוא אותם. היא לעולם לא משנה דבר.</string>
+  <string name="snack_no_app">אין בטלפון אפליקציה שיכולה לפתוח את הקובץ הזה.</string>
+  <string name="snack_sample">זהו קובץ לדוגמה, ולכן אי אפשר לפתוח אותו.</string>
+  <string name="settings_title">הגדרות</string>
+  <string name="settings_back">חזרה</string>
+  <string name="settings_section_reading">קריאה</string>
+  <string name="learn_speed_title">מהירות למידה</string>
+  <string name="learn_gentle">עדינה</string>
+  <string name="learn_gentle_hint">קוראת רק בזמן טעינה, עם פחות תהליכונים. הכי פחות סוללה וחום; כל קובץ חדש ממתין למטען.</string>
+  <string name="learn_balanced">מאוזנת</string>
+  <string name="learn_balanced_hint">הדרך הרגילה. במטען נקראת כל הגלריה; על סוללה רצים רק קבצים חדשים ומבט מהיר.</string>
+  <string name="learn_fast">מהירה</string>
+  <string name="learn_fast_hint">קוראת הכול גם על סוללה וממתינה רק כשאתה משתמש באפליקציה אחרת. מסתיימת מהר יותר, צורכת יותר סוללה ומחממת יותר.</string>
+  <string name="settings_section_kinds">מה לקרוא</string>
+  <string name="settings_recordings">הודעות קוליות והקלטות</string>
+  <string name="settings_recordings_hint">קוראת מה נאמר ומה נשמע בהן, כדי שתוכל לחפש אותן.</string>
+  <string name="settings_deeper">חיפוש צלילים עמוק יותר (איטי): מוזיקה וצלילים אחרים</string>
+  <string name="settings_deeper_hint">מוצאת צלילים לפי איך שהם נשמעים, לא רק לפי מילים. דורשת כ־15 שניות קריאה לכל דקת שמע בטלפון בסיסי.</string>
+  <string name="settings_section_addons">תוספים</string>
+  <string name="addons_intro">תוספות אופציונליות שמשפרות את החיפוש. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> לעולם לא מתחברת לאינטרנט, ולכן כל תוסף הוא קובץ שמעתיקים קודם אל הורדות. הכול נשאר בטלפון הזה.</string>
+  <string name="addons_status_not_added">לא נוסף</string>
+  <string name="addons_status_adding">מוסיף</string>
+  <string name="addons_status_added">נוסף</string>
+  <string name="addons_status_soon">בקרוב</string>
+  <string name="addons_size">גודל: %1$s</string>
+  <string name="addons_add">הוסף</string>
+  <string name="addons_add_with_size">הוסף (%1$s)</string>
+  <string name="addons_remove">הסר, מפנה %1$s</string>
+  <string name="addons_on">פעיל</string>
+  <string name="addons_off">כבוי</string>
+  <string name="addons_adding_pct">בודק ומוסיף… %1$d%%</string>
+  <string name="addons_adding">בודק ומוסיף…</string>
+  <string name="addons_try_again">נסה שוב</string>
+  <string name="addons_soon_hint">עדיין לא מוכן. יופיע כאן כשיהיה מוכן.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> לא מצאה את %1$s בתיקיית ההורדות. העתק אותו לשם ונסה שוב.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> צריכה גישה לכל הקבצים כדי לקרוא את תיקיית ההורדות. הפעל אותה ונסה שוב.</string>
+  <string name="addons_problem_bad">הקובץ בתיקיית ההורדות פגום או שאינו הקובץ הנכון, ולכן <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> לא השתמשה בו. העתק אותו שוב ונסה שנית.</string>
+  <string name="addons_problem_unavailable">עדיין לא ניתן להוסיף את התוסף הזה בגרסה הזו.</string>
+  <string name="addons_add_title">הוסף את %1$s</string>
+  <string name="addons_add_install">התקן</string>
+  <string name="addons_download_browser">הורד בדפדפן</string>
+  <string name="addons_download_return_hint">לאחר שהקובץ יסיים לרדת אל ההורדות, חזור לכאן והקש על התקן.</string>
+  <string name="addons_no_browser">לא נמצא דפדפן לפתיחת קישור ההורדה.</string>
+  <string name="addons_remove_title">להסיר את %1$s?</string>
+  <string name="addons_remove_body">פעולה זו מפנה %1$s ומכבה אותו. מילים ומשמעויות ש־<xliff:g id="app_name" example="Trawl">%2$s</xliff:g> כבר למדה יישארו עד שהקבצים האלו ייקראו שוב. תוכל להוסיף אותו בחזרה בכל עת.</string>
+  <string name="addons_remove_confirm">הסר</string>
+  <string name="settings_section_excluded">תיקיות שדולגו</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> לא תקרא דבר מתוך התיקיות האלו.</string>
+  <string name="settings_excluded_empty">אין. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> קוראת כל תיקייה שהיא יכולה לראות.</string>
+  <string name="settings_excluded_remove">הפסק לדלג על %1$s</string>
+  <string name="settings_excluded_bad">לא ניתן לבחור את התיקייה הזו מכאן. בחר תיקייה באחסון הראשי של הטלפון.</string>
+  <string name="onb_scope_eyebrow">הבחירה שלך</string>
+  <string name="scope_title">במה <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> תחפש?</string>
+  <string name="scope_intro">כבה כל דבר שלא תרצה שיימצא. הקבצים שלו יוסרו מהחיפוש מיד, ויחזרו אם תפעיל אותו שוב.</string>
+  <string name="scope_counts_unknown">מספרי הקבצים יופיעו ברגע ש־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> תוכל לראות את הקבצים שלך.</string>
+  <string name="scope_private">תיקיות מוסתרות, תיקיות עם הקובץ .nomedia ותיקיות פרטיות של אפליקציות אחרות לעולם לא נקראות.</string>
+  <string name="scope_added_title">תיקיות שהוספת</string>
+  <string name="scope_add">הוסף תיקייה</string>
+  <string name="scope_added_remove">הפסק לחפש ב־%1$s</string>
+  <string name="scope_exclude">החרג תיקייה</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">קובץ %1$d היה גדול מדי לזיכרון של הטלפון הזה, ולכן דולג. כל השאר ניתן לחיפוש.</item>
+    <item quantity="two">%1$d קבצים היו גדולים מדי לזיכרון של הטלפון הזה, ולכן דולגו. כל השאר ניתן לחיפוש.</item>
+    <item quantity="other">%1$d קבצים היו גדולים מדי לזיכרון של הטלפון הזה, ולכן דולגו. כל השאר ניתן לחיפוש.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">לא ניתן היה לקרוא קובץ %1$d (פגום, או פורמט שהטלפון לא יכול לפתוח). עדיין אפשר למצוא אותו לפי שם.</item>
+    <item quantity="two">לא ניתן היה לקרוא %1$d קבצים (פגומים, או פורמט שהטלפון לא יכול לפתוח). עדיין אפשר למצוא אותם לפי שם.</item>
+    <item quantity="other">לא ניתן היה לקרוא %1$d קבצים (פגומים, או פורמט שהטלפון לא יכול לפתוח). עדיין אפשר למצוא אותם לפי שם.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">קובץ %1$s</item>
+    <item quantity="two">%1$s קבצים</item>
+    <item quantity="other">%1$s קבצים</item>
+  </plurals>
+  <string name="scope_group_camera">מצלמה</string>
+  <string name="scope_group_screenshots">צילומי מסך</string>
+  <string name="scope_group_whatsapp_images">תמונות WhatsApp</string>
+  <string name="scope_group_whatsapp_video">סרטוני WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">מסמכי WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">הודעות קוליות של WhatsApp</string>
+  <string name="scope_group_whatsapp_status">סטטוס WhatsApp</string>
+  <string name="scope_group_downloads">הורדות</string>
+  <string name="scope_group_documents">מסמכים</string>
+  <string name="scope_group_music">מוזיקה והקלטות</string>
+  <string name="scope_group_other">תיקיות אחרות</string>
+  <string name="settings_section_storage">אחסון בשימוש</string>
+  <string name="settings_storage_index">אינדקס החיפוש</string>
+  <string name="settings_storage_model">מודל בינה מלאכותית</string>
+  <string name="settings_delete">מחק כל מה ש־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> יודעת</string>
+  <string name="settings_delete_hint">מוחק את מה ש־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> קראה מהקבצים שלך ואת הקבצים הזמניים שלה. הקבצים שלך עצמך לא נפגעים.</string>
+  <string name="settings_delete_title">למחוק כל מה ש־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> יודעת?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> מוחקת עכשיו את האינדקס של הקבצים שלך: את שמותיהם, המילים במסמכים שלך, הטקסט שקראה בתמונות ובצילומי מסך, הדיבור שתמללה מסרטונים ומהודעות קוליות ומה שהבינה המלאכותית רשמה על כל קובץ. גם הקבצים הזמניים ודוחות התקלות נמחקים.\n\nהקבצים שלך עצמך לא נפגעים. ההגדרות שלך נשארות, כולל התיקיות שדילגת עליהן.\n\nלאחר מכן <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> מפסיקה לקרוא. החיפוש נשאר ריק עד שתקיש על המשך.</string>
+  <string name="settings_delete_done">נמחקו %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> מושהית עד שתקיש על המשך.</string>
+  <string name="settings_storage_model_hint">נדרש לחיפוש לפי משמעות.</string>
+  <string name="settings_storage_index_hint">מסד הנתונים והיומן שלו.</string>
+  <string name="settings_storage_estimate">כשכל הקבצים ייקראו</string>
+  <string name="settings_storage_estimate_value">כ־%1$s</string>
+  <string name="settings_storage_memory">זיכרון בזמן חיפוש</string>
+  <string name="settings_storage_memory_hint">נשמר רק כש־<xliff:g id="app_name" example="Trawl">%2$s</xliff:g> פתוחה. כ־%1$s כשכל הקבצים נקראו.</string>
+  <string name="settings_storage_remove">הסר</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> לעולם לא משתמשת בנתונים סלולריים: אין לה גישה לאינטרנט.</string>
+  <string name="settings_delete_confirm">מחק</string>
+  <string name="settings_cancel">ביטול</string>
+  <string name="settings_section_appearance">מראה</string>
+  <string name="settings_theme_system">מערכת</string>
+  <string name="settings_theme_light">בהיר</string>
+  <string name="settings_theme_dark">כהה</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> נעצרה באופן בלתי צפוי. לשלוח דוח שיעזור לתקן זאת?</string>
+  <string name="report_card_body">הדוח אינו כולל שמות קבצים, חיפושים או טקסט מהקבצים שלך. אתה קורא אותו קודם, ושום דבר לא נשלח עד שתלחץ על שלח באפליקציית הדוא״ל שלך.</string>
+  <string name="report_send">שלח</string>
+  <string name="report_not_now">לא עכשיו</string>
+  <string name="report_view">הצג דוח</string>
+  <string name="report_close">סגור</string>
+  <string name="report_send_email">שלח בדוא״ל</string>
+  <string name="report_send_whatsapp">שלח ב־WhatsApp</string>
+  <string name="report_send_whatsapp_file">שלח את הדוח המלא ב־WhatsApp</string>
+  <string name="report_no_email">לא נמצאה אפליקציית דוא״ל בטלפון הזה. השתמש בהצג דוח כדי לקרוא אותו, או התקן אפליקציית דוא״ל.</string>
+  <string name="report_no_whatsapp">לא ניתן היה לפתוח את WhatsApp.</string>
+  <string name="report_building">מכין את הדוח…</string>
+  <string name="report_dialog_title">דוח תקלה</string>
+  <string name="report_dialog_hint">זה כל מה שיישלח. הקבצים, התיקיות והחיפושים שלך אינם כלולים בו.</string>
+  <string name="settings_section_report">דווח על תקלה</string>
+  <string name="settings_report_hint">פותח את אפליקציית הדוא״ל שלך עם דוח מוכן לשליחה. הוא כולל את גרסת הטלפון ו־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ושגיאות ש־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> נתקלה בהן, ללא שמות קבצים, חיפושים או טקסט מהקבצים שלך. אתה קורא אותו קודם, ושום דבר לא נשלח עד שתלחץ שם על שלח.</string>
+  <string name="settings_report_note">מה השתבש? (אופציונלי)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> שומרת לכל היותר 10 דוחות בטלפון הזה, כ־100 ק״ב. “מחק כל מה ש־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> יודעת” מסיר אותם.</string>
+  <string name="settings_section_about">אודות</string>
+  <string name="settings_about_version">גרסה %1$s</string>
+  <string name="settings_about_model">החיפוש פועל על EmbeddingGemma 2 של Google (רישיון Apache 2.0), כולו בטלפון הזה.</string>
+  <string name="settings_about_private">ל־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> אין הרשאת אינטרנט. הקבצים שלך ומה שהיא לומדת מהם לעולם לא עוזבים את הטלפון.</string>
+  <string name="settings_about_maker">נוצר על ידי Crane AI Labs.</string>
+  <string name="settings_check_updates">בדוק עדכונים</string>
+  <string name="settings_check_updates_hint">פותח את דף ההורדות בדפדפן שלך.</string>
+  <string name="settings_licences">רישיונות וקרדיטים</string>
+  <string name="licences_title">רישיונות וקרדיטים</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> בנויה על העבודה שלהלן. הודעות אלו נדרשות על פי הרישיונות, והן גם הדרך שלנו לומר תודה.</string>
+  <string name="licences_section_required">הודעות</string>
+  <string name="licences_section_components">כל השאר ב־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">נוסחי הרישיונות המלאים</string>
+  <string name="licences_show">הצג טקסט מלא</string>
+  <string name="licences_hide">הסתר טקסט מלא</string>
+  <string name="settings_close">סגור</string>
+  <string name="section_apps">אפליקציות</string>
+  <string name="app_badge_label">אפליקציה</string>
+  <string name="app_open_failed">לא ניתן היה לפתוח את %1$s.</string>
+  <string name="bg_title">הטלפון הזה משהה אפליקציות</string>
+  <string name="bg_body">חלק מהטלפונים, כולל זה, משהים אפליקציות כשהמסך כבוי, ולכן <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> לומדת כשהיא פתוחה. כדי ללמוד גלריה גדולה, השתמש באפשרות המשך ללמוד עכשיו במטען למשך הלילה.</string>
+  <string name="bg_open">פתח הגדרות טלפון</string>
+  <string name="bg_settings_section">בטלפון הזה</string>
+  <string name="bg_settings_hint">חלק מהטלפונים, כולל זה, משהים אפליקציות כשהמסך כבוי, ולכן <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> לומדת כשהיא פתוחה. לגלריה גדולה, השתמש בהמשך ללמוד במטען. הגדרת הטלפון שלהלן רק מאפשרת לאפליקציה להתחיל שוב לאחר הפעלה מחדש.</string>
+  <string name="bgs_title">Samsung עשויה לעצור את האפליקציה בלילה</string>
+  <string name="bgs_body">טלפוני Samsung יכולים להעביר אפליקציות לשינה או לסגור אותן בלילה, וכך <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> מפסיקה ללמוד את הקבצים שלך. בהגדרות סוללה, בחר ללא הגבלה עבור <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">פתח הגדרות סוללה</string>
+  <string name="bgx_title">אפשר ל־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> להמשיך לקרוא כשאינך משתמש בה</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> קוראת את הקבצים שלך ברקע ועוצרת בכל פעם שאתה משתמש באפליקציה אחרת. זה רק מונע מ־Android להכניס אותה לשינה.</string>
+  <string name="bgx_allow">אפשר קריאה ברקע</string>
+  <string name="bgx_not_now">לא עכשיו</string>
+  <string name="bgx_granted">מותר. Android לא תכניס אותה לשינה.</string>
+  <string name="bgx_denied">לא מותר. תוכל לשנות זאת מאוחר יותר בהגדרות.</string>
+  <string name="bgx_page_hint">בדף שנפתח, בחר “ללא הגבלה” (בחלק מהטלפונים “ללא אופטימיזציה”), ואז חזור לכאן.</string>
+  <string name="bento_offline_badge">לא מקוון</string>
+  <string name="bento_filter_by_kind">סנן לפי סוג</string>
+  <string name="bento_files_offline">%1$s קבצים לא מקוונים</string>
+  <string name="bento_total_files_compact">%1$s קבצים</string>
+  <string name="bento_open_filters">פתח סינון ומיון</string>
+  <string name="bento_close_filters">סגור מסננים</string>
+  <string name="bento_expand_search">הרחב את שורת החיפוש</string>
+  <string name="bento_search_placeholder_pill">חיפוש</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">שורת החיפוש ממוזערת, %1$s, %2$s. הקש להרחבה.</string>
+  <string name="bento_more_sorts">אפשרויות מיון נוספות</string>
+  <string name="bento_sheet_dismiss_desc">סגור חלונית סינון</string>
+  <string name="topics_title">נושאים</string>
+  <string name="topics_subtitle">אוספים אוטומטיים מכל התיקיות שלך — בלי להזיז קבצים</string>
+  <string name="topics_header_summary">%1$s נושאים · %2$s קבצים</string>
+  <string name="topics_card_meta">%1$s קבצים · %2$s תיקיות</string>
+  <string name="topics_loading">מאתר נושאים בקבצים שלך…</string>
+  <string name="topics_refresh">רענן נושאים</string>
+  <string name="topics_empty_title">אין עדיין נושאים</string>
+  <string name="topics_empty_body">כשהספרייה שלך תסיים לקרוא קבצים, מסמכים ותמונות קשורים יופיעו כאן אוטומטית.</string>
+  <string name="clean_retry">נסה שוב</string>
+  <string name="organize_title">סדר</string>
+  <string name="organize_subtitle">הצג תצוגה מקדימה של תיקיות חכמות לפני העברת קבצים</string>
+  <string name="organize_storage_label">אחסון</string>
+  <string name="organize_strategy_smart">תיקיות חכמות</string>
+  <string name="organize_strategy_type">לפי סוג קובץ</string>
+  <string name="organize_strategy_date">לפי תאריך</string>
+  <string name="organize_access_needed">אפשר גישה לכל הקבצים כדי ש־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> תוכל להעביר קבצים לתיקיות בצורה נקייה.</string>
+  <string name="organize_allow_access">אפשר גישה</string>
+  <string name="organize_scanning">מכין הצעות לתיקיות…</string>
+  <string name="organize_no_folders">אין עדיין תיקיות מוכנות לסידור.</string>
+  <string name="organize_nothing_to_move">התיקייה הזו כבר נראית מסודרת.</string>
+  <string name="organize_plan_summary">%1$s קבצים אל %2$s תיקיות</string>
+  <string name="organize_badge_existing">תיקייה קיימת</string>
+  <string name="organize_badge_new">תיקייה חדשה</string>
+  <string name="organize_folder_count">%1$s קבצים</string>
+  <string name="organize_apply_cta">סדר %1$s קבצים</string>
+  <string name="organize_applying">מסדר…</string>
+  <string name="organize_undo">בטל</string>
+  <string name="organize_applied_summary">סודרו %1$s קבצים.</string>
+  <string name="organize_undone_summary">%1$s קבצים הוחזרו למקומם המקורי.</string>
+  <string name="datamap_title">מפת הנתונים שלך</string>
+  <string name="datamap_counts">%1$s קבצים · %2$s צבירים</string>
+  <string name="datamap_controls_hint">גרור לסיבוב · צבוט להתקרבות · הקש על כוכב</string>
+  <string name="datamap_reset_view">אפס תצוגה</string>
+  <string name="datamap_close">סגור מפת נתונים</string>
+  <string name="datamap_loading">ממפה את הספרייה שלך…</string>
+  <string name="datamap_empty_title">השמיים שלך עדיין שקטים</string>
+  <string name="datamap_empty_body">לאחר שייקראו עוד קבצים, צבירי הספרייה שלך יופיעו כאן.</string>
+  <string name="datamap_open_file">פתח</string>
+  <string name="datamap_all_stars">הכול</string>
+  <string name="datamap_zoom_in">התקרב</string>
+  <string name="datamap_zoom_out">התרחק</string>
+  <string name="bento_tools_heading">אוספים וסדר</string>
+  <string name="top_clean_action">נקה</string>
+  <string name="clean_hub_title">ניקוי</string>
+  <string name="clean_hub_tab_clean">ניקוי</string>
+  <string name="clean_hub_tab_organize">סידור</string>
+  <string name="clean_hub_refresh">סרוק שוב</string>
+  <string name="clean_scanning">סורק אחר מקום שניתן לפנות…</string>
+  <string name="clean_hero_reclaim_title">פנה עד %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s עותקים מיותרים וצילומי מסך ישנים מוכנים לבדיקה</string>
+  <string name="clean_hero_large_only_title">%1$s בקבצים גדולים</string>
+  <string name="clean_hero_large_only_subtitle">לא נמצאו כפילויות — בדוק %1$s קבצים גדולים אם אתה זקוק למקום</string>
+  <string name="clean_hero_tidy_title">האחסון שלך נראה מסודר</string>
+  <string name="clean_hero_tidy_subtitle">לא נמצאו עותקים כפולים, צילומי רצף מיותרים או צילומי מסך ישנים.</string>
+  <string name="clean_hero_cta_duplicates">בדוק כפילויות</string>
+  <string name="clean_hero_cta_similar">בדוק תמונות דומות</string>
+  <string name="clean_hero_cta_screenshots">בדוק צילומי מסך ישנים</string>
+  <string name="clean_hero_cta_large">בדוק קבצים גדולים</string>
+  <string name="clean_hero_cta_organize">סדר תיקיות</string>
+  <string name="clean_bucket_exact_title">כפילויות מדויקות</string>
+  <string name="clean_bucket_exact_sub">עותקים זהים שתופסים מקום מיותר</string>
+  <string name="clean_bucket_similar_title">תמונות דומות</string>
+  <string name="clean_bucket_similar_sub">צילומי רצף ותמונות כמעט זהות</string>
+  <string name="clean_bucket_similar_go_note">התאמת תמונות חזותית זמינה במהדורה המלאה</string>
+  <string name="clean_bucket_large_title">קבצים גדולים</string>
+  <string name="clean_bucket_large_sub">קבצים בגודל 25 מ״ב ומעלה</string>
+  <string name="clean_bucket_screenshots_title">צילומי מסך ישנים</string>
+  <string name="clean_bucket_screenshots_sub">צילומי מסך בני יותר מ־30 יום</string>
+  <string name="clean_bucket_groups_meta">%1$s קבוצות · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s קבצים · %2$s</string>
+  <string name="clean_bucket_empty">לא נמצאו</string>
+  <string name="clean_bucket_detail_empty">לא נשאר כאן מה לנקות.</string>
+  <string name="clean_match_exact">התאמה מדויקת</string>
+  <string name="clean_match_similar">%1$s%% דמיון</string>
+  <string name="clean_reclaim_amount">פנה %1$s</string>
+  <string name="clean_keep_project">שמור · קובץ פרויקט</string>
+  <string name="clean_keep_quality">שמור · האיכות הטובה ביותר</string>
+  <string name="clean_keep_original">שמור · מקור</string>
+  <string name="clean_keep_folder">שמור · תיקייה מסודרת</string>
+  <string name="clean_keep_name">שמור · שם מקורי</string>
+  <string name="clean_keep_larger">שמור · קובץ גדול יותר</string>
+  <string name="clean_select_extras">בחר מיותרים</string>
+  <string name="clean_clear_selection">נקה</string>
+  <string name="clean_trash_cta">העבר %1$s לאשפה (%2$s)</string>
+  <string name="clean_trashing">מעביר לאשפה…</string>
+  <string name="clean_trash_confirm_title">להעביר %1$s קבצים לאשפה?</string>
+  <string name="clean_trash_confirm_body">פעולה זו מפנה %1$s. קבצים שהועברו לאשפה ניתנים לשחזור מהאשפה של הטלפון למשך 30 יום.</string>
+  <string name="clean_trash_confirm_direct_body">פעולה זו מוחקת לצמיתות %1$s של קבצים שלא יכולים להשתמש באשפת המערכת. בדוק את הבחירה שלך לפני שתמשיך.</string>
+  <string name="clean_trash_confirm_action">העבר לאשפה</string>
+  <string name="clean_trash_cancel">ביטול</string>
+  <string name="clean_trash_done">%1$s קבצים הועברו לאשפה (פונו %2$s).</string>
+  <string name="clean_trash_partial_error">לא ניתן היה להעביר %1$s קבצים. בדוק את הרשאת האחסון ונסה שוב.</string>
+  <string name="organize_folder_label">תיקייה</string>
+  <string name="organize_choose_folder">בחר תיקייה</string>
+  <string name="organize_strategy_short_smart">חכם</string>
+  <string name="organize_strategy_short_type">סוג</string>
+  <string name="organize_strategy_short_date">תאריך</string>
+  <string name="clean_preview_action">תצוגה מקדימה</string>
+  <string name="clean_preview_open_external">פתח באפליקציה</string>
+  <string name="clean_preview_share">שתף</string>
+  <string name="clean_preview_close">סגור</string>
+  <string name="clean_preview_private_title">תמונה פרטית מוסתרת</string>
+  <string name="clean_preview_private_reveal">הקש כדי לחשוף</string>
+  <string name="clean_preview_unavailable">תצוגה מקדימה חזותית אינה זמינה לסוג קובץ זה.</string>
+  <string name="clean_bucket_one_group">קבוצה אחת · %1$s</string>
+  <string name="clean_bucket_one_file">קובץ אחד · %1$s</string>
+  <string name="clean_badge_keep_short">שמור</string>
+  <string name="clean_reason_project_short">קובץ פרויקט</string>
+  <string name="clean_reason_quality_short">האיכות הטובה ביותר</string>
+  <string name="clean_reason_original_short">מקור</string>
+  <string name="clean_reason_folder_short">תיקייה מסודרת</string>
+  <string name="clean_reason_name_short">שם מקורי</string>
+  <string name="clean_reason_larger_short">קובץ גדול יותר</string>
+  <string name="clean_compare_action">השווה</string>
+  <string name="clean_compare_title">השוואת תמונות</string>
+  <string name="clean_compare_top_label">עליונה</string>
+  <string name="clean_compare_bottom_label">תחתונה</string>
+  <string name="clean_compare_copy_of">עותק %1$s מתוך %2$s</string>
+  <string name="clean_compare_pinch_hint">צבוט לזום מסונכרן</string>
+  <string name="clean_compare_keep_top">שמור עליונה</string>
+  <string name="clean_compare_keep_bottom">שמור תחתונה</string>
+  <string name="clean_compare_keep_both">שמור שתיהן</string>
+  <string name="clean_compare_zoom_reset">אפס זום</string>
+  <string name="clean_tile_select_trash">בחר לאשפה</string>
+  <string name="clean_tile_selected_trash">נבחר לאשפה</string>
+  <string name="clean_section_visual_media">תמונות וסרטונים</string>
+  <string name="clean_section_other_files">מסמכים וקבצים אחרים</string>
+  <string name="clean_deselect_all">בטל בחירת הכול</string>
+  <string name="clean_select_duplicates">בחר כפילויות</string>
+  <string name="clean_select_all">בחר הכול</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> מטשטשת תצוגות מקדימות שעשויות להיות פרטיות. הקש כדי להציג. תוכל לכבות זאת בהגדרות.</string>
+  <string name="models_eyebrow">הורדה אחת</string>
+  <string name="models_title">הורד את מודלי החיפוש</string>
+  <string name="models_body">השתמש ב־Wi-Fi אם אפשר: קובץ אחד בגודל %1$d מ״ב, שיורד פעם אחת. שמות ומילים עובדים מיד. החיפוש לפי משמעות משתפר ככל ש־<xliff:g id="app_name" example="Trawl">%2$s</xliff:g> לומדת, והכי טוב לאחר לילה בטעינה.</string>
+  <string name="models_get">הורד את המודלים (%1$d מ״ב)</string>
+  <string name="models_search_installed">מודל החיפוש מותקן.</string>
+  <string name="models_missing_packs">מודל החיפוש מותקן. חבילות חסרות: %1$s.</string>
+  <string name="models_missing_full_bundle">הורדות נפרדות עבור חבילות אלו אינן זמינות כאן. הורד את החבילה המלאה כדי להוסיף אותן.</string>
+  <string name="models_get_full_bundle">הורד את החבילה המלאה (%1$d מ״ב)</string>
+  <string name="models_refused_installed_safe">לא ניתן היה להשתמש בקובץ שהורד. מודל החיפוש המותקן שלך עדיין במקומו.</string>
+  <string name="models_choose">בחר את הקובץ</string>
+  <string name="models_hint_choose">הקובץ כבר אצלך? בחר אותו מהטלפון שלך.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> מוסיפה את הקובץ בעצמה בסיום ההורדה, ברגע שתאפשר גישה לקבצים שלך. או השתמש באפשרות בחר את הקובץ.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> מוסיפה את הקובץ בעצמה בסיום ההורדה. תוכל להתחיל עכשיו.</string>
+  <string name="models_no_browser">לא נמצא דפדפן בטלפון הזה. העתק אליו את הקובץ בדרך אחרת, ואז בחר אותו כאן.</string>
+  <string name="models_downloading">מוריד… %1$s עד כה</string>
+  <string name="models_installing_pct">בודק ומוסיף את המודלים… %1$d%%</string>
+  <string name="models_installing">בודק ומוסיף את המודלים…</string>
+  <string name="models_cancel">ביטול</string>
+  <string name="models_done">המודלים מותקנים. החיפוש מוכן.</string>
+  <string name="models_done_already">המודלים כבר מותקנים.</string>
+  <string name="models_ok">אישור</string>
+  <string name="models_free_question">להסיר את הקובץ שהורד כדי לפנות %1$s?</string>
+  <string name="models_free_yes">כן, הסר אותו</string>
+  <string name="models_free_no">לא, שמור אותו</string>
+  <string name="models_try_again">נסה שוב</string>
+  <string name="models_refused_wrong_class">הקובץ הזה מיועד לסוג אחר של טלפון. השתמש באפשרות הורד את המודלים כדי להוריד את הקובץ לטלפון הזה.</string>
+  <string name="models_refused_damaged">הקובץ שהורד פגום, ולכן <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> לא השתמשה בו. הורד אותו שוב ונסה שנית.</string>
+  <string name="models_refused_incomplete">ההורדה לא הסתיימה. הקש שוב על כפתור ההורדה כדי שהדפדפן ימשיך אותה.</string>
+  <string name="models_refused_incomplete_progress">ירדו %1$d מתוך %2$d מ״ב.</string>
+  <string name="models_refused_unreadable">לא ניתן היה לפתוח את הקובץ. בדוק שהוא עדיין בטלפון שלך ונסה שוב.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> לא הצליחה לאמת שהקובץ הזה מקורי, ולכן לא השתמשה בו. השתמש באפשרות הורד את המודלים כדי להוריד אותו שוב.</string>
+  <string name="models_refused_older">הקובץ הזה ישן יותר מהמודלים שכבר נמצאים בטלפון, ולכן <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> שמרה על החדשים יותר.</string>
+  <string name="models_refused_no_space">אין מספיק מקום פנוי בטלפון הזה. פנה כ־%1$d מ״ב ונסה שוב.</string>
+  <string name="models_refused_cancelled">נעצר. שום דבר לא השתנה.</string>
+  <string name="models_choice_title">בחר כמה להוריד</string>
+  <string name="models_choice_standard">רגיל: %1$d מ״ב (מומלץ)</string>
+  <string name="models_choice_standard_hint">החיפוש הטוב ביותר בכל שפה, ודיבור בסרטונים ובהודעות קוליות.</string>
+  <string name="models_choice_save">חיסכון בנתונים: %1$d מ״ב</string>
+  <string name="models_choice_save_hint">חיפוש באנגלית טוב באותה מידה; חיפוש תמונות בלוגנדה ובסוואהילית חלש יותר; ללא דיבור בסרטונים או בהודעות קוליות. תוכל להוסיף את השאר מאוחר יותר.</string>
+  <string name="models_choice_switch_standard">השתמש ברגיל (%1$d מ״ב)</string>
+  <string name="models_choice_switch_save">השתמש בחיסכון בנתונים (%1$d מ״ב)</string>
+  <string name="models_pack_title">חבילת המודלים שלך</string>
+  <string name="models_pack_save_body">מותקנת אצלך חבילת החיסכון בנתונים. החיפוש באנגלית טוב באותה מידה; חיפוש תמונות בלוגנדה ובסוואהילית חלש יותר, וסרטונים והודעות קוליות אינם נקראים לדיבור.</string>
+  <string name="models_pack_standard_body">מותקנת אצלך החבילה הרגילה: החיפוש הטוב ביותר בכל שפה, ודיבור בסרטונים ובהודעות קוליות.</string>
+  <string name="models_pack_upgrade_note">הוספת החבילה הרגילה גורמת ל־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> לקרוא את הקבצים שלך שוב עם המודל הטוב יותר. רשימת הקבצים שלך נשארת: חיפוש לפי שם קובץ ומציאת תמונות במבט מהיר ממשיכים לעבוד בינתיים. מילים בתוך מסמכים וצילומי מסך, וחיפוש לפי משמעות, חוזרים עם קריאת כל קובץ מחדש, ועדיף בזמן שהטלפון בטעינה.</string>
+  <string name="models_pack_get_standard">הורד את החבילה הרגילה (%1$d מ״ב)</string>
+  <string name="models_pack_upgraded">החבילה הרגילה מותקנת. סגור את <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ופתח אותה מחדש כדי להתחיל להשתמש בה. לאחר מכן היא תקרא את הקבצים שלך שוב עם המודל הטוב יותר. שמות קבצים וחיפוש תמונות מהיר ממשיכים לעבוד בינתיים; מילים במסמכים ובצילומי מסך חוזרות עם קריאת הקבצים.</string>
+  <string name="models_update_title">זמין מודל טוב יותר</string>
+  <string name="models_update_body_reread">הוספתו גורמת ל־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> לקרוא את הקבצים שלך מחדש. זה קורה כשהטלפון בטעינה, והחיפוש ממשיך לעבוד בינתיים.</string>
+  <string name="models_update_body_light">הוספתו אינה גורמת ל־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> לקרוא את הקבצים שלך מחדש.</string>
+  <string name="models_update_get">הורד את העדכון (%1$d מ״ב)</string>
+  <string name="models_update_not_now">לא עכשיו</string>
+  <string name="err_out_of_memory">ל־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> חסר זיכרון עבור הפעולה הזו. נסה תיקייה קטנה יותר או סגור אפליקציות אחרות ונסה שוב.</string>
+  <string name="err_permission_denied">ל־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> אין הרשאה לגשת לאחד מהקבצים או התיקיות האלו.</string>
+  <string name="err_file_missing">אחד מהקבצים האלו הועבר או נמחק לפני ש־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> הצליחה לסיים.</string>
+  <string name="err_disk_full">האחסון הזה מלא. פנה מעט מקום ונסה שוב.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> עסוקה בעדכון הספרייה שלך. המתן רגע ונסה שוב.</string>
+  <string name="err_generic_action_failed">משהו השתבש. המתן רגע ונסה שוב.</string>
+  <string name="pack_size_mb">%1$d מ״ב</string>
+  <string name="pack_speech_name">חיפוש דיבור</string>
+  <string name="pack_speech_benefit">מוצא את מה שנאמר בסרטונים ובהודעות קוליות: הקובץ הנכון מופיע ראשון ב־%1$d%% מהמקרים במקום %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">מוסיף כ־%1$d שנייה לכל דקת וידאו בזמן הקריאה. דיבור באנגלית בלבד לעת עתה.</item>
+    <item quantity="two">מוסיף כ־%1$d שניות לכל דקת וידאו בזמן הקריאה. דיבור באנגלית בלבד לעת עתה.</item>
+    <item quantity="other">מוסיף כ־%1$d שניות לכל דקת וידאו בזמן הקריאה. דיבור באנגלית בלבד לעת עתה.</item>
+  </plurals>
+  <string name="pack_quicklook_name">מבט מהיר לתמונות</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">הופך את כל הגלריה שלך לניתנת לחיפוש לפי משמעות תוך דקות במקום שעות: כ־%1$s תמונה בשעה במקום %2$d בטלפון בסיסי (חיפושים באנגלית). הפירוט המלא עדיין נבנה ברקע.</item>
+    <item quantity="two">הופך את כל הגלריה שלך לניתנת לחיפוש לפי משמעות תוך דקות במקום שעות: כ־%1$s תמונות בשעה במקום %2$d בטלפון בסיסי (חיפושים באנגלית). הפירוט המלא עדיין נבנה ברקע.</item>
+    <item quantity="other">הופך את כל הגלריה שלך לניתנת לחיפוש לפי משמעות תוך דקות במקום שעות: כ־%1$s תמונות בשעה במקום %2$d בטלפון בסיסי (חיפושים באנגלית). הפירוט המלא עדיין נבנה ברקע.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">חיפושים באנגלית בלבד: חיפושים בשפות אחרות ממתינים לקריאה המלאה. מאט את הקריאה המלאה בכ־%1$d%% בזמן פעולתו, ומשתמש במעט זיכרון נוסף בזמן הקריאה.</string>
+  <string name="pack_privacy_name">טשטוש תצוגות מקדימות שנראות פרטיות</string>
+  <string name="pack_privacy_benefit">מטשטש את התצוגה המקדימה הקטנה של תמונה שנראית פרטית (עירום, הלבשה תחתונה), כך שמבט חטוף מעבר לכתף חושף פחות. הקש על תצוגה מקדימה כדי לחשוף אותה. רק מטשטש: שום דבר לא מוסתר או מוזז בתוצאות.</string>
+  <string name="pack_privacy_cost">הזיהוי עלול לטעות לשני הכיוונים, ותמונות רפואיות (פריחה, אם מניקה) עלולות להיטשטש. קורא תמונות ברקע בזמן טעינה ומאט את הקריאה המלאה בכ־%1$d%% בזמן פעולתו.</string>
+  <string name="pack_privacy_recommended">מומלץ אם אתה משתמש בחלונית החיפוש המהיר</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> לעולם לא מתחברת לרשת, ולכן אינה יכולה להוריד זאת בעצמה. הורד את הקובץ %1$s (%2$s) מ־Crane AI Labs והעתק אותו לתיקיית ההורדות בטלפון. לאחר מכן הקש על התקן: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> בודקת את הקובץ ומוסיפה אותו. אחר כך אפשר למחוק את קובץ ה־.zip.</string>
+  <string name="pack_how_to_add_play">Google Play יספק את %1$s (%2$s) כשתקיש על התקן. אין צורך לעשות שום דבר נוסף.</string>
+  <string name="notif_channel_name">לומד את הטלפון שלך</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> לומדת את הטלפון שלך</string>
+  <string name="notif_getting_ready">מתכונן…</string>
+  <string name="notif_reading_photo">קורא תמונה</string>
+  <string name="notif_reading_screenshot">קורא צילום מסך</string>
+  <string name="notif_reading_video">קורא סרטון</string>
+  <string name="notif_reading_document">קורא מסמך</string>
+  <string name="notif_reading_recording">קורא הקלטה</string>
+  <string name="notif_reading_file">קורא קובץ</string>
+  <string name="notif_waiting_polite">ממתין בזמן שאתה משתמש בטלפון</string>
+  <string name="notif_waiting_other_app">ממתין בזמן שאתה משתמש באפליקציה אחרת</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">פותח את האינדקס שלך</string>
+  <string name="index_opening_detail">התוצאות יופיעו כשהאינדקס יהיה מוכן.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> לא הצליחה לפתוח את האינדקס שלה; מנסה שוב</string>
+  <string name="open_problem_busy">משימה אחרת משתמשת בו. ננסה שוב בקרוב.</string>
+  <string name="open_problem_storage_full">אחסון הטלפון מלא. ננסה שוב בקרוב.</string>
+  <string name="open_problem_io">הטלפון לא הצליח לקרוא אותו. ננסה שוב בקרוב.</string>
+  <string name="open_problem_memory">לטלפון חסר זיכרון. ננסה שוב בקרוב.</string>
+  <string name="open_problem_other">ננסה שוב בקרוב.</string>
+  <string name="open_problem_detail">התוצאות הקודמות שלך שמורות ושום דבר לא נמחק. האפליקציה מנסה שוב מעצמה, או שתקיש על נסה שוב.</string>
+  <string name="keep_action">המשך ללמוד עכשיו</string>
+  <string name="keep_action_hint">משאיר את המסך דולק ועמום כדי ש־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> תוכל ללמוד כשאינך משתמש בטלפון. הכי טוב בטעינה. הטלפון נשאר לא נעול בזמן שזה פועל, אז עשה זאת רק במקום שאתה סומך עליו.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> לומדת את הקבצים שלך</string>
+  <string name="keep_counts">%1$s מתוך %2$s קבצים הובנו</string>
+  <string name="keep_time_left">זמן שנותר: %1$s</string>
+  <string name="keep_time_unknown">מחשב כמה זמן זה לוקח</string>
+  <string name="keep_charging">בטעינה</string>
+  <string name="keep_on_battery">לא בטעינה. זה מהיר יותר בטעינה.</string>
+  <string name="keep_unlocked">המסך נשאר דולק והטלפון נשאר לא נעול בזמן ש־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> לומדת. השאר אותו רק במקום שאתה סומך עליו.</string>
+  <string name="keep_tap_to_stop">הקש בכל מקום כדי לעצור</string>
+  <string name="keep_stop_done_title">הכול הושלם</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> למדה את כל הקבצים שלך. החיפוש מכיר אותם עכשיו.</string>
+  <string name="keep_stop_battery_title">נעצר: הסוללה חלשה</string>
+  <string name="keep_stop_battery">הסוללה מתחת ל־20 אחוז. חבר למטען ואז התחל שוב ממסך ההתקדמות.</string>
+  <string name="keep_stop_hot_title">נעצר: הטלפון חם</string>
+  <string name="keep_stop_hot">הטלפון התחמם מדי, ולכן <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> עצרה כדי שיתקרר. תוכל להתחיל שוב מאוחר יותר.</string>
+  <string name="keep_stop_unplugged_title">נעצר: המטען נותק</string>
+  <string name="keep_stop_unplugged">חבר את המטען בחזרה ואז התחל שוב ממסך ההתקדמות.</string>
+  <string name="keep_stop_charger_title">ממתין למטען</string>
+  <string name="keep_stop_charger">על סוללה, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> מבצעת רק את העבודה הקלה, וזה הסתיים. חבר למטען ואז התחל שוב.</string>
+  <string name="keep_stop_paused_title">נעצר: הלמידה מושהית</string>
+  <string name="keep_stop_paused">פתח את מסך ההתקדמות ב־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> כדי לראות מדוע ולהמשיך.</string>
+  <string name="keep_screen_will_sleep">המסך ייכבה עכשיו מעצמו כרגיל.</string>
+  <string name="keep_close">סגור</string>
+  <string name="section_photos_videos_count">תמונות וסרטונים (%1$d)</string>
+  <string name="scope_add_files">הוסף קבצים</string>
+  <string name="scope_added_files_one">נוספה תיקייה אחת מהקבצים שנבחרו</string>
+  <string name="scope_added_files_many">נוספו %1$d תיקיות מהקבצים שנבחרו</string>
+  <string name="scope_added_files_partial">נוספו %1$d תיקיות; דולגו %2$d קבצים שאינם נתמכים או שנמצאים בענן.</string>
+  <string name="scope_add_files_bad">לא ניתן היה לקרוא את התיקייה של הקבצים האלו. בחר קבצים השמורים במכשיר הזה, לא פריטים בענן בלבד.</string>
+  <string name="action_more_for_file">פעולות נוספות עבור %1$s</string>
+  <string name="action_open_containing_folder">פתח תיקייה מכילה</string>
+  <string name="action_copy_file_path">העתק נתיב קובץ</string>
+  <string name="action_open_with">פתח באמצעות…</string>
+  <string name="snack_path_copied">נתיב הקובץ הועתק</string>
+  <string name="snack_no_folder_app">לא נמצא מנהל קבצים לפתיחת התיקייה הזו.</string>
+  <string name="report_copy">העתק דוח</string>
+  <string name="report_copied">הדוח הועתק</string>
+  <string name="player_play">נגן</string>
+  <string name="player_pause">השהה</string>
+  <string name="player_rewind_10">10 שניות אחורה</string>
+  <string name="player_forward_10">10 שניות קדימה</string>
+  <string name="player_jump_match">קפוץ אל %1$s</string>
+  <string name="player_open_external">פתח באפליקציה</string>
+  <string name="player_error">לא ניתן היה לנגן את הקובץ הזה כאן.</string>
+  <string name="player_loading">טוען ניגון…</string>
+  <string name="player_seek_position">מיקום ניגון</string>
+  <string name="action_preview">תצוגה מקדימה</string>
+  <string name="action_show_preview">הצג תצוגה מקדימה</string>
+  <string name="preview_loading">טוען תצוגה מקדימה…</string>
+  <string name="preview_unavailable">תצוגה מקדימה אינה זמינה עבור קובץ זה.</string>
+  <string name="preview_empty">הקובץ הזה ריק.</string>
+  <string name="preview_truncated">מציג את %1$d השורות הראשונות</string>
+  <string name="preview_bytes_truncated">מציג את החלק הראשון של הקובץ הזה</string>
+  <string name="preview_rows_cols">%1$d שורות · %2$d עמודות</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> נעולה</string>
+  <string name="lock_body">בטל נעילה באמצעות טביעת האצבע, הפנים, קוד ה־PIN או התבנית של הטלפון.</string>
+  <string name="lock_button">בטל נעילה</string>
+  <string name="quick_device_locked">בטל את נעילת הטלפון כדי לחפש.</string>
+  <string name="lock_prompt_title">בטל נעילה של <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">השתמש בנעילת המסך של הטלפון</string>
+  <string name="settings_section_privacy">פרטיות</string>
+  <string name="privacy_lock_title">נעל את <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">בקש טביעת אצבע, פנים, קוד PIN או תבנית לפני הצגת כל דבר.</string>
+  <string name="privacy_lock_needs_screen_lock">הגדר קודם נעילת מסך בטלפון (הגדרות, אבטחה). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> משתמשת באותה נעילה.</string>
+  <string name="privacy_lock_on_prompt">הפעל נעילת <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">כבה נעילת <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">נעל שוב אחרי</string>
+  <string name="privacy_lock_after_now">בכל פעם</string>
+  <string name="privacy_lock_after_minutes">%1$d דק׳</string>
+  <string name="privacy_lock_after_hint">כמה זמן <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> יכולה להישאר ברקע לפני שתבקש שוב. היא ננעלת גם כשהמסך נכבה.</string>
+  <string name="privacy_recents_title">הסתר את <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> באפליקציות אחרונות</string>
+  <string name="privacy_recents_hint">הכרטיס של <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> יוצג ריק ברשימת האפליקציות האחרונות. פשרה: גם צילומי מסך של <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> נחסמים.</string>
+  <string name="privacy_show_title">הצג תוצאות רגישות</string>
+  <string name="privacy_show_hint">כבוי: קבצים שסימנת כרגישים וקבצים בתיקיות פרטיות נשארים מחוץ לתוצאות ולחלונית המהירה עד שתבטל את נעילתם.</string>
+  <string name="privacy_show_prompt">הצג תוצאות רגישות</string>
+  <string name="privacy_pin_note">כל מי שיודע את קוד ה־PIN של הטלפון שלך יכול לחשוף תוצאות רגישות. ל־<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> אין קוד PIN משלה.</string>
+  <string name="privacy_no_screen_lock_note">לטלפון שלך אין נעילת מסך, כך שכל מי שמחזיק אותו יכול לפתוח את <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ולראות הכול. הגדר נעילת מסך כדי להגן עליו.</string>
+  <string name="privacy_folders_title">תיקיות פרטיות</string>
+  <string name="privacy_folders_hint">כל מה שבתוך תיקייה פרטית נחשב רגיש. בניגוד לתיקיות מוחרגות, הוא עדיין נקרא כך שתוכל לחפש בו לאחר ביטול הנעילה.</string>
+  <string name="privacy_folders_empty">אין תיקיות פרטיות.</string>
+  <string name="privacy_folders_add">הוסף תיקייה פרטית</string>
+  <string name="privacy_folders_bad">לא ניתן לסמן את התיקייה הזו כפרטית. בחר תיקייה באחסון הראשי של הטלפון.</string>
+  <string name="privacy_folders_remove">הפסק להתייחס אל %1$s כפרטית</string>
+  <string name="privacy_folders_remove_prompt">הסר תיקייה מפרטיות</string>
+  <string name="onb_lock_title">נעל את <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (אופציונלי)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> יכולה לבקש את טביעת האצבע, הפנים, קוד ה־PIN או התבנית של הטלפון לפני שתציג דבר, כך שמי שמחזיק בטלפון שלך לא יוכל לחפש בו. תוכל לשנות זאת בהגדרות.</string>
+  <string name="onb_lock_action">הפעל נעילה</string>
+  <string name="onb_lock_on">הנעילה פעילה</string>
+  <string name="onb_lock_no_screen_lock">אין עדיין נעילת מסך בטלפון שלך. הגדר אחת בהגדרות הטלפון כדי להשתמש בזה.</string>
+  <string name="privacy_hidden_chip">%1$d מוסתרים</string>
+  <string name="privacy_hidden_action">הצג</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">תוצאה רגישה %1$d מוסתרת. הקש פעמיים כדי לבטל נעילה ולהציג אותה.</item>
+    <item quantity="two">%1$d תוצאות רגישות מוסתרות. הקש פעמיים כדי לבטל נעילה ולהציג אותן.</item>
+    <item quantity="other">%1$d תוצאות רגישות מוסתרות. הקש פעמיים כדי לבטל נעילה ולהציג אותן.</item>
+  </plurals>
+  <string name="privacy_shown_chip">תוצאות רגישות מוצגות</string>
+  <string name="privacy_shown_action">הסתר</string>
+  <string name="privacy_reveal_title">הצג תוצאות רגישות</string>
+  <string name="privacy_reveal_subtitle">השתמש בנעילת המסך של הטלפון</string>
+  <string name="action_mark_sensitive">סמן כרגיש</string>
+  <string name="action_unmark_sensitive">לא רגיש</string>
+  <string name="snack_marked_sensitive">סומן כרגיש. הוא מוסתר מהתוצאות עכשיו.</string>
+  <string name="snack_unmarked_sensitive">אינו רגיש עוד.</string>
+  <string name="sensitive_share_title">לשתף פריט רגיש?</string>
+  <string name="sensitive_share_body">סימנת את זה כרגיש. מי שיקבל אותו יוכל לשמור אותו ולהעביר הלאה.</string>
+  <string name="sensitive_share_confirm">שתף</string>
+  <string name="sensitive_copy_title">להעתיק פריט רגיש?</string>
+  <string name="sensitive_copy_body">סימנת את זה כרגיש. כל מקום שתדביק אותו אליו יקבל את הקובץ עצמו.</string>
+  <string name="sensitive_copy_confirm">העתק</string>
+  <string name="sensitive_cancel">ביטול</string>
+  <string name="settings_section_previews">תצוגות מקדימות</string>
+  <string name="settings_blur_title">טשטש תצוגות מקדימות שנראות פרטיות</string>
+  <string name="settings_blur_hint">אוטומטי, כך שזה עלול לטעות. רק התמונה הקטנה מטושטשת; הקובץ עדיין נמצא. הקש על העין כדי להציג אותו.</string>
+  <string name="settings_blur_panel_title">טשטש בחיפוש המהיר</string>
+  <string name="settings_blur_panel_hint">אוטומטי, כך שזה עלול לטעות. פעיל כאן כברירת מחדל כי החלונית נפתחת מעל אפליקציות אחרות. הצגת תמונה מחייבת טלפון לא נעול.</string>
+  <string name="settings_blur_needs_pack">נדרש התוסף \"טשטוש תצוגות מקדימות שנראות פרטיות\" שלמטה. עד שהוא יתווסף, שום דבר לא מטושטש.</string>
+  <string name="action_show_picture">הצג תמונה</string>
+  <string name="preview_hidden">התצוגה המקדימה מוסתרת, עשויה להיות פרטית</string>
+  <string name="preview_checking">התצוגה המקדימה מוסתרת עד לבדיקה</string>
+  <string name="quick_unlock_to_show">בטל את נעילת הטלפון כדי להציג תמונה זו.</string>
+  <string name="quick_name">חיפוש מהיר</string>
+  <string name="quick_shortcut_long">חפש במהירות בקבצים שלך</string>
+  <string name="quick_widget_hint">חפש בקבצים שלך</string>
+  <string name="quick_widget_description">שורת חיפוש הפותחת את החיפוש המהיר של <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> מעל האפליקציה שבה אתה נמצא.</string>
+  <string name="quick_hint">חפש בקבצים שלך</string>
+  <string name="quick_close">סגור חיפוש מהיר</string>
+  <string name="quick_clear">נקה</string>
+  <string name="quick_nothing">לא נמצא דבר עבור “%1$s”.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> עדיין לומדת את הקבצים שלך, כך שזה עשוי להשתנות.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> עדיין לא קראה את הקבצים שלך. פתח את <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> כדי להתחיל.</string>
+  <string name="quick_open_findr">פתח את <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">מחפש משמעות…</string>
+  <string name="quick_copied">הועתק. הדבק בצ׳אט.</string>
+  <string name="quick_copy_failed">לא ניתן היה להעתיק קובץ זה.</string>
+  <string name="quick_no_app">אין אפליקציה שיכולה לפתוח קובץ זה.</string>
+  <string name="quick_add_tile_title">להוסיף חיפוש מהיר להגדרות המהירות?</string>
+  <string name="quick_add_tile_body">כך תוכל לחפש בקבצים שלך מכל אפליקציה בשתי החלקות.</string>
+  <string name="quick_add_tile_yes">הוסף אריח</string>
+  <string name="quick_add_tile_no">לא עכשיו</string>
+  <string name="quick_widget_hint_expanded">חפש תמונות, PDF, קול…</string>
+  <string name="quick_widget_chip_photos">תמונות</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">מסכים</string>
+  <string name="quick_widget_chip_voice">קול</string>
+  <string name="quick_widget_chip_video">וידאו</string>
+  <string name="quick_full_app">אפליקציה מלאה</string>
+  <string name="quick_settings_card_title">חפש ממסך הבית שלך</string>
+  <string name="quick_settings_card_body">הוסף שורת חיפוש למסך הבית שלך כדי למצוא תמונות, קבלות ופתקים מכל אפליקציה.</string>
+  <string name="quick_settings_add_widget">הוסף למסך הבית</string>
+  <string name="quick_settings_add_tile">הוסף אריח בהגדרות מהירות</string>
+  <string name="quick_settings_pin_manual_hint">לחץ לחיצה ארוכה על מסך הבית, פתח ווידג׳טים ובחר <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">בדוק את מסך הבית שלך כדי למקם את שורת החיפוש.</string>
+  <string name="quick_settings_tile_added">אריח החיפוש המהיר נוסף.</string>
+  <string name="quick_share_action">שתף</string>
+  <string name="quick_calc_label">תוצאה</string>
+  <string name="quick_calc_copy">העתק</string>
+  <string name="quick_calc_copied">הועתק</string>
+  <string name="settings_storage_remove_named">הסר את <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">הצג נוסח מלא של <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">הסתר נוסח מלא של <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">בעיה</string>
+  <string name="action_find_similar">מצא דומים</string>
+  <string name="action_find_similar_help">מצא דומים מציג תמונות שנראות כמו התמונה הזו.</string>
+  <string name="similar_chip">דומה ל־%1$s</string>
+  <string name="similar_remove">הפסק לחפש דומים</string>
+  <string name="similar_nothing_body">אין עדיין בקבצים שלך משהו שנראה כמו %1$s.</string>
+  <string name="sort_best">ההתאמה הטובה ביותר</string>
+  <string name="sort_newest">תאריך שינוי (החדש ביותר)</string>
+  <string name="sort_oldest">תאריך שינוי (הישן ביותר)</string>
+  <string name="sort_created_newest">תאריך יצירה (החדש ביותר)</string>
+  <string name="sort_created_oldest">תאריך יצירה (הישן ביותר)</string>
+  <string name="sort_largest">הגדול ביותר</string>
+  <string name="sort_smallest">הקטן ביותר</string>
+  <string name="sort_name">א׳ עד ת׳</string>
+  <string name="sort_chip_best">התאמה</string>
+  <string name="sort_chip_newest">החדש</string>
+  <string name="sort_chip_oldest">הישן</string>
+  <string name="sort_chip_created_newest">נוצר</string>
+  <string name="sort_chip_created_oldest">נוצר</string>
+  <string name="sort_chip_largest">הגדול</string>
+  <string name="sort_chip_smallest">הקטן</string>
+  <string name="sort_chip_name">שם</string>
+  <string name="sort_group">מיין לפי</string>
+  <string name="subtype_group">סוג קובץ</string>
+  <string name="subtype_all">כל הסוגים</string>
+  <string name="subtype_remove">הסר מסנן סוג קובץ</string>
+  <string name="subtype_spreadsheet_menu">Excel ו־CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">טקסט ו־Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">טקסט / MD</string>
+  <string name="subtype_code_menu">קוד ונתונים (.json, .xml, …)</string>
+  <string name="subtype_code_chip">קוד / נתונים</string>
+  <string name="view_mode_group">מצב תצוגה</string>
+  <string name="view_grid">רשת</string>
+  <string name="view_list">רשימה</string>
+  <string name="label_modified_short">שונה %1$s</string>
+  <string name="label_created_short">נוצר %1$s</string>
+  <string name="date_any_time">תאריך</string>
+  <string name="date_group">תאריך</string>
+  <string name="date_today">היום</string>
+  <string name="date_yesterday">אתמול</string>
+  <string name="date_this_week">השבוע</string>
+  <string name="date_last_week">שבוע שעבר</string>
+  <string name="date_this_month">החודש</string>
+  <string name="date_last_month">חודש שעבר</string>
+  <string name="date_this_year">השנה</string>
+  <string name="date_last_year">שנה שעברה</string>
+  <string name="date_weekend">סוף השבוע האחרון</string>
+  <string name="date_last_night">אתמול בלילה</string>
+  <string name="date_this_morning">הבוקר</string>
+  <string name="date_this_afternoon">אחר הצהריים</string>
+  <string name="date_this_evening">הערב</string>
+  <string name="date_yesterday_morning">אתמול בבוקר</string>
+  <string name="date_yesterday_afternoon">אתמול אחר הצהריים</string>
+  <string name="date_yesterday_evening">אתמול בערב</string>
+  <string name="date_pick_range">בחר תאריכים…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">הסר מסנן תאריך</string>
+  <string name="date_from_words">%1$s, ממילות החיפוש שלך</string>
+  <string name="date_picker_title">בחר את היום הראשון והאחרון</string>
+  <string name="date_picker_ok">החל</string>
+  <plurals name="date_past_days">
+    <item quantity="one">היום האחרון (%d)</item>
+    <item quantity="two">היומיים האחרונים (%d)</item>
+    <item quantity="other">%d הימים האחרונים</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">השבוע האחרון (%d)</item>
+    <item quantity="two">השבועיים האחרונים (%d)</item>
+    <item quantity="other">%d השבועות האחרונים</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">החודש האחרון (%d)</item>
+    <item quantity="two">החודשיים האחרונים (%d)</item>
+    <item quantity="other">%d החודשים האחרונים</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">השנה האחרונה (%d)</item>
+    <item quantity="two">השנתיים האחרונות (%d)</item>
+    <item quantity="other">%d השנים האחרונות</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">לפני יום %d</item>
+    <item quantity="two">לפני %d ימים</item>
+    <item quantity="other">לפני %d ימים</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">לפני שבוע %d</item>
+    <item quantity="two">לפני %d שבועות</item>
+    <item quantity="other">לפני %d שבועות</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">לפני חודש %d</item>
+    <item quantity="two">לפני %d חודשים</item>
+    <item quantity="other">לפני %d חודשים</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">לפני שנה %d</item>
+    <item quantity="two">לפני %d שנים</item>
+    <item quantity="other">לפני %d שנים</item>
+  </plurals>
+  <string name="action_select">בחר</string>
+  <plurals name="select_count">
+    <item quantity="one">%d נבחר</item>
+    <item quantity="two">%d נבחרו</item>
+    <item quantity="other">%d נבחרו</item>
+  </plurals>
+  <string name="select_all">בחר הכול</string>
+  <string name="select_none">בטל בחירה</string>
+  <string name="select_exit">סיים בחירה</string>
+  <string name="select_share_limit">ניתן לשתף עד %d קבצים בבת אחת.</string>
+  <string name="sensitive_share_body_many">חלק מהפריטים האלו מסומנים כרגישים. מי שיקבל אותם יוכל לשמור אותם ולהעביר הלאה.</string>
+  <string name="sensitive_copy_body_many">חלק מהפריטים האלו מסומנים כרגישים. כל מקום שתדביק אותם אליו יקבל את הקבצים עצמם.</string>
+  <string name="snack_marked_sensitive_many">סומנו כרגישים. הם מוסתרים מהתוצאות עכשיו.</string>
+  <string name="snack_unmarked_sensitive_many">הסימון הוסר. הם יכולים להופיע שוב בתוצאות.</string>
+  <string name="nothing_in_dates">לא נמצא דבר ב־%1$s. נסה תאריך אחר.</string>
+  <string name="pack_speech_lg_name">דיבור בלוגנדה</string>
+  <string name="pack_speech_nyn_name">דיבור ברוניאנקולה</string>
+  <string name="pack_speech_ach_name">דיבור באצ׳ולי</string>
+  <string name="pack_speech_sw_name">דיבור בסוואהילית</string>
+  <string name="pack_speech_xog_name">דיבור בלוסוגה (בטא)</string>
+  <string name="speech_language_lg">לוגנדה</string>
+  <string name="speech_language_nyn">רוניאנקולה</string>
+  <string name="speech_language_ach">אצ׳ולי</string>
+  <string name="speech_language_sw">סוואהילית</string>
+  <string name="speech_language_xog">לוסוגה</string>
+  <string name="pack_speech_language_benefit">מוצא את מה שנאמר בהודעות קוליות ובסרטונים בשפת %1$s, שחיפוש הדיבור באנגלית אינו יכול לקרוא. בבדיקות שלנו ההודעה הקולית הנכונה הופיעה ראשונה ב־%2$d%% מהמקרים, לעומת %3$d%% בלעדיו.</string>
+  <string name="pack_speech_language_cost">קורא דיבור שאינו באנגלית פעם שנייה, כך שהקבצים האלו לוקחים יותר זמן לקריאה, וזה אינו מושלם: צפה לחלק מהמילים השגויות. דיבור באנגלית נקרא בדיוק כמו קודם. שפת דיבור אחת בכל פעם; דרוש זיכרון נוסף רק בזמן הפעולה.</string>
+  <string name="switch_on">פעיל</string>
+  <string name="switch_off">כבוי</string>
+  <string name="language_title">בחר את השפה שלך</string>
+  <string name="language_intro">המסכים של <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> יוצגו בשפה הזו. תוכל לשנות זאת מאוחר יותר בהגדרות.</string>
+  <string name="language_system">שפת הטלפון</string>
+  <string name="language_system_hint">עוקבת אחר הגדרות הטלפון שלך</string>
+  <string name="language_preview">תצוגה מקדימה</string>
+  <string name="settings_language">שפה</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">%1$d עד כה · משמעות בעוד רגע</item>
+    <item quantity="two">%1$d עד כה · משמעות בעוד רגע</item>
+    <item quantity="other">%1$d עד כה · משמעות בעוד רגע</item>
+  </plurals>
+  <string name="search_status_words">מילים עכשיו · משמעות בעוד רגע</string>
+  <plurals name="search_status_found">
+    <item quantity="one">נמצא %1$d</item>
+    <item quantity="two">נמצאו %1$d</item>
+    <item quantity="other">נמצאו %1$d</item>
+  </plurals>
+  <string name="action_share_file">שתף את %1$s</string>
+  <string name="action_copy_file">העתק את %1$s</string>
+  <string name="preview_hidden_words">נראה פרטי · הקש להצגה</string>
+  <string name="preview_checking_words">בודק · הקש להצגה</string>
+  <string name="filter_group">אילו קבצים להציג</string>
+  <string name="typing_learning">עדיין לומד: %1$s מתוך %2$s · עשויות להופיע עוד תוצאות</string>
+  <string name="typing_learning_charger">עדיין לומד: %1$s מתוך %2$s · ההמשך בטעינה</string>
+  <string name="typing_learning_paused">נלמדו %1$s מתוך %2$s עד כה · עשויות להופיע עוד תוצאות</string>
+  <string name="settings_colours">צבעים</string>
+  <string name="colours_sunlight">אור שמש</string>
+  <string name="colours_sunlight_hint">נייר חמים וצהוב אחד, קל לקריאה בשמש חזקה.</string>
+  <string name="colours_wallpaper">צבעי הטפט</string>
+  <string name="colours_wallpaper_hint">שואב את צבעיו מהטפט שלך, ומשתנה יחד איתו.</string>
+  <string name="settings_brightness">בהיר או כהה</string>
+  <string name="strip_group">תמונות מהסרטון סביב %1$s</string>
+  <string name="strip_open_at">פתח את הסרטון ב־%1$s</string>
+  <string name="strip_open_at_match">פתח את הסרטון ב־%1$s, הרגע המתאים</string>
+  <string name="strip_peek_label">הצג תמונות סביב רגע זה</string>
+  <string name="strip_peek_around">סביב %1$s</string>
+  <string name="strip_peek_hint">הקש על תמונה כדי לפתוח את הסרטון בנקודה הזו.</string>
+</resources>

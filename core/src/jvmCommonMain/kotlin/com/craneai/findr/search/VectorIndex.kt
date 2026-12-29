@@ -719,6 +719,27 @@ class VectorIndex(
   }
 
   /**
+   * Verifies per-chunk CRC32 checksums on the mapped `vectors.bin` file and returns the exact set of `fileId`s
+   * belonging to any corrupted chunks so Compact (SQ8-only) mode can trigger targeted background re-embedding of
+   * only affected files without rebuilding the entire index. Empty when healthy or heap-backed.
+   */
+  fun corruptedFileIds(): Set<Long> = lock.read {
+    val f = file ?: return@read emptySet()
+    val badChunks = f.verifyChunkCrcs()
+    if (badChunks.isEmpty()) return@read emptySet()
+    val affected = HashSet<Long>()
+    for (chunk in badChunks) {
+      val from = chunk * f.rowsPerChunk
+      val to = minOf(count, from + f.rowsPerChunk)
+      for (row in from until to) {
+        val fid = files[row]
+        if (fid > 0L) affected += fid
+      }
+    }
+    affected
+  }
+
+  /**
    * Flushes the file and marks it settled at the database's current vector generation, if the app is [quiet] (a change the
    * file has not seen yet could otherwise be recorded as seen). Returns false when it was not quiet and should be retried.
    */

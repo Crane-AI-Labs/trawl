@@ -185,19 +185,20 @@ class IndexScreensTest {
     assertEquals("sw", LanguagePage.preselect(Locale.forLanguageTag("sw-KE")).tag)
     assertEquals("fr", LanguagePage.preselect(Locale.FRANCE).tag)
     assertEquals("ar", LanguagePage.preselect(Locale.forLanguageTag("ar-EG")).tag)
-    assertEquals("en", LanguagePage.preselect(Locale.JAPAN).tag, "a language Trawl does not have falls back to English")
+    assertEquals("en", LanguagePage.preselect(Locale.forLanguageTag("eo")).tag, "a language Trawl does not have falls back to English")
+    assertEquals("ja", LanguagePage.preselect(Locale.JAPAN).tag)
     assertEquals("lg", LanguagePage.selected("lg", Locale.FRANCE).tag, "the person's pick wins")
     assertEquals("fr", LanguagePage.selected(null, Locale.FRANCE).tag)
-    assertEquals("en", LanguagePage.selected("zz", Locale.JAPAN).tag, "an unknown saved tag is ignored")
+    assertEquals("en", LanguagePage.selected("zz", Locale.forLanguageTag("eo")).tag, "an unknown saved tag is ignored")
     assertEquals("ru", LanguagePage.preselect(Locale.forLanguageTag("ru-RU")).tag)
     assertEquals("uk", LanguagePage.preselect(Locale.forLanguageTag("uk-UA")).tag)
     assertEquals("zh", LanguagePage.preselect(Locale.SIMPLIFIED_CHINESE).tag)
-    assertEquals(20, Languages.shipped.size)
+    assertEquals(100, Languages.shipped.size)
   }
 
-  @Test fun onlyArabicOfTheShippedLanguagesReadsRightToLeft() {
+  @Test fun shippedRtlLanguagesReadRightToLeft() {
     val rtl = Languages.shipped.filter { Rtl.isRtl(it.tag) }.map { it.tag }
-    assertEquals(listOf("ar"), rtl)
+    assertEquals(listOf("ar", "ur", "fa", "he", "ps"), rtl)
     assertEquals(LayoutDirection.Rtl, Rtl.directionFor("ar", Locale.ENGLISH))
     assertEquals(LayoutDirection.Ltr, Rtl.directionFor("en", Locale.forLanguageTag("ar")), "the pick wins over the computer")
     assertEquals(LayoutDirection.Rtl, Rtl.directionFor(null, Locale.forLanguageTag("ar-SA")), "following the computer")

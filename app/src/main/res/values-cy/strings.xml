@@ -1,0 +1,977 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Dogfen</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Llun</string>
+  <string name="kind_screenshot">Sgrinlun</string>
+  <string name="kind_video">Fideo</string>
+  <string name="kind_audio">Sain</string>
+  <string name="kind_other">Ffeil</string>
+  <string name="filter_all">Popeth</string>
+  <string name="filter_photos">Lluniau</string>
+  <string name="filter_screenshots">Sgrinluniau</string>
+  <string name="filter_videos">Fideos</string>
+  <string name="filter_documents">Dogfennau</string>
+  <string name="filter_audio">Sain</string>
+  <string name="kind_plural_screenshots">Sgrinluniau</string>
+  <string name="kind_plural_photos">Lluniau</string>
+  <string name="kind_plural_documents">Dogfennau a PDFau</string>
+  <string name="kind_plural_videos">Fideos</string>
+  <string name="kind_plural_audio">Sain</string>
+  <string name="section_photos_videos">Lluniau a fideos</string>
+  <string name="section_documents_text">Dogfennau a thestun</string>
+  <string name="section_recent_documents">Dogfennau diweddar</string>
+  <string name="section_recent_photos_videos">Lluniau a fideos diweddar</string>
+  <string name="badge_page">t. %1$d</string>
+  <string name="badge_at_time">ar %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="zero">%d tudalen</item>
+    <item quantity="one">%d dudalen</item>
+    <item quantity="two">%d dudalen</item>
+    <item quantity="few">%d thudalen</item>
+    <item quantity="many">%d thudalen</item>
+    <item quantity="other">%d tudalen</item>
+  </plurals>
+  <string name="action_open">Agor</string>
+  <string name="action_share">Rhannu</string>
+  <string name="action_copy">Copïo</string>
+  <string name="action_show_folder">Dangos yn y ffolder</string>
+  <string name="action_more">Mwy o weithredoedd</string>
+  <string name="snack_copied">Wedi\'i gopïo</string>
+  <string name="meter_title_not_started">Heb ddechrau darllen eto</string>
+  <string name="meter_title_scanning">Yn edrych drwy\'ch ffôn</string>
+  <string name="meter_title_indexing">Yn dysgu\'ch ffeiliau</string>
+  <string name="meter_title_needs_models">Yn aros am y modelau chwilio</string>
+  <string name="meter_title_up_to_date">Popeth yn gyfredol</string>
+  <string name="meter_title_error">Aeth rhywbeth o\'i le</string>
+  <string name="meter_sub_not_started">Bydd <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn dechrau cyn gynted ag y gall weld eich ffeiliau.</string>
+  <string name="meter_sub_scanning">Wedi dod o hyd i %1$s o ffeiliau hyd yn hyn.</string>
+  <string name="meter_sub_names_first">Enwau a geiriau yn gyntaf, fel y gallwch chwilio\'n barod.</string>
+  <string name="meter_sub_progress_eta">%1$s o %2$s wedi\'u deall · tua %3$s ar ôl</string>
+  <string name="meter_sub_progress_estimating">%1$s o %2$s wedi\'u deall · yn cyfrifo faint o amser</string>
+  <string name="meter_sub_needs_charger">Enwau a geiriau nawr. Mae deall ystyr yn dechrau wrth wefru.</string>
+  <string name="meter_sub_needs_models">Mae enwau a geiriau\'n gweithio nawr. Mae deall ystyr yn dechrau pan fydd y modelau ar eich ffôn.</string>
+  <string name="meter_sub_reembed">Yn diweddaru lluniau ar gyfer y model newydd: %1$s o %2$s. Mae chwilio\'n parhau i weithio.</string>
+  <string name="meter_sub_reembed_eta">Yn diweddaru lluniau ar gyfer y model newydd: %1$s o %2$s · tua %3$s ar ôl</string>
+  <string name="meter_sub_reembed_battery">Yn diweddaru lluniau ar gyfer y model newydd: %1$s o %2$s. Bydd y gweddill yn parhau wrth wefru.</string>
+  <string name="meter_sub_light_reading">Yn darllen eich lluniau ar gyfer chwiliad cyflym. Mae ansawdd llawn yn gorffen wrth wefru.</string>
+  <string name="meter_sub_light_done">Gellir chwilio popeth nawr. Mae ansawdd llawn yn gorffen wrth wefru.</string>
+  <string name="meter_sub_paused">%1$s o %2$s wedi\'u deall. Mae chwilio\'n dal i weithio.</string>
+  <string name="meter_sub_up_to_date">Mae %1$s o ffeiliau\'n barod i\'w chwilio.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="zero">Mae %1$s o ffeiliau\'n barod i\'w chwilio. Ni fu modd darllen %2$d ffeil, ond gallwch eu canfod yn ôl enw o hyd.</item>
+    <item quantity="one">Mae %1$s o ffeiliau\'n barod i\'w chwilio. Ni fu modd darllen %2$d ffeil, ond gallwch ddod o hyd iddi yn ôl ei henw o hyd.</item>
+    <item quantity="two">Mae %1$s o ffeiliau\'n barod i\'w chwilio. Ni fu modd darllen %2$d ffeil, ond gallwch eu canfod yn ôl enw o hyd.</item>
+    <item quantity="few">Mae %1$s o ffeiliau\'n barod i\'w chwilio. Ni fu modd darllen %2$d ffeil, ond gallwch eu canfod yn ôl enw o hyd.</item>
+    <item quantity="many">Mae %1$s o ffeiliau\'n barod i\'w chwilio. Ni fu modd darllen %2$d ffeil, ond gallwch eu canfod yn ôl enw o hyd.</item>
+    <item quantity="other">Mae %1$s o ffeiliau\'n barod i\'w chwilio. Ni fu modd darllen %2$d o ffeiliau, ond gallwch eu canfod yn ôl enw o hyd.</item>
+  </plurals>
+  <string name="meter_sub_error">Tapiwch am fanylion.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d y cant wedi\'i ddeall.</string>
+  <string name="meter_open_details">Dangos manylion darllen</string>
+  <string name="pause_not_charging">Yn aros am y gwefrydd</string>
+  <string name="pause_not_charging_detail">Mae darllen popeth mewn ansawdd llawn yn defnyddio llawer o fatri, felly mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn gwneud y rhan honno pan fydd y ffôn yn gwefru. Mae chwilio\'n gweithio yn y cyfamser.</string>
+  <string name="pause_too_hot">Yn oeri</string>
+  <string name="pause_too_hot_detail">Mae\'r ffôn yn gynnes, felly mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn cymryd saib i\'w ddiogelu. Bydd yn parhau ar ei ben ei hun unwaith y bydd y ffôn yn oeri.</string>
+  <string name="pause_battery_low">Batri\'n isel</string>
+  <string name="pause_battery_low_detail">Mae\'r batri o dan 30%%, felly dim ond enwau a geiriau y mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn eu darllen i arbed yr hyn sydd ar ôl. Bydd yn parhau ar ei ben ei hun pan fydd y ffôn yn gwefru.</string>
+  <string name="pause_user">Wedi\'i oedi gennych chi</string>
+  <string name="pause_user_detail">Mae darllen wedi\'i oedi. Mae chwilio\'n dal i weithio ar yr hyn y mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> wedi\'i ddysgu hyd yn hyn.</string>
+  <string name="pause_no_permission">Angen mynediad at eich ffeiliau</string>
+  <string name="pause_no_permission_detail">Ni all <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> weld eich ffeiliau nes i chi ganiatáu mynediad at bob ffeil. Darllen yn unig y mae\'n ei wneud ac nid yw byth yn newid dim.</string>
+  <string name="pause_storage_low">Mae storfa\'r ffôn bron yn llawn</string>
+  <string name="pause_storage_low_detail">Mae angen ychydig o le ar <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> i gadw ei fynegai. Rhyddhewch ychydig o le a bydd yn parhau.</string>
+  <string name="action_pause">Oedi</string>
+  <string name="action_resume">Parhau</string>
+  <string name="action_read_on_battery">Darllen ar y batri beth bynnag</string>
+  <string name="action_allow_access">Caniatáu mynediad</string>
+  <string name="action_free_space">Rhyddhau lle</string>
+  <string name="action_retry">Rhoi cynnig arall arni</string>
+  <string name="eta_under_minute">dan funud</string>
+  <string name="eta_minutes">%d mun</string>
+  <string name="eta_hours_single">%d awr</string>
+  <string name="eta_hours_range">%1$d i %2$d awr</string>
+  <string name="eta_while_charging">%1$s ar y gwefrydd</string>
+  <string name="sheet_title">Yn darllen eich ffeiliau</string>
+  <string name="sheet_detail_up_to_date">Mae pob ffeil y gall <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei gweld yn barod. Caiff rhai newydd eu codi wrth iddynt ymddangos.</string>
+  <string name="sheet_detail_scanning">Mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn gwneud rhestr o\'ch ffeiliau. Mae hyn yn cymryd munud neu ddau.</string>
+  <string name="sheet_detail_light_on_battery">Darllenir enwau a geiriau nawr a chaiff lluniau gipolwg cyflym, felly mae chwilio eisoes yn gweithio. Mae ansawdd llawn, sy\'n rhoi\'r cyfatebiadau gorau, yn gorffen pan fydd y ffôn yn gwefru.</string>
+  <string name="sheet_detail_needs_charger">Mae enwau a geiriau\'n cael eu darllen nawr, felly mae chwilio eisoes yn gweithio. Mae deall beth yw cynnwys lluniau a dogfennau\'n dechrau pan fydd y ffôn yn gwefru.</string>
+  <string name="sheet_detail_needs_models">Mae enwau a geiriau\'n cael eu darllen nawr, felly mae chwilio eisoes yn gweithio. Mae deall beth yw cynnwys lluniau a dogfennau\'n dechrau unwaith y bydd y modelau chwilio ar y ffôn. Ni fydd gwefru yn ei ddechrau cyn hynny.</string>
+  <string name="sheet_detail_indexing">Daw enwau a geiriau yn gyntaf, felly mae chwilio\'n gweithio bron yn syth. Mae deall beth yw cynnwys lluniau a dogfennau\'n cymryd mwy o amser, ac mae\'n well gwneud hynny dros nos ar y gwefrydd.</string>
+  <string name="sheet_detail_error">Daeth y darllen i ben yn annisgwyl. Mae\'ch canlyniadau blaenorol yn ddiogel.</string>
+  <string name="sheet_detail_not_started">Nid yw <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> wedi dechrau darllen eto.</string>
+  <string name="sheet_by_kind">Yn ôl math o ffeil</string>
+  <string name="sheet_reading_now">Yn darllen nawr</string>
+  <string name="sheet_resumes_by_itself">Yn parhau ar ei ben ei hun pan gaiff hyn ei ddatrys.</string>
+  <string name="level_searchable">Gellir chwilio yn ôl enw a geiriau</string>
+  <string name="level_searchable_hint">Cyflym. Yn gadael i chi ddod o hyd i ffeil yn ôl yr hyn sydd wedi\'i ysgrifennu ynddi.</string>
+  <string name="level_understood">Wedi\'i ddeall yn ôl ystyr</string>
+  <string name="level_understood_hint">Arafach. Yn gadael i chi ddod o hyd i ffeil yn ôl ei chynnwys.</string>
+  <string name="level_quicklook">Cipolwg cyflym: lluniau a fideos</string>
+  <string name="level_quicklook_hint">Cyflym. Mae model llai yn dod o hyd i luniau yn ôl yr hyn sydd ynddynt, ar gyfer chwiliadau yn Saesneg. Mae manylder llawn yn ei ddisodli wrth i bob llun gael ei ddeall.</string>
+  <string name="meter_quicklook">Cipolwg cyflym: %1$s o %3$s llun · Manylder llawn: %2$s o %3$s</string>
+  <string name="level_a11y">%1$s: %2$s o %3$s</string>
+  <string name="count_of">%1$s o %2$s</string>
+  <string name="stat_time_left">Amser ar ôl</string>
+  <string name="stat_speed">Cyflymder</string>
+  <string name="stat_index_size">Maint y mynegai</string>
+  <string name="stat_model_size">Maint y model</string>
+  <string name="stat_when_charging">Yn dechrau ar y gwefrydd</string>
+  <string name="stat_estimating">Yn cyfrifo</string>
+  <string name="stat_measuring">Yn mesur</string>
+  <string name="stat_done">Wedi gorffen</string>
+  <string name="stat_rate_value">%1$s ffeil/awr</string>
+  <string name="onb_next">Nesaf</string>
+  <string name="onb_back">Yn ôl</string>
+  <string name="onb_start">Dechrau <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked">Mae angen mynediad at bob ffeil ar <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> cyn y gall ddechrau</string>
+  <string name="onb_allow_access">Caniatáu mynediad at ffeiliau</string>
+  <string name="onb_page_of">Cam %1$d o %2$d</string>
+  <string name="welcome_line">Mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn dod o hyd i\'ch dogfennau, lluniau a sgrinluniau yn ôl yr hyn y maent yn ei ddweud a\'i ddangos.</string>
+  <string name="welcome_point_ai_body">Mae\'r deallusrwydd artiffisial sy\'n deall eich ffeiliau yn rhedeg ar y ffôn hwn. Ni anfonir dim at weinydd.</string>
+  <string name="welcome_point_reads_title">Darllen eich ffeiliau\'n unig</string>
+  <string name="welcome_point_reads_body">Nid yw byth yn newid, yn symud nac yn dileu dim. Gallwch ddileu\'r hyn y mae wedi\'i ddysgu ar unrhyw adeg.</string>
+  <string name="onb_choose_folders">Dewis ffolderi</string>
+  <string name="onb1_eyebrow">Preifat drwy ddyluniad</string>
+  <string name="onb1_title">Nid yw\'ch ffeiliau byth yn gadael y ffôn hwn.</string>
+  <string name="onb1_body">Mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn dod o hyd i ddogfennau, PDFau, sgrinluniau, lluniau, memes a fideos yn ôl yr hyn y maent yn ei ddweud a\'i ddangos. Mae\'r cyfan yn digwydd yma, ar y ffôn hwn.</string>
+  <string name="onb1_point_internet_title">Dim caniatâd rhyngrwyd</string>
+  <string name="onb1_point_internet_body">Ni all <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gysylltu â\'r rhyngrwyd o gwbl. Mae Android ei hun yn ei atal rhag anfon unrhyw beth allan.</string>
+  <string name="onb1_point_model_title">Mae\'r DA yn byw ar eich ffôn</string>
+  <string name="onb1_point_model_body">Mae\'r model sy\'n deall eich ffeiliau, EmbeddingGemma 2 gan Google, yn rhedeg ar y ffôn hwn. Ni anfonir dim at weinydd i\'w ddeall.</string>
+  <string name="onb1_point_delete_title">Chi sy\'n rheoli</string>
+  <string name="onb1_point_delete_body">Hepgorwch unrhyw ffolder, neu dilewch bopeth y mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> wedi\'i ddysgu, pryd bynnag y dymunwch.</string>
+  <string name="onb2_eyebrow">Beth sy\'n digwydd nesaf</string>
+  <string name="onb2_title">Mae chwilio\'n gweithio mewn munudau. Mae deall yn cymryd noson.</string>
+  <string name="onb2_step1_title">Mewn ychydig funudau</string>
+  <string name="onb2_step1_body">Mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn gwneud rhestr o\'ch ffeiliau ac yn dysgu eu henwau a\'r geiriau ynddynt. Gallwch chwilio yn syth.</string>
+  <string name="onb2_step2_title">Dros yr oriau nesaf</string>
+  <string name="onb2_step2_body">Yna mae\'n dysgu beth yw cynnwys pob llun a dogfen, fel bod chwiliad fel “derbynneb ffioedd ysgol” yn dod o hyd i\'r un iawn hyd yn oed pan nad yw\'r geiriau hynny ynddi. Gwaith araf i ffôn yw hwn.</string>
+  <string name="onb2_step3_title">Gan mwyaf wrth wefru</string>
+  <string name="onb2_step3_body">Er mwyn arbed eich batri, mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn gwneud y rhan araf ar y gwefrydd. Gadewch ef wedi\'i blygio i mewn dros nos unwaith. Gallwch wylio cynnydd, oedi neu newid hyn unrhyw bryd.</string>
+  <string name="onb3_eyebrow">Dau ganiatâd</string>
+  <string name="onb3_title">Gadewch i <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> weld eich ffeiliau</string>
+  <string name="onb3_files_title">Mynediad at bob ffeil</string>
+  <string name="onb3_files_body">Angenrheidiol i weld ffeiliau ym mhob ffolder, fel dogfennau WhatsApp. Darllen yn unig y mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn ei wneud. Nid yw byth yn newid, yn symud nac yn dileu dim.</string>
+  <string name="onb3_files_action">Agor gosodiadau</string>
+  <string name="onb3_files_granted">Wedi\'i ganiatáu</string>
+  <string name="onb3_files_hint">Yn y rhestr sy\'n agor, trowch “Caniatáu mynediad i reoli pob ffeil” ymlaen, yna dewch yn ôl.</string>
+  <string name="onb3_notif_title">Hysbysiadau (dewisol)</string>
+  <string name="onb3_notif_body">Dim ond fel y gall <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ddweud wrthych pan fydd wedi gorffen darllen. Dim byd arall.</string>
+  <string name="onb3_notif_action">Caniatáu</string>
+  <string name="onb3_notif_granted">Wedi\'i ganiatáu</string>
+  <string name="onb4_eyebrow">Ychwanegion dewisol</string>
+  <string name="onb4_title">Ychwanegu pethau ychwanegol?</string>
+  <string name="onb4_body">Mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn gweithio heb y rhain. Mae pob un yn gwneud un peth yn well. Ffeil y byddwch yn ei chopïo i Lawrlwythiadau yw pob un, oherwydd nid yw <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> byth yn mynd ar-lein.</string>
+  <string name="onb4_add">Ychwanegu</string>
+  <string name="onb4_not_now">Nid nawr</string>
+  <string name="onb4_added">Wedi\'i ychwanegu</string>
+  <string name="onb4_skipped">Wedi\'i hepgor. Gallwch ei ychwanegu\'n hwyrach.</string>
+  <string name="onb4_footer">Gallwch newid hyn yn hwyrach yn Gosodiadau → Ychwanegion.</string>
+  <string name="search_hint">Chwilio\'ch ffeiliau</string>
+  <string name="search_hint_a11y">Chwilio\'ch ffeiliau yn ôl yr hyn y maent yn ei ddweud neu\'i ddangos</string>
+  <string name="search_clear">Clirio chwiliad</string>
+  <string name="search_searching">Yn chwilio</string>
+  <string name="search_settings">Gosodiadau</string>
+  <string name="search_nothing_title">Heb ddod o hyd i ddim</string>
+  <string name="search_nothing_body">Nid oes unrhyw ffeil yn cyfateb i “%1$s”.</string>
+  <string name="search_nothing_try_all">Rhowch gynnig ar lai o eiriau neu eiriau gwahanol, neu chwiliwch ym Mhopeth.</string>
+  <string name="search_nothing_incomplete">Mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn dal i ddysgu\'ch ffeiliau, felly gallai hyn newid. Rhowch gynnig arall arni ychydig yn hwyrach.</string>
+  <string name="search_repairing_note">Mae\'r chwiliad yn atgyweirio\'i hun. Mae enwau a geiriau\'n dal i weithio; daw chwilio yn ôl ystyr yn ôl mewn ychydig funudau.</string>
+  <string name="search_incomplete_note">Mae enwau a geiriau\'n gweithio nawr. Mae chwilio yn ôl ystyr yn dal i gael ei ddysgu, felly gallai mwy o ganlyniadau ymddangos.</string>
+  <string name="search_incomplete_note_charger">Mae enwau a geiriau\'n gweithio nawr. Mae chwilio yn ôl ystyr (fel “beic modur” am lun o feic modur) yn dechrau pan fydd y ffôn yn gwefru.</string>
+  <string name="search_weak_toggle">Cyfatebiadau gwannach (%1$d)</string>
+  <string name="search_weak_only">Dim cyfatebiadau cryf. Dyma\'r agosaf.</string>
+  <string name="search_weak_expand">Dangos cyfatebiadau gwannach</string>
+  <string name="search_weak_collapse">Cuddio cyfatebiadau gwannach</string>
+  <string name="search_fresh_title">Dim byd i\'w ddangos eto</string>
+  <string name="search_fresh_body">Cyn gynted ag y bydd <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn gweld eich ffeiliau, bydd y rhai mwyaf newydd yn ymddangos yma. Teipiwch uchod i chwilio.</string>
+  <string name="search_recent_empty_filter">Dim ffeiliau o\'r math hwn eto.</string>
+  <string name="access_banner_title">Ni all <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> weld eich ffeiliau eto</string>
+  <string name="access_banner_body">Caniatewch fynediad at bob ffeil fel y gall eu darllen. Nid yw byth yn newid dim.</string>
+  <string name="snack_no_app">Ni all unrhyw ap ar y ffôn hwn agor y ffeil hon.</string>
+  <string name="snack_sample">Ffeil sampl yw hon, felly ni ellir ei hagor.</string>
+  <string name="settings_title">Gosodiadau</string>
+  <string name="settings_back">Yn ôl</string>
+  <string name="settings_section_reading">Darllen</string>
+  <string name="learn_speed_title">Cyflymder dysgu</string>
+  <string name="learn_gentle">Addfwyn</string>
+  <string name="learn_gentle_hint">Yn darllen wrth wefru\'n unig, gyda llai o edafedd. Lleiaf o fatri a gwres; mae unrhyw beth newydd yn aros am y gwefrydd.</string>
+  <string name="learn_balanced">Cytbwys</string>
+  <string name="learn_balanced_hint">Y ffordd arferol. Mae\'r gwefrydd yn darllen eich oriel gyfan; ar fatri dim ond ffeiliau newydd a chipolwg cyflym sy\'n rhedeg.</string>
+  <string name="learn_fast">Cyflym</string>
+  <string name="learn_fast_hint">Yn darllen popeth ar fatri hefyd ac yn aros dim ond tra byddwch yn defnyddio ap arall. Yn gorffen yn gynt, yn defnyddio mwy o fatri ac yn rhedeg yn gynhesach.</string>
+  <string name="settings_section_kinds">Beth i\'w ddarllen</string>
+  <string name="settings_recordings">Nodiadau llais a recordiadau</string>
+  <string name="settings_recordings_hint">Darllen yr hyn a ddywedwyd a\'r hyn a glywir, fel y gallwch chwilio amdanynt.</string>
+  <string name="settings_deeper">Chwiliad sain dyfnach (araf): cerddoriaeth a seiniau eraill</string>
+  <string name="settings_deeper_hint">Yn dod o hyd i seiniau yn ôl eu natur, nid geiriau yn unig. Mae\'n cymryd tua 15 eiliad o ddarllen am bob munud o sain ar ffôn sylfaenol.</string>
+  <string name="settings_section_addons">Ychwanegion</string>
+  <string name="addons_intro">Ychwanegion dewisol sy\'n gwneud chwilio\'n well. Nid yw <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> byth yn mynd ar-lein, felly ffeil y byddwch yn ei chopïo i Lawrlwythiadau yn gyntaf yw pob un. Mae popeth yn aros ar y ffôn hwn.</string>
+  <string name="addons_status_not_added">Heb ei ychwanegu</string>
+  <string name="addons_status_adding">Yn ychwanegu</string>
+  <string name="addons_status_added">Wedi\'i ychwanegu</string>
+  <string name="addons_status_soon">Yn dod yn fuan</string>
+  <string name="addons_size">Maint: %1$s</string>
+  <string name="addons_add">Ychwanegu</string>
+  <string name="addons_add_with_size">Ychwanegu (%1$s)</string>
+  <string name="addons_remove">Tynnu, yn rhyddhau %1$s</string>
+  <string name="addons_on">Ymlaen</string>
+  <string name="addons_off">I ffwrdd</string>
+  <string name="addons_adding_pct">Yn gwirio ac yn ychwanegu… %1$d%%</string>
+  <string name="addons_adding">Yn gwirio ac yn ychwanegu…</string>
+  <string name="addons_try_again">Rhoi cynnig arall arni</string>
+  <string name="addons_soon_hint">Ddim yn barod eto. Bydd yn ymddangos yma pan fydd.</string>
+  <string name="addons_problem_not_found">Ni allodd <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ddod o hyd i %1$s yn Lawrlwythiadau. Copïwch ef yno, yna rhowch gynnig arall arni.</string>
+  <string name="addons_problem_access">Mae angen mynediad at bob ffeil ar <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> i ddarllen Lawrlwythiadau. Trowch ef ymlaen, yna rhowch gynnig arall arni.</string>
+  <string name="addons_problem_bad">Mae\'r ffeil yn Lawrlwythiadau wedi\'i difrodi neu hi yw\'r un anghywir, felly ni ddefnyddiodd <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hi. Copïwch hi eto, yna rhowch gynnig arall arni.</string>
+  <string name="addons_problem_unavailable">Ni ellir ychwanegu\'r ychwanegyn hwn yn y fersiwn hwn eto.</string>
+  <string name="addons_add_title">Ychwanegu %1$s</string>
+  <string name="addons_add_install">Gosod</string>
+  <string name="addons_download_browser">Lawrlwytho yn y porwr</string>
+  <string name="addons_download_return_hint">Ar ôl i\'r ffeil orffen lawrlwytho i Lawrlwythiadau, dewch yn ôl yma a thapio Gosod.</string>
+  <string name="addons_no_browser">Ni chanfuwyd ap porwr i agor y ddolen lawrlwytho.</string>
+  <string name="addons_remove_title">Tynnu %1$s?</string>
+  <string name="addons_remove_body">Mae hyn yn rhyddhau %1$s ac yn ei ddiffodd. Mae geiriau ac ystyron y mae <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> eisoes wedi\'u dysgu yn aros nes y darllenir y ffeiliau hynny eto. Gallwch ei ychwanegu\'n ôl unrhyw bryd.</string>
+  <string name="addons_remove_confirm">Tynnu</string>
+  <string name="settings_section_excluded">Ffolderi wedi\'u hepgor</string>
+  <string name="settings_excluded_hint">Ni fydd <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn darllen unrhyw beth y tu mewn i\'r ffolderi hyn.</string>
+  <string name="settings_excluded_empty">Dim un. Mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn darllen pob ffolder y gall ei weld.</string>
+  <string name="settings_excluded_remove">Rhoi\'r gorau i hepgor %1$s</string>
+  <string name="settings_excluded_bad">Ni ellir dewis y ffolder honno o fan hyn. Dewiswch un ar brif storfa\'r ffôn.</string>
+  <string name="onb_scope_eyebrow">Eich dewis chi</string>
+  <string name="scope_title">Beth ddylai <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> chwilio ynddo?</string>
+  <string name="scope_intro">Diffoddwch unrhyw beth nad ydych am iddo gael ei ganfod. Mae ei ffeiliau\'n gadael chwiliad yn syth, ac yn dod yn ôl os byddwch yn ei droi ymlaen eto.</string>
+  <string name="scope_counts_unknown">Mae nifer y ffeiliau\'n ymddangos unwaith y gall <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> weld eich ffeiliau.</string>
+  <string name="scope_private">Ni ddarllenir ffolderi cudd, ffolderi wedi\'u marcio â .nomedia na ffolderi preifat apiau eraill byth.</string>
+  <string name="scope_added_title">Ffolderi a ychwanegoch</string>
+  <string name="scope_add">Ychwanegu ffolder</string>
+  <string name="scope_added_remove">Rhoi\'r gorau i chwilio %1$s</string>
+  <string name="scope_exclude">Hepgor ffolder</string>
+  <plurals name="sheet_too_large">
+    <item quantity="zero">Roedd %1$d ffeil yn rhy fawr i gof y ffôn hwn, felly cafodd eu hepgor. Gellir chwilio popeth arall.</item>
+    <item quantity="one">Roedd %1$d ffeil yn rhy fawr i gof y ffôn hwn, felly cafodd ei hepgor. Gellir chwilio popeth arall.</item>
+    <item quantity="two">Roedd %1$d ffeil yn rhy fawr i gof y ffôn hwn, felly cafodd y ddwy eu hepgor. Gellir chwilio popeth arall.</item>
+    <item quantity="few">Roedd %1$d ffeil yn rhy fawr i gof y ffôn hwn, felly cawsant eu hepgor. Gellir chwilio popeth arall.</item>
+    <item quantity="many">Roedd %1$d ffeil yn rhy fawr i gof y ffôn hwn, felly cawsant eu hepgor. Gellir chwilio popeth arall.</item>
+    <item quantity="other">Roedd %1$d o ffeiliau\'n rhy fawr i gof y ffôn hwn, felly cawsant eu hepgor. Gellir chwilio popeth arall.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="zero">Ni fu modd darllen %1$d ffeil (wedi\'u difrodi, neu fformat na all y ffôn hwn ei agor). Gallwch eu canfod yn ôl enw o hyd.</item>
+    <item quantity="one">Ni fu modd darllen %1$d ffeil (wedi\'i difrodi, neu fformat na all y ffôn hwn ei agor). Gallwch ddod o hyd iddi yn ôl ei henw o hyd.</item>
+    <item quantity="two">Ni fu modd darllen %1$d ffeil (wedi\'u difrodi, neu fformat na all y ffôn hwn ei agor). Gallwch eu canfod yn ôl enw o hyd.</item>
+    <item quantity="few">Ni fu modd darllen %1$d ffeil (wedi\'u difrodi, neu fformat na all y ffôn hwn ei agor). Gallwch eu canfod yn ôl enw o hyd.</item>
+    <item quantity="many">Ni fu modd darllen %1$d ffeil (wedi\'u difrodi, neu fformat na all y ffôn hwn ei agor). Gallwch eu canfod yn ôl enw o hyd.</item>
+    <item quantity="other">Ni fu modd darllen %1$d o ffeiliau (wedi\'u difrodi, neu fformat na all y ffôn hwn ei agor). Gallwch eu canfod yn ôl enw o hyd.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="zero">%1$s ffeil</item>
+    <item quantity="one">%1$s ffeil</item>
+    <item quantity="two">%1$s ffeil</item>
+    <item quantity="few">%1$s ffeil</item>
+    <item quantity="many">%1$s ffeil</item>
+    <item quantity="other">%1$s o ffeiliau</item>
+  </plurals>
+  <string name="scope_group_camera">Camera</string>
+  <string name="scope_group_screenshots">Sgrinluniau</string>
+  <string name="scope_group_whatsapp_images">Lluniau WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Fideos WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Dogfennau WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Nodiadau llais WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Statws WhatsApp</string>
+  <string name="scope_group_downloads">Lawrlwythiadau</string>
+  <string name="scope_group_documents">Dogfennau</string>
+  <string name="scope_group_music">Cerddoriaeth a recordiadau</string>
+  <string name="scope_group_other">Ffolderi eraill</string>
+  <string name="settings_section_storage">Storfa a ddefnyddir</string>
+  <string name="settings_storage_index">Mynegai chwilio</string>
+  <string name="settings_storage_model">Model DA</string>
+  <string name="settings_delete">Dileu popeth y mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn ei wybod</string>
+  <string name="settings_delete_hint">Yn dileu\'r hyn y mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> wedi\'i ddarllen o\'ch ffeiliau, a\'i ffeiliau dros dro. Ni chyffyrddir â\'ch ffeiliau chi.</string>
+  <string name="settings_delete_title">Dileu popeth y mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn ei wybod?</string>
+  <string name="settings_delete_body">Mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn dileu ei fynegai o\'ch ffeiliau nawr: eu henwau, y geiriau yn eich dogfennau, y testun a ddarllenodd mewn lluniau a sgrinluniau, y llais a ysgrifennodd o fideos a nodiadau llais, a\'r hyn a nododd ei DA am bob ffeil. Mae ei ffeiliau dros dro ac unrhyw adroddiadau problemau yn mynd hefyd.\n\nNi chyffyrddir â\'ch ffeiliau chi. Mae\'ch gosodiadau\'n aros, gan gynnwys y ffolderi a hepgorwyd.\n\nYna mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn rhoi\'r gorau i ddarllen. Bydd chwilio\'n aros yn wag nes i chi dapio Parhau.</string>
+  <string name="settings_delete_done">Wedi dileu %1$s. Mae <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> wedi\'i oedi nes i chi dapio Parhau.</string>
+  <string name="settings_storage_model_hint">Angenrheidiol i chwilio yn ôl ystyr.</string>
+  <string name="settings_storage_index_hint">Y gronfa ddata a\'i chofnod.</string>
+  <string name="settings_storage_estimate">Pan fydd pob ffeil wedi\'i darllen</string>
+  <string name="settings_storage_estimate_value">Tua %1$s</string>
+  <string name="settings_storage_memory">Cof wrth chwilio</string>
+  <string name="settings_storage_memory_hint">Fe\'i cedwir dim ond tra bod <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ar agor. Tua %1$s pan fydd pob ffeil wedi\'i darllen.</string>
+  <string name="settings_storage_remove">Tynnu</string>
+  <string name="settings_storage_no_data">Nid yw <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> byth yn defnyddio data symudol: nid oes ganddo fynediad at y rhyngrwyd.</string>
+  <string name="settings_delete_confirm">Dileu</string>
+  <string name="settings_cancel">Canslo</string>
+  <string name="settings_section_appearance">Ymddangosiad</string>
+  <string name="settings_theme_system">System</string>
+  <string name="settings_theme_light">Golau</string>
+  <string name="settings_theme_dark">Tywyll</string>
+  <string name="report_card_title">Daeth <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> i ben yn annisgwyl. Anfon adroddiad i helpu i\'w drwsio?</string>
+  <string name="report_card_body">Nid oes unrhyw enwau ffeiliau, chwiliadau na thestun o\'ch ffeiliau yn yr adroddiad. Chi sy\'n ei ddarllen yn gyntaf, ac ni anfonir dim nes i chi wasgu Anfon yn eich ap e-bost eich hun.</string>
+  <string name="report_send">Anfon</string>
+  <string name="report_not_now">Nid nawr</string>
+  <string name="report_view">Gweld adroddiad</string>
+  <string name="report_close">Cau</string>
+  <string name="report_send_email">Anfon drwy e-bost</string>
+  <string name="report_send_whatsapp">Anfon ar WhatsApp</string>
+  <string name="report_send_whatsapp_file">Anfon yr adroddiad llawn yn WhatsApp</string>
+  <string name="report_no_email">Ni chanfuwyd ap e-bost ar y ffôn hwn. Defnyddiwch Gweld adroddiad i\'w ddarllen, neu gosodwch ap e-bost.</string>
+  <string name="report_no_whatsapp">Ni fu modd agor WhatsApp.</string>
+  <string name="report_building">Yn paratoi\'r adroddiad…</string>
+  <string name="report_dialog_title">Adroddiad problem</string>
+  <string name="report_dialog_hint">Dyma bopeth a fyddai\'n cael ei anfon. Nid yw\'ch ffeiliau, ffolderi na\'ch chwiliadau ynddo.</string>
+  <string name="settings_section_report">Riportio problem</string>
+  <string name="settings_report_hint">Yn agor eich ap e-bost gydag adroddiad yn barod i\'w anfon. Mae\'n cynnwys fersiwn y ffôn a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, ac unrhyw wallau a welodd <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, heb enwau ffeiliau, chwiliadau na thestun o\'ch ffeiliau. Chi sy\'n ei ddarllen yn gyntaf, ac ni anfonir dim nes i chi wasgu Anfon yno.</string>
+  <string name="settings_report_note">Beth aeth o\'i le? (dewisol)</string>
+  <string name="settings_report_kept">Mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn cadw 10 adroddiad ar y mwyaf ar y ffôn hwn, tua 100 KB. Mae “Dileu popeth y mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn ei wybod” yn eu dileu.</string>
+  <string name="settings_section_about">Ynghylch</string>
+  <string name="settings_about_version">Fersiwn %1$s</string>
+  <string name="settings_about_model">Mae chwilio\'n rhedeg ar EmbeddingGemma 2 gan Google (Apache 2.0), yn gyfan gwbl ar y ffôn hwn.</string>
+  <string name="settings_about_private">Nid oes gan <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ganiatâd rhyngrwyd. Nid yw\'ch ffeiliau na\'r hyn y mae\'n ei ddysgu ohonynt byth yn gadael y ffôn.</string>
+  <string name="settings_about_maker">Gwnaed gan Crane AI Labs.</string>
+  <string name="settings_check_updates">Gwirio am ddiweddariadau</string>
+  <string name="settings_check_updates_hint">Yn agor y dudalen lawrlwytho yn eich porwr.</string>
+  <string name="settings_licences">Trwyddedau a chydnabyddiaeth</string>
+  <string name="licences_title">Trwyddedau a chydnabyddiaeth</string>
+  <string name="licences_intro">Adeiladwyd <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ar y gwaith isod. Mae\'r hysbysiadau hyn yn ofynnol gan y trwyddedau, a dyma hefyd sut yr ydym yn dweud diolch.</string>
+  <string name="licences_section_required">Hysbysiadau</string>
+  <string name="licences_section_components">Popeth arall yn <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Testunau trwydded llawn</string>
+  <string name="licences_show">Dangos testun llawn</string>
+  <string name="licences_hide">Cuddio testun llawn</string>
+  <string name="settings_close">Cau</string>
+  <string name="section_apps">Apiau</string>
+  <string name="app_badge_label">Ap</string>
+  <string name="app_open_failed">Ni fu modd agor %1$s.</string>
+  <string name="bg_title">Mae\'r ffôn hwn yn oedi apiau</string>
+  <string name="bg_body">Mae rhai ffonau, gan gynnwys hwn, yn oedi apiau pan fydd y sgrin i ffwrdd, felly mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn dysgu tra bydd ar agor. I ddysgu oriel fawr, defnyddiwch Dal ati i ddysgu ar y gwefrydd dros nos.</string>
+  <string name="bg_open">Agor gosodiadau\'r ffôn</string>
+  <string name="bg_settings_section">Ar y ffôn hwn</string>
+  <string name="bg_settings_hint">Mae rhai ffonau, gan gynnwys hwn, yn oedi apiau pan fydd y sgrin i ffwrdd, felly mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn dysgu tra bydd ar agor. Ar gyfer oriel fawr, defnyddiwch Dal ati i ddysgu ar y gwefrydd. Dim ond caniatáu i\'r ap ddechrau eto ar ôl ailgychwyn y mae gosodiad y ffôn isod yn ei wneud.</string>
+  <string name="bgs_title">Gall Samsung atal yr ap hwn yn y nos</string>
+  <string name="bgs_body">Gall ffonau Samsung roi apiau i gysgu neu eu cau dros nos, fel bod <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn rhoi\'r gorau i ddysgu\'ch ffeiliau. Yn Batri, dewiswch Heb gyfyngiad ar gyfer <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Agor gosodiadau batri</string>
+  <string name="bgx_title">Gadewch i <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> barhau i ddarllen pan nad ydych yn ei ddefnyddio</string>
+  <string name="bgx_body">Mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn darllen eich ffeiliau yn y cefndir ac yn stopio pryd bynnag y byddwch yn defnyddio ap arall. Dim ond atal Android rhag ei roi i gysgu y mae hyn yn ei wneud.</string>
+  <string name="bgx_allow">Caniatáu darllen yn y cefndir</string>
+  <string name="bgx_not_now">Nid nawr</string>
+  <string name="bgx_granted">Wedi\'i ganiatáu. Ni fydd Android yn ei roi i gysgu.</string>
+  <string name="bgx_denied">Heb ei ganiatáu. Gallwch newid hyn yn hwyrach yn Gosodiadau.</string>
+  <string name="bgx_page_hint">Yn y dudalen a agorodd, dewiswch “Heb gyfyngiad” (ar rai ffonau “Heb ei optimeiddio”), yna dewch yn ôl.</string>
+  <string name="bento_offline_badge">ALL-LEIN</string>
+  <string name="bento_filter_by_kind">HIDLO YN ÔL MATH</string>
+  <string name="bento_files_offline">%1$s FFEIL ALL-LEIN</string>
+  <string name="bento_total_files_compact">%1$s ffeil</string>
+  <string name="bento_open_filters">Agor hidlyddion a threfnu</string>
+  <string name="bento_close_filters">Cau hidlyddion</string>
+  <string name="bento_expand_search">Ehangu\'r bar chwilio</string>
+  <string name="bento_search_placeholder_pill">Chwilio</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Bar chwilio wedi\'i leihau, %1$s, %2$s. Tapiwch i ehangu.</string>
+  <string name="bento_more_sorts">Mwy o drefniadau</string>
+  <string name="bento_sheet_dismiss_desc">Cau taflen hidlo</string>
+  <string name="topics_title">Pynciau</string>
+  <string name="topics_subtitle">Casgliadau awtomatig ar draws eich ffolderi — heb symud ffeiliau</string>
+  <string name="topics_header_summary">%1$s pwnc · %2$s ffeil</string>
+  <string name="topics_card_meta">%1$s ffeil · %2$s ffolder</string>
+  <string name="topics_loading">Yn dod o hyd i bynciau ar draws eich ffeiliau…</string>
+  <string name="topics_refresh">Adnewyddu pynciau</string>
+  <string name="topics_empty_title">Dim pynciau eto</string>
+  <string name="topics_empty_body">Wrth i\'ch llyfrgell orffen darllen ffeiliau, bydd dogfennau a lluniau cysylltiedig yn ymddangos yma\'n awtomatig.</string>
+  <string name="clean_retry">Rhoi cynnig arall arni</string>
+  <string name="organize_title">Trefnu</string>
+  <string name="organize_subtitle">Rhagolwg o ffolderi clyfar cyn symud dim</string>
+  <string name="organize_storage_label">Storfa</string>
+  <string name="organize_strategy_smart">Ffolderi clyfar</string>
+  <string name="organize_strategy_type">Yn ôl math o ffeil</string>
+  <string name="organize_strategy_date">Yn ôl dyddiad</string>
+  <string name="organize_access_needed">Caniatewch fynediad at bob ffeil fel y gall <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> symud ffeiliau i ffolderi\'n daclus.</string>
+  <string name="organize_allow_access">Caniatáu mynediad</string>
+  <string name="organize_scanning">Yn paratoi awgrymiadau ffolderi…</string>
+  <string name="organize_no_folders">Dim ffolderi\'n barod i\'w trefnu eto.</string>
+  <string name="organize_nothing_to_move">Mae\'r ffolder hon eisoes yn edrych yn daclus.</string>
+  <string name="organize_plan_summary">%1$s ffeil mewn %2$s ffolder</string>
+  <string name="organize_badge_existing">Ffolder bresennol</string>
+  <string name="organize_badge_new">Ffolder newydd</string>
+  <string name="organize_folder_count">%1$s ffeil</string>
+  <string name="organize_apply_cta">Trefnu %1$s ffeil</string>
+  <string name="organize_applying">Yn trefnu…</string>
+  <string name="organize_undo">Dadwneud</string>
+  <string name="organize_applied_summary">Wedi trefnu %1$s ffeil.</string>
+  <string name="organize_undone_summary">Wedi adfer %1$s ffeil yn ôl i\'w lle.</string>
+  <string name="datamap_title">Eich Map Data</string>
+  <string name="datamap_counts">%1$s ffeil · %2$s cytser</string>
+  <string name="datamap_controls_hint">Llusgwch i gylchdroi · Pinsiwch i chwyddo · Tapiwch seren</string>
+  <string name="datamap_reset_view">Ailosod golwg</string>
+  <string name="datamap_close">Cau map data</string>
+  <string name="datamap_loading">Yn mapio\'ch llyfrgell…</string>
+  <string name="datamap_empty_title">Mae\'ch awyr yn dawel o hyd</string>
+  <string name="datamap_empty_body">Unwaith y darllenir mwy o ffeiliau, bydd cytserau\'ch llyfrgell yn ymddangos yma.</string>
+  <string name="datamap_open_file">Agor</string>
+  <string name="datamap_all_stars">Popeth</string>
+  <string name="datamap_zoom_in">Chwyddo i mewn</string>
+  <string name="datamap_zoom_out">Chwyddo allan</string>
+  <string name="bento_tools_heading">CASGLIADAU A THACLUSO</string>
+  <string name="top_clean_action">Glanhau</string>
+  <string name="clean_hub_title">Glanhau</string>
+  <string name="clean_hub_tab_clean">Glanhau</string>
+  <string name="clean_hub_tab_organize">Trefnu</string>
+  <string name="clean_hub_refresh">Sganio eto</string>
+  <string name="clean_scanning">Yn chwilio am le y gallwch ei ryddhau…</string>
+  <string name="clean_hero_reclaim_title">Adfer hyd at %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s copi ychwanegol a hen sgrinluniau\'n barod i\'w hadolygu</string>
+  <string name="clean_hero_large_only_title">%1$s mewn ffeiliau mawr</string>
+  <string name="clean_hero_large_only_subtitle">Heb ganfod dyblygiadau — adolygwch %1$s ffeil fawr os oes angen lle arnoch</string>
+  <string name="clean_hero_tidy_title">Mae\'ch storfa\'n edrych yn daclus</string>
+  <string name="clean_hero_tidy_subtitle">Heb ganfod copïau dyblyg, lluniau byrst na hen sgrinluniau.</string>
+  <string name="clean_hero_cta_duplicates">Adolygu dyblygiadau</string>
+  <string name="clean_hero_cta_similar">Adolygu lluniau tebyg</string>
+  <string name="clean_hero_cta_screenshots">Adolygu hen sgrinluniau</string>
+  <string name="clean_hero_cta_large">Adolygu ffeiliau mawr</string>
+  <string name="clean_hero_cta_organize">Trefnu ffolderi</string>
+  <string name="clean_bucket_exact_title">Dyblygiadau union</string>
+  <string name="clean_bucket_exact_sub">Copïau union yr un fath sy\'n cymryd lle ychwanegol</string>
+  <string name="clean_bucket_similar_title">Lluniau tebyg</string>
+  <string name="clean_bucket_similar_sub">Lluniau byrst a lluniau bron yn union yr un fath</string>
+  <string name="clean_bucket_similar_go_note">Mae cyfatebu lluniau gweledol ar gael yn y rhifyn llawn</string>
+  <string name="clean_bucket_large_title">Ffeiliau mawr</string>
+  <string name="clean_bucket_large_sub">Ffeiliau 25 MB neu fwy</string>
+  <string name="clean_bucket_screenshots_title">Hen sgrinluniau</string>
+  <string name="clean_bucket_screenshots_sub">Sgrinluniau dros 30 diwrnod oed</string>
+  <string name="clean_bucket_groups_meta">%1$s grŵp · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s ffeil · %2$s</string>
+  <string name="clean_bucket_empty">Heb ganfod dim</string>
+  <string name="clean_bucket_detail_empty">Dim byd ar ôl i\'w lanhau yma.</string>
+  <string name="clean_match_exact">Cyfatebiad union</string>
+  <string name="clean_match_similar">%1$s%% yn debyg</string>
+  <string name="clean_reclaim_amount">Rhyddhau %1$s</string>
+  <string name="clean_keep_project">CADW · Ffeil brosiect</string>
+  <string name="clean_keep_quality">CADW · Ansawdd gorau</string>
+  <string name="clean_keep_original">CADW · Gwreiddiol</string>
+  <string name="clean_keep_folder">CADW · Ffolder wedi\'i threfnu</string>
+  <string name="clean_keep_name">CADW · Enw gwreiddiol</string>
+  <string name="clean_keep_larger">CADW · Ffeil fwy</string>
+  <string name="clean_select_extras">Dewis rhai ychwanegol</string>
+  <string name="clean_clear_selection">Clirio</string>
+  <string name="clean_trash_cta">Symud %1$s i\'r Bin (%2$s)</string>
+  <string name="clean_trashing">Yn symud i\'r Bin…</string>
+  <string name="clean_trash_confirm_title">Symud %1$s ffeil i\'r Bin?</string>
+  <string name="clean_trash_confirm_body">Mae hyn yn rhyddhau %1$s. Gellir adfer ffeiliau a symudir i\'r Bin o Fin eich ffôn am 30 diwrnod.</string>
+  <string name="clean_trash_confirm_direct_body">Mae hyn yn dileu %1$s o ffeiliau na allant ddefnyddio Bin y system yn barhaol. Gwiriwch eich dewis cyn parhau.</string>
+  <string name="clean_trash_confirm_action">Symud i\'r Bin</string>
+  <string name="clean_trash_cancel">Canslo</string>
+  <string name="clean_trash_done">Wedi symud %1$s ffeil i\'r Bin (wedi rhyddhau %2$s).</string>
+  <string name="clean_trash_partial_error">Ni fu modd symud %1$s ffeil. Gwiriwch fynediad storfa a rhowch gynnig arall arni.</string>
+  <string name="organize_folder_label">Ffolder</string>
+  <string name="organize_choose_folder">Dewis ffolder</string>
+  <string name="organize_strategy_short_smart">Clyfar</string>
+  <string name="organize_strategy_short_type">Math</string>
+  <string name="organize_strategy_short_date">Dyddiad</string>
+  <string name="clean_preview_action">Rhagolwg o\'r ffeil</string>
+  <string name="clean_preview_open_external">Agor mewn ap</string>
+  <string name="clean_preview_share">Rhannu</string>
+  <string name="clean_preview_close">Cau</string>
+  <string name="clean_preview_private_title">Llun preifat wedi\'i guddio</string>
+  <string name="clean_preview_private_reveal">Tapiwch i ddatgelu</string>
+  <string name="clean_preview_unavailable">Nid yw rhagolwg gweledol ar gael ar gyfer y math hwn o ffeil.</string>
+  <string name="clean_bucket_one_group">1 grŵp · %1$s</string>
+  <string name="clean_bucket_one_file">1 ffeil · %1$s</string>
+  <string name="clean_badge_keep_short">CADW</string>
+  <string name="clean_reason_project_short">Ffeil brosiect</string>
+  <string name="clean_reason_quality_short">Ansawdd gorau</string>
+  <string name="clean_reason_original_short">Gwreiddiol</string>
+  <string name="clean_reason_folder_short">Ffolder wedi\'i threfnu</string>
+  <string name="clean_reason_name_short">Enw gwreiddiol</string>
+  <string name="clean_reason_larger_short">Ffeil fwy</string>
+  <string name="clean_compare_action">Cymharu</string>
+  <string name="clean_compare_title">Cymharu lluniau</string>
+  <string name="clean_compare_top_label">BRIG</string>
+  <string name="clean_compare_bottom_label">GWAELOD</string>
+  <string name="clean_compare_copy_of">Copi %1$s o %2$s</string>
+  <string name="clean_compare_pinch_hint">Pinsiwch i gyd-chwyddo</string>
+  <string name="clean_compare_keep_top">Cadw\'r brig</string>
+  <string name="clean_compare_keep_bottom">Cadw\'r gwaelod</string>
+  <string name="clean_compare_keep_both">Cadw\'r ddau</string>
+  <string name="clean_compare_zoom_reset">Ailosod chwyddo</string>
+  <string name="clean_tile_select_trash">Dewis ar gyfer y Bin</string>
+  <string name="clean_tile_selected_trash">Wedi\'i ddewis ar gyfer y Bin</string>
+  <string name="clean_section_visual_media">Lluniau &amp; fideos</string>
+  <string name="clean_section_other_files">Dogfennau &amp; ffeiliau eraill</string>
+  <string name="clean_deselect_all">Dad-ddewis popeth</string>
+  <string name="clean_select_duplicates">Dewis dyblygiadau</string>
+  <string name="clean_select_all">Dewis popeth</string>
+  <string name="blur_first_hint">Mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn cymylu rhagolygon a allai fod yn breifat. Tapiwch i ddangos. Gallwch ddiffodd hyn yn Gosodiadau.</string>
+  <string name="models_eyebrow">Un lawrlwythiad</string>
+  <string name="models_title">Cael y modelau chwilio</string>
+  <string name="models_body">Defnyddiwch Wi-Fi os gallwch: un ffeil o %1$d MB, wedi\'i lawrlwytho unwaith. Mae enwau a geiriau\'n gweithio yn syth. Mae chwilio yn ôl ystyr yn gwella wrth i <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ddysgu, orau ar ôl noson ar y gwefrydd.</string>
+  <string name="models_get">Cael y modelau (%1$d MB)</string>
+  <string name="models_search_installed">Mae\'r model chwilio wedi\'i osod.</string>
+  <string name="models_missing_packs">Mae\'r model chwilio wedi\'i osod. Pecynnau ar goll: %1$s.</string>
+  <string name="models_missing_full_bundle">Nid yw lawrlwythiadau ar wahân ar gyfer y pecynnau hyn ar gael yma. Cewch y pecyn llawn i\'w hychwanegu.</string>
+  <string name="models_get_full_bundle">Cael y pecyn llawn (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Ni fu modd defnyddio\'r ffeil a lawrlwythwyd. Mae\'ch model chwilio presennol yn dal yn ei le.</string>
+  <string name="models_choose">Dewis y ffeil</string>
+  <string name="models_hint_choose">Eisoes â\'r ffeil? Dewiswch hi o\'ch ffôn.</string>
+  <string name="models_hint_access">Mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn ychwanegu\'r ffeil ar ei ben ei hun pan fydd yn gorffen lawrlwytho, unwaith y byddwch yn caniatáu mynediad at eich ffeiliau. Neu defnyddiwch Dewis y ffeil.</string>
+  <string name="models_hint_wait">Mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn ychwanegu\'r ffeil ar ei ben ei hun pan fydd y lawrlwythiad yn gorffen. Gallwch ddechrau nawr.</string>
+  <string name="models_no_browser">Ni chanfuwyd porwr ar y ffôn hwn. Copïwch y ffeil arno mewn ffordd arall, yna dewiswch hi yma.</string>
+  <string name="models_downloading">Yn lawrlwytho… %1$s hyd yn hyn</string>
+  <string name="models_installing_pct">Yn gwirio ac yn ychwanegu\'r modelau… %1$d%%</string>
+  <string name="models_installing">Yn gwirio ac yn ychwanegu\'r modelau…</string>
+  <string name="models_cancel">Canslo</string>
+  <string name="models_done">Mae\'r modelau wedi\'u gosod. Mae chwilio\'n barod.</string>
+  <string name="models_done_already">Mae\'r modelau eisoes wedi\'u gosod.</string>
+  <string name="models_ok">Iawn</string>
+  <string name="models_free_question">Tynnu\'r ffeil a lawrlwythwyd i ryddhau %1$s?</string>
+  <string name="models_free_yes">Ie, tynnu</string>
+  <string name="models_free_no">Na, cadw</string>
+  <string name="models_try_again">Rhoi cynnig arall arni</string>
+  <string name="models_refused_wrong_class">Mae\'r ffeil hon ar gyfer math gwahanol o ffôn. Defnyddiwch Cael y modelau i lawrlwytho\'r un ar gyfer y ffôn hwn.</string>
+  <string name="models_refused_damaged">Mae\'r ffeil a lawrlwythwyd wedi\'i difrodi, felly ni ddefnyddiodd <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hi. Lawrlwythwch hi eto, yna rhowch gynnig arall arni.</string>
+  <string name="models_refused_incomplete">Ni orffennodd y lawrlwythiad. Tapiwch y botwm lawrlwytho eto i adael i\'ch porwr barhau ag ef.</string>
+  <string name="models_refused_incomplete_progress">Cyrhaeddodd %1$d o %2$d MB.</string>
+  <string name="models_refused_unreadable">Ni fu modd agor y ffeil. Gwiriwch ei bod yn dal ar eich ffôn, yna rhowch gynnig arall arni.</string>
+  <string name="models_refused_not_signed">Ni allodd <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gadarnhau bod y ffeil hon yn ddilys, felly ni ddefnyddiodd hi. Defnyddiwch Cael y modelau i\'w lawrlwytho eto.</string>
+  <string name="models_refused_older">Mae\'r ffeil hon yn hŷn na\'r modelau sydd eisoes ar y ffôn hwn, felly cadwodd <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> y rhai mwyaf newydd.</string>
+  <string name="models_refused_no_space">Nid oes digon o le rhydd ar y ffôn hwn. Rhyddhewch tua %1$d MB, yna rhowch gynnig arall arni.</string>
+  <string name="models_refused_cancelled">Wedi stopio. Ni newidiwyd dim.</string>
+  <string name="models_choice_title">Dewis faint i\'w lawrlwytho</string>
+  <string name="models_choice_standard">Safonol: %1$d MB (argymhellir)</string>
+  <string name="models_choice_standard_hint">Y chwilio gorau ym mhob iaith, llais mewn fideos a nodiadau llais.</string>
+  <string name="models_choice_save">Arbed data: %1$d MB</string>
+  <string name="models_choice_save_hint">Chwilio Saesneg yr un mor dda; chwilio lluniau yn Luganda a Swahili yn wannach; dim llais mewn fideos na nodiadau llais. Gallwch ychwanegu\'r gweddill yn hwyrach.</string>
+  <string name="models_choice_switch_standard">Defnyddio Safonol (%1$d MB)</string>
+  <string name="models_choice_switch_save">Defnyddio Arbed data (%1$d MB)</string>
+  <string name="models_pack_title">Eich pecyn modelau</string>
+  <string name="models_pack_save_body">Mae gennych y pecyn Arbed data. Mae chwilio Saesneg yr un mor dda; mae chwilio lluniau yn Luganda a Swahili yn wannach, ac ni ddarllenir fideos na nodiadau llais ar gyfer llais.</string>
+  <string name="models_pack_standard_body">Mae gennych y pecyn Safonol: y chwilio gorau ym mhob iaith, a llais mewn fideos a nodiadau llais.</string>
+  <string name="models_pack_upgrade_note">Mae ychwanegu\'r pecyn Safonol yn gwneud i <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ddarllen eich ffeiliau eto gyda\'r model gwell. Mae\'ch rhestr ffeiliau\'n aros: mae chwilio yn ôl enw ffeil a dod o hyd i luniau drwy gipolwg cyflym yn parhau i weithio yn y cyfamser. Mae geiriau mewn dogfennau a sgrinluniau, a chwilio yn ôl ystyr, yn dod yn ôl wrth i bob ffeil gael ei darllen eto, orau tra bydd y ffôn yn gwefru.</string>
+  <string name="models_pack_get_standard">Cael y pecyn Safonol (%1$d MB)</string>
+  <string name="models_pack_upgraded">Mae\'r pecyn Safonol wedi\'i osod. Caewch <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ac agorwch ef eto i ddechrau ei ddefnyddio. Yna bydd yn darllen eich ffeiliau eto gyda\'r model gwell. Mae enwau ffeiliau a chwilio lluniau cyflym yn parhau i weithio yn y cyfamser; daw geiriau mewn dogfennau a sgrinluniau yn ôl wrth i ffeiliau gael eu darllen.</string>
+  <string name="models_update_title">Mae model gwell ar gael</string>
+  <string name="models_update_body_reread">Mae ei ychwanegu\'n gwneud i <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ddarllen eich ffeiliau eto. Mae hynny\'n digwydd tra bydd y ffôn yn gwefru, ac mae chwilio\'n parhau i weithio yn y cyfamser.</string>
+  <string name="models_update_body_light">Nid yw ei ychwanegu\'n gwneud i <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ddarllen eich ffeiliau eto.</string>
+  <string name="models_update_get">Cael y diweddariad (%1$d MB)</string>
+  <string name="models_update_not_now">Nid nawr</string>
+  <string name="err_out_of_memory">Aeth <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn brin o gof ar gyfer y weithred hon. Rhowch gynnig ar ffolder lai neu caewch apiau eraill a rhowch gynnig arall arni.</string>
+  <string name="err_permission_denied">Nid oes gan <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ganiatâd i gael mynediad at un o\'r ffeiliau neu\'r ffolderi hynny.</string>
+  <string name="err_file_missing">Symudwyd neu tynnwyd un o\'r ffeiliau hynny cyn y gallai <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> orffen.</string>
+  <string name="err_disk_full">Mae\'r storfa hon yn llawn. Rhyddhewch ychydig o le a rhowch gynnig arall arni.</string>
+  <string name="err_index_busy">Mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn brysur yn diweddaru\'ch llyfrgell. Arhoswch eiliad a rhowch gynnig arall arni.</string>
+  <string name="err_generic_action_failed">Aeth rhywbeth o\'i le. Arhoswch eiliad a rhowch gynnig arall arni.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Chwilio llais</string>
+  <string name="pack_speech_benefit">Yn dod o hyd i\'r hyn a ddywedwyd mewn fideos a nodiadau llais: y ffeil iawn yn gyntaf %1$d%% o\'r amser yn lle %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="zero">Yn ychwanegu tua %1$d eiliad fesul munud o fideo wrth ddarllen. Llais Saesneg yn unig am y tro.</item>
+    <item quantity="one">Yn ychwanegu tua %1$d eiliad fesul munud o fideo wrth ddarllen. Llais Saesneg yn unig am y tro.</item>
+    <item quantity="two">Yn ychwanegu tua %1$d eiliad fesul munud o fideo wrth ddarllen. Llais Saesneg yn unig am y tro.</item>
+    <item quantity="few">Yn ychwanegu tua %1$d eiliad fesul munud o fideo wrth ddarllen. Llais Saesneg yn unig am y tro.</item>
+    <item quantity="many">Yn ychwanegu tua %1$d eiliad fesul munud o fideo wrth ddarllen. Llais Saesneg yn unig am y tro.</item>
+    <item quantity="other">Yn ychwanegu tua %1$d eiliad fesul munud o fideo wrth ddarllen. Llais Saesneg yn unig am y tro.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Cipolwg cyflym ar luniau</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="zero">Yn gwneud eich oriel gyfan yn chwiliadwy yn ôl ystyr o fewn munudau yn lle oriau: tua %1$s llun yr awr yn lle %2$d ar ffôn sylfaenol (chwiliadau Saesneg). Mae manylder llawn yn dal i lenwi y tu ôl iddo.</item>
+    <item quantity="one">Yn gwneud eich oriel gyfan yn chwiliadwy yn ôl ystyr o fewn munudau yn lle oriau: tua %1$s llun yr awr yn lle %2$d ar ffôn sylfaenol (chwiliadau Saesneg). Mae manylder llawn yn dal i lenwi y tu ôl iddo.</item>
+    <item quantity="two">Yn gwneud eich oriel gyfan yn chwiliadwy yn ôl ystyr o fewn munudau yn lle oriau: tua %1$s lun yr awr yn lle %2$d ar ffôn sylfaenol (chwiliadau Saesneg). Mae manylder llawn yn dal i lenwi y tu ôl iddo.</item>
+    <item quantity="few">Yn gwneud eich oriel gyfan yn chwiliadwy yn ôl ystyr o fewn munudau yn lle oriau: tua %1$s llun yr awr yn lle %2$d ar ffôn sylfaenol (chwiliadau Saesneg). Mae manylder llawn yn dal i lenwi y tu ôl iddo.</item>
+    <item quantity="many">Yn gwneud eich oriel gyfan yn chwiliadwy yn ôl ystyr o fewn munudau yn lle oriau: tua %1$s llun yr awr yn lle %2$d ar ffôn sylfaenol (chwiliadau Saesneg). Mae manylder llawn yn dal i lenwi y tu ôl iddo.</item>
+    <item quantity="other">Yn gwneud eich oriel gyfan yn chwiliadwy yn ôl ystyr o fewn munudau yn lle oriau: tua %1$s o luniau yr awr yn lle %2$d ar ffôn sylfaenol (chwiliadau Saesneg). Mae manylder llawn yn dal i lenwi y tu ôl iddo.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Chwiliadau Saesneg yn unig: mae chwiliadau mewn ieithoedd eraill yn aros am y darllen llawn. Mae darllen llawn yn rhedeg tua %1$d%% yn arafach tra bydd yn gweithio, ac yn defnyddio ychydig o gof ychwanegol wrth ddarllen.</string>
+  <string name="pack_privacy_name">Cymylu rhagolygon sy\'n edrych yn breifat</string>
+  <string name="pack_privacy_benefit">Yn cymylu rhagolwg bach llun sy\'n edrych yn breifat (noethni, dillad isaf), fel bod cipolwg dros eich ysgwydd yn dangos llai. Tapiwch ragolwg i\'w ddatgelu. Cymylu\'n unig y mae\'n ei wneud: ni chuddir nac ni symudir dim yn y canlyniadau.</string>
+  <string name="pack_privacy_cost">Gall fod yn anghywir i\'r ddau gyfeiriad, a gall lluniau iechyd (brech, mam yn bwydo ar y fron) gael eu cymylu. Yn darllen lluniau yn y cefndir wrth wefru, ac yn arafu darllen llawn tua %1$d%% tra bydd yn gweithio.</string>
+  <string name="pack_privacy_recommended">Argymhellir os ydych yn defnyddio\'r panel chwilio cyflym</string>
+  <string name="pack_how_to_add_downloads">Nid yw <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> byth yn mynd ar-lein, felly ni all lawrlwytho hwn ar ei ben ei hun. Cewch y ffeil %1$s (%2$s) gan Crane AI Labs a\'i chopïo i ffolder Lawrlwythiadau\'r ffôn hwn. Yna tapiwch Gosod: mae <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> yn gwirio\'r ffeil ac yn ei hychwanegu. Gallwch ddileu\'r .zip wedyn.</string>
+  <string name="pack_how_to_add_play">Bydd Play yn darparu %1$s (%2$s) pan fyddwch yn tapio Gosod. Dim byd arall i\'w wneud.</string>
+  <string name="notif_channel_name">Yn dysgu\'ch ffôn</string>
+  <string name="notif_title">Mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn dysgu\'ch ffôn</string>
+  <string name="notif_getting_ready">Yn paratoi…</string>
+  <string name="notif_reading_photo">Yn darllen llun</string>
+  <string name="notif_reading_screenshot">Yn darllen sgrinlun</string>
+  <string name="notif_reading_video">Yn darllen fideo</string>
+  <string name="notif_reading_document">Yn darllen dogfen</string>
+  <string name="notif_reading_recording">Yn darllen recordiad</string>
+  <string name="notif_reading_file">Yn darllen ffeil</string>
+  <string name="notif_waiting_polite">Yn aros tra byddwch yn defnyddio\'ch ffôn</string>
+  <string name="notif_waiting_other_app">Yn aros tra byddwch yn defnyddio ap arall</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Yn agor eich mynegai</string>
+  <string name="index_opening_detail">Bydd canlyniadau\'n ymddangos pan fydd y mynegai\'n barod.</string>
+  <string name="open_problem_title">Ni allodd <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> agor ei fynegai; yn ailgeisio</string>
+  <string name="open_problem_busy">Mae tasg arall yn ei ddefnyddio. Bydd yn rhoi cynnig arall arni cyn bo hir.</string>
+  <string name="open_problem_storage_full">Mae storfa\'r ffôn yn llawn. Bydd yn rhoi cynnig arall arni cyn bo hir.</string>
+  <string name="open_problem_io">Ni allodd y ffôn ei ddarllen. Bydd yn rhoi cynnig arall arni cyn bo hir.</string>
+  <string name="open_problem_memory">Mae\'r ffôn yn brin o gof. Bydd yn rhoi cynnig arall arni cyn bo hir.</string>
+  <string name="open_problem_other">Bydd yn rhoi cynnig arall arni cyn bo hir.</string>
+  <string name="open_problem_detail">Mae\'ch canlyniadau blaenorol yn ddiogel ac ni ddilewyd dim. Mae\'n rhoi cynnig arall arni ar ei ben ei hun, neu tapiwch Rhoi cynnig arall arni.</string>
+  <string name="keep_action">Dal ati i ddysgu nawr</string>
+  <string name="keep_action_hint">Yn cadw\'r sgrin ymlaen, yn pylu, fel y gall <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ddysgu pan nad ydych yn defnyddio\'r ffôn. Orau ar y gwefrydd. Mae\'r ffôn yn aros wedi\'i ddatgloi tra bydd yn rhedeg, felly gwnewch hyn mewn man yr ymddiriedwch ynddo yn unig.</string>
+  <string name="keep_heading">Mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn dysgu\'ch ffeiliau</string>
+  <string name="keep_counts">%1$s o %2$s ffeil wedi\'u deall</string>
+  <string name="keep_time_left">Amser ar ôl: %1$s</string>
+  <string name="keep_time_unknown">Yn cyfrifo faint o amser mae hyn yn ei gymryd</string>
+  <string name="keep_charging">Yn gwefru</string>
+  <string name="keep_on_battery">Ddim yn gwefru. Mae\'n mynd yn gyflymach ar y gwefrydd.</string>
+  <string name="keep_unlocked">Mae\'r sgrin yn aros ymlaen a\'r ffôn wedi\'i ddatgloi tra bydd <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn dysgu. Gadewch ef mewn man yr ymddiriedwch ynddo yn unig.</string>
+  <string name="keep_tap_to_stop">Tapiwch unrhyw le i stopio</string>
+  <string name="keep_stop_done_title">Popeth wedi\'i wneud</string>
+  <string name="keep_stop_done">Mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> wedi dysgu\'ch holl ffeiliau. Mae chwilio\'n eu hadnabod nawr.</string>
+  <string name="keep_stop_battery_title">Wedi stopio: mae\'r batri\'n isel</string>
+  <string name="keep_stop_battery">Mae\'r batri o dan 20 y cant. Plygiwch y gwefrydd i mewn, yna dechreuwch eto o\'r sgrin gynnydd.</string>
+  <string name="keep_stop_hot_title">Wedi stopio: mae\'r ffôn yn gynnes</string>
+  <string name="keep_stop_hot">Aeth y ffôn yn rhy gynnes, felly stopiodd <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> i adael iddo oeri. Gallwch ddechrau eto\'n hwyrach.</string>
+  <string name="keep_stop_unplugged_title">Wedi stopio: dad-blygiwyd y gwefrydd</string>
+  <string name="keep_stop_unplugged">Plygiwch y gwefrydd yn ôl i mewn, yna dechreuwch eto o\'r sgrin gynnydd.</string>
+  <string name="keep_stop_charger_title">Yn aros am y gwefrydd</string>
+  <string name="keep_stop_charger">Ar y batri, dim ond y gwaith ysgafn y mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn ei wneud, ac mae hynny wedi\'i wneud. Plygiwch y gwefrydd i mewn, yna dechreuwch eto.</string>
+  <string name="keep_stop_paused_title">Wedi stopio: mae dysgu wedi\'i oedi</string>
+  <string name="keep_stop_paused">Agorwch y sgrin gynnydd yn <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> i weld pam a pharhau.</string>
+  <string name="keep_screen_will_sleep">Bydd y sgrin nawr yn diffodd ar ei phen ei hun fel arfer.</string>
+  <string name="keep_close">Cau</string>
+  <string name="section_photos_videos_count">Lluniau a fideos (%1$d)</string>
+  <string name="scope_add_files">Ychwanegu ffeiliau</string>
+  <string name="scope_added_files_one">Ychwanegwyd 1 ffolder o\'r ffeiliau a ddewiswyd</string>
+  <string name="scope_added_files_many">Ychwanegwyd %1$d ffolder o\'r ffeiliau a ddewiswyd</string>
+  <string name="scope_added_files_partial">Ychwanegwyd %1$d ffolder; hepgorwyd %2$d ffeil heb gefnogaeth neu yn y cwmwl.</string>
+  <string name="scope_add_files_bad">Ni fu modd darllen y ffolder ar gyfer y ffeiliau hynny. Dewiswch ffeiliau a gedwir ar y ddyfais hon, nid eitemau cwmwl yn unig.</string>
+  <string name="action_more_for_file">Mwy o weithredoedd ar gyfer %1$s</string>
+  <string name="action_open_containing_folder">Agor ffolder cynnwys</string>
+  <string name="action_copy_file_path">Copïo llwybr y ffeil</string>
+  <string name="action_open_with">Agor gyda…</string>
+  <string name="snack_path_copied">Llwybr y ffeil wedi\'i gopïo</string>
+  <string name="snack_no_folder_app">Ni chanfuwyd ap rheolwr ffeiliau i agor y ffolder hon.</string>
+  <string name="report_copy">Copïo adroddiad</string>
+  <string name="report_copied">Adroddiad wedi\'i gopïo</string>
+  <string name="player_play">Chwarae</string>
+  <string name="player_pause">Oedi</string>
+  <string name="player_rewind_10">Yn ôl 10 eiliad</string>
+  <string name="player_forward_10">Ymlaen 10 eiliad</string>
+  <string name="player_jump_match">Neidio i %1$s</string>
+  <string name="player_open_external">Agor mewn ap</string>
+  <string name="player_error">Ni fu modd chwarae\'r ffeil hon yma.</string>
+  <string name="player_loading">Yn llwytho chwarae…</string>
+  <string name="player_seek_position">Safle chwarae</string>
+  <string name="action_preview">Rhagolwg</string>
+  <string name="action_show_preview">Dangos rhagolwg</string>
+  <string name="preview_loading">Yn llwytho rhagolwg…</string>
+  <string name="preview_unavailable">Nid yw rhagolwg ar gael ar gyfer y ffeil hon.</string>
+  <string name="preview_empty">Mae\'r ffeil hon yn wag.</string>
+  <string name="preview_truncated">Yn dangos y %1$d rhes gyntaf</string>
+  <string name="preview_bytes_truncated">Yn dangos rhan gyntaf y ffeil hon</string>
+  <string name="preview_rows_cols">%1$d rhes · %2$d colofn</string>
+  <string name="lock_title">Mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ar glo</string>
+  <string name="lock_body">Datglowch gydag olion bysedd, wyneb, PIN neu batrwm eich ffôn.</string>
+  <string name="lock_button">Datgloi</string>
+  <string name="quick_device_locked">Datglowch eich ffôn i chwilio.</string>
+  <string name="lock_prompt_title">Datgloi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Defnyddiwch glo sgrin eich ffôn</string>
+  <string name="settings_section_privacy">Preifatrwydd</string>
+  <string name="privacy_lock_title">Cloi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Gofyn am eich olion bysedd, wyneb, PIN neu batrwm cyn dangos dim.</string>
+  <string name="privacy_lock_needs_screen_lock">Gosodwch glo sgrin ar eich ffôn yn gyntaf (Gosodiadau, Diogelwch). Mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn defnyddio\'r un datgloi.</string>
+  <string name="privacy_lock_on_prompt">Troi clo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ymlaen</string>
+  <string name="privacy_lock_off_prompt">Diffodd clo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Cloi eto ar ôl</string>
+  <string name="privacy_lock_after_now">Bob tro</string>
+  <string name="privacy_lock_after_minutes">%1$d mun</string>
+  <string name="privacy_lock_after_hint">Pa mor hir y gall <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aros yn y cefndir cyn gofyn eto. Mae hefyd yn cloi pan fydd y sgrin yn diffodd.</string>
+  <string name="privacy_recents_title">Cuddio <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mewn apiau diweddar</string>
+  <string name="privacy_recents_hint">Mae cerdyn <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn mynd yn wag yn rhestr yr apiau diweddar. Cyfaddawd: caiff sgrinluniau o <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> eu rhwystro hefyd.</string>
+  <string name="privacy_show_title">Dangos canlyniadau sensitif</string>
+  <string name="privacy_show_hint">I ffwrdd: mae ffeiliau rydych yn eu marcio\'n sensitif, a ffeiliau mewn ffolderi preifat, yn aros allan o ganlyniadau a\'r panel cyflym nes i chi eu datgloi.</string>
+  <string name="privacy_show_prompt">Dangos canlyniadau sensitif</string>
+  <string name="privacy_pin_note">Gall unrhyw un sy\'n gwybod PIN eich ffôn ddatgelu canlyniadau sensitif. Nid oes gan <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei PIN ei hun.</string>
+  <string name="privacy_no_screen_lock_note">Nid oes gan eich ffôn glo sgrin, felly gall unrhyw un sy\'n ei ddal agor <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a gweld popeth. Gosodwch glo sgrin i\'w ddiogelu.</string>
+  <string name="privacy_folders_title">Ffolderi preifat</string>
+  <string name="privacy_folders_hint">Caiff popeth mewn ffolder breifat ei drin fel sensitif. Yn wahanol i ffolderi a hepgorwyd, mae\'n dal i gael ei ddarllen, fel y gallwch chwilio ynddi ar ôl datgloi.</string>
+  <string name="privacy_folders_empty">Dim ffolderi preifat.</string>
+  <string name="privacy_folders_add">Ychwanegu ffolder breifat</string>
+  <string name="privacy_folders_bad">Ni ellir marcio\'r ffolder honno\'n breifat. Dewiswch ffolder ar brif storfa\'r ffôn.</string>
+  <string name="privacy_folders_remove">Rhoi\'r gorau i drin %1$s fel preifat</string>
+  <string name="privacy_folders_remove_prompt">Gwneud y ffolder yn ddi-breifat</string>
+  <string name="onb_lock_title">Cloi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (dewisol)</string>
+  <string name="onb_lock_body">Gall <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ofyn am olion bysedd, wyneb, PIN neu batrwm eich ffôn cyn dangos dim, fel na all rhywun sy\'n dal eich ffôn chwilio ynddo. Gallwch newid hyn yn Gosodiadau.</string>
+  <string name="onb_lock_action">Troi clo ymlaen</string>
+  <string name="onb_lock_on">Mae\'r clo ymlaen</string>
+  <string name="onb_lock_no_screen_lock">Nid oes gan eich ffôn glo sgrin eto. Gosodwch un yn Gosodiadau\'r ffôn i ddefnyddio hyn.</string>
+  <string name="privacy_hidden_chip">%1$d wedi\'u cuddio</string>
+  <string name="privacy_hidden_action">Dangos</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="zero">Mae %1$d canlyniad sensitif wedi\'i guddio. Tapiwch ddwywaith i ddatgloi a\'u dangos.</item>
+    <item quantity="one">Mae %1$d canlyniad sensitif wedi\'i guddio. Tapiwch ddwywaith i ddatgloi a\'i ddangos.</item>
+    <item quantity="two">Mae %1$d ganlyniad sensitif wedi\'u cuddio. Tapiwch ddwywaith i ddatgloi a\'u dangos.</item>
+    <item quantity="few">Mae %1$d chanlyniad sensitif wedi\'u cuddio. Tapiwch ddwywaith i ddatgloi a\'u dangos.</item>
+    <item quantity="many">Mae %1$d chanlyniad sensitif wedi\'u cuddio. Tapiwch ddwywaith i ddatgloi a\'u dangos.</item>
+    <item quantity="other">Mae %1$d o ganlyniadau sensitif wedi\'u cuddio. Tapiwch ddwywaith i ddatgloi a\'u dangos.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Canlyniadau sensitif yn cael eu dangos</string>
+  <string name="privacy_shown_action">Cuddio</string>
+  <string name="privacy_reveal_title">Dangos canlyniadau sensitif</string>
+  <string name="privacy_reveal_subtitle">Defnyddiwch glo sgrin eich ffôn</string>
+  <string name="action_mark_sensitive">Marcio\'n sensitif</string>
+  <string name="action_unmark_sensitive">Ddim yn sensitif</string>
+  <string name="snack_marked_sensitive">Wedi\'i farcio\'n sensitif. Mae wedi\'i guddio o\'r canlyniadau nawr.</string>
+  <string name="snack_unmarked_sensitive">Ddim yn sensitif mwyach.</string>
+  <string name="sensitive_share_title">Rhannu eitem sensitif?</string>
+  <string name="sensitive_share_body">Fe farcioch hon yn sensitif. Gall pwy bynnag sy\'n ei derbyn ei chadw a\'i hanfon ymlaen.</string>
+  <string name="sensitive_share_confirm">Rhannu</string>
+  <string name="sensitive_copy_title">Copïo eitem sensitif?</string>
+  <string name="sensitive_copy_body">Fe farcioch hon yn sensitif. Mae unrhyw beth y byddwch yn ei gludo ynddo yn derbyn y ffeil ei hun.</string>
+  <string name="sensitive_copy_confirm">Copïo</string>
+  <string name="sensitive_cancel">Canslo</string>
+  <string name="settings_section_previews">Rhagolygon</string>
+  <string name="settings_blur_title">Cymylu rhagolygon sy\'n edrych yn breifat</string>
+  <string name="settings_blur_hint">Awtomatig, felly gall fod yn anghywir. Dim ond y llun bach sy\'n cael ei gymylu; mae\'r ffeil yn dal i gael ei chanfod. Tapiwch y llygad i\'w dangos.</string>
+  <string name="settings_blur_panel_title">Cymylu mewn chwilio cyflym</string>
+  <string name="settings_blur_panel_hint">Awtomatig, felly gall fod yn anghywir. Ymlaen yn ddiofyn yma, oherwydd bod y panel yn agor dros apiau eraill. Mae dangos llun yn gofyn am ddatgloi\'ch ffôn.</string>
+  <string name="settings_blur_needs_pack">Angen yr ychwanegyn \"Cymylu rhagolygon sy\'n edrych yn breifat\", isod. Nes y caiff ei ychwanegu, ni chymylir dim.</string>
+  <string name="action_show_picture">Dangos llun</string>
+  <string name="preview_hidden">rhagolwg wedi\'i guddio, gallai fod yn breifat</string>
+  <string name="preview_checking">rhagolwg wedi\'i guddio nes y caiff ei wirio</string>
+  <string name="quick_unlock_to_show">Datglowch eich ffôn i ddangos y llun hwn.</string>
+  <string name="quick_name">Chwilio cyflym</string>
+  <string name="quick_shortcut_long">Chwilio cyflym yn eich ffeiliau</string>
+  <string name="quick_widget_hint">Chwilio\'ch ffeiliau</string>
+  <string name="quick_widget_description">Bar chwilio sy\'n agor chwilio cyflym <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dros yr ap rydych ynddo.</string>
+  <string name="quick_hint">Chwilio\'ch ffeiliau</string>
+  <string name="quick_close">Cau chwilio cyflym</string>
+  <string name="quick_clear">Clirio</string>
+  <string name="quick_nothing">Heb ddod o hyd i ddim ar gyfer “%1$s”.</string>
+  <string name="quick_nothing_incomplete">Mae <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn dal i ddysgu\'ch ffeiliau, felly gallai hyn newid.</string>
+  <string name="quick_not_set_up">Nid yw <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> wedi darllen eich ffeiliau eto. Agorwch <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> i ddechrau.</string>
+  <string name="quick_open_findr">Agor <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Yn chwilio am ystyr…</string>
+  <string name="quick_copied">Wedi\'i gopïo. Gludwch ef yn y sgwrs.</string>
+  <string name="quick_copy_failed">Ni fu modd copïo\'r ffeil hon.</string>
+  <string name="quick_no_app">Ni all unrhyw ap agor y ffeil hon.</string>
+  <string name="quick_add_tile_title">Ychwanegu Chwilio cyflym at eich gosodiadau cyflym?</string>
+  <string name="quick_add_tile_body">Yna gallwch chwilio\'ch ffeiliau o unrhyw ap gyda dau swipe.</string>
+  <string name="quick_add_tile_yes">Ychwanegu teilsen</string>
+  <string name="quick_add_tile_no">Nid nawr</string>
+  <string name="quick_widget_hint_expanded">Chwilio lluniau, PDFau, llais…</string>
+  <string name="quick_widget_chip_photos">Lluniau</string>
+  <string name="quick_widget_chip_docs">PDFau</string>
+  <string name="quick_widget_chip_screens">Sgriniau</string>
+  <string name="quick_widget_chip_voice">Llais</string>
+  <string name="quick_widget_chip_video">Fideo</string>
+  <string name="quick_full_app">Ap llawn</string>
+  <string name="quick_settings_card_title">Chwilio o\'ch sgrin gartref</string>
+  <string name="quick_settings_card_body">Ychwanegwch far chwilio at eich sgrin gartref i ddod o hyd i luniau, derbynebau a nodiadau o unrhyw ap.</string>
+  <string name="quick_settings_add_widget">Ychwanegu at y Sgrin Gartref</string>
+  <string name="quick_settings_add_tile">Ychwanegu teilsen Gosodiadau Cyflym</string>
+  <string name="quick_settings_pin_manual_hint">Pwyswch yn hir ar eich sgrin gartref, agorwch Gynorthwywyr (Widgets), a dewiswch <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Gwiriwch eich sgrin gartref i osod y bar chwilio.</string>
+  <string name="quick_settings_tile_added">Ychwanegwyd y deilsen chwilio cyflym.</string>
+  <string name="quick_share_action">Rhannu</string>
+  <string name="quick_calc_label">Canlyniad</string>
+  <string name="quick_calc_copy">Copïo</string>
+  <string name="quick_calc_copied">Wedi\'i gopïo</string>
+  <string name="settings_storage_remove_named">Tynnu <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Dangos testun llawn <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Cuddio testun llawn <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Problem</string>
+  <string name="action_find_similar">Dod o hyd i rai tebyg</string>
+  <string name="action_find_similar_help">Mae Dod o hyd i rai tebyg yn dangos lluniau sy\'n edrych yn debyg i hwn.</string>
+  <string name="similar_chip">Tebyg i %1$s</string>
+  <string name="similar_remove">Rhoi\'r gorau i chwilio am rai tebyg</string>
+  <string name="similar_nothing_body">Nid oes dim yn eich ffeiliau\'n edrych yn debyg i %1$s eto.</string>
+  <string name="sort_best">Cyfatebiad gorau</string>
+  <string name="sort_newest">Dyddiad addasu (mwyaf newydd)</string>
+  <string name="sort_oldest">Dyddiad addasu (hynaf)</string>
+  <string name="sort_created_newest">Dyddiad creu (mwyaf newydd)</string>
+  <string name="sort_created_oldest">Dyddiad creu (hynaf)</string>
+  <string name="sort_largest">Mwyaf</string>
+  <string name="sort_smallest">Lleiaf</string>
+  <string name="sort_name">A i Z</string>
+  <string name="sort_chip_best">Cyfatebiad</string>
+  <string name="sort_chip_newest">Mwyaf newydd</string>
+  <string name="sort_chip_oldest">Hynaf</string>
+  <string name="sort_chip_created_newest">Crëwyd</string>
+  <string name="sort_chip_created_oldest">Crëwyd</string>
+  <string name="sort_chip_largest">Mwyaf</string>
+  <string name="sort_chip_smallest">Lleiaf</string>
+  <string name="sort_chip_name">Enw</string>
+  <string name="sort_group">Trefnu yn ôl</string>
+  <string name="subtype_group">Math o ffeil</string>
+  <string name="subtype_all">Pob math</string>
+  <string name="subtype_remove">Tynnu hidlydd math o ffeil</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Testun &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Testun / MD</string>
+  <string name="subtype_code_menu">Cod &amp; Data (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Cod / Data</string>
+  <string name="view_mode_group">Modd golwg</string>
+  <string name="view_grid">Grid</string>
+  <string name="view_list">Rhestr</string>
+  <string name="label_modified_short">Add. %1$s</string>
+  <string name="label_created_short">Crëw. %1$s</string>
+  <string name="date_any_time">Dyddiad</string>
+  <string name="date_group">Dyddiad</string>
+  <string name="date_today">Heddiw</string>
+  <string name="date_yesterday">Ddoe</string>
+  <string name="date_this_week">Yr wythnos hon</string>
+  <string name="date_last_week">Yr wythnos diwethaf</string>
+  <string name="date_this_month">Y mis hwn</string>
+  <string name="date_last_month">Y mis diwethaf</string>
+  <string name="date_this_year">Eleni</string>
+  <string name="date_last_year">Llynedd</string>
+  <string name="date_weekend">Penwythnos diwethaf</string>
+  <string name="date_last_night">Neithiwr</string>
+  <string name="date_this_morning">Y bore \'ma</string>
+  <string name="date_this_afternoon">Y prynhawn \'ma</string>
+  <string name="date_this_evening">Heno</string>
+  <string name="date_yesterday_morning">Bore ddoe</string>
+  <string name="date_yesterday_afternoon">Prynhawn ddoe</string>
+  <string name="date_yesterday_evening">Nos ddoe</string>
+  <string name="date_pick_range">Dewis dyddiadau…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Tynnu hidlydd dyddiad</string>
+  <string name="date_from_words">%1$s, o\'ch geiriau chwilio</string>
+  <string name="date_picker_title">Dewiswch y diwrnod cyntaf a\'r olaf</string>
+  <string name="date_picker_ok">Gweithredu</string>
+  <plurals name="date_past_days">
+    <item quantity="zero">Y %d diwrnod diwethaf</item>
+    <item quantity="one">Y %d diwrnod diwethaf</item>
+    <item quantity="two">Y %d ddiwrnod diwethaf</item>
+    <item quantity="few">Y %d diwrnod diwethaf</item>
+    <item quantity="many">Y %d diwrnod diwethaf</item>
+    <item quantity="other">Y %d diwrnod diwethaf</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="zero">Y %d wythnos diwethaf</item>
+    <item quantity="one">Yr %d wythnos diwethaf</item>
+    <item quantity="two">Y %d wythnos diwethaf</item>
+    <item quantity="few">Y %d wythnos diwethaf</item>
+    <item quantity="many">Y %d wythnos diwethaf</item>
+    <item quantity="other">Y %d wythnos diwethaf</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="zero">Y %d mis diwethaf</item>
+    <item quantity="one">Y %d mis diwethaf</item>
+    <item quantity="two">Y %d fis diwethaf</item>
+    <item quantity="few">Y %d mis diwethaf</item>
+    <item quantity="many">Y %d mis diwethaf</item>
+    <item quantity="other">Y %d mis diwethaf</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="zero">Y %d blynedd diwethaf</item>
+    <item quantity="one">Y %d flwyddyn diwethaf</item>
+    <item quantity="two">Y %d flynedd diwethaf</item>
+    <item quantity="few">Y %d blynedd diwethaf</item>
+    <item quantity="many">Y %d blynedd diwethaf</item>
+    <item quantity="other">Y %d blynedd diwethaf</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="zero">%d diwrnod yn ôl</item>
+    <item quantity="one">%d diwrnod yn ôl</item>
+    <item quantity="two">%d ddiwrnod yn ôl</item>
+    <item quantity="few">%d diwrnod yn ôl</item>
+    <item quantity="many">%d diwrnod yn ôl</item>
+    <item quantity="other">%d diwrnod yn ôl</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="zero">%d wythnos yn ôl</item>
+    <item quantity="one">%d wythnos yn ôl</item>
+    <item quantity="two">%d wythnos yn ôl</item>
+    <item quantity="few">%d wythnos yn ôl</item>
+    <item quantity="many">%d wythnos yn ôl</item>
+    <item quantity="other">%d wythnos yn ôl</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="zero">%d mis yn ôl</item>
+    <item quantity="one">%d mis yn ôl</item>
+    <item quantity="two">%d fis yn ôl</item>
+    <item quantity="few">%d mis yn ôl</item>
+    <item quantity="many">%d mis yn ôl</item>
+    <item quantity="other">%d mis yn ôl</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="zero">%d blynedd yn ôl</item>
+    <item quantity="one">%d flwyddyn yn ôl</item>
+    <item quantity="two">%d flynedd yn ôl</item>
+    <item quantity="few">%d blynedd yn ôl</item>
+    <item quantity="many">%d blynedd yn ôl</item>
+    <item quantity="other">%d blynedd yn ôl</item>
+  </plurals>
+  <string name="action_select">Dewis</string>
+  <plurals name="select_count">
+    <item quantity="zero">%d wedi\'u dewis</item>
+    <item quantity="one">%d wedi\'i ddewis</item>
+    <item quantity="two">%d wedi\'u dewis</item>
+    <item quantity="few">%d wedi\'u dewis</item>
+    <item quantity="many">%d wedi\'u dewis</item>
+    <item quantity="other">%d wedi\'u dewis</item>
+  </plurals>
+  <string name="select_all">Dewis popeth</string>
+  <string name="select_none">Dewis dim</string>
+  <string name="select_exit">Rhoi\'r gorau i ddewis</string>
+  <string name="select_share_limit">Gallwch rannu hyd at %d ffeil ar unwaith.</string>
+  <string name="sensitive_share_body_many">Mae rhai o\'r rhain wedi\'u marcio\'n sensitif. Gall pwy bynnag sy\'n eu derbyn eu cadw a\'u hanfon ymlaen.</string>
+  <string name="sensitive_copy_body_many">Mae rhai o\'r rhain wedi\'u marcio\'n sensitif. Mae unrhyw beth y byddwch yn eu gludo ynddo yn derbyn y ffeiliau eu hunain.</string>
+  <string name="snack_marked_sensitive_many">Wedi\'u marcio\'n sensitif. Maent wedi\'u cuddio o\'r canlyniadau nawr.</string>
+  <string name="snack_unmarked_sensitive_many">Wedi\'u dadfarcio. Gallant ymddangos yn y canlyniadau eto.</string>
+  <string name="nothing_in_dates">Heb ddod o hyd i ddim yn %1$s. Rhowch gynnig ar ddyddiad arall.</string>
+  <string name="pack_speech_lg_name">Llais yn Luganda</string>
+  <string name="pack_speech_nyn_name">Llais yn Runyankole</string>
+  <string name="pack_speech_ach_name">Llais yn Acholi</string>
+  <string name="pack_speech_sw_name">Llais yn Swahili</string>
+  <string name="pack_speech_xog_name">Llais yn Lusoga (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Swahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Yn dod o hyd i\'r hyn a ddywedwyd mewn nodiadau llais a fideos %1$s, na all chwilio llais Saesneg eu darllen. Yn ein profion daeth y nodyn llais cywir yn gyntaf %2$d%% o\'r amser, o gymharu â %3$d%% hebddo.</string>
+  <string name="pack_speech_language_cost">Yn darllen llais nad yw\'n Saesneg am yr eildro, felly mae\'r ffeiliau hynny\'n cymryd mwy o amser i\'w darllen, ac nid yw\'n berffaith: disgwyliwch rai geiriau anghywir. Darllenir llais Saesneg yn union fel o\'r blaen. Un iaith lais ar y tro; dim ond wrth weithio y mae angen cof ychwanegol arno.</string>
+  <string name="switch_on">Ymlaen</string>
+  <string name="switch_off">I ffwrdd</string>
+  <string name="language_title">Dewiswch eich iaith</string>
+  <string name="language_intro">Bydd sgriniau <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yn yr iaith hon. Gallwch ei newid yn hwyrach yn Gosodiadau.</string>
+  <string name="language_system">Iaith y ffôn</string>
+  <string name="language_system_hint">Yn dilyn gosodiadau\'ch ffôn</string>
+  <string name="language_preview">Rhagolwg</string>
+  <string name="settings_language">Iaith</string>
+  <plurals name="search_status_so_far">
+    <item quantity="zero">%1$d hyd yn hyn · ystyr mewn eiliad</item>
+    <item quantity="one">%1$d hyd yn hyn · ystyr mewn eiliad</item>
+    <item quantity="two">%1$d hyd yn hyn · ystyr mewn eiliad</item>
+    <item quantity="few">%1$d hyd yn hyn · ystyr mewn eiliad</item>
+    <item quantity="many">%1$d hyd yn hyn · ystyr mewn eiliad</item>
+    <item quantity="other">%1$d hyd yn hyn · ystyr mewn eiliad</item>
+  </plurals>
+  <string name="search_status_words">Geiriau nawr · ystyr mewn eiliad</string>
+  <plurals name="search_status_found">
+    <item quantity="zero">Wedi dod o hyd i %1$d</item>
+    <item quantity="one">Wedi dod o hyd i %1$d</item>
+    <item quantity="two">Wedi dod o hyd i %1$d</item>
+    <item quantity="few">Wedi dod o hyd i %1$d</item>
+    <item quantity="many">Wedi dod o hyd i %1$d</item>
+    <item quantity="other">Wedi dod o hyd i %1$d</item>
+  </plurals>
+  <string name="action_share_file">Rhannu %1$s</string>
+  <string name="action_copy_file">Copïo %1$s</string>
+  <string name="preview_hidden_words">Yn edrych yn breifat · tapiwch i weld</string>
+  <string name="preview_checking_words">Yn gwirio · tapiwch i weld</string>
+  <string name="filter_group">Pa ffeiliau i\'w dangos</string>
+  <string name="typing_learning">Yn dal i ddysgu: %1$s o %2$s · gallai mwy o ganlyniadau ymddangos</string>
+  <string name="typing_learning_charger">Yn dal i ddysgu: %1$s o %2$s · y gweddill wrth wefru</string>
+  <string name="typing_learning_paused">Wedi dysgu %1$s o %2$s hyd yn hyn · gallai mwy o ganlyniadau ymddangos</string>
+  <string name="settings_colours">Lliwiau</string>
+  <string name="colours_sunlight">Golau haul</string>
+  <string name="colours_sunlight_hint">Papur cynnes ac un melyn, hawdd ei ddarllen mewn haul llachar.</string>
+  <string name="colours_wallpaper">Lliwiau\'r papur wal</string>
+  <string name="colours_wallpaper_hint">Yn cymryd ei liwiau o\'ch papur wal, ac yn newid pan fydd hwnnw\'n newid.</string>
+  <string name="settings_brightness">Golau neu dywyll</string>
+  <string name="strip_group">Lluniau o\'r fideo tua %1$s</string>
+  <string name="strip_open_at">Agor y fideo ar %1$s</string>
+  <string name="strip_open_at_match">Agor y fideo ar %1$s, yr eiliad a gyfatebodd</string>
+  <string name="strip_peek_label">Dangos lluniau o gwmpas yr eiliad hon</string>
+  <string name="strip_peek_around">Tua %1$s</string>
+  <string name="strip_peek_hint">Tapiwch lun i agor y fideo yn y fan honno.</string>
+</resources>

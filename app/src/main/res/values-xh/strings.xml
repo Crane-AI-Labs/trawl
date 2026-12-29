@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Uxwebhu</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Ifoto</string>
+  <string name="kind_screenshot">Umfanekiso wesikrini</string>
+  <string name="kind_video">Ividiyo</string>
+  <string name="kind_audio">Isandi</string>
+  <string name="kind_other">Ifayile</string>
+  <string name="filter_all">Zonke</string>
+  <string name="filter_photos">Iifoto</string>
+  <string name="filter_screenshots">Imifanekiso yesikrini</string>
+  <string name="filter_videos">Iividiyo</string>
+  <string name="filter_documents">Amaxwebhu</string>
+  <string name="filter_audio">Isandi</string>
+  <string name="kind_plural_screenshots">Imifanekiso yesikrini</string>
+  <string name="kind_plural_photos">Iifoto</string>
+  <string name="kind_plural_documents">Amaxwebhu nee-PDF</string>
+  <string name="kind_plural_videos">Iividiyo</string>
+  <string name="kind_plural_audio">Isandi</string>
+  <string name="section_photos_videos">Iifoto neevidiyo</string>
+  <string name="section_documents_text">Amaxwebhu nombhalo</string>
+  <string name="section_recent_documents">Amaxwebhu akutshanje</string>
+  <string name="section_recent_photos_videos">Iifoto neevidiyo zakutshanje</string>
+  <string name="badge_page">iphe. %1$d</string>
+  <string name="badge_at_time">kwi-%1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">iphepha eli-%d</item>
+    <item quantity="other">amaphepha angama-%d</item>
+  </plurals>
+  <string name="action_open">Vula</string>
+  <string name="action_share">Yabelana</string>
+  <string name="action_copy">Kopa</string>
+  <string name="action_show_folder">Bonisa kwifolda</string>
+  <string name="action_more">Ezinye izenzo</string>
+  <string name="snack_copied">Ikopiwe</string>
+  <string name="meter_title_not_started">Ayikafundi okwangoku</string>
+  <string name="meter_title_scanning">Ihlola ifowuni yakho</string>
+  <string name="meter_title_indexing">Ifunda iifayile zakho</string>
+  <string name="meter_title_needs_models">Ilinde iimodeli zokukhangela</string>
+  <string name="meter_title_up_to_date">Konke kugqityiwe</string>
+  <string name="meter_title_error">Kukho into engahambanga kakuhle</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iya kuqala yakuba ibona iifayile zakho.</string>
+  <string name="meter_sub_scanning">Kufunyenwe iifayile eziyi-%1$s ukuza kuthi ga ngoku.</string>
+  <string name="meter_sub_names_first">Amagama neengongoma kuqala, ukuze ukwazi ukukhangela kwangoko.</string>
+  <string name="meter_sub_progress_eta">%1$s kweziyi-%2$s ziqondiwe · kusele malunga ne-%3$s</string>
+  <string name="meter_sub_progress_estimating">%1$s kweziyi-%2$s ziqondiwe · ibala ixesha eliseleyo</string>
+  <string name="meter_sub_needs_charger">Amagama neemfihlo ngoku. Intsingiselo iqala xa utshaja.</string>
+  <string name="meter_sub_needs_models">Amagama ayasebenza ngoku. Intsingiselo iqala zakuba iimodeli zikwifowuni yakho.</string>
+  <string name="meter_sub_reembed">Ihlaziya iifoto ngemodeli entsha: %1$s kweziyi-%2$s. Ukukhangela kuyaqhubeka.</string>
+  <string name="meter_sub_reembed_eta">Ihlaziya iifoto ngemodeli entsha: %1$s kweziyi-%2$s · kusele malunga ne-%3$s</string>
+  <string name="meter_sub_reembed_battery">Ihlaziya iifoto ngemodeli entsha: %1$s kweziyi-%2$s. Okuseleyo kuqhubeka xa utshaja.</string>
+  <string name="meter_sub_light_reading">Ifunda iifoto zakho ukuze ukhangele ngokukhawuleza. Umgangatho opheleleyo ugqitywa xa utshaja.</string>
+  <string name="meter_sub_light_done">Konke kuyakhangeleka ngoku. Umgangatho opheleleyo ugqitywa xa utshaja.</string>
+  <string name="meter_sub_paused">%1$s kweziyi-%2$s ziqondiwe. Ukukhangela kusasebenza.</string>
+  <string name="meter_sub_up_to_date">Iifayile eziyi-%1$s zilungele ukukhangelwa.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">Iifayile eziyi-%1$s zilungele ukukhangelwa. Eyi-%2$d ayikwazanga kufundwa, kodwa usengayifumana ngegama.</item>
+    <item quantity="other">Iifayile eziyi-%1$s zilungele ukukhangelwa. Eziyi-%2$d azikwazanga kufundwa, kodwa usengazifumana ngegama.</item>
+  </plurals>
+  <string name="meter_sub_error">Cofa ukuze ubone iinkcukacha.</string>
+  <string name="meter_a11y">%1$s. %2$s. Ipesenti ezingama-%3$d ziqondiwe.</string>
+  <string name="meter_open_details">Bonisa iinkcukacha zokufunda</string>
+  <string name="pause_not_charging">Ilinde itshaja</string>
+  <string name="pause_not_charging_detail">Ukufunda yonke into ngomgangatho opheleleyo kusebenzisa ibhetri eninzi, ngoko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikwenza oko xa ifowuni itshaja. Ukukhangela kuyasebenza okwangoku.</string>
+  <string name="pause_too_hot">Iyaphola</string>
+  <string name="pause_too_hot_detail">Ifowuni ishushu, ngoko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ithatha ikhefu ukuze iyikhusele. Iya kuqhubeka ngokwayo yakuphola ifowuni.</string>
+  <string name="pause_battery_low">Ibhetri iphantsi</string>
+  <string name="pause_battery_low_detail">Ibhetri ingaphantsi kwe-30%%, ngoko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ifunda amagama kuphela ukugcina okuseleyo. Iya kuqhubeka ngokwayo xa ifowuni itshaja.</string>
+  <string name="pause_user">Imiswe nguwe</string>
+  <string name="pause_user_detail">Ukufunda kumisiwe. Ukukhangela kusasebenza kwizinto esele zifundwe yi-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="pause_no_permission">Idinga imvume yokubona iifayile zakho</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ayikwazi kubona iifayile zakho ude uvumele ufikelelo kuzo zonke iifayile. Iyafunda kuphela kwaye ayitshintshi nto.</string>
+  <string name="pause_storage_low">Indawo yokugcina yefowuni iphantse yazala</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> idinga indawo encinci yokugcina isalathiso sayo. Vula indawo kwaye iya kuqhubeka.</string>
+  <string name="action_pause">Misa kancinci</string>
+  <string name="action_resume">Qhubeka</string>
+  <string name="action_read_on_battery">Funda ngebhetri nokuba kunjalo</string>
+  <string name="action_allow_access">Vumela ufikelelo</string>
+  <string name="action_free_space">Vula indawo</string>
+  <string name="action_retry">Zama kwakhona</string>
+  <string name="eta_under_minute">ngaphantsi komzuzu</string>
+  <string name="eta_minutes">%d umz</string>
+  <string name="eta_hours_single">%d iyure</string>
+  <string name="eta_hours_range">%1$d ukuya kwi-%2$d iyure</string>
+  <string name="eta_while_charging">%1$s kwitshaja</string>
+  <string name="sheet_title">Ifunda iifayile zakho</string>
+  <string name="sheet_detail_up_to_date">Zonke iifayile ezinokubonwa yi-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zilungile. Ezintsha ziya kuqatshelwa zisakufika.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yenza uluhlu lweefayile zakho. Oku kuthatha umzuzu okanye emibini.</string>
+  <string name="sheet_detail_light_on_battery">Amagama afundwa ngoku kwaye iifoto zihlolwa ngokukhawuleza, ukuze ukukhangela kusebenze kwangoku. Umgangatho opheleleyo, onika iziphumo ezizezona zilungileyo, ugqitywa xa ifowuni itshaja.</string>
+  <string name="sheet_detail_needs_charger">Amagama afundwa ngoku, ukuze ukukhangela kusebenze kwangoku. Ukuqonda into ekwiifoto nakumaxwebhu kuqala xa ifowuni itshaja.</string>
+  <string name="sheet_detail_needs_models">Amagama afundwa ngoku, ukuze ukukhangela kusebenze kwangoku. Ukuqonda into ekwiifoto nakumaxwebhu kuqala zakuba iimodeli zokukhangela zikwifowuni. Ukutshaja akuyi kuqalisa oko phambi koko.</string>
+  <string name="sheet_detail_indexing">Amagama eza kuqala, ukuze ukukhangela kusebenze phantse kwangoko. Ukuqonda into ekwiifoto nakumaxwebhu kuthatha ixesha elide, kwaye kulungile ukwenziwa ebusuku ifowuni itshaja.</string>
+  <string name="sheet_detail_error">Ukufunda kumile ngokungalindelekanga. Iziphumo zakho zangaphambili zikhuselekile.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ayikaqali ukufunda okwangoku.</string>
+  <string name="sheet_by_kind">Ngohlobo lwefayile</string>
+  <string name="sheet_reading_now">Ifunda ngoku</string>
+  <string name="sheet_resumes_by_itself">Iqhubeka ngokwayo kwakuba kulungisiwe oku.</string>
+  <string name="level_searchable">Iyakhangeleka ngegama nangamagama</string>
+  <string name="level_searchable_hint">Iyakhawuleza. Ikuvumela ufumane ifayile ngoko kubhalwe kuyo.</string>
+  <string name="level_understood">Iqondiwe ngentsingiselo</string>
+  <string name="level_understood_hint">Icotha kancinci. Ikuvumela ufumane ifayile ngoko ithetha ngako.</string>
+  <string name="level_quicklook">Ukujonga ngokukhawuleza: iifoto neevidiyo</string>
+  <string name="level_quicklook_hint">Iyakhawuleza. Imodeli encinci ifumana iifoto ngokwento ekuzo, kukhangelo lwesiNgesi. Iinkcukacha ezipheleleyo zithatha indawo yayo njengoko ifoto nganye iqondwa.</string>
+  <string name="meter_quicklook">Ukujonga ngokukhawuleza: %1$s kweziyi-%3$s iifoto · Iinkcukacha ezipheleleyo: %2$s kweziyi-%3$s</string>
+  <string name="level_a11y">%1$s: %2$s kweziyi-%3$s</string>
+  <string name="count_of">%1$s kweziyi-%2$s</string>
+  <string name="stat_time_left">Ixesha eliseleyo</string>
+  <string name="stat_speed">Isantya</string>
+  <string name="stat_index_size">Ubungakanani besalathiso</string>
+  <string name="stat_model_size">Ubungakanani bemodeli</string>
+  <string name="stat_when_charging">Iqala kwitshaja</string>
+  <string name="stat_estimating">Iyabala</string>
+  <string name="stat_measuring">Iyalinganisa</string>
+  <string name="stat_done">Igqibile</string>
+  <string name="stat_rate_value">iifayile eziyi-%1$s/iyure</string>
+  <string name="onb_next">Okulandelayo</string>
+  <string name="onb_back">Emva</string>
+  <string name="onb_start">Qala i-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> idinga ufikelelo kuzo zonke iifayile ngaphambi kokuba iqale</string>
+  <string name="onb_allow_access">Vumela ufikelelo lweefayile</string>
+  <string name="onb_page_of">Inyathelo %1$d kwi-%2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ifumana amaxwebhu akho, iifoto nemifanekiso yesikrini ngokwento eziyithethayo neziyibonisayo.</string>
+  <string name="welcome_point_ai_body">I-AI eqonda iifayile zakho isebenza kule fowuni. Akukho nto ithunyelwa kwiseva.</string>
+  <string name="welcome_point_reads_title">Ifunda iifayile zakho kuphela</string>
+  <string name="welcome_point_reads_body">Ayize itshintshe, isuse okanye icime nto. Ungacima into eyifundileyo nangaliphi na ixesha.</string>
+  <string name="onb_choose_folders">Khetha iifolda</string>
+  <string name="onb1_eyebrow">Yenzelwe ubumfihlo</string>
+  <string name="onb1_title">Iifayile zakho azize ziyishiye le fowuni.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ifumana amaxwebhu, ii-PDF, imifanekiso yesikrini, iifoto, iimemes neevidiyo ngokwento eziyithethayo neziyibonisayo. Konke oko kwenzeka apha, kule fowuni.</string>
+  <string name="onb1_point_internet_title">Akukho mvume ye-intanethi</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ayikwazi kuqhagamshela kwi-intanethi kwaphela. I-Android ngokwayo iyayinqanda ukuba ithumele nantoni na phandle.</string>
+  <string name="onb1_point_model_title">I-AI ihlala kwifowuni yakho</string>
+  <string name="onb1_point_model_body">Imodeli eqonda iifayile zakho, i-EmbeddingGemma 2 kaGoogle, isebenza kule fowuni. Akukho nto ithunyelwa kwiseva ukuze iqondwe.</string>
+  <string name="onb1_point_delete_title">Nguwe ophetheyo</string>
+  <string name="onb1_point_delete_body">Tsiba nayiphi na ifolda, okanye ucime konke okufundwe yi-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, nangaliphi na ixesha ofuna ngalo.</string>
+  <string name="onb2_eyebrow">Okulandelayo</string>
+  <string name="onb2_title">Ukukhangela kusebenza ngemizuzu. Ukuqonda kuthatha ubusuku.</string>
+  <string name="onb2_step1_title">Kwimizuzu embalwa</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yenza uluhlu lweefayile zakho kwaye ifunde amagama azo namagama abhalwe kuzo. Ungakhangela kwangoko.</string>
+  <string name="onb2_step2_title">Kwi iyure ezilandelayo</string>
+  <string name="onb2_step2_body">Emva koko ifunda into ekwifoto nganye nakuxwebhu ngalunye, ukuze ukhangelo olufana nokuthi “irisithi yefizi zesikolo” lufumane eyona ifanelekileyo nokuba loo magama akabhalwanga kuyo. Lo ngumsebenzi ocothayo kwifowuni.</string>
+  <string name="onb2_step3_title">Ikakhulu xa itshaja</string>
+  <string name="onb2_step3_body">Ukugcina ibhetri yakho, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yenza inxalenye ecothayo kwitshaja. Yiyeke iplagiwe ebusuku kube kanye. Ungajonga inkqubela, umise okanye utshintshe oku nangaliphi na ixesha.</string>
+  <string name="onb3_eyebrow">Iimvume ezimbini</string>
+  <string name="onb3_title">Vumela <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ibone iifayile zakho</string>
+  <string name="onb3_files_title">Ufikelelo kuzo zonke iifayile</string>
+  <string name="onb3_files_body">Luyafuneka ukuze ibone iifayile kuzo zonke iifolda, njengamaxwebhu e-WhatsApp. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ifunda kuphela. Ayize itshintshe, isuse okanye icime nto.</string>
+  <string name="onb3_files_action">Vula izicwangciso</string>
+  <string name="onb3_files_granted">Ivunyelwe</string>
+  <string name="onb3_files_hint">Kuluhlu oluvulekayo, vula okuthi “Vumela ufikelelo lokulawula zonke iifayile”, uze ubuye.</string>
+  <string name="onb3_notif_title">Izaziso (ngokuzithandela)</string>
+  <string name="onb3_notif_body">Kuphela ukuze <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikwazi ukukwazisa yakugqiba ukufunda. Akukho nto yimbi.</string>
+  <string name="onb3_notif_action">Vumela</string>
+  <string name="onb3_notif_granted">Ivunyelwe</string>
+  <string name="onb4_eyebrow">Izongezo zokuzithandela</string>
+  <string name="onb4_title">Yongeza izongezo?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> isebenza nangaphandle kwazo. Nganye yenza into enye ibe ngcono. Nganye yifayile oyikopela kwi-Downloads, kuba <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ayize iye kwi-intanethi.</string>
+  <string name="onb4_add">Yongeza</string>
+  <string name="onb4_not_now">Hayi ngoku</string>
+  <string name="onb4_added">Yongeziwe</string>
+  <string name="onb4_skipped">Itsityiwe. Ungayongeza kamva.</string>
+  <string name="onb4_footer">Ungakutshintsha oku kamva kwiZicwangciso → Izongezo.</string>
+  <string name="search_hint">Khangela iifayile zakho</string>
+  <string name="search_hint_a11y">Khangela iifayile zakho ngokwento eziyithethayo okanye eziyibonisayo</string>
+  <string name="search_clear">Cima ukhangelo</string>
+  <string name="search_searching">Iyakhangela</string>
+  <string name="search_settings">Izicwangciso</string>
+  <string name="search_nothing_title">Akukho nto ifunyenweyo</string>
+  <string name="search_nothing_body">Akukho fayile ihambelana nokuthi “%1$s”.</string>
+  <string name="search_nothing_try_all">Zama amagama ambalwa okanye ahlukileyo, okanye ukhangele Zonke.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> isafunda iifayile zakho, ngoko oku kusenokutshintsha. Zama kwakhona emva kwexeshana.</string>
+  <string name="search_repairing_note">Ukukhangela kuyazilungisa. Amagama asasebenza; ukukhangela ngentsingiselo kuya kubuya kwimizuzu embalwa.</string>
+  <string name="search_incomplete_note">Amagama ayasebenza ngoku. Ukukhangela ngentsingiselo kusafundwa, ngoko iziphumo ezingaphezulu zisenokuvela.</string>
+  <string name="search_incomplete_note_charger">Amagama ayasebenza ngoku. Ukukhangela ngentsingiselo (njengokuthi “isithuthuthu” kwifoto) kuqala yakutshaja ifowuni.</string>
+  <string name="search_weak_toggle">Iziphumo ezibuthathaka (%1$d)</string>
+  <string name="search_weak_only">Akukho ziphumo ziqinileyo. Ezi zezona zisondeleyo.</string>
+  <string name="search_weak_expand">Bonisa iziphumo ezibuthathaka</string>
+  <string name="search_weak_collapse">Fihla iziphumo ezibuthathaka</string>
+  <string name="search_fresh_title">Akukho nto yakuboniswa okwangoku</string>
+  <string name="search_fresh_body">Yakuba <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ibona iifayile zakho, ezona zintsha ziya kuvela apha. Chwetheza ngasentla ukuze ukhangele.</string>
+  <string name="search_recent_empty_filter">Azikabikho iifayile zolu hlobo.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ayikakwazi kubona iifayile zakho</string>
+  <string name="access_banner_body">Vumela ufikelelo kuzo zonke iifayile ukuze izifunde. Ayize itshintshe nto.</string>
+  <string name="snack_no_app">Akukho app kule fowuni inokuvula le fayile.</string>
+  <string name="snack_sample">Le yifayile yomzekelo, ngoko ayinakuvulwa.</string>
+  <string name="settings_title">Izicwangciso</string>
+  <string name="settings_back">Emva</string>
+  <string name="settings_section_reading">Ukufunda</string>
+  <string name="learn_speed_title">Isantya sokufunda</string>
+  <string name="learn_gentle">Ngobunono</string>
+  <string name="learn_gentle_hint">Ifunda xa itshaja kuphela, ngemisebenzi embalwa. Isebenzisa ibhetri encinci kakhulu nobushushu obuncinci; nantoni na entsha ilinda itshaja.</string>
+  <string name="learn_balanced">Elungeleleneyo</string>
+  <string name="learn_balanced_hint">Indlela eqhelekileyo. Itshaja ifunda yonke igalari yakho; ngebhetri kusebenza iifayile ezintsha nokujonga ngokukhawuleza kuphela.</string>
+  <string name="learn_fast">Ngokukhawuleza</string>
+  <string name="learn_fast_hint">Ifunda yonke into nangebhetri kwaye ilinda kuphela xa usebenzisa enye i-app. Igqiba msinyane, isebenzisa ibhetri eninzi kwaye ishushu ngakumbi.</string>
+  <string name="settings_section_kinds">Okufundwayo</string>
+  <string name="settings_recordings">Iinowuthi zelizwi neerekhodingi</string>
+  <string name="settings_recordings_hint">Funda okuthethiweyo nokuvakalayo, ukuze ukwazi ukukukhangela.</string>
+  <string name="settings_deeper">Ukhangelo lwesandi olunzulu (luyacotha): umculo nezinye izandi</string>
+  <string name="settings_deeper_hint">Ifumana izandi ngendlela ezivakala ngayo, hayi ngamagama kuphela. Kuthatha malunga nemizuzwana eli-15 yokufunda ngomzuzu ngamnye wesandi kwifowuni eqhelekileyo.</string>
+  <string name="settings_section_addons">Izongezo</string>
+  <string name="addons_intro">Izongezo zokuzithandela ezenza ukukhangela kube ngcono. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ayize iye kwi-intanethi, ngoko nganye yifayile oyikopela kwi-Downloads kuqala. Konke kuhlala kule fowuni.</string>
+  <string name="addons_status_not_added">Ayongezwanga</string>
+  <string name="addons_status_adding">Iyongeza</string>
+  <string name="addons_status_added">Yongeziwe</string>
+  <string name="addons_status_soon">Iyeza kungekudala</string>
+  <string name="addons_size">Ubungakanani: %1$s</string>
+  <string name="addons_add">Yongeza</string>
+  <string name="addons_add_with_size">Yongeza (%1$s)</string>
+  <string name="addons_remove">Susa, ivula %1$s</string>
+  <string name="addons_on">Ivuliwe</string>
+  <string name="addons_off">Icinyiwe</string>
+  <string name="addons_adding_pct">Iyahlola kwaye iyongeza… %1$d%%</string>
+  <string name="addons_adding">Iyahlola kwaye iyongeza…</string>
+  <string name="addons_try_again">Zama kwakhona</string>
+  <string name="addons_soon_hint">Ayikalungi okwangoku. Iya kuvela apha yakulunga.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ayikwazanga kufumana %1$s kwi-Downloads. Yikopele apho, uze uzame kwakhona.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> idinga ufikelelo kuzo zonke iifayile ukuze ifunde i-Downloads. Luvule, uze uzame kwakhona.</string>
+  <string name="addons_problem_bad">Ifayile ekwi-Downloads yonakele okanye ayiyiyo, ngoko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ayiyisebenzisanga. Yikope kwakhona, uze uzame kwakhona.</string>
+  <string name="addons_problem_unavailable">Esi songezo asinakongezwa kule nguqulelo okwangoku.</string>
+  <string name="addons_add_title">Yongeza %1$s</string>
+  <string name="addons_add_install">Faka</string>
+  <string name="addons_download_browser">Khuphela kwisikhangeli</string>
+  <string name="addons_download_return_hint">Emva kokuba ifayile igqibile ukukhutshelwa kwi-Downloads, buyela apha ucofe u-Faka.</string>
+  <string name="addons_no_browser">Akukho app yesikhangeli ifunyenweyo yokuvula ikhonkco lokukhuphela.</string>
+  <string name="addons_remove_title">Susa %1$s?</string>
+  <string name="addons_remove_body">Oku kuvula %1$s kwaye kuyicime. Amagama neentsingiselo esele zifundwe yi-<xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ziyahlala zide ezo fayile zifundwe kwakhona. Ungayongeza kwakhona nangaliphi na ixesha.</string>
+  <string name="addons_remove_confirm">Susa</string>
+  <string name="settings_section_excluded">Iifolda ezitsityiweyo</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ayiyi kufunda nto ngaphakathi kwezi folda.</string>
+  <string name="settings_excluded_empty">Akukho. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ifunda yonke ifolda eyibonayo.</string>
+  <string name="settings_excluded_remove">Yeka ukutsiba %1$s</string>
+  <string name="settings_excluded_bad">Loo folda ayinakukhethwa apha. Khetha enye ekwindawo yokugcina ephambili yefowuni.</string>
+  <string name="onb_scope_eyebrow">Ukhetho lwakho</string>
+  <string name="scope_title">Yintoni emayikhangelwe yi-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="scope_intro">Cima nantoni na ongafuni ifunyanwe. Iifayile zayo ziyaphuma kukhangelo kwangoko, zize zibuye xa uyivula kwakhona.</string>
+  <string name="scope_counts_unknown">Inani leefayile livela yakuba <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ibona iifayile zakho.</string>
+  <string name="scope_private">Iifolda ezifihliweyo, iifolda ezinophawu .nomedia neefolda zabucala zezinye ii-apps azize zifundwe.</string>
+  <string name="scope_added_title">Iifolda ozongezileyo</string>
+  <string name="scope_add">Yongeza ifolda</string>
+  <string name="scope_added_remove">Yeka ukukhangela %1$s</string>
+  <string name="scope_exclude">Khuphela ngaphandle ifolda</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">Ifayile eyi-%1$d ibinkulu kakhulu kwimemori yale fowuni, ngoko ishiyiwe. Konke okunye kuyakhangeleka.</item>
+    <item quantity="other">Iifayile eziyi-%1$d bezinkulu kakhulu kwimemori yale fowuni, ngoko zishiyiwe. Konke okunye kuyakhangeleka.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">Ifayile eyi-%1$d ayikwazanga kufundwa (yonakele, okanye yifomathi le fowuni engenakuyivula). Usengayifumana ngegama.</item>
+    <item quantity="other">Iifayile eziyi-%1$d azikwazanga kufundwa (zonakele, okanye yifomathi le fowuni engenakuyivula). Usengazifumana ngegama.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">ifayile eyi-%1$s</item>
+    <item quantity="other">iifayile eziyi-%1$s</item>
+  </plurals>
+  <string name="scope_group_camera">Ikhamera</string>
+  <string name="scope_group_screenshots">Imifanekiso yesikrini</string>
+  <string name="scope_group_whatsapp_images">Imifanekiso ye-WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Iividiyo ze-WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Amaxwebhu e-WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Iinowuthi zelizwi ze-WhatsApp</string>
+  <string name="scope_group_whatsapp_status">I-WhatsApp Status</string>
+  <string name="scope_group_downloads">Okukhutshelweyo</string>
+  <string name="scope_group_documents">Amaxwebhu</string>
+  <string name="scope_group_music">Umculo neerekhodingi</string>
+  <string name="scope_group_other">Ezinye iifolda</string>
+  <string name="settings_section_storage">Indawo esetyenzisiweyo</string>
+  <string name="settings_storage_index">Isalathiso sokukhangela</string>
+  <string name="settings_storage_model">Imodeli ye-AI</string>
+  <string name="settings_delete">Cima konke okwaziwa yi-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="settings_delete_hint">Icima okufundwe yi-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kwiifayile zakho, neefayile zayo zethutyana. Iifayile zakho azichukunyiswa.</string>
+  <string name="settings_delete_title">Cima konke okwaziwa yi-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> icima isalathiso sayo seefayile zakho ngoku: amagama azo, amagama akumaxwebhu akho, umbhalo ewufunde kwiifoto nakwimifanekiso yesikrini, intetho eyibhalileyo kwiividiyo nakwiinowuthi zelizwi, noko i-AI yayo ikuphawuleyo ngefayile nganye. Iifayile zayo zethutyana neengxelo zeengxaki nazo ziyahamba.\n\nIifayile zakho azichukunyiswa. Izicwangciso zakho ziyahlala, kuquka iifolda ozitsibileyo.\n\n<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iyayeka ke ukufunda. Ukukhangela kuhlala kungenanto ude ucofe u-Qhubeka.</string>
+  <string name="settings_delete_done">Kucinywe %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> imisiwe ude ucofe u-Qhubeka.</string>
+  <string name="settings_storage_model_hint">Iyafuneka ukukhangela ngentsingiselo.</string>
+  <string name="settings_storage_index_hint">Isiseko sedatha nelogi yaso.</string>
+  <string name="settings_storage_estimate">Xa yonke ifayile ifundiwe</string>
+  <string name="settings_storage_estimate_value">Malunga ne-%1$s</string>
+  <string name="settings_storage_memory">Imemori xa kukhangelwa</string>
+  <string name="settings_storage_memory_hint">Igcinwa kuphela xa i-<xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ivuliwe. Malunga ne-%1$s xa yonke ifayile ifundiwe.</string>
+  <string name="settings_storage_remove">Susa</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ayize isebenzise idatha yeselula: ayinafikelelo kwi-intanethi.</string>
+  <string name="settings_delete_confirm">Cima</string>
+  <string name="settings_cancel">Rhoxisa</string>
+  <string name="settings_section_appearance">Inkangeleko</string>
+  <string name="settings_theme_system">Inkqubo</string>
+  <string name="settings_theme_light">Ukukhanya</string>
+  <string name="settings_theme_dark">Ubumnyama</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> imile ngokungalindelekanga. Thumela ingxelo ukunceda ukuyilungisa?</string>
+  <string name="report_card_body">Ingxelo ayinamagama eefayile, ukhangelo okanye umbhalo ovela kwiifayile zakho. Uyayifunda kuqala, kwaye akukho nto ithunyelwayo ude ucofe u-Thumela kwi-app yakho ye-imeyile.</string>
+  <string name="report_send">Thumela</string>
+  <string name="report_not_now">Hayi ngoku</string>
+  <string name="report_view">Jonga ingxelo</string>
+  <string name="report_close">Vala</string>
+  <string name="report_send_email">Thumela nge-imeyile</string>
+  <string name="report_send_whatsapp">Thumela kwi-WhatsApp</string>
+  <string name="report_send_whatsapp_file">Thumela ingxelo epheleleyo kwi-WhatsApp</string>
+  <string name="report_no_email">Akukho app ye-imeyile ifunyenweyo kule fowuni. Sebenzisa u-Jonga ingxelo ukuyifunda, okanye ufake i-app ye-imeyile.</string>
+  <string name="report_no_whatsapp">I-WhatsApp ayikwazanga kuvulwa.</string>
+  <string name="report_building">Ilungiselela ingxelo…</string>
+  <string name="report_dialog_title">Ingxelo yengxaki</string>
+  <string name="report_dialog_hint">Yiyo yonke le nto eya kuthunyelwa. Iifayile zakho, iifolda nokhangelo azikho kuyo.</string>
+  <string name="settings_section_report">Xela ingxaki</string>
+  <string name="settings_report_hint">Ivula i-app yakho ye-imeyile inengxelo elungele ukuthunyelwa. Inenguqulelo yefowuni neye-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, naziphi na iimpazamo ezibonwe yi-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, ngaphandle kwamagama eefayile, ukhangelo okanye umbhalo ovela kwiifayile zakho. Uyayifunda kuqala, kwaye akukho nto ithunyelwayo ude ucofe u-Thumela apho.</string>
+  <string name="settings_report_note">Kwenzeke ntoni? (ngokuzithandela)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> igcina ubuninzi beengxelo ezi-10 kule fowuni, malunga ne-100 KB. “Cima konke okwaziwa yi-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>” iyazisusa.</string>
+  <string name="settings_section_about">Malunga</string>
+  <string name="settings_about_version">Inguqulelo %1$s</string>
+  <string name="settings_about_model">Ukukhangela kusebenza kwi-EmbeddingGemma 2 kaGoogle (Apache 2.0), konke kule fowuni.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ayinamvume ye-intanethi. Iifayile zakho noko ikufunda kuzo azize ziyishiye ifowuni.</string>
+  <string name="settings_about_maker">Yenziwe yi-Crane AI Labs.</string>
+  <string name="settings_check_updates">Khangela uhlaziyo</string>
+  <string name="settings_check_updates_hint">Ivula iphepha lokukhuphela kwisikhangeli sakho.</string>
+  <string name="settings_licences">Iilayisenisi nombulelo</string>
+  <string name="licences_title">Iilayisenisi nombulelo</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yakhelwe kumsebenzi ongezantsi. Ezi zaziso zifunwa ziilayisenisi, kwaye ikwayindlela esibulela ngayo.</string>
+  <string name="licences_section_required">Izaziso</string>
+  <string name="licences_section_components">Yonke enye into kwi-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Imibhalo epheleleyo yeelayisenisi</string>
+  <string name="licences_show">Bonisa umbhalo opheleleyo</string>
+  <string name="licences_hide">Fihla umbhalo opheleleyo</string>
+  <string name="settings_close">Vala</string>
+  <string name="section_apps">Ii-apps</string>
+  <string name="app_badge_label">I-app</string>
+  <string name="app_open_failed">Ayikwazanga kuvula %1$s.</string>
+  <string name="bg_title">Le fowuni imisa ii-apps</string>
+  <string name="bg_body">Ezinye iifowuni, kuquka le, zimisa ii-apps xa isikrini sicinyiwe, ngoko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ifunda xa ivuliwe. Ukufunda igalari enkulu, sebenzisa u-Qhubeka ufunda kwitshaja ebusuku.</string>
+  <string name="bg_open">Vula izicwangciso zefowuni</string>
+  <string name="bg_settings_section">Kule fowuni</string>
+  <string name="bg_settings_hint">Ezinye iifowuni, kuquka le, zimisa ii-apps xa isikrini sicinyiwe, ngoko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ifunda xa ivuliwe. Kwigalari enkulu, sebenzisa u-Qhubeka ufunda kwitshaja. Isicwangciso sefowuni esingezantsi sivumela i-app iqale kwakhona emva kokuqala ngokutsha kuphela.</string>
+  <string name="bgs_title">I-Samsung isenokuyimisa le app ebusuku</string>
+  <string name="bgs_body">Iifowuni ze-Samsung zinokulalisa ii-apps okanye zizivale ebusuku, ngoko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iyayeka ukufunda iifayile zakho. Kwi-Battery, khetha u-Unrestricted we-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Vula izicwangciso zebhetri</string>
+  <string name="bgx_title">Vumela <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iqhubeke ifunda xa ungayisebenzisi</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ifunda iifayile zakho ngasemva kwaye iyama nanini na usebenzisa enye i-app. Oku kunqanda i-Android ekuyilaliseni kuphela.</string>
+  <string name="bgx_allow">Vumela ukufunda ngasemva</string>
+  <string name="bgx_not_now">Hayi ngoku</string>
+  <string name="bgx_granted">Ivunyelwe. I-Android ayiyi kuyilalisa.</string>
+  <string name="bgx_denied">Ayivunyelwanga. Ungakutshintsha oku kamva kwiZicwangciso.</string>
+  <string name="bgx_page_hint">Kwiphepha elivulekileyo, khetha u-“Unrestricted” (kwezinye iifowuni “Not optimised”), uze ubuye.</string>
+  <string name="bento_offline_badge">NGAPHANDLE KWE-INTANETHI</string>
+  <string name="bento_filter_by_kind">HLUZA NGOHLOBO</string>
+  <string name="bento_files_offline">IIFAYILE EZIYI-%1$s NGAPHANDLE KWE-INTANETHI</string>
+  <string name="bento_total_files_compact">iifayile eziyi-%1$s</string>
+  <string name="bento_open_filters">Vula izihluzi nokuhlela</string>
+  <string name="bento_close_filters">Vala izihluzi</string>
+  <string name="bento_expand_search">Yandisa ibha yokukhangela</string>
+  <string name="bento_search_placeholder_pill">Khangela</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Ibha yokukhangela incitshisiwe, %1$s, %2$s. Cofa ukuze uyandise.</string>
+  <string name="bento_more_sorts">Ezinye iindlela zokuhlela</string>
+  <string name="bento_sheet_dismiss_desc">Vala iphepha lezihluzi</string>
+  <string name="topics_title">Izihloko</string>
+  <string name="topics_subtitle">Iingqokelela ezizenzekelayo kwiifolda zakho — akukho fayile isusiweyo</string>
+  <string name="topics_header_summary">izihloko eziyi-%1$s · iifayile eziyi-%2$s</string>
+  <string name="topics_card_meta">iifayile eziyi-%1$s · iifolda eziyi-%2$s</string>
+  <string name="topics_loading">Ifumana izihloko kwiifayile zakho…</string>
+  <string name="topics_refresh">Hlaziya izihloko</string>
+  <string name="topics_empty_title">Azikabikho izihloko</string>
+  <string name="topics_empty_body">Njengoko ithala lakho ligqiba ukufunda iifayile, amaxwebhu neefoto ezihambelanayo zivela apha ngokuzenzekelayo.</string>
+  <string name="clean_retry">Zama kwakhona</string>
+  <string name="organize_title">Hlela</string>
+  <string name="organize_subtitle">Jonga iifolda ezikrelekrele ngaphambi kokususa nantoni na</string>
+  <string name="organize_storage_label">Indawo yokugcina</string>
+  <string name="organize_strategy_smart">Iifolda ezikrelekrele</string>
+  <string name="organize_strategy_type">Ngohlobo lwefayile</string>
+  <string name="organize_strategy_date">Ngomhla</string>
+  <string name="organize_access_needed">Vumela ufikelelo kuzo zonke iifayile ukuze <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikwazi ukufudusa iifayile kwiifolda ngokucocekileyo.</string>
+  <string name="organize_allow_access">Vumela ufikelelo</string>
+  <string name="organize_scanning">Ilungiselela iingcebiso zeefolda…</string>
+  <string name="organize_no_folders">Azikabikho iifolda ezilungele ukuhlelwa.</string>
+  <string name="organize_nothing_to_move">Le folda sele ibonakala icocekile.</string>
+  <string name="organize_plan_summary">iifayile eziyi-%1$s kwiifolda eziyi-%2$s</string>
+  <string name="organize_badge_existing">Ifolda esele ikho</string>
+  <string name="organize_badge_new">Ifolda entsha</string>
+  <string name="organize_folder_count">iifayile eziyi-%1$s</string>
+  <string name="organize_apply_cta">Hlela iifayile eziyi-%1$s</string>
+  <string name="organize_applying">Iyahlela…</string>
+  <string name="organize_undo">Buyisela</string>
+  <string name="organize_applied_summary">Kuhlwelwe iifayile eziyi-%1$s.</string>
+  <string name="organize_undone_summary">Kubuyiselwe iifayile eziyi-%1$s apho bezikhona.</string>
+  <string name="datamap_title">Imephu Yakho Yedatha</string>
+  <string name="datamap_counts">iifayile eziyi-%1$s · imilaza eyi-%2$s</string>
+  <string name="datamap_controls_hint">Tsala ukujikeleza · Cinezela ukusondeza · Cofa inkwenkwezi</string>
+  <string name="datamap_reset_view">Seta kwakhona imboniselo</string>
+  <string name="datamap_close">Vala imephu yedatha</string>
+  <string name="datamap_loading">Izoba ithala lakho…</string>
+  <string name="datamap_empty_title">Isibhakabhaka sakho sisathule</string>
+  <string name="datamap_empty_body">Zakuba iifayile ezingaphezulu zifundiwe, imilaza yethala lakho iya kuvela apha.</string>
+  <string name="datamap_open_file">Vula</string>
+  <string name="datamap_all_stars">Zonke</string>
+  <string name="datamap_zoom_in">Sondeza</string>
+  <string name="datamap_zoom_out">Yisa kude</string>
+  <string name="bento_tools_heading">IINGQOKELELA &amp; UCOCEKO</string>
+  <string name="top_clean_action">Coca</string>
+  <string name="clean_hub_title">Coca</string>
+  <string name="clean_hub_tab_clean">Coca</string>
+  <string name="clean_hub_tab_organize">Hlela</string>
+  <string name="clean_hub_refresh">Skena kwakhona</string>
+  <string name="clean_scanning">Ikhangela indawo ongayivula…</string>
+  <string name="clean_hero_reclaim_title">Vula ukuya kwi-%1$s</string>
+  <string name="clean_hero_reclaim_subtitle">iikopi ezongezelelweyo eziyi-%1$s &amp; imifanekiso yesikrini emidala ilungele ukuhlolwa</string>
+  <string name="clean_hero_large_only_title">%1$s kwiifayile ezinkulu</string>
+  <string name="clean_hero_large_only_subtitle">Akukho ziphindaphindo zifunyenweyo — hlola iifayile ezinkulu eziyi-%1$s ukuba ufuna indawo</string>
+  <string name="clean_hero_tidy_title">Indawo yakho yokugcina ibonakala icocekile</string>
+  <string name="clean_hero_tidy_subtitle">Akukho ziphindaphindo, iifoto ezifanayo, okanye imifanekiso yesikrini emidala ifunyenweyo.</string>
+  <string name="clean_hero_cta_duplicates">Hlola eziphindaphindiweyo</string>
+  <string name="clean_hero_cta_similar">Hlola iifoto ezifanayo</string>
+  <string name="clean_hero_cta_screenshots">Hlola imifanekiso yesikrini emidala</string>
+  <string name="clean_hero_cta_large">Hlola iifayile ezinkulu</string>
+  <string name="clean_hero_cta_organize">Hlela iifolda</string>
+  <string name="clean_bucket_exact_title">Eziphindaphindiweyo nqo</string>
+  <string name="clean_bucket_exact_sub">Iikopi ezifanayo nqo ezithatha indawo eyongezelelweyo</string>
+  <string name="clean_bucket_similar_title">Iifoto ezifanayo</string>
+  <string name="clean_bucket_similar_sub">Iifoto ezithathwe ngokulandelelana nezphantse zafana</string>
+  <string name="clean_bucket_similar_go_note">Ukufanisa iifoto ngokubona kufumaneka kuhlelo olupheleleyo</string>
+  <string name="clean_bucket_large_title">Iifayile ezinkulu</string>
+  <string name="clean_bucket_large_sub">Iifayile ezingama-25 MB okanye ngaphezulu</string>
+  <string name="clean_bucket_screenshots_title">Imifanekiso yesikrini emidala</string>
+  <string name="clean_bucket_screenshots_sub">Imifanekiso yesikrini emidala kuneentsuku ezingama-30</string>
+  <string name="clean_bucket_groups_meta">amaqela ayi-%1$s · %2$s</string>
+  <string name="clean_bucket_files_meta">iifayile eziyi-%1$s · %2$s</string>
+  <string name="clean_bucket_empty">Akukho zifunyenweyo</string>
+  <string name="clean_bucket_detail_empty">Akukho nto isele yakucocwa apha.</string>
+  <string name="clean_match_exact">Kufana nqo</string>
+  <string name="clean_match_similar">kufana nge-%1$s%%</string>
+  <string name="clean_reclaim_amount">Vula %1$s</string>
+  <string name="clean_keep_project">GCINA · Ifayile yeprojekthi</string>
+  <string name="clean_keep_quality">GCINA · Owona mgangatho</string>
+  <string name="clean_keep_original">GCINA · Eyokuqala</string>
+  <string name="clean_keep_folder">GCINA · Ifolda ehleliweyo</string>
+  <string name="clean_keep_name">GCINA · Igama lokuqala</string>
+  <string name="clean_keep_larger">GCINA · Ifayile enkulu</string>
+  <string name="clean_select_extras">Khetha ezongezelelweyo</string>
+  <string name="clean_clear_selection">Cima</string>
+  <string name="clean_trash_cta">Yisa %1$s kuMgqomo (%2$s)</string>
+  <string name="clean_trashing">Iyisa kuMgqomo…</string>
+  <string name="clean_trash_confirm_title">Yisa iifayile eziyi-%1$s kuMgqomo?</string>
+  <string name="clean_trash_confirm_body">Oku kuvula %1$s. Iifayile ezisiwe kuMgqomo zinokubuyiselwa kuMgqomo wefowuni yakho kangangeentsuku ezingama-30.</string>
+  <string name="clean_trash_confirm_direct_body">Oku kususa ngonaphakade i-%1$s yeefayile ezingenakusebenzisa uMgqomo wenkqubo. Hlola ukhetho lwakho ngaphambi kokuqhubeka.</string>
+  <string name="clean_trash_confirm_action">Yisa kuMgqomo</string>
+  <string name="clean_trash_cancel">Rhoxisa</string>
+  <string name="clean_trash_done">Kusiwe iifayile eziyi-%1$s kuMgqomo (kuvulwe %2$s).</string>
+  <string name="clean_trash_partial_error">Ayikwazanga kuyisa iifayile eziyi-%1$s. Hlola ufikelelo lwendawo yokugcina uze uzame kwakhona.</string>
+  <string name="organize_folder_label">Ifolda</string>
+  <string name="organize_choose_folder">Khetha ifolda</string>
+  <string name="organize_strategy_short_smart">Krelekrele</string>
+  <string name="organize_strategy_short_type">Uhlobo</string>
+  <string name="organize_strategy_short_date">Umhla</string>
+  <string name="clean_preview_action">Jonga ifayile</string>
+  <string name="clean_preview_open_external">Vula kwi-app</string>
+  <string name="clean_preview_share">Yabelana</string>
+  <string name="clean_preview_close">Vala</string>
+  <string name="clean_preview_private_title">Ifoto yabucala ifihliwe</string>
+  <string name="clean_preview_private_reveal">Cofa ukuyibonisa</string>
+  <string name="clean_preview_unavailable">Imboniselo ayifumaneki kolu hlobo lwefayile.</string>
+  <string name="clean_bucket_one_group">iqela eli-1 · %1$s</string>
+  <string name="clean_bucket_one_file">ifayile eyi-1 · %1$s</string>
+  <string name="clean_badge_keep_short">GCINA</string>
+  <string name="clean_reason_project_short">Ifayile yeprojekthi</string>
+  <string name="clean_reason_quality_short">Owona mgangatho</string>
+  <string name="clean_reason_original_short">Eyokuqala</string>
+  <string name="clean_reason_folder_short">Ifolda ehleliweyo</string>
+  <string name="clean_reason_name_short">Igama lokuqala</string>
+  <string name="clean_reason_larger_short">Ifayile enkulu</string>
+  <string name="clean_compare_action">Thelekisa</string>
+  <string name="clean_compare_title">Thelekisa iifoto</string>
+  <string name="clean_compare_top_label">PHEZULU</string>
+  <string name="clean_compare_bottom_label">EZANTSI</string>
+  <string name="clean_compare_copy_of">Ikopi %1$s kweziyi-%2$s</string>
+  <string name="clean_compare_pinch_hint">Cinezela ukusondeza ngaxeshanye</string>
+  <string name="clean_compare_keep_top">Gcina Ephezulu</string>
+  <string name="clean_compare_keep_bottom">Gcina Esezantsi</string>
+  <string name="clean_compare_keep_both">Gcina Zombini</string>
+  <string name="clean_compare_zoom_reset">Seta kwakhona ukusondeza</string>
+  <string name="clean_tile_select_trash">Khethela uMgqomo</string>
+  <string name="clean_tile_selected_trash">Ikhethelwe uMgqomo</string>
+  <string name="clean_section_visual_media">Iifoto &amp; iividiyo</string>
+  <string name="clean_section_other_files">Amaxwebhu &amp; ezinye iifayile</string>
+  <string name="clean_deselect_all">Susa ukhetho kuzo zonke</string>
+  <string name="clean_select_duplicates">Khetha eziphindaphindiweyo</string>
+  <string name="clean_select_all">Khetha zonke</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ifiphaza iimboniselo ezinokuba zezabucala. Cofa ukuze ubonise. Ungakucima oku kwiZicwangciso.</string>
+  <string name="models_eyebrow">Ukhuphelo olunye</string>
+  <string name="models_title">Fumana iimodeli zokukhangela</string>
+  <string name="models_body">Sebenzisa i-Wi-Fi ukuba unako: ifayile enye ye-%1$d MB, ekhutshelwa kanye. Amagama ayasebenza kwangoko. Ukukhangela ngentsingiselo kuba ngcono njengoko <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ifunda, ngakumbi emva kobusuku kwitshaja.</string>
+  <string name="models_get">Fumana iimodeli (%1$d MB)</string>
+  <string name="models_search_installed">Imodeli yokukhangela ifakiwe.</string>
+  <string name="models_missing_packs">Imodeli yokukhangela ifakiwe. Iipakethe ezingekhoyo: %1$s.</string>
+  <string name="models_missing_full_bundle">Ukhuphelo olwahlukeneyo lwezi pakethe alufumaneki apha. Fumana ipakethe epheleleyo ukuze uzongeze.</string>
+  <string name="models_get_full_bundle">Fumana ipakethe epheleleyo (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Ifayile ekhutshelweyo ayikwazanga kusetyenziswa. Imodeli yakho yokukhangela efakiweyo isekhona.</string>
+  <string name="models_choose">Khetha ifayile</string>
+  <string name="models_hint_choose">Sele unayo ifayile? Yikhethe kwifowuni yakho.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yongeza ifayile ngokwayo yakugqiba ukukhutshelwa, wakuvumela ufikelelo kwiifayile zakho. Okanye sebenzisa u-Khetha ifayile.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yongeza ifayile ngokwayo yakugqiba ukukhutshelwa. Ungaqala ngoku.</string>
+  <string name="models_no_browser">Akukho sikhangeli sifunyenweyo kule fowuni. Kopela ifayile kuyo ngenye indlela, uze uyikhethe apha.</string>
+  <string name="models_downloading">Iyakhuphela… %1$s ukuza kuthi ga ngoku</string>
+  <string name="models_installing_pct">Iyahlola kwaye yongeza iimodeli… %1$d%%</string>
+  <string name="models_installing">Iyahlola kwaye yongeza iimodeli…</string>
+  <string name="models_cancel">Rhoxisa</string>
+  <string name="models_done">Iimodeli zifakiwe. Ukukhangela kulungile.</string>
+  <string name="models_done_already">Iimodeli sele zifakiwe.</string>
+  <string name="models_ok">Kulungile</string>
+  <string name="models_free_question">Susa ifayile ekhutshelweyo ukuze uvule %1$s?</string>
+  <string name="models_free_yes">Ewe, yisuse</string>
+  <string name="models_free_no">Hayi, yigcine</string>
+  <string name="models_try_again">Zama kwakhona</string>
+  <string name="models_refused_wrong_class">Le fayile yeyolunye uhlobo lwefowuni. Sebenzisa u-Fumana iimodeli ukukhuphela eyale fowuni.</string>
+  <string name="models_refused_damaged">Ifayile ekhutshelweyo yonakele, ngoko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ayiyisebenzisanga. Yikhuphele kwakhona, uze uzame kwakhona.</string>
+  <string name="models_refused_incomplete">Ukhuphelo alugqibanga. Cofa iqhosha lokukhuphela kwakhona ukuze isikhangeli sakho siqhubeke nalo.</string>
+  <string name="models_refused_incomplete_progress">Kufike %1$d kwi-%2$d MB.</string>
+  <string name="models_refused_unreadable">Ifayile ayikwazanga kuvulwa. Qinisekisa ukuba isekhona kwifowuni yakho, uze uzame kwakhona.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ayikwazanga kuqinisekisa ukuba le fayile yeyokwenene, ngoko ayiyisebenzisanga. Sebenzisa u-Fumana iimodeli ukuyikhuphela kwakhona.</string>
+  <string name="models_refused_older">Le fayile indala kuneemodeli esele zikule fowuni, ngoko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> igcine ezintsha.</string>
+  <string name="models_refused_no_space">Akukho ndawo yaneleyo kule fowuni. Vula malunga ne-%1$d MB, uze uzame kwakhona.</string>
+  <string name="models_refused_cancelled">Imisiwe. Akukho nto itshintshiweyo.</string>
+  <string name="models_choice_title">Khetha ubungakanani bokukhuphela</string>
+  <string name="models_choice_standard">Eqhelekileyo: %1$d MB (iyacetyiswa)</string>
+  <string name="models_choice_standard_hint">Olona khangelo lubalaseleyo kuzo zonke iilwimi, intetho kwiividiyo nakwiinowuthi zelizwi.</string>
+  <string name="models_choice_save">Yonga idatha: %1$d MB</string>
+  <string name="models_choice_save_hint">Ukhangelo lwesiNgesi lulungile ngokufanayo; ukhangelo lweefoto lwesiLuganda nesiSwahili lubuthathaka; akukho ntetho kwiividiyo okanye kwiinowuthi zelizwi. Ungongeza okuseleyo kamva.</string>
+  <string name="models_choice_switch_standard">Sebenzisa Eqhelekileyo (%1$d MB)</string>
+  <string name="models_choice_switch_save">Sebenzisa Yonga idatha (%1$d MB)</string>
+  <string name="models_pack_title">Ipakethe yakho yemodeli</string>
+  <string name="models_pack_save_body">Unepakethe ethi Yonga idatha. Ukhangelo lwesiNgesi lulungile ngokufanayo; ukhangelo lweefoto lwesiLuganda nesiSwahili lubuthathaka, kwaye iividiyo neenowuthi zelizwi azifundelwa ntetho.</string>
+  <string name="models_pack_standard_body">Unepakethe Eqhelekileyo: olona khangelo lubalaseleyo kuzo zonke iilwimi, nentetho kwiividiyo nakwiinowuthi zelizwi.</string>
+  <string name="models_pack_upgrade_note">Ukongeza ipakethe Eqhelekileyo kwenza <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ifunde iifayile zakho kwakhona ngemodeli engcono. Uluhlu lwakho lweefayile luyahlala: ukukhangela ngegama lefayile nokufumana iifoto ngokujonga ngokukhawuleza kuyaqhubeka ngelo xesha. Amagama akumaxwebhu nakwimifanekiso yesikrini, nokukhangela ngentsingiselo, ayabuya njengoko ifayile nganye ifundwa kwakhona, ngakumbi xa ifowuni itshaja.</string>
+  <string name="models_pack_get_standard">Fumana ipakethe Eqhelekileyo (%1$d MB)</string>
+  <string name="models_pack_upgraded">Ipakethe Eqhelekileyo ifakiwe. Vala i-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uze uyivule kwakhona ukuze uqale ukuyisebenzisa. Iza kufunda iifayile zakho kwakhona ngemodeli engcono. Amagama eefayile nokhangelo olukhawulezayo lweefoto kuyaqhubeka ngelo xesha; amagama akumaxwebhu nakwimifanekiso yesikrini ayabuya njengoko iifayile zifundwa.</string>
+  <string name="models_update_title">Kukho imodeli engcono efumanekayo</string>
+  <string name="models_update_body_reread">Ukuyongeza kwenza <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ifunde iifayile zakho kwakhona. Oko kwenzeka xa ifowuni itshaja, kwaye ukukhangela kuyaqhubeka ngelo xesha.</string>
+  <string name="models_update_body_light">Ukuyongeza akwenzi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ifunde iifayile zakho kwakhona.</string>
+  <string name="models_update_get">Fumana uhlaziyo (%1$d MB)</string>
+  <string name="models_update_not_now">Hayi ngoku</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iphelelwe yimemori kulesi senzo. Zama ifolda encinci okanye uvale ezinye ii-apps uze uzame kwakhona.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ayinamvume yokufikelela kwenye yezo fayile okanye iifolda.</string>
+  <string name="err_file_missing">Enye yezo fayile isusiwe okanye yacinywa ngaphambi kokuba <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> igqibe.</string>
+  <string name="err_disk_full">Le ndawo yokugcina izele. Vula indawo uze uzame kwakhona.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ixakekile ihlaziya ithala lakho. Linda umzuzwana uze uzame kwakhona.</string>
+  <string name="err_generic_action_failed">Kukho into engahambanga kakuhle. Linda umzuzwana uze uzame kwakhona.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Ukhangelo lwentetho</string>
+  <string name="pack_speech_benefit">Ifumana okuthethiweyo kwiividiyo nakwiinowuthi zelizwi: eyona fayile ifanelekileyo kuqala %1$d%% yexesha endaweni ye-%2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Yongeza malunga nomzuzwana oyi-%1$d ngomzuzu wevidiyo xa ifunda. Yintetho yesiNgesi kuphela okwangoku.</item>
+    <item quantity="other">Yongeza malunga nemizuzwana eyi-%1$d ngomzuzu wevidiyo xa ifunda. Yintetho yesiNgesi kuphela okwangoku.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Ukujonga ngokukhawuleza kweefoto</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Yenza yonke igalari yakho ikhangeleke ngentsingiselo ngemizuzu endaweni yeeyure: malunga nefoto eyi-%1$s ngeyure endaweni ye-%2$d kwifowuni eqhelekileyo (ukhangelo lwesiNgesi). Iinkcukacha ezipheleleyo zisagcwaliswa emva koko.</item>
+    <item quantity="other">Yenza yonke igalari yakho ikhangeleke ngentsingiselo ngemizuzu endaweni yeeyure: malunga neefoto eziyi-%1$s ngeyure endaweni ye-%2$d kwifowuni eqhelekileyo (ukhangelo lwesiNgesi). Iinkcukacha ezipheleleyo zisagcwaliswa emva koko.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Ukhangelo lwesiNgesi kuphela: ukhangelo kwezinye iilwimi lulinda ufundo olupheleleyo. Ufundo olupheleleyo luhamba kancinci ngemalunga ne-%1$d%% ngelixa lusebenza, kwaye lusebenzisa imemori eyongezelelweyo encinci xa lufunda.</string>
+  <string name="pack_privacy_name">Fiphaza iimboniselo ezibonakala zizezabucala</string>
+  <string name="pack_privacy_benefit">Ifiphaza umfanekiso omncinci wefoto ebonakala ingeyabucala (ubunqunu, iimpahla zangaphantsi), ukuze isikrini esijongwe phezu kwegxalaba lakho sibonise kancinci. Cofa umfanekiso ukuze uwubonise. Ifiphaza kuphela: akukho nto ifihliweyo okanye esusiweyo kwiziphumo.</string>
+  <string name="pack_privacy_cost">Isenokuphosisa macala omabini, kwaye iifoto zempilo (irhashi, umama oncelisayo) zisenokufiphazwa. Ifunda iifoto ngasemva xa itshaja, kwaye icothisa ufundo olupheleleyo ngemalunga ne-%1$d%% ngelixa isebenza.</string>
+  <string name="pack_privacy_recommended">Iyacetyiswa ukuba usebenzisa ipaneli yokukhangela ngokukhawuleza</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> ayize iye kwi-intanethi, ngoko ayinakuyikhuphela ngokwayo. Fumana ifayile %1$s (%2$s) kwi-Crane AI Labs uze uyikopele kwifolda ye-Downloads yale fowuni. Emva koko cofa u-Faka: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> ihlola ifayile kwaye iyongeze. Ungayicima i-.zip emva koko.</string>
+  <string name="pack_how_to_add_play">I-Play iya kuhambisa %1$s (%2$s) wakucofa u-Faka. Akukho nto yimbi ofanele ukuyenza.</string>
+  <string name="notif_channel_name">Ifunda ifowuni yakho</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ifunda ifowuni yakho</string>
+  <string name="notif_getting_ready">Iyalungiselela…</string>
+  <string name="notif_reading_photo">Ifunda ifoto</string>
+  <string name="notif_reading_screenshot">Ifunda umfanekiso wesikrini</string>
+  <string name="notif_reading_video">Ifunda ividiyo</string>
+  <string name="notif_reading_document">Ifunda uxwebhu</string>
+  <string name="notif_reading_recording">Ifunda irekhodingi</string>
+  <string name="notif_reading_file">Ifunda ifayile</string>
+  <string name="notif_waiting_polite">Ilindile ngelixa usebenzisa ifowuni yakho</string>
+  <string name="notif_waiting_other_app">Ilindile ngelixa usebenzisa enye i-app</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Ivula isalathiso sakho</string>
+  <string name="index_opening_detail">Iziphumo ziya kuvela sakulunga isalathiso.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ayikwazanga kuvula isalathiso sayo; izama kwakhona</string>
+  <string name="open_problem_busy">Omnye umsebenzi uyasisebenzisa. Iza kuzama kwakhona kungekudala.</string>
+  <string name="open_problem_storage_full">Indawo yokugcina yefowuni izele. Iza kuzama kwakhona kungekudala.</string>
+  <string name="open_problem_io">Ifowuni ayikwazanga kusifunda. Iza kuzama kwakhona kungekudala.</string>
+  <string name="open_problem_memory">Ifowuni inememori encinci. Iza kuzama kwakhona kungekudala.</string>
+  <string name="open_problem_other">Iza kuzama kwakhona kungekudala.</string>
+  <string name="open_problem_detail">Iziphumo zakho zangaphambili zikhuselekile kwaye akukho nto icinyiweyo. Izama kwakhona ngokwayo, okanye cofa u-Zama kwakhona.</string>
+  <string name="keep_action">Qhubeka ufunda ngoku</string>
+  <string name="keep_action_hint">Igcina isikrini sivuliwe, sifiphele, ukuze <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ifunde xa ungayisebenzisi ifowuni. Kulungile kwitshaja. Ifowuni ihlala ivuliwe ngelixa isebenza, ngoko yenza oku kwindawo oyithembayo kuphela.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ifunda iifayile zakho</string>
+  <string name="keep_counts">%1$s kweziyi-%2$s iifayile ziqondiwe</string>
+  <string name="keep_time_left">Ixesha eliseleyo: %1$s</string>
+  <string name="keep_time_unknown">Ibala ixesha eliza kuthathwa koku</string>
+  <string name="keep_charging">Iyatshaja</string>
+  <string name="keep_on_battery">Ayitshaji. Ihamba ngokukhawuleza kwitshaja.</string>
+  <string name="keep_unlocked">Isikrini sihlala sivuliwe kwaye ifowuni ihlala ingekho kwisitshixo ngelixa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ifunda. Yishiye kwindawo oyithembayo kuphela.</string>
+  <string name="keep_tap_to_stop">Cofa naphi na ukuze umise</string>
+  <string name="keep_stop_done_title">Konke kugqityiwe</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> izifundile zonke iifayile zakho. Ukukhangela kuyazazi ngoku.</string>
+  <string name="keep_stop_battery_title">Imisiwe: ibhetri iphantsi</string>
+  <string name="keep_stop_battery">Ibhetri ingaphantsi kweepesenti ezingama-20. Plaga itshaja, uze uqale kwakhona kwisikrini senkqubela.</string>
+  <string name="keep_stop_hot_title">Imisiwe: ifowuni ishushu</string>
+  <string name="keep_stop_hot">Ifowuni ishushu kakhulu, ngoko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> imile ukuze iphole. Ungaqala kwakhona kamva.</string>
+  <string name="keep_stop_unplugged_title">Imisiwe: itshaja ikhutshiwe</string>
+  <string name="keep_stop_unplugged">Plaga itshaja kwakhona, uze uqale kwakhona kwisikrini senkqubela.</string>
+  <string name="keep_stop_charger_title">Ilinde itshaja</string>
+  <string name="keep_stop_charger">Ngebhetri, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yenza umsebenzi olula kuphela, kwaye lowo ugqityiwe. Plaga itshaja, uze uqale kwakhona.</string>
+  <string name="keep_stop_paused_title">Imisiwe: ukufunda kumisiwe</string>
+  <string name="keep_stop_paused">Vula isikrini senkqubela kwi-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ukuze ubone isizathu uze uqhubeke.</string>
+  <string name="keep_screen_will_sleep">Isikrini siya kuzicima ngokwaso ngoku njengesiqhelo.</string>
+  <string name="keep_close">Vala</string>
+  <string name="section_photos_videos_count">Iifoto neevidiyo (%1$d)</string>
+  <string name="scope_add_files">Yongeza iifayile</string>
+  <string name="scope_added_files_one">Kwongezwe ifolda e-1 kwiifayile ezikhethiweyo</string>
+  <string name="scope_added_files_many">Kwongezwe iifolda eziyi-%1$d kwiifayile ezikhethiweyo</string>
+  <string name="scope_added_files_partial">Kwongezwe iifolda eziyi-%1$d; kutsitywe iifayile ezingaxhaswanga okanye zefu eziyi-%2$d.</string>
+  <string name="scope_add_files_bad">Ayikwazanga kufunda ifolda yezo fayile. Khetha iifayile ezigcinwe kwesi sixhobo, hayi izinto zefu kuphela.</string>
+  <string name="action_more_for_file">Ezinye izenzo ze-%1$s</string>
+  <string name="action_open_containing_folder">Vula ifolda equlathayo</string>
+  <string name="action_copy_file_path">Kopa indlela yefayile</string>
+  <string name="action_open_with">Vula nge…</string>
+  <string name="snack_path_copied">Indlela yefayile ikopiwe</string>
+  <string name="snack_no_folder_app">Akukho app yolawulo lweefayile ifunyenweyo yokuvula le folda.</string>
+  <string name="report_copy">Kopa ingxelo</string>
+  <string name="report_copied">Ingxelo ikopiwe</string>
+  <string name="player_play">Dlala</string>
+  <string name="player_pause">Misa kancinci</string>
+  <string name="player_rewind_10">Emva imizuzwana eli-10</string>
+  <string name="player_forward_10">Phambili imizuzwana eli-10</string>
+  <string name="player_jump_match">Tsibela kwi-%1$s</string>
+  <string name="player_open_external">Vula kwi-app</string>
+  <string name="player_error">Le fayile ayikwazanga kudlalwa apha.</string>
+  <string name="player_loading">Iyalayisha ukudlala…</string>
+  <string name="player_seek_position">Indawo yokudlala</string>
+  <string name="action_preview">Jonga kuqala</string>
+  <string name="action_show_preview">Bonisa imboniselo</string>
+  <string name="preview_loading">Iyalayisha imboniselo…</string>
+  <string name="preview_unavailable">Imboniselo ayifumaneki kule fayile.</string>
+  <string name="preview_empty">Le fayile ayinanto.</string>
+  <string name="preview_truncated">Ibonisa imigca yokuqala eyi-%1$d</string>
+  <string name="preview_bytes_truncated">Ibonisa inxalenye yokuqala yale fayile</string>
+  <string name="preview_rows_cols">imigca eyi-%1$d · iikholamu eziyi-%2$d</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> itshixiwe</string>
+  <string name="lock_body">Vula ngomnwe wefowuni yakho, ubuso, i-PIN okanye ipatheni.</string>
+  <string name="lock_button">Vula</string>
+  <string name="quick_device_locked">Vula ifowuni yakho ukuze ukhangele.</string>
+  <string name="lock_prompt_title">Vula i-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Sebenzisa isitshixo sesikrini sefowuni yakho</string>
+  <string name="settings_section_privacy">Ubumfihlo</string>
+  <string name="privacy_lock_title">Tshixa i-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Cela umnwe wakho, ubuso, i-PIN okanye ipatheni ngaphambi kokubonisa nantoni na.</string>
+  <string name="privacy_lock_needs_screen_lock">Seta isitshixo sesikrini kwifowuni yakho kuqala (Izicwangciso, Ukhuseleko). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> isebenzisa ukuvula okufanayo.</string>
+  <string name="privacy_lock_on_prompt">Vula isitshixo se-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Cima isitshixo se-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Tshixa kwakhona emva kwe</string>
+  <string name="privacy_lock_after_now">Ngalo lonke ixesha</string>
+  <string name="privacy_lock_after_minutes">%1$d umz</string>
+  <string name="privacy_lock_after_hint">Ixesha i-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> enokuhlala ngasemva ngaphambi kokuba icele kwakhona. Iyatshixa kwakhona xa isikrini sicima.</string>
+  <string name="privacy_recents_title">Fihla i-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kwii-apps zakutshanje</string>
+  <string name="privacy_recents_hint">Ikhadi le-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> liyaba mhlophe kuluhlu lwee-apps zakutshanje. Imiphumo: imifanekiso yesikrini ye-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nayo iyathintelwa.</string>
+  <string name="privacy_show_title">Bonisa iziphumo ezinobuthathaka</string>
+  <string name="privacy_show_hint">Icinyiwe: iifayile oziphawula njengezinobuthathaka, neefayile ezikwiifolda zabucala, zihlala ngaphandle kweziphumo nakwipaneli ekhawulezayo ude uzivule.</string>
+  <string name="privacy_show_prompt">Bonisa iziphumo ezinobuthathaka</string>
+  <string name="privacy_pin_note">Nabani na owazi i-PIN yefowuni yakho unokubonisa iziphumo ezinobuthathaka. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ayinayo i-PIN yayo.</string>
+  <string name="privacy_no_screen_lock_note">Ifowuni yakho ayinasitshixo sesikrini, ngoko nabani na oyibambileyo unokuvula i-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> abone yonke into. Seta isitshixo sesikrini ukuze uyikhusele.</string>
+  <string name="privacy_folders_title">Iifolda zabucala</string>
+  <string name="privacy_folders_hint">Konke okukwifolda yabucala kuphathwa njengonobuthathaka. Ngokungafaniyo neefolda ezikhutshelwe ngaphandle, kusafundwa, ukuze ukwazi ukukukhangela emva kokuvula.</string>
+  <string name="privacy_folders_empty">Akukho zifolda zabucala.</string>
+  <string name="privacy_folders_add">Yongeza ifolda yabucala</string>
+  <string name="privacy_folders_bad">Loo folda ayinakuphawulwa njengeyabucala. Khetha ifolda ekwindawo yokugcina ephambili yefowuni.</string>
+  <string name="privacy_folders_remove">Yeka ukuphatha %1$s njengeyabucala</string>
+  <string name="privacy_folders_remove_prompt">Yenza ifolda ingabi yeyabucala</string>
+  <string name="onb_lock_title">Tshixa i-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (ngokuzithandela)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ingacela umnwe wefowuni yakho, ubuso, i-PIN okanye ipatheni ngaphambi kokubonisa nantoni na, ukuze umntu obambe ifowuni yakho angakwazi ukuyikhangela. Ungakutshintsha oku kwiZicwangciso.</string>
+  <string name="onb_lock_action">Vula isitshixo</string>
+  <string name="onb_lock_on">Isitshixo sivuliwe</string>
+  <string name="onb_lock_no_screen_lock">Ifowuni yakho ayikasenasitshixo sesikrini. Seta esinye kwiZicwangciso zefowuni ukuze usebenzise oku.</string>
+  <string name="privacy_hidden_chip">%1$d zifihliwe</string>
+  <string name="privacy_hidden_action">Bonisa</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">Isiphumo esinobuthathaka esiyi-%1$d sifihliwe. Cofa kabini ukuze uvule usibonise.</item>
+    <item quantity="other">Iziphumo ezinobuthathaka eziyi-%1$d zifihliwe. Cofa kabini ukuze uvule uzibonise.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Iziphumo ezinobuthathaka zibonisiwe</string>
+  <string name="privacy_shown_action">Fihla</string>
+  <string name="privacy_reveal_title">Bonisa iziphumo ezinobuthathaka</string>
+  <string name="privacy_reveal_subtitle">Sebenzisa isitshixo sesikrini sefowuni yakho</string>
+  <string name="action_mark_sensitive">Phawula njengonobuthathaka</string>
+  <string name="action_unmark_sensitive">Ayinabuthathaka</string>
+  <string name="snack_marked_sensitive">Iphawulwe njengonobuthathaka. Ifihliwe kwiziphumo ngoku.</string>
+  <string name="snack_unmarked_sensitive">Ayisenabuthathaka.</string>
+  <string name="sensitive_share_title">Yabelana ngento enobuthathaka?</string>
+  <string name="sensitive_share_body">Uyiphawule njengonobuthathaka. Nabani na oyifumanayo unokuyigcina aze ayidlulisele kwabanye.</string>
+  <string name="sensitive_share_confirm">Yabelana</string>
+  <string name="sensitive_copy_title">Kopa into enobuthathaka?</string>
+  <string name="sensitive_copy_body">Uyiphawule njengonobuthathaka. Nantoni na oyincamathisela kuyo ifumana ifayile ngokwayo.</string>
+  <string name="sensitive_copy_confirm">Kopa</string>
+  <string name="sensitive_cancel">Rhoxisa</string>
+  <string name="settings_section_previews">Iimboniselo</string>
+  <string name="settings_blur_title">Fiphaza iimboniselo ezibonakala zizezabucala</string>
+  <string name="settings_blur_hint">Kuzenzekelayo, ngoko kunokuphosisa. Ngumfanekiso omncinci kuphela ofiphazwayo; ifayile isafunyanwa. Cofa iliso ukuze uyibonise.</string>
+  <string name="settings_blur_panel_title">Fiphaza kukhangelo olukhawulezayo</string>
+  <string name="settings_blur_panel_hint">Kuzenzekelayo, ngoko kunokuphosisa. Kuvuliwe ngokwendalo apha, kuba ipaneli ivuleka phezu kwezinye ii-apps. Ukubonisa umfanekiso kufuna ifowuni yakho ivuliwe.</string>
+  <string name="settings_blur_needs_pack">Kufuna isongezo esithi \"Fiphaza iimboniselo ezibonakala zizezabucala\" ngezantsi. Side songezwe, akukho nto ifiphazwayo.</string>
+  <string name="action_show_picture">Bonisa umfanekiso</string>
+  <string name="preview_hidden">imboniselo ifihliwe, isenokuba yeyabucala</string>
+  <string name="preview_checking">imboniselo ifihliwe ide ihlolwe</string>
+  <string name="quick_unlock_to_show">Vula ifowuni yakho ukuze ubonise lo mfanekiso.</string>
+  <string name="quick_name">Ukhangelo olukhawulezayo</string>
+  <string name="quick_shortcut_long">Khangela iifayile zakho ngokukhawuleza</string>
+  <string name="quick_widget_hint">Khangela iifayile zakho</string>
+  <string name="quick_widget_description">Ibha yokukhangela evula ukhangelo olukhawulezayo lwe-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> phezu kwe-app okuyo.</string>
+  <string name="quick_hint">Khangela iifayile zakho</string>
+  <string name="quick_close">Vala ukhangelo olukhawulezayo</string>
+  <string name="quick_clear">Cima</string>
+  <string name="quick_nothing">Akukho nto ifunyenweyo ye-“%1$s”.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> isafunda iifayile zakho, ngoko oku kusenokutshintsha.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ayikazifundi iifayile zakho. Vula i-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ukuze uqale.</string>
+  <string name="quick_open_findr">Vula i-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Ikhangela intsingiselo…</string>
+  <string name="quick_copied">Ikopiwe. Yincamathisele kwincoko.</string>
+  <string name="quick_copy_failed">Ayikwazanga kukopa le fayile.</string>
+  <string name="quick_no_app">Akukho app inokuvula le fayile.</string>
+  <string name="quick_add_tile_title">Yongeza Ukhangelo olukhawulezayo kwizicwangciso zakho ezikhawulezayo?</string>
+  <string name="quick_add_tile_body">Emva koko ungakhangela iifayile zakho kuyo nayiphi na i-app ngokuswayipha kabini.</string>
+  <string name="quick_add_tile_yes">Yongeza ithayili</string>
+  <string name="quick_add_tile_no">Hayi ngoku</string>
+  <string name="quick_widget_hint_expanded">Khangela iifoto, ii-PDF, ilizwi…</string>
+  <string name="quick_widget_chip_photos">Iifoto</string>
+  <string name="quick_widget_chip_docs">Ii-PDF</string>
+  <string name="quick_widget_chip_screens">Izikrini</string>
+  <string name="quick_widget_chip_voice">Ilizwi</string>
+  <string name="quick_widget_chip_video">Ividiyo</string>
+  <string name="quick_full_app">I-app epheleleyo</string>
+  <string name="quick_settings_card_title">Khangela kwisikrini sakho sasekhaya</string>
+  <string name="quick_settings_card_body">Yongeza ibha yokukhangela kwisikrini sakho sasekhaya ukuze ufumane iifoto, iirisithi neenowuthi kuyo nayiphi na i-app.</string>
+  <string name="quick_settings_add_widget">Yongeza kwisikrini sasekhaya</string>
+  <string name="quick_settings_add_tile">Yongeza ithayili yeZicwangciso ezikhawulezayo</string>
+  <string name="quick_settings_pin_manual_hint">Cinezela ixesha elide kwisikrini sakho sasekhaya, vula ii-Widgets, uze ukhethe i-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Jonga kwisikrini sakho sasekhaya ukuze ubeke ibha yokukhangela.</string>
+  <string name="quick_settings_tile_added">Ithayili yokhangelo olukhawulezayo yongeziwe.</string>
+  <string name="quick_share_action">Yabelana</string>
+  <string name="quick_calc_label">Isiphumo</string>
+  <string name="quick_calc_copy">Kopa</string>
+  <string name="quick_calc_copied">Ikopiwe</string>
+  <string name="settings_storage_remove_named">Susa <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Bonisa umbhalo opheleleyo we-<xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Fihla umbhalo opheleleyo we-<xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Ingxaki</string>
+  <string name="action_find_similar">Fumana ezifanayo</string>
+  <string name="action_find_similar_help">U-Fumana ezifanayo ubonisa iifoto ezifanayo nale.</string>
+  <string name="similar_chip">Iyafana ne-%1$s</string>
+  <string name="similar_remove">Yeka ukufumana ezifanayo</string>
+  <string name="similar_nothing_body">Akukho nto kwiifayile zakho efana ne-%1$s okwangoku.</string>
+  <string name="sort_best">Olona luhambelanayo</string>
+  <string name="sort_newest">Umhla wokutshintshwa (entsha)</string>
+  <string name="sort_oldest">Umhla wokutshintshwa (endala)</string>
+  <string name="sort_created_newest">Umhla wokwenziwa (entsha)</string>
+  <string name="sort_created_oldest">Umhla wokwenziwa (endala)</string>
+  <string name="sort_largest">Enkulu kakhulu</string>
+  <string name="sort_smallest">Encinci kakhulu</string>
+  <string name="sort_name">A ukuya ku-Z</string>
+  <string name="sort_chip_best">Ukufana</string>
+  <string name="sort_chip_newest">Entsha</string>
+  <string name="sort_chip_oldest">Endala</string>
+  <string name="sort_chip_created_newest">Yenziwe</string>
+  <string name="sort_chip_created_oldest">Yenziwe</string>
+  <string name="sort_chip_largest">Enkulu</string>
+  <string name="sort_chip_smallest">Encinci</string>
+  <string name="sort_chip_name">Igama</string>
+  <string name="sort_group">Hlela ngokwe</string>
+  <string name="subtype_group">Uhlobo lwefayile</string>
+  <string name="subtype_all">Zonke iintlobo</string>
+  <string name="subtype_remove">Susa isihluzi sohlobo lwefayile</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Umbhalo &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Umbhalo / MD</string>
+  <string name="subtype_code_menu">Ikhowudi &amp; Idatha (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Ikhowudi / Idatha</string>
+  <string name="view_mode_group">Indlela yokujonga</string>
+  <string name="view_grid">Igridi</string>
+  <string name="view_list">Uluhlu</string>
+  <string name="label_modified_short">Yatshintshwa %1$s</string>
+  <string name="label_created_short">Yenziwa %1$s</string>
+  <string name="date_any_time">Umhla</string>
+  <string name="date_group">Umhla</string>
+  <string name="date_today">Namhlanje</string>
+  <string name="date_yesterday">Izolo</string>
+  <string name="date_this_week">Le veki</string>
+  <string name="date_last_week">Iveki ephelileyo</string>
+  <string name="date_this_month">Le nyanga</string>
+  <string name="date_last_month">Inyanga ephelileyo</string>
+  <string name="date_this_year">Lo nyaka</string>
+  <string name="date_last_year">Unyaka ophelileyo</string>
+  <string name="date_weekend">Impelaveki ephelileyo</string>
+  <string name="date_last_night">Izolo ebusuku</string>
+  <string name="date_this_morning">Namhlanje kusasa</string>
+  <string name="date_this_afternoon">Namhlanje emva kwemini</string>
+  <string name="date_this_evening">Namhlanje ngokuhlwa</string>
+  <string name="date_yesterday_morning">Izolo kusasa</string>
+  <string name="date_yesterday_afternoon">Izolo emva kwemini</string>
+  <string name="date_yesterday_evening">Izolo ngokuhlwa</string>
+  <string name="date_pick_range">Khetha imihla…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Susa isihluzi somhla</string>
+  <string name="date_from_words">%1$s, kumagama akho okukhangela</string>
+  <string name="date_picker_title">Khetha usuku lokuqala nolokugqibela</string>
+  <string name="date_picker_ok">Sebenzisa</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Usuku olu-%d oludlulileyo</item>
+    <item quantity="other">Iintsuku eziyi-%d ezidlulileyo</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Iveki e-%d edlulileyo</item>
+    <item quantity="other">Iiveki eziyi-%d ezidlulileyo</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Inyanga e-%d edlulileyo</item>
+    <item quantity="other">Iinyanga eziyi-%d ezidlulileyo</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Unyaka o-%d odlulileyo</item>
+    <item quantity="other">Iminyaka eyi-%d edlulileyo</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">usuku olu-%d oludlulileyo</item>
+    <item quantity="other">iintsuku eziyi-%d ezidlulileyo</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">iveki e-%d edlulileyo</item>
+    <item quantity="other">iiveki eziyi-%d ezidlulileyo</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">inyanga e-%d edlulileyo</item>
+    <item quantity="other">iinyanga eziyi-%d ezidlulileyo</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">unyaka o-%d odlulileyo</item>
+    <item quantity="other">iminyaka eyi-%d edlulileyo</item>
+  </plurals>
+  <string name="action_select">Khetha</string>
+  <plurals name="select_count">
+    <item quantity="one">Eyi-%d ikhethiwe</item>
+    <item quantity="other">Eziyi-%d zikhethiwe</item>
+  </plurals>
+  <string name="select_all">Khetha zonke</string>
+  <string name="select_none">Ungakhethi nto</string>
+  <string name="select_exit">Yeka ukukhetha</string>
+  <string name="select_share_limit">Ungabelana ngefayile ukuya kuthi ga kweziyi-%d ngexesha elinye.</string>
+  <string name="sensitive_share_body_many">Ezinye zezi ziphawulwe njengezinobuthathaka. Nabani na ozifumanayo unokuzigcina aze azidlulisele kwabanye.</string>
+  <string name="sensitive_copy_body_many">Ezinye zezi ziphawulwe njengezinobuthathaka. Nantoni na ozincamathisela kuyo ifumana iifayile ngokwazo.</string>
+  <string name="snack_marked_sensitive_many">Ziphawulwe njengezinobuthathaka. Zifihliwe kwiziphumo ngoku.</string>
+  <string name="snack_unmarked_sensitive_many">Uphawu lususiwe. Zingavela kwiziphumo kwakhona.</string>
+  <string name="nothing_in_dates">Akukho nto ifunyenweyo ngo-%1$s. Zama omnye umhla.</string>
+  <string name="pack_speech_lg_name">Intetho ngesiLuganda</string>
+  <string name="pack_speech_nyn_name">Intetho ngesiRunyankole</string>
+  <string name="pack_speech_ach_name">Intetho ngesiAcholi</string>
+  <string name="pack_speech_sw_name">Intetho ngesiSwahili</string>
+  <string name="pack_speech_xog_name">Intetho ngesiLusoga (beta)</string>
+  <string name="speech_language_lg">IsiLuganda</string>
+  <string name="speech_language_nyn">IsiRunyankole</string>
+  <string name="speech_language_ach">IsiAcholi</string>
+  <string name="speech_language_sw">IsiSwahili</string>
+  <string name="speech_language_xog">IsiLusoga</string>
+  <string name="pack_speech_language_benefit">Ifumana okuthethiweyo kwiinowuthi zelizwi nakwiividiyo ze-%1$s, ezingenakufundwa lukhangelo lwentetho yesiNgesi. Kuvavanyo lwethu eyona nowuthi yelizwi ifanelekileyo ize kuqala %2$d%% yexesha, xa kuthelekiswa ne-%3$d%% ngaphandle kwayo.</string>
+  <string name="pack_speech_language_cost">Ifunda intetho engesiso isiNgesi okwesibini, ngoko ezo fayile zithatha ixesha elide ukufundwa, kwaye ayigqibelelanga: lindela amagama athile angachanekanga. Intetho yesiNgesi ifundwa kanye njengangaphambili. Ulwimi olulodwa lwentetho ngexesha; ifuna imemori eyongezelelweyo kuphela xa isebenza.</string>
+  <string name="switch_on">Ivuliwe</string>
+  <string name="switch_off">Icinyiwe</string>
+  <string name="language_title">Khetha ulwimi lwakho</string>
+  <string name="language_intro">Izikrini ze-<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ziya kuba kolu lwimi. Ungalutshintsha kamva kwiZicwangciso.</string>
+  <string name="language_system">Ulwimi lwefowuni</string>
+  <string name="language_system_hint">Lulandela izicwangciso zefowuni yakho</string>
+  <string name="language_preview">Jonga kuqala</string>
+  <string name="settings_language">Ulwimi</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">%1$d ukuza kuthi ga ngoku · intsingiselo ngomzuzwana</item>
+    <item quantity="other">%1$d ukuza kuthi ga ngoku · intsingiselo ngomzuzwana</item>
+  </plurals>
+  <string name="search_status_words">Amagama ngoku · intsingiselo ngomzuzwana</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d ifunyenwe</item>
+    <item quantity="other">%1$d zifunyenwe</item>
+  </plurals>
+  <string name="action_share_file">Yabelana nge-%1$s</string>
+  <string name="action_copy_file">Kopa %1$s</string>
+  <string name="preview_hidden_words">Ibonakala ingeyabucala · cofa ukubona</string>
+  <string name="preview_checking_words">Iyahlola · cofa ukubona</string>
+  <string name="filter_group">Bonisa ziphi iifayile</string>
+  <string name="typing_learning">Isafunda: %1$s kweziyi-%2$s · iziphumo ezingaphezulu zisenokuvela</string>
+  <string name="typing_learning_charger">Isafunda: %1$s kweziyi-%2$s · okuseleyo xa utshaja</string>
+  <string name="typing_learning_paused">Kufundwe %1$s kweziyi-%2$s ukuza kuthi ga ngoku · iziphumo ezingaphezulu zisenokuvela</string>
+  <string name="settings_colours">Imibala</string>
+  <string name="colours_sunlight">Ukukhanya kwelanga</string>
+  <string name="colours_sunlight_hint">Iphepha elifudumeleyo nombala omthubi omnye, kulula ukufunda elangeni eliqaqambileyo.</string>
+  <string name="colours_wallpaper">Imibala yephepha lodonga</string>
+  <string name="colours_wallpaper_hint">Ithatha imibala yayo kwiphepha lakho lodonga, kwaye itshintshe xa litshintsha.</string>
+  <string name="settings_brightness">Ukukhanya okanye ubumnyama</string>
+  <string name="strip_group">Imifanekiso evela kwividiyo malunga ne-%1$s</string>
+  <string name="strip_open_at">Vula ividiyo kwi-%1$s</string>
+  <string name="strip_open_at_match">Vula ividiyo kwi-%1$s, umzuzu ohambelanayo</string>
+  <string name="strip_peek_label">Bonisa imifanekiso malunga nalo mzuzu</string>
+  <string name="strip_peek_around">Malunga ne-%1$s</string>
+  <string name="strip_peek_hint">Cofa umfanekiso ukuze uvule ividiyo kuloo ndawo.</string>
+</resources>

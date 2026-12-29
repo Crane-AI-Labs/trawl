@@ -24,7 +24,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -74,7 +73,10 @@ fun AuthPanel(c: PrivacyController, purpose: Purpose, reason: String, onGranted:
   var busy by remember { mutableStateOf(false) }
   var pass by remember { mutableStateOf("") }
   var typing by remember { mutableStateOf(false) }
-  val scope = rememberCoroutineScope()
+  val scope = trawl.desktop.rememberSafeCoroutineScope("lock-prompt") {
+    busy = false
+    message = trawl.desktop.UserErrorMapper.toUserMessage(it, "lock_os_error")
+  }
   val showPass = methods.passphrase && (typing || methods.os == null)
 
   fun runOs() {
@@ -82,8 +84,11 @@ fun AuthPanel(c: PrivacyController, purpose: Purpose, reason: String, onGranted:
     busy = true
     message = null
     scope.launch {
-      val outcome = withContext(Dispatchers.IO) { c.authWithOs(purpose, reason) }
-      busy = false
+      val outcome = try {
+        withContext(Dispatchers.IO) { c.authWithOs(purpose, reason) }
+      } finally {
+        busy = false
+      }
       when (outcome) {
         OsOutcome.OK -> onGranted()
         OsOutcome.CANCELLED -> message = t("lock_os_cancelled")
@@ -100,8 +105,11 @@ fun AuthPanel(c: PrivacyController, purpose: Purpose, reason: String, onGranted:
     busy = true
     message = null
     scope.launch {
-      val result = withContext(Dispatchers.IO) { c.authWithPassphrase(purpose, chars) }
-      busy = false
+      val result = try {
+        withContext(Dispatchers.IO) { c.authWithPassphrase(purpose, chars) }
+      } finally {
+        busy = false
+      }
       when (result) {
         PassResult.Ok -> onGranted()
         PassResult.Wrong -> message = t("lock_wrong")

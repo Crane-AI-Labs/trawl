@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Құжат</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Фото</string>
+  <string name="kind_screenshot">Скриншот</string>
+  <string name="kind_video">Бейне</string>
+  <string name="kind_audio">Аудио</string>
+  <string name="kind_other">Файл</string>
+  <string name="filter_all">Барлығы</string>
+  <string name="filter_photos">Фотолар</string>
+  <string name="filter_screenshots">Скриншоттар</string>
+  <string name="filter_videos">Бейнелер</string>
+  <string name="filter_documents">Құжаттар</string>
+  <string name="filter_audio">Аудио</string>
+  <string name="kind_plural_screenshots">Скриншоттар</string>
+  <string name="kind_plural_photos">Фотолар</string>
+  <string name="kind_plural_documents">Құжаттар мен PDF файлдар</string>
+  <string name="kind_plural_videos">Бейнелер</string>
+  <string name="kind_plural_audio">Аудио</string>
+  <string name="section_photos_videos">Фотолар мен бейнелер</string>
+  <string name="section_documents_text">Құжаттар мен мәтін</string>
+  <string name="section_recent_documents">Соңғы құжаттар</string>
+  <string name="section_recent_photos_videos">Соңғы фотолар мен бейнелер</string>
+  <string name="badge_page">%1$d-бет</string>
+  <string name="badge_at_time">%1$s кезінде</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d бет</item>
+    <item quantity="other">%d бет</item>
+  </plurals>
+  <string name="action_open">Ашу</string>
+  <string name="action_share">Бөлісу</string>
+  <string name="action_copy">Көшіру</string>
+  <string name="action_show_folder">Қалтада көрсету</string>
+  <string name="action_more">Қосымша әрекеттер</string>
+  <string name="snack_copied">Көшірілді</string>
+  <string name="meter_title_not_started">Әлі оқылмаған</string>
+  <string name="meter_title_scanning">Телефонды қарап жатыр</string>
+  <string name="meter_title_indexing">Файлдарыңызды зерттеп жатыр</string>
+  <string name="meter_title_needs_models">Іздеу модельдері күтілуде</string>
+  <string name="meter_title_up_to_date">Бәрі жаңартылған</string>
+  <string name="meter_title_error">Бірдеңе дұрыс болмады</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлдарыңызды көре алғанда іске қосылады.</string>
+  <string name="meter_sub_scanning">Әзірге %1$s файл табылды.</string>
+  <string name="meter_sub_names_first">Алдымен атаулар мен сөздер оқылады, сондықтан қазір іздей беруге болады.</string>
+  <string name="meter_sub_progress_eta">%2$s ішінен %1$s түсінілді · шамамен %3$s қалды</string>
+  <string name="meter_sub_progress_estimating">%2$s ішінен %1$s түсінілді · уақыты есептелуде</string>
+  <string name="meter_sub_needs_charger">Қазір атаулар мен сөздер оқылады. Мағынасын түсіну зарядқа қойғанда басталады.</string>
+  <string name="meter_sub_needs_models">Атаулар мен сөздер бойынша іздеу жұмыс істейді. Мағына бойынша іздеу модельдер орнатылғанда басталады.</string>
+  <string name="meter_sub_reembed">Фотолар жаңа модельге жаңартылуда: %2$s ішінен %1$s. Іздеу жұмыс істей береді.</string>
+  <string name="meter_sub_reembed_eta">Фотолар жаңа модельге жаңартылуда: %2$s ішінен %1$s · шамамен %3$s қалды</string>
+  <string name="meter_sub_reembed_battery">Фотолар жаңа модельге жаңартылуда: %2$s ішінен %1$s. Қалғаны зарядқа қойғанда жалғасады.</string>
+  <string name="meter_sub_light_reading">Жылдам іздеу үшін фотолар қаралуда. Толық сапа зарядқа қойғанда аяқталады.</string>
+  <string name="meter_sub_light_done">Қазір бәрін іздеуге болады. Толық сапа зарядқа қойғанда аяқталады.</string>
+  <string name="meter_sub_paused">%2$s ішінен %1$s түсінілді. Іздеу жұмыс істей береді.</string>
+  <string name="meter_sub_up_to_date">%1$s файл іздеуге дайын.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">%1$s файл іздеуге дайын. %2$d файл оқылмады, бірақ оны атауы бойынша табуға болады.</item>
+    <item quantity="other">%1$s файл іздеуге дайын. %2$d файл оқылмады, бірақ оларды атауы бойынша табуға болады.</item>
+  </plurals>
+  <string name="meter_sub_error">Толығырақ көру үшін түртіңіз.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d пайыз түсінілді.</string>
+  <string name="meter_open_details">Оқу мәліметтерін көрсету</string>
+  <string name="pause_not_charging">Зарядтағышты күтуде</string>
+  <string name="pause_not_charging_detail">Бәрін толық сапада оқу батареяны көп жұмсайды, сондықтан <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> бұл бөлігін телефон зарядталып тұрғанда орындайды. Іздеу жұмыс істей береді.</string>
+  <string name="pause_too_hot">Суытып жатыр</string>
+  <string name="pause_too_hot_detail">Телефон қызып кетті, сондықтан <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> оны қорғау үшін үзіліс жасады. Телефон суығанда өзі жалғастырады.</string>
+  <string name="pause_battery_low">Батарея заряды аз</string>
+  <string name="pause_battery_low_detail">Батарея 30%%-дан төмен, сондықтан <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> зарядты үнемдеу үшін тек атаулар мен сөздерді оқиды. Телефон зарядқа қойылғанда өзі жалғастырады.</string>
+  <string name="pause_user">Өзіңіз тоқтаттыңыз</string>
+  <string name="pause_user_detail">Оқу уақытша тоқтатылды. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> әзірге зерттеген файлдар бойынша іздеу жұмыс істей береді.</string>
+  <string name="pause_no_permission">Файлдарға рұқсат керек</string>
+  <string name="pause_no_permission_detail">Барлық файлдарға рұқсат берілмейінше <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлдарыңызды көре алмайды. Ол тек оқиды, ештеңені өзгертпейді.</string>
+  <string name="pause_storage_low">Телефон жады толуға жақын</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> индексін сақтау үшін аздап бос орын керек. Біраз орын босатыңыз, сонда өзі жалғастырады.</string>
+  <string name="action_pause">Кідірту</string>
+  <string name="action_resume">Жалғастыру</string>
+  <string name="action_read_on_battery">Батареямен оқи беру</string>
+  <string name="action_allow_access">Рұқсат беру</string>
+  <string name="action_free_space">Орын босату</string>
+  <string name="action_retry">Қайта көру</string>
+  <string name="eta_under_minute">бір минуттан аз</string>
+  <string name="eta_minutes">%d мин</string>
+  <string name="eta_hours_single">%d сағ</string>
+  <string name="eta_hours_range">%1$d–%2$d сағ</string>
+  <string name="eta_while_charging">зарядта %1$s</string>
+  <string name="sheet_title">Файлдарыңыз оқылуда</string>
+  <string name="sheet_detail_up_to_date"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> көретін барлық файл дайын. Жаңа файлдар пайда болғанда автоматты түрде қосылады.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлдарыңыздың тізімін жасап жатыр. Бұл бір-екі минут алады.</string>
+  <string name="sheet_detail_light_on_battery">Атаулар мен сөздер қазір оқылады, фотолар жылдам қаралады — сондықтан іздеу қазір жұмыс істейді. Ең дәл нәтиже беретін толық сапа телефон зарядталып тұрғанда аяқталады.</string>
+  <string name="sheet_detail_needs_charger">Атаулар мен сөздер қазір оқылып жатыр, сондықтан іздеу жұмыс істейді. Фотолар мен құжаттардың мағынасын түсіну телефон зарядқа қойылғанда басталады.</string>
+  <string name="sheet_detail_needs_models">Атаулар мен сөздер қазір оқылып жатыр, сондықтан іздеу жұмыс істейді. Фотолар мен құжаттардың мағынасын түсіну іздеу модельдері телефонға орнатылғанда басталады. Оған дейін зарядқа қою іске қоспайды.</string>
+  <string name="sheet_detail_indexing">Алдымен атаулар мен сөздер оқылады, сондықтан іздеу бірден дерлік жұмыс істейді. Фотолар мен құжаттардың мағынасын түсіну ұзағырақ уақыт алады, оны түнде зарядта орындаған жөн.</string>
+  <string name="sheet_detail_error">Оқу күтпеген жерден тоқтады. Бұрынғы нәтижелеріңіз сақталған.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> әлі оқуды бастаған жоқ.</string>
+  <string name="sheet_by_kind">Файл түрі бойынша</string>
+  <string name="sheet_reading_now">Қазір оқылуда</string>
+  <string name="sheet_resumes_by_itself">Бұл шешілгенде өзі жалғастырады.</string>
+  <string name="level_searchable">Атауы мен сөздері бойынша іздеу</string>
+  <string name="level_searchable_hint">Жылдам. Файлды ішінде жазылған сөздер арқылы табуға мүмкіндік береді.</string>
+  <string name="level_understood">Мағынасы бойынша түсінілген</string>
+  <string name="level_understood_hint">Баяуырақ. Файлды не туралы екені арқылы табуға мүмкіндік береді.</string>
+  <string name="level_quicklook">Жылдам қарау: фотолар мен бейнелер</string>
+  <string name="level_quicklook_hint">Жылдам. Шағын модель ағылшынша сұраулар арқылы фотоларды бейнеленген заттары бойынша табады. Әр фото толық түсінілген сайын оны алмастырады.</string>
+  <string name="meter_quicklook">Жылдам қарау: %3$s фотоның %1$s · Толық сапа: %3$s фотоның %2$s</string>
+  <string name="level_a11y">%1$s: %3$s ішінен %2$s</string>
+  <string name="count_of">%2$s ішінен %1$s</string>
+  <string name="stat_time_left">Қалған уақыт</string>
+  <string name="stat_speed">Жылдамдық</string>
+  <string name="stat_index_size">Индекс өлшемі</string>
+  <string name="stat_model_size">Модель өлшемі</string>
+  <string name="stat_when_charging">Зарядқа қойғанда басталады</string>
+  <string name="stat_estimating">Есептелуде</string>
+  <string name="stat_measuring">Өлшенуде</string>
+  <string name="stat_done">Дайын</string>
+  <string name="stat_rate_value">%1$s файл/сағ</string>
+  <string name="onb_next">Келесі</string>
+  <string name="onb_back">Артқа</string>
+  <string name="onb_start"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> қолданбасын бастау</string>
+  <string name="onb_start_locked">Бастау үшін <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> барлық файлдарға рұқсат қажет етеді</string>
+  <string name="onb_allow_access">Файлдарға рұқсат беру</string>
+  <string name="onb_page_of">%2$d қадамның %1$d-қадамы</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> құжаттарыңызды, фотоларыңыз бен скриншоттарыңызды жазылғаны мен көрсетілгені бойынша табады.</string>
+  <string name="welcome_point_ai_body">Файлдарыңызды түсінетін ЖИ осы телефонда жұмыс істейді. Серверге ештеңе жіберілмейді.</string>
+  <string name="welcome_point_reads_title">Файлдарыңызды тек оқиды</string>
+  <string name="welcome_point_reads_body">Ештеңені өзгертпейді, жылжытпайды және жоймайды. Оның үйренгенін кез келген уақытта өшіре аласыз.</string>
+  <string name="onb_choose_folders">Қалталарды таңдау</string>
+  <string name="onb1_eyebrow">Құпиялылық басты орында</string>
+  <string name="onb1_title">Файлдарыңыз бұл телефоннан шықпайды.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> құжаттарды, PDF файлдарды, скриншоттарды, фотоларды, мемдер мен бейнелерді жазылғаны мен бейнеленгені бойынша табады. Бәрі осы телефонның ішінде орындалады.</string>
+  <string name="onb1_point_internet_title">Интернетке рұқсаты жоқ</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> интернетке мүлде қосыла алмайды. Android жүйесінің өзі сыртқа ештеңе жіберуге жол бермейді.</string>
+  <string name="onb1_point_model_title">ЖИ телефоныңызда жұмыс істейді</string>
+  <string name="onb1_point_model_body">Файлдарыңызды түсінетін Google EmbeddingGemma 2 моделі осы телефонда жұмыс істейді. Түсіну үшін серверге ештеңе жіберілмейді.</string>
+  <string name="onb1_point_delete_title">Бәрін өзіңіз басқарасыз</string>
+  <string name="onb1_point_delete_body">Кез келген қалтаны өткізіп жіберіңіз немесе <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> үйренген барлық деректі қалаған кезде өшіріңіз.</string>
+  <string name="onb2_eyebrow">Әрі қарай не болады</string>
+  <string name="onb2_title">Іздеу бірер минутта іске қосылады. Толық түсіну бір түнді алады.</string>
+  <string name="onb2_step1_title">Бірнеше минут ішінде</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлдарыңыздың тізімін жасап, олардың атаулары мен ішіндегі сөздерді оқиды. Бірден іздей бастай аласыз.</string>
+  <string name="onb2_step2_title">Келесі сағаттарда</string>
+  <string name="onb2_step2_body">Содан кейін әр фото мен құжаттың не туралы екенін түсінеді — мысалы, «мектеп төлемі түбіртегі» деген сұрау дәл сол сөздер жазылмаса да керек файлды табады. Бұл телефон үшін баяу процесс.</string>
+  <string name="onb2_step3_title">Көбіне зарядталып тұрғанда</string>
+  <string name="onb2_step3_body">Батареяны үнемдеу үшін <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ауыр бөлігін зарядта орындайды. Бір рет түнде зарядқа қосып қойыңыз. Барысын бақылап, кідіртуге немесе мұны кез келген уақытта өзгертуге болады.</string>
+  <string name="onb3_eyebrow">Екі рұқсат</string>
+  <string name="onb3_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлдарыңызды көруіне рұқсат етіңіз</string>
+  <string name="onb3_files_title">Барлық файлдарға рұқсат</string>
+  <string name="onb3_files_body">WhatsApp құжаттары сияқты барлық қалтадағы файлдарды көру үшін қажет. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> тек оқиды. Ештеңені өзгертпейді, жылжытпайды және жоймайды.</string>
+  <string name="onb3_files_action">Баптауларды ашу</string>
+  <string name="onb3_files_granted">Рұқсат етілді</string>
+  <string name="onb3_files_hint">Ашылған тізімде «Барлық файлдарды басқаруға рұқсат беру» қосқышын қосып, кейін қайтыңыз.</string>
+  <string name="onb3_notif_title">Хабарландырулар (міндетті емес)</string>
+  <string name="onb3_notif_body">Тек <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> оқуды аяқтағанын хабарлау үшін. Басқа ештеңе емес.</string>
+  <string name="onb3_notif_action">Рұқсат беру</string>
+  <string name="onb3_notif_granted">Рұқсат етілді</string>
+  <string name="onb4_eyebrow">Қосымша мүмкіндіктер</string>
+  <string name="onb4_title">Қосымшалар орнатасыз ба?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> бұларсыз да жұмыс істейді. Әрқайсысы бір мүмкіндікті жақсартады. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ешқашан желіге шықпайтындықтан, әр қосымша Жүктеп алынғандар қалтасына көшірілетін файл түрінде беріледі.</string>
+  <string name="onb4_add">Қосу</string>
+  <string name="onb4_not_now">Қазір емес</string>
+  <string name="onb4_added">Қосылды</string>
+  <string name="onb4_skipped">Өткізіп жіберілді. Кейінірек қосуға болады.</string>
+  <string name="onb4_footer">Мұны кейінірек Баптаулар → Қосымшалар бөлімінде өзгерте аласыз.</string>
+  <string name="search_hint">Файлдарыңыздан іздеу</string>
+  <string name="search_hint_a11y">Файлдарыңызды жазылғаны мен көрсетілгені бойынша іздеңіз</string>
+  <string name="search_clear">Іздеуді тазалау</string>
+  <string name="search_searching">Іздеуде</string>
+  <string name="search_settings">Баптаулар</string>
+  <string name="search_nothing_title">Ештеңе табылмады</string>
+  <string name="search_nothing_body">«%1$s» сұрауына сәйкес файл жоқ.</string>
+  <string name="search_nothing_try_all">Азырақ немесе басқа сөздер жазып көріңіз, не «Барлығы» ішінен іздеңіз.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлдарыңызды әлі зерттеп жатыр, сондықтан бұл өзгеруі мүмкін. Сәлден кейін қайта көріңіз.</string>
+  <string name="search_repairing_note">Іздеу өзін-өзі қалпына келтіруде. Атаулар мен сөздер жұмыс істей береді; мағына бойынша іздеу бірер минутта оралады.</string>
+  <string name="search_incomplete_note">Атаулар мен сөздер қазір жұмыс істейді. Мағына бойынша іздеу әлі үйренілуде, сондықтан нәтижелер көбеюі мүмкін.</string>
+  <string name="search_incomplete_note_charger">Атаулар мен сөздер қазір жұмыс істейді. Мағына бойынша іздеу (мысалы, мотоцикл фотосын табу үшін «мотоцикл») телефон зарядқа қойылғанда басталады.</string>
+  <string name="search_weak_toggle">Әлсіз сәйкестіктер (%1$d)</string>
+  <string name="search_weak_only">Дәл сәйкестік жоқ. Ең жақындары осылар.</string>
+  <string name="search_weak_expand">Әлсіз сәйкестіктерді көрсету</string>
+  <string name="search_weak_collapse">Әлсіз сәйкестіктерді жасыру</string>
+  <string name="search_fresh_title">Әзірге көрсететін ештеңе жоқ</string>
+  <string name="search_fresh_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлдарыңызды көрген бойда ең жаңалары осында шығады. Іздеу үшін жоғарыға жазыңыз.</string>
+  <string name="search_recent_empty_filter">Мұндай файлдар әлі жоқ.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> әлі файлдарыңызды көре алмайды</string>
+  <string name="access_banner_body">Оқуы үшін барлық файлдарға рұқсат беріңіз. Ол ештеңені өзгертпейді.</string>
+  <string name="snack_no_app">Бұл телефонда мұндай файлды ашатын қолданба жоқ.</string>
+  <string name="snack_sample">Бұл үлгі файл, сондықтан ашылмайды.</string>
+  <string name="settings_title">Баптаулар</string>
+  <string name="settings_back">Артқа</string>
+  <string name="settings_section_reading">Оқу</string>
+  <string name="learn_speed_title">Зерттеу жылдамдығы</string>
+  <string name="learn_gentle">Ұқыпты</string>
+  <string name="learn_gentle_hint">Тек зарядталып тұрғанда және азырақ ағынмен оқиды. Батарея мен қызу ең аз; жаңа файлдар зарядтағышты күтеді.</string>
+  <string name="learn_balanced">Теңгерімді</string>
+  <string name="learn_balanced_hint">Әдеттегі режим. Зарядта бүкіл галерея оқылады; батареяда тек жаңа файлдар мен жылдам қарау жұмыс істейді.</string>
+  <string name="learn_fast">Жылдам</string>
+  <string name="learn_fast_hint">Батареяда да бәрін оқиды, тек басқа қолданбаны пайдаланғанда кідіреді. Тезірек аяқтайды, бірақ зарядты көбірек жұмсайды әрі телефон көбірек қызады.</string>
+  <string name="settings_section_kinds">Нені оқу керек</string>
+  <string name="settings_recordings">Дауыстық хабарламалар мен жазбалар</string>
+  <string name="settings_recordings_hint">Іздей алуыңыз үшін айтылған сөздер мен естілетін дыбыстарды оқиды.</string>
+  <string name="settings_deeper">Терең дыбыс іздеуі (баяу): музыка және басқа дыбыстар</string>
+  <string name="settings_deeper_hint">Дыбыстарды тек сөздері бойынша емес, сипатына қарай табады. Қарапайым телефонда дыбыстың әр минутына шамамен 15 секунд оқу кетеді.</string>
+  <string name="settings_section_addons">Қосымшалар</string>
+  <string name="addons_intro">Іздеуді жақсартатын қосымша мүмкіндіктер. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ешқашан желіге шықпайды, сондықтан әр файлды алдымен Жүктеп алынғандар қалтасына көшіру керек. Бәрі осы телефонда қалады.</string>
+  <string name="addons_status_not_added">Қосылмаған</string>
+  <string name="addons_status_adding">Қосылуда</string>
+  <string name="addons_status_added">Қосылған</string>
+  <string name="addons_status_soon">Жақында</string>
+  <string name="addons_size">Өлшемі: %1$s</string>
+  <string name="addons_add">Қосу</string>
+  <string name="addons_add_with_size">Қосу (%1$s)</string>
+  <string name="addons_remove">Өшіру, %1$s босайды</string>
+  <string name="addons_on">Қосулы</string>
+  <string name="addons_off">Өшірулі</string>
+  <string name="addons_adding_pct">Тексеріп, қосуда… %1$d%%</string>
+  <string name="addons_adding">Тексеріп, қосуда…</string>
+  <string name="addons_try_again">Қайта көру</string>
+  <string name="addons_soon_hint">Әлі дайын емес. Дайын болғанда осында пайда болады.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> Жүктеп алынғандар ішінен %1$s файлын таппады. Оны сонда көшіріп, қайта көріңіз.</string>
+  <string name="addons_problem_access">Жүктеп алынғандарды оқу үшін <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> барлық файлдарға рұқсат қажет етеді. Рұқсатты қосып, қайта көріңіз.</string>
+  <string name="addons_problem_bad">Жүктеп алынғандардағы файл бүлінген немесе қате файл, сондықтан <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> оны пайдаланбады. Қайта көшіріп, қайта көріңіз.</string>
+  <string name="addons_problem_unavailable">Бұл нұсқада бұл қосымшаны әлі орнату мүмкін емес.</string>
+  <string name="addons_add_title">%1$s қосу</string>
+  <string name="addons_add_install">Орнату</string>
+  <string name="addons_download_browser">Браузерде жүктеп алу</string>
+  <string name="addons_download_return_hint">Файл Жүктеп алынғандар қалтасына жүктеліп болған соң осында оралып, «Орнату» түймесін басыңыз.</string>
+  <string name="addons_no_browser">Жүктеп алу сілтемесін ашатын браузер табылмады.</string>
+  <string name="addons_remove_title">%1$s өшірілсін бе?</string>
+  <string name="addons_remove_body">Бұл %1$s орын босатып, оны өшіреді. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> бұрын үйренген сөздер мен мағыналар сол файлдар қайта оқылғанша сақталады. Кез келген уақытта қайта қоса аласыз.</string>
+  <string name="addons_remove_confirm">Өшіру</string>
+  <string name="settings_section_excluded">Өткізілген қалталар</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> бұл қалталардың ішіндегі ештеңені оқымайды.</string>
+  <string name="settings_excluded_empty">Жоқ. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> көре алатын барлық қалтаны оқиды.</string>
+  <string name="settings_excluded_remove">%1$s қалтасын өткізбеу</string>
+  <string name="settings_excluded_bad">Бұл қалтаны осы жерден таңдау мүмкін емес. Телефонның негізгі жадындағы қалтаны таңдаңыз.</string>
+  <string name="onb_scope_eyebrow">Таңдауыңыз</string>
+  <string name="scope_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> қайда іздесін?</string>
+  <string name="scope_intro">Табылғанын қаламайтындарды өшіріп қойыңыз. Олардың файлдары іздеуден бірден алынады, қайта қоссаңыз қайта шығады.</string>
+  <string name="scope_counts_unknown">Файлдар саны <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлдарыңызды көргенде шығады.</string>
+  <string name="scope_private">Жасырын қалталар, .nomedia белгісі бар қалталар және басқа қолданбалардың жеке қалталары ешқашан оқылмайды.</string>
+  <string name="scope_added_title">Сіз қосқан қалталар</string>
+  <string name="scope_add">Қалта қосу</string>
+  <string name="scope_added_remove">%1$s ішінде іздеуді тоқтату</string>
+  <string name="scope_exclude">Қалтаны алып тастау</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d файл бұл телефонның жады үшін тым үлкен болды, сондықтан өткізіліп кетті. Қалғанының бәрі іздеуге дайын.</item>
+    <item quantity="other">%1$d файл бұл телефонның жады үшін тым үлкен болды, сондықтан өткізіліп кетті. Қалғанының бәрі іздеуге дайын.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d файл оқылмады (бүлінген немесе телефон аша алмайтын пішімде). Оны атауы бойынша таба аласыз.</item>
+    <item quantity="other">%1$d файл оқылмады (бүлінген немесе телефон аша алмайтын пішімде). Оларды атауы бойынша таба аласыз.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s файл</item>
+    <item quantity="other">%1$s файл</item>
+  </plurals>
+  <string name="scope_group_camera">Камера</string>
+  <string name="scope_group_screenshots">Скриншоттар</string>
+  <string name="scope_group_whatsapp_images">WhatsApp суреттері</string>
+  <string name="scope_group_whatsapp_video">WhatsApp бейнелері</string>
+  <string name="scope_group_whatsapp_documents">WhatsApp құжаттары</string>
+  <string name="scope_group_whatsapp_voice">WhatsApp дауыстық хабарламалары</string>
+  <string name="scope_group_whatsapp_status">WhatsApp күйі</string>
+  <string name="scope_group_downloads">Жүктеп алынғандар</string>
+  <string name="scope_group_documents">Құжаттар</string>
+  <string name="scope_group_music">Музыка мен жазбалар</string>
+  <string name="scope_group_other">Басқа қалталар</string>
+  <string name="settings_section_storage">Пайдаланылған жад</string>
+  <string name="settings_storage_index">Іздеу индексі</string>
+  <string name="settings_storage_model">ЖИ моделі</string>
+  <string name="settings_delete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> білетіннің бәрін өшіру</string>
+  <string name="settings_delete_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлдарыңыздан оқыған деректерді және уақытша файлдарын өшіреді. Өз файлдарыңызға тимейді.</string>
+  <string name="settings_delete_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> білетіннің бәрі өшірілсін бе?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлдарыңыздың индексін қазір өшіреді: атауларын, құжаттардағы сөздерді, фотолар мен скриншоттардан оқылған мәтінді, бейнелер мен дауыстық хабарламалардан танылған сөздерді және ЖИ әр файл туралы сақтаған мәліметті. Уақытша файлдар мен ақау есептері де өшіріледі.\n\nӨз файлдарыңызға тимейді. Баптауларыңыз, соның ішінде өткізілген қалталар сақталады.\n\nОсыдан кейін <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> оқуды тоқтатады. «Жалғастыру» түймесін басқанша іздеу бос болады.</string>
+  <string name="settings_delete_done">%1$s өшірілді. «Жалғастыру» түймесін басқанша <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> кідіріп тұрады.</string>
+  <string name="settings_storage_model_hint">Мағына бойынша іздеу үшін қажет.</string>
+  <string name="settings_storage_index_hint">Дерекқор және оның журналы.</string>
+  <string name="settings_storage_estimate">Барлық файл оқылғанда</string>
+  <string name="settings_storage_estimate_value">Шамамен %1$s</string>
+  <string name="settings_storage_memory">Іздеу кезіндегі жедел жад</string>
+  <string name="settings_storage_memory_hint">Тек <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ашық тұрғанда қолданылады. Барлық файл оқылғанда шамамен %1$s.</string>
+  <string name="settings_storage_remove">Өшіру</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> мобильді трафикті ешқашан жұмсамайды: оның интернетке рұқсаты жоқ.</string>
+  <string name="settings_delete_confirm">Өшіру</string>
+  <string name="settings_cancel">Болдырмау</string>
+  <string name="settings_section_appearance">Сыртқы түрі</string>
+  <string name="settings_theme_system">Жүйелік</string>
+  <string name="settings_theme_light">Ашық</string>
+  <string name="settings_theme_dark">Қараңғы</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> күтпеген жерден тоқтады. Түзетуге көмектесу үшін есеп жібересіз бе?</string>
+  <string name="report_card_body">Есепте файл атаулары, іздеу сұраулары немесе файлдарыңыздағы мәтін болмайды. Алдымен өзіңіз оқып шығасыз, пошта қолданбаңызда «Жіберу» түймесін баспайынша ештеңе жіберілмейді.</string>
+  <string name="report_send">Жіберу</string>
+  <string name="report_not_now">Қазір емес</string>
+  <string name="report_view">Есепті көру</string>
+  <string name="report_close">Жабу</string>
+  <string name="report_send_email">Пошта арқылы жіберу</string>
+  <string name="report_send_whatsapp">WhatsApp арқылы жіберу</string>
+  <string name="report_send_whatsapp_file">Толық есепті WhatsApp-қа жіберу</string>
+  <string name="report_no_email">Бұл телефонда пошта қолданбасы табылмады. Есепті оқу үшін «Есепті көру» түймесін басыңыз немесе пошта қолданбасын орнатыңыз.</string>
+  <string name="report_no_whatsapp">WhatsApp ашылмады.</string>
+  <string name="report_building">Есеп дайындалуда…</string>
+  <string name="report_dialog_title">Ақау туралы есеп</string>
+  <string name="report_dialog_hint">Жіберілетін бүкіл дерек осы. Ішінде файлдарыңыз, қалталарыңыз бен іздеулеріңіз жоқ.</string>
+  <string name="settings_section_report">Ақау туралы хабарлау</string>
+  <string name="settings_report_hint">Жіберуге дайын есеппен пошта қолданбасын ашады. Онда телефон мен <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> нұсқасы және <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> кезіккен қателер болады — файл атаулары, іздеулер не файл мәтіні жоқ. Алдымен өзіңіз оқисыз, «Жіберу» батырмасын баспайынша ештеңе жіберілмейді.</string>
+  <string name="settings_report_note">Не болды? (міндетті емес)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> бұл телефонда ең көбі 10 есеп сақтайды (шамамен 100 КБ). «<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> білетіннің бәрін өшіру» оларды жояды.</string>
+  <string name="settings_section_about">Қолданба туралы</string>
+  <string name="settings_about_version">%1$s нұсқасы</string>
+  <string name="settings_about_model">Іздеу Google EmbeddingGemma 2 (Apache 2.0) моделі арқылы толықтай осы телефонда жұмыс істейді.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> интернетке рұқсаты жоқ. Файлдарыңыз және олардан үйренген деректері телефоннан ешқашан шықпайды.</string>
+  <string name="settings_about_maker">Crane AI Labs жасаған.</string>
+  <string name="settings_check_updates">Жаңартуларды тексеру</string>
+  <string name="settings_check_updates_hint">Браузерде жүктеп алу бетін ашады.</string>
+  <string name="settings_licences">Лицензиялар мен алғыстар</string>
+  <string name="licences_title">Лицензиялар мен алғыстар</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> төмендегі еңбектерге сүйеніп жасалды. Бұл ескертпелер лицензия талабы әрі біздің алғысымыз.</string>
+  <string name="licences_section_required">Ескертпелер</string>
+  <string name="licences_section_components"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ішіндегі басқа бөліктер</string>
+  <string name="licences_section_texts">Толық лицензия мәтіндері</string>
+  <string name="licences_show">Толық мәтінді көрсету</string>
+  <string name="licences_hide">Толық мәтінді жасыру</string>
+  <string name="settings_close">Жабу</string>
+  <string name="section_apps">Қолданбалар</string>
+  <string name="app_badge_label">Қолданба</string>
+  <string name="app_open_failed">%1$s ашылмады.</string>
+  <string name="bg_title">Бұл телефон қолданбаларды кідіртеді</string>
+  <string name="bg_body">Кейбір телефондар, соның ішінде бұл да, экран өшкенде қолданбаларды тоқтатады, сондықтан <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ашық тұрғанда ғана зерттейді. Үлкен галереяны зерттеу үшін түнде зарядта «Қазір зерттеуді жалғастыру» режимін қолданыңыз.</string>
+  <string name="bg_open">Телефон баптауларын ашу</string>
+  <string name="bg_settings_section">Осы телефонда</string>
+  <string name="bg_settings_hint">Кейбір телефондар, соның ішінде бұл да, экран өшкенде қолданбаларды тоқтатады, сондықтан <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ашық тұрғанда ғана зерттейді. Үлкен галерея үшін зарядта «Қазір зерттеуді жалғастыру» режимін қолданыңыз. Төмендегі баптау қолданбаға тек қайта жүктеуден кейін іске қосылуға рұқсат береді.</string>
+  <string name="bgs_title">Samsung бұл қолданбаны түнде тоқтатуы мүмкін</string>
+  <string name="bgs_body">Samsung телефондары қолданбаларды түнде ұйқы режиміне жіберуі немесе жабуы мүмкін, сонда <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлдарды зерттеуді тоқтатады. Батарея бөлімінде <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> үшін «Шектеусіз» режимін таңдаңыз.</string>
+  <string name="bgs_open">Батарея баптауларын ашу</string>
+  <string name="bgx_title">Пайдаланбаған кезде де <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> оқи берсін</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлдарыңызды фондық режимде оқиды және басқа қолданбаны ашқанда тоқтайды. Бұл тек Android-тың оны ұйқыға жібермеуіне мүмкіндік береді.</string>
+  <string name="bgx_allow">Фонда оқуға рұқсат беру</string>
+  <string name="bgx_not_now">Қазір емес</string>
+  <string name="bgx_granted">Рұқсат етілді. Android оны ұйқыға жібермейді.</string>
+  <string name="bgx_denied">Рұқсат етілмеді. Мұны кейін Баптаулардан өзгерте аласыз.</string>
+  <string name="bgx_page_hint">Ашылған бетте «Шектеусіз» (кей телефондарда «Оңтайландырмау») опциясын таңдап, артқа қайтыңыз.</string>
+  <string name="bento_offline_badge">ОФЛАЙН</string>
+  <string name="bento_filter_by_kind">ТҮРІ БОЙЫНША СҮЗГІ</string>
+  <string name="bento_files_offline">%1$s ФАЙЛ ОФЛАЙН</string>
+  <string name="bento_total_files_compact">%1$s файл</string>
+  <string name="bento_open_filters">Сүзгілер мен сұрыптауды ашу</string>
+  <string name="bento_close_filters">Сүзгілерді жабу</string>
+  <string name="bento_expand_search">Іздеу жолағын кеңейту</string>
+  <string name="bento_search_placeholder_pill">Іздеу</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Іздеу жолағы ықшамдалған, %1$s, %2$s. Кеңейту үшін түртіңіз.</string>
+  <string name="bento_more_sorts">Басқа сұрыптау түрлері</string>
+  <string name="bento_sheet_dismiss_desc">Сүзгі терезесін жабу</string>
+  <string name="topics_title">Тақырыптар</string>
+  <string name="topics_subtitle">Қалталарыңыздағы автоматты жинақтар — файлдар орнынан қозғалмайды</string>
+  <string name="topics_header_summary">%1$s тақырып · %2$s файл</string>
+  <string name="topics_card_meta">%1$s файл · %2$s қалта</string>
+  <string name="topics_loading">Файлдарыңыздан тақырыптар ізделуде…</string>
+  <string name="topics_refresh">Тақырыптарды жаңарту</string>
+  <string name="topics_empty_title">Әзірге тақырыптар жоқ</string>
+  <string name="topics_empty_body">Кітапхана файлдарды оқып болған соң, өзара байланысты құжаттар мен фотолар осында автоматты түрде пайда болады.</string>
+  <string name="clean_retry">Қайта көру</string>
+  <string name="organize_title">Реттеу</string>
+  <string name="organize_subtitle">Ештеңе жылжытпас бұрын ақылды қалталарды қарап шығыңыз</string>
+  <string name="organize_storage_label">Жад</string>
+  <string name="organize_strategy_smart">Ақылды қалталар</string>
+  <string name="organize_strategy_type">Файл түрі бойынша</string>
+  <string name="organize_strategy_date">Күні бойынша</string>
+  <string name="organize_access_needed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлдарды қалталарға ұқыпты жылжыта алуы үшін барлық файлдарға рұқсат беріңіз.</string>
+  <string name="organize_allow_access">Рұқсат беру</string>
+  <string name="organize_scanning">Қалта ұсыныстары дайындалуда…</string>
+  <string name="organize_no_folders">Реттеуге дайын қалталар әлі жоқ.</string>
+  <string name="organize_nothing_to_move">Бұл қалта қазірдің өзінде ретті көрінеді.</string>
+  <string name="organize_plan_summary">%1$s файл %2$s қалтаға</string>
+  <string name="organize_badge_existing">Бар қалта</string>
+  <string name="organize_badge_new">Жаңа қалта</string>
+  <string name="organize_folder_count">%1$s файл</string>
+  <string name="organize_apply_cta">%1$s файлды реттеу</string>
+  <string name="organize_applying">Реттелуде…</string>
+  <string name="organize_undo">Болдырмау</string>
+  <string name="organize_applied_summary">%1$s файл реттелді.</string>
+  <string name="organize_undone_summary">%1$s файл бұрынғы орнына қайтарылды.</string>
+  <string name="datamap_title">Деректер картаңыз</string>
+  <string name="datamap_counts">%1$s файл · %2$s шоқжұлдыз</string>
+  <string name="datamap_controls_hint">Айналдыру үшін сүйреңіз · Масштабтау үшін шымшыңыз · Жұлдызды түртіңіз</string>
+  <string name="datamap_reset_view">Көріністі қалпына келтіру</string>
+  <string name="datamap_close">Деректер картасын жабу</string>
+  <string name="datamap_loading">Кітапханаңыз картаға түсірілуде…</string>
+  <string name="datamap_empty_title">Аспаныңыз әзірге тыныш</string>
+  <string name="datamap_empty_body">Көбірек файл оқылғанда, кітапханаңыздың шоқжұлдыздары осында көрінеді.</string>
+  <string name="datamap_open_file">Ашу</string>
+  <string name="datamap_all_stars">Барлығы</string>
+  <string name="datamap_zoom_in">Үлкейту</string>
+  <string name="datamap_zoom_out">Кішірейту</string>
+  <string name="bento_tools_heading">ЖИНАҚТАР &amp; ТАЗАЛАУ</string>
+  <string name="top_clean_action">Тазалау</string>
+  <string name="clean_hub_title">Тазалау</string>
+  <string name="clean_hub_tab_clean">Тазалау</string>
+  <string name="clean_hub_tab_organize">Реттеу</string>
+  <string name="clean_hub_refresh">Қайта тексеру</string>
+  <string name="clean_scanning">Босатуға болатын орын ізделуде…</string>
+  <string name="clean_hero_reclaim_title">%1$s дейін босатыңыз</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s артық көшірме &amp; ескі скриншот қарауға дайын</string>
+  <string name="clean_hero_large_only_title">Ірі файлдарда %1$s</string>
+  <string name="clean_hero_large_only_subtitle">Қайталанған файлдар табылмады — орын керек болса, %1$s ірі файлды қарап шығыңыз</string>
+  <string name="clean_hero_tidy_title">Жадыңыз таза көрінеді</string>
+  <string name="clean_hero_tidy_subtitle">Қайталанған көшірмелер, сериялық кадрлар немесе ескі скриншоттар табылмады.</string>
+  <string name="clean_hero_cta_duplicates">Көшірмелерді қарау</string>
+  <string name="clean_hero_cta_similar">Ұқсас фотоларды қарау</string>
+  <string name="clean_hero_cta_screenshots">Ескі скриншоттарды қарау</string>
+  <string name="clean_hero_cta_large">Ірі файлдарды қарау</string>
+  <string name="clean_hero_cta_organize">Қалталарды реттеу</string>
+  <string name="clean_bucket_exact_title">Дәл көшірмелер</string>
+  <string name="clean_bucket_exact_sub">Артық орын алатын бірдей файлдар</string>
+  <string name="clean_bucket_similar_title">Ұқсас фотолар</string>
+  <string name="clean_bucket_similar_sub">Сериялық түсірілімдер және бір-біріне өте ұқсас фотолар</string>
+  <string name="clean_bucket_similar_go_note">Фотоларды көрнекі салыстыру толық нұсқада қолжетімді</string>
+  <string name="clean_bucket_large_title">Ірі файлдар</string>
+  <string name="clean_bucket_large_sub">25 МБ және одан үлкен файлдар</string>
+  <string name="clean_bucket_screenshots_title">Ескі скриншоттар</string>
+  <string name="clean_bucket_screenshots_sub">30 күннен асқан скриншоттар</string>
+  <string name="clean_bucket_groups_meta">%1$s топ · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s файл · %2$s</string>
+  <string name="clean_bucket_empty">Табылмады</string>
+  <string name="clean_bucket_detail_empty">Мұнда тазалайтын ештеңе қалмады.</string>
+  <string name="clean_match_exact">Дәл сәйкестік</string>
+  <string name="clean_match_similar">%1$s%% ұқсас</string>
+  <string name="clean_reclaim_amount">%1$s босату</string>
+  <string name="clean_keep_project">ҚАЛДЫРУ · Жоба файлы</string>
+  <string name="clean_keep_quality">ҚАЛДЫРУ · Ең жақсы сапа</string>
+  <string name="clean_keep_original">ҚАЛДЫРУ · Түпнұсқа</string>
+  <string name="clean_keep_folder">ҚАЛДЫРУ · Реттелген қалта</string>
+  <string name="clean_keep_name">ҚАЛДЫРУ · Түпнұсқа атауы</string>
+  <string name="clean_keep_larger">ҚАЛДЫРУ · Үлкенірек файл</string>
+  <string name="clean_select_extras">Артықтарын таңдау</string>
+  <string name="clean_clear_selection">Тазалау</string>
+  <string name="clean_trash_cta">%1$s себетке жіберу (%2$s)</string>
+  <string name="clean_trashing">Себетке жіберілуде…</string>
+  <string name="clean_trash_confirm_title">%1$s файл себетке жіберілсін бе?</string>
+  <string name="clean_trash_confirm_body">Бұл %1$s орын босатады. Себетке жіберілген файлдарды 30 күн ішінде телефон себетінен қалпына келтіруге болады.</string>
+  <string name="clean_trash_confirm_direct_body">Бұл жүйелік себетті қолдамайтын %1$s файлды біржола өшіреді. Жалғастырмас бұрын таңдауыңызды тексеріңіз.</string>
+  <string name="clean_trash_confirm_action">Себетке жіберу</string>
+  <string name="clean_trash_cancel">Болдырмау</string>
+  <string name="clean_trash_done">%1$s файл себетке жіберілді (%2$s босатылды).</string>
+  <string name="clean_trash_partial_error">%1$s файлды жылжыту мүмкін болмады. Жад рұқсатын тексеріп, қайта көріңіз.</string>
+  <string name="organize_folder_label">Қалта</string>
+  <string name="organize_choose_folder">Қалтаны таңдау</string>
+  <string name="organize_strategy_short_smart">Ақылды</string>
+  <string name="organize_strategy_short_type">Түрі</string>
+  <string name="organize_strategy_short_date">Күні</string>
+  <string name="clean_preview_action">Файлды алдын ала қарау</string>
+  <string name="clean_preview_open_external">Қолданбада ашу</string>
+  <string name="clean_preview_share">Бөлісу</string>
+  <string name="clean_preview_close">Жабу</string>
+  <string name="clean_preview_private_title">Жеке фото жасырылды</string>
+  <string name="clean_preview_private_reveal">Көру үшін түртіңіз</string>
+  <string name="clean_preview_unavailable">Бұл файл түрі үшін алдын ала қарау қолжетімсіз.</string>
+  <string name="clean_bucket_one_group">1 топ · %1$s</string>
+  <string name="clean_bucket_one_file">1 файл · %1$s</string>
+  <string name="clean_badge_keep_short">ҚАЛДЫРУ</string>
+  <string name="clean_reason_project_short">Жоба файлы</string>
+  <string name="clean_reason_quality_short">Ең жақсы сапа</string>
+  <string name="clean_reason_original_short">Түпнұсқа</string>
+  <string name="clean_reason_folder_short">Реттелген қалта</string>
+  <string name="clean_reason_name_short">Түпнұсқа атауы</string>
+  <string name="clean_reason_larger_short">Үлкенірек файл</string>
+  <string name="clean_compare_action">Салыстыру</string>
+  <string name="clean_compare_title">Фотоларды салыстыру</string>
+  <string name="clean_compare_top_label">ЖОҒАРҒЫ</string>
+  <string name="clean_compare_bottom_label">ТӨМЕНГІ</string>
+  <string name="clean_compare_copy_of">%2$s ішінен %1$s-көшірме</string>
+  <string name="clean_compare_pinch_hint">Қатар үлкейту үшін шымшыңыз</string>
+  <string name="clean_compare_keep_top">Жоғарғысын қалдыру</string>
+  <string name="clean_compare_keep_bottom">Төменгісін қалдыру</string>
+  <string name="clean_compare_keep_both">Екеуін де қалдыру</string>
+  <string name="clean_compare_zoom_reset">Масштабты қалпына келтіру</string>
+  <string name="clean_tile_select_trash">Себетке таңдау</string>
+  <string name="clean_tile_selected_trash">Себетке таңдалды</string>
+  <string name="clean_section_visual_media">Фотолар &amp; бейнелер</string>
+  <string name="clean_section_other_files">Құжаттар &amp; басқа файлдар</string>
+  <string name="clean_deselect_all">Таңдауды алып тастау</string>
+  <string name="clean_select_duplicates">Көшірмелерді таңдау</string>
+  <string name="clean_select_all">Бәрін таңдау</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> жеке болуы мүмкін алдын ала көріністерді бұлдыратады. Көру үшін түртіңіз. Мұны Баптаулардан өшіруге болады.</string>
+  <string name="models_eyebrow">Бір реттік жүктеп алу</string>
+  <string name="models_title">Іздеу модельдерін алу</string>
+  <string name="models_body">Мүмкіндігінше Wi-Fi қолданыңыз: %1$d МБ болатын бір файл бір рет жүктеледі. Атаулар мен сөздер бірден жұмыс істейді. Мағына бойынша іздеу <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> зерттеген сайын жақсарады, әсіресе түнде зарядта қойған соң.</string>
+  <string name="models_get">Модельдерді жүктеу (%1$d МБ)</string>
+  <string name="models_search_installed">Іздеу моделі орнатылды.</string>
+  <string name="models_missing_packs">Іздеу моделі орнатылды. Жетіспейтін бумалар: %1$s.</string>
+  <string name="models_missing_full_bundle">Бұл бумаларды бөлек жүктеп алу мұнда қолжетімсіз. Оларды қосу үшін толық буманы алыңыз.</string>
+  <string name="models_get_full_bundle">Толық буманы алу (%1$d МБ)</string>
+  <string name="models_refused_installed_safe">Жүктелген файлды қолдану мүмкін болмады. Орнатылған іздеу моделіңіз сол күйі сақталды.</string>
+  <string name="models_choose">Файлды таңдау</string>
+  <string name="models_hint_choose">Файл бар ма? Оны телефоныңыздан таңдаңыз.</string>
+  <string name="models_hint_access">Файлдарға рұқсат берген соң, жүктелу аяқталғанда <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлды өзі қосады. Немесе «Файлды таңдау» түймесін басыңыз.</string>
+  <string name="models_hint_wait">Жүктелу аяқталғанда <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлды өзі қосады. Қазір бастай аласыз.</string>
+  <string name="models_no_browser">Бұл телефонда браузер табылмады. Файлды басқа жолмен көшіріп, осы жерден таңдаңыз.</string>
+  <string name="models_downloading">Жүктелуде… әзірге %1$s</string>
+  <string name="models_installing_pct">Модельдер тексеріліп, қосылуда… %1$d%%</string>
+  <string name="models_installing">Модельдер тексеріліп, қосылуда…</string>
+  <string name="models_cancel">Болдырмау</string>
+  <string name="models_done">Модельдер орнатылды. Іздеу дайын.</string>
+  <string name="models_done_already">Модельдер бұрыннан орнатылған.</string>
+  <string name="models_ok">Жарайды</string>
+  <string name="models_free_question">%1$s босату үшін жүктелген файл өшірілсін бе?</string>
+  <string name="models_free_yes">Иә, өшіру</string>
+  <string name="models_free_no">Жоқ, қалдыру</string>
+  <string name="models_try_again">Қайта көру</string>
+  <string name="models_refused_wrong_class">Бұл файл басқа түрдегі телефонға арналған. Осы телефонға арналғанын жүктеу үшін «Модельдерді жүктеу» түймесін басыңыз.</string>
+  <string name="models_refused_damaged">Жүктелген файл бүлінген, сондықтан <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> оны пайдаланбады. Қайта жүктеп, қайта көріңіз.</string>
+  <string name="models_refused_incomplete">Жүктеп алу аяқталмады. Браузер жалғастыруы үшін жүктеу түймесін қайта басыңыз.</string>
+  <string name="models_refused_incomplete_progress">%2$d МБ ішінен %1$d МБ келді.</string>
+  <string name="models_refused_unreadable">Файл ашылмады. Оның әлі телефонда бар екенін тексеріп, қайта көріңіз.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> бұл файлдың түпнұсқа екенін растай алмады, сондықтан пайдаланбады. Қайта жүктеу үшін «Модельдерді жүктеу» түймесін басыңыз.</string>
+  <string name="models_refused_older">Бұл файл телефондағы модельдерден ескірек, сондықтан <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> жаңарақтарын қалдырды.</string>
+  <string name="models_refused_no_space">Телефонда бос орын жеткіліксіз. Шамамен %1$d МБ босатып, қайта көріңіз.</string>
+  <string name="models_refused_cancelled">Тоқтатылды. Ештеңе өзгертілмеді.</string>
+  <string name="models_choice_title">Қанша жүктеу керегін таңдаңыз</string>
+  <string name="models_choice_standard">Стандартты: %1$d МБ (ұсынылады)</string>
+  <string name="models_choice_standard_hint">Барлық тілде ең жақсы іздеу, бейнелер мен дауыстық хабарламалардағы сөздерді тану.</string>
+  <string name="models_choice_save">Трафик үнемдеу: %1$d МБ</string>
+  <string name="models_choice_save_hint">Ағылшынша іздеу дәл сондай жақсы; луганда және суахили тілінде фото іздеу әлсіздеу; бейнелер мен дауыстық хабарламаларда сөз тану жоқ. Қалғанын кейін қосуға болады.</string>
+  <string name="models_choice_switch_standard">Стандарттыны таңдау (%1$d МБ)</string>
+  <string name="models_choice_switch_save">Трафик үнемдеуді таңдау (%1$d МБ)</string>
+  <string name="models_pack_title">Модель бумаңыз</string>
+  <string name="models_pack_save_body">Сізде «Трафик үнемдеу» бумасы орнатылған. Ағылшынша іздеу дәл сондай жақсы; луганда және суахили тілінде фото іздеу әлсіздеу, бейнелер мен дауыстық хабарламаларда сөз оқылмайды.</string>
+  <string name="models_pack_standard_body">Сізде «Стандартты» бума орнатылған: барлық тілде ең жақсы іздеу және бейнелер мен дауыстық хабарламалардағы сөздерді тану.</string>
+  <string name="models_pack_upgrade_note">Стандартты буманы қосу <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> қолданбасына файлдарыңызды жақсырақ модельмен қайта оқуға мүмкіндік береді. Файлдар тізімі сақталады: атау бойынша іздеу мен фотоларды жылдам қарау жұмыс істей береді. Құжаттар мен скриншоттардағы сөздер және мағына бойынша іздеу әр файл қайта оқылған сайын оралады, зарядта орындаған жөн.</string>
+  <string name="models_pack_get_standard">Стандартты буманы алу (%1$d МБ)</string>
+  <string name="models_pack_upgraded">Стандартты бума орнатылды. Қолдана бастау үшін <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> қолданбасын жауып, қайта ашыңыз. Содан кейін файлдарыңызды жақсырақ модельмен қайта оқиды. Файл атаулары мен жылдам фото іздеу жұмыс істей береді; құжаттар мен скриншоттардағы сөздер оқылған сайын оралады.</string>
+  <string name="models_update_title">Жақсырақ модель қолжетімді</string>
+  <string name="models_update_body_reread">Оны қоссаңыз, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлдарыңызды қайта оқиды. Бұл телефон зарядталып тұрғанда орындалады, ал іздеу жұмыс істей береді.</string>
+  <string name="models_update_body_light">Оны қосу <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> қолданбасын файлдарыңызды қайта оқуға мәжбүрлемейді.</string>
+  <string name="models_update_get">Жаңартуды алу (%1$d МБ)</string>
+  <string name="models_update_not_now">Қазір емес</string>
+  <string name="err_out_of_memory">Бұл әрекетке <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> үшін жад жетпей қалды. Кішірек қалтаны таңдаңыз немесе басқа қолданбаларды жауып, қайта көріңіз.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> осы файлдардың немесе қалталардың біріне кіруге рұқсаты жоқ.</string>
+  <string name="err_file_missing"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> аяқтамай тұрып, сол файлдардың бірі жылжытылған немесе өшірілген.</string>
+  <string name="err_disk_full">Жад толып қалды. Біраз орын босатып, қайта көріңіз.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> кітапханаңызды жаңартып жатыр. Сәл күтіп, қайта көріңіз.</string>
+  <string name="err_generic_action_failed">Бірдеңе дұрыс болмады. Сәл күтіп, қайта көріңіз.</string>
+  <string name="pack_size_mb">%1$d МБ</string>
+  <string name="pack_speech_name">Сөйлеу бойынша іздеу</string>
+  <string name="pack_speech_benefit">Бейнелер мен дауыстық хабарламаларда айтылған сөздерді табады: керек файл %2$d%% орнына %1$d%% жағдайда бірінші болып шығады.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Оқу кезінде бейненің әр минутына шамамен %1$d секунд қосады. Әзірге тек ағылшынша сөйлеу.</item>
+    <item quantity="other">Оқу кезінде бейненің әр минутына шамамен %1$d секунд қосады. Әзірге тек ағылшынша сөйлеу.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Фотоларды жылдам қарау</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Бүкіл галереяңызды сағаттар емес, минуттар ішінде мағына бойынша іздеуге дайындайды: бюджеттік телефонда сағатына %2$d орнына шамамен %1$s фото (ағылшынша сұраулар). Толық сапа кейін артта орындалады.</item>
+    <item quantity="other">Бүкіл галереяңызды сағаттар емес, минуттар ішінде мағына бойынша іздеуге дайындайды: бюджеттік телефонда сағатына %2$d орнына шамамен %1$s фото (ағылшынша сұраулар). Толық сапа кейін артта орындалады.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Тек ағылшынша іздеулер: басқа тілдегі іздеулер толық оқуды күтеді. Жұмыс кезінде толық оқу шамамен %1$d%% баяулайды және оқу кезінде сәл артық жад пайдаланады.</string>
+  <string name="pack_privacy_name">Жеке көрінетін алдын ала көріністерді бұлдырату</string>
+  <string name="pack_privacy_benefit">Жеке болуы мүмкін фотолардың (жалаңаштық, іш киім) шағын көрінісін бұлдыратады, сонда иығыңыздан қараған адам артық нәрсе көрмейді. Ашу үшін түртіңіз. Тек бұлдыратады: нәтижелерден ештеңе жасырылмайды не жылжытылмайды.</string>
+  <string name="pack_privacy_cost">Екі жаққа да қателесуі мүмкін, медициналық фотолар (бөртпе, бала емізіп отырған ана) да бұлдырауы ықтимал. Зарядта фондық режимде оқиды және жұмыс кезінде толық оқуды шамамен %1$d%% баяулатады.</string>
+  <string name="pack_privacy_recommended">Жылдам іздеу тақтасын пайдалансаңыз ұсынылады</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> ешқашан желіге шықпайды, сондықтан мұны өзі жүктей алмайды. Crane AI Labs сайтынан %1$s (%2$s) файлын алып, телефонның Жүктеп алынғандар қалтасына көшіріңіз. Содан кейін «Орнату» түймесін басыңыз: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> файлды тексеріп қосады. Кейін .zip файлын өшіре аласыз.</string>
+  <string name="pack_how_to_add_play">«Орнату» түймесін басқанда Play %1$s (%2$s) файлын жеткізеді. Басқа ештеңе істеу керек емес.</string>
+  <string name="notif_channel_name">Телефоныңызды зерттеу</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> телефоныңызды зерттеп жатыр</string>
+  <string name="notif_getting_ready">Дайындалуда…</string>
+  <string name="notif_reading_photo">Фото оқылуда</string>
+  <string name="notif_reading_screenshot">Скриншот оқылуда</string>
+  <string name="notif_reading_video">Бейне оқылуда</string>
+  <string name="notif_reading_document">Құжат оқылуда</string>
+  <string name="notif_reading_recording">Жазба оқылуда</string>
+  <string name="notif_reading_file">Файл оқылуда</string>
+  <string name="notif_waiting_polite">Телефонды пайдаланып жатқанда күтуде</string>
+  <string name="notif_waiting_other_app">Басқа қолданбаны пайдаланып жатқанда күтуде</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Индексіңіз ашылуда</string>
+  <string name="index_opening_detail">Индекс дайын болғанда нәтижелер көрінеді.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> индексті аша алмады; қайта көруде</string>
+  <string name="open_problem_busy">Оны басқа тапсырма пайдаланып жатыр. Сәлден кейін қайта көреді.</string>
+  <string name="open_problem_storage_full">Телефон жады толы. Сәлден кейін қайта көреді.</string>
+  <string name="open_problem_io">Телефон оны оқи алмады. Сәлден кейін қайта көреді.</string>
+  <string name="open_problem_memory">Телефонда жад жетіспейді. Сәлден кейін қайта көреді.</string>
+  <string name="open_problem_other">Сәлден кейін қайта көреді.</string>
+  <string name="open_problem_detail">Бұрынғы нәтижелеріңіз сақталған, ештеңе өшірілмеді. Өзі қайта көреді, не «Қайта көру» түймесін басыңыз.</string>
+  <string name="keep_action">Қазір зерттеуді жалғастыру</string>
+  <string name="keep_action_hint">Телефонды пайдаланбаған кезде <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> зерттей беруі үшін экранды күңгірттеп қосулы ұстайды. Зарядта істеген жөн. Жұмыс кезінде телефон құлыпталмайды, сондықтан тек сенімді жерде қосыңыз.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлдарыңызды зерттеп жатыр</string>
+  <string name="keep_counts">%2$s файлдың %1$s түсінілді</string>
+  <string name="keep_time_left">Қалған уақыт: %1$s</string>
+  <string name="keep_time_unknown">Қанша уақыт кететіні есептелуде</string>
+  <string name="keep_charging">Зарядталуда</string>
+  <string name="keep_on_battery">Зарядталмай тұр. Зарядта тезірек жүреді.</string>
+  <string name="keep_unlocked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> зерттеп жатқанда экран қосулы және телефон құлыпсыз тұрады. Тек сенімді жерде қалдырыңыз.</string>
+  <string name="keep_tap_to_stop">Тоқтату үшін кез келген жерді түртіңіз</string>
+  <string name="keep_stop_done_title">Бәрі дайын</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> барлық файлдарыңызды зерттеп бітті. Енді іздеу оларды біледі.</string>
+  <string name="keep_stop_battery_title">Тоқтатылды: батарея заряды аз</string>
+  <string name="keep_stop_battery">Батарея 20 пайыздан төмен. Зарядтағышты қосып, барыс экранынан қайта бастаңыз.</string>
+  <string name="keep_stop_hot_title">Тоқтатылды: телефон қызып кетті</string>
+  <string name="keep_stop_hot">Телефон қатты қызды, сондықтан <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> сууы үшін тоқтады. Кейінірек қайта бастай аласыз.</string>
+  <string name="keep_stop_unplugged_title">Тоқтатылды: зарядтағыш ажыратылды</string>
+  <string name="keep_stop_unplugged">Зарядтағышты қайта қосып, барыс экранынан қайта бастаңыз.</string>
+  <string name="keep_stop_charger_title">Зарядтағышты күтуде</string>
+  <string name="keep_stop_charger">Батареяда <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> тек жеңіл жұмысты орындайды, ал ол аяқталды. Зарядтағышты қосып, қайта бастаңыз.</string>
+  <string name="keep_stop_paused_title">Тоқтатылды: зерттеу кідіртілген</string>
+  <string name="keep_stop_paused">Себебін көру және жалғастыру үшін <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ішіндегі барыс экранын ашыңыз.</string>
+  <string name="keep_screen_will_sleep">Экран енді әдеттегідей өзі өшеді.</string>
+  <string name="keep_close">Жабу</string>
+  <string name="section_photos_videos_count">Фотолар мен бейнелер (%1$d)</string>
+  <string name="scope_add_files">Файлдар қосу</string>
+  <string name="scope_added_files_one">Таңдалған файлдардан 1 қалта қосылды</string>
+  <string name="scope_added_files_many">Таңдалған файлдардан %1$d қалта қосылды</string>
+  <string name="scope_added_files_partial">%1$d қалта қосылды; қолдау көрсетілмейтін немесе бұлттық %2$d файл өткізілді.</string>
+  <string name="scope_add_files_bad">Бұл файлдардың қалтасын оқу мүмкін болмады. Тек бұлттағы емес, осы құрылғыда сақталған файлдарды таңдаңыз.</string>
+  <string name="action_more_for_file">%1$s үшін қосымша әрекеттер</string>
+  <string name="action_open_containing_folder">Орналасқан қалтаны ашу</string>
+  <string name="action_copy_file_path">Файл жолын көшіру</string>
+  <string name="action_open_with">Басқа қолданбамен ашу…</string>
+  <string name="snack_path_copied">Файл жолы көшірілді</string>
+  <string name="snack_no_folder_app">Бұл қалтаны ашатын файл менеджері табылмады.</string>
+  <string name="report_copy">Есепті көшіру</string>
+  <string name="report_copied">Есеп көшірілді</string>
+  <string name="player_play">Ойнату</string>
+  <string name="player_pause">Кідірту</string>
+  <string name="player_rewind_10">10 секунд артқа</string>
+  <string name="player_forward_10">10 секунд алға</string>
+  <string name="player_jump_match">%1$s сәтіне өту</string>
+  <string name="player_open_external">Қолданбада ашу</string>
+  <string name="player_error">Бұл файлды осында ойнату мүмкін болмады.</string>
+  <string name="player_loading">Ойнату жүктелуде…</string>
+  <string name="player_seek_position">Ойнату орны</string>
+  <string name="action_preview">Алдын ала қарау</string>
+  <string name="action_show_preview">Алдын ала қарауды көрсету</string>
+  <string name="preview_loading">Алдын ала қарау жүктелуде…</string>
+  <string name="preview_unavailable">Бұл файл үшін алдын ала қарау қолжетімсіз.</string>
+  <string name="preview_empty">Бұл файл бос.</string>
+  <string name="preview_truncated">Алғашқы %1$d жол көрсетілуде</string>
+  <string name="preview_bytes_truncated">Бұл файлдың бастапқы бөлігі көрсетілуде</string>
+  <string name="preview_rows_cols">%1$d жол · %2$d баған</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> құлыпталған</string>
+  <string name="lock_body">Телефонның саусақ ізі, бет тану, PIN немесе өрнегімен ашыңыз.</string>
+  <string name="lock_button">Құлыпты ашу</string>
+  <string name="quick_device_locked">Іздеу үшін телефон құлпын ашыңыз.</string>
+  <string name="lock_prompt_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> құлпын ашу</string>
+  <string name="lock_prompt_subtitle">Телефонның экран құлпын пайдаланыңыз</string>
+  <string name="settings_section_privacy">Құпиялылық</string>
+  <string name="privacy_lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> қолданбасын құлыптау</string>
+  <string name="privacy_lock_hint">Ештеңе көрсетпес бұрын саусақ ізін, бетті, PIN немесе өрнекті сұрайды.</string>
+  <string name="privacy_lock_needs_screen_lock">Алдымен телефоныңызға экран құлпын орнатыңыз (Баптаулар, Қауіпсіздік). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> сол құлыпты пайдаланады.</string>
+  <string name="privacy_lock_on_prompt"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> құлпын қосу</string>
+  <string name="privacy_lock_off_prompt"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> құлпын өшіру</string>
+  <string name="privacy_lock_after_title">Қайта құлыптау уақыты</string>
+  <string name="privacy_lock_after_now">Әр жолы</string>
+  <string name="privacy_lock_after_minutes">%1$d мин</string>
+  <string name="privacy_lock_after_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> қайта сұрағанға дейін фонда қанша уақыт тұра алады. Экран өшкенде де құлыпталады.</string>
+  <string name="privacy_recents_title">Соңғы қолданбаларда <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> қолданбасын жасыру</string>
+  <string name="privacy_recents_hint">Соңғы қолданбалар тізімінде <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> карточкасы бос көрінеді. Сонымен бірге <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> скриншоттары да бұғатталады.</string>
+  <string name="privacy_show_title">Құпия нәтижелерді көрсету</string>
+  <string name="privacy_show_hint">Өшірулі: құпия деп белгіленген файлдар мен жеке қалталардағы файлдар құлпын ашқанша нәтижелер мен жылдам тақтада көрінбейді.</string>
+  <string name="privacy_show_prompt">Құпия нәтижелерді көрсету</string>
+  <string name="privacy_pin_note">Телефоныңыздың PIN кодын білетін кез келген адам құпия нәтижелерді аша алады. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> қолданбасының бөлек PIN коды жоқ.</string>
+  <string name="privacy_no_screen_lock_note">Телефоныңызда экран құлпы жоқ, сондықтан оны қолына алған кез келген адам <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> қолданбасын ашып бәрін көре алады. Қорғау үшін экран құлпын орнатыңыз.</string>
+  <string name="privacy_folders_title">Жеке қалталар</string>
+  <string name="privacy_folders_hint">Жеке қалтадағы барлық файл құпия саналады. Алынып тасталған қалталардан айырмашылығы — олар оқылады, сондықтан құлыпты ашқан соң іздей аласыз.</string>
+  <string name="privacy_folders_empty">Жеке қалталар жоқ.</string>
+  <string name="privacy_folders_add">Жеке қалта қосу</string>
+  <string name="privacy_folders_bad">Бұл қалтаны жеке деп белгілеу мүмкін емес. Телефонның негізгі жадындағы қалтаны таңдаңыз.</string>
+  <string name="privacy_folders_remove">%1$s қалтасын жекелерден шығару</string>
+  <string name="privacy_folders_remove_prompt">Қалтаны жеке емес ету</string>
+  <string name="onb_lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> қолданбасын құлыптау (міндетті емес)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ештеңе көрсетпес бұрын телефонның саусақ ізін, бетін, PIN кодын немесе өрнегін сұрай алады, сонда телефоныңызды алған адам ішінен іздей алмайды. Мұны Баптаулардан өзгерте аласыз.</string>
+  <string name="onb_lock_action">Құлыпты қосу</string>
+  <string name="onb_lock_on">Құлып қосулы</string>
+  <string name="onb_lock_no_screen_lock">Телефоныңызда әлі экран құлпы жоқ. Мұны пайдалану үшін телефон баптауларынан орнатыңыз.</string>
+  <string name="privacy_hidden_chip">%1$d жасырылған</string>
+  <string name="privacy_hidden_action">Көрсету</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">%1$d құпия нәтиже жасырылған. Құлпын ашып көру үшін екі рет түртіңіз.</item>
+    <item quantity="other">%1$d құпия нәтиже жасырылған. Құлпын ашып көру үшін екі рет түртіңіз.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Құпия нәтижелер көрсетілуде</string>
+  <string name="privacy_shown_action">Жасыру</string>
+  <string name="privacy_reveal_title">Құпия нәтижелерді көрсету</string>
+  <string name="privacy_reveal_subtitle">Телефонның экран құлпын пайдаланыңыз</string>
+  <string name="action_mark_sensitive">Құпия деп белгілеу</string>
+  <string name="action_unmark_sensitive">Құпия емес</string>
+  <string name="snack_marked_sensitive">Құпия деп белгіленді. Енді нәтижелерден жасырылды.</string>
+  <string name="snack_unmarked_sensitive">Енді құпия емес.</string>
+  <string name="sensitive_share_title">Құпия элементпен бөлісесіз бе?</string>
+  <string name="sensitive_share_body">Сіз мұны құпия деп белгіледіңіз. Оны алған адам сақтап, басқаларға жібере алады.</string>
+  <string name="sensitive_share_confirm">Бөлісу</string>
+  <string name="sensitive_copy_title">Құпия элементті көшіресіз бе?</string>
+  <string name="sensitive_copy_body">Сіз мұны құпия деп белгіледіңіз. Қайда қойсаңыз да, файлдың өзі беріледі.</string>
+  <string name="sensitive_copy_confirm">Көшіру</string>
+  <string name="sensitive_cancel">Болдырмау</string>
+  <string name="settings_section_previews">Алдын ала көріністер</string>
+  <string name="settings_blur_title">Жеке көрінетін алдын ала көріністерді бұлдырату</string>
+  <string name="settings_blur_hint">Автоматты жұмыс істейді, сондықтан қателесуі мүмкін. Тек шағын сурет бұлдырайды; файл бәрібір табылады. Көру үшін көз белгішесін түртіңіз.</string>
+  <string name="settings_blur_panel_title">Жылдам іздеуде бұлдырату</string>
+  <string name="settings_blur_panel_hint">Автоматты жұмыс істейді, сондықтан қателесуі мүмкін. Тақта басқа қолданбалардың үстінде ашылатындықтан, әдепкі бойынша қосулы. Суретті көру үшін телефон құлпын ашу керек.</string>
+  <string name="settings_blur_needs_pack">Төмендегі «Жеке көрінетін алдын ала көріністерді бұлдырату» қосымшасын қажет етеді. Ол қосылмайынша ештеңе бұлдыратылмайды.</string>
+  <string name="action_show_picture">Суретті көрсету</string>
+  <string name="preview_hidden">алдын ала көрініс жасырылды, жеке болуы мүмкін</string>
+  <string name="preview_checking">тексерілгенше алдын ала көрініс жасырылды</string>
+  <string name="quick_unlock_to_show">Бұл суретті көру үшін телефон құлпын ашыңыз.</string>
+  <string name="quick_name">Жылдам іздеу</string>
+  <string name="quick_shortcut_long">Файлдарыңыздан жылдам іздеу</string>
+  <string name="quick_widget_hint">Файлдарыңыздан іздеу</string>
+  <string name="quick_widget_description">Қолданып отырған қолданба үстінен <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> жылдам іздеуін ашатын жолақ.</string>
+  <string name="quick_hint">Файлдарыңыздан іздеу</string>
+  <string name="quick_close">Жылдам іздеуді жабу</string>
+  <string name="quick_clear">Тазалау</string>
+  <string name="quick_nothing">«%1$s» бойынша ештеңе табылмады.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлдарыңызды әлі зерттеп жатыр, сондықтан бұл өзгеруі мүмкін.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлдарыңызды әлі оқыған жоқ. Бастау үшін <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> қолданбасын ашыңыз.</string>
+  <string name="quick_open_findr"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ашу</string>
+  <string name="quick_still_meaning">Мағынасы бойынша ізделуде…</string>
+  <string name="quick_copied">Көшірілді. Чатқа қойыңыз.</string>
+  <string name="quick_copy_failed">Бұл файлды көшіру мүмкін болмады.</string>
+  <string name="quick_no_app">Бұл файлды ашатын қолданба жоқ.</string>
+  <string name="quick_add_tile_title">Жылдам баптауларға «Жылдам іздеу» қосылсын ба?</string>
+  <string name="quick_add_tile_body">Сонда кез келген қолданбадан екі сипау арқылы файлдарыңыздан іздей аласыз.</string>
+  <string name="quick_add_tile_yes">Плитканы қосу</string>
+  <string name="quick_add_tile_no">Қазір емес</string>
+  <string name="quick_widget_hint_expanded">Фото, PDF, дауыс іздеу…</string>
+  <string name="quick_widget_chip_photos">Фотолар</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Скриншоттар</string>
+  <string name="quick_widget_chip_voice">Дауыс</string>
+  <string name="quick_widget_chip_video">Бейне</string>
+  <string name="quick_full_app">Толық қолданба</string>
+  <string name="quick_settings_card_title">Негізгі экраннан іздеу</string>
+  <string name="quick_settings_card_body">Кез келген қолданбадан фотолар, түбіртектер мен жазбаларды табу үшін негізгі экранға іздеу жолағын қосыңыз.</string>
+  <string name="quick_settings_add_widget">Негізгі экранға қосу</string>
+  <string name="quick_settings_add_tile">Жылдам баптаулар плиткасын қосу</string>
+  <string name="quick_settings_pin_manual_hint">Негізгі экранды ұзақ басып, Виджеттерді ашыңыз да, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> таңдаңыз.</string>
+  <string name="quick_settings_widget_requested">Іздеу жолағын орналастыру үшін негізгі экранды тексеріңіз.</string>
+  <string name="quick_settings_tile_added">Жылдам іздеу плиткасы қосылды.</string>
+  <string name="quick_share_action">Бөлісу</string>
+  <string name="quick_calc_label">Нәтиже</string>
+  <string name="quick_calc_copy">Көшіру</string>
+  <string name="quick_calc_copied">Көшірілді</string>
+  <string name="settings_storage_remove_named"><xliff:g id="item" example="Speech pack">%1$s</xliff:g> өшіру</string>
+  <string name="licences_show_named"><xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> толық мәтінін көрсету</string>
+  <string name="licences_hide_named"><xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> толық мәтінін жасыру</string>
+  <string name="sheet_error_word">Ақау</string>
+  <string name="action_find_similar">Ұқсастарын табу</string>
+  <string name="action_find_similar_help">«Ұқсастарын табу» осыған ұқсайтын фотоларды көрсетеді.</string>
+  <string name="similar_chip">%1$s файлына ұқсас</string>
+  <string name="similar_remove">Ұқсастарын іздеуді тоқтату</string>
+  <string name="similar_nothing_body">Файлдарыңызда әзірге %1$s файлына ұқсайтын ештеңе жоқ.</string>
+  <string name="sort_best">Ең жақсы сәйкестік</string>
+  <string name="sort_newest">Өзгертілген күні (жаңасы)</string>
+  <string name="sort_oldest">Өзгертілген күні (ескісі)</string>
+  <string name="sort_created_newest">Жасалған күні (жаңасы)</string>
+  <string name="sort_created_oldest">Жасалған күні (ескісі)</string>
+  <string name="sort_largest">Ең үлкені</string>
+  <string name="sort_smallest">Ең кішісі</string>
+  <string name="sort_name">А-дан Я-ға</string>
+  <string name="sort_chip_best">Сәйкестік</string>
+  <string name="sort_chip_newest">Жаңасы</string>
+  <string name="sort_chip_oldest">Ескісі</string>
+  <string name="sort_chip_created_newest">Жасалған</string>
+  <string name="sort_chip_created_oldest">Жасалған</string>
+  <string name="sort_chip_largest">Үлкені</string>
+  <string name="sort_chip_smallest">Кішісі</string>
+  <string name="sort_chip_name">Атауы</string>
+  <string name="sort_group">Сұрыптау</string>
+  <string name="subtype_group">Файл түрі</string>
+  <string name="subtype_all">Барлық түрлері</string>
+  <string name="subtype_remove">Файл түрі сүзгісін алып тастау</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Мәтін &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Мәтін / MD</string>
+  <string name="subtype_code_menu">Код &amp; деректер (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Код / Деректер</string>
+  <string name="view_mode_group">Көру режимі</string>
+  <string name="view_grid">Тор</string>
+  <string name="view_list">Тізім</string>
+  <string name="label_modified_short">Өзг. %1$s</string>
+  <string name="label_created_short">Жас. %1$s</string>
+  <string name="date_any_time">Күні</string>
+  <string name="date_group">Күні</string>
+  <string name="date_today">Бүгін</string>
+  <string name="date_yesterday">Кеше</string>
+  <string name="date_this_week">Осы аптада</string>
+  <string name="date_last_week">Өткен аптада</string>
+  <string name="date_this_month">Осы айда</string>
+  <string name="date_last_month">Өткен айда</string>
+  <string name="date_this_year">Биыл</string>
+  <string name="date_last_year">Былтыр</string>
+  <string name="date_weekend">Өткен демалыста</string>
+  <string name="date_last_night">Кеше түнде</string>
+  <string name="date_this_morning">Бүгін таңертең</string>
+  <string name="date_this_afternoon">Бүгін түстен кейін</string>
+  <string name="date_this_evening">Бүгін кешке</string>
+  <string name="date_yesterday_morning">Кеше таңертең</string>
+  <string name="date_yesterday_afternoon">Кеше түстен кейін</string>
+  <string name="date_yesterday_evening">Кеше кешке</string>
+  <string name="date_pick_range">Күндерді таңдау…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Күн сүзгісін алып тастау</string>
+  <string name="date_from_words">%1$s, іздеу сөздеріңізден</string>
+  <string name="date_picker_title">Алғашқы және соңғы күнді таңдаңыз</string>
+  <string name="date_picker_ok">Қолдану</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Соңғы %d күн</item>
+    <item quantity="other">Соңғы %d күн</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Соңғы %d апта</item>
+    <item quantity="other">Соңғы %d апта</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Соңғы %d ай</item>
+    <item quantity="other">Соңғы %d ай</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Соңғы %d жыл</item>
+    <item quantity="other">Соңғы %d жыл</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">%d күн бұрын</item>
+    <item quantity="other">%d күн бұрын</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">%d апта бұрын</item>
+    <item quantity="other">%d апта бұрын</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">%d ай бұрын</item>
+    <item quantity="other">%d ай бұрын</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">%d жыл бұрын</item>
+    <item quantity="other">%d жыл бұрын</item>
+  </plurals>
+  <string name="action_select">Таңдау</string>
+  <plurals name="select_count">
+    <item quantity="one">%d таңдалды</item>
+    <item quantity="other">%d таңдалды</item>
+  </plurals>
+  <string name="select_all">Бәрін таңдау</string>
+  <string name="select_none">Таңдауды алу</string>
+  <string name="select_exit">Таңдауды тоқтату</string>
+  <string name="select_share_limit">Бір ретте ең көбі %d файлмен бөлісе аласыз.</string>
+  <string name="sensitive_share_body_many">Олардың кейбірі құпия деп белгіленген. Оларды алған адам сақтап, басқаларға жібере алады.</string>
+  <string name="sensitive_copy_body_many">Олардың кейбірі құпия деп белгіленген. Қайда қойсаңыз да, файлдардың өзі беріледі.</string>
+  <string name="snack_marked_sensitive_many">Құпия деп белгіленді. Енді нәтижелерден жасырылды.</string>
+  <string name="snack_unmarked_sensitive_many">Белгі алынды. Енді нәтижелерде қайта көріне алады.</string>
+  <string name="nothing_in_dates">%1$s аралығында ештеңе табылмады. Басқа күнді таңдап көріңіз.</string>
+  <string name="pack_speech_lg_name">Луганда тіліндегі сөйлеу</string>
+  <string name="pack_speech_nyn_name">Рунянколе тіліндегі сөйлеу</string>
+  <string name="pack_speech_ach_name">Ачоли тіліндегі сөйлеу</string>
+  <string name="pack_speech_sw_name">Суахили тіліндегі сөйлеу</string>
+  <string name="pack_speech_xog_name">Лусога тіліндегі сөйлеу (бета)</string>
+  <string name="speech_language_lg">Луганда</string>
+  <string name="speech_language_nyn">Рунянколе</string>
+  <string name="speech_language_ach">Ачоли</string>
+  <string name="speech_language_sw">Суахили</string>
+  <string name="speech_language_xog">Лусога</string>
+  <string name="pack_speech_language_benefit">Ағылшынша сөйлеу іздеуі оқи алмайтын %1$s тіліндегі дауыстық хабарламалар мен бейнелерде айтылған сөздерді табады. Біздің сынақтарда керек дауыстық хабарлама онсыз %3$d%% орнына %2$d%% жағдайда бірінші шықты.</string>
+  <string name="pack_speech_language_cost">Ағылшынша емес сөйлеуді екінші рет оқиды, сондықтан ондай файлдарды оқу ұзағырақ уақыт алады және мінсіз емес: кейбір қате сөздер кездесуі мүмкін. Ағылшынша сөйлеу бұрынғыдай оқылады. Бір уақытта бір тіл ғана; қосымша жад тек жұмыс кезінде қажет.</string>
+  <string name="switch_on">Қосулы</string>
+  <string name="switch_off">Өшірулі</string>
+  <string name="language_title">Тілді таңдаңыз</string>
+  <string name="language_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> экрандары осы тілде болады. Кейін Баптаулардан өзгерте аласыз.</string>
+  <string name="language_system">Телефон тілі</string>
+  <string name="language_system_hint">Телефоныңыздың баптауларын қолданады</string>
+  <string name="language_preview">Алдын ала қарау</string>
+  <string name="settings_language">Тіл</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">Әзірге %1$d · мағынасы сәлден соң</item>
+    <item quantity="other">Әзірге %1$d · мағынасы сәлден соң</item>
+  </plurals>
+  <string name="search_status_words">Қазір сөздер · мағынасы сәлден соң</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d табылды</item>
+    <item quantity="other">%1$d табылды</item>
+  </plurals>
+  <string name="action_share_file">%1$s бөлісу</string>
+  <string name="action_copy_file">%1$s көшіру</string>
+  <string name="preview_hidden_words">Жеке сияқты · көру үшін түртіңіз</string>
+  <string name="preview_checking_words">Тексерілуде · көру үшін түртіңіз</string>
+  <string name="filter_group">Қай файлдарды көрсету</string>
+  <string name="typing_learning">Әлі зерттелуде: %2$s ішінен %1$s · көбірек нәтиже шығуы мүмкін</string>
+  <string name="typing_learning_charger">Әлі зерттелуде: %2$s ішінен %1$s · қалғаны зарядқа қойғанда</string>
+  <string name="typing_learning_paused">Әзірге %2$s ішінен %1$s зерттелді · көбірек нәтиже шығуы мүмкін</string>
+  <string name="settings_colours">Түстер</string>
+  <string name="colours_sunlight">Күн сәулесі</string>
+  <string name="colours_sunlight_hint">Жылы қағаз реңкі мен сары акцент — күн астында оқуға ыңғайлы.</string>
+  <string name="colours_wallpaper">Тұсқағаз түстері</string>
+  <string name="colours_wallpaper_hint">Түстерді тұсқағазыңыздан алады және ол өзгергенде жаңарады.</string>
+  <string name="settings_brightness">Ашық немесе қараңғы</string>
+  <string name="strip_group">%1$s шамасындағы бейне кадрлары</string>
+  <string name="strip_open_at">Бейнені %1$s сәтінен ашу</string>
+  <string name="strip_open_at_match">Бейнені табылған %1$s сәтінен ашу</string>
+  <string name="strip_peek_label">Осы сәт маңайындағы кадрларды көрсету</string>
+  <string name="strip_peek_around">%1$s шамасында</string>
+  <string name="strip_peek_hint">Бейнені сол жерден ашу үшін кадрды түртіңіз.</string>
+</resources>

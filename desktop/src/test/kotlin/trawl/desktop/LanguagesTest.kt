@@ -19,15 +19,23 @@ class LanguagesTest {
   private val translated = Languages.shipped.filter { it.tag != "en" }
   private val placeholder = Regex("""%(?:\d+\$)?[sdf]""")
 
-  @Test fun theListIsTheTwentyTheAndroidAppShips() {
+  @Test fun theListIsTheHundredTheAndroidAppShips() {
+    assertEquals(100, Languages.shipped.size)
     assertEquals(
       listOf(
-        "en", "fr", "pt", "ar", "sw", "lg", "rw", "nyn", "ach", "am", "ha", "yo", "so", "zu",
-        "ru", "uk", "es", "de", "hi", "zh",
+        "en", "fr", "pt", "ar", "sw", "lg", "rw", "nyn", "ach", "teo", "lgg",
+        "am", "ha", "yo", "so", "zu", "ru", "uk", "es", "de", "hi", "zh",
+        "af", "xh", "st", "tn", "sn", "ny", "mg", "ts", "om", "ti", "rn", "ln",
+        "ig", "ff", "ak", "ee", "wo", "bm",
+        "ja", "ko", "id", "ms", "fil", "vi", "th", "my", "km", "lo", "jv", "su",
+        "bn", "ur", "mr", "ta", "te", "kn", "ml", "gu", "pa", "or", "ne", "si",
+        "fa", "tr", "he", "ps", "ku", "az", "kk", "uz", "ky", "tg", "ka", "hy",
+        "it", "nl", "sv", "da", "nb", "fi", "el", "ca", "eu", "gl", "ga", "cy",
+        "pl", "cs", "sk", "hu", "ro", "bg", "hr", "sr", "sl", "lt", "lv", "et",
       ).sorted(),
       Languages.shipped.map { it.tag }.sorted(),
     )
-    assertEquals(setOf("nyn", "ach"), Languages.shipped.filter { it.preview }.map { it.tag }.toSet(), "the two the phone calls a preview")
+    assertEquals(setOf("nyn", "ach", "teo", "lgg", "ff", "ee", "bm", "ps"), Languages.shipped.filter { it.preview }.map { it.tag }.toSet(), "honest preview set (<4.2/5 semantic audit)")
     assertEquals(Languages.shipped.size, Languages.shipped.map { it.tag }.toSet().size)
     assertTrue(Languages.shipped.all { it.nativeName.isNotBlank() })
   }

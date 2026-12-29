@@ -62,12 +62,12 @@ class SeesSearchTest {
   }
 
   @Test fun sharedWordCapAndScoresAreUnaffectedByManySeesRows() {
-    repeat(120) { add(FileKind.DOCUMENT, Segment(SegmentKind.CHUNK, text = "trees church ordinary passage $it")) }
+    repeat(220) { add(FileKind.DOCUMENT, Segment(SegmentKind.CHUNK, text = "trees church ordinary passage $it")) }
     val videos = List(150) { add(FileKind.VIDEO) }
     val before = search("trees church").hits.map { it.file.id to it.score }
     for (video in videos) store.saveSegments(video, listOf(Segment(SegmentKind.SEES, text = "Sees: trees, church")), FileState.UNDERSTOOD)
     assertEquals(before, search("trees church").hits.map { it.file.id to it.score })
-    assertEquals(100, before.size)
+    assertEquals(200, before.size)
     assertFalse(search("video trees church").hits.isEmpty())
   }
 

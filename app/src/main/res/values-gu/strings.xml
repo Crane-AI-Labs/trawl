@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">દસ્તાવેજ</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">ફોટો</string>
+  <string name="kind_screenshot">સ્ક્રીનશોટ</string>
+  <string name="kind_video">વીડિયો</string>
+  <string name="kind_audio">ઓડિયો</string>
+  <string name="kind_other">ફાઇલ</string>
+  <string name="filter_all">બધું</string>
+  <string name="filter_photos">ફોટા</string>
+  <string name="filter_screenshots">સ્ક્રીનશોટ</string>
+  <string name="filter_videos">વીડિયો</string>
+  <string name="filter_documents">દસ્તાવેજો</string>
+  <string name="filter_audio">ઓડિયો</string>
+  <string name="kind_plural_screenshots">સ્ક્રીનશોટ</string>
+  <string name="kind_plural_photos">ફોટા</string>
+  <string name="kind_plural_documents">દસ્તાવેજો અને PDF</string>
+  <string name="kind_plural_videos">વીડિયો</string>
+  <string name="kind_plural_audio">ઓડિયો</string>
+  <string name="section_photos_videos">ફોટા અને વીડિયો</string>
+  <string name="section_documents_text">દસ્તાવેજો અને લખાણ</string>
+  <string name="section_recent_documents">તાજેતરના દસ્તાવેજો</string>
+  <string name="section_recent_photos_videos">તાજેતરના ફોટા અને વીડિયો</string>
+  <string name="badge_page">પા. %1$d</string>
+  <string name="badge_at_time">%1$s પર</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d પાનું</item>
+    <item quantity="other">%d પાનાં</item>
+  </plurals>
+  <string name="action_open">ખોલો</string>
+  <string name="action_share">શેર કરો</string>
+  <string name="action_copy">કોપી કરો</string>
+  <string name="action_show_folder">ફોલ્ડરમાં બતાવો</string>
+  <string name="action_more">વધુ વિકલ્પો</string>
+  <string name="snack_copied">કોપી થયું</string>
+  <string name="meter_title_not_started">હજુ વાંચવાનું શરૂ નથી થયું</string>
+  <string name="meter_title_scanning">તમારો ફોન તપાસી રહ્યું છે</string>
+  <string name="meter_title_indexing">તમારી ફાઇલો સમજી રહ્યું છે</string>
+  <string name="meter_title_needs_models">શોધ મોડેલ્સની રાહ જોઈ રહ્યું છે</string>
+  <string name="meter_title_up_to_date">બધું અપડેટ છે</string>
+  <string name="meter_title_error">કંઈક ખોટું થયું</string>
+  <string name="meter_sub_not_started">તમારી ફાઇલો જોવાની મંજૂરી મળતાં જ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> શરૂ થશે.</string>
+  <string name="meter_sub_scanning">અત્યાર સુધીમાં %1$s ફાઇલો મળી છે.</string>
+  <string name="meter_sub_names_first">પહેલાં નામ અને શબ્દો વંચાય છે, એટલે તમે અત્યારે જ શોધી શકો છો.</string>
+  <string name="meter_sub_progress_eta">%2$s માંથી %1$s સમજાયું · લગભગ %3$s બાકી</string>
+  <string name="meter_sub_progress_estimating">%2$s માંથી %1$s સમજાયું · કેટલો સમય લાગશે તેની ગણતરી થઈ રહી છે</string>
+  <string name="meter_sub_needs_charger">હમણાં નામ અને શબ્દો. ચાર્જિંગ પર મૂકશો ત્યારે અર્થ સમજવાનું શરૂ થશે.</string>
+  <string name="meter_sub_needs_models">નામ અને શબ્દો અત્યારે કામ કરે છે. ફોનમાં મોડેલ્સ આવતાં જ અર્થ દ્વારા શોધ શરૂ થશે.</string>
+  <string name="meter_sub_reembed">નવા મોડેલ માટે ફોટા અપડેટ થઈ રહ્યા છે: %2$s માંથી %1$s. શોધ ચાલુ રહેશે.</string>
+  <string name="meter_sub_reembed_eta">નવા મોડેલ માટે ફોટા અપડેટ થઈ રહ્યા છે: %2$s માંથી %1$s · લગભગ %3$s બાકી</string>
+  <string name="meter_sub_reembed_battery">નવા મોડેલ માટે ફોટા અપડેટ થઈ રહ્યા છે: %2$s માંથી %1$s. બાકીનું ચાર્જિંગ પર ચાલુ રહેશે.</string>
+  <string name="meter_sub_light_reading">ઝડપી શોધ માટે તમારા ફોટા વાંચી રહ્યું છે. પૂરી ગુણવત્તા ચાર્જિંગ પર પૂર્ણ થશે.</string>
+  <string name="meter_sub_light_done">હવે બધું શોધી શકાય છે. પૂરી ગુણવત્તા ચાર્જિંગ પર પૂર્ણ થશે.</string>
+  <string name="meter_sub_paused">%2$s માંથી %1$s સમજાયું. શોધ હજુ પણ કામ કરે છે.</string>
+  <string name="meter_sub_up_to_date">%1$s ફાઇલો શોધવા માટે તૈયાર છે.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">%1$s ફાઇલો શોધવા માટે તૈયાર છે. %2$d ફાઇલ વાંચી શકાઈ નથી, પણ તમે તેને નામથી શોધી શકો છો.</item>
+    <item quantity="other">%1$s ફાઇલો શોધવા માટે તૈયાર છે. %2$d ફાઇલો વાંચી શકાઈ નથી, પણ તમે તેમને નામથી શોધી શકો છો.</item>
+  </plurals>
+  <string name="meter_sub_error">વિગતો માટે ટૅપ કરો.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d ટકા સમજાયું.</string>
+  <string name="meter_open_details">વાંચવાની વિગતો બતાવો</string>
+  <string name="pause_not_charging">ચાર્જરની રાહ જોઈ રહ્યું છે</string>
+  <string name="pause_not_charging_detail">બધું પૂરી ગુણવત્તામાં વાંચવામાં વધુ બેટરી વપરાય છે, તેથી ફોન ચાર્જિંગમાં હોય ત્યારે <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> તે ભાગ કરે છે. ત્યાં સુધી શોધ કામ કરે છે.</string>
+  <string name="pause_too_hot">ઠંડુ થઈ રહ્યું છે</string>
+  <string name="pause_too_hot_detail">ફોન ગરમ થઈ ગયો છે, તેથી તેને બચાવવા <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> થોડો વિરામ લે છે. ફોન ઠંડો પડતાં જ તે આપમેળે ચાલુ થશે.</string>
+  <string name="pause_battery_low">બેટરી ઓછી છે</string>
+  <string name="pause_battery_low_detail">બેટરી 30%% થી ઓછી છે, તેથી બાકીની બેટરી બચાવવા <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> માત્ર નામ અને શબ્દો જ વાંચે છે. ફોન ચાર્જ થતાં જ તે આપમેળે ચાલુ થશે.</string>
+  <string name="pause_user">તમે થોભાવ્યું છે</string>
+  <string name="pause_user_detail">વાંચવાનું થોભાવવામાં આવ્યું છે. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> અત્યાર સુધી જે શીખ્યું છે તેના પર શોધ કામ કરે છે.</string>
+  <string name="pause_no_permission">તમારી ફાઇલોની મંજૂરી જરૂરી છે</string>
+  <string name="pause_no_permission_detail">જ્યાં સુધી તમે બધી ફાઇલોની મંજૂરી નહીં આપો ત્યાં સુધી <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> તમારી ફાઇલો જોઈ શકશે નહીં. તે ફક્ત વાંચે છે અને કશું બદલતું નથી.</string>
+  <string name="pause_storage_low">ફોનનું સ્ટોરેજ લગભગ ભરાઈ ગયું છે</string>
+  <string name="pause_storage_low_detail">તેનું ઇન્ડેક્સ રાખવા માટે <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ને થોડી જગ્યા જોઈએ છે. થોડી જગ્યા ખાલી કરો એટલે તે ચાલુ થઈ જશે.</string>
+  <string name="action_pause">થોભાવો</string>
+  <string name="action_resume">ચાલુ રાખો</string>
+  <string name="action_read_on_battery">બેટરી પર પણ વાંચો</string>
+  <string name="action_allow_access">મંજૂરી આપો</string>
+  <string name="action_free_space">જગ્યા ખાલી કરો</string>
+  <string name="action_retry">ફરી પ્રયાસ કરો</string>
+  <string name="eta_under_minute">એક મિનિટથી ઓછો સમય</string>
+  <string name="eta_minutes">%d મિનિટ</string>
+  <string name="eta_hours_single">%d કલાક</string>
+  <string name="eta_hours_range">%1$d થી %2$d કલાક</string>
+  <string name="eta_while_charging">ચાર્જર પર %1$s</string>
+  <string name="sheet_title">તમારી ફાઇલો વાંચી રહ્યું છે</string>
+  <string name="sheet_detail_up_to_date"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> જે જોઈ શકે છે તે બધી ફાઇલો તૈયાર છે. નવી ફાઇલો આવતાં જ આપમેળે ઉમેરાઈ જાય છે.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> તમારી ફાઇલોની યાદી બનાવી રહ્યું છે. આમાં એકાદ-બે મિનિટ લાગશે.</string>
+  <string name="sheet_detail_light_on_battery">નામ અને શબ્દો અત્યારે વંચાઈ રહ્યા છે અને ફોટા પર ઝડપી નજર ફેરવાય છે, એટલે શોધ અત્યારે જ કામ કરે છે. શ્રેષ્ઠ પરિણામો આપતી પૂરી ગુણવત્તા ફોન ચાર્જિંગમાં હોય ત્યારે પૂર્ણ થશે.</string>
+  <string name="sheet_detail_needs_charger">નામ અને શબ્દો અત્યારે વંચાઈ રહ્યા છે, એટલે શોધ અત્યારે જ કામ કરે છે. ફોટા અને દસ્તાવેજો શેના વિશે છે તે સમજવાનું ફોન ચાર્જિંગમાં હોય ત્યારે શરૂ થશે.</string>
+  <string name="sheet_detail_needs_models">નામ અને શબ્દો અત્યારે વંચાઈ રહ્યા છે, એટલે શોધ અત્યારે જ કામ કરે છે. ફોનમાં શોધ મોડેલ્સ આવતાં જ ફોટા અને દસ્તાવેજોનો અર્થ સમજવાનું શરૂ થશે. તે પહેલાં ચાર્જિંગ પર મૂકવાથી શરૂ થશે નહીં.</string>
+  <string name="sheet_detail_indexing">પહેલાં નામ અને શબ્દો વંચાય છે, એટલે શોધ તરત જ કામ કરવા લાગે છે. ફોટા અને દસ્તાવેજો શેના વિશે છે તે સમજવામાં વધુ સમય લાગે છે; રાત્રે ચાર્જર પર મૂકી રાખવું શ્રેષ્ઠ છે.</string>
+  <string name="sheet_detail_error">વાંચવાનું અચાનક અટકી ગયું. તમારા પહેલાંના પરિણામો સુરક્ષિત છે.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> એ હજુ વાંચવાનું શરૂ કર્યું નથી.</string>
+  <string name="sheet_by_kind">ફાઇલના પ્રકાર મુજબ</string>
+  <string name="sheet_reading_now">અત્યારે વાંચી રહ્યું છે</string>
+  <string name="sheet_resumes_by_itself">આ ઠીક થતાં જ તે આપમેળે ચાલુ થશે.</string>
+  <string name="level_searchable">નામ અને શબ્દોથી શોધી શકાય</string>
+  <string name="level_searchable_hint">ઝડપી. ફાઇલમાં શું લખ્યું છે તેનાથી ફાઇલ શોધવામાં મદદ કરે છે.</string>
+  <string name="level_understood">અર્થ દ્વારા સમજાયેલું</string>
+  <string name="level_understood_hint">ધીમું. ફાઇલ શેના વિશે છે તેનાથી ફાઇલ શોધવામાં મદદ કરે છે.</string>
+  <string name="level_quicklook">ઝડપી નજર: ફોટા અને વીડિયો</string>
+  <string name="level_quicklook_hint">ઝડપી. અંગ્રેજી શોધ માટે નાનું મોડેલ ફોટામાં શું છે તે જોઈને તેમને શોધે છે. દરેક ફોટો પૂરો સમજાય તેમ પૂરી વિગત તેની જગ્યા લે છે.</string>
+  <string name="meter_quicklook">ઝડપી નજર: %3$s માંથી %1$s ફોટા · પૂરી વિગત: %3$s માંથી %2$s</string>
+  <string name="level_a11y">%1$s: %3$s માંથી %2$s</string>
+  <string name="count_of">%2$s માંથી %1$s</string>
+  <string name="stat_time_left">બાકી સમય</string>
+  <string name="stat_speed">ઝડપ</string>
+  <string name="stat_index_size">ઇન્ડેક્સનું કદ</string>
+  <string name="stat_model_size">મોડેલનું કદ</string>
+  <string name="stat_when_charging">ચાર્જર પર શરૂ થાય છે</string>
+  <string name="stat_estimating">ગણતરી કરે છે</string>
+  <string name="stat_measuring">માપી રહ્યું છે</string>
+  <string name="stat_done">પૂર્ણ</string>
+  <string name="stat_rate_value">%1$s ફાઇલો/કલાક</string>
+  <string name="onb_next">આગળ</string>
+  <string name="onb_back">પાછળ</string>
+  <string name="onb_start"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> શરૂ કરો</string>
+  <string name="onb_start_locked">શરૂ કરતા પહેલાં <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ને બધી ફાઇલોની મંજૂરી જોઈએ છે</string>
+  <string name="onb_allow_access">ફાઇલોની મંજૂરી આપો</string>
+  <string name="onb_page_of">પગલું %1$d / %2$d</string>
+  <string name="welcome_line">તમારા દસ્તાવેજો, ફોટા અને સ્ક્રીનશોટમાં શું લખ્યું છે અને શું દેખાય છે તેનાથી <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> તેમને શોધી આપે છે.</string>
+  <string name="welcome_point_ai_body">તમારી ફાઇલો સમજતું AI આ ફોનમાં જ ચાલે છે. કોઈ પણ સર્વર પર કશું મોકલાતું નથી.</string>
+  <string name="welcome_point_reads_title">ફક્ત તમારી ફાઇલો વાંચે છે</string>
+  <string name="welcome_point_reads_body">તે કશું બદલતું, ખસેડતું કે ડિલીટ કરતું નથી. તે જે શીખ્યું છે તે તમે ગમે ત્યારે ડિલીટ કરી શકો છો.</string>
+  <string name="onb_choose_folders">ફોલ્ડરો પસંદ કરો</string>
+  <string name="onb1_eyebrow">મૂળથી જ ખાનગી</string>
+  <string name="onb1_title">તમારી ફાઇલો ક્યારેય આ ફોન બહાર જતી નથી.</string>
+  <string name="onb1_body">દસ્તાવેજો, PDF, સ્ક્રીનશોટ, ફોટા, મીમ્સ અને વીડિયોમાં શું લખ્યું છે અને શું દેખાય છે તેનાથી <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> તેમને શોધે છે. આ બધું અહીં, આ ફોનમાં જ થાય છે.</string>
+  <string name="onb1_point_internet_title">ઇન્ટરનેટની મંજૂરી નથી</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ઇન્ટરનેટ સાથે જોડાઈ જ શકતું નથી. Android પોતે જ તેને બહાર કંઈ મોકલતાં અટકાવે છે.</string>
+  <string name="onb1_point_model_title">AI તમારા ફોનમાં જ રહે છે</string>
+  <string name="onb1_point_model_body">તમારી ફાઇલો સમજતું Google નું EmbeddingGemma 2 મોડેલ આ ફોનમાં જ ચાલે છે. સમજવા માટે કોઈ સર્વર પર કશું મોકલાતું નથી.</string>
+  <string name="onb1_point_delete_title">નિયંત્રણ તમારા હાથમાં</string>
+  <string name="onb1_point_delete_body">કોઈ પણ ફોલ્ડર બાકાત રાખો, અથવા <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> જે કંઈ શીખ્યું છે તે ગમે ત્યારે ડિલીટ કરો.</string>
+  <string name="onb2_eyebrow">હવે શું થશે</string>
+  <string name="onb2_title">મિનિટોમાં શોધ શરૂ થાય છે. પૂરું સમજવામાં એક રાત લાગે છે.</string>
+  <string name="onb2_step1_title">થોડી જ મિનિટોમાં</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> તમારી ફાઇલોની યાદી બનાવે છે અને તેમના નામ તથા અંદરના શબ્દો શીખે છે. તમે તરત જ શોધી શકો છો.</string>
+  <string name="onb2_step2_title">આગામી થોડા કલાકોમાં</string>
+  <string name="onb2_step2_body">પછી તે દરેક ફોટો અને દસ્તાવેજ શેના વિશે છે તે શીખે છે; એટલે “સ્કૂલ ફીની રસીદ” શોધવાથી એ શબ્દો ફાઇલમાં ન હોય તો પણ સાચી ફાઇલ મળી જાય છે. ફોન માટે આ ધીમું કામ છે.</string>
+  <string name="onb2_step3_title">મોટે ભાગે ચાર્જિંગ વખતે</string>
+  <string name="onb2_step3_body">તમારી બેટરી બચાવવા માટે, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ધીમું કામ ચાર્જર પર કરે છે. એક રાત ફોન ચાર્જિંગમાં મૂકી રાખો. તમે પ્રગતિ જોઈ શકો છો, થોભાવી શકો છો કે ગમે ત્યારે આ બદલી શકો છો.</string>
+  <string name="onb3_eyebrow">બે મંજૂરીઓ</string>
+  <string name="onb3_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ને તમારી ફાઇલો જોવા દો</string>
+  <string name="onb3_files_title">બધી ફાઇલોની મંજૂરી</string>
+  <string name="onb3_files_body">WhatsApp દસ્તાવેજો જેવા દરેક ફોલ્ડરની ફાઇલો જોવા માટે જરૂરી છે. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> માત્ર વાંચે છે. તે કશું બદલતું, ખસેડતું કે ડિલીટ કરતું નથી.</string>
+  <string name="onb3_files_action">સેટિંગ્સ ખોલો</string>
+  <string name="onb3_files_granted">મંજૂર થયું</string>
+  <string name="onb3_files_hint">ખૂલતી યાદીમાં “બધી ફાઇલોનું સંચાલન કરવાની મંજૂરી” ચાલુ કરીને પાછા આવો.</string>
+  <string name="onb3_notif_title">નોટિફિકેશન (વૈકલ્પિક)</string>
+  <string name="onb3_notif_body">વાંચવાનું પૂરું થાય ત્યારે તમને જણાવવા પૂરતું જ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> આનો ઉપયોગ કરે છે. બીજું કશું નહીં.</string>
+  <string name="onb3_notif_action">મંજૂરી આપો</string>
+  <string name="onb3_notif_granted">મંજૂર થયું</string>
+  <string name="onb4_eyebrow">વૈકલ્પિક વધારાની સુવિધાઓ</string>
+  <string name="onb4_title">વધારાની સુવિધાઓ ઉમેરવી છે?</string>
+  <string name="onb4_body">આના વિના પણ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> કામ કરે છે. દરેક સુવિધા એક બાબત વધુ સારી બનાવે છે. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ક્યારેય ઓનલાઇન જતું નથી, એટલે દરેક એક ફાઇલ છે જે તમે Downloads માં કોપી કરો છો.</string>
+  <string name="onb4_add">ઉમેરો</string>
+  <string name="onb4_not_now">હમણાં નહીં</string>
+  <string name="onb4_added">ઉમેરાયું</string>
+  <string name="onb4_skipped">છોડી દીધું. તમે પછીથી ઉમેરી શકો છો.</string>
+  <string name="onb4_footer">તમે પછીથી સેટિંગ્સ → ઍડ-ઑન્સ માં આ બદલી શકો છો.</string>
+  <string name="search_hint">તમારી ફાઇલો શોધો</string>
+  <string name="search_hint_a11y">ફાઇલોમાં લખેલા શબ્દો કે દેખાતા દૃશ્યોથી શોધો</string>
+  <string name="search_clear">શોધ સાફ કરો</string>
+  <string name="search_searching">શોધી રહ્યું છે</string>
+  <string name="search_settings">સેટિંગ્સ</string>
+  <string name="search_nothing_title">કશું મળ્યું નહીં</string>
+  <string name="search_nothing_body">“%1$s” સાથે મેળ ખાતી કોઈ ફાઇલ નથી.</string>
+  <string name="search_nothing_try_all">ઓછા કે અલગ શબ્દો અજમાવો, અથવા બધું માં શોધો.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> હજુ તમારી ફાઇલો શીખી રહ્યું છે, એટલે આ બદલાઈ શકે છે. થોડી વાર પછી ફરી પ્રયાસ કરો.</string>
+  <string name="search_repairing_note">શોધ પોતાની જાતે સમારકામ કરી રહી છે. નામ અને શબ્દો હજુ કામ કરે છે; અર્થ દ્વારા શોધ થોડી મિનિટોમાં પાછી આવશે.</string>
+  <string name="search_incomplete_note">નામ અને શબ્દો અત્યારે કામ કરે છે. અર્થ દ્વારા શોધ હજુ શીખવાઈ રહી છે, એટલે વધુ પરિણામો આવી શકે છે.</string>
+  <string name="search_incomplete_note_charger">નામ અને શબ્દો અત્યારે કામ કરે છે. અર્થ દ્વારા શોધ (જેમ કે મોટરબાઇકના ફોટા માટે “બાઇક”) ફોન ચાર્જિંગમાં હોય ત્યારે શરૂ થશે.</string>
+  <string name="search_weak_toggle">ઓછા મળતા પરિણામો (%1$d)</string>
+  <string name="search_weak_only">કોઈ ચોક્કસ મેળ મળ્યો નથી. આ સૌથી નજીકના છે.</string>
+  <string name="search_weak_expand">ઓછા મળતા પરિણામો બતાવો</string>
+  <string name="search_weak_collapse">ઓછા મળતા પરિણામો છુપાવો</string>
+  <string name="search_fresh_title">હજુ બતાવવા માટે કશું નથી</string>
+  <string name="search_fresh_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> તમારી ફાઇલો જોતાં જ નવી ફાઇલો અહીં દેખાશે. શોધવા માટે ઉપર ટાઇપ કરો.</string>
+  <string name="search_recent_empty_filter">આ પ્રકારની કોઈ ફાઇલ હજુ નથી.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> હજુ તમારી ફાઇલો જોઈ શકતું નથી</string>
+  <string name="access_banner_body">વાંચવા માટે બધી ફાઇલોની મંજૂરી આપો. તે કશું બદલતું નથી.</string>
+  <string name="snack_no_app">આ ફાઇલ ખોલવા માટે આ ફોનમાં કોઈ ઍપ નથી.</string>
+  <string name="snack_sample">આ નમૂનાની ફાઇલ છે, એટલે તેને ખોલી શકાતી નથી.</string>
+  <string name="settings_title">સેટિંગ્સ</string>
+  <string name="settings_back">પાછળ</string>
+  <string name="settings_section_reading">વાંચન</string>
+  <string name="learn_speed_title">શીખવાની ઝડપ</string>
+  <string name="learn_gentle">ધીમું</string>
+  <string name="learn_gentle_hint">ઓછા થ્રેડ્સ સાથે માત્ર ચાર્જિંગ વખતે જ વાંચે છે. સૌથી ઓછી બેટરી અને ગરમી; નવી ફાઇલો ચાર્જરની રાહ જુએ છે.</string>
+  <string name="learn_balanced">સંતુલિત</string>
+  <string name="learn_balanced_hint">સામાન્ય રીત. ચાર્જર પર આખી ગેલેરી વાંચે છે; બેટરી પર ફક્ત નવી ફાઇલો અને ઝડપી નજર જ ચાલે છે.</string>
+  <string name="learn_fast">ઝડપી</string>
+  <string name="learn_fast_hint">બેટરી પર પણ બધું વાંચે છે અને તમે બીજી ઍપ વાપરો ત્યારે જ રાહ જુએ છે. જલ્દી પૂરું થાય છે, પણ વધુ બેટરી વાપરે છે અને થોડું ગરમ થાય છે.</string>
+  <string name="settings_section_kinds">શું વાંચવું</string>
+  <string name="settings_recordings">વૉઇસ નોટ્સ અને રેકોર્ડિંગ</string>
+  <string name="settings_recordings_hint">શું બોલાયું અને શું સંભળાય છે તે વાંચે છે, જેથી તમે તેમને શોધી શકો.</string>
+  <string name="settings_deeper">ઊંડી અવાજ શોધ (ધીમી): સંગીત અને અન્ય અવાજો</string>
+  <string name="settings_deeper_hint">માત્ર શબ્દોથી નહીં પણ અવાજની પ્રકૃતિથી તેમને શોધે છે. સાદા ફોનમાં એક મિનિટના અવાજ માટે લગભગ 15 સેકન્ડ લાગે છે.</string>
+  <string name="settings_section_addons">ઍડ-ઑન્સ</string>
+  <string name="addons_intro">શોધ વધુ સારી બનાવતી વૈકલ્પિક સુવિધાઓ. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ક્યારેય ઓનલાઇન જતું નથી, એટલે દરેક ફાઇલ પહેલાં Downloads માં કોપી કરવી પડે છે. બધું આ ફોનમાં જ રહે છે.</string>
+  <string name="addons_status_not_added">ઉમેરાયું નથી</string>
+  <string name="addons_status_adding">ઉમેરાઈ રહ્યું છે</string>
+  <string name="addons_status_added">ઉમેરાયું</string>
+  <string name="addons_status_soon">ટૂંક સમયમાં આવી રહ્યું છે</string>
+  <string name="addons_size">કદ: %1$s</string>
+  <string name="addons_add">ઉમેરો</string>
+  <string name="addons_add_with_size">ઉમેરો (%1$s)</string>
+  <string name="addons_remove">દૂર કરો, %1$s ખાલી થશે</string>
+  <string name="addons_on">ચાલુ</string>
+  <string name="addons_off">બંધ</string>
+  <string name="addons_adding_pct">તપાસીને ઉમેરી રહ્યું છે… %1$d%%</string>
+  <string name="addons_adding">તપાસીને ઉમેરી રહ્યું છે…</string>
+  <string name="addons_try_again">ફરી પ્રયાસ કરો</string>
+  <string name="addons_soon_hint">હજુ તૈયાર નથી. તૈયાર થતાં જ અહીં દેખાશે.</string>
+  <string name="addons_problem_not_found">Downloads માં %1$s <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ને મળ્યું નહીં. તેને ત્યાં કોપી કરીને ફરી પ્રયાસ કરો.</string>
+  <string name="addons_problem_access">Downloads વાંચવા માટે <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ને બધી ફાઇલોની મંજૂરી જોઈએ છે. તે ચાલુ કરીને ફરી પ્રયાસ કરો.</string>
+  <string name="addons_problem_bad">Downloads માંની ફાઇલ ખરાબ છે અથવા ખોટી છે, એટલે <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> એ તેનો ઉપયોગ કર્યો નહીં. ફરી કોપી કરીને પ્રયાસ કરો.</string>
+  <string name="addons_problem_unavailable">આ આવૃત્તિમાં આ ઍડ-ઑન હજુ ઉમેરી શકાતું નથી.</string>
+  <string name="addons_add_title">%1$s ઉમેરો</string>
+  <string name="addons_add_install">ઇન્સ્ટોલ કરો</string>
+  <string name="addons_download_browser">બ્રાઉઝરમાં ડાઉનલોડ કરો</string>
+  <string name="addons_download_return_hint">ફાઇલ Downloads માં ડાઉનલોડ થઈ જાય પછી અહીં પાછા આવીને ઇન્સ્ટોલ કરો પર ટૅપ કરો.</string>
+  <string name="addons_no_browser">ડાઉનલોડ લિંક ખોલવા માટે કોઈ બ્રાઉઝર ઍપ મળી નથી.</string>
+  <string name="addons_remove_title">%1$s દૂર કરવું છે?</string>
+  <string name="addons_remove_body">આનાથી %1$s ખાલી થશે અને તે બંધ થઈ જશે. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> પહેલેથી જે શબ્દો અને અર્થો શીખી ચૂક્યું છે તે આ ફાઇલો ફરી વંચાય ત્યાં સુધી રહેશે. તમે ગમે ત્યારે ફરી ઉમેરી શકો છો.</string>
+  <string name="addons_remove_confirm">દૂર કરો</string>
+  <string name="settings_section_excluded">બાકાત રાખેલાં ફોલ્ડરો</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> આ ફોલ્ડરોની અંદરનું કશું વાંચશે નહીં.</string>
+  <string name="settings_excluded_empty">કોઈ નહીં. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> જોઈ શકે તે દરેક ફોલ્ડર વાંચે છે.</string>
+  <string name="settings_excluded_remove">%1$s બાકાત રાખવાનું બંધ કરો</string>
+  <string name="settings_excluded_bad">તે ફોલ્ડર અહીંથી પસંદ કરી શકાતું નથી. ફોનના મુખ્ય સ્ટોરેજમાંથી પસંદ કરો.</string>
+  <string name="onb_scope_eyebrow">તમારી પસંદગી</string>
+  <string name="scope_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> એ શું શોધવું જોઈએ?</string>
+  <string name="scope_intro">જે ન શોધવું હોય તે બંધ કરો. તેની ફાઇલો તરત જ શોધમાંથી દૂર થશે, અને ફરી ચાલુ કરશો તો પાછી આવશે.</string>
+  <string name="scope_counts_unknown"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> તમારી ફાઇલો જોઈ શકે પછી ફાઇલોની સંખ્યા દેખાશે.</string>
+  <string name="scope_private">છુપાયેલાં ફોલ્ડરો, .nomedia વાળાં ફોલ્ડરો અને અન્ય ઍપ્સનાં ખાનગી ફોલ્ડરો ક્યારેય વંચાતાં નથી.</string>
+  <string name="scope_added_title">તમે ઉમેરેલાં ફોલ્ડરો</string>
+  <string name="scope_add">ફોલ્ડર ઉમેરો</string>
+  <string name="scope_added_remove">%1$s શોધવાનું બંધ કરો</string>
+  <string name="scope_exclude">ફોલ્ડર બાકાત રાખો</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d ફાઇલ આ ફોનની મેમરી માટે બહુ મોટી હોવાથી બાકાત રખાઈ છે. બાકીનું બધું શોધી શકાય છે.</item>
+    <item quantity="other">%1$d ફાઇલો આ ફોનની મેમરી માટે બહુ મોટી હોવાથી બાકાત રખાઈ છે. બાકીનું બધું શોધી શકાય છે.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d ફાઇલ વાંચી શકાઈ નથી (ખરાબ છે અથવા આ ફોન ખોલી ન શકે તેવું ફોર્મેટ). તમે તેને નામથી શોધી શકો છો.</item>
+    <item quantity="other">%1$d ફાઇલો વાંચી શકાઈ નથી (ખરાબ છે અથવા આ ફોન ખોલી ન શકે તેવું ફોર્મેટ). તમે તેમને નામથી શોધી શકો છો.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s ફાઇલ</item>
+    <item quantity="other">%1$s ફાઇલો</item>
+  </plurals>
+  <string name="scope_group_camera">કેમેરા</string>
+  <string name="scope_group_screenshots">સ્ક્રીનશોટ</string>
+  <string name="scope_group_whatsapp_images">WhatsApp ફોટા</string>
+  <string name="scope_group_whatsapp_video">WhatsApp વીડિયો</string>
+  <string name="scope_group_whatsapp_documents">WhatsApp દસ્તાવેજો</string>
+  <string name="scope_group_whatsapp_voice">WhatsApp વૉઇસ નોટ્સ</string>
+  <string name="scope_group_whatsapp_status">WhatsApp સ્ટેટસ</string>
+  <string name="scope_group_downloads">ડાઉનલોડ્સ</string>
+  <string name="scope_group_documents">દસ્તાવેજો</string>
+  <string name="scope_group_music">સંગીત અને રેકોર્ડિંગ</string>
+  <string name="scope_group_other">અન્ય ફોલ્ડરો</string>
+  <string name="settings_section_storage">વપરાયેલું સ્ટોરેજ</string>
+  <string name="settings_storage_index">શોધ ઇન્ડેક્સ</string>
+  <string name="settings_storage_model">AI મોડેલ</string>
+  <string name="settings_delete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> જે કંઈ જાણે છે તે બધું ડિલીટ કરો</string>
+  <string name="settings_delete_hint">તમારી ફાઇલોમાંથી <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> એ જે વાંચ્યું છે અને તેની કામચલાઉ ફાઇલો ડિલીટ કરે છે. તમારી પોતાની ફાઇલોને કશું થતું નથી.</string>
+  <string name="settings_delete_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> જે કંઈ જાણે છે તે બધું ડિલીટ કરવું છે?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> અત્યારે જ તમારી ફાઇલોનું ઇન્ડેક્સ ડિલીટ કરશે: તેમના નામ, દસ્તાવેજોના શબ્દો, ફોટા અને સ્ક્રીનશોટમાં વાંચેલું લખાણ, વીડિયો અને વૉઇસ નોટ્સમાંથી લખેલી વાતચીત, અને દરેક ફાઇલ વિશે AI એ નોંધેલી વિગતો. તેની કામચલાઉ ફાઇલો અને સમસ્યા રિપોર્ટ્સ પણ જશે.\n\nતમારી પોતાની ફાઇલોને કશું થશે નહીં. તમે બાકાત રાખેલાં ફોલ્ડરો સહિતનાં સેટિંગ્સ એમનેમ રહેશે.\n\nત્યારબાદ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> વાંચવાનું બંધ કરશે. જ્યાં સુધી તમે ચાલુ રાખો પર ટૅપ નહીં કરો ત્યાં સુધી શોધ ખાલી રહેશે.</string>
+  <string name="settings_delete_done">%1$s ડિલીટ થયું. તમે ચાલુ રાખો પર ટૅપ કરો ત્યાં સુધી <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> થોભાવેલું છે.</string>
+  <string name="settings_storage_model_hint">અર્થ દ્વારા શોધ માટે જરૂરી.</string>
+  <string name="settings_storage_index_hint">ડેટાબેઝ અને તેનો લૉગ.</string>
+  <string name="settings_storage_estimate">જ્યારે બધી ફાઇલો વંચાઈ જાય</string>
+  <string name="settings_storage_estimate_value">લગભગ %1$s</string>
+  <string name="settings_storage_memory">શોધતી વખતે મેમરી</string>
+  <string name="settings_storage_memory_hint"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ખુલ્લું હોય ત્યારે જ વપરાય છે. બધી ફાઇલો વંચાઈ જાય ત્યારે લગભગ %1$s.</string>
+  <string name="settings_storage_remove">દૂર કરો</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ક્યારેય મોબાઇલ ડેટા વાપરતું નથી: તેની પાસે ઇન્ટરનેટની મંજૂરી નથી.</string>
+  <string name="settings_delete_confirm">ડિલીટ કરો</string>
+  <string name="settings_cancel">રદ કરો</string>
+  <string name="settings_section_appearance">દેખાવ</string>
+  <string name="settings_theme_system">સિસ્ટમ</string>
+  <string name="settings_theme_light">લાઇટ</string>
+  <string name="settings_theme_dark">ડાર્ક</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> અચાનક બંધ થઈ ગયું. તેને સુધારવા રિપોર્ટ મોકલવો છે?</string>
+  <string name="report_card_body">રિપોર્ટમાં ફાઇલના નામ, શોધ કે તમારી ફાઇલોનું કોઈ લખાણ હોતું નથી. પહેલાં તમે જાતે વાંચો; તમારી ઇમેઇલ ઍપમાં મોકલો દબાવો ત્યાં સુધી કશું મોકલાતું નથી.</string>
+  <string name="report_send">મોકલો</string>
+  <string name="report_not_now">હમણાં નહીં</string>
+  <string name="report_view">રિપોર્ટ જુઓ</string>
+  <string name="report_close">બંધ કરો</string>
+  <string name="report_send_email">ઇમેઇલથી મોકલો</string>
+  <string name="report_send_whatsapp">WhatsApp પર મોકલો</string>
+  <string name="report_send_whatsapp_file">આખો રિપોર્ટ WhatsApp માં મોકલો</string>
+  <string name="report_no_email">આ ફોનમાં કોઈ ઇમેઇલ ઍપ મળી નથી. વાંચવા માટે રિપોર્ટ જુઓ વાપરો અથવા ઇમેઇલ ઍપ ઇન્સ્ટોલ કરો.</string>
+  <string name="report_no_whatsapp">WhatsApp ખોલી શકાયું નહીં.</string>
+  <string name="report_building">રિપોર્ટ તૈયાર થઈ રહ્યો છે…</string>
+  <string name="report_dialog_title">સમસ્યા રિપોર્ટ</string>
+  <string name="report_dialog_hint">આટલું જ મોકલવામાં આવશે. તમારી ફાઇલો, ફોલ્ડરો અને શોધ આમાં નથી.</string>
+  <string name="settings_section_report">સમસ્યાની જાણ કરો</string>
+  <string name="settings_report_hint">મોકલવા માટે તૈયાર રિપોર્ટ સાથે તમારી ઇમેઇલ ઍપ ખોલે છે. તેમાં ફોન અને <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ની આવૃત્તિ તથા <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ને આવેલી ભૂલો જ હોય છે; કોઈ ફાઇલ નામ, શોધ કે લખાણ નથી. પહેલાં તમે વાંચો; ત્યાં મોકલો દબાવો ત્યાં સુધી કશું મોકલાતું નથી.</string>
+  <string name="settings_report_note">શું ખોટું થયું? (વૈકલ્પિક)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> આ ફોનમાં વધુમાં વધુ 10 રિપોર્ટ્સ રાખે છે, લગભગ 100 KB. “<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> જે કંઈ જાણે છે તે બધું ડિલીટ કરો” તેમને દૂર કરે છે.</string>
+  <string name="settings_section_about">વિશે</string>
+  <string name="settings_about_version">આવૃત્તિ %1$s</string>
+  <string name="settings_about_model">શોધ Google ના EmbeddingGemma 2 (Apache 2.0) પર સંપૂર્ણપણે આ ફોનમાં જ ચાલે છે.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> પાસે ઇન્ટરનેટની મંજૂરી નથી. તમારી ફાઇલો અને તેમાંથી તે જે શીખે છે તે ક્યારેય ફોન બહાર જતું નથી.</string>
+  <string name="settings_about_maker">Crane AI Labs દ્વારા નિર્મિત.</string>
+  <string name="settings_check_updates">અપડેટ્સ તપાસો</string>
+  <string name="settings_check_updates_hint">તમારા બ્રાઉઝરમાં ડાઉનલોડ્સ પેજ ખોલે છે.</string>
+  <string name="settings_licences">લાઇસન્સ અને શ્રેય</string>
+  <string name="licences_title">લાઇસન્સ અને શ્રેય</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> નીચેના કાર્ય પર આધારિત છે. આ સૂચનાઓ લાઇસન્સ મુજબ જરૂરી છે અને આભાર માનવાની અમારી રીત પણ છે.</string>
+  <string name="licences_section_required">સૂચનાઓ</string>
+  <string name="licences_section_components"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> માં બાકીનું બધું</string>
+  <string name="licences_section_texts">સંપૂર્ણ લાઇસન્સ લખાણ</string>
+  <string name="licences_show">સંપૂર્ણ લખાણ બતાવો</string>
+  <string name="licences_hide">સંપૂર્ણ લખાણ છુપાવો</string>
+  <string name="settings_close">બંધ કરો</string>
+  <string name="section_apps">ઍપ્સ</string>
+  <string name="app_badge_label">ઍપ</string>
+  <string name="app_open_failed">%1$s ખોલી શકાયું નહીં.</string>
+  <string name="bg_title">આ ફોન ઍપ્સને થોભાવી દે છે</string>
+  <string name="bg_body">આ ફોન સહિત કેટલાક ફોન સ્ક્રીન બંધ હોય ત્યારે ઍપ્સને થોભાવી દે છે, તેથી <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ખુલ્લું હોય ત્યારે જ શીખે છે. મોટી ગેલેરી માટે રાત્રે ચાર્જર પર “અત્યારે શીખવાનું ચાલુ રાખો” વાપરો.</string>
+  <string name="bg_open">ફોન સેટિંગ્સ ખોલો</string>
+  <string name="bg_settings_section">આ ફોન પર</string>
+  <string name="bg_settings_hint">આ ફોન સહિત કેટલાક ફોન સ્ક્રીન બંધ હોય ત્યારે ઍપ્સને થોભાવી દે છે, તેથી <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ખુલ્લું હોય ત્યારે જ શીખે છે. મોટી ગેલેરી માટે ચાર્જર પર “અત્યારે શીખવાનું ચાલુ રાખો” વાપરો. નીચેનું સેટિંગ માત્ર રીસ્ટાર્ટ પછી ઍપને ફરી શરૂ થવા દે છે.</string>
+  <string name="bgs_title">Samsung રાત્રે આ ઍપ બંધ કરી શકે છે</string>
+  <string name="bgs_body">Samsung ફોન રાત્રે ઍપ્સને સ્લીપમાં મૂકી શકે છે કે બંધ કરી શકે છે, જેથી <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> તમારી ફાઇલો શીખવાનું બંધ કરી દે છે. બેટરીમાં <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> માટે “અનિયંત્રિત” પસંદ કરો.</string>
+  <string name="bgs_open">બેટરી સેટિંગ્સ ખોલો</string>
+  <string name="bgx_title">તમે ન વાપરતા હો ત્યારે પણ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ને વાંચવા દો</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> બેકગ્રાઉન્ડમાં તમારી ફાઇલો વાંચે છે અને તમે બીજી ઍપ વાપરો ત્યારે અટકી જાય છે. આ માત્ર Android ને તેને સ્લીપમાં મૂકતાં અટકાવે છે.</string>
+  <string name="bgx_allow">બેકગ્રાઉન્ડ વાંચનની મંજૂરી આપો</string>
+  <string name="bgx_not_now">હમણાં નહીં</string>
+  <string name="bgx_granted">મંજૂર થયું. Android તેને સ્લીપમાં નહીં મૂકે.</string>
+  <string name="bgx_denied">મંજૂરી નથી. તમે પછીથી સેટિંગ્સમાં આ બદલી શકો છો.</string>
+  <string name="bgx_page_hint">ખૂલેલા પેજમાં “અનિયંત્રિત” (અમુક ફોનમાં “ઑપ્ટિમાઇઝ્ડ નથી”) પસંદ કરીને પાછા આવો.</string>
+  <string name="bento_offline_badge">ઑફલાઇન</string>
+  <string name="bento_filter_by_kind">પ્રકાર મુજબ ફિલ્ટર</string>
+  <string name="bento_files_offline">%1$s ફાઇલો ઑફલાઇન</string>
+  <string name="bento_total_files_compact">%1$s ફાઇલો</string>
+  <string name="bento_open_filters">ફિલ્ટર્સ અને ક્રમ ખોલો</string>
+  <string name="bento_close_filters">ફિલ્ટર્સ બંધ કરો</string>
+  <string name="bento_expand_search">શોધ બાર મોટો કરો</string>
+  <string name="bento_search_placeholder_pill">શોધો</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">શોધ બાર નાનો કરાયો છે, %1$s, %2$s. મોટો કરવા ટૅપ કરો.</string>
+  <string name="bento_more_sorts">વધુ ક્રમ</string>
+  <string name="bento_sheet_dismiss_desc">ફિલ્ટર શીટ બંધ કરો</string>
+  <string name="topics_title">વિષયો</string>
+  <string name="topics_subtitle">ફાઇલો ખસેડ્યા વિના તમારા ફોલ્ડરોમાં આપમેળે બનેલા સંગ્રહો</string>
+  <string name="topics_header_summary">%1$s વિષયો · %2$s ફાઇલો</string>
+  <string name="topics_card_meta">%1$s ફાઇલો · %2$s ફોલ્ડરો</string>
+  <string name="topics_loading">તમારી ફાઇલોમાં વિષયો શોધી રહ્યું છે…</string>
+  <string name="topics_refresh">વિષયો રિફ્રેશ કરો</string>
+  <string name="topics_empty_title">હજુ કોઈ વિષય નથી</string>
+  <string name="topics_empty_body">તમારી લાઇબ્રેરી ફાઇલો વાંચવાનું પૂરું કરશે તેમ સંબંધિત દસ્તાવેજો અને ફોટા અહીં આપમેળે દેખાશે.</string>
+  <string name="clean_retry">ફરી પ્રયાસ કરો</string>
+  <string name="organize_title">ગોઠવો</string>
+  <string name="organize_subtitle">કશું ખસેડતા પહેલાં સ્માર્ટ ફોલ્ડરોનું પૂર્વાવલોકન જુઓ</string>
+  <string name="organize_storage_label">સ્ટોરેજ</string>
+  <string name="organize_strategy_smart">સ્માર્ટ ફોલ્ડરો</string>
+  <string name="organize_strategy_type">ફાઇલના પ્રકાર મુજબ</string>
+  <string name="organize_strategy_date">તારીખ મુજબ</string>
+  <string name="organize_access_needed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ફાઇલોને ફોલ્ડરોમાં વ્યવસ્થિત ખસેડી શકે તે માટે બધી ફાઇલોની મંજૂરી આપો.</string>
+  <string name="organize_allow_access">મંજૂરી આપો</string>
+  <string name="organize_scanning">ફોલ્ડર સૂચનો તૈયાર થઈ રહ્યાં છે…</string>
+  <string name="organize_no_folders">ગોઠવવા માટે કોઈ ફોલ્ડર હજુ તૈયાર નથી.</string>
+  <string name="organize_nothing_to_move">આ ફોલ્ડર પહેલેથી જ વ્યવસ્થિત છે.</string>
+  <string name="organize_plan_summary">%1$s ફાઇલો %2$s ફોલ્ડરોમાં</string>
+  <string name="organize_badge_existing">હાલનું ફોલ્ડર</string>
+  <string name="organize_badge_new">નવું ફોલ્ડર</string>
+  <string name="organize_folder_count">%1$s ફાઇલો</string>
+  <string name="organize_apply_cta">%1$s ફાઇલો ગોઠવો</string>
+  <string name="organize_applying">ગોઠવી રહ્યું છે…</string>
+  <string name="organize_undo">પાછું વાળો</string>
+  <string name="organize_applied_summary">%1$s ફાઇલો ગોઠવાઈ ગઈ.</string>
+  <string name="organize_undone_summary">%1$s ફાઇલો પહેલાં જ્યાં હતી ત્યાં પાછી મૂકાઈ ગઈ.</string>
+  <string name="datamap_title">તમારો ડેટા નકશો</string>
+  <string name="datamap_counts">%1$s ફાઇલો · %2$s નક્ષત્રમંડળો</string>
+  <string name="datamap_controls_hint">ફેરવવા ખેંચો · ઝૂમ કરવા પિંચ કરો · તારા પર ટૅપ કરો</string>
+  <string name="datamap_reset_view">દૃશ્ય રીસેટ કરો</string>
+  <string name="datamap_close">ડેટા નકશો બંધ કરો</string>
+  <string name="datamap_loading">તમારી લાઇબ્રેરીનો નકશો બનાવી રહ્યું છે…</string>
+  <string name="datamap_empty_title">તમારું આકાશ હજુ શાંત છે</string>
+  <string name="datamap_empty_body">વધુ ફાઇલો વંચાઈ જશે પછી તમારી લાઇબ્રેરીનાં નક્ષત્રમંડળો અહીં દેખાશે.</string>
+  <string name="datamap_open_file">ખોલો</string>
+  <string name="datamap_all_stars">બધું</string>
+  <string name="datamap_zoom_in">ઝૂમ ઇન</string>
+  <string name="datamap_zoom_out">ઝૂમ આઉટ</string>
+  <string name="bento_tools_heading">સંગ્રહો &amp; સફાઈ</string>
+  <string name="top_clean_action">સાફ કરો</string>
+  <string name="clean_hub_title">સાફ કરો</string>
+  <string name="clean_hub_tab_clean">સાફ કરો</string>
+  <string name="clean_hub_tab_organize">ગોઠવો</string>
+  <string name="clean_hub_refresh">ફરી સ્કેન કરો</string>
+  <string name="clean_scanning">ખાલી કરી શકાય તેવી જગ્યા શોધી રહ્યું છે…</string>
+  <string name="clean_hero_reclaim_title">%1$s સુધી ખાલી કરો</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s વધારાની નકલો &amp; જૂના સ્ક્રીનશોટ તપાસવા માટે તૈયાર છે</string>
+  <string name="clean_hero_large_only_title">મોટી ફાઇલોમાં %1$s</string>
+  <string name="clean_hero_large_only_subtitle">કોઈ ડુપ્લિકેટ મળ્યાં નથી — જગ્યા જોઈતી હોય તો %1$s મોટી ફાઇલો તપાસો</string>
+  <string name="clean_hero_tidy_title">તમારું સ્ટોરેજ સ્વચ્છ છે</string>
+  <string name="clean_hero_tidy_subtitle">કોઈ ડુપ્લિકેટ નકલો, સળંગ ફોટા કે જૂના સ્ક્રીનશોટ મળ્યાં નથી.</string>
+  <string name="clean_hero_cta_duplicates">ડુપ્લિકેટ જુઓ</string>
+  <string name="clean_hero_cta_similar">સરખા ફોટા જુઓ</string>
+  <string name="clean_hero_cta_screenshots">જૂના સ્ક્રીનશોટ જુઓ</string>
+  <string name="clean_hero_cta_large">મોટી ફાઇલો જુઓ</string>
+  <string name="clean_hero_cta_organize">ફોલ્ડરો ગોઠવો</string>
+  <string name="clean_bucket_exact_title">ચોક્કસ ડુપ્લિકેટ</string>
+  <string name="clean_bucket_exact_sub">વધારાની જગ્યા રોકતી બિલકુલ સરખી નકલો</string>
+  <string name="clean_bucket_similar_title">સરખા ફોટા</string>
+  <string name="clean_bucket_similar_sub">સળંગ લીધેલા અને લગભગ સરખા ફોટા</string>
+  <string name="clean_bucket_similar_go_note">દૃશ્ય ફોટો મેચિંગ માત્ર પૂર્ણ આવૃત્તિમાં ઉપલબ્ધ છે</string>
+  <string name="clean_bucket_large_title">મોટી ફાઇલો</string>
+  <string name="clean_bucket_large_sub">25 MB કે તેથી મોટી ફાઇલો</string>
+  <string name="clean_bucket_screenshots_title">જૂના સ્ક્રીનશોટ</string>
+  <string name="clean_bucket_screenshots_sub">30 દિવસથી જૂના સ્ક્રીનશોટ</string>
+  <string name="clean_bucket_groups_meta">%1$s જૂથો · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s ફાઇલો · %2$s</string>
+  <string name="clean_bucket_empty">કંઈ મળ્યું નહીં</string>
+  <string name="clean_bucket_detail_empty">અહીં સાફ કરવા માટે કશું બાકી નથી.</string>
+  <string name="clean_match_exact">બિલકુલ સરખું</string>
+  <string name="clean_match_similar">%1$s%% સરખું</string>
+  <string name="clean_reclaim_amount">%1$s ખાલી કરો</string>
+  <string name="clean_keep_project">રાખો · પ્રોજેક્ટ ફાઇલ</string>
+  <string name="clean_keep_quality">રાખો · શ્રેષ્ઠ ગુણવત્તા</string>
+  <string name="clean_keep_original">રાખો · મૂળ</string>
+  <string name="clean_keep_folder">રાખો · ગોઠવેલું ફોલ્ડર</string>
+  <string name="clean_keep_name">રાખો · મૂળ નામ</string>
+  <string name="clean_keep_larger">રાખો · મોટી ફાઇલ</string>
+  <string name="clean_select_extras">વધારાની પસંદ કરો</string>
+  <string name="clean_clear_selection">સાફ કરો</string>
+  <string name="clean_trash_cta">%1$s ટ્રૅશમાં ખસેડો (%2$s)</string>
+  <string name="clean_trashing">ટ્રૅશમાં ખસેડી રહ્યું છે…</string>
+  <string name="clean_trash_confirm_title">%1$s ફાઇલો ટ્રૅશમાં ખસેડવી છે?</string>
+  <string name="clean_trash_confirm_body">આનાથી %1$s જગ્યા ખાલી થશે. ટ્રૅશમાં ખસેડેલી ફાઇલો 30 દિવસ સુધી તમારા ફોનના ટ્રૅશમાંથી પાછી મેળવી શકાય છે.</string>
+  <string name="clean_trash_confirm_direct_body">સિસ્ટમ ટ્રૅશ ન વાપરી શકતી %1$s ફાઇલો કાયમ માટે દૂર થશે. આગળ વધતા પહેલાં તમારી પસંદગી તપાસી લો.</string>
+  <string name="clean_trash_confirm_action">ટ્રૅશમાં ખસેડો</string>
+  <string name="clean_trash_cancel">રદ કરો</string>
+  <string name="clean_trash_done">%1$s ફાઇલો ટ્રૅશમાં ખસેડાઈ (%2$s ખાલી થયું).</string>
+  <string name="clean_trash_partial_error">%1$s ફાઇલો ખસેડી શકાઈ નહીં. સ્ટોરેજ મંજૂરી તપાસીને ફરી પ્રયાસ કરો.</string>
+  <string name="organize_folder_label">ફોલ્ડર</string>
+  <string name="organize_choose_folder">ફોલ્ડર પસંદ કરો</string>
+  <string name="organize_strategy_short_smart">સ્માર્ટ</string>
+  <string name="organize_strategy_short_type">પ્રકાર</string>
+  <string name="organize_strategy_short_date">તારીખ</string>
+  <string name="clean_preview_action">ફાઇલ પૂર્વાવલોકન</string>
+  <string name="clean_preview_open_external">ઍપમાં ખોલો</string>
+  <string name="clean_preview_share">શેર કરો</string>
+  <string name="clean_preview_close">બંધ કરો</string>
+  <string name="clean_preview_private_title">ખાનગી ફોટો છુપાવેલો છે</string>
+  <string name="clean_preview_private_reveal">જોવા માટે ટૅપ કરો</string>
+  <string name="clean_preview_unavailable">આ ફાઇલ પ્રકાર માટે દૃશ્ય પૂર્વાવલોકન ઉપલબ્ધ નથી.</string>
+  <string name="clean_bucket_one_group">1 જૂથ · %1$s</string>
+  <string name="clean_bucket_one_file">1 ફાઇલ · %1$s</string>
+  <string name="clean_badge_keep_short">રાખો</string>
+  <string name="clean_reason_project_short">પ્રોજેક્ટ ફાઇલ</string>
+  <string name="clean_reason_quality_short">શ્રેષ્ઠ ગુણવત્તા</string>
+  <string name="clean_reason_original_short">મૂળ</string>
+  <string name="clean_reason_folder_short">ગોઠવેલું ફોલ્ડર</string>
+  <string name="clean_reason_name_short">મૂળ નામ</string>
+  <string name="clean_reason_larger_short">મોટી ફાઇલ</string>
+  <string name="clean_compare_action">સરખાવો</string>
+  <string name="clean_compare_title">ફોટા સરખાવો</string>
+  <string name="clean_compare_top_label">ઉપર</string>
+  <string name="clean_compare_bottom_label">નીચે</string>
+  <string name="clean_compare_copy_of">%2$s માંથી નકલ %1$s</string>
+  <string name="clean_compare_pinch_hint">સાથે ઝૂમ કરવા પિંચ કરો</string>
+  <string name="clean_compare_keep_top">ઉપરનો રાખો</string>
+  <string name="clean_compare_keep_bottom">નીચેનો રાખો</string>
+  <string name="clean_compare_keep_both">બંને રાખો</string>
+  <string name="clean_compare_zoom_reset">ઝૂમ રીસેટ કરો</string>
+  <string name="clean_tile_select_trash">ટ્રૅશ માટે પસંદ કરો</string>
+  <string name="clean_tile_selected_trash">ટ્રૅશ માટે પસંદ થયું</string>
+  <string name="clean_section_visual_media">ફોટા &amp; વીડિયો</string>
+  <string name="clean_section_other_files">દસ્તાવેજો &amp; અન્ય ફાઇલો</string>
+  <string name="clean_deselect_all">બધી પસંદગી દૂર કરો</string>
+  <string name="clean_select_duplicates">ડુપ્લિકેટ પસંદ કરો</string>
+  <string name="clean_select_all">બધું પસંદ કરો</string>
+  <string name="blur_first_hint">ખાનગી લાગતા પૂર્વાવલોકનોને <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ઝાંખા કરે છે. જોવા માટે ટૅપ કરો. તમે આ સેટિંગ્સમાં બંધ કરી શકો છો.</string>
+  <string name="models_eyebrow">એક જ ડાઉનલોડ</string>
+  <string name="models_title">શોધ મોડેલ્સ મેળવો</string>
+  <string name="models_body">શક્ય હોય તો Wi-Fi વાપરો: %1$d MB ની એક ફાઇલ, ફક્ત એક વાર ડાઉનલોડ. નામ અને શબ્દો તરત કામ કરે છે. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> શીખે તેમ અર્થ દ્વારા શોધ વધુ સારી થાય છે; એક રાત ચાર્જર પર રાખ્યા પછી શ્રેષ્ઠ.</string>
+  <string name="models_get">મોડેલ્સ મેળવો (%1$d MB)</string>
+  <string name="models_search_installed">શોધ મોડેલ ઇન્સ્ટોલ થઈ ગયું છે.</string>
+  <string name="models_missing_packs">શોધ મોડેલ ઇન્સ્ટોલ થયું છે. બાકી પૅક્સ: %1$s.</string>
+  <string name="models_missing_full_bundle">આ પૅક્સ માટે અલગ ડાઉનલોડ અહીં ઉપલબ્ધ નથી. તેમને ઉમેરવા સંપૂર્ણ બંડલ મેળવો.</string>
+  <string name="models_get_full_bundle">સંપૂર્ણ બંડલ મેળવો (%1$d MB)</string>
+  <string name="models_refused_installed_safe">ડાઉનલોડ કરેલી ફાઇલ વાપરી શકાઈ નહીં. તમારું ઇન્સ્ટોલ કરેલું શોધ મોડેલ સુરક્ષિત છે.</string>
+  <string name="models_choose">ફાઇલ પસંદ કરો</string>
+  <string name="models_hint_choose">ફાઇલ પહેલેથી જ છે? તમારા ફોનમાંથી પસંદ કરો.</string>
+  <string name="models_hint_access">ફાઇલોની મંજૂરી આપ્યા પછી ડાઉનલોડ પૂરું થતાં જ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> આપમેળે ફાઇલ ઉમેરી લેશે. અથવા ફાઇલ પસંદ કરો વાપરો.</string>
+  <string name="models_hint_wait">ડાઉનલોડ પૂરું થતાં જ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> આપમેળે ફાઇલ ઉમેરી લેશે. તમે અત્યારે શરૂ કરી શકો છો.</string>
+  <string name="models_no_browser">આ ફોનમાં કોઈ બ્રાઉઝર મળ્યું નથી. બીજી રીતે ફાઇલ ફોનમાં કોપી કરો અને અહીં પસંદ કરો.</string>
+  <string name="models_downloading">ડાઉનલોડ થઈ રહ્યું છે… અત્યાર સુધી %1$s</string>
+  <string name="models_installing_pct">મોડેલ્સ તપાસીને ઉમેરી રહ્યું છે… %1$d%%</string>
+  <string name="models_installing">મોડેલ્સ તપાસીને ઉમેરી રહ્યું છે…</string>
+  <string name="models_cancel">રદ કરો</string>
+  <string name="models_done">મોડેલ્સ ઇન્સ્ટોલ થઈ ગયાં છે. શોધ તૈયાર છે.</string>
+  <string name="models_done_already">મોડેલ્સ પહેલેથી જ ઇન્સ્ટોલ થયેલાં છે.</string>
+  <string name="models_ok">બરાબર</string>
+  <string name="models_free_question">%1$s ખાલી કરવા ડાઉનલોડ કરેલી ફાઇલ દૂર કરવી છે?</string>
+  <string name="models_free_yes">હા, દૂર કરો</string>
+  <string name="models_free_no">ના, રાખો</string>
+  <string name="models_try_again">ફરી પ્રયાસ કરો</string>
+  <string name="models_refused_wrong_class">આ ફાઇલ બીજા પ્રકારના ફોન માટે છે. આ ફોન માટેની ફાઇલ ડાઉનલોડ કરવા મોડેલ્સ મેળવો વાપરો.</string>
+  <string name="models_refused_damaged">ડાઉનલોડ કરેલી ફાઇલ ખરાબ છે, એટલે <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> એ તેનો ઉપયોગ કર્યો નહીં. ફરી ડાઉનલોડ કરીને પ્રયાસ કરો.</string>
+  <string name="models_refused_incomplete">ડાઉનલોડ પૂરું થયું નથી. તમારા બ્રાઉઝરને ચાલુ રાખવા ડાઉનલોડ બટન ફરી ટૅપ કરો.</string>
+  <string name="models_refused_incomplete_progress">%2$d MB માંથી %1$d MB આવ્યું.</string>
+  <string name="models_refused_unreadable">ફાઇલ ખોલી શકાઈ નહીં. તે હજુ તમારા ફોનમાં છે કે નહીં તે તપાસીને ફરી પ્રયાસ કરો.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ખાતરી કરી શક્યું નહીં કે આ ફાઇલ અસલી છે, એટલે તેનો ઉપયોગ કર્યો નહીં. ફરી ડાઉનલોડ કરવા મોડેલ્સ મેળવો વાપરો.</string>
+  <string name="models_refused_older">આ ફાઇલ આ ફોનમાં પહેલેથી રહેલાં મોડેલ્સ કરતાં જૂની છે, એટલે <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> એ નવાં મોડેલ્સ જ રાખ્યાં.</string>
+  <string name="models_refused_no_space">આ ફોનમાં પૂરતી ખાલી જગ્યા નથી. લગભગ %1$d MB ખાલી કરીને ફરી પ્રયાસ કરો.</string>
+  <string name="models_refused_cancelled">અટકાવ્યું. કશું બદલાયું નથી.</string>
+  <string name="models_choice_title">કેટલું ડાઉનલોડ કરવું તે પસંદ કરો</string>
+  <string name="models_choice_standard">માનક: %1$d MB (ભલામણ)</string>
+  <string name="models_choice_standard_hint">દરેક ભાષામાં શ્રેષ્ઠ શોધ, વીડિયો અને વૉઇસ નોટ્સમાં ભાષણ શોધ.</string>
+  <string name="models_choice_save">ડેટા બચાવ: %1$d MB</string>
+  <string name="models_choice_save_hint">અંગ્રેજી શોધ એટલી જ સારી; લુગાંડા અને સ્વાહિલી ફોટો શોધ નબળી; વીડિયો કે વૉઇસ નોટ્સમાં ભાષણ નહીં. બાકીનું પછીથી ઉમેરી શકો છો.</string>
+  <string name="models_choice_switch_standard">માનક વાપરો (%1$d MB)</string>
+  <string name="models_choice_switch_save">ડેટા બચાવ વાપરો (%1$d MB)</string>
+  <string name="models_pack_title">તમારું મોડેલ પૅક</string>
+  <string name="models_pack_save_body">તમારી પાસે ડેટા બચાવ પૅક છે. અંગ્રેજી શોધ એટલી જ સારી છે; લુગાંડા અને સ્વાહિલી ફોટો શોધ નબળી છે, અને વીડિયો તથા વૉઇસ નોટ્સમાં ભાષણ વંચાતું નથી.</string>
+  <string name="models_pack_standard_body">તમારી પાસે માનક પૅક છે: દરેક ભાષામાં શ્રેષ્ઠ શોધ, અને વીડિયો તથા વૉઇસ નોટ્સમાં ભાષણ શોધ.</string>
+  <string name="models_pack_upgrade_note">માનક પૅક ઉમેરવાથી <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> વધુ સારા મોડેલથી તમારી ફાઇલો ફરી વાંચશે. તમારી ફાઇલોની યાદી એમનેમ રહેશે: ત્યાં સુધી ફાઇલ નામથી શોધ અને ઝડપી નજરથી ફોટા શોધવાનું ચાલુ રહેશે. દરેક ફાઇલ ફરી વંચાય તેમ દસ્તાવેજો અને સ્ક્રીનશોટના શબ્દો તથા અર્થ દ્વારા શોધ પાછી આવશે; ફોન ચાર્જિંગમાં હોય ત્યારે આ શ્રેષ્ઠ રીતે થાય છે.</string>
+  <string name="models_pack_get_standard">માનક પૅક મેળવો (%1$d MB)</string>
+  <string name="models_pack_upgraded">માનક પૅક ઇન્સ્ટોલ થઈ ગયું છે. તે વાપરવા માટે <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> બંધ કરીને ફરી ખોલો. પછી તે વધુ સારા મોડેલથી તમારી ફાઇલો ફરી વાંચશે. ત્યાં સુધી ફાઇલ નામો અને ઝડપી ફોટો શોધ ચાલુ રહેશે; ફાઇલો વંચાય તેમ દસ્તાવેજો અને સ્ક્રીનશોટના શબ્દો પાછા આવશે.</string>
+  <string name="models_update_title">વધુ સારું મોડેલ ઉપલબ્ધ છે</string>
+  <string name="models_update_body_reread">આ ઉમેરવાથી <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> તમારી ફાઇલો ફરી વાંચશે. આ ફોન ચાર્જિંગમાં હોય ત્યારે થશે, અને ત્યાં સુધી શોધ કામ કરતી રહેશે.</string>
+  <string name="models_update_body_light">આ ઉમેરવાથી <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ને તમારી ફાઇલો ફરી વાંચવી નહીં પડે.</string>
+  <string name="models_update_get">અપડેટ મેળવો (%1$d MB)</string>
+  <string name="models_update_not_now">હમણાં નહીં</string>
+  <string name="err_out_of_memory">આ ક્રિયા માટે <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> પાસે મેમરી ઓછી પડી. નાનું ફોલ્ડર અજમાવો અથવા અન્ય ઍપ્સ બંધ કરીને ફરી પ્રયાસ કરો.</string>
+  <string name="err_permission_denied">તે ફાઇલો કે ફોલ્ડરોમાંથી કોઈ એક ખોલવાની <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> પાસે મંજૂરી નથી.</string>
+  <string name="err_file_missing"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> પૂરું કરે તે પહેલાં તેમાંથી એક ફાઇલ ખસેડાઈ કે દૂર થઈ ગઈ.</string>
+  <string name="err_disk_full">આ સ્ટોરેજ ભરાઈ ગયું છે. થોડી જગ્યા ખાલી કરીને ફરી પ્રયાસ કરો.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> તમારી લાઇબ્રેરી અપડેટ કરવામાં વ્યસ્ત છે. થોડી રાહ જોઈ ફરી પ્રયાસ કરો.</string>
+  <string name="err_generic_action_failed">કંઈક ખોટું થયું. થોડી રાહ જોઈ ફરી પ્રયાસ કરો.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">ભાષણ શોધ</string>
+  <string name="pack_speech_benefit">વીડિયો અને વૉઇસ નોટ્સમાં શું બોલાયું તે શોધે છે: %2$d%% ને બદલે %1$d%% વખત સાચી ફાઇલ પહેલાં આવે છે.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">વાંચતી વખતે દરેક મિનિટના વીડિયો દીઠ લગભગ %1$d સેકન્ડ વધુ લાગે છે. અત્યારે માત્ર અંગ્રેજી ભાષણ માટે.</item>
+    <item quantity="other">વાંચતી વખતે દરેક મિનિટના વીડિયો દીઠ લગભગ %1$d સેકન્ડ વધુ લાગે છે. અત્યારે માત્ર અંગ્રેજી ભાષણ માટે.</item>
+  </plurals>
+  <string name="pack_quicklook_name">ફોટા માટે ઝડપી નજર</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">કલાકોને બદલે મિનિટોમાં તમારી આખી ગેલેરીને અર્થથી શોધયોગ્ય બનાવે છે: સાદા ફોનમાં કલાકે %2$d ને બદલે લગભગ %1$s ફોટો (અંગ્રેજી શોધ). પૂરી વિગત તેની પાછળ ભરાતી રહે છે.</item>
+    <item quantity="other">કલાકોને બદલે મિનિટોમાં તમારી આખી ગેલેરીને અર્થથી શોધયોગ્ય બનાવે છે: સાદા ફોનમાં કલાકે %2$d ને બદલે લગભગ %1$s ફોટા (અંગ્રેજી શોધ). પૂરી વિગત તેની પાછળ ભરાતી રહે છે.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">માત્ર અંગ્રેજી શોધ: અન્ય ભાષાઓની શોધ પૂરા વાંચનની રાહ જુએ છે. આ ચાલતું હોય ત્યારે પૂરું વાંચન લગભગ %1$d%% ધીમું ચાલે છે અને વાંચતી વખતે થોડી વધુ મેમરી વાપરે છે.</string>
+  <string name="pack_privacy_name">ખાનગી લાગતા પૂર્વાવલોકનો ઝાંખા કરો</string>
+  <string name="pack_privacy_benefit">ખાનગી લાગતા ફોટા (નગ્નતા, અંતર્વસ્ત્રો) નું નાનું પૂર્વાવલોકન ઝાંખું કરે છે, જેથી બાજુમાંથી જોનારને ઓછું દેખાય. જોવા માટે પૂર્વાવલોકન પર ટૅપ કરો. તે માત્ર ઝાંખું કરે છે: પરિણામોમાં કશું છુપાતું કે ખસતું નથી.</string>
+  <string name="pack_privacy_cost">આ બંને તરફે ભૂલ કરી શકે છે અને આરોગ્યના ફોટા (ચામડી પર ચકામાં, સ્તનપાન કરાવતી માતા) પણ ઝાંખા થઈ શકે છે. ચાર્જિંગ વખતે બેકગ્રાઉન્ડમાં ફોટા વાંચે છે અને ચાલતું હોય ત્યારે પૂરા વાંચનને લગભગ %1$d%% ધીમું કરે છે.</string>
+  <string name="pack_privacy_recommended">જો તમે ઝડપી શોધ પેનલ વાપરતા હો તો ભલામણ કરેલ</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> ક્યારેય ઓનલાઇન જતું નથી, એટલે તે જાતે આ ડાઉનલોડ કરી શકતું નથી. Crane AI Labs પરથી %1$s (%2$s) ફાઇલ મેળવીને આ ફોનના Downloads ફોલ્ડરમાં કોપી કરો. પછી ઇન્સ્ટોલ કરો ટૅપ કરો: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> ફાઇલ તપાસીને ઉમેરી લેશે. પછી તમે .zip ડિલીટ કરી શકો છો.</string>
+  <string name="pack_how_to_add_play">તમે ઇન્સ્ટોલ કરો ટૅપ કરશો ત્યારે Play %1$s (%2$s) પહોંચાડશે. બીજું કશું કરવાનું નથી.</string>
+  <string name="notif_channel_name">તમારો ફોન શીખી રહ્યું છે</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> તમારો ફોન શીખી રહ્યું છે</string>
+  <string name="notif_getting_ready">તૈયાર થઈ રહ્યું છે…</string>
+  <string name="notif_reading_photo">ફોટો વાંચી રહ્યું છે</string>
+  <string name="notif_reading_screenshot">સ્ક્રીનશોટ વાંચી રહ્યું છે</string>
+  <string name="notif_reading_video">વીડિયો વાંચી રહ્યું છે</string>
+  <string name="notif_reading_document">દસ્તાવેજ વાંચી રહ્યું છે</string>
+  <string name="notif_reading_recording">રેકોર્ડિંગ વાંચી રહ્યું છે</string>
+  <string name="notif_reading_file">ફાઇલ વાંચી રહ્યું છે</string>
+  <string name="notif_waiting_polite">તમે ફોન વાપરો છો ત્યારે રાહ જોઈ રહ્યું છે</string>
+  <string name="notif_waiting_other_app">તમે બીજી ઍપ વાપરો છો ત્યારે રાહ જોઈ રહ્યું છે</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">તમારું ઇન્ડેક્સ ખોલી રહ્યું છે</string>
+  <string name="index_opening_detail">ઇન્ડેક્સ તૈયાર થતાં જ પરિણામો દેખાશે.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> તેનું ઇન્ડેક્સ ખોલી શક્યું નહીં; ફરી પ્રયાસ કરી રહ્યું છે</string>
+  <string name="open_problem_busy">બીજું કાર્ય તેનો ઉપયોગ કરી રહ્યું છે. થોડી વારમાં ફરી પ્રયાસ કરશે.</string>
+  <string name="open_problem_storage_full">ફોનનું સ્ટોરેજ ભરાઈ ગયું છે. થોડી વારમાં ફરી પ્રયાસ કરશે.</string>
+  <string name="open_problem_io">ફોન તે વાંચી શક્યો નહીં. થોડી વારમાં ફરી પ્રયાસ કરશે.</string>
+  <string name="open_problem_memory">ફોનમાં મેમરી ઓછી છે. થોડી વારમાં ફરી પ્રયાસ કરશે.</string>
+  <string name="open_problem_other">થોડી વારમાં ફરી પ્રયાસ કરશે.</string>
+  <string name="open_problem_detail">તમારા પહેલાંના પરિણામો સુરક્ષિત છે અને કશું ડિલીટ થયું નથી. તે જાતે ફરી પ્રયાસ કરશે, અથવા ફરી પ્રયાસ કરો ટૅપ કરો.</string>
+  <string name="keep_action">અત્યારે શીખવાનું ચાલુ રાખો</string>
+  <string name="keep_action_hint">તમે ફોન ન વાપરતા હો ત્યારે <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> શીખી શકે તે માટે સ્ક્રીન ઝાંખી ચાલુ રાખે છે. ચાર્જર પર શ્રેષ્ઠ. આ ચાલે ત્યારે ફોન અનલૉક રહે છે, એટલે માત્ર વિશ્વસનીય જગ્યાએ જ આ કરો.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> તમારી ફાઇલો શીખી રહ્યું છે</string>
+  <string name="keep_counts">%2$s માંથી %1$s ફાઇલો સમજાઈ</string>
+  <string name="keep_time_left">બાકી સમય: %1$s</string>
+  <string name="keep_time_unknown">કેટલો સમય લાગશે તેની ગણતરી થઈ રહી છે</string>
+  <string name="keep_charging">ચાર્જ થઈ રહ્યું છે</string>
+  <string name="keep_on_battery">ચાર્જિંગ પર નથી. ચાર્જર પર ઝડપી ચાલે છે.</string>
+  <string name="keep_unlocked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> શીખે ત્યારે સ્ક્રીન ચાલુ અને ફોન અનલૉક રહે છે. માત્ર વિશ્વસનીય જગ્યાએ જ મૂકો.</string>
+  <string name="keep_tap_to_stop">અટકાવવા ગમે ત્યાં ટૅપ કરો</string>
+  <string name="keep_stop_done_title">બધું પૂર્ણ થયું</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> તમારી બધી ફાઇલો શીખી ગયું છે. શોધ હવે તેમને જાણે છે.</string>
+  <string name="keep_stop_battery_title">અટક્યું: બેટરી ઓછી છે</string>
+  <string name="keep_stop_battery">બેટરી 20 ટકાથી ઓછી છે. ચાર્જર લગાવો અને પ્રગતિ સ્ક્રીન પરથી ફરી શરૂ કરો.</string>
+  <string name="keep_stop_hot_title">અટક્યું: ફોન ગરમ છે</string>
+  <string name="keep_stop_hot">ફોન વધુ ગરમ થઈ ગયો હોવાથી ઠંડો પડવા <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> અટકી ગયું. તમે પછીથી ફરી શરૂ કરી શકો છો.</string>
+  <string name="keep_stop_unplugged_title">અટક્યું: ચાર્જર કાઢી નાખ્યું</string>
+  <string name="keep_stop_unplugged">ચાર્જર ફરી લગાવો અને પ્રગતિ સ્ક્રીન પરથી શરૂ કરો.</string>
+  <string name="keep_stop_charger_title">ચાર્જરની રાહ જોઈ રહ્યું છે</string>
+  <string name="keep_stop_charger">બેટરી પર <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> માત્ર હળવું કામ કરે છે અને તે પૂરું થયું છે. ચાર્જર લગાવીને ફરી શરૂ કરો.</string>
+  <string name="keep_stop_paused_title">અટક્યું: શીખવાનું થોભાવેલું છે</string>
+  <string name="keep_stop_paused">કારણ જોવા અને ચાલુ રાખવા <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> માં પ્રગતિ સ્ક્રીન ખોલો.</string>
+  <string name="keep_screen_will_sleep">હવે સ્ક્રીન રાબેતા મુજબ આપમેળે બંધ થઈ જશે.</string>
+  <string name="keep_close">બંધ કરો</string>
+  <string name="section_photos_videos_count">ફોટા અને વીડિયો (%1$d)</string>
+  <string name="scope_add_files">ફાઇલો ઉમેરો</string>
+  <string name="scope_added_files_one">પસંદ કરેલી ફાઇલોમાંથી 1 ફોલ્ડર ઉમેરાયું</string>
+  <string name="scope_added_files_many">પસંદ કરેલી ફાઇલોમાંથી %1$d ફોલ્ડરો ઉમેરાયાં</string>
+  <string name="scope_added_files_partial">%1$d ફોલ્ડર ઉમેરાયાં; સપોર્ટ ન ધરાવતી કે ક્લાઉડ ફાઇલો %2$d છોડી દેવાઈ.</string>
+  <string name="scope_add_files_bad">તે ફાઇલોનું ફોલ્ડર વાંચી શકાયું નહીં. માત્ર ક્લાઉડમાં રહેલી નહીં પણ આ ઉપકરણમાં સંગ્રહિત ફાઇલો પસંદ કરો.</string>
+  <string name="action_more_for_file">%1$s માટે વધુ વિકલ્પો</string>
+  <string name="action_open_containing_folder">ધરાવતું ફોલ્ડર ખોલો</string>
+  <string name="action_copy_file_path">ફાઇલ પાથ કોપી કરો</string>
+  <string name="action_open_with">આનાથી ખોલો…</string>
+  <string name="snack_path_copied">ફાઇલ પાથ કોપી થયો</string>
+  <string name="snack_no_folder_app">આ ફોલ્ડર ખોલવા માટે કોઈ ફાઇલ મૅનેજર ઍપ મળી નથી.</string>
+  <string name="report_copy">રિપોર્ટ કોપી કરો</string>
+  <string name="report_copied">રિપોર્ટ કોપી થયો</string>
+  <string name="player_play">ચલાવો</string>
+  <string name="player_pause">થોભાવો</string>
+  <string name="player_rewind_10">10 સેકન્ડ પાછળ</string>
+  <string name="player_forward_10">10 સેકન્ડ આગળ</string>
+  <string name="player_jump_match">%1$s પર જાઓ</string>
+  <string name="player_open_external">ઍપમાં ખોલો</string>
+  <string name="player_error">આ ફાઇલ અહીં ચલાવી શકાઈ નહીં.</string>
+  <string name="player_loading">પ્લેબેક લોડ થઈ રહ્યું છે…</string>
+  <string name="player_seek_position">પ્લેબેક સ્થિતિ</string>
+  <string name="action_preview">પૂર્વાવલોકન</string>
+  <string name="action_show_preview">પૂર્વાવલોકન બતાવો</string>
+  <string name="preview_loading">પૂર્વાવલોકન લોડ થઈ રહ્યું છે…</string>
+  <string name="preview_unavailable">આ ફાઇલ માટે પૂર્વાવલોકન ઉપલબ્ધ નથી.</string>
+  <string name="preview_empty">આ ફાઇલ ખાલી છે.</string>
+  <string name="preview_truncated">પહેલી %1$d હરોળો બતાવે છે</string>
+  <string name="preview_bytes_truncated">આ ફાઇલનો પહેલો ભાગ બતાવે છે</string>
+  <string name="preview_rows_cols">%1$d હરોળો · %2$d કૉલમ</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> લૉક છે</string>
+  <string name="lock_body">તમારા ફોનની ફિંગરપ્રિન્ટ, ફેસ, PIN કે પૅટર્નથી અનલૉક કરો.</string>
+  <string name="lock_button">અનલૉક</string>
+  <string name="quick_device_locked">શોધવા માટે તમારો ફોન અનલૉક કરો.</string>
+  <string name="lock_prompt_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> અનલૉક કરો</string>
+  <string name="lock_prompt_subtitle">તમારા ફોનનો સ્ક્રીન લૉક વાપરો</string>
+  <string name="settings_section_privacy">ગોપનીયતા</string>
+  <string name="privacy_lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> લૉક કરો</string>
+  <string name="privacy_lock_hint">કંઈ પણ બતાવતા પહેલાં તમારી ફિંગરપ્રિન્ટ, ફેસ, PIN કે પૅટર્ન પૂછશે.</string>
+  <string name="privacy_lock_needs_screen_lock">પહેલાં તમારા ફોનમાં સ્ક્રીન લૉક સેટ કરો (સેટિંગ્સ, સુરક્ષા). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> એ જ અનલૉક વાપરે છે.</string>
+  <string name="privacy_lock_on_prompt"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> લૉક ચાલુ કરો</string>
+  <string name="privacy_lock_off_prompt"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> લૉક બંધ કરો</string>
+  <string name="privacy_lock_after_title">ફરી લૉક કરવાનો સમય</string>
+  <string name="privacy_lock_after_now">દર વખતે</string>
+  <string name="privacy_lock_after_minutes">%1$d મિનિટ</string>
+  <string name="privacy_lock_after_hint">ફરી પૂછતા પહેલાં <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> કેટલો સમય બેકગ્રાઉન્ડમાં રહી શકે. સ્ક્રીન બંધ થાય ત્યારે પણ લૉક થઈ જાય છે.</string>
+  <string name="privacy_recents_title">તાજેતરની ઍપ્સમાં <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> છુપાવો</string>
+  <string name="privacy_recents_hint">તાજેતરની ઍપ્સની યાદીમાં <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> નું કાર્ડ ખાલી દેખાશે. પરિણામે <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ના સ્ક્રીનશોટ પણ અટકાવાય છે.</string>
+  <string name="privacy_show_title">સંવેદનશીલ પરિણામો બતાવો</string>
+  <string name="privacy_show_hint">બંધ હોય તો: તમે સંવેદનશીલ તરીકે ચિહ્નિત કરેલી ફાઇલો અને ખાનગી ફોલ્ડરોની ફાઇલો તમે અનલૉક કરો ત્યાં સુધી પરિણામો અને ઝડપી પેનલથી બહાર રહે છે.</string>
+  <string name="privacy_show_prompt">સંવેદનશીલ પરિણામો બતાવો</string>
+  <string name="privacy_pin_note">જે કોઈ તમારા ફોનનો PIN જાણે છે તે સંવેદનશીલ પરિણામો જોઈ શકે છે. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> નો પોતાનો PIN નથી.</string>
+  <string name="privacy_no_screen_lock_note">તમારા ફોનમાં સ્ક્રીન લૉક નથી, એટલે ફોન હાથમાં હોય તે કોઈ પણ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ખોલીને બધું જોઈ શકે છે. સુરક્ષા માટે સ્ક્રીન લૉક સેટ કરો.</string>
+  <string name="privacy_folders_title">ખાનગી ફોલ્ડરો</string>
+  <string name="privacy_folders_hint">ખાનગી ફોલ્ડરમાંનું બધું સંવેદનશીલ ગણાય છે. બાકાત ફોલ્ડરોથી વિપરીત આ હજુ પણ વંચાય છે, જેથી અનલૉક કર્યા પછી તમે તે શોધી શકો.</string>
+  <string name="privacy_folders_empty">કોઈ ખાનગી ફોલ્ડર નથી.</string>
+  <string name="privacy_folders_add">ખાનગી ફોલ્ડર ઉમેરો</string>
+  <string name="privacy_folders_bad">તે ફોલ્ડર ખાનગી તરીકે ચિહ્નિત કરી શકાતું નથી. ફોનના મુખ્ય સ્ટોરેજમાંથી ફોલ્ડર પસંદ કરો.</string>
+  <string name="privacy_folders_remove">%1$s ને ખાનગી ગણવાનું બંધ કરો</string>
+  <string name="privacy_folders_remove_prompt">ફોલ્ડરને ખાનગીમાંથી દૂર કરો</string>
+  <string name="onb_lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> લૉક કરો (વૈકલ્પિક)</string>
+  <string name="onb_lock_body">કંઈ પણ બતાવતા પહેલાં <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> તમારા ફોનની ફિંગરપ્રિન્ટ, ફેસ, PIN કે પૅટર્ન પૂછી શકે છે, જેથી ફોન હાથમાં હોય તે વ્યક્તિ શોધ ન કરી શકે. તમે સેટિંગ્સમાં આ બદલી શકો છો.</string>
+  <string name="onb_lock_action">લૉક ચાલુ કરો</string>
+  <string name="onb_lock_on">લૉક ચાલુ છે</string>
+  <string name="onb_lock_no_screen_lock">તમારા ફોનમાં હજુ સ્ક્રીન લૉક નથી. આ વાપરવા માટે ફોનનાં સેટિંગ્સમાં એક સેટ કરો.</string>
+  <string name="privacy_hidden_chip">%1$d છુપાવેલાં</string>
+  <string name="privacy_hidden_action">બતાવો</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">%1$d સંવેદનશીલ પરિણામ છુપાવેલું છે. અનલૉક કરીને જોવા બે વાર ટૅપ કરો.</item>
+    <item quantity="other">%1$d સંવેદનશીલ પરિણામો છુપાવેલાં છે. અનલૉક કરીને જોવા બે વાર ટૅપ કરો.</item>
+  </plurals>
+  <string name="privacy_shown_chip">સંવેદનશીલ પરિણામો બતાવાય છે</string>
+  <string name="privacy_shown_action">છુપાવો</string>
+  <string name="privacy_reveal_title">સંવેદનશીલ પરિણામો બતાવો</string>
+  <string name="privacy_reveal_subtitle">તમારા ફોનનો સ્ક્રીન લૉક વાપરો</string>
+  <string name="action_mark_sensitive">સંવેદનશીલ ગણો</string>
+  <string name="action_unmark_sensitive">સંવેદનશીલ નથી</string>
+  <string name="snack_marked_sensitive">સંવેદનશીલ તરીકે ચિહ્નિત થયું. હવે પરિણામોમાંથી છુપાવેલું છે.</string>
+  <string name="snack_unmarked_sensitive">હવે સંવેદનશીલ નથી.</string>
+  <string name="sensitive_share_title">સંવેદનશીલ ફાઇલ શેર કરવી છે?</string>
+  <string name="sensitive_share_body">તમે આને સંવેદનશીલ તરીકે ચિહ્નિત કરી છે. જેને આ મળશે તે તેને રાખી શકશે અને આગળ મોકલી શકશે.</string>
+  <string name="sensitive_share_confirm">શેર કરો</string>
+  <string name="sensitive_copy_title">સંવેદનશીલ ફાઇલ કોપી કરવી છે?</string>
+  <string name="sensitive_copy_body">તમે આને સંવેદનશીલ તરીકે ચિહ્નિત કરી છે. તમે જ્યાં પેસ્ટ કરશો ત્યાં આખી ફાઇલ જશે.</string>
+  <string name="sensitive_copy_confirm">કોપી કરો</string>
+  <string name="sensitive_cancel">રદ કરો</string>
+  <string name="settings_section_previews">પૂર્વાવલોકનો</string>
+  <string name="settings_blur_title">ખાનગી લાગતા પૂર્વાવલોકનો ઝાંખા કરો</string>
+  <string name="settings_blur_hint">આપમેળે થાય છે એટલે ભૂલ થઈ શકે છે. માત્ર નાનું ચિત્ર ઝાંખું થાય છે; ફાઇલ હજુ શોધમાં મળે છે. જોવા માટે આંખ પર ટૅપ કરો.</string>
+  <string name="settings_blur_panel_title">ઝડપી શોધમાં ઝાંખું કરો</string>
+  <string name="settings_blur_panel_hint">આપમેળે થાય છે એટલે ભૂલ થઈ શકે છે. પેનલ અન્ય ઍપ્સ પર ખુલે છે એટલે અહીં મૂળભૂત રીતે ચાલુ હોય છે. ચિત્ર જોવા માટે ફોન અનલૉક હોવો જરૂરી છે.</string>
+  <string name="settings_blur_needs_pack">નીચેનું \"ખાનગી લાગતા પૂર્વાવલોકનો ઝાંખા કરો\" ઍડ-ઑન જરૂરી છે. તે ઉમેરાય ત્યાં સુધી કશું ઝાંખું થતું નથી.</string>
+  <string name="action_show_picture">ચિત્ર બતાવો</string>
+  <string name="preview_hidden">પૂર્વાવલોકન છુપાવેલું છે, આ ખાનગી હોઈ શકે છે</string>
+  <string name="preview_checking">તપાસાય ત્યાં સુધી પૂર્વાવલોકન છુપાવેલું છે</string>
+  <string name="quick_unlock_to_show">આ ચિત્ર જોવા માટે તમારો ફોન અનલૉક કરો.</string>
+  <string name="quick_name">ઝડપી શોધ</string>
+  <string name="quick_shortcut_long">તમારી ફાઇલો ઝડપથી શોધો</string>
+  <string name="quick_widget_hint">તમારી ફાઇલો શોધો</string>
+  <string name="quick_widget_description">એક શોધ બાર જે તમે વાપરી રહ્યા હો તે ઍપ પર જ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ની ઝડપી શોધ ખોલે છે.</string>
+  <string name="quick_hint">તમારી ફાઇલો શોધો</string>
+  <string name="quick_close">ઝડપી શોધ બંધ કરો</string>
+  <string name="quick_clear">સાફ કરો</string>
+  <string name="quick_nothing">“%1$s” માટે કશું મળ્યું નહીં.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> હજુ તમારી ફાઇલો શીખી રહ્યું છે, એટલે આ બદલાઈ શકે છે.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> એ હજુ તમારી ફાઇલો વાંચી નથી. શરૂ કરવા <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ખોલો.</string>
+  <string name="quick_open_findr"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ખોલો</string>
+  <string name="quick_still_meaning">અર્થ શોધી રહ્યું છે…</string>
+  <string name="quick_copied">કોપી થયું. ચેટમાં પેસ્ટ કરો.</string>
+  <string name="quick_copy_failed">આ ફાઇલ કોપી થઈ શકી નહીં.</string>
+  <string name="quick_no_app">આ ફાઇલ ખોલવા માટે કોઈ ઍપ નથી.</string>
+  <string name="quick_add_tile_title">તમારા ઝડપી સેટિંગ્સમાં ઝડપી શોધ ઉમેરવી છે?</string>
+  <string name="quick_add_tile_body">પછી તમે બે સ્વાઇપમાં કોઈ પણ ઍપમાંથી તમારી ફાઇલો શોધી શકો છો.</string>
+  <string name="quick_add_tile_yes">ટાઇલ ઉમેરો</string>
+  <string name="quick_add_tile_no">હમણાં નહીં</string>
+  <string name="quick_widget_hint_expanded">ફોટા, PDF, વૉઇસ શોધો…</string>
+  <string name="quick_widget_chip_photos">ફોટા</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">સ્ક્રીન</string>
+  <string name="quick_widget_chip_voice">વૉઇસ</string>
+  <string name="quick_widget_chip_video">વીડિયો</string>
+  <string name="quick_full_app">આખી ઍપ</string>
+  <string name="quick_settings_card_title">તમારી હોમ સ્ક્રીન પરથી શોધો</string>
+  <string name="quick_settings_card_body">કોઈ પણ ઍપમાંથી ફોટા, રસીદો અને નોટ્સ શોધવા તમારી હોમ સ્ક્રીન પર શોધ બાર ઉમેરો.</string>
+  <string name="quick_settings_add_widget">હોમ સ્ક્રીન પર ઉમેરો</string>
+  <string name="quick_settings_add_tile">ઝડપી સેટિંગ્સ ટાઇલ ઉમેરો</string>
+  <string name="quick_settings_pin_manual_hint">તમારી હોમ સ્ક્રીન પર લાંબું દબાવી, વિજેટ્સ ખોલીને <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> પસંદ કરો.</string>
+  <string name="quick_settings_widget_requested">શોધ બાર મૂકવા માટે તમારી હોમ સ્ક્રીન જુઓ.</string>
+  <string name="quick_settings_tile_added">ઝડપી શોધ ટાઇલ ઉમેરાઈ.</string>
+  <string name="quick_share_action">શેર કરો</string>
+  <string name="quick_calc_label">જવાબ</string>
+  <string name="quick_calc_copy">કોપી</string>
+  <string name="quick_calc_copied">કોપી થયું</string>
+  <string name="settings_storage_remove_named"><xliff:g id="item" example="Speech pack">%1$s</xliff:g> દૂર કરો</string>
+  <string name="licences_show_named"><xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> નું સંપૂર્ણ લખાણ બતાવો</string>
+  <string name="licences_hide_named"><xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> નું સંપૂર્ણ લખાણ છુપાવો</string>
+  <string name="sheet_error_word">સમસ્યા</string>
+  <string name="action_find_similar">સરખા શોધો</string>
+  <string name="action_find_similar_help">સરખા શોધો આના જેવા દેખાતા ફોટા બતાવે છે.</string>
+  <string name="similar_chip">%1$s જેવા</string>
+  <string name="similar_remove">સરખા શોધવાનું બંધ કરો</string>
+  <string name="similar_nothing_body">તમારી ફાઇલોમાં %1$s જેવું દેખાતું હજુ કશું નથી.</string>
+  <string name="sort_best">શ્રેષ્ઠ મેળ</string>
+  <string name="sort_newest">ફેરફાર તારીખ (નવું)</string>
+  <string name="sort_oldest">ફેરફાર તારીખ (જૂનું)</string>
+  <string name="sort_created_newest">બનાવેલી તારીખ (નવું)</string>
+  <string name="sort_created_oldest">બનાવેલી તારીખ (જૂનું)</string>
+  <string name="sort_largest">સૌથી મોટું</string>
+  <string name="sort_smallest">સૌથી નાનું</string>
+  <string name="sort_name">ક થી જ્ઞ</string>
+  <string name="sort_chip_best">મેળ</string>
+  <string name="sort_chip_newest">નવું</string>
+  <string name="sort_chip_oldest">જૂનું</string>
+  <string name="sort_chip_created_newest">બનાવેલું</string>
+  <string name="sort_chip_created_oldest">બનાવેલું</string>
+  <string name="sort_chip_largest">મોટું</string>
+  <string name="sort_chip_smallest">નાનું</string>
+  <string name="sort_chip_name">નામ</string>
+  <string name="sort_group">ક્રમમાં ગોઠવો</string>
+  <string name="subtype_group">ફાઇલનો પ્રકાર</string>
+  <string name="subtype_all">બધા પ્રકાર</string>
+  <string name="subtype_remove">ફાઇલ પ્રકાર ફિલ્ટર દૂર કરો</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">લખાણ &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">લખાણ / MD</string>
+  <string name="subtype_code_menu">કોડ &amp; ડેટા (.json, .xml, …)</string>
+  <string name="subtype_code_chip">કોડ / ડેટા</string>
+  <string name="view_mode_group">દૃશ્ય મોડ</string>
+  <string name="view_grid">ગ્રિડ</string>
+  <string name="view_list">યાદી</string>
+  <string name="label_modified_short">ફેરફાર %1$s</string>
+  <string name="label_created_short">નિર્માણ %1$s</string>
+  <string name="date_any_time">તારીખ</string>
+  <string name="date_group">તારીખ</string>
+  <string name="date_today">આજે</string>
+  <string name="date_yesterday">ગઈકાલે</string>
+  <string name="date_this_week">આ અઠવાડિયે</string>
+  <string name="date_last_week">ગયા અઠવાડિયે</string>
+  <string name="date_this_month">આ મહિને</string>
+  <string name="date_last_month">ગયા મહિને</string>
+  <string name="date_this_year">આ વર્ષે</string>
+  <string name="date_last_year">ગયા વર્ષે</string>
+  <string name="date_weekend">ગયો સપ્તાહાંત</string>
+  <string name="date_last_night">ગઈ રાત્રે</string>
+  <string name="date_this_morning">આજે સવારે</string>
+  <string name="date_this_afternoon">આજે બપોરે</string>
+  <string name="date_this_evening">આજે સાંજે</string>
+  <string name="date_yesterday_morning">ગઈકાલે સવારે</string>
+  <string name="date_yesterday_afternoon">ગઈકાલે બપોરે</string>
+  <string name="date_yesterday_evening">ગઈકાલે સાંજે</string>
+  <string name="date_pick_range">તારીખો પસંદ કરો…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">તારીખ ફિલ્ટર દૂર કરો</string>
+  <string name="date_from_words">%1$s, તમારા શોધ શબ્દોમાંથી</string>
+  <string name="date_picker_title">પહેલો અને છેલ્લો દિવસ પસંદ કરો</string>
+  <string name="date_picker_ok">લાગુ કરો</string>
+  <plurals name="date_past_days">
+    <item quantity="one">છેલ્લો %d દિવસ</item>
+    <item quantity="other">છેલ્લા %d દિવસ</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">છેલ્લું %d અઠવાડિયું</item>
+    <item quantity="other">છેલ્લાં %d અઠવાડિયાં</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">છેલ્લો %d મહિનો</item>
+    <item quantity="other">છેલ્લા %d મહિના</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">છેલ્લું %d વર્ષ</item>
+    <item quantity="other">છેલ્લાં %d વર્ષ</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">%d દિવસ પહેલાં</item>
+    <item quantity="other">%d દિવસ પહેલાં</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">%d અઠવાડિયા પહેલાં</item>
+    <item quantity="other">%d અઠવાડિયા પહેલાં</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">%d મહિના પહેલાં</item>
+    <item quantity="other">%d મહિના પહેલાં</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">%d વર્ષ પહેલાં</item>
+    <item quantity="other">%d વર્ષ પહેલાં</item>
+  </plurals>
+  <string name="action_select">પસંદ કરો</string>
+  <plurals name="select_count">
+    <item quantity="one">%d પસંદ</item>
+    <item quantity="other">%d પસંદ</item>
+  </plurals>
+  <string name="select_all">બધું પસંદ કરો</string>
+  <string name="select_none">કંઈ નહીં</string>
+  <string name="select_exit">પસંદગી બંધ કરો</string>
+  <string name="select_share_limit">તમે એકસાથે વધુમાં વધુ %d ફાઇલો શેર કરી શકો છો.</string>
+  <string name="sensitive_share_body_many">આમાંથી કેટલીક સંવેદનશીલ તરીકે ચિહ્નિત છે. જેને આ મળશે તે તેમને રાખી શકશે અને આગળ મોકલી શકશે.</string>
+  <string name="sensitive_copy_body_many">આમાંથી કેટલીક સંવેદનશીલ તરીકે ચિહ્નિત છે. તમે જ્યાં પેસ્ટ કરશો ત્યાં આ ફાઇલો જશે.</string>
+  <string name="snack_marked_sensitive_many">સંવેદનશીલ તરીકે ચિહ્નિત થઈ. હવે પરિણામોમાંથી છુપાવેલી છે.</string>
+  <string name="snack_unmarked_sensitive_many">ચિહ્ન દૂર થયું. હવે ફરી પરિણામોમાં દેખાઈ શકે છે.</string>
+  <string name="nothing_in_dates">%1$s માં કશું મળ્યું નહીં. બીજી તારીખ અજમાવો.</string>
+  <string name="pack_speech_lg_name">લુગાંડા ભાષણ શોધ</string>
+  <string name="pack_speech_nyn_name">રુન્યાન્કોલે ભાષણ શોધ</string>
+  <string name="pack_speech_ach_name">અચોલી ભાષણ શોધ</string>
+  <string name="pack_speech_sw_name">સ્વાહિલી ભાષણ શોધ</string>
+  <string name="pack_speech_xog_name">લુસોગા ભાષણ શોધ (બીટા)</string>
+  <string name="speech_language_lg">લુગાંડા</string>
+  <string name="speech_language_nyn">રુન્યાન્કોલે</string>
+  <string name="speech_language_ach">અચોલી</string>
+  <string name="speech_language_sw">સ્વાહિલી</string>
+  <string name="speech_language_xog">લુસોગા</string>
+  <string name="pack_speech_language_benefit">અંગ્રેજી ભાષણ શોધ ન વાંચી શકે તેવી %1$s વૉઇસ નોટ્સ અને વીડિયોમાં શું બોલાયું તે શોધે છે. અમારા પરીક્ષણોમાં તેના વિના %3$d%% સામે %2$d%% વખત સાચી વૉઇસ નોટ પહેલાં આવી.</string>
+  <string name="pack_speech_language_cost">બિન-અંગ્રેજી ભાષણ બીજી વાર વાંચે છે, એટલે તે ફાઇલો વાંચવામાં વધુ સમય લાગે છે અને તે સંપૂર્ણ ચોક્કસ નથી: કેટલાક ખોટા શબ્દો આવી શકે છે. અંગ્રેજી ભાષણ પહેલાંની જેમ જ વંચાય છે. એક સમયે એક જ ભાષણ ભાષા; માત્ર ચાલતી વખતે જ વધુ મેમરી જોઈએ છે.</string>
+  <string name="switch_on">ચાલુ</string>
+  <string name="switch_off">બંધ</string>
+  <string name="language_title">તમારી ભાષા પસંદ કરો</string>
+  <string name="language_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ના સ્ક્રીન આ ભાષામાં હશે. તમે પછીથી સેટિંગ્સમાં આ બદલી શકો છો.</string>
+  <string name="language_system">ફોનની ભાષા</string>
+  <string name="language_system_hint">તમારા ફોનનાં સેટિંગ્સ અનુસરે છે</string>
+  <string name="language_preview">પૂર્વાવલોકન</string>
+  <string name="settings_language">ભાષા</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">અત્યાર સુધી %1$d · અર્થ થોડી ક્ષણોમાં</item>
+    <item quantity="other">અત્યાર સુધી %1$d · અર્થ થોડી ક્ષણોમાં</item>
+  </plurals>
+  <string name="search_status_words">અત્યારે શબ્દો · અર્થ થોડી ક્ષણોમાં</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d મળ્યું</item>
+    <item quantity="other">%1$d મળ્યાં</item>
+  </plurals>
+  <string name="action_share_file">%1$s શેર કરો</string>
+  <string name="action_copy_file">%1$s કોપી કરો</string>
+  <string name="preview_hidden_words">ખાનગી લાગે છે · જોવા ટૅપ કરો</string>
+  <string name="preview_checking_words">તપાસી રહ્યું છે · જોવા ટૅપ કરો</string>
+  <string name="filter_group">કઈ ફાઇલો બતાવવી</string>
+  <string name="typing_learning">હજુ શીખી રહ્યું છે: %2$s માંથી %1$s · વધુ પરિણામો આવી શકે છે</string>
+  <string name="typing_learning_charger">હજુ શીખી રહ્યું છે: %2$s માંથી %1$s · બાકીનું ચાર્જિંગ વખતે</string>
+  <string name="typing_learning_paused">અત્યાર સુધી %2$s માંથી %1$s શીખ્યું · વધુ પરિણામો આવી શકે છે</string>
+  <string name="settings_colours">રંગો</string>
+  <string name="colours_sunlight">સૂર્યપ્રકાશ</string>
+  <string name="colours_sunlight_hint">હૂંફાળો કાગળનો રંગ અને એક પીળો, તડકામાં વાંચવા સરળ.</string>
+  <string name="colours_wallpaper">વૉલપેપર રંગો</string>
+  <string name="colours_wallpaper_hint">તમારા વૉલપેપરમાંથી રંગો લે છે અને તે બદલાય ત્યારે બદલાય છે.</string>
+  <string name="settings_brightness">લાઇટ કે ડાર્ક</string>
+  <string name="strip_group">%1$s આસપાસનાં વીડિયો ચિત્રો</string>
+  <string name="strip_open_at">%1$s પર વીડિયો ખોલો</string>
+  <string name="strip_open_at_match">મેળ ખાતી %1$s ક્ષણે વીડિયો ખોલો</string>
+  <string name="strip_peek_label">આ ક્ષણ આસપાસનાં ચિત્રો બતાવો</string>
+  <string name="strip_peek_around">%1$s આસપાસ</string>
+  <string name="strip_peek_hint">તે જગ્યાએ વીડિયો ખોલવા કોઈ ચિત્ર પર ટૅપ કરો.</string>
+</resources>

@@ -63,7 +63,20 @@ class ProgressiveSearch(
    */
   private val embedWithLoad: (suspend (query: String, ensureVectors: suspend () -> Unit) -> QueryVectors)? = null,
 ) {
-  fun run(query: String, filter: KindFilter, limit: Int, meaningDelayMs: Long = 0, view: ResultView = ResultView.DEFAULT): Flow<SearchResults> = flow {
+  fun run(
+    query: String,
+    filter: KindFilter,
+    limit: Int,
+    meaningDelayMs: Long = 0,
+    view: ResultView = ResultView.DEFAULT,
+    allowedUriPrefixes: List<String>? = null,
+    excludePrivateBlurred: Boolean = false,
+    extensions: Set<String> = emptySet(),
+    kindsOverride: Set<com.craneai.findr.core.FileKind>? = null,
+    allowedExactUris: Set<String> = emptySet(),
+    excludedUriPrefixes: List<String> = emptyList(),
+    excludedExactUris: Set<String> = emptySet(),
+  ): Flow<SearchResults> = flow {
     val q = query.trim()
     if (q.isEmpty()) {
       emit(SearchResults(query, emptyList(), 0, 0, indexIncomplete = false))
@@ -73,7 +86,13 @@ class ProgressiveSearch(
     // answer below re-checks against the loaded matrices; this only decides the first answer's `complete` flag.
     val sensitive = includeSensitive()
     val expectMeaning = q.length >= MIN_MEANING_CHARS && meaningPossible() && storedVectors()
-    val words = searcher().search(q, null, filter, limit, prefixLast = true, includeSensitive = sensitive, wordWeight = wordsWeight(q), view = view).copy(complete = !expectMeaning)
+    val words = searcher().search(
+      q, null, filter, limit,
+      prefixLast = true, includeSensitive = sensitive, wordWeight = wordsWeight(q), view = view,
+      allowedUriPrefixes = allowedUriPrefixes, excludePrivateBlurred = excludePrivateBlurred,
+      extensions = extensions, kindsOverride = kindsOverride,
+      allowedExactUris = allowedExactUris, excludedUriPrefixes = excludedUriPrefixes, excludedExactUris = excludedExactUris,
+    ).copy(complete = !expectMeaning)
     emit(words)
     // Typing: cancelled here by the next keystroke, so no embed starts for a half-typed word. Only when meaning is expected,
     // so a words-only answer is final as fast as before.
@@ -85,7 +104,13 @@ class ProgressiveSearch(
       val embedMs = (System.nanoTime() - t0) / 1_000_000
       if (wantsMeaning(q)) {
         val weight = meaningWeight(q, vectors.eg)
-        val results = searcher().search(q, vectors.eg, filter, limit, prefixLast = true, quickVector = vectors.quick, includeSensitive = sensitive, wordWeight = weight, view = view)
+        val results = searcher().search(
+          q, vectors.eg, filter, limit,
+          prefixLast = true, quickVector = vectors.quick, includeSensitive = sensitive, wordWeight = weight, view = view,
+          allowedUriPrefixes = allowedUriPrefixes, excludePrivateBlurred = excludePrivateBlurred,
+          extensions = extensions, kindsOverride = kindsOverride,
+          allowedExactUris = allowedExactUris, excludedUriPrefixes = excludedUriPrefixes, excludedExactUris = excludedExactUris,
+        )
         onMeaning(q, embedMs, results, vectors.note)
         emit(results)
       } else {
@@ -99,7 +124,13 @@ class ProgressiveSearch(
       val vectors = embed(q)
       val embedMs = (System.nanoTime() - t0) / 1_000_000
       val weight = meaningWeight(q, vectors.eg)
-      val results = searcher().search(q, vectors.eg, filter, limit, prefixLast = true, quickVector = vectors.quick, includeSensitive = sensitive, wordWeight = weight, view = view)
+      val results = searcher().search(
+        q, vectors.eg, filter, limit,
+        prefixLast = true, quickVector = vectors.quick, includeSensitive = sensitive, wordWeight = weight, view = view,
+        allowedUriPrefixes = allowedUriPrefixes, excludePrivateBlurred = excludePrivateBlurred,
+        extensions = extensions, kindsOverride = kindsOverride,
+        allowedExactUris = allowedExactUris, excludedUriPrefixes = excludedUriPrefixes, excludedExactUris = excludedExactUris,
+      )
       onMeaning(q, embedMs, results, vectors.note)
       emit(results)
     } else if (expectMeaning) {

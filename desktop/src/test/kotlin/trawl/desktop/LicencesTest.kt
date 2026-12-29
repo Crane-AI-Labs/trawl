@@ -107,8 +107,7 @@ class LicencesTest {
     val kw = Licences.load().required.first { it.name.startsWith("Luganda and Swahili keyword table") }
     assertEquals("CC BY 4.0", kw.licence)
     assertTrue("Makerere MT Corpus" in kw.text && "TICO-19" in kw.text && "creativecommons.org/licenses/by/4.0" in kw.text && "Changes:" in kw.text, kw.text)
-    // The opt-in speech packs are CC BY-SA by decision (D46: WAXAL ships in the add-on, not in the app); nothing else may be.
-    assertTrue(Licences.load().required.filterNot { it.name.startsWith("Speech packs") }.none { "Sunbird" in it.text || "BY-SA" in it.licence })
+    assertTrue(Licences.load().required.none { "Sunbird" in it.text || "BY-SA" in it.licence })
     assertTrue(Licences::class.java.classLoader.getResource("local_keywords.txt.gz") != null, "the table is on the classpath")
   }
 
@@ -211,13 +210,5 @@ class LicencesTest {
     for (k in listOf("licences_title", "licences_intro", "licences_section_required", "licences_section_components", "licences_section_texts",
       "licences_show", "licences_hide", "licences_show_named", "licences_hide_named", "licences_includes")) assertTrue(Strings.has(k), k)
     assertEquals("Trawl is built on the work below. These notices are required by the licences, and they are also how we say thank you.", t("licences_intro", "Trawl"))
-  }
-
-  /** D46: the speech packs' attribution is on the desktop Licences screen too (WAXAL CC BY-SA 4.0, Makerere University, Google, Parakeet). */
-  @Test fun speechPacksAreAttributed() {
-    val n = Licences.load().required.first { it.name.startsWith("Speech packs") }
-    assertTrue("CC BY-SA 4.0" in n.licence)
-    for (s in listOf("Makerere University", "Google (WaxalNLP)", "creativecommons.org/licenses/by-sa/4.0", "ShareAlike", "Parakeet-TDT-CTC-110M by NVIDIA", "Changes:"))
-      assertTrue(s in n.text, "missing: $s")
   }
 }

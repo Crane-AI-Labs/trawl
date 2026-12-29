@@ -1,0 +1,939 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Dokument</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Fotka</string>
+  <string name="kind_screenshot">Snímek obrazovky</string>
+  <string name="kind_video">Video</string>
+  <string name="kind_audio">Audio</string>
+  <string name="kind_other">Soubor</string>
+  <string name="filter_all">Vše</string>
+  <string name="filter_photos">Fotky</string>
+  <string name="filter_screenshots">Snímky</string>
+  <string name="filter_videos">Videa</string>
+  <string name="filter_documents">Dokumenty</string>
+  <string name="filter_audio">Audio</string>
+  <string name="kind_plural_screenshots">Snímky obrazovky</string>
+  <string name="kind_plural_photos">Fotky</string>
+  <string name="kind_plural_documents">Dokumenty a PDF</string>
+  <string name="kind_plural_videos">Videa</string>
+  <string name="kind_plural_audio">Audio</string>
+  <string name="section_photos_videos">Fotky a videa</string>
+  <string name="section_documents_text">Dokumenty a text</string>
+  <string name="section_recent_documents">Nedávné dokumenty</string>
+  <string name="section_recent_photos_videos">Nedávné fotky a videa</string>
+  <string name="badge_page">str. %1$d</string>
+  <string name="badge_at_time">v %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d strana</item>
+    <item quantity="few">%d strany</item>
+    <item quantity="many">%d strany</item>
+    <item quantity="other">%d stran</item>
+  </plurals>
+  <string name="action_open">Otevřít</string>
+  <string name="action_share">Sdílet</string>
+  <string name="action_copy">Kopírovat</string>
+  <string name="action_show_folder">Zobrazit ve složce</string>
+  <string name="action_more">Další akce</string>
+  <string name="snack_copied">Zkopírováno</string>
+  <string name="meter_title_not_started">Zatím nečte</string>
+  <string name="meter_title_scanning">Prohledávání telefonu</string>
+  <string name="meter_title_indexing">Poznávání vašich souborů</string>
+  <string name="meter_title_needs_models">Čeká se na vyhledávací modely</string>
+  <string name="meter_title_up_to_date">Vše aktuální</string>
+  <string name="meter_title_error">Něco se pokazilo</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> začne, jakmile uvidí vaše soubory.</string>
+  <string name="meter_sub_scanning">Zatím nalezeno %1$s souborů.</string>
+  <string name="meter_sub_names_first">Nejdřív názvy a slova, abyste mohli hledat hned.</string>
+  <string name="meter_sub_progress_eta">Pochopeno %1$s z %2$s · zbývá asi %3$s</string>
+  <string name="meter_sub_progress_estimating">Pochopeno %1$s z %2$s · odhaduje se čas</string>
+  <string name="meter_sub_needs_charger">Názvy a slova hned. Význam začne při nabíjení.</string>
+  <string name="meter_sub_needs_models">Názvy a slova už fungují. Význam začne, jakmile budou modely v telefonu.</string>
+  <string name="meter_sub_reembed">Aktualizace fotek pro nový model: %1$s z %2$s. Vyhledávání dál funguje.</string>
+  <string name="meter_sub_reembed_eta">Aktualizace fotek pro nový model: %1$s z %2$s · zbývá asi %3$s</string>
+  <string name="meter_sub_reembed_battery">Aktualizace fotek pro nový model: %1$s z %2$s. Zbytek bude pokračovat na nabíječce.</string>
+  <string name="meter_sub_light_reading">Čtení fotek pro rychlé vyhledávání. Plná kvalita se dokončí při nabíjení.</string>
+  <string name="meter_sub_light_done">Teď lze prohledávat vše. Plná kvalita se dokončí při nabíjení.</string>
+  <string name="meter_sub_paused">Pochopeno %1$s z %2$s. Vyhledávání dál funguje.</string>
+  <string name="meter_sub_up_to_date">%1$s souborů je připraveno k vyhledávání.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">%1$s souborů je připraveno k vyhledávání. %2$d se nepodařilo přečíst, ale stále ho najdete podle názvu.</item>
+    <item quantity="few">%1$s souborů je připraveno k vyhledávání. %2$d se nepodařilo přečíst, ale stále je najdete podle názvu.</item>
+    <item quantity="many">%1$s souborů je připraveno k vyhledávání. %2$d se nepodařilo přečíst, ale stále je najdete podle názvu.</item>
+    <item quantity="other">%1$s souborů je připraveno k vyhledávání. %2$d se nepodařilo přečíst, ale stále je najdete podle názvu.</item>
+  </plurals>
+  <string name="meter_sub_error">Klepnutím zobrazíte podrobnosti.</string>
+  <string name="meter_a11y">%1$s. %2$s. Pochopeno %3$d procent.</string>
+  <string name="meter_open_details">Zobrazit podrobnosti čtení</string>
+  <string name="pause_not_charging">Čeká se na nabíječku</string>
+  <string name="pause_not_charging_detail">Čtení všeho v plné kvalitě spotřebovává hodně baterie, takže <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tuto část dělá, když se telefon nabíjí. Vyhledávání mezitím funguje.</string>
+  <string name="pause_too_hot">Chlazení</string>
+  <string name="pause_too_hot_detail">Telefon je teplý, takže si <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dává pauzu, aby ho chránil. Jakmile telefon vychladne, sám naváže.</string>
+  <string name="pause_battery_low">Slabá baterie</string>
+  <string name="pause_battery_low_detail">Baterie má pod 30%%, takže <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> čte jen názvy a slova, aby šetřil zbytek energie. Jakmile telefon připojíte k nabíječce, sám naváže.</string>
+  <string name="pause_user">Pozastaveno vámi</string>
+  <string name="pause_user_detail">Čtení je pozastaveno. Vyhledávání stále funguje na tom, co se <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zatím naučil.</string>
+  <string name="pause_no_permission">Potřebuje přístup k vašim souborům</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nevidí vaše soubory, dokud nepovolíte přístup ke všem souborům. Pouze je čte a nikdy nic nemění.</string>
+  <string name="pause_storage_low">Úložiště telefonu je téměř plné</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> potřebuje trochu místa pro svůj index. Uvolněte trochu prostoru a bude pokračovat.</string>
+  <string name="action_pause">Pozastavit</string>
+  <string name="action_resume">Pokračovat</string>
+  <string name="action_read_on_battery">Číst na baterii i tak</string>
+  <string name="action_allow_access">Povolit přístup</string>
+  <string name="action_free_space">Uvolnit místo</string>
+  <string name="action_retry">Zkusit znovu</string>
+  <string name="eta_under_minute">méně než minuta</string>
+  <string name="eta_minutes">%d min</string>
+  <string name="eta_hours_single">%d h</string>
+  <string name="eta_hours_range">%1$d až %2$d h</string>
+  <string name="eta_while_charging">%1$s na nabíječce</string>
+  <string name="sheet_title">Čtení vašich souborů</string>
+  <string name="sheet_detail_up_to_date">Každý soubor, který <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vidí, je připravený. Nové se přidávají, jakmile se objeví.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vytváří seznam vašich souborů. Trvá to minutu nebo dvě.</string>
+  <string name="sheet_detail_light_on_battery">Názvy a slova se čtou hned a fotky projdou rychlým náhledem, takže vyhledávání už funguje. Plná kvalita, která dává nejlepší shody, se dokončí při nabíjení telefonu.</string>
+  <string name="sheet_detail_needs_charger">Názvy a slova se čtou hned, takže vyhledávání už funguje. Porozumění obsahu fotek a dokumentů začne, až se telefon bude nabíjet.</string>
+  <string name="sheet_detail_needs_models">Názvy a slova se čtou hned, takže vyhledávání už funguje. Porozumění obsahu fotek a dokumentů začne, jakmile budou v telefonu vyhledávací modely. Samotné nabíjení ho předtím nespustí.</string>
+  <string name="sheet_detail_indexing">Názvy a slova jdou první, takže vyhledávání funguje téměř okamžitě. Porozumění obsahu fotek a dokumentů trvá déle a nejlépe proběhne přes noc na nabíječce.</string>
+  <string name="sheet_detail_error">Čtení se nečekaně zastavilo. Dřívější výsledky jsou v bezpečí.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ještě nezačal číst.</string>
+  <string name="sheet_by_kind">Podle typu souboru</string>
+  <string name="sheet_reading_now">Právě se čte</string>
+  <string name="sheet_resumes_by_itself">Jakmile se to vyřeší, sám naváže.</string>
+  <string name="level_searchable">Vyhledatelné podle názvu a slov</string>
+  <string name="level_searchable_hint">Rychlé. Umožní najít soubor podle toho, co je v něm napsané.</string>
+  <string name="level_understood">Pochopené podle významu</string>
+  <string name="level_understood_hint">Pomalejší. Umožní najít soubor podle toho, o čem je.</string>
+  <string name="level_quicklook">Rychlý pohled: fotky a videa</string>
+  <string name="level_quicklook_hint">Rychlé. Menší model najde fotky podle toho, co na nich je (pro vyhledávání v angličtině). Jakmile se každá fotka pochopí naplno, nahradí ho plný detail.</string>
+  <string name="meter_quicklook">Rychlý pohled: %1$s z %3$s fotek · Plný detail: %2$s z %3$s</string>
+  <string name="level_a11y">%1$s: %2$s z %3$s</string>
+  <string name="count_of">%1$s z %2$s</string>
+  <string name="stat_time_left">Zbývající čas</string>
+  <string name="stat_speed">Rychlost</string>
+  <string name="stat_index_size">Velikost indexu</string>
+  <string name="stat_model_size">Velikost modelu</string>
+  <string name="stat_when_charging">Začne na nabíječce</string>
+  <string name="stat_estimating">Odhaduje se</string>
+  <string name="stat_measuring">Měří se</string>
+  <string name="stat_done">Hotovo</string>
+  <string name="stat_rate_value">%1$s souborů/h</string>
+  <string name="onb_next">Další</string>
+  <string name="onb_back">Zpět</string>
+  <string name="onb_start">Spustit <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> potřebuje před spuštěním přístup ke všem souborům</string>
+  <string name="onb_allow_access">Povolit přístup k souborům</string>
+  <string name="onb_page_of">Krok %1$d z %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> najde vaše dokumenty, fotky a snímky obrazovky podle toho, co říkají a ukazují.</string>
+  <string name="welcome_point_ai_body">Umělá inteligence, která rozumí vašim souborům, běží v tomto telefonu. Nic se neposílá na žádný server.</string>
+  <string name="welcome_point_reads_title">Vaše soubory pouze čte</string>
+  <string name="welcome_point_reads_body">Nikdy nic nemění, nepřesouvá ani nemaže. Vše, co se naučil, můžete kdykoli smazat.</string>
+  <string name="onb_choose_folders">Vybrat složky</string>
+  <string name="onb1_eyebrow">Soukromí od základu</string>
+  <string name="onb1_title">Vaše soubory tento telefon nikdy neopustí.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> najde dokumenty, PDF, snímky obrazovky, fotky, memy i videa podle toho, co obsahují a ukazují. Vše probíhá tady, v tomto telefonu.</string>
+  <string name="onb1_point_internet_title">Žádné oprávnění k internetu</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> se vůbec nemůže připojit k internetu. Samotný Android mu brání cokoli odeslat ven.</string>
+  <string name="onb1_point_model_title">AI běží přímo v telefonu</string>
+  <string name="onb1_point_model_body">Model, který rozumí vašim souborům, EmbeddingGemma 2 od Googlu, běží v tomto telefonu. Nic se neposílá na server k analýze.</string>
+  <string name="onb1_point_delete_title">Máte to pod kontrolou</string>
+  <string name="onb1_point_delete_body">Kdykoli můžete vynechat jakoukoli složku nebo smazat vše, co se <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> naučil.</string>
+  <string name="onb2_eyebrow">Co se stane dál</string>
+  <string name="onb2_title">Vyhledávání funguje za pár minut. Porozumění zabere noc.</string>
+  <string name="onb2_step1_title">Za pár minut</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> si udělá seznam vašich souborů a naučí se jejich názvy i slova v nich. Hledat můžete okamžitě.</string>
+  <string name="onb2_step2_title">Během dalších hodin</string>
+  <string name="onb2_step2_body">Pak se naučí, o čem je každá fotka a dokument, takže dotaz jako „potvrzení o školném“ najde správný soubor, i když v něm tahle slova nejsou. Pro telefon je to pomalá práce.</string>
+  <string name="onb2_step3_title">Hlavně při nabíjení</string>
+  <string name="onb2_step3_body">Aby šetřil baterii, dělá <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tu pomalou část na nabíječce. Nechte ho jednou zapojený přes noc. Průběh můžete kdykoli sledovat, pozastavit nebo změnit.</string>
+  <string name="onb3_eyebrow">Dvě oprávnění</string>
+  <string name="onb3_title">Umožněte <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vidět vaše soubory</string>
+  <string name="onb3_files_title">Přístup ke všem souborům</string>
+  <string name="onb3_files_body">Je potřeba pro zobrazení souborů ve všech složkách, například dokumentů z WhatsAppu. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pouze čte. Nikdy nic nemění, nepřesouvá ani nemaže.</string>
+  <string name="onb3_files_action">Otevřít nastavení</string>
+  <string name="onb3_files_granted">Povoleno</string>
+  <string name="onb3_files_hint">V otevřeném seznamu zapněte „Povolit přístup ke správě všech souborů“ a pak se vraťte zpět.</string>
+  <string name="onb3_notif_title">Oznámení (volitelné)</string>
+  <string name="onb3_notif_body">Jen proto, aby vám <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mohl dát vědět, až dočte. Nic jiného.</string>
+  <string name="onb3_notif_action">Povolit</string>
+  <string name="onb3_notif_granted">Povoleno</string>
+  <string name="onb4_eyebrow">Volitelné doplňky</string>
+  <string name="onb4_title">Přidat doplňky?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> funguje i bez nich. Každý zlepší jednu věc. Každý je soubor, který zkopírujete do Stažené, protože <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> se nikdy nepřipojuje k internetu.</string>
+  <string name="onb4_add">Přidat</string>
+  <string name="onb4_not_now">Teď ne</string>
+  <string name="onb4_added">Přidáno</string>
+  <string name="onb4_skipped">Přeskočeno. Můžete ho přidat později.</string>
+  <string name="onb4_footer">Můžete to změnit později v Nastavení → Doplňky.</string>
+  <string name="search_hint">Hledat ve vašich souborech</string>
+  <string name="search_hint_a11y">Hledat v souborech podle toho, co říkají nebo ukazují</string>
+  <string name="search_clear">Vymazat hledání</string>
+  <string name="search_searching">Hledání</string>
+  <string name="search_settings">Nastavení</string>
+  <string name="search_nothing_title">Nic nenalezeno</string>
+  <string name="search_nothing_body">Žádný soubor neodpovídá dotazu „%1$s“.</string>
+  <string name="search_nothing_try_all">Zkuste méně nebo jiná slova, nebo hledejte ve Všem.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> se vaše soubory stále učí, takže se to může změnit. Zkuste to za chvíli znovu.</string>
+  <string name="search_repairing_note">Vyhledávání se samo opravuje. Názvy a slova dál fungují; vyhledávání podle významu se vrátí za pár minut.</string>
+  <string name="search_incomplete_note">Názvy a slova už fungují. Vyhledávání podle významu se stále učí, takže se může objevit víc shod.</string>
+  <string name="search_incomplete_note_charger">Názvy a slova už fungují. Vyhledávání podle významu (třeba „motorka“ pro fotku motocyklu) začne, až se telefon bude nabíjet.</string>
+  <string name="search_weak_toggle">Slabší shody (%1$d)</string>
+  <string name="search_weak_only">Žádné silné shody. Tohle jsou ty nejbližší.</string>
+  <string name="search_weak_expand">Zobrazit slabší shody</string>
+  <string name="search_weak_collapse">Skrýt slabší shody</string>
+  <string name="search_fresh_title">Zatím není co zobrazit</string>
+  <string name="search_fresh_body">Jakmile <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uvidí vaše soubory, nejnovější se objeví tady. Pro hledání pište nahoře.</string>
+  <string name="search_recent_empty_filter">Zatím žádné soubory tohoto typu.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zatím nevidí vaše soubory</string>
+  <string name="access_banner_body">Povolte přístup ke všem souborům, aby je mohl číst. Nikdy nic nemění.</string>
+  <string name="snack_no_app">Žádná aplikace v tomto telefonu neumí tento soubor otevřít.</string>
+  <string name="snack_sample">Toto je ukázkový soubor, nelze ho otevřít.</string>
+  <string name="settings_title">Nastavení</string>
+  <string name="settings_back">Zpět</string>
+  <string name="settings_section_reading">Čtení</string>
+  <string name="learn_speed_title">Rychlost učení</string>
+  <string name="learn_gentle">Šetrná</string>
+  <string name="learn_gentle_hint">Čte jen při nabíjení s méně vlákny. Nejnižší spotřeba baterie a zahřívání; cokoli nového počká na nabíječku.</string>
+  <string name="learn_balanced">Vyvážená</string>
+  <string name="learn_balanced_hint">Běžný režim. Na nabíječce přečte celou galerii; na baterii zpracuje jen nové soubory a rychlý pohled.</string>
+  <string name="learn_fast">Rychlá</string>
+  <string name="learn_fast_hint">Čte vše i na baterii a čeká jen, když používáte jinou aplikaci. Skončí dřív, ale spotřebuje víc baterie a telefon se víc zahřívá.</string>
+  <string name="settings_section_kinds">Co číst</string>
+  <string name="settings_recordings">Hlasové poznámky a nahrávky</string>
+  <string name="settings_recordings_hint">Čte, co bylo řečeno a co je slyšet, abyste je mohli vyhledávat.</string>
+  <string name="settings_deeper">Hlubší vyhledávání zvuku (pomalé): hudba a další zvuky</string>
+  <string name="settings_deeper_hint">Najde zvuky podle toho, jak zní, nejen podle slov. Na základním telefonu zabere asi 15 sekund čtení na každou minutu zvuku.</string>
+  <string name="settings_section_addons">Doplňky</string>
+  <string name="addons_intro">Volitelné doplňky, které vyhledávání ještě zlepší. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nikdy nechodí online, takže každý je soubor, který nejdřív zkopírujete do Stažené. Vše zůstává v tomto telefonu.</string>
+  <string name="addons_status_not_added">Nepřidáno</string>
+  <string name="addons_status_adding">Přidává se</string>
+  <string name="addons_status_added">Přidáno</string>
+  <string name="addons_status_soon">Již brzy</string>
+  <string name="addons_size">Velikost: %1$s</string>
+  <string name="addons_add">Přidat</string>
+  <string name="addons_add_with_size">Přidat (%1$s)</string>
+  <string name="addons_remove">Odebrat, uvolní %1$s</string>
+  <string name="addons_on">Zapnuto</string>
+  <string name="addons_off">Vypnuto</string>
+  <string name="addons_adding_pct">Ověřování a přidávání… %1$d%%</string>
+  <string name="addons_adding">Ověřování a přidávání…</string>
+  <string name="addons_try_again">Zkusit znovu</string>
+  <string name="addons_soon_hint">Ještě není připravený. Objeví se tady, až bude.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> nenašel %1$s ve složce Stažené. Zkopírujte ho tam a zkuste to znovu.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> potřebuje přístup ke všem souborům pro čtení Stažené. Zapněte ho a zkuste to znovu.</string>
+  <string name="addons_problem_bad">Soubor ve Stažené je poškozený nebo nesprávný, takže ho <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nepoužil. Zkopírujte ho znovu a zkuste to ještě jednou.</string>
+  <string name="addons_problem_unavailable">Tento doplněk zatím v této verzi nejde přidat.</string>
+  <string name="addons_add_title">Přidat %1$s</string>
+  <string name="addons_add_install">Instalovat</string>
+  <string name="addons_download_browser">Stáhnout v prohlížeči</string>
+  <string name="addons_download_return_hint">Až se soubor dostahuje do Stažené, vraťte se sem a klepněte na Instalovat.</string>
+  <string name="addons_no_browser">Nebyl nalezen žádný prohlížeč pro otevření odkazu ke stažení.</string>
+  <string name="addons_remove_title">Odebrat %1$s?</string>
+  <string name="addons_remove_body">Uvolní se %1$s a doplněk se vypne. Slova a významy, které se <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> už naučil, zůstanou, dokud se soubory znovu nepřečtou. Kdykoli ho můžete přidat zpět.</string>
+  <string name="addons_remove_confirm">Odebrat</string>
+  <string name="settings_section_excluded">Vynechané složky</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nebude číst nic uvnitř těchto složek.</string>
+  <string name="settings_excluded_empty">Žádné. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> čte každou složku, kterou vidí.</string>
+  <string name="settings_excluded_remove">Přestat vynechávat %1$s</string>
+  <string name="settings_excluded_bad">Tuto složku odsud vybrat nelze. Vyberte složku v hlavním úložišti telefonu.</string>
+  <string name="onb_scope_eyebrow">Vaše volba</string>
+  <string name="scope_title">Co má <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> prohledávat?</string>
+  <string name="scope_intro">Vypněte vše, co nechcete nacházet. Soubory odtud okamžitě zmizí z vyhledávání a vrátí se, když to zase zapnete.</string>
+  <string name="scope_counts_unknown">Počty souborů se zobrazí, jakmile <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uvidí vaše soubory.</string>
+  <string name="scope_private">Skryté složky, složky označené .nomedia a soukromé složky jiných aplikací se nikdy nečtou.</string>
+  <string name="scope_added_title">Vámi přidané složky</string>
+  <string name="scope_add">Přidat složku</string>
+  <string name="scope_added_remove">Přestat prohledávat %1$s</string>
+  <string name="scope_exclude">Vyloučit složku</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d soubor byl příliš velký pro paměť tohoto telefonu, takže byl vynechán. Vše ostatní lze vyhledávat.</item>
+    <item quantity="few">%1$d soubory byly příliš velké pro paměť tohoto telefonu, takže byly vynechány. Vše ostatní lze vyhledávat.</item>
+    <item quantity="many">%1$d souboru bylo příliš velkých pro paměť tohoto telefonu, takže byly vynechány. Vše ostatní lze vyhledávat.</item>
+    <item quantity="other">%1$d souborů bylo příliš velkých pro paměť tohoto telefonu, takže byly vynechány. Vše ostatní lze vyhledávat.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d soubor se nepodařilo přečíst (poškozený nebo formát, který telefon neumí otevřít). Stále ho najdete podle názvu.</item>
+    <item quantity="few">%1$d soubory se nepodařilo přečíst (poškozené nebo formát, který telefon neumí otevřít). Stále je najdete podle názvu.</item>
+    <item quantity="many">%1$d souboru se nepodařilo přečíst (poškozené nebo formát, který telefon neumí otevřít). Stále je najdete podle názvu.</item>
+    <item quantity="other">%1$d souborů se nepodařilo přečíst (poškozené nebo formát, který telefon neumí otevřít). Stále je najdete podle názvu.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s soubor</item>
+    <item quantity="few">%1$s soubory</item>
+    <item quantity="many">%1$s souboru</item>
+    <item quantity="other">%1$s souborů</item>
+  </plurals>
+  <string name="scope_group_camera">Fotoaparát</string>
+  <string name="scope_group_screenshots">Snímky obrazovky</string>
+  <string name="scope_group_whatsapp_images">Obrázky WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Videa WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Dokumenty WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Hlasové poznámky WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Stav WhatsApp</string>
+  <string name="scope_group_downloads">Stažené</string>
+  <string name="scope_group_documents">Dokumenty</string>
+  <string name="scope_group_music">Hudba a nahrávky</string>
+  <string name="scope_group_other">Další složky</string>
+  <string name="settings_section_storage">Využité úložiště</string>
+  <string name="settings_storage_index">Vyhledávací index</string>
+  <string name="settings_storage_model">Model AI</string>
+  <string name="settings_delete">Smazat vše, co <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ví</string>
+  <string name="settings_delete_hint">Smaže to, co <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> přečetl z vašich souborů, i jeho dočasné soubory. Vašich souborů se nedotkne.</string>
+  <string name="settings_delete_title">Smazat vše, co <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ví?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nyní smaže svůj index vašich souborů: jejich názvy, slova v dokumentech, text přečtený na fotkách a snímcích obrazovky, přepsanou řeč z videí a hlasových poznámek a to, co si jeho AI poznamenala o každém souboru. Zmizí i dočasné soubory a případná hlášení o problémech.\n\nVašich vlastních souborů se nedotkne. Vaše nastavení zůstane, včetně vynechaných složek.\n\n<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pak přestane číst. Vyhledávání zůstane prázdné, dokud neklepnete na Pokračovat.</string>
+  <string name="settings_delete_done">Smazáno %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> je pozastaven, dokud neklepnete na Pokračovat.</string>
+  <string name="settings_storage_model_hint">Potřeba pro vyhledávání podle významu.</string>
+  <string name="settings_storage_index_hint">Databáze a její protokol.</string>
+  <string name="settings_storage_estimate">Až budou přečteny všechny soubory</string>
+  <string name="settings_storage_estimate_value">Asi %1$s</string>
+  <string name="settings_storage_memory">Paměť při vyhledávání</string>
+  <string name="settings_storage_memory_hint">Drží se jen, když je <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> otevřený. Asi %1$s po přečtení všech souborů.</string>
+  <string name="settings_storage_remove">Odebrat</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nikdy nepoužívá mobilní data: nemá přístup k internetu.</string>
+  <string name="settings_delete_confirm">Smazat</string>
+  <string name="settings_cancel">Zrušit</string>
+  <string name="settings_section_appearance">Vzhled</string>
+  <string name="settings_theme_system">Systémový</string>
+  <string name="settings_theme_light">Světlý</string>
+  <string name="settings_theme_dark">Tmavý</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> se nečekaně zastavil. Poslat zprávu a pomoct s opravou?</string>
+  <string name="report_card_body">Zpráva neobsahuje žádné názvy souborů, dotazy ani text z vašich souborů. Nejdřív si ji přečtete a nic se neodešle, dokud nestisknete Odeslat ve své e-mailové aplikaci.</string>
+  <string name="report_send">Odeslat</string>
+  <string name="report_not_now">Teď ne</string>
+  <string name="report_view">Zobrazit zprávu</string>
+  <string name="report_close">Zavřít</string>
+  <string name="report_send_email">Odeslat e-mailem</string>
+  <string name="report_send_whatsapp">Odeslat přes WhatsApp</string>
+  <string name="report_send_whatsapp_file">Odeslat celou zprávu přes WhatsApp</string>
+  <string name="report_no_email">V tomto telefonu nebyla nalezena žádná e-mailová aplikace. Použijte Zobrazit zprávu k jejímu přečtení, nebo nainstalujte e-mailovou aplikaci.</string>
+  <string name="report_no_whatsapp">WhatsApp se nepodařilo otevřít.</string>
+  <string name="report_building">Připravuje se zpráva…</string>
+  <string name="report_dialog_title">Hlášení problému</string>
+  <string name="report_dialog_hint">Toto je vše, co by se odeslalo. Vaše soubory, složky ani vyhledávání v tom nejsou.</string>
+  <string name="settings_section_report">Nahlásit problém</string>
+  <string name="settings_report_hint">Otevře vaši e-mailovou aplikaci se zprávou připravenou k odeslání. Obsahuje verzi telefonu a <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a chyby, které <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zaznamenal, bez názvů souborů, dotazů či textu z vašich souborů. Nejdřív si ji přečtete a nic se neodešle, dokud tam nestisknete Odeslat.</string>
+  <string name="settings_report_note">Co se pokazilo? (volitelné)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uchovává v telefonu nejvýše 10 zpráv, asi 100 KB. Volba „Smazat vše, co <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ví“ je smaže.</string>
+  <string name="settings_section_about">O aplikaci</string>
+  <string name="settings_about_version">Verze %1$s</string>
+  <string name="settings_about_model">Vyhledávání běží na EmbeddingGemma 2 od Googlu (Apache 2.0), kompletně v tomto telefonu.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nemá oprávnění k internetu. Vaše soubory ani to, co se z nich naučí, telefon nikdy neopustí.</string>
+  <string name="settings_about_maker">Vytvořilo Crane AI Labs.</string>
+  <string name="settings_check_updates">Zkontrolovat aktualizace</string>
+  <string name="settings_check_updates_hint">Otevře stránku pro stažení v prohlížeči.</string>
+  <string name="settings_licences">Licence a poděkování</string>
+  <string name="licences_title">Licence a poděkování</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> staví na níže uvedené práci. Tato upozornění vyžadují licence a zároveň jimi říkáme děkujeme.</string>
+  <string name="licences_section_required">Upozornění</string>
+  <string name="licences_section_components">Vše ostatní v <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Plná znění licencí</string>
+  <string name="licences_show">Zobrazit celý text</string>
+  <string name="licences_hide">Skrýt celý text</string>
+  <string name="settings_close">Zavřít</string>
+  <string name="section_apps">Aplikace</string>
+  <string name="app_badge_label">Aplikace</string>
+  <string name="app_open_failed">Nepodařilo se otevřít %1$s.</string>
+  <string name="bg_title">Tento telefon pozastavuje aplikace</string>
+  <string name="bg_body">Některé telefony včetně tohoto pozastavují aplikace při zhasnuté obrazovce, takže se <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> učí, když je otevřený. Pro velkou galerii použijte přes noc Učit se dál na nabíječce.</string>
+  <string name="bg_open">Otevřít nastavení telefonu</string>
+  <string name="bg_settings_section">Na tomto telefonu</string>
+  <string name="bg_settings_hint">Některé telefony včetně tohoto pozastavují aplikace při zhasnuté obrazovce, takže se <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> učí, když je otevřený. Pro velkou galerii použijte Učit se dál na nabíječce. Níže uvedené nastavení telefonu jen umožní aplikaci znovu spustit po restartu.</string>
+  <string name="bgs_title">Samsung může tuto aplikaci v noci zastavit</string>
+  <string name="bgs_body">Telefony Samsung umí aplikace přes noc uspávat nebo zavírat, takže se <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> přestane učit vaše soubory. V sekci Baterie vyberte pro <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> možnost Bez omezení.</string>
+  <string name="bgs_open">Otevřít nastavení baterie</string>
+  <string name="bgx_title">Nechat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> číst, i když ho nepoužíváte</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> čte vaše soubory na pozadí a zastaví se, kdykoli používáte jinou aplikaci. Toto pouze zabrání Androidu v jeho uspávání.</string>
+  <string name="bgx_allow">Povolit čtení na pozadí</string>
+  <string name="bgx_not_now">Teď ne</string>
+  <string name="bgx_granted">Povoleno. Android ho nebude uspávat.</string>
+  <string name="bgx_denied">Nepovoleno. Můžete to změnit později v Nastavení.</string>
+  <string name="bgx_page_hint">Na otevřené stránce vyberte „Bez omezení“ (u některých telefonů „Neoptimalizováno“) a pak se vraťte zpět.</string>
+  <string name="bento_offline_badge">OFFLINE</string>
+  <string name="bento_filter_by_kind">FILTROVAT PODLE TYPU</string>
+  <string name="bento_files_offline">%1$s SOUBORŮ OFFLINE</string>
+  <string name="bento_total_files_compact">%1$s souborů</string>
+  <string name="bento_open_filters">Otevřít filtry a řazení</string>
+  <string name="bento_close_filters">Zavřít filtry</string>
+  <string name="bento_expand_search">Rozbalit vyhledávací lištu</string>
+  <string name="bento_search_placeholder_pill">Hledat</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Vyhledávací lišta sbalená, %1$s, %2$s. Klepnutím rozbalíte.</string>
+  <string name="bento_more_sorts">Další způsoby řazení</string>
+  <string name="bento_sheet_dismiss_desc">Zavřít panel filtrů</string>
+  <string name="topics_title">Témata</string>
+  <string name="topics_subtitle">Automatické kolekce napříč složkami — bez přesouvání souborů</string>
+  <string name="topics_header_summary">%1$s témat · %2$s souborů</string>
+  <string name="topics_card_meta">%1$s souborů · %2$s složek</string>
+  <string name="topics_loading">Hledání témat ve vašich souborech…</string>
+  <string name="topics_refresh">Obnovit témata</string>
+  <string name="topics_empty_title">Zatím žádná témata</string>
+  <string name="topics_empty_body">Jakmile knihovna dočte soubory, související dokumenty a fotky se zde objeví automaticky.</string>
+  <string name="clean_retry">Zkusit znovu</string>
+  <string name="organize_title">Uspořádat</string>
+  <string name="organize_subtitle">Prohlédněte si chytré složky předtím, než se cokoli přesune</string>
+  <string name="organize_storage_label">Úložiště</string>
+  <string name="organize_strategy_smart">Chytré složky</string>
+  <string name="organize_strategy_type">Podle typu souboru</string>
+  <string name="organize_strategy_date">Podle data</string>
+  <string name="organize_access_needed">Povolte přístup ke všem souborům, aby <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mohl čistě přesouvat soubory do složek.</string>
+  <string name="organize_allow_access">Povolit přístup</string>
+  <string name="organize_scanning">Příprava návrhů složek…</string>
+  <string name="organize_no_folders">Zatím nejsou žádné složky připravené k uspořádání.</string>
+  <string name="organize_nothing_to_move">Tato složka už vypadá uklizeně.</string>
+  <string name="organize_plan_summary">%1$s souborů do %2$s složek</string>
+  <string name="organize_badge_existing">Existující složka</string>
+  <string name="organize_badge_new">Nová složka</string>
+  <string name="organize_folder_count">%1$s souborů</string>
+  <string name="organize_apply_cta">Uspořádat %1$s souborů</string>
+  <string name="organize_applying">Uspořádávání…</string>
+  <string name="organize_undo">Zpět</string>
+  <string name="organize_applied_summary">Uspořádáno %1$s souborů.</string>
+  <string name="organize_undone_summary">Obnoveno %1$s souborů zpět na původní místo.</string>
+  <string name="datamap_title">Vaše datová mapa</string>
+  <string name="datamap_counts">%1$s souborů · %2$s souhvězdí</string>
+  <string name="datamap_controls_hint">Tažením otáčejte · Stažením prstů přibližte · Klepněte na hvězdu</string>
+  <string name="datamap_reset_view">Obnovit pohled</string>
+  <string name="datamap_close">Zavřít datovou mapu</string>
+  <string name="datamap_loading">Mapování vaší knihovny…</string>
+  <string name="datamap_empty_title">Vaše obloha je zatím klidná</string>
+  <string name="datamap_empty_body">Jakmile se přečte více souborů, objeví se zde souhvězdí vaší knihovny.</string>
+  <string name="datamap_open_file">Otevřít</string>
+  <string name="datamap_all_stars">Vše</string>
+  <string name="datamap_zoom_in">Přiblížit</string>
+  <string name="datamap_zoom_out">Oddálit</string>
+  <string name="bento_tools_heading">KOLEKCE A ÚKLID</string>
+  <string name="top_clean_action">Vyčistit</string>
+  <string name="clean_hub_title">Vyčistit</string>
+  <string name="clean_hub_tab_clean">Vyčistit</string>
+  <string name="clean_hub_tab_organize">Uspořádat</string>
+  <string name="clean_hub_refresh">Znovu prohledat</string>
+  <string name="clean_scanning">Hledání místa k uvolnění…</string>
+  <string name="clean_hero_reclaim_title">Uvolněte až %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s kopií navíc a starých snímků obrazovky ke kontrole</string>
+  <string name="clean_hero_large_only_title">%1$s ve velkých souborech</string>
+  <string name="clean_hero_large_only_subtitle">Žádné duplikáty nenalezeny — projděte %1$s velkých souborů, pokud potřebujete místo</string>
+  <string name="clean_hero_tidy_title">Vaše úložiště je čisté</string>
+  <string name="clean_hero_tidy_subtitle">Nebyly nalezeny žádné duplikáty, série fotek ani staré snímky obrazovky.</string>
+  <string name="clean_hero_cta_duplicates">Projít duplikáty</string>
+  <string name="clean_hero_cta_similar">Projít podobné fotky</string>
+  <string name="clean_hero_cta_screenshots">Projít staré snímky</string>
+  <string name="clean_hero_cta_large">Projít velké soubory</string>
+  <string name="clean_hero_cta_organize">Uspořádat složky</string>
+  <string name="clean_bucket_exact_title">Přesné duplikáty</string>
+  <string name="clean_bucket_exact_sub">Shodné kopie zabírající místo navíc</string>
+  <string name="clean_bucket_similar_title">Podobné fotky</string>
+  <string name="clean_bucket_similar_sub">Sériové snímky a téměř totožné fotky</string>
+  <string name="clean_bucket_similar_go_note">Vizuální porovnání fotek je dostupné v plné verzi</string>
+  <string name="clean_bucket_large_title">Velké soubory</string>
+  <string name="clean_bucket_large_sub">Soubory o velikosti 25 MB a více</string>
+  <string name="clean_bucket_screenshots_title">Staré snímky obrazovky</string>
+  <string name="clean_bucket_screenshots_sub">Snímky obrazovky starší než 30 dnů</string>
+  <string name="clean_bucket_groups_meta">%1$s skupin · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s souborů · %2$s</string>
+  <string name="clean_bucket_empty">Nic nenalezeno</string>
+  <string name="clean_bucket_detail_empty">Tady už není co čistit.</string>
+  <string name="clean_match_exact">Přesná shoda</string>
+  <string name="clean_match_similar">%1$s%% podobné</string>
+  <string name="clean_reclaim_amount">Uvolnit %1$s</string>
+  <string name="clean_keep_project">PONECHAT · Projektový soubor</string>
+  <string name="clean_keep_quality">PONECHAT · Nejlepší kvalita</string>
+  <string name="clean_keep_original">PONECHAT · Originál</string>
+  <string name="clean_keep_folder">PONECHAT · Uspořádaná složka</string>
+  <string name="clean_keep_name">PONECHAT · Původní název</string>
+  <string name="clean_keep_larger">PONECHAT · Větší soubor</string>
+  <string name="clean_select_extras">Vybrat kopie navíc</string>
+  <string name="clean_clear_selection">Vymazat</string>
+  <string name="clean_trash_cta">Přesunout %1$s do Koše (%2$s)</string>
+  <string name="clean_trashing">Přesouvání do Koše…</string>
+  <string name="clean_trash_confirm_title">Přesunout %1$s souborů do Koše?</string>
+  <string name="clean_trash_confirm_body">Uvolní se %1$s. Soubory přesunuté do Koše můžete z Koše telefonu obnovit po dobu 30 dnů.</string>
+  <string name="clean_trash_confirm_direct_body">Tímto trvale smažete %1$s souborů, které nemohou použít systémový Koš. Před pokračováním zkontrolujte výběr.</string>
+  <string name="clean_trash_confirm_action">Přesunout do Koše</string>
+  <string name="clean_trash_cancel">Zrušit</string>
+  <string name="clean_trash_done">Přesunuto %1$s souborů do Koše (uvolněno %2$s).</string>
+  <string name="clean_trash_partial_error">Nepodařilo se přesunout %1$s souborů. Zkontrolujte přístup k úložišti a zkuste to znovu.</string>
+  <string name="organize_folder_label">Složka</string>
+  <string name="organize_choose_folder">Vybrat složku</string>
+  <string name="organize_strategy_short_smart">Chytré</string>
+  <string name="organize_strategy_short_type">Typ</string>
+  <string name="organize_strategy_short_date">Datum</string>
+  <string name="clean_preview_action">Náhled souboru</string>
+  <string name="clean_preview_open_external">Otevřít v aplikaci</string>
+  <string name="clean_preview_share">Sdílet</string>
+  <string name="clean_preview_close">Zavřít</string>
+  <string name="clean_preview_private_title">Soukromá fotka skryta</string>
+  <string name="clean_preview_private_reveal">Klepnutím zobrazíte</string>
+  <string name="clean_preview_unavailable">Pro tento typ souboru není vizuální náhled dostupný.</string>
+  <string name="clean_bucket_one_group">1 skupina · %1$s</string>
+  <string name="clean_bucket_one_file">1 soubor · %1$s</string>
+  <string name="clean_badge_keep_short">PONECHAT</string>
+  <string name="clean_reason_project_short">Projektový soubor</string>
+  <string name="clean_reason_quality_short">Nejlepší kvalita</string>
+  <string name="clean_reason_original_short">Originál</string>
+  <string name="clean_reason_folder_short">Uspořádaná složka</string>
+  <string name="clean_reason_name_short">Původní název</string>
+  <string name="clean_reason_larger_short">Větší soubor</string>
+  <string name="clean_compare_action">Porovnat</string>
+  <string name="clean_compare_title">Porovnat fotky</string>
+  <string name="clean_compare_top_label">HOŘEJŠÍ</string>
+  <string name="clean_compare_bottom_label">DOLEJŠÍ</string>
+  <string name="clean_compare_copy_of">Kopie %1$s z %2$s</string>
+  <string name="clean_compare_pinch_hint">Stažením/roztažením prstů přiblížíte obě</string>
+  <string name="clean_compare_keep_top">Ponechat horní</string>
+  <string name="clean_compare_keep_bottom">Ponechat dolní</string>
+  <string name="clean_compare_keep_both">Ponechat obě</string>
+  <string name="clean_compare_zoom_reset">Obnovit přiblížení</string>
+  <string name="clean_tile_select_trash">Vybrat do Koše</string>
+  <string name="clean_tile_selected_trash">Vybráno do Koše</string>
+  <string name="clean_section_visual_media">Fotky a videa</string>
+  <string name="clean_section_other_files">Dokumenty a další soubory</string>
+  <string name="clean_deselect_all">Zrušit výběr všech</string>
+  <string name="clean_select_duplicates">Vybrat duplikáty</string>
+  <string name="clean_select_all">Vybrat vše</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> rozmazává náhledy, které mohou být soukromé. Klepnutím je zobrazíte. Můžete to vypnout v Nastavení.</string>
+  <string name="models_eyebrow">Jedno stažení</string>
+  <string name="models_title">Získat vyhledávací modely</string>
+  <string name="models_body">Pokud můžete, použijte Wi-Fi: jeden soubor o velikosti %1$d MB, stáhne se jen jednou. Názvy a slova fungují ihned. Vyhledávání podle významu se zlepšuje, jak se <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> učí, nejlépe po noci na nabíječce.</string>
+  <string name="models_get">Získat modely (%1$d MB)</string>
+  <string name="models_search_installed">Vyhledávací model je nainstalován.</string>
+  <string name="models_missing_packs">Vyhledávací model je nainstalován. Chybějící balíčky: %1$s.</string>
+  <string name="models_missing_full_bundle">Samostatné stažení těchto balíčků tu není k dispozici. Pro jejich přidání získejte úplný balíček.</string>
+  <string name="models_get_full_bundle">Získat úplný balíček (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Stažený soubor nebylo možné použít. Váš nainstalovaný vyhledávací model zůstal zachován.</string>
+  <string name="models_choose">Vybrat soubor</string>
+  <string name="models_hint_choose">Soubor už máte? Vyberte ho z telefonu.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> soubor přidá sám po dokončení stahování, jakmile povolíte přístup k souborům. Nebo použijte Vybrat soubor.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> soubor přidá sám po dokončení stahování. Můžete začít hned.</string>
+  <string name="models_no_browser">V tomto telefonu nebyl nalezen žádný prohlížeč. Zkopírujte soubor do telefonu jiným způsobem a pak ho zde vyberte.</string>
+  <string name="models_downloading">Stahování… zatím %1$s</string>
+  <string name="models_installing_pct">Ověřování a přidávání modelů… %1$d%%</string>
+  <string name="models_installing">Ověřování a přidávání modelů…</string>
+  <string name="models_cancel">Zrušit</string>
+  <string name="models_done">Modely jsou nainstalovány. Vyhledávání je připraveno.</string>
+  <string name="models_done_already">Modely už jsou nainstalovány.</string>
+  <string name="models_ok">OK</string>
+  <string name="models_free_question">Smazat stažený soubor a uvolnit %1$s?</string>
+  <string name="models_free_yes">Ano, smazat</string>
+  <string name="models_free_no">Ne, ponechat</string>
+  <string name="models_try_again">Zkusit znovu</string>
+  <string name="models_refused_wrong_class">Tento soubor je pro jiný typ telefonu. Použijte Získat modely a stáhněte soubor pro tento telefon.</string>
+  <string name="models_refused_damaged">Stažený soubor je poškozený, takže ho <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nepoužil. Stáhněte ho znovu a zkuste to ještě jednou.</string>
+  <string name="models_refused_incomplete">Stahování nebylo dokončeno. Klepněte znovu na tlačítko stažení, aby v něm prohlížeč pokračoval.</string>
+  <string name="models_refused_incomplete_progress">Staženo %1$d z %2$d MB.</string>
+  <string name="models_refused_unreadable">Soubor se nepodařilo otevřít. Zkontrolujte, zda je stále v telefonu, a zkuste to znovu.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nemohl potvrdit, že je tento soubor pravý, takže ho nepoužil. Použijte Získat modely a stáhněte ho znovu.</string>
+  <string name="models_refused_older">Tento soubor je starší než modely už nainstalované v telefonu, takže si <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ponechal ty novější.</string>
+  <string name="models_refused_no_space">V tomto telefonu není dost volného místa. Uvolněte asi %1$d MB a zkuste to znovu.</string>
+  <string name="models_refused_cancelled">Zastaveno. Nic se nezměnilo.</string>
+  <string name="models_choice_title">Vyberte, kolik toho stáhnout</string>
+  <string name="models_choice_standard">Standardní: %1$d MB (doporučeno)</string>
+  <string name="models_choice_standard_hint">Nejlepší vyhledávání v každém jazyce a řeč ve videích i hlasových poznámkách.</string>
+  <string name="models_choice_save">Úspora dat: %1$d MB</string>
+  <string name="models_choice_save_hint">Vyhledávání v angličtině stejně dobré; vyhledávání fotek v lugandě a svahilštině slabší; bez řeči ve videích a hlasových poznámkách. Zbytek můžete přidat později.</string>
+  <string name="models_choice_switch_standard">Použít Standardní (%1$d MB)</string>
+  <string name="models_choice_switch_save">Použít Úsporu dat (%1$d MB)</string>
+  <string name="models_pack_title">Váš balíček modelů</string>
+  <string name="models_pack_save_body">Máte balíček Úspora dat. Vyhledávání v angličtině je stejně dobré; vyhledávání fotek v lugandě a svahilštině je slabší a řeč ve videích ani hlasových poznámkách se nečte.</string>
+  <string name="models_pack_standard_body">Máte Standardní balíček: nejlepší vyhledávání v každém jazyce a řeč ve videích i hlasových poznámkách.</string>
+  <string name="models_pack_upgrade_note">Přidáním Standardního balíčku <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> znovu přečte vaše soubory lepším modelem. Seznam souborů zůstává: vyhledávání podle názvu i rychlý pohled na fotky mezitím dál fungují. Slova v dokumentech a snímcích obrazovky i vyhledávání podle významu se vrátí postupně při opětovném čtení souborů, nejlépe na nabíječce.</string>
+  <string name="models_pack_get_standard">Získat Standardní balíček (%1$d MB)</string>
+  <string name="models_pack_upgraded">Standardní balíček je nainstalován. Zavřete <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a znovu ho otevřete, aby se začal používat. Poté znovu přečte vaše soubory lepším modelem. Názvy souborů i rychlé hledání fotek mezitím dál fungují; slova v dokumentech a snímcích obrazovky se vrátí při čtení souborů.</string>
+  <string name="models_update_title">Je dostupný lepší model</string>
+  <string name="models_update_body_reread">Jeho přidáním <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> znovu přečte vaše soubory. Proběhne to při nabíjení telefonu a vyhledávání mezitím dál funguje.</string>
+  <string name="models_update_body_light">Jeho přidání nevyžaduje, aby <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> znovu četl vaše soubory.</string>
+  <string name="models_update_get">Získat aktualizaci (%1$d MB)</string>
+  <string name="models_update_not_now">Teď ne</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> měl pro tuto akci málo paměti. Zkuste menší složku nebo zavřete jiné aplikace a zkuste to znovu.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nemá oprávnění k přístupu k jednomu z těchto souborů nebo složek.</string>
+  <string name="err_file_missing">Jeden z těchto souborů byl přesunut nebo smazán dříve, než mohl <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> skončit.</string>
+  <string name="err_disk_full">Toto úložiště je plné. Uvolněte trochu místa a zkuste to znovu.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> právě aktualizuje vaši knihovnu. Chvíli počkejte a zkuste to znovu.</string>
+  <string name="err_generic_action_failed">Něco se pokazilo. Chvíli počkejte a zkuste to znovu.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Vyhledávání řeči</string>
+  <string name="pack_speech_benefit">Najde to, co zaznělo ve videích a hlasových poznámkách: správný soubor je první v %1$d%% případů místo %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Při čtení přidá asi %1$d sekundu na minutu videa. Zatím jen anglická řeč.</item>
+    <item quantity="few">Při čtení přidá asi %1$d sekundy na minutu videa. Zatím jen anglická řeč.</item>
+    <item quantity="many">Při čtení přidá asi %1$d sekundy na minutu videa. Zatím jen anglická řeč.</item>
+    <item quantity="other">Při čtení přidá asi %1$d sekund na minutu videa. Zatím jen anglická řeč.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Rychlý pohled na fotky</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Zpřístupní celou vaši galerii k hledání podle významu během minut místo hodin: asi %1$s fotka za hodinu místo %2$d na levném telefonu (dotazy v angličtině). Plný detail se pak doplní na pozadí.</item>
+    <item quantity="few">Zpřístupní celou vaši galerii k hledání podle významu během minut místo hodin: asi %1$s fotky za hodinu místo %2$d na levném telefonu (dotazy v angličtině). Plný detail se pak doplní na pozadí.</item>
+    <item quantity="many">Zpřístupní celou vaši galerii k hledání podle významu během minut místo hodin: asi %1$s fotky za hodinu místo %2$d na levném telefonu (dotazy v angličtině). Plný detail se pak doplní na pozadí.</item>
+    <item quantity="other">Zpřístupní celou vaši galerii k hledání podle významu během minut místo hodin: asi %1$s fotek za hodinu místo %2$d na levném telefonu (dotazy v angličtině). Plný detail se pak doplní na pozadí.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Jen dotazy v angličtině: hledání v jiných jazycích počká na plné přečtení. Plné čtení je při práci doplňku asi o %1$d%% pomalejší a vyžaduje trochu paměti navíc.</string>
+  <string name="pack_privacy_name">Rozmazat soukromé náhledy</string>
+  <string name="pack_privacy_benefit">Rozmaže malý náhled fotky, která vypadá soukromě (nahota, spodní prádlo), takže pohled přes rameno ukáže méně. Klepnutím na náhled ji zobrazíte. Pouze rozmazává: ve výsledcích nic neskrývá ani nepřesouvá.</string>
+  <string name="pack_privacy_cost">Může se splést oběma směry a rozmazat i zdravotní fotky (vyrážka, kojící matka). Fotky čte na pozadí při nabíjení a během práce zpomalí plné čtení asi o %1$d%%.</string>
+  <string name="pack_privacy_recommended">Doporučeno, pokud používáte panel rychlého vyhledávání</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> nikdy nechodí online, takže si to sám nestáhne. Získejte soubor %1$s (%2$s) od Crane AI Labs a zkopírujte ho do složky Stažené v tomto telefonu. Pak klepněte na Instalovat: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> soubor ověří a přidá. Soubor .zip pak můžete smazat.</string>
+  <string name="pack_how_to_add_play">Google Play dodá %1$s (%2$s), jakmile klepnete na Instalovat. Nic víc není potřeba.</string>
+  <string name="notif_channel_name">Poznávání telefonu</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> poznává váš telefon</string>
+  <string name="notif_getting_ready">Příprava…</string>
+  <string name="notif_reading_photo">Čtení fotky</string>
+  <string name="notif_reading_screenshot">Čtení snímku obrazovky</string>
+  <string name="notif_reading_video">Čtení videa</string>
+  <string name="notif_reading_document">Čtení dokumentu</string>
+  <string name="notif_reading_recording">Čtení nahrávky</string>
+  <string name="notif_reading_file">Čtení souboru</string>
+  <string name="notif_waiting_polite">Čeká, zatímco používáte telefon</string>
+  <string name="notif_waiting_other_app">Čeká, zatímco používáte jinou aplikaci</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Otevírání indexu</string>
+  <string name="index_opening_detail">Výsledky se zobrazí, až bude index připraven.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nemohl otevřít svůj index; zkouší znovu</string>
+  <string name="open_problem_busy">Používá ho jiná úloha. Zkusí to za chvíli znovu.</string>
+  <string name="open_problem_storage_full">Úložiště telefonu je plné. Zkusí to za chvíli znovu.</string>
+  <string name="open_problem_io">Telefon ho nemohl přečíst. Zkusí to za chvíli znovu.</string>
+  <string name="open_problem_memory">Telefon má málo paměti. Zkusí to za chvíli znovu.</string>
+  <string name="open_problem_other">Zkusí to za chvíli znovu.</string>
+  <string name="open_problem_detail">Vaše dřívější výsledky jsou v bezpečí a nic nebylo smazáno. Zkusí to sám znovu, nebo klepněte na Zkusit znovu.</string>
+  <string name="keep_action">Učit se dál teď</string>
+  <string name="keep_action_hint">Nechá obrazovku zapnutou a ztlumenou, aby se <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mohl učit, když telefon nepoužíváte. Nejlépe na nabíječce. Telefon zůstává po dobu běhu odemčený, takže to dělejte jen na místě, kterému důvěřujete.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> poznává vaše soubory</string>
+  <string name="keep_counts">Pochopeno %1$s z %2$s souborů</string>
+  <string name="keep_time_left">Zbývající čas: %1$s</string>
+  <string name="keep_time_unknown">Odhaduje se, jak dlouho to potrvá</string>
+  <string name="keep_charging">Nabíjí se</string>
+  <string name="keep_on_battery">Nenabíjí se. Na nabíječce to jde rychleji.</string>
+  <string name="keep_unlocked">Obrazovka zůstává zapnutá a telefon odemčený, dokud se <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> učí. Nechávejte ho jen na místě, kterému důvěřujete.</string>
+  <string name="keep_tap_to_stop">Klepnutím kamkoli zastavíte</string>
+  <string name="keep_stop_done_title">Vše hotovo</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> se naučil všechny vaše soubory. Vyhledávání je teď zná.</string>
+  <string name="keep_stop_battery_title">Zastaveno: slabá baterie</string>
+  <string name="keep_stop_battery">Baterie má pod 20 procent. Připojte nabíječku a začněte znovu z obrazovky průběhu.</string>
+  <string name="keep_stop_hot_title">Zastaveno: telefon je teplý</string>
+  <string name="keep_stop_hot">Telefon se příliš zahřál, takže se <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zastavil, aby vychladl. Můžete začít znovu později.</string>
+  <string name="keep_stop_unplugged_title">Zastaveno: odpojena nabíječka</string>
+  <string name="keep_stop_unplugged">Připojte nabíječku zpět a začněte znovu z obrazovky průběhu.</string>
+  <string name="keep_stop_charger_title">Čeká se na nabíječku</string>
+  <string name="keep_stop_charger">Na baterii dělá <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jen lehkou práci a ta je hotová. Připojte nabíječku a začněte znovu.</string>
+  <string name="keep_stop_paused_title">Zastaveno: učení je pozastaveno</string>
+  <string name="keep_stop_paused">Otevřete obrazovku průběhu v <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, podívejte se proč a pokračujte.</string>
+  <string name="keep_screen_will_sleep">Obrazovka se teď sama vypne jako obvykle.</string>
+  <string name="keep_close">Zavřít</string>
+  <string name="section_photos_videos_count">Fotky a videa (%1$d)</string>
+  <string name="scope_add_files">Přidat soubory</string>
+  <string name="scope_added_files_one">Přidána 1 složka z vybraných souborů</string>
+  <string name="scope_added_files_many">Přidáno %1$d složek z vybraných souborů</string>
+  <string name="scope_added_files_partial">Přidána/y %1$d složka/y; přeskočeno %2$d nepodporovaných nebo cloudových souborů.</string>
+  <string name="scope_add_files_bad">Nepodařilo se přečíst složku těchto souborů. Vyberte soubory uložené v tomto zařízení, ne položky jen v cloudu.</string>
+  <string name="action_more_for_file">Další akce pro %1$s</string>
+  <string name="action_open_containing_folder">Otevřít nadřazenou složku</string>
+  <string name="action_copy_file_path">Kopírovat cestu k souboru</string>
+  <string name="action_open_with">Otevřít v programu…</string>
+  <string name="snack_path_copied">Cesta k souboru zkopírována</string>
+  <string name="snack_no_folder_app">Nebyl nalezen žádný správce souborů pro otevření této složky.</string>
+  <string name="report_copy">Kopírovat zprávu</string>
+  <string name="report_copied">Zpráva zkopírována</string>
+  <string name="player_play">Přehrát</string>
+  <string name="player_pause">Pozastavit</string>
+  <string name="player_rewind_10">Zpět o 10 sekund</string>
+  <string name="player_forward_10">Vpřed o 10 sekund</string>
+  <string name="player_jump_match">Přejít na %1$s</string>
+  <string name="player_open_external">Otevřít v aplikaci</string>
+  <string name="player_error">Tento soubor tu nelze přehrát.</string>
+  <string name="player_loading">Načítání přehrávání…</string>
+  <string name="player_seek_position">Pozice přehrávání</string>
+  <string name="action_preview">Náhled</string>
+  <string name="action_show_preview">Zobrazit náhled</string>
+  <string name="preview_loading">Načítání náhledu…</string>
+  <string name="preview_unavailable">Pro tento soubor není náhled dostupný.</string>
+  <string name="preview_empty">Tento soubor je prázdný.</string>
+  <string name="preview_truncated">Zobrazeno prvních %1$d řádků</string>
+  <string name="preview_bytes_truncated">Zobrazena první část tohoto souboru</string>
+  <string name="preview_rows_cols">%1$d řádků · %2$d sloupců</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> je zamknutý</string>
+  <string name="lock_body">Odemkněte otiskem prstu, obličejem, PINem nebo gestem telefonu.</string>
+  <string name="lock_button">Odemknout</string>
+  <string name="quick_device_locked">Pro hledání odemkněte telefon.</string>
+  <string name="lock_prompt_title">Odemknout <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Použijte zámek obrazovky telefonu</string>
+  <string name="settings_section_privacy">Soukromí</string>
+  <string name="privacy_lock_title">Zamknout <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Před zobrazením čehokoli žádat otisk prstu, obličej, PIN nebo gesto.</string>
+  <string name="privacy_lock_needs_screen_lock">Nejdřív nastavte zámek obrazovky telefonu (Nastavení, Zabezpečení). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> používá stejné odemykání.</string>
+  <string name="privacy_lock_on_prompt">Zapnout zámek <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Vypnout zámek <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Znovu zamknout po</string>
+  <string name="privacy_lock_after_now">Pokaždé</string>
+  <string name="privacy_lock_after_minutes">%1$d min</string>
+  <string name="privacy_lock_after_hint">Jak dlouho může <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zůstat na pozadí, než se zeptá znovu. Zamkne se také při vypnutí obrazovky.</string>
+  <string name="privacy_recents_title">Skrýt <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> v nedávných aplikacích</string>
+  <string name="privacy_recents_hint">Karta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bude v seznamu nedávných aplikací prázdná. Daň za to: jsou zablokované i snímky obrazovky <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="privacy_show_title">Zobrazit citlivé výsledky</string>
+  <string name="privacy_show_hint">Vypnuto: soubory označené jako citlivé a soubory v soukromých složkách zůstanou mimo výsledky i rychlý panel, dokud je neodemknete.</string>
+  <string name="privacy_show_prompt">Zobrazit citlivé výsledky</string>
+  <string name="privacy_pin_note">Kdokoli zná PIN vašeho telefonu, může zobrazit citlivé výsledky. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nemá vlastní PIN.</string>
+  <string name="privacy_no_screen_lock_note">Váš telefon nemá zámek obrazovky, takže kdokoli ho drží, může otevřít <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a vidět vše. Nastavte zámek obrazovky pro jeho ochranu.</string>
+  <string name="privacy_folders_title">Soukromé složky</string>
+  <string name="privacy_folders_hint">Vše v soukromé složce se bere jako citlivé. Na rozdíl od vyloučených složek se stále čte, takže po odemknutí v ní můžete hledat.</string>
+  <string name="privacy_folders_empty">Žádné soukromé složky.</string>
+  <string name="privacy_folders_add">Přidat soukromou složku</string>
+  <string name="privacy_folders_bad">Tuto složku nelze označit jako soukromou. Vyberte složku v hlavním úložišti telefonu.</string>
+  <string name="privacy_folders_remove">Přestat brát %1$s jako soukromou</string>
+  <string name="privacy_folders_remove_prompt">Odebrat soukromý stav složky</string>
+  <string name="onb_lock_title">Zamknout <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (volitelné)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> může před zobrazením čehokoli žádat otisk prstu, obličej, PIN nebo gesto telefonu, aby v něm nemohl hledat někdo, komu půjčíte telefon. Můžete to změnit v Nastavení.</string>
+  <string name="onb_lock_action">Zapnout zámek</string>
+  <string name="onb_lock_on">Zámek je zapnutý</string>
+  <string name="onb_lock_no_screen_lock">Váš telefon ještě nemá zámek obrazovky. Pro použití této funkce ho nastavte v Nastavení telefonu.</string>
+  <string name="privacy_hidden_chip">Skryto: %1$d</string>
+  <string name="privacy_hidden_action">Zobrazit</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">Je skryt %1$d citlivý výsledek. Dvojitým klepnutím odemknete a zobrazíte ho.</item>
+    <item quantity="few">Jsou skryty %1$d citlivé výsledky. Dvojitým klepnutím odemknete a zobrazíte je.</item>
+    <item quantity="many">Je skryto %1$d citlivého výsledku. Dvojitým klepnutím odemknete a zobrazíte je.</item>
+    <item quantity="other">Je skryto %1$d citlivých výsledků. Dvojitým klepnutím odemknete a zobrazíte je.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Citlivé výsledky zobrazeny</string>
+  <string name="privacy_shown_action">Skrýt</string>
+  <string name="privacy_reveal_title">Zobrazit citlivé výsledky</string>
+  <string name="privacy_reveal_subtitle">Použijte zámek obrazovky telefonu</string>
+  <string name="action_mark_sensitive">Označit jako citlivé</string>
+  <string name="action_unmark_sensitive">Není citlivé</string>
+  <string name="snack_marked_sensitive">Označeno jako citlivé. Teď je skryto z výsledků.</string>
+  <string name="snack_unmarked_sensitive">Už není citlivé.</string>
+  <string name="sensitive_share_title">Sdílet citlivou položku?</string>
+  <string name="sensitive_share_body">Označili jste toto jako citlivé. Příjemce si to může uložit a poslat dál.</string>
+  <string name="sensitive_share_confirm">Sdílet</string>
+  <string name="sensitive_copy_title">Kopírovat citlivou položku?</string>
+  <string name="sensitive_copy_body">Označili jste toto jako citlivé. Kamkoli ji vložíte, dostane samotný soubor.</string>
+  <string name="sensitive_copy_confirm">Kopírovat</string>
+  <string name="sensitive_cancel">Zrušit</string>
+  <string name="settings_section_previews">Náhledy</string>
+  <string name="settings_blur_title">Rozmazat soukromé náhledy</string>
+  <string name="settings_blur_hint">Automatické, takže se může splést. Rozmazává se jen malý obrázek; soubor se dál najde. Klepnutím na oko ho zobrazíte.</string>
+  <string name="settings_blur_panel_title">Rozmazat v rychlém hledání</string>
+  <string name="settings_blur_panel_hint">Automatické, takže se může splést. Zde je ve výchozím nastavení zapnuto, protože se panel otevírá přes jiné aplikace. Zobrazení fotky vyžaduje odemknutí telefonu.</string>
+  <string name="settings_blur_needs_pack">Vyžaduje doplněk \"Rozmazat soukromé náhledy\" níže. Dokud ho nepřidáte, nic se nerozmazává.</string>
+  <string name="action_show_picture">Zobrazit obrázek</string>
+  <string name="preview_hidden">náhled skryt, může být soukromý</string>
+  <string name="preview_checking">náhled skryt do kontroly</string>
+  <string name="quick_unlock_to_show">Pro zobrazení tohoto obrázku odemkněte telefon.</string>
+  <string name="quick_name">Rychlé hledání</string>
+  <string name="quick_shortcut_long">Rychlé hledání ve vašich souborech</string>
+  <string name="quick_widget_hint">Hledat ve vašich souborech</string>
+  <string name="quick_widget_description">Vyhledávací lišta, která otevře rychlé hledání <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> přes aktuální aplikaci.</string>
+  <string name="quick_hint">Hledat ve vašich souborech</string>
+  <string name="quick_close">Zavřít rychlé hledání</string>
+  <string name="quick_clear">Vymazat</string>
+  <string name="quick_nothing">Pro „%1$s“ nebylo nic nalezeno.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> se vaše soubory stále učí, takže se to může změnit.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vaše soubory ještě nepřečetl. Otevřete <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a začněte.</string>
+  <string name="quick_open_findr">Otevřít <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Hledání podle významu…</string>
+  <string name="quick_copied">Zkopírováno. Vložte to do chatu.</string>
+  <string name="quick_copy_failed">Tento soubor se nepodařilo zkopírovat.</string>
+  <string name="quick_no_app">Žádná aplikace neumí tento soubor otevřít.</string>
+  <string name="quick_add_tile_title">Přidat Rychlé hledání do rychlého nastavení?</string>
+  <string name="quick_add_tile_body">Pak můžete prohledávat své soubory z jakékoli aplikace dvěma přejetími.</string>
+  <string name="quick_add_tile_yes">Přidat dlaždici</string>
+  <string name="quick_add_tile_no">Teď ne</string>
+  <string name="quick_widget_hint_expanded">Hledat fotky, PDF, hlas…</string>
+  <string name="quick_widget_chip_photos">Fotky</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Snímky</string>
+  <string name="quick_widget_chip_voice">Hlas</string>
+  <string name="quick_widget_chip_video">Video</string>
+  <string name="quick_full_app">Celá aplikace</string>
+  <string name="quick_settings_card_title">Hledejte z domovské obrazovky</string>
+  <string name="quick_settings_card_body">Přidejte na domovskou obrazovku vyhledávací lištu a najděte fotky, účtenky i poznámky z jakékoli aplikace.</string>
+  <string name="quick_settings_add_widget">Přidat na domovskou obrazovku</string>
+  <string name="quick_settings_add_tile">Přidat dlaždici rychlého nastavení</string>
+  <string name="quick_settings_pin_manual_hint">Dlouze podržte domovskou obrazovku, otevřete Widgety a vyberte <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Podívejte se na domovskou obrazovku a umístěte vyhledávací lištu.</string>
+  <string name="quick_settings_tile_added">Dlaždice rychlého hledání přidána.</string>
+  <string name="quick_share_action">Sdílet</string>
+  <string name="quick_calc_label">Výsledek</string>
+  <string name="quick_calc_copy">Kopírovat</string>
+  <string name="quick_calc_copied">Zkopírováno</string>
+  <string name="settings_storage_remove_named">Odebrat <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Zobrazit celý text: <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Skrýt celý text: <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Problém</string>
+  <string name="action_find_similar">Najít podobné</string>
+  <string name="action_find_similar_help">Najít podobné zobrazí fotky, které vypadají jako tahle.</string>
+  <string name="similar_chip">Podobné %1$s</string>
+  <string name="similar_remove">Přestat hledat podobné</string>
+  <string name="similar_nothing_body">Nic ve vašich souborech zatím nevypadá jako %1$s.</string>
+  <string name="sort_best">Nejlepší shoda</string>
+  <string name="sort_newest">Datum změny (nejnovější)</string>
+  <string name="sort_oldest">Datum změny (nejstarší)</string>
+  <string name="sort_created_newest">Datum vytvoření (nejnovější)</string>
+  <string name="sort_created_oldest">Datum vytvoření (nejstarší)</string>
+  <string name="sort_largest">Největší</string>
+  <string name="sort_smallest">Nejmenší</string>
+  <string name="sort_name">Od A do Z</string>
+  <string name="sort_chip_best">Shoda</string>
+  <string name="sort_chip_newest">Nejnovější</string>
+  <string name="sort_chip_oldest">Nejstarší</string>
+  <string name="sort_chip_created_newest">Vytvořeno</string>
+  <string name="sort_chip_created_oldest">Vytvořeno</string>
+  <string name="sort_chip_largest">Největší</string>
+  <string name="sort_chip_smallest">Nejmenší</string>
+  <string name="sort_chip_name">Název</string>
+  <string name="sort_group">Seřadit podle</string>
+  <string name="subtype_group">Typ souboru</string>
+  <string name="subtype_all">Všechny typy</string>
+  <string name="subtype_remove">Odebrat filtr typu souboru</string>
+  <string name="subtype_spreadsheet_menu">Excel a CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Text a Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Text / MD</string>
+  <string name="subtype_code_menu">Kód a data (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Kód / Data</string>
+  <string name="view_mode_group">Režim zobrazení</string>
+  <string name="view_grid">Mřížka</string>
+  <string name="view_list">Seznam</string>
+  <string name="label_modified_short">Zm. %1$s</string>
+  <string name="label_created_short">Vytv. %1$s</string>
+  <string name="date_any_time">Datum</string>
+  <string name="date_group">Datum</string>
+  <string name="date_today">Dnes</string>
+  <string name="date_yesterday">Včera</string>
+  <string name="date_this_week">Tento týden</string>
+  <string name="date_last_week">Minulý týden</string>
+  <string name="date_this_month">Tento měsíc</string>
+  <string name="date_last_month">Minulý měsíc</string>
+  <string name="date_this_year">Letos</string>
+  <string name="date_last_year">Loni</string>
+  <string name="date_weekend">Minulý víkend</string>
+  <string name="date_last_night">Včera v noci</string>
+  <string name="date_this_morning">Dnes ráno</string>
+  <string name="date_this_afternoon">Dnes odpoledne</string>
+  <string name="date_this_evening">Dnes večer</string>
+  <string name="date_yesterday_morning">Včera ráno</string>
+  <string name="date_yesterday_afternoon">Včera odpoledne</string>
+  <string name="date_yesterday_evening">Včera večer</string>
+  <string name="date_pick_range">Vybrat data…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Odebrat filtr data</string>
+  <string name="date_from_words">%1$s, z vašich hledaných slov</string>
+  <string name="date_picker_title">Vyberte první a poslední den</string>
+  <string name="date_picker_ok">Použít</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Poslední %d den</item>
+    <item quantity="few">Poslední %d dny</item>
+    <item quantity="many">Posledních %d dne</item>
+    <item quantity="other">Posledních %d dnů</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Poslední %d týden</item>
+    <item quantity="few">Poslední %d týdny</item>
+    <item quantity="many">Posledních %d týdne</item>
+    <item quantity="other">Posledních %d týdnů</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Poslední %d měsíc</item>
+    <item quantity="few">Poslední %d měsíce</item>
+    <item quantity="many">Posledních %d měsíce</item>
+    <item quantity="other">Posledních %d měsíců</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Poslední %d rok</item>
+    <item quantity="few">Poslední %d roky</item>
+    <item quantity="many">Posledních %d roku</item>
+    <item quantity="other">Posledních %d let</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">Před %d dnem</item>
+    <item quantity="few">Před %d dny</item>
+    <item quantity="many">Před %d dne</item>
+    <item quantity="other">Před %d dny</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">Před %d týdnem</item>
+    <item quantity="few">Před %d týdny</item>
+    <item quantity="many">Před %d týdne</item>
+    <item quantity="other">Před %d týdny</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">Před %d měsícem</item>
+    <item quantity="few">Před %d měsíci</item>
+    <item quantity="many">Před %d měsíce</item>
+    <item quantity="other">Před %d měsíci</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">Před %d rokem</item>
+    <item quantity="few">Před %d lety</item>
+    <item quantity="many">Před %d roku</item>
+    <item quantity="other">Před %d lety</item>
+  </plurals>
+  <string name="action_select">Vybrat</string>
+  <plurals name="select_count">
+    <item quantity="one">Vybráno %d</item>
+    <item quantity="few">Vybráno %d</item>
+    <item quantity="many">Vybráno %d</item>
+    <item quantity="other">Vybráno %d</item>
+  </plurals>
+  <string name="select_all">Vybrat vše</string>
+  <string name="select_none">Nevybrat nic</string>
+  <string name="select_exit">Ukončit výběr</string>
+  <string name="select_share_limit">Najednou můžete sdílet nejvýše %d souborů.</string>
+  <string name="sensitive_share_body_many">Některé z nich jsou označené jako citlivé. Příjemce si je může uložit a poslat dál.</string>
+  <string name="sensitive_copy_body_many">Některé z nich jsou označené jako citlivé. Kamkoli je vložíte, dostane samotné soubory.</string>
+  <string name="snack_marked_sensitive_many">Označeno jako citlivé. Teď jsou skryty z výsledků.</string>
+  <string name="snack_unmarked_sensitive_many">Označení zrušeno. Znovu se mohou zobrazovat ve výsledcích.</string>
+  <string name="nothing_in_dates">V období %1$s nebylo nic nalezeno. Zkuste jiné datum.</string>
+  <string name="pack_speech_lg_name">Řeč v lugandě</string>
+  <string name="pack_speech_nyn_name">Řeč v runyankole</string>
+  <string name="pack_speech_ach_name">Řeč v acholi</string>
+  <string name="pack_speech_sw_name">Řeč ve svahilštině</string>
+  <string name="pack_speech_xog_name">Řeč v lusoga (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Svahilština</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Najde, co zaznělo v hlasových poznámkách a videích v jazyce %1$s, které anglické vyhledávání řeči nepřečte. V našich testech byla správná hlasová poznámka první v %2$d%% případů oproti %3$d%% bez něj.</string>
+  <string name="pack_speech_language_cost">Neanglickou řeč čte podruhé, takže se tyto soubory zpracovávají déle, a není to bezchybné: počítejte s občasnými chybami ve slovech. Anglická řeč se čte přesně jako dřív. Jeden jazyk řeči najednou; paměť navíc potřebuje jen při práci.</string>
+  <string name="switch_on">Zapnuto</string>
+  <string name="switch_off">Vypnuto</string>
+  <string name="language_title">Vyberte si jazyk</string>
+  <string name="language_intro">Obrazovky aplikace <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> budou v tomto jazyce. Později ho můžete změnit v Nastavení.</string>
+  <string name="language_system">Jazyk telefonu</string>
+  <string name="language_system_hint">Řídí se nastavením telefonu</string>
+  <string name="language_preview">Náhled</string>
+  <string name="settings_language">Jazyk</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">Zatím %1$d · význam za chvilku</item>
+    <item quantity="few">Zatím %1$d · význam za chvilku</item>
+    <item quantity="many">Zatím %1$d · význam za chvilku</item>
+    <item quantity="other">Zatím %1$d · význam za chvilku</item>
+  </plurals>
+  <string name="search_status_words">Slova hned · význam za chvilku</string>
+  <plurals name="search_status_found">
+    <item quantity="one">Nalezeno %1$d</item>
+    <item quantity="few">Nalezeno %1$d</item>
+    <item quantity="many">Nalezeno %1$d</item>
+    <item quantity="other">Nalezeno %1$d</item>
+  </plurals>
+  <string name="action_share_file">Sdílet %1$s</string>
+  <string name="action_copy_file">Kopírovat %1$s</string>
+  <string name="preview_hidden_words">Vypadá soukromě · klepnutím zobrazíte</string>
+  <string name="preview_checking_words">Kontrola · klepnutím zobrazíte</string>
+  <string name="filter_group">Jaké soubory zobrazit</string>
+  <string name="typing_learning">Stále se učí: %1$s z %2$s · může se objevit víc výsledků</string>
+  <string name="typing_learning_charger">Stále se učí: %1$s z %2$s · zbytek při nabíjení</string>
+  <string name="typing_learning_paused">Zatím naučeno %1$s z %2$s · může se objevit víc výsledků</string>
+  <string name="settings_colours">Barvy</string>
+  <string name="colours_sunlight">Sluneční světlo</string>
+  <string name="colours_sunlight_hint">Teplý papír a jedna žlutá, dobře čitelné na ostrém slunci.</string>
+  <string name="colours_wallpaper">Barvy tapety</string>
+  <string name="colours_wallpaper_hint">Přebírá barvy z vaší tapety a mění se s ní.</string>
+  <string name="settings_brightness">Světlý nebo tmavý</string>
+  <string name="strip_group">Snímky z videa kolem %1$s</string>
+  <string name="strip_open_at">Otevřít video v čase %1$s</string>
+  <string name="strip_open_at_match">Otevřít video v čase %1$s, nalezený okamžik</string>
+  <string name="strip_peek_label">Zobrazit snímky kolem tohoto okamžiku</string>
+  <string name="strip_peek_around">Kolem %1$s</string>
+  <string name="strip_peek_hint">Klepnutím na snímek otevřete video na daném místě.</string>
+</resources>

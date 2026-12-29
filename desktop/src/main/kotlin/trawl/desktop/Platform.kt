@@ -57,6 +57,25 @@ object Platform {
     return "$path --quick"
   }
 
+  /**
+   * Executable path used in local MCP client configs (`Trawl --mcp`), preferring jpackage's launcher, then the running Trawl binary,
+   * then the standard per-OS installed location.
+   */
+  fun mcpExecutablePath(
+    os: Os = this.os,
+    appPath: String? = System.getProperty("jpackage.app-path"),
+    running: String? = runCatching { ProcessHandle.current().info().command().orElse(null) }.getOrNull(),
+    env: Map<String, String> = System.getenv(),
+  ): String {
+    appPath?.takeIf { it.isNotBlank() }?.let { return it }
+    running?.takeIf { File(it).name.removeSuffix(".exe").equals("Trawl", ignoreCase = true) }?.let { return it }
+    return when (os) {
+      Os.MAC -> "/Applications/Trawl.app/Contents/MacOS/Trawl"
+      Os.WINDOWS -> env["LOCALAPPDATA"]?.takeIf { it.isNotBlank() }?.let { "$it\\Programs\\Trawl\\Trawl.exe" } ?: "Trawl.exe"
+      Os.LINUX -> "/opt/trawl/bin/Trawl"
+    }
+  }
+
   private fun readUserDirs(home: File): String? = runCatching { File(home, ".config/user-dirs.dirs").takeIf { it.isFile }?.readText() }.getOrNull()
 
   /** [videos] and [music] are where the first-run list finds the videos and recordings the Video and Audio boxes read (Movies on a Mac). */
@@ -82,7 +101,7 @@ object Platform {
     Os.LINUX -> listOf(
       "dbus-send", "--session", "--print-reply", "--dest=org.freedesktop.FileManager1", "--type=method_call",
       "/org/freedesktop/FileManager1", "org.freedesktop.FileManager1.ShowItems",
-      "array:string:${File(path).toURI().toASCIIString().replaceFirst("file:/", "file:///")}", "string:",
+      "array:string:${File(path).toURI().toASCIIString().replaceFirst("file:/", "file:///").replace(",", "%2C")}", "string:",
     )
   }
 
@@ -99,6 +118,18 @@ object Platform {
 
   /** Opens a link (a `mailto:` one, for the report email) with the system's default app for it. False when nothing could be started. */
   fun openUri(uri: String): Boolean = run(openCommand(uri), exitMatters = os != Os.WINDOWS)
+
+  /** Hands an external web URL to the system's default browser (zero network sockets opened inside Trawl, D43). */
+  fun openBrowser(url: String): Boolean {
+    val viaDesktop = runCatching {
+      val d = java.awt.Desktop.getDesktop()
+      if (java.awt.Desktop.isDesktopSupported() && d.isSupported(java.awt.Desktop.Action.BROWSE)) {
+        d.browse(java.net.URI(url))
+        true
+      } else false
+    }.getOrDefault(false)
+    return viaDesktop || openUri(url)
+  }
 
   fun open(file: File): Boolean = run(openCommand(file.absolutePath), exitMatters = os != Os.WINDOWS)
 

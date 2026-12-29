@@ -56,6 +56,9 @@ class PrivateLookTest {
   @Test fun rankingNeverSeesTheScore() {
     val allowed = setOf(
       "core/Model.kt", "core/PrivateLook.kt", "index/IndexStore.kt", "index/Schema.kt", "ui/common/PreviewBlur.kt",
+      // Clean UI snapshot cache stores blur metadata for duplicate-review thumbnails; Searcher uses `looksPrivate`
+      // strictly for the opt-in MCP `excludePrivateBlurred` hard filter (never for scoring or ranking).
+      "clean/CleanSnapshotCache.kt", "search/Searcher.kt",
     )
     val root = File("src/main/java/com/craneai/findr")
     // The shared engine moved to :core: the same package tree under its own source roots.
@@ -71,12 +74,15 @@ class PrivateLookTest {
       // The writing side: the passes and scorer that produce the score and the engine that runs them.
       .filter { it !in setOf("engine/PrivacyPass.kt", "engine/PrivateScorer.kt", "engine/FindrEngine.kt", "engine/IndexWorker.kt") }
     assertEquals("the score is read outside the blur code: $offenders", emptyList<String>(), offenders)
-    val searchSide = roots.flatMap { r -> File(r, "search").walkTopDown().filter { it.isFile }.filter { "looksPrivate" in it.readText() }.toList() }
+    // Fusion & ranking math must never read looksPrivate; Searcher may reference it ONLY behind `excludePrivateBlurred`.
+    val searchSide = roots.flatMap { r ->
+      File(r, "search").walkTopDown().filter { it.isFile && it.name != "Searcher.kt" }.filter { "looksPrivate" in it.readText() }.toList()
+    }
     assertEquals(emptyList<File>(), searchSide)
     // Blur until scored: "not scored yet" is the same kind of fact. It may blur a thumbnail (and ask for a score), nothing else.
     val unscoredReaders = roots.flatMap { r ->
       r.walkTopDown().filter { it.isFile && it.extension == "kt" }.filter { "privacyUnscored" in it.readText() }.map { it.relativeTo(r).path }.toList()
-    }.filter { it !in setOf("core/Model.kt", "index/IndexStore.kt", "ui/common/PreviewBlur.kt", "ui/common/Thumbnail.kt") }
+    }.filter { it !in setOf("core/Model.kt", "index/IndexStore.kt", "ui/common/PreviewBlur.kt", "ui/common/Thumbnail.kt", "clean/CleanSnapshotCache.kt") }
     assertEquals("\"not scored yet\" is read outside the blur code: $unscoredReaders", emptyList<String>(), unscoredReaders)
   }
 }

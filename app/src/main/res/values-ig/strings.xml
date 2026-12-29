@@ -1,0 +1,882 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Akwụkwọ</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Foto</string>
+  <string name="kind_screenshot">Foto ihuenyo</string>
+  <string name="kind_video">Vidiyo</string>
+  <string name="kind_audio">Ụda</string>
+  <string name="kind_other">Faịlụ</string>
+  <string name="filter_all">Niile</string>
+  <string name="filter_photos">Foto</string>
+  <string name="filter_screenshots">Foto ihuenyo</string>
+  <string name="filter_videos">Vidiyo</string>
+  <string name="filter_documents">Akwụkwọ</string>
+  <string name="filter_audio">Ụda</string>
+  <string name="kind_plural_screenshots">Foto ihuenyo</string>
+  <string name="kind_plural_photos">Foto</string>
+  <string name="kind_plural_documents">Akwụkwọ na PDF</string>
+  <string name="kind_plural_videos">Vidiyo</string>
+  <string name="kind_plural_audio">Ụda</string>
+  <string name="section_photos_videos">Foto na vidiyo</string>
+  <string name="section_documents_text">Akwụkwọ na ederede</string>
+  <string name="section_recent_documents">Akwụkwọ ndị ọhụrụ</string>
+  <string name="section_recent_photos_videos">Foto na vidiyo ndị ọhụrụ</string>
+  <string name="badge_page">ih. %1$d</string>
+  <string name="badge_at_time">na %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="other">Ihu akwụkwọ %d</item>
+  </plurals>
+  <string name="action_open">Mepee</string>
+  <string name="action_share">Kekọrịta</string>
+  <string name="action_copy">Detuo</string>
+  <string name="action_show_folder">Gosi na fọlda</string>
+  <string name="action_more">Omume ndị ọzọ</string>
+  <string name="snack_copied">Edetuola ya</string>
+  <string name="meter_title_not_started">Ọ malitebeghị ịgụ</string>
+  <string name="meter_title_scanning">Na-eleba anya n\'ekwentị gị</string>
+  <string name="meter_title_indexing">Na-amụ faịlụ gị</string>
+  <string name="meter_title_needs_models">Na-eche mọdelụ ọchụchọ</string>
+  <string name="meter_title_up_to_date">Ihe niile adịla ọhụrụ</string>
+  <string name="meter_title_error">Ihe adịghị mma mere</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga-amalite ozugbo ọ hụrụ faịlụ gị.</string>
+  <string name="meter_sub_scanning">Ahụla faịlụ %1$s ruo ugbu a.</string>
+  <string name="meter_sub_names_first">Aha na okwu mbụ, ka i wee nwee ike ịchọ ugbu a.</string>
+  <string name="meter_sub_progress_eta">Aghọtala %1$s n\'ime %2$s · ihe dị ka %3$s fọrọ</string>
+  <string name="meter_sub_progress_estimating">Aghọtala %1$s n\'ime %2$s · na-agbakọ oge fọrọ</string>
+  <string name="meter_sub_needs_charger">Aha na okwu ugbu a. Ịghọta ihe ọ pụtara na-amalite mgbe ị na-achaji.</string>
+  <string name="meter_sub_needs_models">Aha na okwu na-arụ ọrụ ugbu a. Ịghọta ihe ọ pụtara na-amalite ozugbo mọdelụ dị n\'ekwentị gị.</string>
+  <string name="meter_sub_reembed">Na-emelite foto maka mọdelụ ọhụrụ: %1$s n\'ime %2$s. Ọchụchọ ka na-arụ ọrụ.</string>
+  <string name="meter_sub_reembed_eta">Na-emelite foto maka mọdelụ ọhụrụ: %1$s n\'ime %2$s · ihe dị ka %3$s fọrọ</string>
+  <string name="meter_sub_reembed_battery">Na-emelite foto maka mọdelụ ọhụrụ: %1$s n\'ime %2$s. Ndị fọdụrụ ga-aga n\'ihu mgbe ị na-achaji.</string>
+  <string name="meter_sub_light_reading">Na-agụ foto gị maka ọchụchọ ngwa ngwa. Ogo zuru oke ga-agwụ mgbe ị na-achaji.</string>
+  <string name="meter_sub_light_done">Enwere ike ịchọ ihe niile ugbu a. Ogo zuru oke ga-agwụ mgbe ị na-achaji.</string>
+  <string name="meter_sub_paused">Aghọtala %1$s n\'ime %2$s. Ọchụchọ ka na-arụ ọrụ.</string>
+  <string name="meter_sub_up_to_date">Faịlụ %1$s dị njikere maka ọchụchọ.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="other">Faịlụ %1$s dị njikere maka ọchụchọ. Enweghị ike ịgụ %2$d, mana ị ka nwere ike ịchọta ha site n\'aha.</item>
+  </plurals>
+  <string name="meter_sub_error">Pịa maka nkọwa.</string>
+  <string name="meter_a11y">%1$s. %2$s. Aghọtala pasent %3$d.</string>
+  <string name="meter_open_details">Gosi nkọwa ọgụgụ</string>
+  <string name="pause_not_charging">Na-eche chaja</string>
+  <string name="pause_not_charging_detail">Ịgụ ihe niile n\'ogo zuru oke na-eji batrị dị ukwuu, yabụ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-eme akụkụ ahụ mgbe ekwentị na-achaji. Ọchụchọ na-arụ ọrụ ka ọ dị ugbu a.</string>
+  <string name="pause_too_hot">Na-ajụ oyi</string>
+  <string name="pause_too_hot_detail">Ekwentị na-ekpo ọkụ, yabụ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-ezu ike iji chebe ya. Ọ ga-aga n\'ihu n\'onwe ya ozugbo ekwentị jụrụ oyi.</string>
+  <string name="pause_battery_low">Batrị dị ala</string>
+  <string name="pause_battery_low_detail">Batrị dị n\'okpuru 30%%, yabụ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-agụ naanị aha na okwu iji chekwaa nke fọdụrụ. Ọ ga-aga n\'ihu n\'onwe ya ozugbo ekwentị malitere ịchaji.</string>
+  <string name="pause_user">Ị kwụsịrị ya</string>
+  <string name="pause_user_detail">Akwụsịla ọgụgụ. Ọchụchọ ka na-arụ ọrụ n\'ihe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mụtarala ruo ugbu a.</string>
+  <string name="pause_no_permission">Chọrọ ikike ịbanye na faịlụ gị</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> enweghị ike ịhụ faịlụ gị ruo mgbe ị nyere ikike faịlụ niile. Ọ na-agụ ha naanị ma ọ naghị agbanwe ihe ọ bụla.</string>
+  <string name="pause_storage_low">Nchekwa ekwentị fọrọ nke nta ka ọ juo</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> chọrọ ntakịrị ohere iji debe ndepụta ya. Hapụ ntakịrị ohere ka ọ gaa n\'ihu.</string>
+  <string name="action_pause">Kwụsị nwa oge</string>
+  <string name="action_resume">Gaa n\'ihu</string>
+  <string name="action_read_on_battery">Gụọ na batrị n\'agbanyeghị</string>
+  <string name="action_allow_access">Nye ikike</string>
+  <string name="action_free_space">Hapụ ohere</string>
+  <string name="action_retry">Nwaa ọzọ</string>
+  <string name="eta_under_minute">n\'okpuru otu nkeji</string>
+  <string name="eta_minutes">nkeji %d</string>
+  <string name="eta_hours_single">awa %d</string>
+  <string name="eta_hours_range">awa %1$d ruo %2$d</string>
+  <string name="eta_while_charging">%1$s na chaja</string>
+  <string name="sheet_title">Na-agụ faịlụ gị</string>
+  <string name="sheet_detail_up_to_date">Faịlụ ọ bụla <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nwere ike ịhụ dị njikere. A na-eweta ndị ọhụrụ ozugbo ha pụtara.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-eme ndepụta faịlụ gị. Nke a na-ewe otu nkeji ma ọ bụ abụọ.</string>
+  <string name="sheet_detail_light_on_battery">A na-agụ aha na okwu ugbu a ma foto na-enweta nlele ngwa ngwa, yabụ ọchụchọ na-arụ ọrụ ugbu a. Ogo zuru oke, nke na-enye nsonaazụ kacha mma, ga-agwụ mgbe ekwentị na-achaji.</string>
+  <string name="sheet_detail_needs_charger">A na-agụ aha na okwu ugbu a, yabụ ọchụchọ na-arụ ọrụ ugbu a. Ịghọta ihe foto na akwụkwọ na-ekwu maka ya na-amalite mgbe ekwentị na-achaji.</string>
+  <string name="sheet_detail_needs_models">A na-agụ aha na okwu ugbu a, yabụ ọchụchọ na-arụ ọrụ ugbu a. Ịghọta ihe foto na akwụkwọ na-ekwu maka ya na-amalite ozugbo mọdelụ ọchụchọ dị n\'ekwentị. Ịchaji agaghị amalite ya tupu mgbe ahụ.</string>
+  <string name="sheet_detail_indexing">Aha na okwu na-abụ ụzọ, yabụ ọchụchọ na-arụ ọrụ ozugbo. Ịghọta ihe foto na akwụkwọ na-ekwu maka ya na-ewe ogologo oge, ọ kacha mma ime ya n\'abalị na chaja.</string>
+  <string name="sheet_detail_error">Ọgụgụ kwụsịrị na mberede. Nsonaazụ gị ndị gara aga dị nchebe.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> amalitebeghị ịgụ.</string>
+  <string name="sheet_by_kind">Site n\'ụdị faịlụ</string>
+  <string name="sheet_reading_now">Na-agụ ugbu a</string>
+  <string name="sheet_resumes_by_itself">Na-aga n\'ihu n\'onwe ya mgbe edoziri nke a.</string>
+  <string name="level_searchable">Enwere ike ịchọ site n\'aha na okwu</string>
+  <string name="level_searchable_hint">Ngwa ngwa. Na-enyere gị aka ịchọta faịlụ site n\'ihe edere n\'ime ya.</string>
+  <string name="level_understood">Aghọtara site n\'ihe ọ pụtara</string>
+  <string name="level_understood_hint">Nwayọọ. Na-enyere gị aka ịchọta faịlụ site n\'ihe ọ na-ekwu maka ya.</string>
+  <string name="level_quicklook">Nlele ngwa ngwa: foto na vidiyo</string>
+  <string name="level_quicklook_hint">Ngwa ngwa. Obere mọdelụ na-achọta foto site n\'ihe dị n\'ime ha, maka ọchụchọ n\'asụsụ Bekee. Nkọwa zuru oke na-anọchi ya ka a na-aghọta foto ọ bụla.</string>
+  <string name="meter_quicklook">Nlele ngwa ngwa: foto %1$s n\'ime %3$s · Nkọwa zuru oke: %2$s n\'ime %3$s</string>
+  <string name="level_a11y">%1$s: %2$s n\'ime %3$s</string>
+  <string name="count_of">%1$s n\'ime %2$s</string>
+  <string name="stat_time_left">Oge fọrọ</string>
+  <string name="stat_speed">Ọsọ</string>
+  <string name="stat_index_size">Nha ndepụta</string>
+  <string name="stat_model_size">Nha mọdelụ</string>
+  <string name="stat_when_charging">Na-amalite na chaja</string>
+  <string name="stat_estimating">Na-agbakọ ya</string>
+  <string name="stat_measuring">Na-atụ ya</string>
+  <string name="stat_done">Emechaala</string>
+  <string name="stat_rate_value">faịlụ %1$s/awa</string>
+  <string name="onb_next">Ọzọ</string>
+  <string name="onb_back">Azụ</string>
+  <string name="onb_start">Malite <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> chọrọ ikike faịlụ niile tupu ya amalite</string>
+  <string name="onb_allow_access">Nye ikike faịlụ</string>
+  <string name="onb_page_of">Nzọụkwụ %1$d n\'ime %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-achọta akwụkwọ, foto na foto ihuenyo gị site n\'ihe ha na-ekwu na ihe ha na-egosi.</string>
+  <string name="welcome_point_ai_body">AI nke na-aghọta faịlụ gị na-arụ ọrụ n\'ekwentị a. A naghị ezipụ ihe ọ bụla na sava.</string>
+  <string name="welcome_point_reads_title">Na-agụ naanị faịlụ gị</string>
+  <string name="welcome_point_reads_body">Ọ naghị agbanwe, ebugharị ma ọ bụ ehichapụ ihe ọ bụla. Ị nwere ike ihichapụ ihe ọ mụtara n\'oge ọ bụla.</string>
+  <string name="onb_choose_folders">Họrọ fọlda</string>
+  <string name="onb1_eyebrow">Nzuzo site n\'ichepụta</string>
+  <string name="onb1_title">Faịlụ gị anaghị ahapụ ekwentị a.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-achọta akwụkwọ, PDF, foto ihuenyo, foto, miim na vidiyo site n\'ihe ha na-ekwu na ihe ha na-egosi. Ihe niile na-eme ebe a, n\'ekwentị a.</string>
+  <string name="onb1_point_internet_title">Enweghị ikike ịntanetị</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> enweghị ike ijikọ na ịntanetị ma ọlị. Android n\'onwe ya na-egbochi ya izipụ ihe ọ bụla.</string>
+  <string name="onb1_point_model_title">AI bi n\'ekwentị gị</string>
+  <string name="onb1_point_model_body">Mọdelụ nke na-aghọta faịlụ gị, EmbeddingGemma 2 nke Google, na-arụ ọrụ n\'ekwentị a. A naghị ezipụ ihe ọ bụla na sava ka a ghọta ya.</string>
+  <string name="onb1_point_delete_title">Ị nọ n\'ọchịchị</string>
+  <string name="onb1_point_delete_body">Mafee fọlda ọ bụla, ma ọ bụ hichapụ ihe niile <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mụtara, mgbe ọ bụla ọ masịrị gị.</string>
+  <string name="onb2_eyebrow">Ihe na-esote</string>
+  <string name="onb2_title">Ọchụchọ na-arụ ọrụ n\'ime nkeji. Ịghọta na-ewe otu abalị.</string>
+  <string name="onb2_step1_title">N\'ime nkeji ole na ole</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-eme ndepụta faịlụ gị ma mụta aha ha na okwu dị n\'ime ha. Ị nwere ike ịchọ ozugbo.</string>
+  <string name="onb2_step2_title">N\'awa ndị na-abịa</string>
+  <string name="onb2_step2_body">Mgbe ahụ ọ na-amụta ihe foto na akwụkwọ ọ bụla na-ekwu maka ya, ka ọchụchọ dị ka “risitị ụgwọ ụlọ akwụkwọ” wee chọta nke ziri ezi ọ bụrụgodị na okwu ndị ahụ adịghị n\'ime ya. Nke a bụ ọrụ nwayọọ maka ekwentị.</string>
+  <string name="onb2_step3_title">Kachasị mgbe ọ na-achaji</string>
+  <string name="onb2_step3_body">Iji chekwaa batrị gị, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-eme akụkụ nwayọọ na chaja. Hapụ ya ka ọ chajịa otu abalị niile. Ị nwere ike ilele ọganihu, kwụsị, ma ọ bụ gbanwee nke a n\'oge ọ bụla.</string>
+  <string name="onb3_eyebrow">Ikike abụọ</string>
+  <string name="onb3_title">Kwe ka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hụ faịlụ gị</string>
+  <string name="onb3_files_title">Ikike faịlụ niile</string>
+  <string name="onb3_files_body">Dị mkpa iji hụ faịlụ na fọlda ọ bụla, dị ka akwụkwọ WhatsApp. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-agụ naanị. Ọ naghị agbanwe, ebugharị ma ọ bụ ehichapụ ihe ọ bụla.</string>
+  <string name="onb3_files_action">Mepee ntọala</string>
+  <string name="onb3_files_granted">Ekwere</string>
+  <string name="onb3_files_hint">Na ndepụta nke mepere, gbanye “Nye ikike ijikwa faịlụ niile”, wee lọghachi.</string>
+  <string name="onb3_notif_title">Ọkwa (nhọrọ)</string>
+  <string name="onb3_notif_body">Naanị ka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> wee gwa gị mgbe ọ gụchara. Ọ dịghị ihe ọzọ.</string>
+  <string name="onb3_notif_action">Kwe</string>
+  <string name="onb3_notif_granted">Ekwere</string>
+  <string name="onb4_eyebrow">Mgbakwunye nhọrọ</string>
+  <string name="onb4_title">Tinye mgbakwunye?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-arụ ọrụ n\'enweghị ndị a. Nke ọ bụla na-eme ka otu ihe dị mma karị. Nke ọ bụla bụ faịlụ ị na-edetu n\'ime Nbudata, n\'ihi na <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> anaghị aga n\'ịntanetị.</string>
+  <string name="onb4_add">Tinye</string>
+  <string name="onb4_not_now">Ọ bụghị ugbu a</string>
+  <string name="onb4_added">Etinyela ya</string>
+  <string name="onb4_skipped">Amafere ya. Ị nwere ike itinye ya ma emechaa.</string>
+  <string name="onb4_footer">Ị nwere ike ịgbanwe nke a ma emechaa na Ntọala → Mgbakwunye.</string>
+  <string name="search_hint">Chọọ faịlụ gị</string>
+  <string name="search_hint_a11y">Chọọ faịlụ gị site n\'ihe ha na-ekwu ma ọ bụ na-egosi</string>
+  <string name="search_clear">Hichapụ ọchụchọ</string>
+  <string name="search_searching">Na-achọ</string>
+  <string name="search_settings">Ntọala</string>
+  <string name="search_nothing_title">Ahụghị ihe ọ bụla</string>
+  <string name="search_nothing_body">Ọ dịghị faịlụ dabara na “%1$s”.</string>
+  <string name="search_nothing_try_all">Nwaa okwu ole na ole ma ọ bụ ndị dị iche, ma ọ bụ chọọ Niile.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ka na-amụ faịlụ gị, yabụ nke a nwere ike ịgbanwe. Nwaa ọzọ n\'oge dị nso.</string>
+  <string name="search_repairing_note">Ọchụchọ na-edozi onwe ya. Aha na okwu ka na-arụ ọrụ; ọchụchọ site n\'ihe ọ pụtara ga-alọghachi n\'ime nkeji ole na ole.</string>
+  <string name="search_incomplete_note">Aha na okwu na-arụ ọrụ ugbu a. A ka na-amụ ọchụchọ ihe ọ pụtara, yabụ ndakọrịta ndị ọzọ nwere ike ịpụta.</string>
+  <string name="search_incomplete_note_charger">Aha na okwu na-arụ ọrụ ugbu a. Ọchụchọ site n\'ihe ọ pụtara (dị ka “boda” maka foto ọgba tum tum) na-amalite ozugbo ekwentị malitere ịchaji.</string>
+  <string name="search_weak_toggle">Ndakọrịta ndị na-adịghị ike (%1$d)</string>
+  <string name="search_weak_only">Enweghị ndakọrịta siri ike. Ndị a bụ ndị kacha nso.</string>
+  <string name="search_weak_expand">Gosi ndakọrịta ndị na-adịghị ike</string>
+  <string name="search_weak_collapse">Zoo ndakọrịta ndị na-adịghị ike</string>
+  <string name="search_fresh_title">Ọ dịghị ihe ngosi ugbu a</string>
+  <string name="search_fresh_body">Ozugbo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hụrụ faịlụ gị, ndị kacha ọhụrụ ga-apụta ebe a. Pịnye n\'elu iji chọọ.</string>
+  <string name="search_recent_empty_filter">Ọ dịbeghị faịlụ nke ụdị a.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> enweghị ike ịhụ faịlụ gị ugbu a</string>
+  <string name="access_banner_body">Nye ikike faịlụ niile ka o wee gụọ ha. Ọ naghị agbanwe ihe ọ bụla.</string>
+  <string name="snack_no_app">Ọ dịghị ngwa dị n\'ekwentị a nwere ike imeghe faịlụ a.</string>
+  <string name="snack_sample">Nke a bụ faịlụ ihe atụ, yabụ enweghị ike imeghe ya.</string>
+  <string name="settings_title">Ntọala</string>
+  <string name="settings_back">Azụ</string>
+  <string name="settings_section_reading">Ọgụgụ</string>
+  <string name="learn_speed_title">Ọsọ mmụta</string>
+  <string name="learn_gentle">Nwayọọ</string>
+  <string name="learn_gentle_hint">Na-agụ naanị mgbe ọ na-achaji, na obere usoro. Obere batrị na okpomọkụ; ihe ọhụrụ ọ bụla na-eche chaja.</string>
+  <string name="learn_balanced">Kwụ ọtọ</string>
+  <string name="learn_balanced_hint">Ụzọ nkịtị. Chaja na-agụ foto gị niile; na batrị naanị faịlụ ọhụrụ na nlele ngwa ngwa na-arụ ọrụ.</string>
+  <string name="learn_fast">Ngwa ngwa</string>
+  <string name="learn_fast_hint">Na-agụ ihe niile na batrị kwa ma na-eche naanị mgbe ị na-eji ngwa ọzọ. Na-agwụ ngwa ngwa, na-eji batrị karịa ma na-ekpo ọkụ.</string>
+  <string name="settings_section_kinds">Ihe a ga-agụ</string>
+  <string name="settings_recordings">Ozi olu na ndekọ</string>
+  <string name="settings_recordings_hint">Gụọ maka ihe ekwuru na ihe anụrụ, ka ị nwee ike ịchọ ha.</string>
+  <string name="settings_deeper">Ọchụchọ ụda miri emi (nwayọọ): egwu na ụda ndị ọzọ</string>
+  <string name="settings_deeper_hint">Na-achọta ụda site n\'ụdị ha, ọ bụghị naanị site n\'okwu. Na-ewe ihe dị ka sekọnd 15 nke ọgụgụ maka nkeji ụda ọ bụla n\'ekwentị nkịtị.</string>
+  <string name="settings_section_addons">Mgbakwunye</string>
+  <string name="addons_intro">Mgbakwunye nhọrọ nke na-eme ka ọchụchọ dị mma karị. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> anaghị aga n\'ịntanetị, yabụ nke ọ bụla bụ faịlụ ị na-ebu ụzọ detuo n\'ime Nbudata. Ihe niile na-anọ n\'ekwentị a.</string>
+  <string name="addons_status_not_added">Etinyebeghị</string>
+  <string name="addons_status_adding">Na-etinye</string>
+  <string name="addons_status_added">Etinyela</string>
+  <string name="addons_status_soon">Na-abịa n\'oge na-adịghị anya</string>
+  <string name="addons_size">Nha: %1$s</string>
+  <string name="addons_add">Tinye</string>
+  <string name="addons_add_with_size">Tinye (%1$s)</string>
+  <string name="addons_remove">Wepụ, na-ahapụ %1$s</string>
+  <string name="addons_on">Gbanyere</string>
+  <string name="addons_off">Gbanyụrụ</string>
+  <string name="addons_adding_pct">Na-enyocha ma na-etinye… %1$d%%</string>
+  <string name="addons_adding">Na-enyocha ma na-etinye…</string>
+  <string name="addons_try_again">Nwaa ọzọ</string>
+  <string name="addons_soon_hint">Ọ dịbeghị njikere. Ọ ga-apụta ebe a mgbe ọ dị njikere.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> enweghị ike ịchọta %1$s na Nbudata. Detuo ya ebe ahụ, wee nwaa ọzọ.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> chọrọ ikike faịlụ niile iji gụọ Nbudata. Gbanye ya, wee nwaa ọzọ.</string>
+  <string name="addons_problem_bad">Faịlụ dị na Nbudata mebiri ma ọ bụ abụghị nke ziri ezi, yabụ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ejighị ya. Detuo ya ọzọ, wee nwaa ọzọ.</string>
+  <string name="addons_problem_unavailable">Enweghị ike itinye mgbakwunye a na nsụgharị a ugbu a.</string>
+  <string name="addons_add_title">Tinye %1$s</string>
+  <string name="addons_add_install">Wụnye</string>
+  <string name="addons_download_browser">Budata na brawụza</string>
+  <string name="addons_download_return_hint">Mgbe faịlụ budatachara n\'ime Nbudata, lọghachi ebe a pịa Wụnye.</string>
+  <string name="addons_no_browser">Ahụghị ngwa brawụza ọ bụla iji mepee njikọ nbudata.</string>
+  <string name="addons_remove_title">Wepụ %1$s?</string>
+  <string name="addons_remove_body">Nke a na-ahapụ %1$s ma gbanyụọ ya. Okwu na ihe pụtara nke <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> mụtarala na-adịgide ruo mgbe agụrụ faịlụ ndị ahụ ọzọ. Ị nwere ike itinyeghachi ya n\'oge ọ bụla.</string>
+  <string name="addons_remove_confirm">Wepụ</string>
+  <string name="settings_section_excluded">Fọlda ndị amafere</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> agaghị agụ ihe ọ bụla dị n\'ime fọlda ndị a.</string>
+  <string name="settings_excluded_empty">Ọ dịghị. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-agụ fọlda ọ bụla ọ nwere ike ịhụ.</string>
+  <string name="settings_excluded_remove">Kwụsị ịmafe %1$s</string>
+  <string name="settings_excluded_bad">Enweghị ike ịhọrọ fọlda ahụ site ebe a. Họrọ otu na nchekwa bụ isi nke ekwentị.</string>
+  <string name="onb_scope_eyebrow">Nhọrọ gị</string>
+  <string name="scope_title">Gịnị ka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga-achọ?</string>
+  <string name="scope_intro">Gbanyụọ ihe ọ bụla ị na-achọghị ka ahụ. Faịlụ ya na-apụ n\'ọchụchọ ozugbo, ma lọghachi ma ọ bụrụ na ị gbanyee ya ọzọ.</string>
+  <string name="scope_counts_unknown">Ọnụọgụgụ faịlụ na-apụta ozugbo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nwere ike ịhụ faịlụ gị.</string>
+  <string name="scope_private">A naghị agụ fọlda zoro ezo, fọlda nwere akara .nomedia na fọlda nzuzo nke ngwa ndị ọzọ ma ọlị.</string>
+  <string name="scope_added_title">Fọlda ị tinyere</string>
+  <string name="scope_add">Tinye fọlda</string>
+  <string name="scope_added_remove">Kwụsị ịchọ %1$s</string>
+  <string name="scope_exclude">Wepụ fọlda n\'ọchụchọ</string>
+  <plurals name="sheet_too_large">
+    <item quantity="other">Faịlụ %1$d buru ibu karịa maka memọrị ekwentị a, yabụ ahapụrụ ha. Enwere ike ịchọ ihe ndị ọzọ niile.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="other">Enweghị ike ịgụ faịlụ %1$d (mebiri, ma ọ bụ ụdị ekwentị a enweghị ike imeghe). Ị ka nwere ike ịchọta ha site n\'aha.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="other">Faịlụ %1$s</item>
+  </plurals>
+  <string name="scope_group_camera">Igwefoto</string>
+  <string name="scope_group_screenshots">Foto ihuenyo</string>
+  <string name="scope_group_whatsapp_images">Foto WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Vidiyo WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Akwụkwọ WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Ozi olu WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Ọnọdụ WhatsApp</string>
+  <string name="scope_group_downloads">Nbudata</string>
+  <string name="scope_group_documents">Akwụkwọ</string>
+  <string name="scope_group_music">Egwu na ndekọ</string>
+  <string name="scope_group_other">Fọlda ndị ọzọ</string>
+  <string name="settings_section_storage">Nchekwa ejiri</string>
+  <string name="settings_storage_index">Ndepụta ọchụchọ</string>
+  <string name="settings_storage_model">Mọdelụ AI</string>
+  <string name="settings_delete">Hichapụ ihe niile <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> maara</string>
+  <string name="settings_delete_hint">Na-ehichapụ ihe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gụrụ na faịlụ gị, na faịlụ nwa oge ya. Emetụghị faịlụ gị n\'onwe ha aka.</string>
+  <string name="settings_delete_title">Hichapụ ihe niile <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> maara?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-ehichapụ ndepụta faịlụ gị ugbu a: aha ha, okwu dị n\'akwụkwọ gị, ederede ọ gụrụ na foto na foto ihuenyo, okwu o dere site na vidiyo na ozi olu, na ihe AI ya chọpụtara maka faịlụ ọ bụla. Faịlụ nwa oge ya na akụkọ nsogbu ọ bụla na-apụkwa.\n\nEmetụghị faịlụ gị n\'onwe ha aka. Ntọala gị na-adịgide, gụnyere fọlda ị mafere.\n\n<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-akwụsị ịgụ. Ọchụchọ na-adị efu ruo mgbe ị pịrị Gaa n\'ihu.</string>
+  <string name="settings_delete_done">Ehichapụla %1$s. Akwụsịla <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ruo mgbe ị pịrị Gaa n\'ihu.</string>
+  <string name="settings_storage_model_hint">Dị mkpa maka ọchụchọ site n\'ihe ọ pụtara.</string>
+  <string name="settings_storage_index_hint">Ebe nchekwa data na ndekọ ya.</string>
+  <string name="settings_storage_estimate">Mgbe agụchara faịlụ niile</string>
+  <string name="settings_storage_estimate_value">Ihe dị ka %1$s</string>
+  <string name="settings_storage_memory">Memọrị mgbe a na-achọ</string>
+  <string name="settings_storage_memory_hint">A na-ejide ya naanị mgbe <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> mepere. Ihe dị ka %1$s mgbe agụchara faịlụ niile.</string>
+  <string name="settings_storage_remove">Wepụ</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> anaghị eji data ekwentị: o nweghị ikike ịntanetị.</string>
+  <string name="settings_delete_confirm">Hichapụ</string>
+  <string name="settings_cancel">Kagbuo</string>
+  <string name="settings_section_appearance">Ọdịdị</string>
+  <string name="settings_theme_system">Sistemụ</string>
+  <string name="settings_theme_light">Ìhè</string>
+  <string name="settings_theme_dark">Ọchịchịrị</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kwụsịrị na mberede. Ziga akụkọ iji nyere aka dozie ya?</string>
+  <string name="report_card_body">Akụkọ ahụ enweghị aha faịlụ, ọchụchọ ma ọ bụ ederede sitere na faịlụ gị. Ị na-ebu ụzọ gụọ ya, ọ dịghịkwa ihe a na-eziga ruo mgbe ị pịrị Ziga na ngwa ozi-e gị.</string>
+  <string name="report_send">Ziga</string>
+  <string name="report_not_now">Ọ bụghị ugbu a</string>
+  <string name="report_view">Lee akụkọ</string>
+  <string name="report_close">Mechie</string>
+  <string name="report_send_email">Ziga site na ozi-e</string>
+  <string name="report_send_whatsapp">Ziga na WhatsApp</string>
+  <string name="report_send_whatsapp_file">Ziga akụkọ zuru ezu na WhatsApp</string>
+  <string name="report_no_email">Ahụghị ngwa ozi-e n\'ekwentị a. Jiri Lee akụkọ gụọ ya, ma ọ bụ wụnye ngwa ozi-e.</string>
+  <string name="report_no_whatsapp">Enweghị ike imeghe WhatsApp.</string>
+  <string name="report_building">Na-akwadebe akụkọ…</string>
+  <string name="report_dialog_title">Akụkọ nsogbu</string>
+  <string name="report_dialog_hint">Nke a bụ ihe niile a ga-eziga. Faịlụ gị, fọlda gị na ọchụchọ gị adịghị n\'ime ya.</string>
+  <string name="settings_section_report">Kọọ nsogbu</string>
+  <string name="settings_report_hint">Na-emepe ngwa ozi-e gị na akụkọ dị njikere iziga. O nwere ụdị ekwentị na nsụgharị <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, na njehie ọ bụla <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hụrụ, n\'enweghị aha faịlụ, ọchụchọ ma ọ bụ ederede sitere na faịlụ gị. Ị na-ebu ụzọ gụọ ya, ọ dịghịkwa ihe a na-eziga ruo mgbe ị pịrị Ziga ebe ahụ.</string>
+  <string name="settings_report_note">Gịnị mere? (nhọrọ)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-edebe akụkọ karịa 10 n\'ekwentị a, ihe dị ka 100 KB. “Hichapụ ihe niile <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> maara” na-ewepụ ha.</string>
+  <string name="settings_section_about">Maka ya</string>
+  <string name="settings_about_version">Nsụgharị %1$s</string>
+  <string name="settings_about_model">Ọchụchọ na-arụ ọrụ na EmbeddingGemma 2 nke Google (Apache 2.0), kpamkpam n\'ekwentị a.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> enweghị ikike ịntanetị. Faịlụ gị na ihe ọ mụtara na ha anaghị ahapụ ekwentị.</string>
+  <string name="settings_about_maker">Ndị Crane AI Labs mere ya.</string>
+  <string name="settings_check_updates">Lelee mmelite</string>
+  <string name="settings_check_updates_hint">Na-emepe ibe nbudata na brawụza gị.</string>
+  <string name="settings_licences">Ikikere na ekele</string>
+  <string name="licences_title">Ikikere na ekele</string>
+  <string name="licences_intro">Ewubere <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> n\'ọrụ dị n\'okpuru. Ikikere chọrọ ọkwa ndị a, ha bụkwa ụzọ anyị si ekele.</string>
+  <string name="licences_section_required">Ọkwa</string>
+  <string name="licences_section_components">Ihe ndị ọzọ niile dị na <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Ederede ikikere zuru ezu</string>
+  <string name="licences_show">Gosi ederede zuru ezu</string>
+  <string name="licences_hide">Zoo ederede zuru ezu</string>
+  <string name="settings_close">Mechie</string>
+  <string name="section_apps">Ngwa</string>
+  <string name="app_badge_label">Ngwa</string>
+  <string name="app_open_failed">Enweghị ike imeghe %1$s.</string>
+  <string name="bg_title">Ekwentị a na-akwụsị ngwa</string>
+  <string name="bg_body">Ụfọdụ ekwentị, gụnyere nke a, na-akwụsị ngwa mgbe ihuenyo gbanyụrụ, yabụ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-amụ mgbe ọ mepere. Iji mụta nnukwu gallery, jiri Gaa n\'ihu na-amụ na chaja n\'abalị.</string>
+  <string name="bg_open">Mepee ntọala ekwentị</string>
+  <string name="bg_settings_section">N\'ekwentị a</string>
+  <string name="bg_settings_hint">Ụfọdụ ekwentị, gụnyere nke a, na-akwụsị ngwa mgbe ihuenyo gbanyụrụ, yabụ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-amụ mgbe ọ mepere. Maka nnukwu gallery, jiri Gaa n\'ihu na-amụ na chaja. Ntọala ekwentị dị n\'okpuru na-ekwe naanị ngwa maliteghachi mgbe ekwentị bilitere.</string>
+  <string name="bgs_title">Samsung nwere ike ịkwụsị ngwa a n\'abalị</string>
+  <string name="bgs_body">Ekwentị Samsung nwere ike ime ka ngwa rahụ ụra ma ọ bụ mechie ha n\'abalị, yabụ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-akwụsị ịmụ faịlụ gị. Na Batrị, họrọ Enweghị mgbochi (Unrestricted) maka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Mepee ntọala batrị</string>
+  <string name="bgx_title">Kwe ka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gaa n\'ihu na-agụ mgbe ị naghị eji ya</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-agụ faịlụ gị n\'azụ ma na-akwụsị mgbe ọ bụla ị na-eji ngwa ọzọ. Nke a na-eme naanị ka Android kwụsị ime ka ọ rahụ ụra.</string>
+  <string name="bgx_allow">Kwe ọgụgụ n\'azụ</string>
+  <string name="bgx_not_now">Ọ bụghị ugbu a</string>
+  <string name="bgx_granted">Ekwere. Android agaghị eme ka ọ rahụ ụra.</string>
+  <string name="bgx_denied">Ekweghị. Ị nwere ike ịgbanwe nke a ma emechaa na Ntọala.</string>
+  <string name="bgx_page_hint">Na ibe mepere, họrọ “Enweghị mgbochi” (Unrestricted) (n\'ụfọdụ ekwentị “A naghị emelita” / Not optimised), wee lọghachi.</string>
+  <string name="bento_offline_badge">ENWEGHỊ ỊNTANETỊ</string>
+  <string name="bento_filter_by_kind">ZAA SITE N\'ỤDỊ</string>
+  <string name="bento_files_offline">FAỊLỤ %1$s N\'ENWEGHỊ ỊNTANETỊ</string>
+  <string name="bento_total_files_compact">Faịlụ %1$s</string>
+  <string name="bento_open_filters">Mepee nzacha na nhazi</string>
+  <string name="bento_close_filters">Mechie nzacha</string>
+  <string name="bento_expand_search">Gbasaa ogwe ọchụchọ</string>
+  <string name="bento_search_placeholder_pill">Chọọ</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Ogwe ọchụchọ wedara, %1$s, %2$s. Pịa ka ọ gbasaa.</string>
+  <string name="bento_more_sorts">Usoro nhazi ndị ọzọ</string>
+  <string name="bento_sheet_dismiss_desc">Mechie mpempe nzacha</string>
+  <string name="topics_title">Isiokwu</string>
+  <string name="topics_subtitle">Nchịkọta akpaaka n\'ofe fọlda gị — ebugharịghị faịlụ ọ bụla</string>
+  <string name="topics_header_summary">Isiokwu %1$s · Faịlụ %2$s</string>
+  <string name="topics_card_meta">Faịlụ %1$s · Fọlda %2$s</string>
+  <string name="topics_loading">Na-achọta isiokwu n\'ofe faịlụ gị…</string>
+  <string name="topics_refresh">Melite isiokwu</string>
+  <string name="topics_empty_title">Ọ dịbeghị isiokwu</string>
+  <string name="topics_empty_body">Ka ọbá akwụkwọ gị na-agụcha faịlụ, akwụkwọ na foto metụtara ya na-apụta ebe a n\'onwe ha.</string>
+  <string name="clean_retry">Nwaa ọzọ</string>
+  <string name="organize_title">Hazie</string>
+  <string name="organize_subtitle">Lelee fọlda nwere uche tupu ị bugharịa ihe ọ bụla</string>
+  <string name="organize_storage_label">Nchekwa</string>
+  <string name="organize_strategy_smart">Fọlda nwere uche</string>
+  <string name="organize_strategy_type">Site n\'ụdị faịlụ</string>
+  <string name="organize_strategy_date">Site n\'ụbọchị</string>
+  <string name="organize_access_needed">Nye ikike faịlụ niile ka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> wee nwee ike ibugharị faịlụ n\'ime fọlda nke ọma.</string>
+  <string name="organize_allow_access">Nye ikike</string>
+  <string name="organize_scanning">Na-akwadebe aro fọlda…</string>
+  <string name="organize_no_folders">Ọ dịbeghị fọlda dị njikere ịhazi.</string>
+  <string name="organize_nothing_to_move">Fọlda a adịlarị ọcha.</string>
+  <string name="organize_plan_summary">Faịlụ %1$s n\'ime fọlda %2$s</string>
+  <string name="organize_badge_existing">Fọlda dị adị</string>
+  <string name="organize_badge_new">Fọlda ọhụrụ</string>
+  <string name="organize_folder_count">Faịlụ %1$s</string>
+  <string name="organize_apply_cta">Hazie faịlụ %1$s</string>
+  <string name="organize_applying">Na-ahazi…</string>
+  <string name="organize_undo">Weghachite</string>
+  <string name="organize_applied_summary">Ehaziela faịlụ %1$s.</string>
+  <string name="organize_undone_summary">Eweghachitela faịlụ %1$s ebe ha nọbu.</string>
+  <string name="datamap_title">Maapụ Data Gị</string>
+  <string name="datamap_counts">Faịlụ %1$s · Ìgwè kpakpando %2$s</string>
+  <string name="datamap_controls_hint">Dọkpụrụ iji tụgharịa · Chịkọta mkpịsị aka iji buo · Pịa kpakpando</string>
+  <string name="datamap_reset_view">Tọgharia nlele</string>
+  <string name="datamap_close">Mechie maapụ data</string>
+  <string name="datamap_loading">Na-ese maapụ ọbá akwụkwọ gị…</string>
+  <string name="datamap_empty_title">Eluigwe gị ka dị jụụ</string>
+  <string name="datamap_empty_body">Ozugbo agụrụ faịlụ ndị ọzọ, ìgwè kpakpando nke ọbá akwụkwọ gị ga-apụta ebe a.</string>
+  <string name="datamap_open_file">Mepee</string>
+  <string name="datamap_all_stars">Niile</string>
+  <string name="datamap_zoom_in">Buo ya ibu</string>
+  <string name="datamap_zoom_out">Weda ya ala</string>
+  <string name="bento_tools_heading">NCHỊKỌTA &amp; NDOZI</string>
+  <string name="top_clean_action">Hichaa</string>
+  <string name="clean_hub_title">Hichaa</string>
+  <string name="clean_hub_tab_clean">Hichaa</string>
+  <string name="clean_hub_tab_organize">Hazie</string>
+  <string name="clean_hub_refresh">Nyochaa ọzọ</string>
+  <string name="clean_scanning">Na-enyocha ohere ị nwere ike ịhapụ…</string>
+  <string name="clean_hero_reclaim_title">Nwetaghachi ruo %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">Mpempe mgbakwunye %1$s &amp; foto ihuenyo ochie dị njikere maka nlele</string>
+  <string name="clean_hero_large_only_title">%1$s na faịlụ buru ibu</string>
+  <string name="clean_hero_large_only_subtitle">Ahụghị faịlụ oyiri — lelee faịlụ buru ibu %1$s ma ị chọọ ohere</string>
+  <string name="clean_hero_tidy_title">Nchekwa gị dị ọcha</string>
+  <string name="clean_hero_tidy_subtitle">Ahụghị faịlụ oyiri, foto ọtụtụ n\'otu oge, ma ọ bụ foto ihuenyo ochie.</string>
+  <string name="clean_hero_cta_duplicates">Lelee oyiri</string>
+  <string name="clean_hero_cta_similar">Lelee foto yiri ibe ha</string>
+  <string name="clean_hero_cta_screenshots">Lelee foto ihuenyo ochie</string>
+  <string name="clean_hero_cta_large">Lelee faịlụ buru ibu</string>
+  <string name="clean_hero_cta_organize">Hazie fọlda</string>
+  <string name="clean_bucket_exact_title">Oyiri kpọmkwem</string>
+  <string name="clean_bucket_exact_sub">Mpempe yiri kpamkpam na-ewere ohere ọzọ</string>
+  <string name="clean_bucket_similar_title">Foto yiri ibe ha</string>
+  <string name="clean_bucket_similar_sub">Foto esere n\'usoro na ndị fọrọ nke nta ka ha yie</string>
+  <string name="clean_bucket_similar_go_note">Ntụnyere foto anya dị na mbipụta zuru ezu</string>
+  <string name="clean_bucket_large_title">Faịlụ buru ibu</string>
+  <string name="clean_bucket_large_sub">Faịlụ dị 25 MB ma ọ bụ karịa</string>
+  <string name="clean_bucket_screenshots_title">Foto ihuenyo ochie</string>
+  <string name="clean_bucket_screenshots_sub">Foto ihuenyo karịrị ụbọchị 30</string>
+  <string name="clean_bucket_groups_meta">Ìgwè %1$s · %2$s</string>
+  <string name="clean_bucket_files_meta">Faịlụ %1$s · %2$s</string>
+  <string name="clean_bucket_empty">Ahụghị ihe ọ bụla</string>
+  <string name="clean_bucket_detail_empty">Ọ dịghị ihe fọdụrụ ịhicha ebe a.</string>
+  <string name="clean_match_exact">Ndakọrịta kpọmkwem</string>
+  <string name="clean_match_similar">%1$s%% yiri</string>
+  <string name="clean_reclaim_amount">Hapụ %1$s</string>
+  <string name="clean_keep_project">DEBE · Faịlụ ọrụ</string>
+  <string name="clean_keep_quality">DEBE · Ogo kacha mma</string>
+  <string name="clean_keep_original">DEBE · Nke mbụ</string>
+  <string name="clean_keep_folder">DEBE · Fọlda ahaziri</string>
+  <string name="clean_keep_name">DEBE · Aha mbụ</string>
+  <string name="clean_keep_larger">DEBE · Faịlụ ka ibu</string>
+  <string name="clean_select_extras">Họrọ ndị gabigara</string>
+  <string name="clean_clear_selection">Hichapụ</string>
+  <string name="clean_trash_cta">Bugharịa %1$s n\'Ahịhịa (%2$s)</string>
+  <string name="clean_trashing">Na-ebugharị n\'Ahịhịa…</string>
+  <string name="clean_trash_confirm_title">Bugharịa faịlụ %1$s n\'Ahịhịa?</string>
+  <string name="clean_trash_confirm_body">Nke a na-ahapụ %1$s. Enwere ike iweghachite faịlụ ebugharịrị n\'Ahịhịa site n\'Ahịhịa ekwentị gị ruo ụbọchị 30.</string>
+  <string name="clean_trash_confirm_direct_body">Nke a na-ewepụ %1$s nke faịlụ na-enweghị ike iji Ahịhịa sistemụ kpamkpam. Lelee nhọrọ gị tupu ị gaa n\'ihu.</string>
+  <string name="clean_trash_confirm_action">Bugharịa n\'Ahịhịa</string>
+  <string name="clean_trash_cancel">Kagbuo</string>
+  <string name="clean_trash_done">Ebugharịla faịlụ %1$s n\'Ahịhịa (ahapụla %2$s).</string>
+  <string name="clean_trash_partial_error">Enweghị ike ibugharị faịlụ %1$s. Lelee ikike nchekwa wee nwaa ọzọ.</string>
+  <string name="organize_folder_label">Fọlda</string>
+  <string name="organize_choose_folder">Họrọ fọlda</string>
+  <string name="organize_strategy_short_smart">Uche</string>
+  <string name="organize_strategy_short_type">Ụdị</string>
+  <string name="organize_strategy_short_date">Ụbọchị</string>
+  <string name="clean_preview_action">Lelee faịlụ</string>
+  <string name="clean_preview_open_external">Mepee na ngwa</string>
+  <string name="clean_preview_share">Kekọrịta</string>
+  <string name="clean_preview_close">Mechie</string>
+  <string name="clean_preview_private_title">Ezoro foto nzuzo</string>
+  <string name="clean_preview_private_reveal">Pịa ka ọ pụta</string>
+  <string name="clean_preview_unavailable">Nlele anya adịghị maka ụdị faịlụ a.</string>
+  <string name="clean_bucket_one_group">Ìgwè 1 · %1$s</string>
+  <string name="clean_bucket_one_file">Faịlụ 1 · %1$s</string>
+  <string name="clean_badge_keep_short">DEBE</string>
+  <string name="clean_reason_project_short">Faịlụ ọrụ</string>
+  <string name="clean_reason_quality_short">Ogo kacha mma</string>
+  <string name="clean_reason_original_short">Nke mbụ</string>
+  <string name="clean_reason_folder_short">Fọlda ahaziri</string>
+  <string name="clean_reason_name_short">Aha mbụ</string>
+  <string name="clean_reason_larger_short">Faịlụ ka ibu</string>
+  <string name="clean_compare_action">Tụnyere</string>
+  <string name="clean_compare_title">Tụnyere foto</string>
+  <string name="clean_compare_top_label">ELU</string>
+  <string name="clean_compare_bottom_label">ALA</string>
+  <string name="clean_compare_copy_of">Mpempe %1$s n\'ime %2$s</string>
+  <string name="clean_compare_pinch_hint">Chịkọta mkpịsị aka iji buo ha abụọ</string>
+  <string name="clean_compare_keep_top">Debe nke Elu</string>
+  <string name="clean_compare_keep_bottom">Debe nke Ala</string>
+  <string name="clean_compare_keep_both">Debe ha abụọ</string>
+  <string name="clean_compare_zoom_reset">Tọgharia mbuo</string>
+  <string name="clean_tile_select_trash">Họrọ maka Ahịhịa</string>
+  <string name="clean_tile_selected_trash">Ahọọrọ maka Ahịhịa</string>
+  <string name="clean_section_visual_media">Foto &amp; vidiyo</string>
+  <string name="clean_section_other_files">Akwụkwọ &amp; faịlụ ndị ọzọ</string>
+  <string name="clean_deselect_all">Wepụ nhọrọ niile</string>
+  <string name="clean_select_duplicates">Họrọ oyiri</string>
+  <string name="clean_select_all">Họrọ niile</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-eme ka nlele ndị nwere ike ịbụ nzuzo ghara ịdị ọcha. Pịa iji gosi. Ị nwere ike gbanyụọ nke a na Ntọala.</string>
+  <string name="models_eyebrow">Otu nbudata</string>
+  <string name="models_title">Nweta mọdelụ ọchụchọ</string>
+  <string name="models_body">Jiri Wi-Fi ma ị nwee ike: otu faịlụ nke %1$d MB, ebudatara otu ugboro. Aha na okwu na-arụ ọrụ ozugbo. Ọchụchọ site n\'ihe ọ pụtara na-akawanye mma ka <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> na-amụ, kacha mma mgbe otu abalị na chaja gasịrị.</string>
+  <string name="models_get">Nweta mọdelụ (%1$d MB)</string>
+  <string name="models_search_installed">Awụnyela mọdelụ ọchụchọ.</string>
+  <string name="models_missing_packs">Awụnyela mọdelụ ọchụchọ. Ngwugwu na-efu: %1$s.</string>
+  <string name="models_missing_full_bundle">Nbudata dị iche maka ngwugwu ndị a adịghị ebe a. Nweta ngwugwu zuru ezu iji tinye ha.</string>
+  <string name="models_get_full_bundle">Nweta ngwugwu zuru ezu (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Enweghị ike iji faịlụ ebudatara. Mọdelụ ọchụchọ gị awụnyere ka dị n\'ọnọdụ ya.</string>
+  <string name="models_choose">Họrọ faịlụ ahụ</string>
+  <string name="models_hint_choose">Ị nwerela faịlụ ahụ? Họrọ ya n\'ekwentị gị.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-etinye faịlụ ahụ n\'onwe ya mgbe o budatachara, ozugbo ị nyere ikike faịlụ gị. Ma ọ bụ jiri Họrọ faịlụ ahụ.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-etinye faịlụ ahụ n\'onwe ya mgbe nbudata gwụchara. Ị nwere ike ịmalite ugbu a.</string>
+  <string name="models_no_browser">Ahụghị brawụza n\'ekwentị a. Detuo faịlụ ahụ n\'ime ya n\'ụzọ ọzọ, wee họrọ ya ebe a.</string>
+  <string name="models_downloading">Na-ebudata… %1$s ruo ugbu a</string>
+  <string name="models_installing_pct">Na-enyocha ma na-etinye mọdelụ… %1$d%%</string>
+  <string name="models_installing">Na-enyocha ma na-etinye mọdelụ…</string>
+  <string name="models_cancel">Kagbuo</string>
+  <string name="models_done">Awụnyela mọdelụ. Ọchụchọ dị njikere.</string>
+  <string name="models_done_already">Awụnyelarị mọdelụ.</string>
+  <string name="models_ok">Ọ dị mma</string>
+  <string name="models_free_question">Wepụ faịlụ ebudatara iji hapụ %1$s?</string>
+  <string name="models_free_yes">Ee, wepụ ya</string>
+  <string name="models_free_no">Mba, debe ya</string>
+  <string name="models_try_again">Nwaa ọzọ</string>
+  <string name="models_refused_wrong_class">Faịlụ a bụ maka ụdị ekwentị dị iche. Jiri Nweta mọdelụ iji budata nke ekwentị a.</string>
+  <string name="models_refused_damaged">Faịlụ ebudatara mebiri, yabụ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ejighị ya. Budata ya ọzọ, wee nwaa ọzọ.</string>
+  <string name="models_refused_incomplete">Nbudata agwụghị. Pịa bọtịnụ nbudata ọzọ ka brawụza gị gaa n\'ihu.</string>
+  <string name="models_refused_incomplete_progress">%1$d n\'ime %2$d MB rutere.</string>
+  <string name="models_refused_unreadable">Enweghị ike imeghe faịlụ ahụ. Lelee na ọ ka dị n\'ekwentị gị, wee nwaa ọzọ.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> enweghị ike ikwenye na faịlụ a bụ eziokwu, yabụ o jighị ya. Jiri Nweta mọdelụ budata ya ọzọ.</string>
+  <string name="models_refused_older">Faịlụ a kara nká karịa mọdelụ dịbu n\'ekwentị a, yabụ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> debere ndị ọhụrụ.</string>
+  <string name="models_refused_no_space">Enweghị ohere efu zuru ezu n\'ekwentị a. Hapụ ihe dị ka %1$d MB, wee nwaa ọzọ.</string>
+  <string name="models_refused_cancelled">Akwụsịla. Ọ dịghị ihe gbanwere.</string>
+  <string name="models_choice_title">Họrọ ole ị ga-ebudata</string>
+  <string name="models_choice_standard">Ọkọlọtọ: %1$d MB (akwadoro)</string>
+  <string name="models_choice_standard_hint">Ọchụchọ kacha mma n\'asụsụ ọ bụla, okwu na vidiyo na ozi olu.</string>
+  <string name="models_choice_save">Chekwaa data: %1$d MB</string>
+  <string name="models_choice_save_hint">Ọchụchọ Bekee dịkwa mma; ọchụchọ foto Luganda na Swahili dị ala; enweghị okwu na vidiyo ma ọ bụ ozi olu. Ị nwere ike itinye ndị fọdụrụ ma emechaa.</string>
+  <string name="models_choice_switch_standard">Jiri Ọkọlọtọ (%1$d MB)</string>
+  <string name="models_choice_switch_save">Jiri Chekwaa data (%1$d MB)</string>
+  <string name="models_pack_title">Ngwugwu mọdelụ gị</string>
+  <string name="models_pack_save_body">Ị nwere ngwugwu Chekwaa data. Ọchụchọ Bekee dịkwa mma; ọchụchọ foto Luganda na Swahili dị ala, a naghịkwa agụ vidiyo na ozi olu maka okwu.</string>
+  <string name="models_pack_standard_body">Ị nwere ngwugwu Ọkọlọtọ: ọchụchọ kacha mma n\'asụsụ ọ bụla, na okwu na vidiyo na ozi olu.</string>
+  <string name="models_pack_upgrade_note">Itinye ngwugwu Ọkọlọtọ na-eme ka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gụọ faịlụ gị ọzọ na mọdelụ ka mma. Ndepụta faịlụ gị na-adịgide: ịchọ site n\'aha faịlụ na ịchọta foto site na nlele ngwa ngwa na-aga n\'ihu na-arụ ọrụ. Okwu dị n\'ime akwụkwọ na foto ihuenyo, na ọchụchọ site n\'ihe ọ pụtara, na-alọghachi ka agụgharịrị faịlụ ọ bụla, kacha mma mgbe ekwentị na-achaji.</string>
+  <string name="models_pack_get_standard">Nweta ngwugwu Ọkọlọtọ (%1$d MB)</string>
+  <string name="models_pack_upgraded">Awụnyela ngwugwu Ọkọlọtọ. Mechie <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ma mepee ya ọzọ iji malite iji ya. Ọ ga-agụ faịlụ gị ọzọ na mọdelụ ka mma. Aha faịlụ na ọchụchọ foto ngwa ngwa ka na-arụ ọrụ; okwu dị n\'ime akwụkwọ na foto ihuenyo na-alọghachi ka a na-agụ faịlụ.</string>
+  <string name="models_update_title">Mọdelụ ka mma dị</string>
+  <string name="models_update_body_reread">Itinye ya na-eme ka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gụọ faịlụ gị ọzọ. Nke ahụ na-eme mgbe ekwentị na-achaji, ọchụchọ na-aga n\'ihu na-arụ ọrụ.</string>
+  <string name="models_update_body_light">Itinye ya anaghị eme ka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gụọ faịlụ gị ọzọ.</string>
+  <string name="models_update_get">Nweta mmelite (%1$d MB)</string>
+  <string name="models_update_not_now">Ọ bụghị ugbu a</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> enweghị memọrị zuru ezu maka omume a. Nwaa obere fọlda ma ọ bụ mechie ngwa ndị ọzọ wee nwaa ọzọ.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> enweghị ikike ịbanye n\'otu n\'ime faịlụ ma ọ bụ fọlda ndị ahụ.</string>
+  <string name="err_file_missing">Ebugharịrị ma ọ bụ wepụ otu n\'ime faịlụ ndị ahụ tupu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> emechaa.</string>
+  <string name="err_disk_full">Nchekwa a ejuola. Hapụ ntakịrị ohere wee nwaa ọzọ.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-emelite ọbá akwụkwọ gị ugbu a. Chere ntakịrị wee nwaa ọzọ.</string>
+  <string name="err_generic_action_failed">Ihe adịghị mma mere. Chere ntakịrị wee nwaa ọzọ.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Ọchụchọ okwu</string>
+  <string name="pack_speech_benefit">Na-achọta ihe ekwuru na vidiyo na ozi olu: faịlụ ziri ezi mbụ %1$d%% nke oge kama %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="other">Na-agbakwụnye ihe dị ka sekọnd %1$d maka nkeji vidiyo ọ bụla mgbe a na-agụ. Naanị okwu Bekee ugbu a.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Nlele ngwa ngwa maka foto</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="other">Na-eme ka enwee ike ịchọ foto gị niile site n\'ihe ha pụtara n\'ime nkeji kama awa: ihe dị ka foto %1$s kwa awa kama %2$d n\'ekwentị nkịtị (ọchụchọ Bekee). Nkọwa zuru oke ka na-abata n\'azụ ya.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Naanị ọchụchọ Bekee: ọchụchọ n\'asụsụ ndị ọzọ na-eche ọgụgụ zuru oke. Ọgụgụ zuru oke na-eji ihe dị ka %1$d%% nwayọọ mgbe ọ na-arụ ọrụ, ọ na-ejikwa obere memọrị mgbakwunye mgbe ọ na-agụ.</string>
+  <string name="pack_privacy_name">Mezie ka nlele ndị yiri nzuzo ghara ịdị ọcha</string>
+  <string name="pack_privacy_benefit">Na-eme ka obere nlele foto yiri nzuzo (ịgba ọtọ, uwe ime) ghara ịdị ọcha, ka onye lere anya n\'ihuenyo gị wee hụ obere ihe. Pịa nlele iji gosi ya. Ọ na-eme naanị ka ọ ghara ịdị ọcha: ọ dịghị ihe ezoro ma ọ bụ bugharịa na nsonaazụ.</string>
+  <string name="pack_privacy_cost">Ọ nwere ike ime njehie n\'ụzọ abụọ, foto ahụike (ọnya akpụkpọ ahụ, nne na-enye nwa ara) nwekwara ike ịghara ịdị ọcha. Na-agụ foto n\'azụ mgbe ọ na-achaji, ma na-eme ka ọgụgụ zuru oke jiri ihe dị ka %1$d%% nwayọọ mgbe ọ na-arụ ọrụ.</string>
+  <string name="pack_privacy_recommended">Akwadoro ma ọ bụrụ na ị na-eji ogwe ọchụchọ ngwa ngwa</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> anaghị aga n\'ịntanetị, yabụ ọ nweghị ike ibudata nke a n\'onwe ya. Nweta faịlụ %1$s (%2$s) site na Crane AI Labs wee detuo ya n\'ime fọlda Nbudata nke ekwentị a. Wee pịa Wụnye: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> na-enyocha faịlụ ahụ ma tinye ya. Ị nwere ike ihichapụ .zip ahụ ma emechaa.</string>
+  <string name="pack_how_to_add_play">Play ga-eweta %1$s (%2$s) mgbe ị pịrị Wụnye. Ọ dịghị ihe ọzọ ị ga-eme.</string>
+  <string name="notif_channel_name">Na-amụ ekwentị gị</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-amụ ekwentị gị</string>
+  <string name="notif_getting_ready">Na-akwadebe…</string>
+  <string name="notif_reading_photo">Na-agụ foto</string>
+  <string name="notif_reading_screenshot">Na-agụ foto ihuenyo</string>
+  <string name="notif_reading_video">Na-agụ vidiyo</string>
+  <string name="notif_reading_document">Na-agụ akwụkwọ</string>
+  <string name="notif_reading_recording">Na-agụ ndekọ</string>
+  <string name="notif_reading_file">Na-agụ faịlụ</string>
+  <string name="notif_waiting_polite">Na-eche mgbe ị na-eji ekwentị gị</string>
+  <string name="notif_waiting_other_app">Na-eche mgbe ị na-eji ngwa ọzọ</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Na-emepe ndepụta gị</string>
+  <string name="index_opening_detail">Nsonaazụ ga-apụta mgbe ndepụta dị njikere.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> enweghị ike imeghe ndepụta ya; na-anwale ọzọ</string>
+  <string name="open_problem_busy">Ọrụ ọzọ na-eji ya. Ọ ga-anwa ọzọ n\'oge na-adịghị anya.</string>
+  <string name="open_problem_storage_full">Nchekwa ekwentị ejuola. Ọ ga-anwa ọzọ n\'oge na-adịghị anya.</string>
+  <string name="open_problem_io">Ekwentị enweghị ike ịgụ ya. Ọ ga-anwa ọzọ n\'oge na-adịghị anya.</string>
+  <string name="open_problem_memory">Ekwentị enweghị memọrị zuru ezu. Ọ ga-anwa ọzọ n\'oge na-adịghị anya.</string>
+  <string name="open_problem_other">Ọ ga-anwa ọzọ n\'oge na-adịghị anya.</string>
+  <string name="open_problem_detail">Nsonaazụ gị ndị gara aga dị nchebe ma ehichapụghị ihe ọ bụla. Ọ na-anwa ọzọ n\'onwe ya, ma ọ bụ pịa Nwaa ọzọ.</string>
+  <string name="keep_action">Gaa n\'ihu na-amụ ugbu a</string>
+  <string name="keep_action_hint">Na-eme ka ihuenyo gbanye mana ọ dị nwayọọ, ka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> wee mụta mgbe ị naghị eji ekwentị. Kacha mma na chaja. Ekwentị na-anọ n\'emeghe mgbe ọ na-arụ ọrụ, yabụ mee nke a naanị n\'ebe ị tụkwasịrị obi.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-amụ faịlụ gị</string>
+  <string name="keep_counts">Aghọtala faịlụ %1$s n\'ime %2$s</string>
+  <string name="keep_time_left">Oge fọrọ: %1$s</string>
+  <string name="keep_time_unknown">Na-agbakọ ogologo oge nke a na-ewe</string>
+  <string name="keep_charging">Na-achaji</string>
+  <string name="keep_on_battery">Ọ naghị achaji. Ọ na-agba ọsọ karịa na chaja.</string>
+  <string name="keep_unlocked">Ihuenyo na-agbanye ma ekwentị na-anọ n\'emeghe mgbe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-amụ. Hapụ ya naanị n\'ebe ị tụkwasịrị obi.</string>
+  <string name="keep_tap_to_stop">Pịa ebe ọ bụla iji kwụsị</string>
+  <string name="keep_stop_done_title">Emechaala ihe niile</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> amụọla faịlụ gị niile. Ọchụchọ maara ha ugbu a.</string>
+  <string name="keep_stop_battery_title">Akwụsịla: batrị dị ala</string>
+  <string name="keep_stop_battery">Batrị dị n\'okpuru pasent 20. Tinye chaja, wee malite ọzọ site n\'ihu ọganihu.</string>
+  <string name="keep_stop_hot_title">Akwụsịla: ekwentị na-ekpo ọkụ</string>
+  <string name="keep_stop_hot">Ekwentị kporo ọkụ nke ukwuu, yabụ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kwụsịrị ka ọ jụọ oyi. Ị nwere ike ịmalite ọzọ ma emechaa.</string>
+  <string name="keep_stop_unplugged_title">Akwụsịla: ewepụrụ chaja</string>
+  <string name="keep_stop_unplugged">Tinyeghachi chaja, wee malite ọzọ site n\'ihu ọganihu.</string>
+  <string name="keep_stop_charger_title">Na-eche chaja</string>
+  <string name="keep_stop_charger">Na batrị, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-arụ naanị ọrụ dị mfe, nke ahụ agwụlakwa. Tinye chaja, wee malite ọzọ.</string>
+  <string name="keep_stop_paused_title">Akwụsịla: mmụta kwụsịrị</string>
+  <string name="keep_stop_paused">Mepee ihu ọganihu na <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iji hụ ihe kpatara ya ma gaa n\'ihu.</string>
+  <string name="keep_screen_will_sleep">Ihuenyo ga-agbanyụ n\'onwe ya ugbu a dị ka ọ na-adị.</string>
+  <string name="keep_close">Mechie</string>
+  <string name="section_photos_videos_count">Foto na vidiyo (%1$d)</string>
+  <string name="scope_add_files">Tinye faịlụ</string>
+  <string name="scope_added_files_one">Etinyela fọlda 1 site na faịlụ ahọọrọ</string>
+  <string name="scope_added_files_many">Etinyela fọlda %1$d site na faịlụ ahọọrọ</string>
+  <string name="scope_added_files_partial">Etinyela fọlda %1$d; amafere faịlụ %2$d na-akwadoghị ma ọ bụ nke igwe ojii.</string>
+  <string name="scope_add_files_bad">Enweghị ike ịgụ fọlda maka faịlụ ndị ahụ. Họrọ faịlụ echekwara na ngwaọrụ a, ọ bụghị nke igwe ojii naanị.</string>
+  <string name="action_more_for_file">Omume ndị ọzọ maka %1$s</string>
+  <string name="action_open_containing_folder">Mepee fọlda o dị n\'ime</string>
+  <string name="action_copy_file_path">Detuo ụzọ faịlụ</string>
+  <string name="action_open_with">Mepee na…</string>
+  <string name="snack_path_copied">Edetuola ụzọ faịlụ</string>
+  <string name="snack_no_folder_app">Ahụghị ngwa njikwa faịlụ iji mepee fọlda a.</string>
+  <string name="report_copy">Detuo akụkọ</string>
+  <string name="report_copied">Edetuola akụkọ</string>
+  <string name="player_play">Kpọọ</string>
+  <string name="player_pause">Kwụsị nwa oge</string>
+  <string name="player_rewind_10">Laghachi azụ sekọnd 10</string>
+  <string name="player_forward_10">Gaa n\'ihu sekọnd 10</string>
+  <string name="player_jump_match">Wụọ gaa %1$s</string>
+  <string name="player_open_external">Mepee na ngwa</string>
+  <string name="player_error">Enweghị ike ịkpọ faịlụ a ebe a.</string>
+  <string name="player_loading">Na-ebunye ọkpụkpọ…</string>
+  <string name="player_seek_position">Ọnọdụ ọkpụkpọ</string>
+  <string name="action_preview">Nlele</string>
+  <string name="action_show_preview">Gosi nlele</string>
+  <string name="preview_loading">Na-ebunye nlele…</string>
+  <string name="preview_unavailable">Nlele adịghị maka faịlụ a.</string>
+  <string name="preview_empty">Faịlụ a tọgbọ chakoo.</string>
+  <string name="preview_truncated">Na-egosi ahịrị mbụ %1$d</string>
+  <string name="preview_bytes_truncated">Na-egosi akụkụ mbụ nke faịlụ a</string>
+  <string name="preview_rows_cols">Ahịrị %1$d · kọlụm %2$d</string>
+  <string name="lock_title">Akpọchiri <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_body">Mepee ya na mkpịsị aka, ihu, PIN ma ọ bụ usoro mkpọchi ekwentị gị.</string>
+  <string name="lock_button">Mepee</string>
+  <string name="quick_device_locked">Mepee ekwentị gị iji chọọ.</string>
+  <string name="lock_prompt_title">Mepee <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Jiri mkpọchi ihuenyo ekwentị gị</string>
+  <string name="settings_section_privacy">Nzuzo</string>
+  <string name="privacy_lock_title">Kpọchie <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Jụọ maka mkpịsị aka, ihu, PIN ma ọ bụ usoro gị tupu egosi ihe ọ bụla.</string>
+  <string name="privacy_lock_needs_screen_lock">Buru ụzọ tọọ mkpọchi ihuenyo n\'ekwentị gị (Ntọala, Nchekwa). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-eji otu mmeghe ahụ.</string>
+  <string name="privacy_lock_on_prompt">Gbanye mkpọchi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Gbanyụọ mkpọchi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Kpọchie ọzọ mgbe</string>
+  <string name="privacy_lock_after_now">Oge ọ bụla</string>
+  <string name="privacy_lock_after_minutes">nkeji %1$d</string>
+  <string name="privacy_lock_after_hint">Ogologo oge <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nwere ike ịnọ n\'azụ tupu ọ jụọ ọzọ. Ọ na-akpọchikwa mgbe ihuenyo gbanyụrụ.</string>
+  <string name="privacy_recents_title">Zoo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na ngwa ndị ọhụrụ</string>
+  <string name="privacy_recents_hint">Kaadị <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na-adị efu na ndepụta ngwa ndị ọhụrụ. Nsonaazụ: a na-egbochikwa foto ihuenyo nke <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="privacy_show_title">Gosi nsonaazụ nzuzo</string>
+  <string name="privacy_show_hint">Gbanyụrụ: faịlụ ị kanyeere akara nzuzo, na faịlụ dị na fọlda nzuzo, na-apụ na nsonaazụ na ogwe ngwa ngwa ruo mgbe ị mepere ha.</string>
+  <string name="privacy_show_prompt">Gosi nsonaazụ nzuzo</string>
+  <string name="privacy_pin_note">Onye ọ bụla maara PIN ekwentị gị nwere ike ikpughe nsonaazụ nzuzo. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> enweghị PIN nke ya.</string>
+  <string name="privacy_no_screen_lock_note">Ekwentị gị enweghị mkpọchi ihuenyo, yabụ onye ọ bụla jidere ya nwere ike imeghe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hụ ihe niile. Tọọ mkpọchi ihuenyo iji chebe ya.</string>
+  <string name="privacy_folders_title">Fọlda nzuzo</string>
+  <string name="privacy_folders_hint">Ihe niile dị na fọlda nzuzo ka a na-ele dị ka nke nzuzo. N\'adịghị ka fọlda ndị ewepụrụ, a ka na-agụ ya, ka ị nwee ike ịchọ ya mgbe ị mepere mkpọchi.</string>
+  <string name="privacy_folders_empty">Enweghị fọlda nzuzo.</string>
+  <string name="privacy_folders_add">Tinye fọlda nzuzo</string>
+  <string name="privacy_folders_bad">Enweghị ike ịkanye fọlda ahụ akara nzuzo. Họrọ fọlda na nchekwa bụ isi nke ekwentị.</string>
+  <string name="privacy_folders_remove">Kwụsị ịhụ %1$s dị ka nzuzo</string>
+  <string name="privacy_folders_remove_prompt">Mee ka fọlda ghara ịbụ nzuzo</string>
+  <string name="onb_lock_title">Kpọchie <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (nhọrọ)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nwere ike ịjụ maka mkpịsị aka, ihu, PIN ma ọ bụ usoro ekwentị gị tupu o gosi ihe ọ bụla, ka onye jidere ekwentị gị ghara ịchọ ya. Ị nwere ike ịgbanwe nke a na Ntọala.</string>
+  <string name="onb_lock_action">Gbanye mkpọchi</string>
+  <string name="onb_lock_on">Mkpọchi gbanyere</string>
+  <string name="onb_lock_no_screen_lock">Ekwentị gị enwebeghị mkpọchi ihuenyo. Tọọ otu na Ntọala ekwentị iji jiri nke a.</string>
+  <string name="privacy_hidden_chip">%1$d zoro ezo</string>
+  <string name="privacy_hidden_action">Gosi</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="other">Ezoro nsonaazụ nzuzo %1$d. Pịa ugboro abụọ iji mepee ma gosi ha.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Egosiri nsonaazụ nzuzo</string>
+  <string name="privacy_shown_action">Zoo</string>
+  <string name="privacy_reveal_title">Gosi nsonaazụ nzuzo</string>
+  <string name="privacy_reveal_subtitle">Jiri mkpọchi ihuenyo ekwentị gị</string>
+  <string name="action_mark_sensitive">Kanye akara nzuzo</string>
+  <string name="action_unmark_sensitive">Ọ bụghị nzuzo</string>
+  <string name="snack_marked_sensitive">Akanyere akara nzuzo. Ezoro ya na nsonaazụ ugbu a.</string>
+  <string name="snack_unmarked_sensitive">Ọ bụghịzi nzuzo.</string>
+  <string name="sensitive_share_title">Kekọrịta ihe nzuzo?</string>
+  <string name="sensitive_share_body">Ị kanyere nke a akara nzuzo. Onye ọ bụla natara ya nwere ike idobe ya ma nyefee ya ndị ọzọ.</string>
+  <string name="sensitive_share_confirm">Kekọrịta</string>
+  <string name="sensitive_copy_title">Detuo ihe nzuzo?</string>
+  <string name="sensitive_copy_body">Ị kanyere nke a akara nzuzo. Ihe ọ bụla ị rapaara ya n\'ime na-enweta faịlụ ahụ n\'onwe ya.</string>
+  <string name="sensitive_copy_confirm">Detuo</string>
+  <string name="sensitive_cancel">Kagbuo</string>
+  <string name="settings_section_previews">Nlele</string>
+  <string name="settings_blur_title">Mezie ka nlele ndị yiri nzuzo ghara ịdị ọcha</string>
+  <string name="settings_blur_hint">Ọ na-eme n\'onwe ya, yabụ ọ nwere ike ime njehie. Naanị obere foto ka a na-eme ghara ịdị ọcha; a ka na-achọta faịlụ ahụ. Pịa anya iji gosi ya.</string>
+  <string name="settings_blur_panel_title">Mee ka ọ ghara ịdị ọcha n\'ọchụchọ ngwa ngwa</string>
+  <string name="settings_blur_panel_hint">Ọ na-eme n\'onwe ya, yabụ ọ nwere ike ime njehie. Ọ na-agbanye ebe a na ndabara, n\'ihi na ogwe ahụ na-emepe n\'elu ngwa ndị ọzọ. Igosi foto chọrọ ka emeghee ekwentị gị.</string>
+  <string name="settings_blur_needs_pack">Chọrọ mgbakwunye \"Mezie ka nlele ndị yiri nzuzo ghara ịdị ọcha\", n\'okpuru. Ruo mgbe etinyere ya, ọ dịghị ihe a na-eme ghara ịdị ọcha.</string>
+  <string name="action_show_picture">Gosi foto</string>
+  <string name="preview_hidden">ezoro nlele, o nwere ike ịbụ nzuzo</string>
+  <string name="preview_checking">ezoro nlele ruo mgbe enyochara ya</string>
+  <string name="quick_unlock_to_show">Mepee ekwentị gị iji gosi foto a.</string>
+  <string name="quick_name">Ọchụchọ ngwa ngwa</string>
+  <string name="quick_shortcut_long">Chọọ faịlụ gị ngwa ngwa</string>
+  <string name="quick_widget_hint">Chọọ faịlụ gị</string>
+  <string name="quick_widget_description">Ogwe ọchụchọ nke na-emepe ọchụchọ ngwa ngwa nke <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> n\'elu ngwa ị nọ n\'ime ya.</string>
+  <string name="quick_hint">Chọọ faịlụ gị</string>
+  <string name="quick_close">Mechie ọchụchọ ngwa ngwa</string>
+  <string name="quick_clear">Hichapụ</string>
+  <string name="quick_nothing">Ahụghị ihe ọ bụla maka “%1$s”.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ka na-amụ faịlụ gị, yabụ nke a nwere ike ịgbanwe.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> agụbeghị faịlụ gị. Mepee <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ka ị malite.</string>
+  <string name="quick_open_findr">Mepee <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Na-achọ ihe ọ pụtara…</string>
+  <string name="quick_copied">Edetuola. Rapaa ya na nkata.</string>
+  <string name="quick_copy_failed">Enweghị ike idetu faịlụ a.</string>
+  <string name="quick_no_app">Ọ dịghị ngwa nwere ike imeghe faịlụ a.</string>
+  <string name="quick_add_tile_title">Tinye Ọchụchọ ngwa ngwa na ntọala ngwa ngwa gị?</string>
+  <string name="quick_add_tile_body">Mgbe ahụ ị nwere ike ịchọ faịlụ gị site na ngwa ọ bụla na ịhịa abụọ.</string>
+  <string name="quick_add_tile_yes">Tinye taịlị</string>
+  <string name="quick_add_tile_no">Ọ bụghị ugbu a</string>
+  <string name="quick_widget_hint_expanded">Chọọ foto, PDF, olu…</string>
+  <string name="quick_widget_chip_photos">Foto</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Ihuenyo</string>
+  <string name="quick_widget_chip_voice">Olu</string>
+  <string name="quick_widget_chip_video">Vidiyo</string>
+  <string name="quick_full_app">Ngwa zuru ezu</string>
+  <string name="quick_settings_card_title">Chọọ site n\'ihuenyo mbụ gị</string>
+  <string name="quick_settings_card_body">Tinye ogwe ọchụchọ n\'ihuenyo mbụ gị iji chọta foto, risitị na ndetu site na ngwa ọ bụla.</string>
+  <string name="quick_settings_add_widget">Tinye n\'Ihuenyo Mbụ</string>
+  <string name="quick_settings_add_tile">Tinye taịlị Ntọala Ngwa Ngwa</string>
+  <string name="quick_settings_pin_manual_hint">Pịa ogologo n\'ihuenyo mbụ gị, mepee Widgets, wee họrọ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Lelee ihuenyo mbụ gị iji debe ogwe ọchụchọ.</string>
+  <string name="quick_settings_tile_added">Etinyela taịlị ọchụchọ ngwa ngwa.</string>
+  <string name="quick_share_action">Kekọrịta</string>
+  <string name="quick_calc_label">Nsonaazụ</string>
+  <string name="quick_calc_copy">Detuo</string>
+  <string name="quick_calc_copied">Edetuola</string>
+  <string name="settings_storage_remove_named">Wepụ <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Gosi ederede zuru ezu nke <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Zoo ederede zuru ezu nke <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Nsogbu</string>
+  <string name="action_find_similar">Chọta ndị yiri ya</string>
+  <string name="action_find_similar_help">Chọta ndị yiri ya na-egosi foto yiri nke a.</string>
+  <string name="similar_chip">Yiri %1$s</string>
+  <string name="similar_remove">Kwụsị ịchọ ndị yiri ya</string>
+  <string name="similar_nothing_body">Ọ dịghị ihe dị na faịlụ gị yiri %1$s ugbu a.</string>
+  <string name="sort_best">Ndakọrịta kacha mma</string>
+  <string name="sort_newest">Ụbọchị emelitere (kachasị ọhụrụ)</string>
+  <string name="sort_oldest">Ụbọchị emelitere (kachasị ochie)</string>
+  <string name="sort_created_newest">Ụbọchị ekere (kachasị ọhụrụ)</string>
+  <string name="sort_created_oldest">Ụbọchị ekere (kachasị ochie)</string>
+  <string name="sort_largest">Kacha ibu</string>
+  <string name="sort_smallest">Kacha nta</string>
+  <string name="sort_name">A ruo Z</string>
+  <string name="sort_chip_best">Ndakọrịta</string>
+  <string name="sort_chip_newest">Ọhụrụ</string>
+  <string name="sort_chip_oldest">Ochie</string>
+  <string name="sort_chip_created_newest">Ekere</string>
+  <string name="sort_chip_created_oldest">Ekere</string>
+  <string name="sort_chip_largest">Ibu</string>
+  <string name="sort_chip_smallest">Obere</string>
+  <string name="sort_chip_name">Aha</string>
+  <string name="sort_group">Hazie site na</string>
+  <string name="subtype_group">Ụdị faịlụ</string>
+  <string name="subtype_all">Ụdị niile</string>
+  <string name="subtype_remove">Wepụ nzacha ụdị faịlụ</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Ederede &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Ederede / MD</string>
+  <string name="subtype_code_menu">Koodu &amp; Data (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Koodu / Data</string>
+  <string name="view_mode_group">Ụdị nlele</string>
+  <string name="view_grid">Giriidị</string>
+  <string name="view_list">Ndepụta</string>
+  <string name="label_modified_short">Emel %1$s</string>
+  <string name="label_created_short">Ekere %1$s</string>
+  <string name="date_any_time">Ụbọchị</string>
+  <string name="date_group">Ụbọchị</string>
+  <string name="date_today">Taa</string>
+  <string name="date_yesterday">Ụnyaahụ</string>
+  <string name="date_this_week">Izu a</string>
+  <string name="date_last_week">Izu gara aga</string>
+  <string name="date_this_month">Ọnwa a</string>
+  <string name="date_last_month">Ọnwa gara aga</string>
+  <string name="date_this_year">Afọ a</string>
+  <string name="date_last_year">Afọ gara aga</string>
+  <string name="date_weekend">Ngwụcha izu gara aga</string>
+  <string name="date_last_night">Abalị gara aga</string>
+  <string name="date_this_morning">Ụtụtụ a</string>
+  <string name="date_this_afternoon">Ehihie a</string>
+  <string name="date_this_evening">Mgbede a</string>
+  <string name="date_yesterday_morning">Ụnyaahụ n\'ụtụtụ</string>
+  <string name="date_yesterday_afternoon">Ụnyaahụ n\'ehihie</string>
+  <string name="date_yesterday_evening">Ụnyaahụ n\'mgbede</string>
+  <string name="date_pick_range">Họrọ ụbọchị…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Wepụ nzacha ụbọchị</string>
+  <string name="date_from_words">%1$s, site n\'okwu ọchụchọ gị</string>
+  <string name="date_picker_title">Họrọ ụbọchị mbụ na nke ikpeazụ</string>
+  <string name="date_picker_ok">Tinye</string>
+  <plurals name="date_past_days">
+    <item quantity="other">Ụbọchị %d gara aga</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="other">Izu %d gara aga</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="other">Ọnwa %d gara aga</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="other">Afọ %d gara aga</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="other">Ụbọchị %d gara aga</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="other">Izu %d gara aga</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="other">Ọnwa %d gara aga</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="other">Afọ %d gara aga</item>
+  </plurals>
+  <string name="action_select">Họrọ</string>
+  <plurals name="select_count">
+    <item quantity="other">Ahọọrọ %d</item>
+  </plurals>
+  <string name="select_all">Họrọ niile</string>
+  <string name="select_none">Ahọrọla nke ọ bụla</string>
+  <string name="select_exit">Kwụsị ịhọrọ</string>
+  <string name="select_share_limit">Ị nwere ike ịkekọrịta ruo faịlụ %d n\'otu oge.</string>
+  <string name="sensitive_share_body_many">Ụfọdụ n\'ime ndị a ka akanyere akara nzuzo. Onye ọ bụla natara ha nwere ike idobe ha ma nyefee ha ndị ọzọ.</string>
+  <string name="sensitive_copy_body_many">Ụfọdụ n\'ime ndị a ka akanyere akara nzuzo. Ihe ọ bụla ị rapaara ha n\'ime na-enweta faịlụ ndị ahụ n\'onwe ha.</string>
+  <string name="snack_marked_sensitive_many">Akanyere akara nzuzo. Ezoro ha na nsonaazụ ugbu a.</string>
+  <string name="snack_unmarked_sensitive_many">Ewepụla akara. Ha nwere ike ịpụta na nsonaazụ ọzọ.</string>
+  <string name="nothing_in_dates">Ahụghị ihe ọ bụla na %1$s. Nwaa ụbọchị ọzọ.</string>
+  <string name="pack_speech_lg_name">Okwu na Luganda</string>
+  <string name="pack_speech_nyn_name">Okwu na Runyankole</string>
+  <string name="pack_speech_ach_name">Okwu na Acholi</string>
+  <string name="pack_speech_sw_name">Okwu na Swahili</string>
+  <string name="pack_speech_xog_name">Okwu na Lusoga (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Swahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Na-achọta ihe ekwuru n\'ozi olu na vidiyo %1$s, nke ọchụchọ okwu Bekee enweghị ike ịgụ. N\'ule anyị ozi olu ziri ezi bịara mbụ %2$d%% nke oge, ma e jiri ya tụnyere %3$d%% n\'enweghị ya.</string>
+  <string name="pack_speech_language_cost">Na-agụ okwu na-abụghị Bekee ugboro nke abụọ, yabụ faịlụ ndị ahụ na-ewe ogologo oge ịgụ, ọ bụghịkwa nke zuru oke: tụọ anya okwu ụfọdụ na-ezighị ezi. A na-agụ okwu Bekee kpọmkwem dị ka mbụ. Otu asụsụ okwu n\'otu oge; ọ chọrọ memọrị mgbakwunye naanị mgbe ọ na-arụ ọrụ.</string>
+  <string name="switch_on">Gbanyere</string>
+  <string name="switch_off">Gbanyụrụ</string>
+  <string name="language_title">Họrọ asụsụ gị</string>
+  <string name="language_intro">Ihuenyo nke <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ga-adị n\'asụsụ a. Ị nwere ike ịgbanwe ya ma emechaa na Ntọala.</string>
+  <string name="language_system">Asụsụ ekwentị</string>
+  <string name="language_system_hint">Na-eso ntọala ekwentị gị</string>
+  <string name="language_preview">Nlele</string>
+  <string name="settings_language">Asụsụ</string>
+  <plurals name="search_status_so_far">
+    <item quantity="other">%1$d ruo ugbu a · ihe ọ pụtara n\'oge dị nso</item>
+  </plurals>
+  <string name="search_status_words">Okwu ugbu a · ihe ọ pụtara n\'oge dị nso</string>
+  <plurals name="search_status_found">
+    <item quantity="other">Ahụla %1$d</item>
+  </plurals>
+  <string name="action_share_file">Kekọrịta %1$s</string>
+  <string name="action_copy_file">Detuo %1$s</string>
+  <string name="preview_hidden_words">Yiri nzuzo · pịa iji hụ</string>
+  <string name="preview_checking_words">Na-enyocha · pịa iji hụ</string>
+  <string name="filter_group">Gosi faịlụ ndị dị aṅaa</string>
+  <string name="typing_learning">Ka na-amụ: %1$s n\'ime %2$s · nsonaazụ ndị ọzọ nwere ike ịpụta</string>
+  <string name="typing_learning_charger">Ka na-amụ: %1$s n\'ime %2$s · ndị fọdụrụ mgbe ị na-achaji</string>
+  <string name="typing_learning_paused">Amụtala %1$s n\'ime %2$s ruo ugbu a · nsonaazụ ndị ọzọ nwere ike ịpụta</string>
+  <string name="settings_colours">Agba</string>
+  <string name="colours_sunlight">Ìhè Anyanwụ</string>
+  <string name="colours_sunlight_hint">Akwụkwọ na-ekpo ọkụ na otu odo, dị mfe ịgụ n\'anyanwụ na-enwu gbaa.</string>
+  <string name="colours_wallpaper">Agba akwụkwọ mgbidi</string>
+  <string name="colours_wallpaper_hint">Na-ewere agba ya site n\'akwụkwọ mgbidi gị, ma na-agbanwe mgbe ọ gbanwere.</string>
+  <string name="settings_brightness">Ìhè ma ọ bụ ọchịchịrị</string>
+  <string name="strip_group">Foto sitere na vidiyo gburugburu %1$s</string>
+  <string name="strip_open_at">Mepee vidiyo na %1$s</string>
+  <string name="strip_open_at_match">Mepee vidiyo na %1$s, oge dabara adaba</string>
+  <string name="strip_peek_label">Gosi foto gburugburu oge a</string>
+  <string name="strip_peek_around">Gburugburu %1$s</string>
+  <string name="strip_peek_hint">Pịa foto iji mepee vidiyo n\'ebe ahụ.</string>
+</resources>

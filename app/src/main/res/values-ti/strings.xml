@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">ሰነድ</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">ስእሊ</string>
+  <string name="kind_screenshot">ስእሊ ስክሪን</string>
+  <string name="kind_video">ቪድዮ</string>
+  <string name="kind_audio">ድምጺ</string>
+  <string name="kind_other">ፋይል</string>
+  <string name="filter_all">ኩሉ</string>
+  <string name="filter_photos">ስእልታት</string>
+  <string name="filter_screenshots">ስእልታት ስክሪን</string>
+  <string name="filter_videos">ቪድዮታት</string>
+  <string name="filter_documents">ሰነዳት</string>
+  <string name="filter_audio">ድምጺ</string>
+  <string name="kind_plural_screenshots">ስእልታት ስክሪን</string>
+  <string name="kind_plural_photos">ስእልታት</string>
+  <string name="kind_plural_documents">ሰነዳትን PDFን</string>
+  <string name="kind_plural_videos">ቪድዮታት</string>
+  <string name="kind_plural_audio">ድምጺ</string>
+  <string name="section_photos_videos">ስእልታትን ቪድዮታትን</string>
+  <string name="section_documents_text">ሰነዳትን ጽሑፍን</string>
+  <string name="section_recent_documents">ናይ ቀረባ ሰነዳት</string>
+  <string name="section_recent_photos_videos">ናይ ቀረባ ስእልታትን ቪድዮታትን</string>
+  <string name="badge_page">ገጽ %1$d</string>
+  <string name="badge_at_time">ኣብ %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d ገጽ</item>
+    <item quantity="other">%d ገጻት</item>
+  </plurals>
+  <string name="action_open">ክፈት</string>
+  <string name="action_share">ኣካፍል</string>
+  <string name="action_copy">ቅዳሕ</string>
+  <string name="action_show_folder">ኣብ ፎልደር ኣርኢ</string>
+  <string name="action_more">ተወሰኽቲ ተግባራት</string>
+  <string name="snack_copied">ተቐዲሑ</string>
+  <string name="meter_title_not_started">ገና ኣይጀመረን</string>
+  <string name="meter_title_scanning">ተሌፎንካ ይፍትሽ ኣሎ</string>
+  <string name="meter_title_indexing">ፋይላትካ ይመሃር ኣሎ</string>
+  <string name="meter_title_needs_models">ሞዴላት ድለያ ይጽበ ኣሎ</string>
+  <string name="meter_title_up_to_date">ኩሉ ተሓዲሱ</string>
+  <string name="meter_title_error">ገለ ጸገም ኣጋጢሙ</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ፋይላትካ ምስ ረኣየ ክጅምር እዩ።</string>
+  <string name="meter_sub_scanning">ክሳብ ሕጂ %1$s ፋይላት ተረኺቦም።</string>
+  <string name="meter_sub_names_first">መጀመርታ ኣስማትን ቃላትን፣ ስለዚ ሕጂ እውን ክትደሊ ትኽእል ኢኻ።</string>
+  <string name="meter_sub_progress_eta">ካብ %2$s እቶም %1$s ተረዲኦም · ኣስታት %3$s ተሪፉ</string>
+  <string name="meter_sub_progress_estimating">ካብ %2$s እቶም %1$s ተረዲኦም · ክንደይ ግዜ ከም ዝወስድ ይሕሰብ ኣሎ</string>
+  <string name="meter_sub_needs_charger">ሕጂ ኣስማትን ቃላትን። ቻርጅ ክትገብር ከለኻ ትርጉም ይጅምር።</string>
+  <string name="meter_sub_needs_models">ኣስማትን ቃላትን ሕጂ ይሰርሑ። ሞዴላት ኣብ ተሌፎንካ ምስ ተጽዓኑ ትርጉም ይጅምር።</string>
+  <string name="meter_sub_reembed">ንሓድሽ ሞዴል ስእልታት ይሓድስ ኣሎ: ካብ %2$s እቶም %1$s። ድለያ ይሰርሕ ኣሎ።</string>
+  <string name="meter_sub_reembed_eta">ንሓድሽ ሞዴል ስእልታት ይሓድስ ኣሎ: ካብ %2$s እቶም %1$s · ኣስታት %3$s ተሪፉ</string>
+  <string name="meter_sub_reembed_battery">ንሓድሽ ሞዴል ስእልታት ይሓድስ ኣሎ: ካብ %2$s እቶም %1$s። ዝተረፈ ቻርጅ ክትገብር ከለኻ ይቕጽል።</string>
+  <string name="meter_sub_light_reading">ንቅልጡፍ ድለያ ስእልታትካ የንብብ ኣሎ። ምሉእ ጽሬት ቻርጅ ክትገብር ከለኻ ይዛዘም።</string>
+  <string name="meter_sub_light_done">ኩሉ ሕጂ ክድለ ይኽእል እዩ። ምሉእ ጽሬት ቻርጅ ክትገብር ከለኻ ይዛዘም።</string>
+  <string name="meter_sub_paused">ካብ %2$s እቶም %1$s ተረዲኦም። ድለያ ገና ይሰርሕ ኣሎ።</string>
+  <string name="meter_sub_up_to_date">%1$s ፋይላት ንምድላይ ድሉዋት እዮም።</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">%1$s ፋይላት ንምድላይ ድሉዋት እዮም። %2$d ክንበብ ኣይከኣለን፣ ግን ገና ብስሙ ክትረኽቦ ትኽእል ኢኻ።</item>
+    <item quantity="other">%1$s ፋይላት ንምድላይ ድሉዋት እዮም። %2$d ክንበቡ ኣይከኣሉን፣ ግን ገና ብስሞም ክትረኽቦም ትኽእል ኢኻ።</item>
+  </plurals>
+  <string name="meter_sub_error">ንዝርዝር ጠውቕ።</string>
+  <string name="meter_a11y">%1$s። %2$s። %3$d ሚእታዊት ተረዲኡ።</string>
+  <string name="meter_open_details">ዝርዝር ንባብ ኣርኢ</string>
+  <string name="pause_not_charging">ቻርጀር ይጽበ ኣሎ</string>
+  <string name="pause_not_charging_detail">ኩሉ ብምሉእ ጽሬት ምንባብ ብዙሕ ባትሪ ይጥቀም፣ ስለዚ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ነቲ ክፋል ተሌፎን ቻርጅ ክትገብር ከላ ይሰርሖ። ኣብ መንጎ ድለያ ይሰርሕ እዩ።</string>
+  <string name="pause_too_hot">ይዝሕል ኣሎ</string>
+  <string name="pause_too_hot_detail">ተሌፎን ሞይቓ ኣላ፣ ስለዚ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ንምክልኻል የዕርፍ ኣሎ። ተሌፎን ምስ ዘሐለት ባዕሉ ይቕጽል።</string>
+  <string name="pause_battery_low">ባትሪ ትሑት እዩ</string>
+  <string name="pause_battery_low_detail">ባትሪ ካብ 30%% ንታሕቲ እዩ፣ ስለዚ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ዝተረፈ ንምቑጣብ ኣስማትን ቃላትን ጥራይ የንብብ። ተሌፎን ቻርጅ ምስ ጀመረት ባዕሉ ይቕጽል።</string>
+  <string name="pause_user">ብኣኻ ደው ኢሉ</string>
+  <string name="pause_user_detail">ንባብ ደው ኢሉ ኣሎ። ድለያ ኣብቲ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ክሳብ ሕጂ ዝተማህሮ ገና ይሰርሕ ኣሎ።</string>
+  <string name="pause_no_permission">ናብ ፋይላትካ ፍቓድ የድሊ</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ፍቓድ ኩሎም ፋይላት ክሳብ እትህብ ፋይላትካ ክርኢ ኣይክእልን። የንብቦም ጥራይ እምበር ዋላ ሓንቲ ኣይቅይርን።</string>
+  <string name="pause_storage_low">መኽዘን ተሌፎን ክመልእ ቀሪቡ ኣሎ</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> መሐበሪኡ ንምሓዝ ቁሩብ ቦታ የድልዮ። ቁሩብ ቦታ ነጻ ግበር እሞ ይቕጽል።</string>
+  <string name="action_pause">ደው ኣብል</string>
+  <string name="action_resume">ቀጽል</string>
+  <string name="action_read_on_battery">ብባትሪ እውን ኣንብብ</string>
+  <string name="action_allow_access">ፍቓድ ሃብ</string>
+  <string name="action_free_space">ቦታ ነጻ ግበር</string>
+  <string name="action_retry">እንደገና ፈትን</string>
+  <string name="eta_under_minute">ካብ ሓደ ደቒቕ ንታሕቲ</string>
+  <string name="eta_minutes">%d ደቒቕ</string>
+  <string name="eta_hours_single">%d ሰዓት</string>
+  <string name="eta_hours_range">ካብ %1$d ክሳብ %2$d ሰዓት</string>
+  <string name="eta_while_charging">ኣብ ቻርጀር %1$s</string>
+  <string name="sheet_title">ፋይላትካ የንብብ ኣሎ</string>
+  <string name="sheet_detail_up_to_date">ኩሉ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ክርእዮ ዝኽእል ፋይል ድሉው እዩ። ሓደሽቲ ምስ መጹ ብኡንብኡ ይውሰዱ።</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ዝርዝር ፋይላትካ የዳሉ ኣሎ። እዚ ሓደ ወይ ክልተ ደቒቕ ይወስድ።</string>
+  <string name="sheet_detail_light_on_battery">ኣስማትን ቃላትን ሕጂ ይንበቡ ኣለዉ፣ ስእልታት እውን ቅልጡፍ ርእይቶ ይረኽቡ፣ ስለዚ ድለያ ድሮ ይሰርሕ ኣሎ። ብሉጽ ውጽኢት ዝህብ ምሉእ ጽሬት ተሌፎን ቻርጅ ክትገብር ከላ ይዛዘም።</string>
+  <string name="sheet_detail_needs_charger">ኣስማትን ቃላትን ሕጂ ይንበቡ ኣለዉ፣ ስለዚ ድለያ ድሮ ይሰርሕ ኣሎ። ስእልታትን ሰነዳትን ብዛዕባ እንታይ ከም ዝኾኑ ምርዳእ ተሌፎን ቻርጅ ክትገብር ከላ ይጅምር።</string>
+  <string name="sheet_detail_needs_models">ኣስማትን ቃላትን ሕጂ ይንበቡ ኣለዉ፣ ስለዚ ድለያ ድሮ ይሰርሕ ኣሎ። ስእልታትን ሰነዳትን ብዛዕባ እንታይ ከም ዝኾኑ ምርዳእ ሞዴላት ድለያ ኣብ ተሌፎን ምስ ተጽዓኑ ይጅምር። ቅድሚኡ ቻርጅ ምግባር ኣይጅምሮን።</string>
+  <string name="sheet_detail_indexing">ኣስማትን ቃላትን መጀመርታ ይመጹ፣ ስለዚ ድለያ ብኡንብኡ ይሰርሕ። ስእልታትን ሰነዳትን ብዛዕባ እንታይ ከም ዝኾኑ ምርዳእ ዝነውሐ ግዜ ይወስድ፣ ብለይቲ ኣብ ቻርጀር እንተተገብረ ይሓይሽ።</string>
+  <string name="sheet_detail_error">ንባብ ብሃንደበት ደው ኢሉ። ናይ ቀደም ውጽኢታትካ ውሑሳት እዮም።</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ገና ምንባብ ኣይጀመረን።</string>
+  <string name="sheet_by_kind">ብዓይነት ፋይል</string>
+  <string name="sheet_reading_now">ሕጂ የንብብ ኣሎ</string>
+  <string name="sheet_resumes_by_itself">እዚ ምስ ተዓረየ ባዕሉ ይቕጽል።</string>
+  <string name="level_searchable">ብስምን ቃላትን ዝድለ</string>
+  <string name="level_searchable_hint">ቅልጡፍ። ፋይል ብውሽጡ ዝተጻሕፈ ክትረኽቦ የኽእለካ።</string>
+  <string name="level_understood">ብትርጉም ዝተረድአ</string>
+  <string name="level_understood_hint">ዝሑል። ፋይል ብዛዕባ እንታይ ከም ዝኾነ ክትረኽቦ የኽእለካ።</string>
+  <string name="level_quicklook">ቅልጡፍ ርእይቶ: ስእልታትን ቪድዮታትን</string>
+  <string name="level_quicklook_hint">ቅልጡፍ። ንእሽቶ ሞዴል ብእንግሊዝኛ ንዝግበር ድለያ ስእልታት ብውሽጦም ዘሎ ይረኽቦም። ነፍሲ ወከፍ ስእሊ ምስ ተረድአ ምሉእ ዝርዝር ይትክኦ።</string>
+  <string name="meter_quicklook">ቅልጡፍ ርእይቶ: ካብ %3$s ስእልታት %1$s · ምሉእ ዝርዝር: ካብ %3$s እቶም %2$s</string>
+  <string name="level_a11y">%1$s: ካብ %3$s እቶም %2$s</string>
+  <string name="count_of">ካብ %2$s እቶም %1$s</string>
+  <string name="stat_time_left">ዝተረፈ ግዜ</string>
+  <string name="stat_speed">ፍጥነት</string>
+  <string name="stat_index_size">ዓቐን መሐበሪ</string>
+  <string name="stat_model_size">ዓቐን ሞዴል</string>
+  <string name="stat_when_charging">ኣብ ቻርጀር ይጅምር</string>
+  <string name="stat_estimating">ይሕሰብ ኣሎ</string>
+  <string name="stat_measuring">ይዕቀን ኣሎ</string>
+  <string name="stat_done">ተዛዚሙ</string>
+  <string name="stat_rate_value">%1$s ፋይላት/ሰዓት</string>
+  <string name="onb_next">ዝቕጽል</string>
+  <string name="onb_back">ንድሕሪት</string>
+  <string name="onb_start"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ጀምር</string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ቅድሚ ምጅማሩ ፍቓድ ኩሎም ፋይላት የድልዮ</string>
+  <string name="onb_allow_access">ፍቓድ ፋይላት ሃብ</string>
+  <string name="onb_page_of">ስጉምቲ %1$d ካብ %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ሰነዳትካ፣ ስእልታትካን ስእልታት ስክሪንካን ብዝብልዎን ዘርእይዎን ይረኽበልካ።</string>
+  <string name="welcome_point_ai_body">ፋይላትካ ዝርዳእ AI ኣብዛ ተሌፎን እዚኣ እዩ ዝሰርሕ። ዋላ ሓንቲ ናብ ሰርቨር ኣይለኣኽን።</string>
+  <string name="welcome_point_reads_title">ፋይላትካ የንብብ ጥራይ</string>
+  <string name="welcome_point_reads_body">ዋላ ሓንቲ ኣይቅይርን፣ ኣየግዕዝን ወይ ኣይድምስስን። ዝተማህሮ ኣብ ዝኾነ ግዜ ክትድምስሶ ትኽእል ኢኻ።</string>
+  <string name="onb_choose_folders">ፎልደራት ምረጽ</string>
+  <string name="onb1_eyebrow">ብተፈጥሮኡ ብሕታዊ</string>
+  <string name="onb1_title">ፋይላትካ ካብዛ ተሌፎን ኣይወጹን።</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ሰነዳት፣ PDF፣ ስእልታት ስክሪን፣ ስእልታት፣ ሚምስን ቪድዮታትን ብዝብልዎን ዘርእይዎን ይረኽቦም። ኩሉ ኣብዚ ኣብዛ ተሌፎን እዩ ዝፍጸም።</string>
+  <string name="onb1_point_internet_title">ፍቓድ ኢንተርነት የብሉን</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ብፍጹም ምስ ኢንተርነት ክራኸብ ኣይክእልን። ኣንድሮይድ ባዕሉ ዋላ ሓንቲ ናብ ደገ ከይልእኽ ይኽልክሎ።</string>
+  <string name="onb1_point_model_title">AI ኣብ ተሌፎንካ ይነብር</string>
+  <string name="onb1_point_model_body">ፋይላትካ ዝርዳእ ሞዴል EmbeddingGemma 2 ናይ Google ኣብዛ ተሌፎን እዩ ዝሰርሕ። ንኽርዳእ ዋላ ሓንቲ ናብ ሰርቨር ኣይለኣኽን።</string>
+  <string name="onb1_point_delete_title">ምሉእ ቁጽጽር ኣብ ኢድካ</string>
+  <string name="onb1_point_delete_body">ዝኾነ ፎልደር ስገር፣ ወይ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ዝተማህሮ ኩሉ ኣብ ዝደለኻዮ ግዜ ደምስስ።</string>
+  <string name="onb2_eyebrow">ቀጺሉ እንታይ ይኸውን</string>
+  <string name="onb2_title">ድለያ ብደቓይቕ ይሰርሕ። ምርዳእ ሓንቲ ለይቲ ይወስድ።</string>
+  <string name="onb2_step1_title">ኣብ ውሽጢ ሒደት ደቓይቕ</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ዝርዝር ፋይላትካ ኣዳልዩ ኣስማቶምን ውሽጦም ዘለዉ ቃላትን ይመሃር። ብኡንብኡ ክትደሊ ትኽእል ኢኻ።</string>
+  <string name="onb2_step2_title">ኣብ ዝቕጽሉ ሰዓታት</string>
+  <string name="onb2_step2_body">ድሕሪኡ ነፍሲ ወከፍ ስእልን ሰነድን ብዛዕባ እንታይ ከም ዝኾነ ይመሃር፣ ስለዚ ከም “ቅብሊት ክፍሊት ቤት ትምህርቲ” ዝበለ ድለያ እቶም ቃላት ኣብ ውሽጡ እኳ እንተዘየለዉ ነቲ ቅኑዕ ይረኽቦ። እዚ ንተሌፎን ዝሑል ስራሕ እዩ።</string>
+  <string name="onb2_step3_title">መብዛሕትኡ ግዜ ቻርጅ ክትገብር ከላ</string>
+  <string name="onb2_step3_body">ባትሪኻ ንምቑጣብ፣ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ነቲ ዝሑል ክፋል ኣብ ቻርጀር ይሰርሖ። ሓንሳብ ለይቲ ምሉእ ኣብ ቻርጅ ግደፎ። ኣብ ዝኾነ ግዜ ገስጋስ ክትዕዘብ፣ ደው ከተብል ወይ ክትቅይር ትኽእል ኢኻ።</string>
+  <string name="onb3_eyebrow">ክልተ ፍቓዳት</string>
+  <string name="onb3_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ፋይላትካ ክርኢ ፍቐደሉ</string>
+  <string name="onb3_files_title">ፍቓድ ኩሎም ፋይላት</string>
+  <string name="onb3_files_body">ኣብ ኩሉ ፎልደር ዘለዉ ፋይላት ከም ሰነዳት WhatsApp ንምርኣይ የድሊ። <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> የንብብ ጥራይ። ዋላ ሓንቲ ኣይቅይርን፣ ኣየግዕዝን ወይ ኣይድምስስን።</string>
+  <string name="onb3_files_action">ቅንብራት ክፈት</string>
+  <string name="onb3_files_granted">ተፈቒዱ</string>
+  <string name="onb3_files_hint">ኣብቲ ዝኽፈት ዝርዝር፣ “ኩሎም ፋይላት ንምምሕዳር ፍቓድ ሃብ” ዝብል ወልዕ እሞ ተመለስ።</string>
+  <string name="onb3_notif_title">መፍለጢታት (ኣማራጺ)</string>
+  <string name="onb3_notif_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ምንባብ ምስ ወድአ ጥራይ ንኽነግረካ። ካልእ ዋላ ሓንቲ የለን።</string>
+  <string name="onb3_notif_action">ፍቐድ</string>
+  <string name="onb3_notif_granted">ተፈቒዱ</string>
+  <string name="onb4_eyebrow">ኣማራጺ ተወሰኽቲ</string>
+  <string name="onb4_title">ተወሰኽቲ ክትውስኽ ዲኻ?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ብዘይ እዚኣቶም እውን ይሰርሕ። ነፍሲ ወከፎም ንሓደ ነገር የመሓይሹ። <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ናብ ኢንተርነት ስለ ዘይኣቱ፣ ነፍሲ ወከፎም ናብ ዝወረዱ እትቐድሖ ፋይል እዩ።</string>
+  <string name="onb4_add">ወስኽ</string>
+  <string name="onb4_not_now">ሕጂ ኣይኮነን</string>
+  <string name="onb4_added">ተወሲኹ</string>
+  <string name="onb4_skipped">ተሰጊሩ። ጸኒሕካ ክትውስኾ ትኽእል ኢኻ።</string>
+  <string name="onb4_footer">ጸኒሕካ ኣብ ቅንብራት → ተወሰኽቲ ክትቅይሮ ትኽእል ኢኻ።</string>
+  <string name="search_hint">ፋይላትካ ድለ</string>
+  <string name="search_hint_a11y">ፋይላትካ ብዝብልዎ ወይ ዘርእይዎ ድለ</string>
+  <string name="search_clear">ድለያ ኣጽሪ</string>
+  <string name="search_searching">ይደሊ ኣሎ</string>
+  <string name="search_settings">ቅንብራት</string>
+  <string name="search_nothing_title">ዋላ ሓንቲ ኣይተረኽበን</string>
+  <string name="search_nothing_body">ምስ “%1$s” ዝሰማማዕ ፋይል የለን።</string>
+  <string name="search_nothing_try_all">ዝውሕዱ ወይ ዝተፈለዩ ቃላት ፈትን፣ ወይ ኩሉ ድለ።</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ገና ፋይላትካ ይመሃር ኣሎ፣ ስለዚ እዚ ክቅየር ይኽእል እዩ። ቁሩብ ጸኒሕካ እንደገና ፈትን።</string>
+  <string name="search_repairing_note">ድለያ ባዕሉ ይዕረ ኣሎ። ኣስማትን ቃላትን ገና ይሰርሑ፤ ድለያ ብትርጉም ኣብ ሒደት ደቓይቕ ይምለስ።</string>
+  <string name="search_incomplete_note">ኣስማትን ቃላትን ሕጂ ይሰርሑ። ድለያ ብትርጉም ገና ይመሃር ስለ ዘሎ ተወሰኽቲ ውጽኢታት ክመጹ ይኽእሉ እዮም።</string>
+  <string name="search_incomplete_note_charger">ኣስማትን ቃላትን ሕጂ ይሰርሑ። ድለያ ብትርጉም (ከም ንስእሊ ሞተር ሳይክል “ቦዳ”) ተሌፎን ቻርጅ ምስ ጀመረት ይጅምር።</string>
+  <string name="search_weak_toggle">ድኹማት ውጽኢታት (%1$d)</string>
+  <string name="search_weak_only">ሓያል ውጽኢት ኣይተረኽበን። እዚኣቶም እቶም ዝቐረቡ እዮም።</string>
+  <string name="search_weak_expand">ድኹማት ውጽኢታት ኣርኢ</string>
+  <string name="search_weak_collapse">ድኹማት ውጽኢታት ሕባእ</string>
+  <string name="search_fresh_title">ገና ዝርአ የለን</string>
+  <string name="search_fresh_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ፋይላትካ ምስ ረኣየ፣ እቶም ዝሓደሹ ኣብዚ ይረኣዩ። ንምድላይ ኣብ ላዕሊ ጸሓፍ።</string>
+  <string name="search_recent_empty_filter">ገና ናይዚ ዓይነት ፋይል የለን።</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ገና ፋይላትካ ክርኢ ኣይክእልን</string>
+  <string name="access_banner_body">ንኸንብቦም ፍቓድ ኩሎም ፋይላት ሃብ። ዋላ ሓንቲ ኣይቅይርን።</string>
+  <string name="snack_no_app">ኣብዛ ተሌፎን ነዚ ፋይል ክኸፍት ዝኽእል ኣፕ የለን።</string>
+  <string name="snack_sample">እዚ ናይ መርኣዪ ፋይል እዩ፣ ስለዚ ክኽፈት ኣይክእልን።</string>
+  <string name="settings_title">ቅንብራት</string>
+  <string name="settings_back">ንድሕሪት</string>
+  <string name="settings_section_reading">ንባብ</string>
+  <string name="learn_speed_title">ፍጥነት ምምሃር</string>
+  <string name="learn_gentle">ዝሑል</string>
+  <string name="learn_gentle_hint">ቻርጅ ክትገብር ከላ ጥራይ ብዝውሕዱ መስርሓት የንብብ። ዝተሓተ ባትርን ሙቐትን፤ ዝኾነ ሓድሽ ነገር ቻርጀር ይጽበ።</string>
+  <string name="learn_balanced">ሚዛናዊ</string>
+  <string name="learn_balanced_hint">ልሙድ መንገዲ። ቻርጀር ንምሉእ ጋለሪኻ የንብብ፤ ብባትሪ ሓደሽቲ ፋይላትን ቅልጡፍ ርእይቶን ጥራይ ይሰርሑ።</string>
+  <string name="learn_fast">ቅልጡፍ</string>
+  <string name="learn_fast_hint">ብባትሪ እውን ኩሉ የንብብ፣ ካልእ ኣፕ ክትጥቀም ከለኻ ጥራይ ይጽበ። ቀልጢፉ ይውድእ፣ ዝያዳ ባትሪ ይጥቀምን ይመውቕን።</string>
+  <string name="settings_section_kinds">እንታይ ከንብብ</string>
+  <string name="settings_recordings">መልእኽትታት ድምጽን ቅዳሓትን</string>
+  <string name="settings_recordings_hint">ክትደልዮም ምእንቲ ዝተባህለን ዝተሰምዐን ኣንብብ።</string>
+  <string name="settings_deeper">ዝዓመቘ ድለያ ድምጺ (ዝሑል): ሙዚቃን ካልእ ድምጽታትን</string>
+  <string name="settings_deeper_hint">ድምጽታት ብቃላት ጥራይ ዘይኮነ ብዝመስልዎ ይረኽቦም። ኣብ ተራ ተሌፎን ንነፍሲ ወከፍ ደቒቕ ድምጺ ኣስታት 15 ካልኢት ንባብ ይወስድ።</string>
+  <string name="settings_section_addons">ተወሰኽቲ</string>
+  <string name="addons_intro">ድለያ ዘመሓይሹ ኣማራጺ ተወሰኽቲ። <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ናብ ኢንተርነት ስለ ዘይኣቱ፣ ነፍሲ ወከፎም መጀመርታ ናብ ዝወረዱ እትቐድሖ ፋይል እዩ። ኩሉ ኣብዛ ተሌፎን ይተርፍ።</string>
+  <string name="addons_status_not_added">ኣይተወሰኸን</string>
+  <string name="addons_status_adding">ይውስኽ ኣሎ</string>
+  <string name="addons_status_added">ተወሲኹ</string>
+  <string name="addons_status_soon">ቀልጢፉ ይመጽእ</string>
+  <string name="addons_size">ዓቐን: %1$s</string>
+  <string name="addons_add">ወስኽ</string>
+  <string name="addons_add_with_size">ወስኽ (%1$s)</string>
+  <string name="addons_remove">ኣልግስ፣ %1$s ነጻ ይገብር</string>
+  <string name="addons_on">ውሉዕ</string>
+  <string name="addons_off">ጥፉእ</string>
+  <string name="addons_adding_pct">ይምርምርን ይውስኽን ኣሎ… %1$d%%</string>
+  <string name="addons_adding">ይምርምርን ይውስኽን ኣሎ…</string>
+  <string name="addons_try_again">እንደገና ፈትን</string>
+  <string name="addons_soon_hint">ገና ድሉው ኣይኮነን። ምስ ተዳለወ ኣብዚ ክረአ እዩ።</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ን%1$s ኣብ ዝወረዱ ክረኽቦ ኣይከኣለን። ናብኡ ቅዳሓዮ እሞ እንደገና ፈትን።</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ዝወረዱ ንምንባብ ፍቓድ ኩሎም ፋይላት የድልዮ። ወልዓዮ እሞ እንደገና ፈትን።</string>
+  <string name="addons_problem_bad">ኣብ ዝወረዱ ዘሎ ፋይል ተበላሽዩ ወይ ጌጋ እዩ፣ ስለዚ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ኣይተጠቕመሉን። እንደገና ቅዳሓዮ እሞ ፈትን።</string>
+  <string name="addons_problem_unavailable">እዚ ተወሳኺ ኣብዚ ሕታም እዚ ገና ክውሰኽ ኣይክእልን።</string>
+  <string name="addons_add_title">%1$s ወስኽ</string>
+  <string name="addons_add_install">ጽዓን</string>
+  <string name="addons_download_browser">ኣብ ብራውዘር ኣውርድ</string>
+  <string name="addons_download_return_hint">እቲ ፋይል ናብ ዝወረዱ ምስ ወረደ፣ ናብዚ ተመሊስካ ጽዓን ጠውቕ።</string>
+  <string name="addons_no_browser">መውረዲ ሊንክ ዝኸፍት ብራውዘር ኣፕ ኣይተረኽበን።</string>
+  <string name="addons_remove_title">%1$s ከተልግስ ዲኻ?</string>
+  <string name="addons_remove_body">እዚ %1$s ነጻ ይገብርን የጥፍኦን። <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ድሮ ዝተማህሮም ቃላትን ትርጉማትን እቶም ፋይላት እንደገና ክሳብ ዝንበቡ ይጸንሑ። ኣብ ዝኾነ ግዜ እንደገና ክትውስኾ ትኽእል ኢኻ።</string>
+  <string name="addons_remove_confirm">ኣልግስ</string>
+  <string name="settings_section_excluded">ዝተሰግሩ ፎልደራት</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ኣብ ውሽጢ እዞም ፎልደራት ዘሎ ዋላ ሓንቲ ኣየንብብን።</string>
+  <string name="settings_excluded_empty">የለን። <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ክርእዮ ዝኽእል ኩሉ ፎልደር የንብብ።</string>
+  <string name="settings_excluded_remove">ን%1$s ምስጋር ኣቋርጽ</string>
+  <string name="settings_excluded_bad">እቲ ፎልደር ካብዚ ክምረጽ ኣይክእልን። ኣብ ቀንዲ መኽዘን ተሌፎን ዘሎ ምረጽ።</string>
+  <string name="onb_scope_eyebrow">ምርጫኻ</string>
+  <string name="scope_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> እንታይ ክደሊ?</string>
+  <string name="scope_intro">ክርከብ ዘይትደልዮ ዝኾነ ኣጥፍኣዮ። ፋይላቱ ብኡንብኡ ካብ ድለያ ይወጹ፣ እንደገና እንተወሊዕካዮ ድማ ይምለሱ።</string>
+  <string name="scope_counts_unknown">ቁጽሪ ፋይላት <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ፋይላትካ ምስ ረኣየ ይረአ።</string>
+  <string name="scope_private">ዝተሓብኡ ፎልደራት፣ .nomedia ምልክት ዘለዎም ፎልደራትን ብሕታዊ ፎልደራት ካልኦት ኣፕታትን ብፍጹም ኣይንበቡን።</string>
+  <string name="scope_added_title">ዝወሰኽካዮም ፎልደራት</string>
+  <string name="scope_add">ፎልደር ወስኽ</string>
+  <string name="scope_added_remove">ን%1$s ምድላይ ኣቋርጽ</string>
+  <string name="scope_exclude">ፎልደር ኣግልል</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d ፋይል ንመዘከርታ እዛ ተሌፎን ኣዝዩ ዓቢ ስለ ዝኾነ ተገዲፉ። ዝተረፈ ኩሉ ክድለ ይኽእል እዩ።</item>
+    <item quantity="other">%1$d ፋይላት ንመዘከርታ እዛ ተሌፎን ኣዝዮም ዓበይቲ ስለ ዝኾኑ ተገዲፎም። ዝተረፈ ኩሉ ክድለ ይኽእል እዩ።</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d ፋይል ክንበብ ኣይከኣለን (ተበላሽዩ፣ ወይ እዛ ተሌፎን ክትከፍቶ ዘይትኽእል ዓይነት)። ገና ብስሙ ክትረኽቦ ትኽእል ኢኻ።</item>
+    <item quantity="other">%1$d ፋይላት ክንበቡ ኣይከኣሉን (ተበላሽዮም፣ ወይ እዛ ተሌፎን ክትከፍቶም ዘይትኽእል ዓይነት)። ገና ብስሞም ክትረኽቦም ትኽእል ኢኻ።</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s ፋይል</item>
+    <item quantity="other">%1$s ፋይላት</item>
+  </plurals>
+  <string name="scope_group_camera">ካሜራ</string>
+  <string name="scope_group_screenshots">ስእልታት ስክሪን</string>
+  <string name="scope_group_whatsapp_images">ስእልታት WhatsApp</string>
+  <string name="scope_group_whatsapp_video">ቪድዮታት WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">ሰነዳት WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">መልእኽትታት ድምጺ WhatsApp</string>
+  <string name="scope_group_whatsapp_status">ስታተስ WhatsApp</string>
+  <string name="scope_group_downloads">ዝወረዱ</string>
+  <string name="scope_group_documents">ሰነዳት</string>
+  <string name="scope_group_music">ሙዚቃን ቅዳሓትን</string>
+  <string name="scope_group_other">ካልኦት ፎልደራት</string>
+  <string name="settings_section_storage">ዝተጠቕመ መኽዘን</string>
+  <string name="settings_storage_index">መሐበሪ ድለያ</string>
+  <string name="settings_storage_model">ሞዴል AI</string>
+  <string name="settings_delete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ዝፈልጦ ኩሉ ደምስስ</string>
+  <string name="settings_delete_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ካብ ፋይላትካ ዘንበቦን ግዝያዊ ፋይላቱን ይድምስስ። ናትካ ፋይላት ኣይትንከፉን።</string>
+  <string name="settings_delete_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ዝፈልጦ ኩሉ ክትድምስስ ዲኻ?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> መሐበሪ ፋይላትካ ሕጂ ይድምስስ: ኣስማቶም፣ ኣብ ሰነዳትካ ዘለዉ ቃላት፣ ካብ ስእልታትን ስእልታት ስክሪንን ዘንበቦ ጽሑፍ፣ ካብ ቪድዮታትን መልእኽትታት ድምጽን ዝጸሓፎ ዘረባ፣ ከምኡውን AI ብዛዕባ ነፍሲ ወከፍ ፋይል ዝመዝገቦ። ግዝያዊ ፋይላቱን ዝኾኑ ጸብጻባት ጸገምን እውን ይድምሰሱ።\n\nናትካ ፋይላት ኣይትንከፉን። ቅንብራትካ ይጸንሑ፣ ዝሰገርካዮም ፎልደራት ሓዊሱ።\n\nድሕሪኡ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ምንባብ የቋርጽ። ቀጽል ክሳብ እትጥውቕ ድለያ ባዶ ኮይኑ ይጸንሕ።</string>
+  <string name="settings_delete_done">%1$s ተደምሲሱ። ቀጽል ክሳብ እትጥውቕ <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ደው ኢሉ ይጸንሕ።</string>
+  <string name="settings_storage_model_hint">ንብትርጉም ድለያ የድሊ።</string>
+  <string name="settings_storage_index_hint">ዳታቤዝን መዝገቡን።</string>
+  <string name="settings_storage_estimate">ኩሉ ፋይል ምስ ተነበ</string>
+  <string name="settings_storage_estimate_value">ኣስታት %1$s</string>
+  <string name="settings_storage_memory">መዘከርታ ኣብ ግዜ ድለያ</string>
+  <string name="settings_storage_memory_hint"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ክፉት ከሎ ጥራይ ይተሓዝ። ኩሉ ፋይል ምስ ተነበ ኣስታት %1$s።</string>
+  <string name="settings_storage_remove">ኣልግስ</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ሞባይል ዳታ ኣይጥቀምን: ፍቓድ ኢንተርነት የብሉን።</string>
+  <string name="settings_delete_confirm">ደምስስ</string>
+  <string name="settings_cancel">ኣቋርጽ</string>
+  <string name="settings_section_appearance">መልክዕ</string>
+  <string name="settings_theme_system">ስርዓት</string>
+  <string name="settings_theme_light">ብሩህ</string>
+  <string name="settings_theme_dark">ጸሊም</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ብሃንደበት ደው ኢሉ። ንምዕራዩ ጸብጻብ ክትልእኽ ዲኻ?</string>
+  <string name="report_card_body">እቲ ጸብጻብ ኣስማት ፋይል፣ ድለያታት ወይ ጽሑፍ ካብ ፋይላትካ የብሉን። መጀመርታ ባዕልኻ ተንብቦ፣ ኣብ ናትካ ኢመይል ኣፕ ልኣኽ ክሳብ ዘይጠወቕካ ድማ ዋላ ሓንቲ ኣይለኣኽን።</string>
+  <string name="report_send">ልኣኽ</string>
+  <string name="report_not_now">ሕጂ ኣይኮነን</string>
+  <string name="report_view">ጸብጻብ ርአ</string>
+  <string name="report_close">ዕጸው</string>
+  <string name="report_send_email">ብኢመይል ልኣኽ</string>
+  <string name="report_send_whatsapp">ብWhatsApp ልኣኽ</string>
+  <string name="report_send_whatsapp_file">ምሉእ ጸብጻብ ኣብ WhatsApp ልኣኽ</string>
+  <string name="report_no_email">ኣብዛ ተሌፎን ኢመይል ኣፕ ኣይተረኽበን። ንምንባቡ ጸብጻብ ርአ ተጠቐም፣ ወይ ኢመይል ኣፕ ጽዓን።</string>
+  <string name="report_no_whatsapp">WhatsApp ክኽፈት ኣይከኣለን።</string>
+  <string name="report_building">ጸብጻብ የዳሉ ኣሎ…</string>
+  <string name="report_dialog_title">ጸብጻብ ጸገም</string>
+  <string name="report_dialog_hint">ዝለኣኽ ኩሉ እዚ ጥራይ እዩ። ፋይላትካ፣ ፎልደራትካን ድለያታትካን ኣብ ውሽጡ የለዉን።</string>
+  <string name="settings_section_report">ጸገም ሓብር</string>
+  <string name="settings_report_hint">ንምልኣኽ ዝተዳለወ ጸብጻብ ሒዙ ኢመይል ኣፕካ ይኸፍት። ዓይነት ተሌፎንን ሕታም <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>ን፣ ከምኡውን <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ዝረኣዮም ጌጋታት ይሕዝ፤ ኣስማት ፋይል፣ ድለያታት ወይ ጽሑፍ ካብ ፋይላትካ የብሉን። መጀመርታ ተንብቦ፣ ኣብኡ ልኣኽ ክሳብ ዘይጠወቕካ ድማ ዋላ ሓንቲ ኣይለኣኽን።</string>
+  <string name="settings_report_note">እንታይ ተበላሽዩ? (ኣማራጺ)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> እንተበዝሐ 10 ጸብጻባት፣ ኣስታት 100 KB ኣብዛ ተሌፎን ይዕቅብ። “<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ዝፈልጦ ኩሉ ደምስስ” የልግሶም።</string>
+  <string name="settings_section_about">ብዛዕባ</string>
+  <string name="settings_about_version">ሕታም %1$s</string>
+  <string name="settings_about_model">ድለያ ብEmbeddingGemma 2 ናይ Google (Apache 2.0)፣ ምሉእ ብምሉእ ኣብዛ ተሌፎን ይሰርሕ።</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ፍቓድ ኢንተርነት የብሉን። ፋይላትካን ካብኣቶም ዝመሃሮን ካብዛ ተሌፎን ኣይወጹን።</string>
+  <string name="settings_about_maker">ብCrane AI Labs ዝተሰርሐ።</string>
+  <string name="settings_check_updates">ሓደሽቲ ሕታማት ፍትሽ</string>
+  <string name="settings_check_updates_hint">ገጽ መውረዲ ኣብ ብራውዘርካ ይኸፍት።</string>
+  <string name="settings_licences">ፍቓዳትን ምስጋናን</string>
+  <string name="licences_title">ፍቓዳትን ምስጋናን</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ኣብዞም ዝስዕቡ ስራሓት ተሃኒጹ። እዞም መፍለጢታት ብፍቓዳት ዝተሓቱ እዮም፣ ምስጋናና እውን በዚ ንገልጽ።</string>
+  <string name="licences_section_required">መፍለጢታት</string>
+  <string name="licences_section_components">ኣብ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ዘሎ ካልእ ኩሉ</string>
+  <string name="licences_section_texts">ምሉእ ጽሑፋት ፍቓድ</string>
+  <string name="licences_show">ምሉእ ጽሑፍ ኣርኢ</string>
+  <string name="licences_hide">ምሉእ ጽሑፍ ሕባእ</string>
+  <string name="settings_close">ዕጸው</string>
+  <string name="section_apps">ኣፕታት</string>
+  <string name="app_badge_label">ኣፕ</string>
+  <string name="app_open_failed">ን%1$s ምኽፋት ኣይተኻእለን።</string>
+  <string name="bg_title">እዛ ተሌፎን ኣፕታት ደው ተብል</string>
+  <string name="bg_body">ገለ ተሌፎናት፣ እዚኣ ሓዊሱ፣ ስክሪን ምስ ጠፍአ ኣፕታት ደው የብላ፣ ስለዚ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ክፉት ከሎ ይመሃር። ዓቢ ጋለሪ ንምምሃር፣ ብለይቲ ኣብ ቻርጀር ምምሃር ቀጽል ተጠቐም።</string>
+  <string name="bg_open">ቅንብራት ተሌፎን ክፈት</string>
+  <string name="bg_settings_section">ኣብዛ ተሌፎን</string>
+  <string name="bg_settings_hint">ገለ ተሌፎናት፣ እዚኣ ሓዊሱ፣ ስክሪን ምስ ጠፍአ ኣፕታት ደው የብላ፣ ስለዚ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ክፉት ከሎ ይመሃር። ንዓቢ ጋለሪ፣ ኣብ ቻርጀር ምምሃር ቀጽል ተጠቐም። ኣብ ታሕቲ ዘሎ ቅንብር ተሌፎን ድሕሪ ዳግመ-ምጅማር ጥራይ እዩ ንኣፕ ክጅምር ዝፈቕደሉ።</string>
+  <string name="bgs_title">Samsung ነዚ ኣፕ ብለይቲ ደው ከብሎ ይኽእል</string>
+  <string name="bgs_body">ተሌፎናት Samsung ብለይቲ ኣፕታት ከደቅሳ ወይ ክዓጽዋ ይኽእላ፣ ስለዚ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ፋይላትካ ምምሃር የቋርጽ። ኣብ ባትሪ፣ ን<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ዘይተገደበ (Unrestricted) ምረጽ።</string>
+  <string name="bgs_open">ቅንብራት ባትሪ ክፈት</string>
+  <string name="bgx_title">ዘይትጥቀመሉ ከለኻ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ምንባብ ክቕጽል ፍቐደሉ</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ኣብ ድሕረ-ባይታ ፋይላትካ የንብብ፣ ካልእ ኣፕ ክትጥቀም ከለኻ ድማ ደው ይብል። እዚ ኣንድሮይድ ከየደቅሶ ጥራይ ይገብር።</string>
+  <string name="bgx_allow">ናይ ድሕረ-ባይታ ንባብ ፍቐድ</string>
+  <string name="bgx_not_now">ሕጂ ኣይኮነን</string>
+  <string name="bgx_granted">ተፈቒዱ። ኣንድሮይድ ኣየደቅሶን።</string>
+  <string name="bgx_denied">ኣይተፈቕደን። ጸኒሕካ ኣብ ቅንብራት ክትቅይሮ ትኽእል ኢኻ።</string>
+  <string name="bgx_page_hint">ኣብቲ ዝተኸፍተ ገጽ “ዘይተገደበ” (Unrestricted) (ኣብ ገለ ተሌፎናት “ዘይተመሓየሸ” / Not optimised) ምረጽ እሞ ተመለስ።</string>
+  <string name="bento_offline_badge">ብዘይ ኢንተርነት</string>
+  <string name="bento_filter_by_kind">ብዓይነት ፍለ</string>
+  <string name="bento_files_offline">%1$s ፋይላት ብዘይ ኢንተርነት</string>
+  <string name="bento_total_files_compact">%1$s ፋይላት</string>
+  <string name="bento_open_filters">መፍለይን መስርዕን ክፈት</string>
+  <string name="bento_close_filters">መፍለዪ ዕጸው</string>
+  <string name="bento_expand_search">መድለዪ ባር ኣስፍሕ</string>
+  <string name="bento_search_placeholder_pill">ድለ</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">መድለዪ ባር ንኢሱ፣ %1$s፣ %2$s። ንምስፋሕ ጠውቕ።</string>
+  <string name="bento_more_sorts">ተወሰኽቲ መስርዓት</string>
+  <string name="bento_sheet_dismiss_desc">መፍለዪ ገጽ ዕጸው</string>
+  <string name="topics_title">ኣርእስትታት</string>
+  <string name="topics_subtitle">ኣብ ኩሎም ፎልደራትካ ብኣውቶማቲክ ዝተኣከቡ — ፋይል ኣይተግዓዘን</string>
+  <string name="topics_header_summary">%1$s ኣርእስትታት · %2$s ፋይላት</string>
+  <string name="topics_card_meta">%1$s ፋይላት · %2$s ፎልደራት</string>
+  <string name="topics_loading">ኣብ ፋይላትካ ኣርእስትታት ይደሊ ኣሎ…</string>
+  <string name="topics_refresh">ኣርእስትታት ኣሓድስ</string>
+  <string name="topics_empty_title">ገና ኣርእስትታት የለዉን</string>
+  <string name="topics_empty_body">ቤተ-መጻሕፍትኻ ፋይላት ምንባብ ምስ ወድአ፣ ዝተኣሳሰሩ ሰነዳትን ስእልታትን ብኣውቶማቲክ ኣብዚ ይረኣዩ።</string>
+  <string name="clean_retry">እንደገና ፈትን</string>
+  <string name="organize_title">ኣወሃህድ</string>
+  <string name="organize_subtitle">ዋላ ሓንቲ ቅድሚ ምግዓዝካ ብልሕታት ፎልደራት ኣቐዲምካ ርአ</string>
+  <string name="organize_storage_label">መኽዘን</string>
+  <string name="organize_strategy_smart">ብልሕታት ፎልደራት</string>
+  <string name="organize_strategy_type">ብዓይነት ፋይል</string>
+  <string name="organize_strategy_date">ብዕለት</string>
+  <string name="organize_access_needed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ፋይላት ብጽሬት ናብ ፎልደራት ከግዕዝ ፍቓድ ኩሎም ፋይላት ሃብ።</string>
+  <string name="organize_allow_access">ፍቓድ ሃብ</string>
+  <string name="organize_scanning">ሓሳባት ፎልደር የዳሉ ኣሎ…</string>
+  <string name="organize_no_folders">ገና ንምውህሃድ ዝተዳለዉ ፎልደራት የለዉን።</string>
+  <string name="organize_nothing_to_move">እዚ ፎልደር ድሮ ጽፉፍ ይመስል።</string>
+  <string name="organize_plan_summary">%1$s ፋይላት ናብ %2$s ፎልደራት</string>
+  <string name="organize_badge_existing">ዘሎ ፎልደር</string>
+  <string name="organize_badge_new">ሓድሽ ፎልደር</string>
+  <string name="organize_folder_count">%1$s ፋይላት</string>
+  <string name="organize_apply_cta">%1$s ፋይላት ኣወሃህድ</string>
+  <string name="organize_applying">የወሃህድ ኣሎ…</string>
+  <string name="organize_undo">ምለስ</string>
+  <string name="organize_applied_summary">%1$s ፋይላት ተወሃሂዶም።</string>
+  <string name="organize_undone_summary">%1$s ፋይላት ናብ ቀደም ቦታኦም ተመሊሶም።</string>
+  <string name="datamap_title">ካርታ ዳታኻ</string>
+  <string name="datamap_counts">%1$s ፋይላት · %2$s ጕጅለታት</string>
+  <string name="datamap_controls_hint">ንምዛር ጎትት · ንምዕባይ ብኽልተ ኣጻብዕቲ ጨብጥ · ኮኾብ ጠውቕ</string>
+  <string name="datamap_reset_view">ትርኢት ምለስ</string>
+  <string name="datamap_close">ካርታ ዳታ ዕጸው</string>
+  <string name="datamap_loading">ቤተ-መጻሕፍትኻ ይስእል ኣሎ…</string>
+  <string name="datamap_empty_title">ሰማይካ ገና ህዱእ እዩ</string>
+  <string name="datamap_empty_body">ተወሰኽቲ ፋይላት ምስ ተነቡ፣ ጕጅለታት ቤተ-መጻሕፍትኻ ኣብዚ ክረኣዩ እዮም።</string>
+  <string name="datamap_open_file">ክፈት</string>
+  <string name="datamap_all_stars">ኩሉ</string>
+  <string name="datamap_zoom_in">ኣዕቢ</string>
+  <string name="datamap_zoom_out">ኣንእስ</string>
+  <string name="bento_tools_heading">እኩባትን ምጽራይን</string>
+  <string name="top_clean_action">ኣጽሪ</string>
+  <string name="clean_hub_title">ኣጽሪ</string>
+  <string name="clean_hub_tab_clean">ኣጽሪ</string>
+  <string name="clean_hub_tab_organize">ኣወሃህድ</string>
+  <string name="clean_hub_refresh">እንደገና ፍትሽ</string>
+  <string name="clean_scanning">ነጻ ክትገብሮ እትኽእል ቦታ ይፍትሽ ኣሎ…</string>
+  <string name="clean_hero_reclaim_title">ክሳብ %1$s ኣድሕን</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s ተወሰኽቲ ቅዳሓትን ኣረግቶት ስእልታት ስክሪንን ንምርኣይ ድሉዋት</string>
+  <string name="clean_hero_large_only_title">%1$s ኣብ ዓበይቲ ፋይላት</string>
+  <string name="clean_hero_large_only_subtitle">ድርብ ፋይላት ኣይተረኽቡን — ቦታ እንተደሊኻ %1$s ዓበይቲ ፋይላት ርአ</string>
+  <string name="clean_hero_tidy_title">መኽዘንካ ጽፉፍ ይመስል</string>
+  <string name="clean_hero_tidy_subtitle">ድርብ ቅዳሓት፣ ተደጋገምቲ ስእልታት ወይ ኣረግቶት ስእልታት ስክሪን ኣይተረኽቡን።</string>
+  <string name="clean_hero_cta_duplicates">ድርብ ፋይላት ርአ</string>
+  <string name="clean_hero_cta_similar">ዝመሳሰሉ ስእልታት ርአ</string>
+  <string name="clean_hero_cta_screenshots">ኣረግቶት ስእልታት ስክሪን ርአ</string>
+  <string name="clean_hero_cta_large">ዓበይቲ ፋይላት ርአ</string>
+  <string name="clean_hero_cta_organize">ፎልደራት ኣወሃህድ</string>
+  <string name="clean_bucket_exact_title">ልክዕ ድርብ ፋይላት</string>
+  <string name="clean_bucket_exact_sub">ተወሳኺ ቦታ ዝሕዙ ሓደ ዓይነት ቅዳሓት</string>
+  <string name="clean_bucket_similar_title">ዝመሳሰሉ ስእልታት</string>
+  <string name="clean_bucket_similar_sub">ተኸታተልቲን ዳርጋ ሓደ ዓይነትን ስእልታት</string>
+  <string name="clean_bucket_similar_go_note">ብመልክዕ ስእሊ ምምስሳል ኣብ ምሉእ ሕታም ይርከብ</string>
+  <string name="clean_bucket_large_title">ዓበይቲ ፋይላት</string>
+  <string name="clean_bucket_large_sub">25 MB ወይ ካብኡ ንላዕሊ ዝኾኑ ፋይላት</string>
+  <string name="clean_bucket_screenshots_title">ኣረግቶት ስእልታት ስክሪን</string>
+  <string name="clean_bucket_screenshots_sub">ካብ 30 መዓልቲ ዝኣረጉ ስእልታት ስክሪን</string>
+  <string name="clean_bucket_groups_meta">%1$s ጕጅለታት · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s ፋይላት · %2$s</string>
+  <string name="clean_bucket_empty">ዋላ ሓንቲ ኣይተረኽበን</string>
+  <string name="clean_bucket_detail_empty">ኣብዚ ዝጽረ ዝተረፈ የለን።</string>
+  <string name="clean_match_exact">ልክዕ ምምስሳል</string>
+  <string name="clean_match_similar">%1$s%% ተመሳሳሊ</string>
+  <string name="clean_reclaim_amount">%1$s ነጻ ግበር</string>
+  <string name="clean_keep_project">ኣትርፍ · ፋይል ፕሮጀክት</string>
+  <string name="clean_keep_quality">ኣትርፍ · ዝበለጸ ጽሬት</string>
+  <string name="clean_keep_original">ኣትርፍ · ኦሪጂናል</string>
+  <string name="clean_keep_folder">ኣትርፍ · ዝተወሃሃደ ፎልደር</string>
+  <string name="clean_keep_name">ኣትርፍ · ኦሪጂናል ስም</string>
+  <string name="clean_keep_larger">ኣትርፍ · ዝዓበየ ፋይል</string>
+  <string name="clean_select_extras">ተወሰኽቲ ምረጽ</string>
+  <string name="clean_clear_selection">ኣጽሪ</string>
+  <string name="clean_trash_cta">%1$s ናብ ጓሓፍ ኣግዕዝ (%2$s)</string>
+  <string name="clean_trashing">ናብ ጓሓፍ የግዕዝ ኣሎ…</string>
+  <string name="clean_trash_confirm_title">%1$s ፋይላት ናብ ጓሓፍ ከተግዕዝ ዲኻ?</string>
+  <string name="clean_trash_confirm_body">እዚ %1$s ነጻ ይገብር። ናብ ጓሓፍ ዝግዓዙ ፋይላት ን30 መዓልቲ ካብ ጓሓፍ ተሌፎንካ ክምለሱ ይኽእሉ እዮም።</string>
+  <string name="clean_trash_confirm_direct_body">እዚ ናይ ስርዓት ጓሓፍ ክጥቀሙ ዘይክእሉ %1$s ፋይላት ንሓዋሩ ይድምስስ። ቅድሚ ምቕጻልካ ምርጫኻ ኣረጋግጽ።</string>
+  <string name="clean_trash_confirm_action">ናብ ጓሓፍ ኣግዕዝ</string>
+  <string name="clean_trash_cancel">ኣቋርጽ</string>
+  <string name="clean_trash_done">%1$s ፋይላት ናብ ጓሓፍ ተግዒዞም (%2$s ነጻ ኮይኑ)።</string>
+  <string name="clean_trash_partial_error">%1$s ፋይላት ምግዓዝ ኣይተኻእለን። ፍቓድ መኽዘን ኣረጋጊጽካ እንደገና ፈትን።</string>
+  <string name="organize_folder_label">ፎልደር</string>
+  <string name="organize_choose_folder">ፎልደር ምረጽ</string>
+  <string name="organize_strategy_short_smart">ብልሒ</string>
+  <string name="organize_strategy_short_type">ዓይነት</string>
+  <string name="organize_strategy_short_date">ዕለት</string>
+  <string name="clean_preview_action">ፋይል ኣቐዲምካ ርአ</string>
+  <string name="clean_preview_open_external">ኣብ ኣፕ ክፈት</string>
+  <string name="clean_preview_share">ኣካፍል</string>
+  <string name="clean_preview_close">ዕጸው</string>
+  <string name="clean_preview_private_title">ብሕታዊ ስእሊ ተሓቢኡ</string>
+  <string name="clean_preview_private_reveal">ንምርኣይ ጠውቕ</string>
+  <string name="clean_preview_unavailable">ነዚ ዓይነት ፋይል ቅድመ-ትርኢት የለን።</string>
+  <string name="clean_bucket_one_group">1 ጕጅለ · %1$s</string>
+  <string name="clean_bucket_one_file">1 ፋይል · %1$s</string>
+  <string name="clean_badge_keep_short">ኣትርፍ</string>
+  <string name="clean_reason_project_short">ፋይል ፕሮጀክት</string>
+  <string name="clean_reason_quality_short">ዝበለጸ ጽሬት</string>
+  <string name="clean_reason_original_short">ኦሪጂናል</string>
+  <string name="clean_reason_folder_short">ዝተወሃሃደ ፎልደር</string>
+  <string name="clean_reason_name_short">ኦሪጂናል ስም</string>
+  <string name="clean_reason_larger_short">ዝዓበየ ፋይል</string>
+  <string name="clean_compare_action">ኣወዳድር</string>
+  <string name="clean_compare_title">ስእልታት ኣወዳድር</string>
+  <string name="clean_compare_top_label">ላዕሊ</string>
+  <string name="clean_compare_bottom_label">ታሕቲ</string>
+  <string name="clean_compare_copy_of">ቅዳሕ %1$s ካብ %2$s</string>
+  <string name="clean_compare_pinch_hint">ብሓባር ንምዕባይ ብኽልተ ኣጻብዕቲ ጨብጥ</string>
+  <string name="clean_compare_keep_top">ናይ ላዕሊ ኣትርፍ</string>
+  <string name="clean_compare_keep_bottom">ናይ ታሕቲ ኣትርፍ</string>
+  <string name="clean_compare_keep_both">ክልቲኦም ኣትርፍ</string>
+  <string name="clean_compare_zoom_reset">ዓቐን ምለስ</string>
+  <string name="clean_tile_select_trash">ንጓሓፍ ምረጽ</string>
+  <string name="clean_tile_selected_trash">ንጓሓፍ ተመሪጹ</string>
+  <string name="clean_section_visual_media">ስእልታትን ቪድዮታትን</string>
+  <string name="clean_section_other_files">ሰነዳትን ካልኦት ፋይላትን</string>
+  <string name="clean_deselect_all">ምርጫ ኩሉ ኣልግስ</string>
+  <string name="clean_select_duplicates">ድርብ ፋይላት ምረጽ</string>
+  <string name="clean_select_all">ኩሉ ምረጽ</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ብሕታውያን ዝመስሉ ቅድመ-ትርኢታት የደብዝዝ። ንምርኣይ ጠውቕ። ኣብ ቅንብራት ከተጥፍኦ ትኽእል ኢኻ።</string>
+  <string name="models_eyebrow">ሓደ ምውራድ</string>
+  <string name="models_title">ሞዴላት ድለያ ርኸብ</string>
+  <string name="models_body">እንተኽኢልካ Wi-Fi ተጠቐም: ሓደ ፋይል %1$d MB፣ ሓንሳብ ይወርድ። ኣስማትን ቃላትን ብኡንብኡ ይሰርሑ። ድለያ ብትርጉም <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> እናተማህረ ይመሓየሽ፣ ድሕሪ ሓንቲ ለይቲ ኣብ ቻርጀር ዝበለጸ ይኸውን።</string>
+  <string name="models_get">ሞዴላት ርኸብ (%1$d MB)</string>
+  <string name="models_search_installed">ሞዴል ድለያ ተጽዒኑ ኣሎ።</string>
+  <string name="models_missing_packs">ሞዴል ድለያ ተጽዒኑ ኣሎ። ዝጎደሉ ጥቕላላት: %1$s።</string>
+  <string name="models_missing_full_bundle">ንዞም ጥቕላላት ዝተፈለየ ምውራድ ኣብዚ የለን። ንምውሳኾም ምሉእ ጥቕላል ርኸብ።</string>
+  <string name="models_get_full_bundle">ምሉእ ጥቕላል ርኸብ (%1$d MB)</string>
+  <string name="models_refused_installed_safe">እቲ ዝወረደ ፋይል ክጥቀመሉ ኣይከኣለን። ድሮ ዝተጽዓነ ሞዴል ድለያኻ ኣብ ቦታኡ ኣሎ።</string>
+  <string name="models_choose">ፋይል ምረጽ</string>
+  <string name="models_hint_choose">እቲ ፋይል ድሮ ኣለካ ድዩ? ካብ ተሌፎንካ ምረጾ።</string>
+  <string name="models_hint_access">ፍቓድ ፋይላትካ ምስ ሃብካ፣ ምውራድ ምስ ተዛዘመ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ባዕሉ ነቲ ፋይል ይውስኾ። ወይ ፋይል ምረጽ ተጠቐም።</string>
+  <string name="models_hint_wait">ምውራድ ምስ ተዛዘመ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ባዕሉ ነቲ ፋይል ይውስኾ። ሕጂ ክትጅምር ትኽእል ኢኻ።</string>
+  <string name="models_no_browser">ኣብዛ ተሌፎን ብራውዘር ኣይተረኽበን። ብኻልእ መንገዲ ነቲ ፋይል ናብኣ ቅዳሓዮ እሞ ኣብዚ ምረጾ።</string>
+  <string name="models_downloading">ይወርድ ኣሎ… ክሳብ ሕጂ %1$s</string>
+  <string name="models_installing_pct">ሞዴላት ይምርምርን ይውስኽን ኣሎ… %1$d%%</string>
+  <string name="models_installing">ሞዴላት ይምርምርን ይውስኽን ኣሎ…</string>
+  <string name="models_cancel">ኣቋርጽ</string>
+  <string name="models_done">ሞዴላት ተጽዒኖም። ድለያ ድሉው እዩ።</string>
+  <string name="models_done_already">ሞዴላት ድሮ ተጽዒኖም ኣለዉ።</string>
+  <string name="models_ok">ሕራይ</string>
+  <string name="models_free_question">%1$s ነጻ ንምግባር ነቲ ዝወረደ ፋይል ከተልግሶ ዲኻ?</string>
+  <string name="models_free_yes">እወ፣ ኣልግሶ</string>
+  <string name="models_free_no">ኣይፋል፣ ኣትርፎ</string>
+  <string name="models_try_again">እንደገና ፈትን</string>
+  <string name="models_refused_wrong_class">እዚ ፋይል ንኻልእ ዓይነት ተሌፎን እዩ። ነዛ ተሌፎን ዝኸውን ንምውራድ ሞዴላት ርኸብ ተጠቐም።</string>
+  <string name="models_refused_damaged">እቲ ዝወረደ ፋይል ተበላሽዩ፣ ስለዚ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ኣይተጠቕመሉን። እንደገና ኣውርዶ እሞ ፈትን።</string>
+  <string name="models_refused_incomplete">ምውራድ ኣይተዛዘመን። ብራውዘርካ ንኽቕጽሎ መጠወቒ ምውራድ እንደገና ጠውቕ።</string>
+  <string name="models_refused_incomplete_progress">ካብ %2$d MB እቲ %1$d በጺሑ።</string>
+  <string name="models_refused_unreadable">እቲ ፋይል ክኽፈት ኣይከኣለን። ገና ኣብ ተሌፎንካ ምህላዉ ኣረጋጊጽካ እንደገና ፈትን።</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> እዚ ፋይል ሓቀኛ ምዃኑ ከረጋግጽ ኣይከኣለን፣ ስለዚ ኣይተጠቕመሉን። እንደገና ንምውራድ ሞዴላት ርኸብ ተጠቐም።</string>
+  <string name="models_refused_older">እዚ ፋይል ካብቶም ድሮ ኣብዛ ተሌፎን ዘለዉ ሞዴላት ዝኣረገ እዩ፣ ስለዚ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ነቶም ዝሓደሹ ኣትሪፉ።</string>
+  <string name="models_refused_no_space">ኣብዛ ተሌፎን እኹል ነጻ ቦታ የለን። ኣስታት %1$d MB ነጻ ግበር እሞ እንደገና ፈትን።</string>
+  <string name="models_refused_cancelled">ደው ኢሉ። ዋላ ሓንቲ ኣይተቐየረን።</string>
+  <string name="models_choice_title">ክንደይ ከተውርድ ከም እትደሊ ምረጽ</string>
+  <string name="models_choice_standard">መደበኛ: %1$d MB (ዝምከር)</string>
+  <string name="models_choice_standard_hint">ብኹሉ ቋንቋ ዝበለጸ ድለያ፣ ኣብ ቪድዮታትን መልእኽትታት ድምጽን ዘረባ።</string>
+  <string name="models_choice_save">ዳታ ቆጥብ: %1$d MB</string>
+  <string name="models_choice_save_hint">ድለያ እንግሊዝኛ ከምኡ ጽቡቕ እዩ፤ ድለያ ስእሊ ሉጋንዳን ስዋሂልን ድኹም እዩ፤ ኣብ ቪድዮታት ወይ መልእኽትታት ድምጺ ዘረባ የለን። ዝተረፈ ጸኒሕካ ክትውስኾ ትኽእል ኢኻ።</string>
+  <string name="models_choice_switch_standard">መደበኛ ተጠቐም (%1$d MB)</string>
+  <string name="models_choice_switch_save">ዳታ ቆጥብ ተጠቐም (%1$d MB)</string>
+  <string name="models_pack_title">ጥቕላል ሞዴልካ</string>
+  <string name="models_pack_save_body">ጥቕላል ዳታ ቆጥብ ኣለካ። ድለያ እንግሊዝኛ ከምኡ ጽቡቕ እዩ፤ ድለያ ስእሊ ሉጋንዳን ስዋሂልን ድኹም እዩ፣ ቪድዮታትን መልእኽትታት ድምጽን ድማ ንዘረባ ኣይንበቡን።</string>
+  <string name="models_pack_standard_body">መደበኛ ጥቕላል ኣለካ: ብኹሉ ቋንቋ ዝበለጸ ድለያ፣ ከምኡውን ኣብ ቪድዮታትን መልእኽትታት ድምጽን ዘረባ።</string>
+  <string name="models_pack_upgrade_note">መደበኛ ጥቕላል ምውሳኽ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ብዝበለጸ ሞዴል ፋይላትካ እንደገና ከንብብ ይገብሮ። ዝርዝር ፋይላትካ ይጸንሕ: ኣብ መንጎ ብስም ፋይል ምድላይን ብቅልጡፍ ርእይቶ ስእልታት ምርካብን ይቕጽሉ። ኣብ ውሽጢ ሰነዳትን ስእልታት ስክሪንን ዘለዉ ቃላት፣ ከምኡውን ድለያ ብትርጉም፣ ነፍሲ ወከፍ ፋይል እንደገና እናተነበ ይምለሱ፤ ተሌፎን ቻርጅ ክትገብር ከላ ዝበለጸ እዩ።</string>
+  <string name="models_pack_get_standard">መደበኛ ጥቕላል ርኸብ (%1$d MB)</string>
+  <string name="models_pack_upgraded">መደበኛ ጥቕላል ተጽዒኑ። ምጥቃም ንምጅማር ን<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ዕጸዎ እሞ እንደገና ክፈቶ። ድሕሪኡ ብዝበለጸ ሞዴል ፋይላትካ እንደገና የንብብ። ኣብ መንጎ ኣስማት ፋይልን ቅልጡፍ ድለያ ስእልን ይሰርሑ፤ ኣብ ውሽጢ ሰነዳትን ስእልታት ስክሪንን ዘለዉ ቃላት ፋይላት እናተነቡ ይምለሱ።</string>
+  <string name="models_update_title">ዝበለጸ ሞዴል ኣሎ</string>
+  <string name="models_update_body_reread">ምውሳኹ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ፋይላትካ እንደገና ከንብብ ይገብሮ። እዚ ተሌፎን ቻርጅ ክትገብር ከላ ይፍጸም፣ ኣብ መንጎ ድለያ ይሰርሕ።</string>
+  <string name="models_update_body_light">ምውሳኹ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ፋይላትካ እንደገና ከንብብ ኣይገብሮን።</string>
+  <string name="models_update_get">ሓድሽ ሕታም ርኸብ (%1$d MB)</string>
+  <string name="models_update_not_now">ሕጂ ኣይኮነን</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ነዚ ተግባር መዘከርታ ወዲኡ። ዝንኣሰ ፎልደር ፈትን ወይ ካልኦት ኣፕታት ዓጺኻ እንደገና ፈትን።</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ካብቶም ፋይላት ወይ ፎልደራት ንሓደ ንምኽፋት ፍቓድ የብሉን።</string>
+  <string name="err_file_missing"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ቅድሚ ምውድኡ ሓደ ካብቶም ፋይላት ተግዒዙ ወይ ተደምሲሱ።</string>
+  <string name="err_disk_full">እዚ መኽዘን መሊኡ። ቁሩብ ቦታ ነጻ ግበር እሞ እንደገና ፈትን።</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ቤተ-መጻሕፍትኻ ብምሕዳስ ትሑዝ እዩ። ቁሩብ ተጸበ እሞ እንደገና ፈትን።</string>
+  <string name="err_generic_action_failed">ገለ ጸገም ኣጋጢሙ። ቁሩብ ተጸበ እሞ እንደገና ፈትን።</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">ድለያ ዘረባ</string>
+  <string name="pack_speech_benefit">ኣብ ቪድዮታትን መልእኽትታት ድምጽን ዝተባህለ ይረክብ: ኣብ ክንዲ %2$d%%፣ %1$d%% ናይቲ ግዜ ነቲ ቅኑዕ ፋይል ቀዳማይ የምጽኦ።</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">ኣብ ግዜ ንባብ ንነፍሲ ወከፍ ደቒቕ ቪድዮ ኣስታት %1$d ካልኢት ይውስኽ። ንሕጂ ዘረባ እንግሊዝኛ ጥራይ።</item>
+    <item quantity="other">ኣብ ግዜ ንባብ ንነፍሲ ወከፍ ደቒቕ ቪድዮ ኣስታት %1$d ካልኢታት ይውስኽ። ንሕጂ ዘረባ እንግሊዝኛ ጥራይ።</item>
+  </plurals>
+  <string name="pack_quicklook_name">ቅልጡፍ ርእይቶ ንስእልታት</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">ንምሉእ ጋለሪኻ ኣብ ክንዲ ሰዓታት ብደቓይቕ ብትርጉም ክድለ ይገብሮ: ኣብ ተራ ተሌፎን ኣብ ክንዲ %2$d ኣብ ሰዓት ኣስታት %1$s ስእሊ (ድለያታት እንግሊዝኛ)። ምሉእ ዝርዝር ብድሕሪኡ ይምላእ።</item>
+    <item quantity="other">ንምሉእ ጋለሪኻ ኣብ ክንዲ ሰዓታት ብደቓይቕ ብትርጉም ክድለ ይገብሮ: ኣብ ተራ ተሌፎን ኣብ ክንዲ %2$d ኣብ ሰዓት ኣስታት %1$s ስእልታት (ድለያታት እንግሊዝኛ)። ምሉእ ዝርዝር ብድሕሪኡ ይምላእ።</item>
+  </plurals>
+  <string name="pack_quicklook_cost">ድለያታት እንግሊዝኛ ጥራይ: ድለያታት ብኻልኦት ቋንቋታት ምሉእ ንባብ ይጽበዩ። ክሰርሕ ከሎ ምሉእ ንባብ ብኣስታት %1$d%% ይዝሕል፣ ኣብ ግዜ ንባብ እውን ቁሩብ ተወሳኺ መዘከርታ ይጥቀም።</string>
+  <string name="pack_privacy_name">ብሕታውያን ዝመስሉ ቅድመ-ትርኢታት ኣደብዝዝ</string>
+  <string name="pack_privacy_benefit">ብሕታዊ ዝመስል ስእሊ (ዕርቃን፣ ናይ ውሽጢ ክዳን) ንእሽቶ ቅድመ-ትርኢቱ የደብዝዝ፣ ስለዚ ብድሕሬኻ ስክሪን ዝጥምት ሰብ ዝውሕድ ይርኢ። ንምርኣዩ ቅድመ-ትርኢት ጠውቕ። የደብዝዝ ጥራይ: ኣብ ውጽኢታት ዋላ ሓንቲ ኣይሕባእን ወይ ኣይግዓዝን።</string>
+  <string name="pack_privacy_cost">ብኽልቲኡ ወገን ክጋገ ይኽእል እዩ፣ ናይ ጥዕና ስእልታት (ሕማም ቆርበት፣ ጡብ እተጥቡ ኣደ) እውን ክደብዝዙ ይኽእሉ እዮም። ቻርጅ ክትገብር ከላ ኣብ ድሕረ-ባይታ ስእልታት የንብብ፣ ክሰርሕ ከሎ ድማ ምሉእ ንባብ ብኣስታት %1$d%% የዝሕል።</string>
+  <string name="pack_privacy_recommended">ፓነል ቅልጡፍ ድለያ እንተተጠቒምካ ዝምከር</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> ናብ ኢንተርነት ስለ ዘይኣቱ፣ ባዕሉ ከውርዶ ኣይክእልን። ንፋይል %1$s (%2$s) ካብ Crane AI Labs ረኺብካ ናብ ፎልደር ዝወረዱ ናይዛ ተሌፎን ቅዳሓዮ። ድሕሪኡ ጽዓን ጠውቕ: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> ነቲ ፋይል መርሚሩ ይውስኾ። ድሕሪኡ ነቲ .zip ክትድምስሶ ትኽእል ኢኻ።</string>
+  <string name="pack_how_to_add_play">ጽዓን ምስ ጠወቕካ Play ን%1$s (%2$s) የብጽሖ። ካልእ ዝግበር የለን።</string>
+  <string name="notif_channel_name">ተሌፎንካ ይመሃር ኣሎ</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ተሌፎንካ ይመሃር ኣሎ</string>
+  <string name="notif_getting_ready">ይዳሎ ኣሎ…</string>
+  <string name="notif_reading_photo">ስእሊ የንብብ ኣሎ</string>
+  <string name="notif_reading_screenshot">ስእሊ ስክሪን የንብብ ኣሎ</string>
+  <string name="notif_reading_video">ቪድዮ የንብብ ኣሎ</string>
+  <string name="notif_reading_document">ሰነድ የንብብ ኣሎ</string>
+  <string name="notif_reading_recording">ቅዳሕ ድምጺ የንብብ ኣሎ</string>
+  <string name="notif_reading_file">ፋይል የንብብ ኣሎ</string>
+  <string name="notif_waiting_polite">ተሌፎንካ ክትጥቀም ከለኻ ይጽበ ኣሎ</string>
+  <string name="notif_waiting_other_app">ካልእ ኣፕ ክትጥቀም ከለኻ ይጽበ ኣሎ</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s። %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s።</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">መሐበሪኻ ይኸፍት ኣሎ</string>
+  <string name="index_opening_detail">መሐበሪ ድሉው ምስ ኮነ ውጽኢታት ክረኣዩ እዮም።</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> መሐበሪኡ ክኸፍት ኣይከኣለን፤ እንደገና ይፍትን ኣሎ</string>
+  <string name="open_problem_busy">ካልእ ስራሕ ይጥቀመሉ ኣሎ። ኣብ ቀረባ እንደገና ክፍትን እዩ።</string>
+  <string name="open_problem_storage_full">መኽዘን ተሌፎን መሊኡ። ኣብ ቀረባ እንደገና ክፍትን እዩ።</string>
+  <string name="open_problem_io">ተሌፎን ከተንብቦ ኣይከኣለትን። ኣብ ቀረባ እንደገና ክፍትን እዩ።</string>
+  <string name="open_problem_memory">ተሌፎን መዘከርታ ዋሕዲ ኣለዋ። ኣብ ቀረባ እንደገና ክፍትን እዩ።</string>
+  <string name="open_problem_other">ኣብ ቀረባ እንደገና ክፍትን እዩ።</string>
+  <string name="open_problem_detail">ናይ ቀደም ውጽኢታትካ ውሑሳት እዮም፣ ዋላ ሓንቲ ኣይተደምሰሰን። ባዕሉ እንደገና ይፍትን፣ ወይ እንደገና ፈትን ጠውቕ።</string>
+  <string name="keep_action">ሕጂ ምምሃር ቀጽል</string>
+  <string name="keep_action_hint">ስክሪን ዝተወልዐን ዝደብዘዘን ይገብሮ፣ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ተሌፎን ዘይትጥቀም ከለኻ ክመሃር ምእንቲ። ኣብ ቻርጀር ዝበለጸ እዩ። ክሰርሕ ከሎ ተሌፎን ከይተዓጽወት ትጸንሕ፣ ስለዚ ኣብ እትኣምኖ ቦታ ጥራይ ግበሮ።</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ፋይላትካ ይመሃር ኣሎ</string>
+  <string name="keep_counts">ካብ %2$s ፋይላት እቶም %1$s ተረዲኦም</string>
+  <string name="keep_time_left">ዝተረፈ ግዜ: %1$s</string>
+  <string name="keep_time_unknown">ክንደይ ግዜ ከም ዝወስድ ይሕሰብ ኣሎ</string>
+  <string name="keep_charging">ቻርጅ ይገብር ኣሎ</string>
+  <string name="keep_on_battery">ቻርጅ ኣይገብርን ኣሎ። ኣብ ቻርጀር ዝያዳ ይቐላጠፍ።</string>
+  <string name="keep_unlocked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ክመሃር ከሎ ስክሪን ወሊዑ ተሌፎን ድማ ክፍቲ ትጸንሕ። ኣብ እትኣምኖ ቦታ ጥራይ ግደፋ።</string>
+  <string name="keep_tap_to_stop">ደው ንምባል ኣብ ዝኾነ ቦታ ጠውቕ</string>
+  <string name="keep_stop_done_title">ኩሉ ተዛዚሙ</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ኩሎም ፋይላትካ ተማሂሩ። ድለያ ሕጂ ይፈልጦም እዩ።</string>
+  <string name="keep_stop_battery_title">ደው ኢሉ: ባትሪ ትሑት እዩ</string>
+  <string name="keep_stop_battery">ባትሪ ካብ 20 ሚእታዊት ንታሕቲ እዩ። ቻርጀር ሰዂዕካ ካብ ገጽ ገስጋስ እንደገና ጀምር።</string>
+  <string name="keep_stop_hot_title">ደው ኢሉ: ተሌፎን ሞይቓ</string>
+  <string name="keep_stop_hot">ተሌፎን ኣዝያ ስለ ዝሞቐት፣ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ንኽትዝሕል ደው ኢሉ። ጸኒሕካ እንደገና ክትጅምር ትኽእል ኢኻ።</string>
+  <string name="keep_stop_unplugged_title">ደው ኢሉ: ቻርጀር ተነቒሉ</string>
+  <string name="keep_stop_unplugged">ቻርጀር መሊስካ ሰዂዕካ ካብ ገጽ ገስጋስ እንደገና ጀምር።</string>
+  <string name="keep_stop_charger_title">ቻርጀር ይጽበ ኣሎ</string>
+  <string name="keep_stop_charger">ብባትሪ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ቀሊል ስራሕ ጥራይ ይሰርሕ፣ ንሱ ድማ ተዛዚሙ። ቻርጀር ሰዂዕካ እንደገና ጀምር።</string>
+  <string name="keep_stop_paused_title">ደው ኢሉ: ምምሃር ደው ኢሉ ኣሎ</string>
+  <string name="keep_stop_paused">ስለምንታይ ከም ዝኾነ ንምርኣይን ንምቕጻልን ኣብ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ገጽ ገስጋስ ክፈት።</string>
+  <string name="keep_screen_will_sleep">ስክሪን ሕጂ ከም ቀደሙ ባዕሉ ክጠፍእ እዩ።</string>
+  <string name="keep_close">ዕጸው</string>
+  <string name="section_photos_videos_count">ስእልታትን ቪድዮታትን (%1$d)</string>
+  <string name="scope_add_files">ፋይላት ወስኽ</string>
+  <string name="scope_added_files_one">ካብ ዝተመርጹ ፋይላት 1 ፎልደር ተወሲኹ</string>
+  <string name="scope_added_files_many">ካብ ዝተመርጹ ፋይላት %1$d ፎልደራት ተወሲኾም</string>
+  <string name="scope_added_files_partial">%1$d ፎልደር(ታት) ተወሲኾም፤ %2$d ዘይድገፉ ወይ ናይ ክላውድ ፋይላት ተሰጊሮም።</string>
+  <string name="scope_add_files_bad">ናይቶም ፋይላት ፎልደር ምንባብ ኣይተኻእለን። ናይ ክላውድ ጥራይ ዘይኮኑ ኣብዚ መሳርሒ ዝተዓቀቡ ፋይላት ምረጽ።</string>
+  <string name="action_more_for_file">ን%1$s ተወሰኽቲ ተግባራት</string>
+  <string name="action_open_containing_folder">ዝርከበሉ ፎልደር ክፈት</string>
+  <string name="action_copy_file_path">መንገዲ ፋይል ቅዳሕ</string>
+  <string name="action_open_with">ብ… ክፈት</string>
+  <string name="snack_path_copied">መንገዲ ፋይል ተቐዲሑ</string>
+  <string name="snack_no_folder_app">ነዚ ፎልደር ዝኸፍት ኣመሓዳሪ ፋይል ኣፕ ኣይተረኽበን።</string>
+  <string name="report_copy">ጸብጻብ ቅዳሕ</string>
+  <string name="report_copied">ጸብጻብ ተቐዲሑ</string>
+  <string name="player_play">ኣጻውት</string>
+  <string name="player_pause">ደው ኣብል</string>
+  <string name="player_rewind_10">10 ካልኢት ንድሕሪት</string>
+  <string name="player_forward_10">10 ካልኢት ንቕድሚት</string>
+  <string name="player_jump_match">ናብ %1$s ዝለል</string>
+  <string name="player_open_external">ኣብ ኣፕ ክፈት</string>
+  <string name="player_error">እዚ ፋይል ኣብዚ ክጻወት ኣይከኣለን።</string>
+  <string name="player_loading">ንምጽዋት ይጽዕን ኣሎ…</string>
+  <string name="player_seek_position">ቦታ ምጽዋት</string>
+  <string name="action_preview">ቅድመ-ትርኢት</string>
+  <string name="action_show_preview">ቅድመ-ትርኢት ኣርኢ</string>
+  <string name="preview_loading">ቅድመ-ትርኢት ይጽዕን ኣሎ…</string>
+  <string name="preview_unavailable">ነዚ ፋይል ቅድመ-ትርኢት የለን።</string>
+  <string name="preview_empty">እዚ ፋይል ባዶ እዩ።</string>
+  <string name="preview_truncated">ናይ መጀመርታ %1$d መስመራት የርኢ ኣሎ</string>
+  <string name="preview_bytes_truncated">ናይ መጀመርታ ክፋል እዚ ፋይል የርኢ ኣሎ</string>
+  <string name="preview_rows_cols">%1$d መስመራት · %2$d ዓምድታት</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ተዓጽዩ ኣሎ</string>
+  <string name="lock_body">ብኣሰር ኣጻብዕቲ፣ ገጽ፣ PIN ወይ ፓተርን ተሌፎንካ ክፈቶ።</string>
+  <string name="lock_button">ክፈት</string>
+  <string name="quick_device_locked">ንምድላይ ተሌፎንካ ክፈት።</string>
+  <string name="lock_prompt_title">ን<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ክፈት</string>
+  <string name="lock_prompt_subtitle">መዕጸዊ ስክሪን ተሌፎንካ ተጠቐም</string>
+  <string name="settings_section_privacy">ብሕታውነት</string>
+  <string name="privacy_lock_title">ን<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ዕጸው</string>
+  <string name="privacy_lock_hint">ዋላ ሓንቲ ቅድሚ ምርኣዩ ኣሰር ኣጻብዕቲ፣ ገጽ፣ PIN ወይ ፓተርን ሕተት።</string>
+  <string name="privacy_lock_needs_screen_lock">መጀመርታ ኣብ ተሌፎንካ መዕጸዊ ስክሪን ኣቐምጥ (ቅንብራት፣ ድሕንነት)። <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ነቲ ሓደ መኽፈቲ ይጥቀም።</string>
+  <string name="privacy_lock_on_prompt">መዕጸዊ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ወልዕ</string>
+  <string name="privacy_lock_off_prompt">መዕጸዊ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ኣጥፍእ</string>
+  <string name="privacy_lock_after_title">ድሕሪ እዚ እንደገና ዕጸው</string>
+  <string name="privacy_lock_after_now">ኩሉ ግዜ</string>
+  <string name="privacy_lock_after_minutes">%1$d ደቒቕ</string>
+  <string name="privacy_lock_after_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> እንደገና ቅድሚ ምሕታቱ ክንደይ ግዜ ኣብ ድሕረ-ባይታ ክጸንሕ ከም ዝኽእል። ስክሪን ምስ ጠፍአ እውን ይዕጸው።</string>
+  <string name="privacy_recents_title">ን<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ኣብ ናይ ቀረባ ኣፕታት ሕባእ</string>
+  <string name="privacy_recents_hint">ካርድ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ኣብ ዝርዝር ናይ ቀረባ ኣፕታት ባዶ ይኸውን። ሳዕቤኑ: ስእልታት ስክሪን ናይ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> እውን ይኽልከሉ።</string>
+  <string name="privacy_show_title">ምስጢራውያን ውጽኢታት ኣርኢ</string>
+  <string name="privacy_show_hint">ጥፉእ: ምስጢራውያን ኢልካ ዝመልከትካዮም ፋይላትን ኣብ ብሕታውያን ፎልደራት ዘለዉ ፋይላትን ክሳብ እትከፍቶም ካብ ውጽኢታትን ቅልጡፍ ፓነልን ወጻኢ ይጸንሑ።</string>
+  <string name="privacy_show_prompt">ምስጢራውያን ውጽኢታት ኣርኢ</string>
+  <string name="privacy_pin_note">PIN ተሌፎንካ ዝፈልጥ ዝኾነ ሰብ ምስጢራውያን ውጽኢታት ከርኢ ይኽእል። <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ናይ ባዕሉ PIN የብሉን።</string>
+  <string name="privacy_no_screen_lock_note">ተሌፎንካ መዕጸዊ ስክሪን የብላን፣ ስለዚ ዝሓዛ ዝኾነ ሰብ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ከፊቱ ኩሉ ክርኢ ይኽእል። ንምሕላዉ መዕጸዊ ስክሪን ኣቐምጥ።</string>
+  <string name="privacy_folders_title">ብሕታውያን ፎልደራት</string>
+  <string name="privacy_folders_hint">ኣብ ብሕታዊ ፎልደር ዘሎ ኩሉ ከም ምስጢራዊ ይቝጸር። ካብ ዝተገለሉ ፎልደራት ብዝተፈለየ ገና ይንበብ፣ ስለዚ ድሕሪ ምኽፋትካ ክትደልዮ ትኽእል ኢኻ።</string>
+  <string name="privacy_folders_empty">ብሕታውያን ፎልደራት የለዉን።</string>
+  <string name="privacy_folders_add">ብሕታዊ ፎልደር ወስኽ</string>
+  <string name="privacy_folders_bad">እዚ ፎልደር ብሕታዊ ኢሉ ክምልከት ኣይክእልን። ኣብ ቀንዲ መኽዘን ተሌፎን ዘሎ ፎልደር ምረጽ።</string>
+  <string name="privacy_folders_remove">ን%1$s ከም ብሕታዊ ምቝጻር ኣቋርጽ</string>
+  <string name="privacy_folders_remove_prompt">ፎልደር ብሕታዊ ከይከውን ግበር</string>
+  <string name="onb_lock_title">ን<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ዕጸው (ኣማራጺ)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ዋላ ሓንቲ ቅድሚ ምርኣዩ ኣሰር ኣጻብዕቲ፣ ገጽ፣ PIN ወይ ፓተርን ተሌፎንካ ክሓትት ይኽእል፣ ስለዚ ተሌፎንካ ዝሓዘ ሰብ ክደልያ ኣይክእልን። ኣብ ቅንብራት ክትቅይሮ ትኽእል ኢኻ።</string>
+  <string name="onb_lock_action">መዕጸዊ ወልዕ</string>
+  <string name="onb_lock_on">መዕጸዊ ውሉዕ እዩ</string>
+  <string name="onb_lock_no_screen_lock">ተሌፎንካ ገና መዕጸዊ ስክሪን የብላን። ነዚ ንምጥቃም ኣብ ቅንብራት ተሌፎን ሓደ ኣቐምጥ።</string>
+  <string name="privacy_hidden_chip">%1$d ተሓቢኡ</string>
+  <string name="privacy_hidden_action">ኣርኢ</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">%1$d ምስጢራዊ ውጽኢት ተሓቢኡ ኣሎ። ንምኽፋትን ንምርኣይን ክልተ ግዜ ጠውቕ።</item>
+    <item quantity="other">%1$d ምስጢራውያን ውጽኢታት ተሓቢኦም ኣለዉ። ንምኽፋትን ንምርኣይን ክልተ ግዜ ጠውቕ።</item>
+  </plurals>
+  <string name="privacy_shown_chip">ምስጢራውያን ውጽኢታት ተራእዮም</string>
+  <string name="privacy_shown_action">ሕባእ</string>
+  <string name="privacy_reveal_title">ምስጢራውያን ውጽኢታት ኣርኢ</string>
+  <string name="privacy_reveal_subtitle">መዕጸዊ ስክሪን ተሌፎንካ ተጠቐም</string>
+  <string name="action_mark_sensitive">ምስጢራዊ ምልክት ግበር</string>
+  <string name="action_unmark_sensitive">ምስጢራዊ ኣይኮነን</string>
+  <string name="snack_marked_sensitive">ምስጢራዊ ተመልኪቱ። ሕጂ ካብ ውጽኢታት ተሓቢኡ ኣሎ።</string>
+  <string name="snack_unmarked_sensitive">ደጊም ምስጢራዊ ኣይኮነን።</string>
+  <string name="sensitive_share_title">ምስጢራዊ ፋይል ከተካፍል ዲኻ?</string>
+  <string name="sensitive_share_body">ነዚ ከም ምስጢራዊ መልኪትካዮ ኣለኻ። ዝቕበሎ ዝኾነ ሰብ ክዕቅቦን ንኻልእ ከሕልፎን ይኽእል።</string>
+  <string name="sensitive_share_confirm">ኣካፍል</string>
+  <string name="sensitive_copy_title">ምስጢራዊ ፋይል ክትቀድሕ ዲኻ?</string>
+  <string name="sensitive_copy_body">ነዚ ከም ምስጢራዊ መልኪትካዮ ኣለኻ። እትልጥፎ ዝኾነ ነገር ነቲ ፋይል ባዕሉ ይቕበሎ።</string>
+  <string name="sensitive_copy_confirm">ቅዳሕ</string>
+  <string name="sensitive_cancel">ኣቋርጽ</string>
+  <string name="settings_section_previews">ቅድመ-ትርኢታት</string>
+  <string name="settings_blur_title">ብሕታውያን ዝመስሉ ቅድመ-ትርኢታት ኣደብዝዝ</string>
+  <string name="settings_blur_hint">ብኣውቶማቲክ ስለ ዝሰርሕ ክጋገ ይኽእል እዩ። እቲ ንእሽቶ ስእሊ ጥራይ ይደብዝዝ፤ እቲ ፋይል ገና ይርከብ። ንምርኣዩ ዓይኒ ጠውቕ።</string>
+  <string name="settings_blur_panel_title">ኣብ ቅልጡፍ ድለያ ኣደብዝዝ</string>
+  <string name="settings_blur_panel_hint">ብኣውቶማቲክ ስለ ዝሰርሕ ክጋገ ይኽእል እዩ። እቲ ፓነል ኣብ ልዕሊ ካልኦት ኣፕታት ስለ ዝኽፈት ኣብዚ ብንቡር ውሉዕ እዩ። ስእሊ ንምርኣይ ተሌፎንካ ክፍቲ ክትከውን የድሊ።</string>
+  <string name="settings_blur_needs_pack">ኣብ ታሕቲ ዘሎ \"ብሕታውያን ዝመስሉ ቅድመ-ትርኢታት ኣደብዝዝ\" ተወሳኺ የድሊ። ክሳብ ዝውሰኽ ዋላ ሓንቲ ኣይደብዝዝን።</string>
+  <string name="action_show_picture">ስእሊ ኣርኢ</string>
+  <string name="preview_hidden">ቅድመ-ትርኢት ተሓቢኡ፣ ብሕታዊ ክኸውን ይኽእል</string>
+  <string name="preview_checking">ክሳብ ዝምርመር ቅድመ-ትርኢት ተሓቢኡ</string>
+  <string name="quick_unlock_to_show">ነዚ ስእሊ ንምርኣይ ተሌፎንካ ክፈት።</string>
+  <string name="quick_name">ቅልጡፍ ድለያ</string>
+  <string name="quick_shortcut_long">ፋይላትካ ብቕልጡፍ ድለ</string>
+  <string name="quick_widget_hint">ፋይላትካ ድለ</string>
+  <string name="quick_widget_description">ኣብ ልዕሊ እቲ ዘለኻዮ ኣፕ ቅልጡፍ ድለያ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ዝኸፍት መድለዪ ባር።</string>
+  <string name="quick_hint">ፋይላትካ ድለ</string>
+  <string name="quick_close">ቅልጡፍ ድለያ ዕጸው</string>
+  <string name="quick_clear">ኣጽሪ</string>
+  <string name="quick_nothing">ን“%1$s” ዋላ ሓንቲ ኣይተረኽበን።</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ገና ፋይላትካ ይመሃር ኣሎ፣ ስለዚ እዚ ክቅየር ይኽእል እዩ።</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ገና ፋይላትካ ኣየንበበን። ንምጅማር <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ክፈት።</string>
+  <string name="quick_open_findr"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ክፈት</string>
+  <string name="quick_still_meaning">ትርጉም ይደሊ ኣሎ…</string>
+  <string name="quick_copied">ተቐዲሑ። ኣብ ቻት ለጥፎ።</string>
+  <string name="quick_copy_failed">ነዚ ፋይል ምቕዳሕ ኣይተኻእለን።</string>
+  <string name="quick_no_app">ነዚ ፋይል ክኸፍት ዝኽእል ኣፕ የለን።</string>
+  <string name="quick_add_tile_title">ቅልጡፍ ድለያ ናብ ቅልጡፋት ቅንብራትካ ክትውስኽ ዲኻ?</string>
+  <string name="quick_add_tile_body">ድሕሪኡ ብኽልተ ምንሽርታት ካብ ዝኾነ ኣፕ ፋይላትካ ክትደሊ ትኽእል ኢኻ።</string>
+  <string name="quick_add_tile_yes">መጠወቒ ወስኽ</string>
+  <string name="quick_add_tile_no">ሕጂ ኣይኮነን</string>
+  <string name="quick_widget_hint_expanded">ስእልታት፣ PDF፣ ድምጺ ድለ…</string>
+  <string name="quick_widget_chip_photos">ስእልታት</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">ስክሪን</string>
+  <string name="quick_widget_chip_voice">ድምጺ</string>
+  <string name="quick_widget_chip_video">ቪድዮ</string>
+  <string name="quick_full_app">ምሉእ ኣፕ</string>
+  <string name="quick_settings_card_title">ካብ ቀንዲ ስክሪንካ ድለ</string>
+  <string name="quick_settings_card_body">ካብ ዝኾነ ኣፕ ስእልታት፣ ቅብሊታትን መዘኻኸርታትን ንምርካብ መድለዪ ባር ናብ ቀንዲ ስክሪንካ ወስኽ።</string>
+  <string name="quick_settings_add_widget">ናብ ቀንዲ ስክሪን ወስኽ</string>
+  <string name="quick_settings_add_tile">መጠወቒ ቅልጡፋት ቅንብራት ወስኽ</string>
+  <string name="quick_settings_pin_manual_hint">ቀንዲ ስክሪንካ ኣንዊሕካ ጠውቕ፣ Widgets ክፈት እሞ <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ምረጽ።</string>
+  <string name="quick_settings_widget_requested">መድለዪ ባር ንምቕማጥ ቀንዲ ስክሪንካ ርአ።</string>
+  <string name="quick_settings_tile_added">መጠወቒ ቅልጡፍ ድለያ ተወሲኹ።</string>
+  <string name="quick_share_action">ኣካፍል</string>
+  <string name="quick_calc_label">ውጽኢት</string>
+  <string name="quick_calc_copy">ቅዳሕ</string>
+  <string name="quick_calc_copied">ተቐዲሑ</string>
+  <string name="settings_storage_remove_named">ን<xliff:g id="item" example="Speech pack">%1$s</xliff:g> ኣልግስ</string>
+  <string name="licences_show_named">ምሉእ ጽሑፍ <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> ኣርኢ</string>
+  <string name="licences_hide_named">ምሉእ ጽሑፍ <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> ሕባእ</string>
+  <string name="sheet_error_word">ጸገም</string>
+  <string name="action_find_similar">ተመሳሳሊ ድለ</string>
+  <string name="action_find_similar_help">ተመሳሳሊ ድለ ነዚ ዝመስሉ ስእልታት የርኢ።</string>
+  <string name="similar_chip">ምስ %1$s ተመሳሳሊ</string>
+  <string name="similar_remove">ተመሳሳሊ ምድላይ ኣቋርጽ</string>
+  <string name="similar_nothing_body">ኣብ ፋይላትካ ገና ን%1$s ዝመስል የለን።</string>
+  <string name="sort_best">ዝበለጸ ምምስሳል</string>
+  <string name="sort_newest">ዝተመሓየሸሉ ዕለት (ሓድሽ)</string>
+  <string name="sort_oldest">ዝተመሓየሸሉ ዕለት (ኣረጊት)</string>
+  <string name="sort_created_newest">ዝተፈጥረሉ ዕለት (ሓድሽ)</string>
+  <string name="sort_created_oldest">ዝተፈጥረሉ ዕለት (ኣረጊት)</string>
+  <string name="sort_largest">ዝዓበየ</string>
+  <string name="sort_smallest">ዝንኣሰ</string>
+  <string name="sort_name">A ክሳብ Z</string>
+  <string name="sort_chip_best">ምምስሳል</string>
+  <string name="sort_chip_newest">ሓድሽ</string>
+  <string name="sort_chip_oldest">ኣረጊት</string>
+  <string name="sort_chip_created_newest">ዝተፈጥረ</string>
+  <string name="sort_chip_created_oldest">ዝተፈጥረ</string>
+  <string name="sort_chip_largest">ዓቢ</string>
+  <string name="sort_chip_smallest">ንእሽቶ</string>
+  <string name="sort_chip_name">ስም</string>
+  <string name="sort_group">ብ… ሰርዕ</string>
+  <string name="subtype_group">ዓይነት ፋይል</string>
+  <string name="subtype_all">ኩሉ ዓይነት</string>
+  <string name="subtype_remove">መፍለዪ ዓይነት ፋይል ኣልግስ</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">ጽሑፍ &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">ጽሑፍ / MD</string>
+  <string name="subtype_code_menu">ኮድ &amp; ዳታ (.json, .xml, …)</string>
+  <string name="subtype_code_chip">ኮድ / ዳታ</string>
+  <string name="view_mode_group">ዓይነት ትርኢት</string>
+  <string name="view_grid">ሰንጠረዥ</string>
+  <string name="view_list">ዝርዝር</string>
+  <string name="label_modified_short">ተመሓ %1$s</string>
+  <string name="label_created_short">ተፈጥ %1$s</string>
+  <string name="date_any_time">ዕለት</string>
+  <string name="date_group">ዕለት</string>
+  <string name="date_today">ሎሚ</string>
+  <string name="date_yesterday">ትማሊ</string>
+  <string name="date_this_week">እዛ ሰሙን</string>
+  <string name="date_last_week">ዝሓለፈት ሰሙን</string>
+  <string name="date_this_month">እዛ ወርሒ</string>
+  <string name="date_last_month">ዝሓለፈት ወርሒ</string>
+  <string name="date_this_year">ሎሚ ዓመት</string>
+  <string name="date_last_year">ዓሚ</string>
+  <string name="date_weekend">ዝሓለፈ መወዳእታ ሰሙን</string>
+  <string name="date_last_night">ትማሊ ለይቲ</string>
+  <string name="date_this_morning">ሎሚ ንግሆ</string>
+  <string name="date_this_afternoon">ሎሚ ድሕሪ ቀትሪ</string>
+  <string name="date_this_evening">ሎሚ ምሸት</string>
+  <string name="date_yesterday_morning">ትማሊ ንግሆ</string>
+  <string name="date_yesterday_afternoon">ትማሊ ድሕሪ ቀትሪ</string>
+  <string name="date_yesterday_evening">ትማሊ ምሸት</string>
+  <string name="date_pick_range">ዕለታት ምረጽ…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">መፍለዪ ዕለት ኣልግስ</string>
+  <string name="date_from_words">%1$s፣ ካብ ቃላት ድለያኻ</string>
+  <string name="date_picker_title">ቀዳመይትን መወዳእታን መዓልቲ ምረጽ</string>
+  <string name="date_picker_ok">ኣተግብር</string>
+  <plurals name="date_past_days">
+    <item quantity="one">ዝሓለፈት %d መዓልቲ</item>
+    <item quantity="other">ዝሓለፋ %d መዓልታት</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">ዝሓለፈት %d ሰሙን</item>
+    <item quantity="other">ዝሓለፋ %d ሰሙናት</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">ዝሓለፈት %d ወርሒ</item>
+    <item quantity="other">ዝሓለፋ %d ኣዋርሕ</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">ዝሓለፈ %d ዓመት</item>
+    <item quantity="other">ዝሓለፉ %d ዓመታት</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">ቅድሚ %d መዓልቲ</item>
+    <item quantity="other">ቅድሚ %d መዓልታት</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">ቅድሚ %d ሰሙን</item>
+    <item quantity="other">ቅድሚ %d ሰሙናት</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">ቅድሚ %d ወርሒ</item>
+    <item quantity="other">ቅድሚ %d ኣዋርሕ</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">ቅድሚ %d ዓመት</item>
+    <item quantity="other">ቅድሚ %d ዓመታት</item>
+  </plurals>
+  <string name="action_select">ምረጽ</string>
+  <plurals name="select_count">
+    <item quantity="one">%d ተመሪጹ</item>
+    <item quantity="other">%d ተመሪጾም</item>
+  </plurals>
+  <string name="select_all">ኩሉ ምረጽ</string>
+  <string name="select_none">ዋላ ሓንቲ ኣይትምረጽ</string>
+  <string name="select_exit">ምምራጽ ኣቋርጽ</string>
+  <string name="select_share_limit">ብሓንሳብ ክሳብ %d ፋይላት ከተካፍል ትኽእል ኢኻ።</string>
+  <string name="sensitive_share_body_many">ገለ ካብዚኣቶም ምስጢራውያን ተመልኪቶም ኣለዉ። ዝቕበሎም ዝኾነ ሰብ ክዕቅቦምን ንኻልእ ከሕልፎምን ይኽእል።</string>
+  <string name="sensitive_copy_body_many">ገለ ካብዚኣቶም ምስጢራውያን ተመልኪቶም ኣለዉ። እትልጥፎም ዝኾነ ነገር ነቶም ፋይላት ባዕሎም ይቕበሎም።</string>
+  <string name="snack_marked_sensitive_many">ምስጢራውያን ተመልኪቶም። ሕጂ ካብ ውጽኢታት ተሓቢኦም ኣለዉ።</string>
+  <string name="snack_unmarked_sensitive_many">ምልክት ተኣልዩ። እንደገና ኣብ ውጽኢታት ክረኣዩ ይኽእሉ እዮም።</string>
+  <string name="nothing_in_dates">ኣብ %1$s ዋላ ሓንቲ ኣይተረኽበን። ካልእ ዕለት ፈትን።</string>
+  <string name="pack_speech_lg_name">ዘረባ ብሉጋንዳ</string>
+  <string name="pack_speech_nyn_name">ዘረባ ብሩንያንኮለ</string>
+  <string name="pack_speech_ach_name">ዘረባ ብኣቾሊ</string>
+  <string name="pack_speech_sw_name">ዘረባ ብስዋሂሊ</string>
+  <string name="pack_speech_xog_name">ዘረባ ብሉሶጋ (ቤታ)</string>
+  <string name="speech_language_lg">ሉጋንዳ</string>
+  <string name="speech_language_nyn">ሩንያንኮለ</string>
+  <string name="speech_language_ach">ኣቾሊ</string>
+  <string name="speech_language_sw">ስዋሂሊ</string>
+  <string name="speech_language_xog">ሉሶጋ</string>
+  <string name="pack_speech_language_benefit">ድለያ ዘረባ እንግሊዝኛ ከንብቦ ዘይክእል ኣብ መልእኽትታት ድምጽን ቪድዮታትን %1$s ዝተባህለ ይረክብ። ኣብ ፈተነታትና እቲ ቅኑዕ መልእኽቲ ድምጺ %2$d%% ናይቲ ግዜ ቀዳማይ መጺኡ፣ ብዘይ እዚ ድማ %3$d%%።</string>
+  <string name="pack_speech_language_cost">እንግሊዝኛ ዘይኮነ ዘረባ ንኻልኣይ ግዜ የንብብ፣ ስለዚ እቶም ፋይላት ንምንባብ ዝነውሐ ግዜ ይወስዱ፣ ፍጹም እውን ኣይኮነን: ገለ ጌጋ ቃላት ተጸበ። ዘረባ እንግሊዝኛ ልክዕ ከም ቀደሙ ይንበብ። ኣብ ሓደ ግዜ ሓደ ቋንቋ ዘረባ ጥራይ፤ ክሰርሕ ከሎ ጥራይ ተወሳኺ መዘከርታ የድልዮ።</string>
+  <string name="switch_on">ውሉዕ</string>
+  <string name="switch_off">ጥፉእ</string>
+  <string name="language_title">ቋንቋኻ ምረጽ</string>
+  <string name="language_intro">ስክሪናት <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> በዚ ቋንቋ ክኾኑ እዮም። ጸኒሕካ ኣብ ቅንብራት ክትቅይሮ ትኽእል ኢኻ።</string>
+  <string name="language_system">ቋንቋ ተሌፎን</string>
+  <string name="language_system_hint">ቅንብራት ተሌፎንካ ይስዕብ</string>
+  <string name="language_preview">ቅድመ-ትርኢት</string>
+  <string name="settings_language">ቋንቋ</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">ክሳብ ሕጂ %1$d · ትርጉም ድሕሪ ቁሩብ</item>
+    <item quantity="other">ክሳብ ሕጂ %1$d · ትርጉም ድሕሪ ቁሩብ</item>
+  </plurals>
+  <string name="search_status_words">ሕጂ ቃላት · ትርጉም ድሕሪ ቁሩብ</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d ተረኺቡ</item>
+    <item quantity="other">%1$d ተረኺቦም</item>
+  </plurals>
+  <string name="action_share_file">ን%1$s ኣካፍል</string>
+  <string name="action_copy_file">ን%1$s ቅዳሕ</string>
+  <string name="preview_hidden_words">ብሕታዊ ይመስል · ንምርኣይ ጠውቕ</string>
+  <string name="preview_checking_words">ይምርምር ኣሎ · ንምርኣይ ጠውቕ</string>
+  <string name="filter_group">ኣየኖት ፋይላት ከርኢ</string>
+  <string name="typing_learning">ገና ይመሃር ኣሎ: ካብ %2$s እቶም %1$s · ተወሰኽቲ ውጽኢታት ክመጹ ይኽእሉ</string>
+  <string name="typing_learning_charger">ገና ይመሃር ኣሎ: ካብ %2$s እቶም %1$s · ዝተረፈ ቻርጅ ክትገብር ከለኻ</string>
+  <string name="typing_learning_paused">ክሳብ ሕጂ ካብ %2$s እቶም %1$s ተማሂሩ · ተወሰኽቲ ውጽኢታት ክመጹ ይኽእሉ</string>
+  <string name="settings_colours">ሕብርታት</string>
+  <string name="colours_sunlight">ብርሃን ጸሓይ</string>
+  <string name="colours_sunlight_hint">ምዉቕ ወረቐትን ሓደ ብጫን፣ ኣብ ብሩህ ጸሓይ ብቐሊሉ ዝንበብ።</string>
+  <string name="colours_wallpaper">ሕብርታት ድሕረ-ባይታ</string>
+  <string name="colours_wallpaper_hint">ሕብርታቱ ካብ ድሕረ-ባይታኻ ይወስድ፣ ንሱ ክቅየር ከሎ ድማ ይቅየር።</string>
+  <string name="settings_brightness">ብሩህ ወይ ጸሊም</string>
+  <string name="strip_group">ካብ ቪድዮ ከባቢ %1$s ዝተወስዱ ስእልታት</string>
+  <string name="strip_open_at">ቪድዮ ኣብ %1$s ክፈት</string>
+  <string name="strip_open_at_match">ቪድዮ ኣብ %1$s፣ እቲ ዝተሰማምዐ ህሞት ክፈት</string>
+  <string name="strip_peek_label">ከባቢ እዚ ህሞት ዘለዉ ስእልታት ኣርኢ</string>
+  <string name="strip_peek_around">ከባቢ %1$s</string>
+  <string name="strip_peek_hint">ቪድዮ ኣብታ ቦታ ንምኽፋት ስእሊ ጠውቕ።</string>
+</resources>

@@ -54,9 +54,14 @@ object HotkeyChooser {
   fun choose(candidates: List<Hotkey>, os: Os, attempt: (Hotkey) -> HotkeyResult): Outcome {
     for ((i, h) in candidates.withIndex()) {
       when (val r = attempt(h)) {
-        HotkeyResult.Ok -> return Outcome(
-          HotkeyStatus.Active(h, fellBackFrom = if (i == 0) null else candidates.first(), warning = Hotkey.knownOwner(h, os)?.name), h,
-        )
+        HotkeyResult.Ok -> {
+          val owner = Hotkey.knownOwner(h, os)
+          // Hard system shortcuts (such as macOS Command+Space) only return Ok once the OS confirms they are free; no stale warning.
+          val warn = owner?.takeUnless { it.hard }?.name
+          return Outcome(
+            HotkeyStatus.Active(h, fellBackFrom = if (i == 0) null else candidates.first(), warning = warn), h,
+          )
+        }
         is HotkeyResult.Portal -> return Outcome(HotkeyStatus.Portal(r.trigger), null)
         is HotkeyResult.Taken -> continue
         is HotkeyResult.Unsupported -> return Outcome(if (r.wayland) HotkeyStatus.Wayland else HotkeyStatus.Failed(r.detail), null)
@@ -78,12 +83,20 @@ sealed interface ShortcutCheck {
 
 object ShortcutRecorder {
   /** Refuses what steals typing, what the system itself owns, and what another app has already registered ([attempt] is the native call). */
-  fun check(h: Hotkey?, os: Os, attempt: (Hotkey) -> HotkeyResult): ShortcutCheck {
+  fun check(h: Hotkey?, os: Os, attempt: (Hotkey) -> HotkeyResult): ShortcutCheck =
+    check(h, os, allowSystemOverride = false, attempt = attempt)
+
+  /**
+   * Validates and probes [h] via [attempt]. When [allowSystemOverride] is true (e.g. guided macOS `Command + Space`
+   * Spotlight replacement), skips the static hard-owner rejection so the live OS hotkey table (`com.apple.symbolichotkeys`)
+   * decides whether the shortcut is still taken or free to claim.
+   */
+  fun check(h: Hotkey?, os: Os, allowSystemOverride: Boolean, attempt: (Hotkey) -> HotkeyResult): ShortcutCheck {
     if (h == null || !h.usable) return ShortcutCheck.NeedModifier
     val owner = Hotkey.knownOwner(h, os)
-    if (owner != null && owner.hard) return ShortcutCheck.Owned(h, owner.name)
+    if (!allowSystemOverride && owner != null && owner.hard) return ShortcutCheck.Owned(h, owner.name)
     return when (val r = attempt(h)) {
-      HotkeyResult.Ok -> ShortcutCheck.Ok(h, owner?.name)
+      HotkeyResult.Ok -> ShortcutCheck.Ok(h, owner?.takeUnless { it.hard }?.name)
       is HotkeyResult.Taken -> ShortcutCheck.Taken(h)
       is HotkeyResult.Unsupported -> ShortcutCheck.Failed(r.detail)
       is HotkeyResult.Failed -> ShortcutCheck.Failed(r.detail)
@@ -124,9 +137,9 @@ class HotkeyService(
 
   /** Try [h] for real. On success it stays registered (the caller then saves it); on failure the previous shortcut is restored. */
   @Synchronized
-  fun probe(h: Hotkey?): ShortcutCheck {
+  fun probe(h: Hotkey?, allowSystemOverride: Boolean = false): ShortcutCheck {
     val before = current
-    val result = ShortcutRecorder.check(h, os) { cand ->
+    val result = ShortcutRecorder.check(h, os, allowSystemOverride) { cand ->
       val n = native ?: return@check HotkeyResult.Failed("no native layer")
       n.unregister()
       current = null

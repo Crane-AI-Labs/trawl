@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Inyandiko</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Ifoto</string>
+  <string name="kind_screenshot">Ifoto y\'ecran</string>
+  <string name="kind_video">Videwo</string>
+  <string name="kind_audio">Amajwi</string>
+  <string name="kind_other">Ifayili</string>
+  <string name="filter_all">Vyose</string>
+  <string name="filter_photos">Amafoto</string>
+  <string name="filter_screenshots">Amafoto y\'ecran</string>
+  <string name="filter_videos">Amavidewo</string>
+  <string name="filter_documents">Inyandiko</string>
+  <string name="filter_audio">Amajwi</string>
+  <string name="kind_plural_screenshots">Amafoto y\'ecran</string>
+  <string name="kind_plural_photos">Amafoto</string>
+  <string name="kind_plural_documents">Inyandiko na PDF</string>
+  <string name="kind_plural_videos">Amavidewo</string>
+  <string name="kind_plural_audio">Amajwi</string>
+  <string name="section_photos_videos">Amafoto n\'amavidewo</string>
+  <string name="section_documents_text">Inyandiko n\'ivyanditswe</string>
+  <string name="section_recent_documents">Inyandiko za vuba</string>
+  <string name="section_recent_photos_videos">Amafoto n\'amavidewo vya vuba</string>
+  <string name="badge_page">urup. %1$d</string>
+  <string name="badge_at_time">kuri %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">Urupapuro %d</item>
+    <item quantity="other">Impapuro %d</item>
+  </plurals>
+  <string name="action_open">Ugurura</string>
+  <string name="action_share">Sangiza</string>
+  <string name="action_copy">Koporora</string>
+  <string name="action_show_folder">Erekana mu dosiye</string>
+  <string name="action_more">Ibindi bikorwa</string>
+  <string name="snack_copied">Vyakoporowe</string>
+  <string name="meter_title_not_started">Ntaratangura gusoma</string>
+  <string name="meter_title_scanning">Ririko rirsuzuma terefone yawe</string>
+  <string name="meter_title_indexing">Ririko riramenya amafayili yawe</string>
+  <string name="meter_title_needs_models">Ririndiriye amamodeli yo kurondera</string>
+  <string name="meter_title_up_to_date">Vyose biratunganijwe</string>
+  <string name="meter_title_error">Habaye ikibazo</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> izotangura ikimara kubona amafayili yawe.</string>
+  <string name="meter_sub_scanning">Hamaze kuboneka amafayili %1$s.</string>
+  <string name="meter_sub_names_first">Amazina n\'amajambo imbere, kugira ngo ushobore gutangura kurondera ubu nyene.</string>
+  <string name="meter_sub_progress_eta">%1$s kuri %2$s bimaze gutahurwa · hasigaye hafi %3$s</string>
+  <string name="meter_sub_progress_estimating">%1$s kuri %2$s bimaze gutahurwa · ririko riraharura umwanya bisigaje</string>
+  <string name="meter_sub_needs_charger">Amazina n\'amajambo ubu. Gutahura insiguro bitangura igihe terefone iri ku muriro.</string>
+  <string name="meter_sub_needs_models">Amazina n\'amajambo birakora ubu. Gutahura insiguro bitangura igihe amamodeli ashizwe muri terefone yawe.</string>
+  <string name="meter_sub_reembed">Ririko rirasubiramwo amafoto ku bw\'imodele nshasha: %1$s kuri %2$s. Kurondera kuguma gukora.</string>
+  <string name="meter_sub_reembed_eta">Ririko rirasubiramwo amafoto ku bw\'imodele nshasha: %1$s kuri %2$s · hasigaye hafi %3$s</string>
+  <string name="meter_sub_reembed_battery">Ririko rirasubiramwo amafoto ku bw\'imodele nshasha: %1$s kuri %2$s. Ibisigaye bizobandanya iri ku muriro.</string>
+  <string name="meter_sub_light_reading">Ririko rirasoma amafoto yawe ku bw\'ironderwa ryihuta. Ubwiza bwuzuye buzohera igihe terefone iri ku muriro.</string>
+  <string name="meter_sub_light_done">Vyose birashobora kuronderwa ubu. Ubwiza bwuzuye buzohera igihe terefone iri ku muriro.</string>
+  <string name="meter_sub_paused">%1$s kuri %2$s bimaze gutahurwa. Kurondera kuguma gukora.</string>
+  <string name="meter_sub_up_to_date">Amafayili %1$s ariteguye kuronderwa.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">Amafayili %1$s ariteguye kuronderwa. %2$d ntiyashoboye gusomwa, ariko urashobora kuyironka ukoresheje izina ryayo.</item>
+    <item quantity="other">Amafayili %1$s ariteguye kuronderwa. %2$d ntiyashoboye gusomwa, ariko urashobora kuyaronka ukoresheje amazina yayo.</item>
+  </plurals>
+  <string name="meter_sub_error">Fyonda kugira ngo ubone ibisobanuro.</string>
+  <string name="meter_a11y">%1$s. %2$s. Ibice %3$d kw\'ijana bimaze gutahurwa.</string>
+  <string name="meter_open_details">Erekana ibisobanuro vy\'ugusoma</string>
+  <string name="pause_not_charging">Ririndiriye sharujeri</string>
+  <string name="pause_not_charging_detail">Gusoma vyose mu bwiza bwuzuye bitwara bateri nyinshi, rero <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikora ico gice igihe terefone iri ku muriro. Hagati aho kurondera kuguma gukora.</string>
+  <string name="pause_too_hot">Ririko rirahora</string>
+  <string name="pause_too_hot_detail">Terefone irashushe, rero <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ihagaze gatoyi kugira ngo iyikingire. Izobandanya ubwayo terefone imaze guhora.</string>
+  <string name="pause_battery_low">Bateri ni nke</string>
+  <string name="pause_battery_low_detail">Bateri iri munsi ya 30%%, rero <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> isoma amazina n\'amajambo gusa kugira ngo iziganye isigaye. Izobandanya ubwayo terefone imaze gucomekwa ku muriro.</string>
+  <string name="pause_user">Wahagaritse</string>
+  <string name="pause_user_detail">Gusoma vyahagaze. Kurondera kuguma gukora ku vyo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> imaze kumenya.</string>
+  <string name="pause_no_permission">Rikeneye uruhusha ku mafayili yawe</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ntishobora kubona amafayili yawe utaraha uruhusha ku mafayili yose. Iyasoma gusa kandi ntiyigera ihindura ikintu na kimwe.</string>
+  <string name="pause_storage_low">Ububiko bwa terefone buriko buruzura</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikeneye ikibanza gitoyi co kubikamwo urutonde rwayo. Futa bimwe kugira ngo ubone ikibanza, nayo izobandanya.</string>
+  <string name="action_pause">Hagarika</string>
+  <string name="action_resume">Bandanya</string>
+  <string name="action_read_on_battery">Soma na kuri bateri</string>
+  <string name="action_allow_access">Tanga uruhusha</string>
+  <string name="action_free_space">Futa ubone ikibanza</string>
+  <string name="action_retry">Subira ugerageze</string>
+  <string name="eta_under_minute">munsi y\'umunota</string>
+  <string name="eta_minutes">imin %d</string>
+  <string name="eta_hours_single">isa %d</string>
+  <string name="eta_hours_range">amasaha %1$d gushika %2$d</string>
+  <string name="eta_while_charging">%1$s ku muriro</string>
+  <string name="sheet_title">Ririko rirasoma amafayili yawe</string>
+  <string name="sheet_detail_up_to_date">Ifayili yose <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ibona iriteguye. Inshasha zirongerwako uko zije.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iriko irakora urutonde rw\'amafayili yawe. Ibi bitwara umunota umwe canke ibiri.</string>
+  <string name="sheet_detail_light_on_battery">Amazina n\'amajambo biriko birasomwa ubu kandi amafoto aronswa irabwa ryihuta, rero kurondera biramaze gukora. Ubwiza bwuzuye butanga ibisubizo vyiza cane buzohera igihe terefone iri ku muriro.</string>
+  <string name="sheet_detail_needs_charger">Amazina n\'amajambo biriko birasomwa ubu, rero kurondera biramaze gukora. Gutahura ivyo amafoto n\'inyandiko bivugako bitangura igihe terefone iri ku muriro.</string>
+  <string name="sheet_detail_needs_models">Amazina n\'amajambo biriko birasomwa ubu, rero kurondera biramaze gukora. Gutahura ivyo amafoto n\'inyandiko bivugako bitangura igihe amamodeli yo kurondera ashizwe muri terefone. Gushira ku muriro ntibibitanguza imbere yaho.</string>
+  <string name="sheet_detail_indexing">Amazina n\'amajambo biza ubwa mbere, rero kurondera gukora ako kanya. Gutahura ivyo amafoto n\'inyandiko bivugako bitwara umwanya muremure, kandi vyiza ni kubikora mw\'ijoro ku muriro.</string>
+  <string name="sheet_detail_error">Gusoma vyahagaze giturumbuka. Ibisubizo vyawe vya kera birakingiwe.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ntaratangura gusoma.</string>
+  <string name="sheet_by_kind">Uko amafayili ateye</string>
+  <string name="sheet_reading_now">Ririko rirasoma ubu</string>
+  <string name="sheet_resumes_by_itself">Birabandanya ubwavyo iki kibazo kimaze gukemuka.</string>
+  <string name="level_searchable">Bironderwa n\'izina n\'amajambo</string>
+  <string name="level_searchable_hint">Vyihuta. Bituma uronka ifayili ukoresheje ivyanditswe muri yo.</string>
+  <string name="level_understood">Bimaze gutahurwa ku nsiguro</string>
+  <string name="level_understood_hint">Biteba. Bituma uronka ifayili ukoresheje ico ivugako.</string>
+  <string name="level_quicklook">Irabwa ryihuta: amafoto n\'amavidewo</string>
+  <string name="level_quicklook_hint">Vyihuta. Imodele ntoya ironka amafoto ku biri muri yo, mu kurondera mu Congereza. Ibisobanuro vyuzuye birayisubirira uko ifoto imwe imwe itahuwe.</string>
+  <string name="meter_quicklook">Irabwa ryihuta: amafoto %1$s kuri %3$s · Ibisobanuro vyuzuye: %2$s kuri %3$s</string>
+  <string name="level_a11y">%1$s: %2$s kuri %3$s</string>
+  <string name="count_of">%1$s kuri %2$s</string>
+  <string name="stat_time_left">Umwanya usigaye</string>
+  <string name="stat_speed">Umuvuduko</string>
+  <string name="stat_index_size">Uburemere bw\'urutonde</string>
+  <string name="stat_model_size">Uburemere bw\'imodele</string>
+  <string name="stat_when_charging">Bitangura ku muriro</string>
+  <string name="stat_estimating">Ririko riraharura</string>
+  <string name="stat_measuring">Ririko rirapima</string>
+  <string name="stat_done">Vyaheze</string>
+  <string name="stat_rate_value">amafayili %1$s/isa</string>
+  <string name="onb_next">Kibandanya</string>
+  <string name="onb_back">Subira inyuma</string>
+  <string name="onb_start">Tangura <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikeneye uruhusha ku mafayili yose imbere yo gutangura</string>
+  <string name="onb_allow_access">Tanga uruhusha ku mafayili</string>
+  <string name="onb_page_of">Intambwe %1$d kuri %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ironka inyandiko, amafoto n\'amafoto y\'ecran vyawe ku vyo bivuga n\'ivyo vyerekana.</string>
+  <string name="welcome_point_ai_body">AI itahura amafayili yawe ikorera kuri iyi terefone. Nta kintu na kimwe kirungikwa kuri seriveri.</string>
+  <string name="welcome_point_reads_title">Isoma gusa amafayili yawe</string>
+  <string name="welcome_point_reads_body">Ntiyigera ihindura, yimure canke ifute ikintu. Urashobora gufuta ivyo yamenye umwanya uwari wo wose.</string>
+  <string name="onb_choose_folders">Hitamwo amadosiye</string>
+  <string name="onb1_eyebrow">Ibanga riri mu miterere yayo</string>
+  <string name="onb1_title">Amafayili yawe ntiyigera ava kuri iyi terefone.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ironka inyandiko, PDF, amafoto y\'ecran, amafoto, imime n\'amavidewo ku vyo bivuga n\'ivyo vyerekana. Vyose bibera hano nyene, kuri iyi terefone.</string>
+  <string name="onb1_point_internet_title">Nta ruhusha rwa interineti</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ntishobora kwiyunga kuri interineti na gato. Android ubwayo irayibuza kurungika ikintu hanze.</string>
+  <string name="onb1_point_model_title">AI iba muri terefone yawe</string>
+  <string name="onb1_point_model_body">Imodele itahura amafayili yawe, EmbeddingGemma 2 ya Google, ikorera kuri iyi terefone. Nta kintu kirungikwa kuri seriveri ngo gitahurwe.</string>
+  <string name="onb1_point_delete_title">Wewe ni we ugaba</string>
+  <string name="onb1_point_delete_body">Simba dosiye iyo ari yo yose, canke ufute vyose <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yamenye, igihe cose ubishakiye.</string>
+  <string name="onb2_eyebrow">Ibikurikira</string>
+  <string name="onb2_title">Kurondera gukora mu minota. Gutahura bitwara ijoro.</string>
+  <string name="onb2_step1_title">Mu minota mikeyi</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikora urutonde rw\'amafayili yawe ikamenya amazina yayo n\'amajambo ari muri yo. Urashobora kurondera ako kanya.</string>
+  <string name="onb2_step2_title">Mu masaha akurikira</string>
+  <string name="onb2_step2_body">Hanyuma imenya ico buri foto n\'inyandiko ivugako, kugira ngo ironderwa nka “urupapuro rw\'amafaranga y\'ishure” rironke nyarwo naho ayo majambo atarimwo. Iki ni igikorwa giteba kuri terefone.</string>
+  <string name="onb2_step3_title">Canecane iri ku muriro</string>
+  <string name="onb2_step3_body">Kugira ngo iziganye bateri yawe, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikora igice giteba iri ku muriro. Yireke icometse ijoro ryose rimwe. Urashobora kuraba aho bigeze, guhagarika canke guhindura igihe cose.</string>
+  <string name="onb3_eyebrow">Impusha zibiri</string>
+  <string name="onb3_title">Reka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ibone amafayili yawe</string>
+  <string name="onb3_files_title">Uruhusha ku mafayili yose</string>
+  <string name="onb3_files_body">Rurakenewe kugira ngo ibone amafayili mu madosiye yose, nk\'inyandiko za WhatsApp. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> isoma gusa. Ntiyigera ihindura, yimure canke ifute ikintu.</string>
+  <string name="onb3_files_action">Ugurura imiterere</string>
+  <string name="onb3_files_granted">Vyemewe</string>
+  <string name="onb3_files_hint">Mu rutonde rwuguruka, fungura “Emera uruhusha rwo gutunganya amafayili yose”, hanyuma ugaruke.</string>
+  <string name="onb3_notif_title">Imenyesha (si itegeko)</string>
+  <string name="onb3_notif_body">Kugira gusa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikumenyeshe igihe ihejeje gusoma. Nta kindi.</string>
+  <string name="onb3_notif_action">Emera</string>
+  <string name="onb3_notif_granted">Vyemewe</string>
+  <string name="onb4_eyebrow">Inyongera zitari itegeko</string>
+  <string name="onb4_title">Kwongerako inyongera?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> irakora naho izi zitahari. Imwe imwe ituma ikintu kimwe kiba ciza kuruta. Imwe imwe ni ifayili ukoporora mu Vyavomwe, kuko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> itigera ija kuri interineti.</string>
+  <string name="onb4_add">Ongerako</string>
+  <string name="onb4_not_now">Si ubu</string>
+  <string name="onb4_added">Vyongeweko</string>
+  <string name="onb4_skipped">Vyasimbwe. Urashobora kubyongerako hanyuma.</string>
+  <string name="onb4_footer">Urashobora guhindura ibi hanyuma muri Imiterere → Inyongera.</string>
+  <string name="search_hint">Rondera amafayili yawe</string>
+  <string name="search_hint_a11y">Rondera amafayili yawe ku vyo avuga canke yerekana</string>
+  <string name="search_clear">Futa ironderwa</string>
+  <string name="search_searching">Ririko rirarondera</string>
+  <string name="search_settings">Imiterere</string>
+  <string name="search_nothing_title">Nta cabonetse</string>
+  <string name="search_nothing_body">Nta fayili ihuye na “%1$s”.</string>
+  <string name="search_nothing_try_all">Gerageza amajambo makeyi canke atandukanye, canke urondere muri Vyose.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iracamenya amafayili yawe, rero ibi birashobora guhinduka. Subira ugerageze hanyuma gatoyi.</string>
+  <string name="search_repairing_note">Ironderwa ririko rirasubiramwo ubwaryo. Amazina n\'amajambo biracakora; kurondera ku nsiguro biragaruka mu minota mikeyi.</string>
+  <string name="search_incomplete_note">Amazina n\'amajambo birakora ubu. Kurondera ku nsiguro biracigwa, rero ibindi bihuye birashobora kuza.</string>
+  <string name="search_incomplete_note_charger">Amazina n\'amajambo birakora ubu. Kurondera ku nsiguro (nka “boda” ku foto y\'ipikipiki) bitangura terefone imaze gucomekwa ku muriro.</string>
+  <string name="search_weak_toggle">Ibihuye gahoro (%1$d)</string>
+  <string name="search_weak_only">Nta bihuye cane vyabonetse. Ibi ni vyo vyegereye cane.</string>
+  <string name="search_weak_expand">Erekana ibihuye gahoro</string>
+  <string name="search_weak_collapse">Nyegeza ibihuye gahoro</string>
+  <string name="search_fresh_title">Nta co kwerekana kiraboneka</string>
+  <string name="search_fresh_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikimara kubona amafayili yawe, amashasha cane aboneka hano. Andika hejuru kugira ngo urondere.</string>
+  <string name="search_recent_empty_filter">Nta mafayili y\'ubu bwoko arahari.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ntirabona amafayili yawe</string>
+  <string name="access_banner_body">Tanga uruhusha ku mafayili yose kugira ngo iyisome. Ntiyigera ihindura ikintu.</string>
+  <string name="snack_no_app">Nta porogaramu kuri iyi terefone ishobora kwugurura iyi fayili.</string>
+  <string name="snack_sample">Iyi ni ifayili y\'akarorero, rero ntishobora kwugururwa.</string>
+  <string name="settings_title">Imiterere</string>
+  <string name="settings_back">Subira inyuma</string>
+  <string name="settings_section_reading">Gusoma</string>
+  <string name="learn_speed_title">Umuvuduko wo kumenya</string>
+  <string name="learn_gentle">Bukebuke</string>
+  <string name="learn_gentle_hint">Isoma gusa igihe iri ku muriro, n\'imigwi mikeyi y\'igikorwa. Bateri nke n\'ubushuhe bukeyi; ikishasha cose kirindira sharujeri.</string>
+  <string name="learn_balanced">Biringaniye</string>
+  <string name="learn_balanced_hint">Uburyo busanzwe. Sharujeri isoma amafoto yawe yose; kuri bateri hakora amafayili mashasha n\'irabwa ryihuta gusa.</string>
+  <string name="learn_fast">Vyihuta</string>
+  <string name="learn_fast_hint">Isoma vyose na kuri bateri kandi ihagarara gusa igihe ukoresha iyindi porogaramu. Bihera ningoga, bitwara bateri nyinshi kandi bigashuha.</string>
+  <string name="settings_section_kinds">Ivyo gusoma</string>
+  <string name="settings_recordings">Ubutumwa bw\'ijwi n\'amajwi yafashwe</string>
+  <string name="settings_recordings_hint">Soma ivyo vyavuzwe n\'ivyumvikanye, kugira ngo ushobore kubirondera.</string>
+  <string name="settings_deeper">Ironderwa ry\'amajwi ryimbitse (riteba): umuziki n\'ayandi majwi</string>
+  <string name="settings_deeper_hint">Ironka amajwi ku buryo ameze, atari ku majambo gusa. Bitwara hafi amasegonda 15 yo gusoma kuri buri munota w\'ijwi kuri terefone isanzwe.</string>
+  <string name="settings_section_addons">Inyongera</string>
+  <string name="addons_intro">Inyongera zitari itegeko zituma kurondera kuba kwiza kuruta. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ntiyigera ija kuri interineti, rero imwe imwe ni ifayili ubanza gukoporora mu Vyavomwe. Vyose biguma kuri iyi terefone.</string>
+  <string name="addons_status_not_added">Ntivyongeweko</string>
+  <string name="addons_status_adding">Biriko birongerwako</string>
+  <string name="addons_status_added">Vyongeweko</string>
+  <string name="addons_status_soon">Biza vuba</string>
+  <string name="addons_size">Uburemere: %1$s</string>
+  <string name="addons_add">Ongerako</string>
+  <string name="addons_add_with_size">Ongerako (%1$s)</string>
+  <string name="addons_remove">Kuramwo, bitanga ikibanza ca %1$s</string>
+  <string name="addons_on">Biraka</string>
+  <string name="addons_off">Birazimye</string>
+  <string name="addons_adding_pct">Ririko rirasuzuma kandi ryongerako… %1$d%%</string>
+  <string name="addons_adding">Ririko rirasuzuma kandi ryongerako…</string>
+  <string name="addons_try_again">Subira ugerageze</string>
+  <string name="addons_soon_hint">Ntibiritegurwa. Bizoboneka hano nivyitegurwa.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ntiyashoboye kuronka %1$s mu Vyavomwe. Yikopororeyo, hanyuma usubire ugerageze.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikeneye uruhusha ku mafayili yose kugira ngo isome Ivyavomwe. Rufungure, hanyuma usubire ugerageze.</string>
+  <string name="addons_problem_bad">Ifayili iri mu Vyavomwe yononekaye canke si yo, rero <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ntiyayikoresheje. Subira uyikoporore, hanyuma ugerageze.</string>
+  <string name="addons_problem_unavailable">Iyi nyongera ntishobora kwongerwako muri iyi verisiyo ubu.</string>
+  <string name="addons_add_title">Ongerako %1$s</string>
+  <string name="addons_add_install">Shiramwo</string>
+  <string name="addons_download_browser">Voma mu buhinga bwa interineti</string>
+  <string name="addons_download_return_hint">Ifayili imaze kuvomwa mu Vyavomwe, garuka hano ufyonde Shiramwo.</string>
+  <string name="addons_no_browser">Nta porogaramu ya interineti yabonetse yo kwugurura umuhora wo kuvoma.</string>
+  <string name="addons_remove_title">Gukuramwo %1$s?</string>
+  <string name="addons_remove_body">Ibi bitanga ikibanza ca %1$s kandi bikabizimya. Amajambo n\'insiguro <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> yamaze kumenya bigumaho gushika ayo mafayili asubiye gusomwa. Urashobora kubisubizako igihe cose.</string>
+  <string name="addons_remove_confirm">Kuramwo</string>
+  <string name="settings_section_excluded">Amadosiye yasimbwe</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ntizosoma ikintu na kimwe kiri muri aya madosiye.</string>
+  <string name="settings_excluded_empty">Nta na rimwe. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> isoma dosiye yose ibona.</string>
+  <string name="settings_excluded_remove">Reka gusimba %1$s</string>
+  <string name="settings_excluded_bad">Iyo dosiye ntishobora guhitwamwo uvuye hano. Hitamwo imwe mu bubiko nyamukuru bwa terefone.</string>
+  <string name="onb_scope_eyebrow">Ihitamwo ryawe</string>
+  <string name="scope_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> irondere iki?</string>
+  <string name="scope_intro">Zimya ico udashaka ko kiboneka. Amafayili yaco ava mw\'ironderwa ako kanya, kandi agaruka niwongera kukizimurura.</string>
+  <string name="scope_counts_unknown">Igitigiri c\'amafayili kiboneka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> imaze kubona amafayili yawe.</string>
+  <string name="scope_private">Amadosiye yinyegeje, amadosiye afise ikimenyetso ca .nomedia n\'amadosiye y\'ibanga y\'izindi porogaramu ntiyigera asomwa.</string>
+  <string name="scope_added_title">Amadosiye wongeyeko</string>
+  <string name="scope_add">Ongerako dosiye</string>
+  <string name="scope_added_remove">Reka kurondera %1$s</string>
+  <string name="scope_exclude">Kura dosiye mw\'ironderwa</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">Ifayili %1$d yari nini cane ku bubiko bw\'iyi terefone, rero yasizwe inyuma. Ibisigaye vyose birashobora kuronderwa.</item>
+    <item quantity="other">Amafayili %1$d yari manini cane ku bubiko bw\'iyi terefone, rero yasizwe inyuma. Ibisigaye vyose birashobora kuronderwa.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">Ifayili %1$d ntiyashoboye gusomwa (yononekaye, canke ni ubwoko iyi terefone idashobora kwugurura). Uracashobora kuyironka ukoresheje izina ryayo.</item>
+    <item quantity="other">Amafayili %1$d ntiyashoboye gusomwa (yononekaye, canke ni ubwoko iyi terefone idashobora kwugurura). Uracashobora kuyaronka ukoresheje amazina yayo.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">Ifayili %1$s</item>
+    <item quantity="other">Amafayili %1$s</item>
+  </plurals>
+  <string name="scope_group_camera">Kamera</string>
+  <string name="scope_group_screenshots">Amafoto y\'ecran</string>
+  <string name="scope_group_whatsapp_images">Amafoto ya WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Amavidewo ya WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Inyandiko za WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Ubutumwa bw\'ijwi bwa WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Statut ya WhatsApp</string>
+  <string name="scope_group_downloads">Ivyavomwe</string>
+  <string name="scope_group_documents">Inyandiko</string>
+  <string name="scope_group_music">Umuziki n\'amajwi yafashwe</string>
+  <string name="scope_group_other">Ayandi madosiye</string>
+  <string name="settings_section_storage">Ububiko bwakoreshejwe</string>
+  <string name="settings_storage_index">Urutonde rw\'ironderwa</string>
+  <string name="settings_storage_model">Imodele ya AI</string>
+  <string name="settings_delete">Futa vyose <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> izi</string>
+  <string name="settings_delete_hint">Bifuta ivyo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yasomye mu mafayili yawe, n\'amafayili yayo y\'igihe gito. Amafayili yawe nyene ntahungabanywa.</string>
+  <string name="settings_delete_title">Gufuta vyose <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> izi?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ifuta ubu urutonde rw\'amafayili yawe: amazina yayo, amajambo ari mu nyandiko zawe, ivyanditswe yasomye mu mafoto n\'amafoto y\'ecran, imvugo yanditse ivuye mu mavidewo n\'ubutumwa bw\'ijwi, n\'ivyo AI yayo yanditse kuri buri fayili. Amafayili yayo y\'igihe gito n\'amakete y\'ibibazo na vyo birafatwa.\n\nAmafayili yawe nyene ntahungabanywa. Imiterere yawe igumaho, harimwo amadosiye wasimvye.\n\nHanyuma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ihagarika gusoma. Ironderwa riguma ari ubusa gushika ufyonde Bandanya.</string>
+  <string name="settings_delete_done">Vyafuswe %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ihagaze gushika ufyonde Bandanya.</string>
+  <string name="settings_storage_model_hint">Irakenewe mu kurondera ku nsiguro.</string>
+  <string name="settings_storage_index_hint">Ububiko bw\'amakuru n\'igitabo c\'ivyabaye.</string>
+  <string name="settings_storage_estimate">Igihe ifayili yose isomwe</string>
+  <string name="settings_storage_estimate_value">Hafi %1$s</string>
+  <string name="settings_storage_memory">Memuwari mu kurondera</string>
+  <string name="settings_storage_memory_hint">Ikoreshwa gusa igihe <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> yuguruye. Hafi %1$s igihe ifayili yose isomwe.</string>
+  <string name="settings_storage_remove">Kuramwo</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ntiyigera ikoresha amamega ya terefone: nta interineti ifise.</string>
+  <string name="settings_delete_confirm">Futa</string>
+  <string name="settings_cancel">Reka</string>
+  <string name="settings_section_appearance">Ishusho</string>
+  <string name="settings_theme_system">Sisiteme</string>
+  <string name="settings_theme_light">Umuco</string>
+  <string name="settings_theme_dark">Umwijima</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yahagaze giturumbuka. Kurungika raporo kugira ngo ifashe kuyikosora?</string>
+  <string name="report_card_body">Raporo ntirimwo amazina y\'amafayili, amajambo warondeye canke ivyanditswe mu mafayili yawe. Ubanza kuyisoma, kandi nta kintu kirungikwa utarafyonda Rungika muri porogaramu yawe ya imeli.</string>
+  <string name="report_send">Rungika</string>
+  <string name="report_not_now">Si ubu</string>
+  <string name="report_view">Raba raporo</string>
+  <string name="report_close">Ugara</string>
+  <string name="report_send_email">Rungika kuri imeli</string>
+  <string name="report_send_whatsapp">Rungika kuri WhatsApp</string>
+  <string name="report_send_whatsapp_file">Rungika raporo yose kuri WhatsApp</string>
+  <string name="report_no_email">Nta porogaramu ya imeli yabonetse kuri iyi terefone. Koresha Raba raporo kugira ngo uyisome, canke ushiremwo porogaramu ya imeli.</string>
+  <string name="report_no_whatsapp">WhatsApp ntiyashoboye kwuguruka.</string>
+  <string name="report_building">Ririko rirategura raporo…</string>
+  <string name="report_dialog_title">Raporo y\'ikibazo</string>
+  <string name="report_dialog_hint">Ibi ni vyo vyose vyorungikwa. Amafayili yawe, amadosiye n\'ivyo warondeye ntibirimwo.</string>
+  <string name="settings_section_report">Menyesha ikibazo</string>
+  <string name="settings_report_hint">Yugurura porogaramu yawe ya imeli ifise raporo yiteguye kurungikwa. Irimwo terefone na verisiyo ya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, n\'amakosa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yabonye, atari amazina y\'amafayili, ivyo warondeye canke ivyanditswe mu mafayili yawe. Ubanza kuyisoma, kandi nta kintu kirungikwa utarafyonda Rungika iyo.</string>
+  <string name="settings_report_note">Habaye iki? (si itegeko)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ibika amaraporo atarenze 10 kuri iyi terefone, hafi 100 KB. “Futa vyose <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> izi” irayakiramwo.</string>
+  <string name="settings_section_about">Ivyerekeye</string>
+  <string name="settings_about_version">Verisiyo %1$s</string>
+  <string name="settings_about_model">Ironderwa rikoresha EmbeddingGemma 2 ya Google (Apache 2.0), vyose kuri iyi terefone.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nta ruhusha rwa interineti ifise. Amafayili yawe n\'ivyo iyigako ntiyigera ava muri terefone.</string>
+  <string name="settings_about_maker">Yakozwe na Crane AI Labs.</string>
+  <string name="settings_check_updates">Suzuma ivyahinduwe</string>
+  <string name="settings_check_updates_hint">Yugurura urupapuro rwo kuvoma mu buhinga bwawe bwa interineti.</string>
+  <string name="settings_licences">Impusha n\'abashimirwa</string>
+  <string name="licences_title">Impusha n\'abashimirwa</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yubatswe ku bikorwa biri hasi. Aya makuru arasabwa n\'impusha, kandi ni na bwo buryo dushimira.</string>
+  <string name="licences_section_required">Amakuru</string>
+  <string name="licences_section_components">Ibindi vyose biri muri <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Inyandiko zuzuye z\'impusha</string>
+  <string name="licences_show">Erekana inyandiko yose</string>
+  <string name="licences_hide">Nyegeza inyandiko yose</string>
+  <string name="settings_close">Ugara</string>
+  <string name="section_apps">Amaporogaramu</string>
+  <string name="app_badge_label">Porogaramu</string>
+  <string name="app_open_failed">Ntivyashobotse kwugurura %1$s.</string>
+  <string name="bg_title">Iyi terefone ihagarika amaporogaramu</string>
+  <string name="bg_body">Amaterefone amwamwe, harimwo iyi, ahagarika amaporogaramu igihe ecran izimye, rero <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yiga igihe yuguruye. Kugira ngo yige amafoto menshi, koresha Bandanya kwiga ku muriro mw\'ijoro.</string>
+  <string name="bg_open">Ugurura imiterere ya terefone</string>
+  <string name="bg_settings_section">Kuri iyi terefone</string>
+  <string name="bg_settings_hint">Amaterefone amwamwe, harimwo iyi, ahagarika amaporogaramu igihe ecran izimye, rero <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yiga igihe yuguruye. Ku mafoto menshi, koresha Bandanya kwiga ku muriro. Imiterere ya terefone iri hasi ireka gusa porogaramu igatangura inyuma yo kuzimya terefone.</string>
+  <string name="bgs_title">Samsung irashobora guhagarika iyi porogaramu mw\'ijoro</string>
+  <string name="bgs_body">Amaterefone ya Samsung arashobora gusinziriza canke kwugara amaporogaramu mw\'ijoro, rero <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ihagarika kwiga amafayili yawe. Muri Bateri, hitamwo Nta mupaka (Unrestricted) kuri <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Ugurura imiterere ya bateri</string>
+  <string name="bgx_title">Reka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ibandanye gusoma utayikoresha</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> isoma amafayili yawe inyuma kandi ihagarara igihe cose ukoresha iyindi porogaramu. Ibi bituma gusa Android itayisinziriza.</string>
+  <string name="bgx_allow">Emera gusoma inyuma</string>
+  <string name="bgx_not_now">Si ubu</string>
+  <string name="bgx_granted">Vyemewe. Android ntizoyisinziriza.</string>
+  <string name="bgx_denied">Ntivyemewe. Urashobora guhindura ibi hanyuma muri Imiterere.</string>
+  <string name="bgx_page_hint">Mu rupapuro rwugurutse, hitamwo “Nta mupaka” (Unrestricted) (ku materefone amwamwe “Ntibigabanywa” / Not optimised), hanyuma ugaruke.</string>
+  <string name="bento_offline_badge">ATA INTERINETI</string>
+  <string name="bento_filter_by_kind">TANDUKANYA KU BWOKO</string>
+  <string name="bento_files_offline">AMAFAYILI %1$s ATA INTERINETI</string>
+  <string name="bento_total_files_compact">Amafayili %1$s</string>
+  <string name="bento_open_filters">Ugurura ivyunguruzo n\'urutonde</string>
+  <string name="bento_close_filters">Ugara ivyunguruzo</string>
+  <string name="bento_expand_search">Agura ahantu ho kuronderera</string>
+  <string name="bento_search_placeholder_pill">Rondera</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Ahantu ho kuronderera hatohejwe, %1$s, %2$s. Fyonda ngo uhagure.</string>
+  <string name="bento_more_sorts">Ubundi buryo bwo gutondeka</string>
+  <string name="bento_sheet_dismiss_desc">Ugara urupapuro rw\'ivyunguruzo</string>
+  <string name="topics_title">Ivyigwa</string>
+  <string name="topics_subtitle">Imigwi yikora ubwayo mu madosiye yawe — nta fayili yimurwa</string>
+  <string name="topics_header_summary">Ivyigwa %1$s · Amafayili %2$s</string>
+  <string name="topics_card_meta">Amafayili %1$s · Amadosiye %2$s</string>
+  <string name="topics_loading">Ririko rirarondera ivyigwa mu mafayili yawe…</string>
+  <string name="topics_refresh">Vugurura ivyigwa</string>
+  <string name="topics_empty_title">Nta vyigwa biraboneka</string>
+  <string name="topics_empty_body">Uko ububiko bwawe buheza gusoma amafayili, inyandiko n\'amafoto bifitaniye isano biboneka hano ubwavyo.</string>
+  <string name="clean_retry">Subira ugerageze</string>
+  <string name="organize_title">Tunganya</string>
+  <string name="organize_subtitle">Banza urabe amadosiye y\'ubwenge imbere yo kwimura ikintu</string>
+  <string name="organize_storage_label">Ububiko</string>
+  <string name="organize_strategy_smart">Amadosiye y\'ubwenge</string>
+  <string name="organize_strategy_type">Ku bwoko bw\'ifayili</string>
+  <string name="organize_strategy_date">Kw\'igenekerezo</string>
+  <string name="organize_access_needed">Tanga uruhusha ku mafayili yose kugira ngo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yimure amafayili mu madosiye neza.</string>
+  <string name="organize_allow_access">Tanga uruhusha</string>
+  <string name="organize_scanning">Ririko rirategura ivyiyumviro vy\'amadosiye…</string>
+  <string name="organize_no_folders">Nta madosiye aritegurwa gutunganywa.</string>
+  <string name="organize_nothing_to_move">Iyi dosiye iramaze kuba itunganijwe.</string>
+  <string name="organize_plan_summary">Amafayili %1$s mu madosiye %2$s</string>
+  <string name="organize_badge_existing">Dosiye ihari</string>
+  <string name="organize_badge_new">Dosiye nshasha</string>
+  <string name="organize_folder_count">Amafayili %1$s</string>
+  <string name="organize_apply_cta">Tunganya amafayili %1$s</string>
+  <string name="organize_applying">Ririko riratunganya…</string>
+  <string name="organize_undo">Subiza uko vyari</string>
+  <string name="organize_applied_summary">Hatunganijwe amafayili %1$s.</string>
+  <string name="organize_undone_summary">Amafayili %1$s yasubijwe aho yari ari.</string>
+  <string name="datamap_title">Ikarata y\'amakuru yawe</string>
+  <string name="datamap_counts">Amafayili %1$s · Imigwi y\'inyenyeri %2$s</string>
+  <string name="datamap_controls_hint">Kwega kugira ngo uzunguruze · Nyegeranya intoki kugira ngo wagure · Fyonda inyenyeri</string>
+  <string name="datamap_reset_view">Subiza ishusho uko yari</string>
+  <string name="datamap_close">Ugara ikarata y\'amakuru</string>
+  <string name="datamap_loading">Ririko rirashushanya ububiko bwawe…</string>
+  <string name="datamap_empty_title">Ikirere cawe kiracatekanye</string>
+  <string name="datamap_empty_body">Amafayili menshi namara gusomwa, imigwi y\'ububiko bwawe izoboneka hano.</string>
+  <string name="datamap_open_file">Ugurura</string>
+  <string name="datamap_all_stars">Vyose</string>
+  <string name="datamap_zoom_in">Agura</string>
+  <string name="datamap_zoom_out">Tohesha</string>
+  <string name="bento_tools_heading">IMIGWI N\'ISUKU</string>
+  <string name="top_clean_action">Sukura</string>
+  <string name="clean_hub_title">Sukura</string>
+  <string name="clean_hub_tab_clean">Sukura</string>
+  <string name="clean_hub_tab_organize">Tunganya</string>
+  <string name="clean_hub_refresh">Subira usuzume</string>
+  <string name="clean_scanning">Ririko rirarondera ikibanza ushobora kubona…</string>
+  <string name="clean_hero_reclaim_title">Garukana gushika kuri %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">Amakopi arengako %1$s n\'amafoto y\'ecran ashaje ariteguye gusuzumwa</string>
+  <string name="clean_hero_large_only_title">%1$s mu mafayili manini</string>
+  <string name="clean_hero_large_only_subtitle">Nta mafayili yisubiramwo yabonetse — suzuma amafayili manini %1$s niwaba ukeneye ikibanza</string>
+  <string name="clean_hero_tidy_title">Ububiko bwawe burasukuye</string>
+  <string name="clean_hero_tidy_subtitle">Nta makopi yisubiramwo, amafoto menshi asa canke amafoto y\'ecran ashaje yabonetse.</string>
+  <string name="clean_hero_cta_duplicates">Suzuma ayisubiramwo</string>
+  <string name="clean_hero_cta_similar">Suzuma amafoto asa</string>
+  <string name="clean_hero_cta_screenshots">Suzuma amafoto y\'ecran ashaje</string>
+  <string name="clean_hero_cta_large">Suzuma amafayili manini</string>
+  <string name="clean_hero_cta_organize">Tunganya amadosiye</string>
+  <string name="clean_bucket_exact_title">Ayisubiramwo neza na neza</string>
+  <string name="clean_bucket_exact_sub">Amakopi asa cane atwara ikibanza c\'inyongera</string>
+  <string name="clean_bucket_similar_title">Amafoto asa</string>
+  <string name="clean_bucket_similar_sub">Amafoto yafashwe akurikirana n\'aya hafi gusa</string>
+  <string name="clean_bucket_similar_go_note">Guhuza amafoto ku ishusho biboneka muri verisiyo yuzuye</string>
+  <string name="clean_bucket_large_title">Amafayili manini</string>
+  <string name="clean_bucket_large_sub">Amafayili ya 25 MB canke arenga</string>
+  <string name="clean_bucket_screenshots_title">Amafoto y\'ecran ashaje</string>
+  <string name="clean_bucket_screenshots_sub">Amafoto y\'ecran arengeje iminsi 30</string>
+  <string name="clean_bucket_groups_meta">Imigwi %1$s · %2$s</string>
+  <string name="clean_bucket_files_meta">Amafayili %1$s · %2$s</string>
+  <string name="clean_bucket_empty">Nta cabonetse</string>
+  <string name="clean_bucket_detail_empty">Nta gisigaye co gusukura hano.</string>
+  <string name="clean_match_exact">Bihuye neza</string>
+  <string name="clean_match_similar">Bisa %1$s%%</string>
+  <string name="clean_reclaim_amount">Ronka %1$s</string>
+  <string name="clean_keep_project">GUMYA · Ifayili y\'umugambi</string>
+  <string name="clean_keep_quality">GUMYA · Ubwiza bwiza cane</string>
+  <string name="clean_keep_original">GUMYA · Iy\'umwimerere</string>
+  <string name="clean_keep_folder">GUMYA · Dosiye itunganijwe</string>
+  <string name="clean_keep_name">GUMYA · Izina ry\'umwimerere</string>
+  <string name="clean_keep_larger">GUMYA · Ifayili nini</string>
+  <string name="clean_select_extras">Hitamwo izirengako</string>
+  <string name="clean_clear_selection">Futa</string>
+  <string name="clean_trash_cta">Shira %1$s mu Micafu (%2$s)</string>
+  <string name="clean_trashing">Ririko rirashira mu Micafu…</string>
+  <string name="clean_trash_confirm_title">Gushira amafayili %1$s mu Micafu?</string>
+  <string name="clean_trash_confirm_body">Ibi bitanga ikibanza ca %1$s. Amafayili yashizwe mu Micafu arashobora kugarurwa avuye mu Micafu ya terefone yawe mu minsi 30.</string>
+  <string name="clean_trash_confirm_direct_body">Ibi bifuta burundu %1$s z\'amafayili adashobora gukoresha Imicafu ya sisiteme. Suzuma ivyo wahisemwo imbere yo kubandanya.</string>
+  <string name="clean_trash_confirm_action">Shira mu Micafu</string>
+  <string name="clean_trash_cancel">Reka</string>
+  <string name="clean_trash_done">Amafayili %1$s yashizwe mu Micafu (%2$s vyabonetse).</string>
+  <string name="clean_trash_partial_error">Ntivyashobotse kwimura amafayili %1$s. Suzuma uruhusha rw\'ububiko hanyuma usubire ugerageze.</string>
+  <string name="organize_folder_label">Dosiye</string>
+  <string name="organize_choose_folder">Hitamwo dosiye</string>
+  <string name="organize_strategy_short_smart">Ubwenge</string>
+  <string name="organize_strategy_short_type">Ubwoko</string>
+  <string name="organize_strategy_short_date">Itariki</string>
+  <string name="clean_preview_action">Raba ifayili imbere</string>
+  <string name="clean_preview_open_external">Ugurura muri porogaramu</string>
+  <string name="clean_preview_share">Sangiza</string>
+  <string name="clean_preview_close">Ugara</string>
+  <string name="clean_preview_private_title">Ifoto y\'ibanga yinyegejwe</string>
+  <string name="clean_preview_private_reveal">Fyonda ngo uyibone</string>
+  <string name="clean_preview_unavailable">Irabwa ry\'ishusho ntiriboneka kuri ubu bwoko bw\'ifayili.</string>
+  <string name="clean_bucket_one_group">Umugwi 1 · %1$s</string>
+  <string name="clean_bucket_one_file">Ifayili 1 · %1$s</string>
+  <string name="clean_badge_keep_short">GUMYA</string>
+  <string name="clean_reason_project_short">Ifayili y\'umugambi</string>
+  <string name="clean_reason_quality_short">Ubwiza bwiza cane</string>
+  <string name="clean_reason_original_short">Iy\'umwimerere</string>
+  <string name="clean_reason_folder_short">Dosiye itunganijwe</string>
+  <string name="clean_reason_name_short">Izina ry\'umwimerere</string>
+  <string name="clean_reason_larger_short">Ifayili nini</string>
+  <string name="clean_compare_action">Gereranya</string>
+  <string name="clean_compare_title">Gereranya amafoto</string>
+  <string name="clean_compare_top_label">HEJURU</string>
+  <string name="clean_compare_bottom_label">HASI</string>
+  <string name="clean_compare_copy_of">Ikopi %1$s kuri %2$s</string>
+  <string name="clean_compare_pinch_hint">Nyegeranya intoki ngo wagure zose rimwe</string>
+  <string name="clean_compare_keep_top">Gumya iyo hejuru</string>
+  <string name="clean_compare_keep_bottom">Gumya iyo hasi</string>
+  <string name="clean_compare_keep_both">Gumya zose zibiri</string>
+  <string name="clean_compare_zoom_reset">Subiza uko zangana</string>
+  <string name="clean_tile_select_trash">Hitamwo ku Micafu</string>
+  <string name="clean_tile_selected_trash">Vyahiswemwo ku Micafu</string>
+  <string name="clean_section_visual_media">Amafoto n\'amavidewo</string>
+  <string name="clean_section_other_files">Inyandiko n\'ayandi mafayili</string>
+  <string name="clean_deselect_all">Kura vyose mw\'ihitamwo</string>
+  <string name="clean_select_duplicates">Hitamwo ayisubiramwo</string>
+  <string name="clean_select_all">Hitamwo vyose</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> izigiriza amafoto ashobora kuba ay\'ibanga. Fyonda ngo uyibone. Urashobora kubizimya muri Imiterere.</string>
+  <string name="models_eyebrow">Ivoma rimwe</string>
+  <string name="models_title">Ronka amamodeli yo kurondera</string>
+  <string name="models_body">Koresha Wi-Fi niwabishobora: ifayili imwe ya %1$d MB, ivomwa rimwe gusa. Amazina n\'amajambo birakora ako kanya. Kurondera ku nsiguro biraba vyiza kuruta uko <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> yiga, vyiza cane inyuma y\'ijoro rimwe ku muriro.</string>
+  <string name="models_get">Ronka amamodeli (%1$d MB)</string>
+  <string name="models_search_installed">Imodele yo kurondera yarashizwemwo.</string>
+  <string name="models_missing_packs">Imodele yo kurondera yarashizwemwo. Imigwi ibura: %1$s.</string>
+  <string name="models_missing_full_bundle">Amavoma atandukanye y\'iyi migwi ntaboneka hano. Ronka umugwi wose wuzuye ngo uvyongereko.</string>
+  <string name="models_get_full_bundle">Ronka umugwi wuzuye (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Ifayili yavomwe ntishobora gukoreshwa. Imodele yo kurondera usanganywemwo iracahari.</string>
+  <string name="models_choose">Hitamwo ifayili</string>
+  <string name="models_hint_choose">Usanzwe ufise iyo fayili? Yihitemwo kuri terefone yawe.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yongerako ifayili ubwayo ihejeje kuvomwa, umaze gutanga uruhusha ku mafayili yawe. Canke ukoreshe Hitamwo ifayili.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yongerako ifayili ubwayo ihejeje kuvomwa. Urashobora gutangura ubu.</string>
+  <string name="models_no_browser">Nta porogaramu ya interineti yabonetse kuri iyi terefone. Koporora ifayili kuri yo mu bundi buryo, hanyuma uyihitemwo hano.</string>
+  <string name="models_downloading">Ririko riravoma… %1$s kugeza ubu</string>
+  <string name="models_installing_pct">Ririko rirasuzuma kandi ryongerako amamodeli… %1$d%%</string>
+  <string name="models_installing">Ririko rirasuzuma kandi ryongerako amamodeli…</string>
+  <string name="models_cancel">Reka</string>
+  <string name="models_done">Amamodeli yarashizwemwo. Ironderwa ririteguye.</string>
+  <string name="models_done_already">Amamodeli asanzwe arimwo.</string>
+  <string name="models_ok">Sawa</string>
+  <string name="models_free_question">Gufuta ifayili yavomwe kugira ngo uronke ikibanza ca %1$s?</string>
+  <string name="models_free_yes">Ego, yifute</string>
+  <string name="models_free_no">Oya, yigumye</string>
+  <string name="models_try_again">Subira ugerageze</string>
+  <string name="models_refused_wrong_class">Iyi fayili ni iy\'ubundi bwoko bwa terefone. Koresha Ronka amamodeli ngo uvome iyo y\'iyi terefone.</string>
+  <string name="models_refused_damaged">Ifayili yavomwe yononekaye, rero <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ntiyayikoresheje. Subira uyivome, hanyuma ugerageze.</string>
+  <string name="models_refused_incomplete">Ivoma ntiryaheze. Fyonda umukono wo kuvoma kandi kugira ngo porogaramu ya interineti ibandanye.</string>
+  <string name="models_refused_incomplete_progress">%1$d kuri %2$d MB vyashitse.</string>
+  <string name="models_refused_unreadable">Ifayili ntiyashoboye kwuguruka. Suzuma ko ikiri kuri terefone yawe, hanyuma usubire ugerageze.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ntiyashoboye kwemeza ko iyi fayili ari nyayo, rero ntiyayikoresheje. Koresha Ronka amamodeli ngo usubire uyivome.</string>
+  <string name="models_refused_older">Iyi fayili irashaje gusumba amamodeli asanzwe kuri iyi terefone, rero <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yagumije amashasha.</string>
+  <string name="models_refused_no_space">Nta kibanza gihagije gisigaye kuri iyi terefone. Futa hafi %1$d MB, hanyuma usubire ugerageze.</string>
+  <string name="models_refused_cancelled">Vyahagaze. Nta cahindutse.</string>
+  <string name="models_choice_title">Hitamwo uburemere bwo kuvoma</string>
+  <string name="models_choice_standard">Bisanzwe: %1$d MB (bigirwa inama)</string>
+  <string name="models_choice_standard_hint">Ironderwa ryiza cane mu ndimi zose, n\'imvugo mu mavidewo n\'ubutumwa bw\'ijwi.</string>
+  <string name="models_choice_save">Ziganya amamega: %1$d MB</string>
+  <string name="models_choice_save_hint">Kurondera mu Congereza ni kwiza cane; kurondera amafoto mu Kiganda n\'Igiswahili biragabanuka; nta mvugo mu mavidewo canke ubutumwa bw\'ijwi. Urashobora kwongerako ibisigaye hanyuma.</string>
+  <string name="models_choice_switch_standard">Koresha Bisanzwe (%1$d MB)</string>
+  <string name="models_choice_switch_save">Koresha Ziganya amamega (%1$d MB)</string>
+  <string name="models_pack_title">Umugwi wawe w\'amamodeli</string>
+  <string name="models_pack_save_body">Ufise umugwi wo Kuziganya amamega. Kurondera mu Congereza ni kwiza cane; kurondera amafoto mu Kiganda n\'Igiswahili biragabanuka, kandi amavidewo n\'ubutumwa bw\'ijwi ntibisomwa ku mvugo.</string>
+  <string name="models_pack_standard_body">Ufise umugwi usanzwe: ironderwa ryiza cane mu ndimi zose, n\'imvugo mu mavidewo n\'ubutumwa bw\'ijwi.</string>
+  <string name="models_pack_upgrade_note">Kwongerako umugwi usanzwe bituma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> isubira gusoma amafayili yawe ikoresheje imodele nziza kuruta. Urutonde rw\'amafayili yawe rugumaho: hagati aho kurondera kw\'izina ry\'ifayili n\'irabwa ryihuta ry\'amafoto biguma bikora. Amajambo ari mu nyandiko n\'amafoto y\'ecran, n\'ironderwa ku nsiguro, bigaruka uko ifayili imwe imwe isubiye gusomwa, vyiza igihe terefone iri ku muriro.</string>
+  <string name="models_pack_get_standard">Ronka umugwi usanzwe (%1$d MB)</string>
+  <string name="models_pack_upgraded">Umugwi usanzwe warashizwemwo. Ugara <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hanyuma wongere uyugurure kugira ngo utangure kuwukoresha. Hanyuma izosubira gusoma amafayili yawe ikoresheje imodele nziza kuruta. Hagati aho amazina y\'amafayili n\'ironderwa ryihuta ry\'amafoto biguma bikora; amajambo ari mu nyandiko n\'amafoto y\'ecran agaruka uko amafayili asomwa.</string>
+  <string name="models_update_title">Hari imodele nziza kuruta</string>
+  <string name="models_update_body_reread">Kuyongerako bituma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> isubira gusoma amafayili yawe. Ivyo biba igihe terefone iri ku muriro, kandi hagati aho kurondera kuguma gukora.</string>
+  <string name="models_update_body_light">Kuyongerako ntibituma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> isubira gusoma amafayili yawe.</string>
+  <string name="models_update_get">Ronka ivyahinduwe (%1$d MB)</string>
+  <string name="models_update_not_now">Si ubu</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yabuze memuwari ihagije kuri iki gikorwa. Gerageza dosiye ntoya canke wugare izindi porogaramu hanyuma usubire ugerageze.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nta ruhusha ifise rwo gushikira imwe muri ayo mafayili canke ayo madosiye.</string>
+  <string name="err_file_missing">Imwe muri ayo mafayili yimuwe canke yafuswe imbere y\'uko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iheza.</string>
+  <string name="err_disk_full">Ubu bubiko buruzuye. Futa bimwe ubone ikibanza hanyuma usubire ugerageze.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iriko iravugurura ububiko bwawe. Rindira akanya hanyuma usubire ugerageze.</string>
+  <string name="err_generic_action_failed">Habaye ikibazo. Rindira akanya hanyuma usubire ugerageze.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Ironderwa ry\'imvugo</string>
+  <string name="pack_speech_benefit">Ironka ivyavuzwe mu mavidewo n\'ubutumwa bw\'ijwi: ifayili nyayo iza imbere ibice %1$d%% mu kibanza ca %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Yongera hafi isegonda %1$d kuri buri munota wa videwo mu gusoma. Imvugo y\'Icongereza gusa ubu.</item>
+    <item quantity="other">Yongera hafi amasegonda %1$d kuri buri munota wa videwo mu gusoma. Imvugo y\'Icongereza gusa ubu.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Irabwa ryihuta ry\'amafoto</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Bituma amafoto yawe yose aronderwa ku nsiguro mu minota mu kibanza c\'amasaha: hafi ifoto %1$s kw\'isaha mu kibanza ca %2$d kuri terefone isanzwe (ironderwa mu Congereza). Ibisobanuro vyuzuye biguma vyuzuzwa inyuma yavyo.</item>
+    <item quantity="other">Bituma amafoto yawe yose aronderwa ku nsiguro mu minota mu kibanza c\'amasaha: hafi amafoto %1$s kw\'isaha mu kibanza ca %2$d kuri terefone isanzwe (ironderwa mu Congereza). Ibisobanuro vyuzuye biguma vyuzuzwa inyuma yavyo.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Ironderwa mu Congereza gusa: ironderwa mu zindi ndimi ririndira isomwa ryuzuye. Isomwa ryuzuye riteba hafi %1$d%% mu gihe bikora, kandi rikoresha memuwari y\'inyongera ntoya mu gusoma.</string>
+  <string name="pack_privacy_name">Zigiriza amafoto ashobora kuba ay\'ibanga</string>
+  <string name="pack_privacy_benefit">Izigiriza ishusho ntoya y\'ifoto isa n\'iy\'ibanga (ubwambure, impuzu z\'imbere), kugira ngo uwuravye ecran yawe atabona vyinshi. Fyonda ishusho ngo uyibone. Izigiriza gusa: nta kintu cinyegezwa canke cimurwa mu bisubizo.</string>
+  <string name="pack_privacy_cost">Irashobora kwihenda ku mpande zose zibiri, kandi amafoto y\'amagara (ibihere, umuvyeyi yonsa) arashobora kuzigirizwa. Isoma amafoto inyuma iri ku muriro, kandi igabanya umuvuduko w\'isomwa ryuzuye hafi %1$d%% mu gihe ikora.</string>
+  <string name="pack_privacy_recommended">Bigirwa inama niwaba ukoresha urubuga rw\'ironderwa ryihuta</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> ntiyigera ija kuri interineti, rero ntishobora kwivomera iki. Ronka ifayili %1$s (%2$s) kwa Crane AI Labs hanyuma uyikoporore muri dosiye y\'Ivyavomwe kuri iyi terefone. Hanyuma ufyonde Shiramwo: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> isuzuma ifayili ikayongerako. Urashobora gufuta .zip inyuma yaho.</string>
+  <string name="pack_how_to_add_play">Play izotanga %1$s (%2$s) niwafyonda Shiramwo. Nta kindi co gukora.</string>
+  <string name="notif_channel_name">Ririko riramenya terefone yawe</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iriko iramenya terefone yawe</string>
+  <string name="notif_getting_ready">Ririko riritegura…</string>
+  <string name="notif_reading_photo">Ririko rirasoma ifoto</string>
+  <string name="notif_reading_screenshot">Ririko rirasoma ifoto y\'ecran</string>
+  <string name="notif_reading_video">Ririko rirasoma videwo</string>
+  <string name="notif_reading_document">Ririko rirasoma inyandiko</string>
+  <string name="notif_reading_recording">Ririko rirasoma ijwi ryafashwe</string>
+  <string name="notif_reading_file">Ririko rirasoma ifayili</string>
+  <string name="notif_waiting_polite">Ririndiriye igihe ukoresha terefone yawe</string>
+  <string name="notif_waiting_other_app">Ririndiriye igihe ukoresha iyindi porogaramu</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Ririko rirugurura urutonde rwawe</string>
+  <string name="index_opening_detail">Ibisubizo bizoboneka urutonde rumaze kwitegura.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ntiyashoboye kwugurura urutonde rwayo; iriko irasubira kugerageza</string>
+  <string name="open_problem_busy">Ikindi gikorwa kiriko kirarukoresha. Izosubira kugerageza vuba.</string>
+  <string name="open_problem_storage_full">Ububiko bwa terefone buruzuye. Izosubira kugerageza vuba.</string>
+  <string name="open_problem_io">Terefone ntiyashoboye kurusoma. Izosubira kugerageza vuba.</string>
+  <string name="open_problem_memory">Terefone ifise memuwari nke. Izosubira kugerageza vuba.</string>
+  <string name="open_problem_other">Izosubira kugerageza vuba.</string>
+  <string name="open_problem_detail">Ibisubizo vyawe vya kera birakingiwe kandi nta cafuswe. Izosubira kugerageza ubwayo, canke ufyonde Subira ugerageze.</string>
+  <string name="keep_action">Bandanya kwiga ubu</string>
+  <string name="keep_action_hint">Bireka ecran ikaka ariko yijimye, kugira ngo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yige igihe udakoresha terefone. Vyiza iri ku muriro. Terefone iguma yuguruye mu gihe bikora, rero bikore gusa ahantu wizera.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iriko iramenya amafayili yawe</string>
+  <string name="keep_counts">Amafayili %1$s kuri %2$s yamaze gutahurwa</string>
+  <string name="keep_time_left">Umwanya usigaye: %1$s</string>
+  <string name="keep_time_unknown">Ririko riraharura umwanya bizotwara</string>
+  <string name="keep_charging">Iri ku muriro</string>
+  <string name="keep_on_battery">Ntiri ku muriro. Birihuta cane iri ku muriro.</string>
+  <string name="keep_unlocked">Ecran iguma yaka kandi terefone iguma yuguruye mu gihe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yiga. Yireke gusa ahantu wizera.</string>
+  <string name="keep_tap_to_stop">Fyonda aho ari ho hose ngo uhagarike</string>
+  <string name="keep_stop_done_title">Vyose vyaheze</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yamenye amafayili yawe yose. Ironderwa rirayazi ubu.</string>
+  <string name="keep_stop_battery_title">Vyahagaze: bateri ni nke</string>
+  <string name="keep_stop_battery">Bateri iri munsi y\'ibice 20 kw\'ijana. Comeka ku muriro, hanyuma usubire utangure uvuye ku rupapuro rw\'aho bigeze.</string>
+  <string name="keep_stop_hot_title">Vyahagaze: terefone irashushe</string>
+  <string name="keep_stop_hot">Terefone yashushe cane, rero <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> yahagaze kugira ngo ihore. Urashobora gusubira gutangura hanyuma.</string>
+  <string name="keep_stop_unplugged_title">Vyahagaze: sharujeri yakuwemwo</string>
+  <string name="keep_stop_unplugged">Subiza sharujeri ku muriro, hanyuma usubire utangure uvuye ku rupapuro rw\'aho bigeze.</string>
+  <string name="keep_stop_charger_title">Ririndiriye sharujeri</string>
+  <string name="keep_stop_charger">Kuri bateri, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikora igikorwa coroshe gusa, kandi ivyo vyaheze. Comeka ku muriro, hanyuma usubire utangure.</string>
+  <string name="keep_stop_paused_title">Vyahagaze: kwiga vyahagaritswe</string>
+  <string name="keep_stop_paused">Ugurura urupapuro rw\'aho bigeze muri <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kugira ngo urabe igituma kandi ubandanye.</string>
+  <string name="keep_screen_will_sleep">Ecran igiye kuzima ubwayo nk\'uko bisanzwe.</string>
+  <string name="keep_close">Ugara</string>
+  <string name="section_photos_videos_count">Amafoto n\'amavidewo (%1$d)</string>
+  <string name="scope_add_files">Ongerako amafayili</string>
+  <string name="scope_added_files_one">Hongeweko dosiye 1 ivuye ku mafayili yahiswemwo</string>
+  <string name="scope_added_files_many">Hongeweko amadosiye %1$d avuye ku mafayili yahiswemwo</string>
+  <string name="scope_added_files_partial">Hongeweko dosiye %1$d; amafayili %2$d adashigikiwe canke yo kuri cloud yasimbwe.</string>
+  <string name="scope_add_files_bad">Ntivyashobotse gusoma dosiye y\'ayo mafayili. Hitamwo amafayili abitswe kuri iyi terefone, atari ayo kuri cloud gusa.</string>
+  <string name="action_more_for_file">Ibindi bikorwa kuri %1$s</string>
+  <string name="action_open_containing_folder">Ugurura dosiye irimwo</string>
+  <string name="action_copy_file_path">Koporora inzira y\'ifayili</string>
+  <string name="action_open_with">Ugurura ukoresheje…</string>
+  <string name="snack_path_copied">Inzira y\'ifayili yakoporowe</string>
+  <string name="snack_no_folder_app">Nta porogaramu yo gutunganya amafayili yabonetse yo kwugurura iyi dosiye.</string>
+  <string name="report_copy">Koporora raporo</string>
+  <string name="report_copied">Raporo yakoporowe</string>
+  <string name="player_play">Vuza</string>
+  <string name="player_pause">Hagarika</string>
+  <string name="player_rewind_10">Subira inyuma amasegonda 10</string>
+  <string name="player_forward_10">Imbere amasegonda 10</string>
+  <string name="player_jump_match">Simbukira kuri %1$s</string>
+  <string name="player_open_external">Ugurura muri porogaramu</string>
+  <string name="player_error">Iyi fayili ntishobora kuvuzwa hano.</string>
+  <string name="player_loading">Ririko rirategura kuvuza…</string>
+  <string name="player_seek_position">Ikibanza c\'ivuzwa</string>
+  <string name="action_preview">Irabwa ry\'imbere</string>
+  <string name="action_show_preview">Erekana irabwa ry\'imbere</string>
+  <string name="preview_loading">Ririko rirategura irabwa…</string>
+  <string name="preview_unavailable">Irabwa ry\'imbere ntiriboneka kuri iyi fayili.</string>
+  <string name="preview_empty">Iyi fayili irimwo ubusa.</string>
+  <string name="preview_truncated">Ririko rirerekana imirongo ya mbere %1$d</string>
+  <string name="preview_bytes_truncated">Ririko rirerekana igice ca mbere c\'iyi fayili</string>
+  <string name="preview_rows_cols">Imirongo %1$d · inkingi %2$d</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> irugaye</string>
+  <string name="lock_body">Ugurura ukoresheje igikumwe, mu maso, PIN canke ishusho yo kwugura ya terefone yawe.</string>
+  <string name="lock_button">Ugurura</string>
+  <string name="quick_device_locked">Ugurura terefone yawe kugira ngo urondere.</string>
+  <string name="lock_prompt_title">Ugurura <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Koresha uburyo bwo kwugara ecran ya terefone yawe</string>
+  <string name="settings_section_privacy">Ibanga</string>
+  <string name="privacy_lock_title">Ugara <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Saba igikumwe, mu maso, PIN canke ishusho imbere yo kwerekana ikintu na kimwe.</string>
+  <string name="privacy_lock_needs_screen_lock">Banza ushireho uburyo bwo kwugara ecran ya terefone yawe (Imiterere, Umutekano). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ikoresha ubwo buryo nyene.</string>
+  <string name="privacy_lock_on_prompt">Fungura kwugara <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Zimya kwugara <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Subira wugare inyuma ya</string>
+  <string name="privacy_lock_after_now">Igihe cose</string>
+  <string name="privacy_lock_after_minutes">imin %1$d</string>
+  <string name="privacy_lock_after_hint">Umwanya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ishobora kumara inyuma imbere yo gusubira gusaba. Irongera ikugara igihe ecran izimye.</string>
+  <string name="privacy_recents_title">Nyegeza <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mu maporogaramu ya vuba</string>
+  <string name="privacy_recents_hint">Ikarata ya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iba yera mu rutonde rw\'amaporogaramu ya vuba. Ingaruka: amafoto y\'ecran ya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na yo arabuzwa.</string>
+  <string name="privacy_show_title">Erekana ibisubizo vy\'ibanga</string>
+  <string name="privacy_show_hint">Bizimye: amafayili washizeko ikimenyetso c\'ibanga, n\'amafayili ari mu madosiye y\'ibanga, aguma hanze y\'ibisubizo n\'urubuga rwihuta gushika uvyuguruye.</string>
+  <string name="privacy_show_prompt">Erekana ibisubizo vy\'ibanga</string>
+  <string name="privacy_pin_note">Umuntu wese azi PIN ya terefone yawe arashobora kwerekana ibisubizo vy\'ibanga. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nta PIN yayo bwite ifise.</string>
+  <string name="privacy_no_screen_lock_note">Terefone yawe ntifise uburyo bwo kwugara ecran, rero uwuyifashe wese arashobora kwugurura <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> akabona vyose. Shiraho uburyo bwo kwugara ecran ngo uyikingire.</string>
+  <string name="privacy_folders_title">Amadosiye y\'ibanga</string>
+  <string name="privacy_folders_hint">Vyose biri muri dosiye y\'ibanga bifatwa nk\'ivy\'ibanga. Bitandukanye n\'amadosiye yasimbwe, biracasomwa, kugira ngo ushobore kubirondera umaze kwugurura.</string>
+  <string name="privacy_folders_empty">Nta madosiye y\'ibanga.</string>
+  <string name="privacy_folders_add">Ongerako dosiye y\'ibanga</string>
+  <string name="privacy_folders_bad">Iyo dosiye ntishobora gushirwa mu z\'ibanga. Hitamwo dosiye iri mu bubiko nyamukuru bwa terefone.</string>
+  <string name="privacy_folders_remove">Reka gufata %1$s nk\'iy\'ibanga</string>
+  <string name="privacy_folders_remove_prompt">Kura dosiye mu z\'ibanga</string>
+  <string name="onb_lock_title">Ugara <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (si itegeko)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> irashobora gusaba igikumwe, mu maso, PIN canke ishusho ya terefone yawe imbere yo kwerekana ikintu, kugira ngo uwufashe terefone yawe ntayironderemwo. Urashobora guhindura ibi muri Imiterere.</string>
+  <string name="onb_lock_action">Fungura kwugara</string>
+  <string name="onb_lock_on">Kwugara kuraka</string>
+  <string name="onb_lock_no_screen_lock">Terefone yawe ntirafise uburyo bwo kwugara ecran. Shiraho bumwe mu Miterere ya terefone kugira ngo ukoreshe ibi.</string>
+  <string name="privacy_hidden_chip">%1$d vyinyegejwe</string>
+  <string name="privacy_hidden_action">Erekana</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">Igisubizo c\'ibanga %1$d cinyegejwe. Fyonda kabiri ngo wugurure ukyerekane.</item>
+    <item quantity="other">Ibisubizo vy\'ibanga %1$d vyinyegejwe. Fyonda kabiri ngo wugurure uvyerekane.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Ibisubizo vy\'ibanga vyerekanywe</string>
+  <string name="privacy_shown_action">Nyegeza</string>
+  <string name="privacy_reveal_title">Erekana ibisubizo vy\'ibanga</string>
+  <string name="privacy_reveal_subtitle">Koresha uburyo bwo kwugara ecran ya terefone yawe</string>
+  <string name="action_mark_sensitive">Shira mu vy\'ibanga</string>
+  <string name="action_unmark_sensitive">Si ivy\'ibanga</string>
+  <string name="snack_marked_sensitive">Vyashizwe mu vy\'ibanga. Ubu vyinyegejwe mu bisubizo.</string>
+  <string name="snack_unmarked_sensitive">Ntibikiri ivy\'ibanga.</string>
+  <string name="sensitive_share_title">Gusangiza ikintu c\'ibanga?</string>
+  <string name="sensitive_share_body">Washize iki mu vy\'ibanga. Uwuzokironka wese arashobora kukigumya no kugitanga.</string>
+  <string name="sensitive_share_confirm">Sangiza</string>
+  <string name="sensitive_copy_title">Gukoporora ikintu c\'ibanga?</string>
+  <string name="sensitive_copy_body">Washize iki mu vy\'ibanga. Ikintu cose uzogishiramwo kironka ifayili ubwayo.</string>
+  <string name="sensitive_copy_confirm">Koporora</string>
+  <string name="sensitive_cancel">Reka</string>
+  <string name="settings_section_previews">Amarabwa y\'imbere</string>
+  <string name="settings_blur_title">Zigiriza amafoto ashobora kuba ay\'ibanga</string>
+  <string name="settings_blur_hint">Bikora ubwavyo, rero birashobora kwihenda. Ishusho ntoya gusa ni yo izigirizwa; ifayili iguma iboneka. Fyonda ijisho ngo uyibone.</string>
+  <string name="settings_blur_panel_title">Zigiriza mw\'ironderwa ryihuta</string>
+  <string name="settings_blur_panel_hint">Bikora ubwavyo, rero birashobora kwihenda. Biraka hano kuko urubuga rwuguruka hejuru y\'izindi porogaramu. Kwerekana ifoto bisaba ko terefone yawe yuguruye.</string>
+  <string name="settings_blur_needs_pack">Bisaba inyongera \"Zigiriza amafoto ashobora kuba ay\'ibanga\", iri hasi. Itarongeweko, nta kizigirizwa.</string>
+  <string name="action_show_picture">Erekana ifoto</string>
+  <string name="preview_hidden">irabwa ryinyegejwe, rishobora kuba iry\'ibanga</string>
+  <string name="preview_checking">irabwa ryinyegejwe gushika risuzumwe</string>
+  <string name="quick_unlock_to_show">Ugurura terefone yawe kugira ngo ubone iyi foto.</string>
+  <string name="quick_name">Ironderwa ryihuta</string>
+  <string name="quick_shortcut_long">Rondera amafayili yawe ningoga</string>
+  <string name="quick_widget_hint">Rondera amafayili yawe</string>
+  <string name="quick_widget_description">Ahantu ho kuronderera hugurura ironderwa ryihuta rya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hejuru ya porogaramu urimwo.</string>
+  <string name="quick_hint">Rondera amafayili yawe</string>
+  <string name="quick_close">Ugara ironderwa ryihuta</string>
+  <string name="quick_clear">Futa</string>
+  <string name="quick_nothing">Nta cabonetse kuri “%1$s”.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iracamenya amafayili yawe, rero ibi birashobora guhinduka.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ntirasoma amafayili yawe. Ugurura <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ngo utangure.</string>
+  <string name="quick_open_findr">Ugurura <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Ririko rirarondera insiguro…</string>
+  <string name="quick_copied">Vyakoporowe. Bishire mu kiyago.</string>
+  <string name="quick_copy_failed">Ntivyashobotse gukoporora iyi fayili.</string>
+  <string name="quick_no_app">Nta porogaramu ishobora kwugurura iyi fayili.</string>
+  <string name="quick_add_tile_title">Kwongerako Ironderwa ryihuta mu miterere yihuta yawe?</string>
+  <string name="quick_add_tile_body">Hanyuma uzoshobora kurondera amafayili yawe uvuye muri porogaramu iyo ari yo yose uciye kabiri gusa.</string>
+  <string name="quick_add_tile_yes">Ongerako ikimenyetso</string>
+  <string name="quick_add_tile_no">Si ubu</string>
+  <string name="quick_widget_hint_expanded">Rondera amafoto, PDF, amajwi…</string>
+  <string name="quick_widget_chip_photos">Amafoto</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Ecran</string>
+  <string name="quick_widget_chip_voice">Amajwi</string>
+  <string name="quick_widget_chip_video">Videwo</string>
+  <string name="quick_full_app">Porogaramu yose</string>
+  <string name="quick_settings_card_title">Rondera uvuye kuri ecran nyamukuru</string>
+  <string name="quick_settings_card_body">Ongerako ahantu ho kuronderera kuri ecran nyamukuru kugira ngo uronke amafoto, impapuro z\'amahera n\'ivyanditswe uvuye muri porogaramu iyo ari yo yose.</string>
+  <string name="quick_settings_add_widget">Ongerako kuri Ecran Nyamukuru</string>
+  <string name="quick_settings_add_tile">Ongerako ikimenyetso mu Miterere yihuta</string>
+  <string name="quick_settings_pin_manual_hint">Fyonda umwanya muremure kuri ecran nyamukuru, ugurura Widgets, hanyuma uhitemwo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Raba kuri ecran nyamukuru kugira ngo ushireho ahantu ho kuronderera.</string>
+  <string name="quick_settings_tile_added">Ikimenyetso c\'ironderwa ryihuta congeweko.</string>
+  <string name="quick_share_action">Sangiza</string>
+  <string name="quick_calc_label">Igisubizo</string>
+  <string name="quick_calc_copy">Koporora</string>
+  <string name="quick_calc_copied">Vyakoporowe</string>
+  <string name="settings_storage_remove_named">Kuramwo <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Erekana inyandiko yose ya <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Nyegeza inyandiko yose ya <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Ikibazo</string>
+  <string name="action_find_similar">Rondera ibisa</string>
+  <string name="action_find_similar_help">Rondera ibisa yerekana amafoto asa n\'iyi.</string>
+  <string name="similar_chip">Bisa na %1$s</string>
+  <string name="similar_remove">Reka kurondera ibisa</string>
+  <string name="similar_nothing_body">Nta na kimwe mu mafayili yawe kisa na %1$s gushika ubu.</string>
+  <string name="sort_best">Ibihuye cane</string>
+  <string name="sort_newest">Itariki vyahinduriwe (vya vuba)</string>
+  <string name="sort_oldest">Itariki vyahinduriwe (vya kera)</string>
+  <string name="sort_created_newest">Itariki vyakorewe (vya vuba)</string>
+  <string name="sort_created_oldest">Itariki vyakorewe (vya kera)</string>
+  <string name="sort_largest">Ibinini cane</string>
+  <string name="sort_smallest">Ibitoyi cane</string>
+  <string name="sort_name">A gushika Z</string>
+  <string name="sort_chip_best">Bihuye</string>
+  <string name="sort_chip_newest">Vya vuba</string>
+  <string name="sort_chip_oldest">Vya kera</string>
+  <string name="sort_chip_created_newest">Vyakozwe</string>
+  <string name="sort_chip_created_oldest">Vyakozwe</string>
+  <string name="sort_chip_largest">Binini</string>
+  <string name="sort_chip_smallest">Bitoyi</string>
+  <string name="sort_chip_name">Izina</string>
+  <string name="sort_group">Tondeka ku</string>
+  <string name="subtype_group">Ubwoko bw\'ifayili</string>
+  <string name="subtype_all">Ubwoko bwose</string>
+  <string name="subtype_remove">Kura icunguruzo c\'ubwoko bw\'ifayili</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Ivyanditswe &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Ivyanditswe / MD</string>
+  <string name="subtype_code_menu">Kode &amp; Amakuru (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Kode / Amakuru</string>
+  <string name="view_mode_group">Uburyo bwo kwerekana</string>
+  <string name="view_grid">Urutonde rw\'amakarata</string>
+  <string name="view_list">Urutonde</string>
+  <string name="label_modified_short">Vyah %1$s</string>
+  <string name="label_created_short">Vyak %1$s</string>
+  <string name="date_any_time">Itariki</string>
+  <string name="date_group">Itariki</string>
+  <string name="date_today">Uyu munsi</string>
+  <string name="date_yesterday">Ejo haheze</string>
+  <string name="date_this_week">Iyi ndwi</string>
+  <string name="date_last_week">Indwi iheze</string>
+  <string name="date_this_month">Uku kwezi</string>
+  <string name="date_last_month">Ukwezi guheze</string>
+  <string name="date_this_year">Uyu mwaka</string>
+  <string name="date_last_year">Umwaka uheze</string>
+  <string name="date_weekend">Imperandwi iheze</string>
+  <string name="date_last_night">Ijoro ryakeye</string>
+  <string name="date_this_morning">Uyu munsi mu gitondo</string>
+  <string name="date_this_afternoon">Uyu munsi ku muhingamo</string>
+  <string name="date_this_evening">Uyu munsi ku mugoroba</string>
+  <string name="date_yesterday_morning">Ejo mu gitondo</string>
+  <string name="date_yesterday_afternoon">Ejo ku muhingamo</string>
+  <string name="date_yesterday_evening">Ejo ku mugoroba</string>
+  <string name="date_pick_range">Hitamwo amatariki…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Kura icunguruzo c\'itariki</string>
+  <string name="date_from_words">%1$s, bivuye mu majambo warondeye</string>
+  <string name="date_picker_title">Hitamwo umunsi wa mbere n\'uwa nyuma</string>
+  <string name="date_picker_ok">Shira mu ngiro</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Umunsi %d uheze</item>
+    <item quantity="other">Iminsi %d iheze</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Indwi %d iheze</item>
+    <item quantity="other">Indwi %d ziheze</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Ukwezi %d guheze</item>
+    <item quantity="other">Amezi %d aheze</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Umwaka %d uheze</item>
+    <item quantity="other">Imyaka %d iheze</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">Haheze umunsi %d</item>
+    <item quantity="other">Haheze iminsi %d</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">Haheze indwi %d</item>
+    <item quantity="other">Haheze indwi %d</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">Haheze ukwezi %d</item>
+    <item quantity="other">Haheze amezi %d</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">Haheze umwaka %d</item>
+    <item quantity="other">Haheze imyaka %d</item>
+  </plurals>
+  <string name="action_select">Hitamwo</string>
+  <plurals name="select_count">
+    <item quantity="one">%d cahiswemwo</item>
+    <item quantity="other">%d vyahiswemwo</item>
+  </plurals>
+  <string name="select_all">Hitamwo vyose</string>
+  <string name="select_none">Ntuhitemwo na kimwe</string>
+  <string name="select_exit">Hagarika guhitamwo</string>
+  <string name="select_share_limit">Urashobora gusangiza gushika ku mafayili %d rimwe.</string>
+  <string name="sensitive_share_body_many">Bimwe muri ibi vyashizwe mu vy\'ibanga. Uwuzobironka wese arashobora kubigumya no kubitanga.</string>
+  <string name="sensitive_copy_body_many">Bimwe muri ibi vyashizwe mu vy\'ibanga. Ikintu cose uzobishiramwo kironka amafayili ubwayo.</string>
+  <string name="snack_marked_sensitive_many">Vyashizwe mu vy\'ibanga. Ubu vyinyegejwe mu bisubizo.</string>
+  <string name="snack_unmarked_sensitive_many">Vyakurwemwo ikimenyetso. Birashobora kongera kuboneka mu bisubizo.</string>
+  <string name="nothing_in_dates">Nta cabonetse muri %1$s. Gerageza iyindi tariki.</string>
+  <string name="pack_speech_lg_name">Imvugo mu Kiganda</string>
+  <string name="pack_speech_nyn_name">Imvugo mu Runyankole</string>
+  <string name="pack_speech_ach_name">Imvugo mu Kiacoli</string>
+  <string name="pack_speech_sw_name">Imvugo mu Giswahili</string>
+  <string name="pack_speech_xog_name">Imvugo mu Lusoga (beta)</string>
+  <string name="speech_language_lg">Ikiganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Ikiacoli</string>
+  <string name="speech_language_sw">Igiswahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Ironka ivyavuzwe mu butumwa bw\'ijwi n\'amavidewo mu %1$s, ivyo ironderwa ry\'imvugo y\'Icongereza ridashobora gusoma. Mu bigeragezo vyacu ubutumwa bw\'ijwi nyabwo bwaje imbere %2$d%% vy\'igihe, imbere ya %3$d%% ata vyo.</string>
+  <string name="pack_speech_language_cost">Isoma imvugo itari iy\'Icongereza ubugira kabiri, rero ayo mafayili atwara umwanya muremure mu gusoma, kandi si ivyo bitagira agasembwa: witege amajambo makeyi atari yo. Imvugo y\'Icongereza isomwa neza nk\'uko bisanzwe. Ururimi rumwe rw\'imvugo ku gihe; ikeneye memuwari y\'inyongera gusa igihe ikora.</string>
+  <string name="switch_on">Biraka</string>
+  <string name="switch_off">Birazimye</string>
+  <string name="language_title">Hitamwo ururimi rwawe</string>
+  <string name="language_intro">Amakuru ya <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> azoba muri uru rurimi. Urashobora kuruhindura hanyuma muri Imiterere.</string>
+  <string name="language_system">Ururimi rwa terefone</string>
+  <string name="language_system_hint">Rukurikira imiterere ya terefone yawe</string>
+  <string name="language_preview">Irabwa ry\'imbere</string>
+  <string name="settings_language">Ururimi</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">%1$d gushika ubu · insiguro mu kanya</item>
+    <item quantity="other">%1$d gushika ubu · insiguro mu kanya</item>
+  </plurals>
+  <string name="search_status_words">Amajambo ubu · insiguro mu kanya</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d cabonetse</item>
+    <item quantity="other">%1$d vyabonetse</item>
+  </plurals>
+  <string name="action_share_file">Sangiza %1$s</string>
+  <string name="action_copy_file">Koporora %1$s</string>
+  <string name="preview_hidden_words">Bisa n\'ivy\'ibanga · fyonda ubirabe</string>
+  <string name="preview_checking_words">Ririko rirasuzuma · fyonda ubirabe</string>
+  <string name="filter_group">Erekana amafayili ayahe</string>
+  <string name="typing_learning">Riraciga: %1$s kuri %2$s · ibindi bisubizo birashobora kuza</string>
+  <string name="typing_learning_charger">Riraciga: %1$s kuri %2$s · ibisigaye iri ku muriro</string>
+  <string name="typing_learning_paused">Hamaze kwigwa %1$s kuri %2$s · ibindi bisubizo birashobora kuza</string>
+  <string name="settings_colours">Amabara</string>
+  <string name="colours_sunlight">Umuco w\'izuba</string>
+  <string name="colours_sunlight_hint">Urupapuro rususurutse n\'ibara rimwe ry\'umuhondo, ryoroshe gusoma ku zuba ryinshi.</string>
+  <string name="colours_wallpaper">Amabara y\'ishusho y\'inyuma</string>
+  <string name="colours_wallpaper_hint">Rifata amabara yaryo ku ishusho yawe y\'inyuma, kandi rigahinduka igihe nayo ihindutse.</string>
+  <string name="settings_brightness">Umuco canke umwijima</string>
+  <string name="strip_group">Amafoto avuye muri videwo hafi ya %1$s</string>
+  <string name="strip_open_at">Ugurura videwo kuri %1$s</string>
+  <string name="strip_open_at_match">Ugurura videwo kuri %1$s, umwanya wahuye</string>
+  <string name="strip_peek_label">Erekana amafoto hafi y\'uyu mwanya</string>
+  <string name="strip_peek_around">Hafi ya %1$s</string>
+  <string name="strip_peek_hint">Fyonda ifoto kugira ngo wugurure videwo kuri uwo mwanya.</string>
+</resources>

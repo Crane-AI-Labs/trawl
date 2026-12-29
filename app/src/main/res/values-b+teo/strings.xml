@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Aiwadikaet</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Epica</string>
+  <string name="kind_screenshot">Epica loka esikilin</string>
+  <string name="kind_video">Ebidio</string>
+  <string name="kind_audio">Eporoto</string>
+  <string name="kind_other">Efail</string>
+  <string name="filter_all">Kere</string>
+  <string name="filter_photos">Ipican</string>
+  <string name="filter_screenshots">Ipican luka esikilin</string>
+  <string name="filter_videos">Ibidion</string>
+  <string name="filter_documents">Aiwadikaeta</string>
+  <string name="filter_audio">Eporoto</string>
+  <string name="kind_plural_screenshots">Ipican luka esikilin</string>
+  <string name="kind_plural_photos">Ipican</string>
+  <string name="kind_plural_documents">Aiwadikaeta ka i-PDF</string>
+  <string name="kind_plural_videos">Ibidion</string>
+  <string name="kind_plural_audio">Eporoto</string>
+  <string name="section_photos_videos">Ipican ka ibidion</string>
+  <string name="section_documents_text">Aiwadikaeta ka akiro</string>
+  <string name="section_recent_documents">Aiwadikaeta nukwana</string>
+  <string name="section_recent_photos_videos">Ipican ka ibidion lukwana</string>
+  <string name="badge_page">ap. %1$d</string>
+  <string name="badge_at_time">kotoma %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">apapula %d</item>
+    <item quantity="other">apapulak %d</item>
+  </plurals>
+  <string name="action_open">Kopukor</string>
+  <string name="action_share">Kikor</string>
+  <string name="action_copy">Kikop</string>
+  <string name="action_show_folder">Kitodun kotoma efolda</string>
+  <string name="action_more">Aswamisio ace</string>
+  <string name="snack_copied">Ekopitai</string>
+  <string name="meter_title_not_started">Mam eroko esiom</string>
+  <string name="meter_title_scanning">Eseseni esimu kon</string>
+  <string name="meter_title_indexing">Esisiai ifailin kon</string>
+  <string name="meter_title_needs_models">Idarit imodelin luka aimo</string>
+  <string name="meter_title_up_to_date">Kere edaun</string>
+  <string name="meter_title_error">Eyai ibore yenemam ejok</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> egeuni napepedorio aanyun ifailin kon.</string>
+  <string name="meter_sub_scanning">Edumunitai ifailin %1$s toni kwana.</string>
+  <string name="meter_sub_names_first">Ikiroria ka akiro ber, tetere ipedori aimo kwana.</string>
+  <string name="meter_sub_progress_eta">%1$s kotoma %2$s emisiaikin · esalit arionget %3$s</string>
+  <string name="meter_sub_progress_estimating">%1$s kotoma %2$s emisiaikin · imari apak naesalit</string>
+  <string name="meter_sub_needs_charger">Ikiroria ka akiro kwana. Apolou egeuni naicajar jo.</string>
+  <string name="meter_sub_needs_models">Ikiroria ka akiro eswamaete kwana. Apolou egeuni naejaar imodelin koesimu kon.</string>
+  <string name="meter_sub_reembed">Eiteteuni ipican kanuka emodeli loitetet: %1$s kotoma %2$s. Aimo inyikokinit.</string>
+  <string name="meter_sub_reembed_eta">Eiteteuni ipican kanuka emodeli loitetet: %1$s kotoma %2$s · esalit arionget %3$s</string>
+  <string name="meter_sub_reembed_battery">Eiteteuni ipican kanuka emodeli loitetet: %1$s kotoma %2$s. Ace inyikokini naicajar jo.</string>
+  <string name="meter_sub_light_reading">Esiomi ipican kon kanuka aimo naatipet. Ajokis naileleba edaun naicajar jo.</string>
+  <string name="meter_sub_light_done">Kere epedorio aimo kwana. Ajokis naileleba edaun naicajar jo.</string>
+  <string name="meter_sub_paused">%1$s kotoma %2$s emisiaikin. Aimo eswamai ber.</string>
+  <string name="meter_sub_up_to_date">Ifailin %1$s ekapakina kanuka aimo.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">Ifailin %1$s ekapakina kanuka aimo. %2$d mam epedorio aisiom, konye ipedori ber aimo keda ekiror.</item>
+    <item quantity="other">Ifailin %1$s ekapakina kanuka aimo. %2$d mam epedorio aisiom, konye ipedori ber aimo kes keda ekiror.</item>
+  </plurals>
+  <string name="meter_sub_error">Kotir kanuka akiro nuipudai.</string>
+  <string name="meter_a11y">%1$s. %2$s. Apesenti %3$d emisiaikin.</string>
+  <string name="meter_open_details">Kitodun akiro nuka aisiom</string>
+  <string name="pause_not_charging">Idarit ecaja</string>
+  <string name="pause_not_charging_detail">Aisiom kere kotoma ajokis naileleba itosoma ebetiri noi, do <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iswamai atutubet nin naicajar esimu. Aimo eswamai kwanin.</string>
+  <string name="pause_too_hot">Elilimikini</string>
+  <string name="pause_too_hot_detail">Emona esimu, do <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> itapaarit kanuka aidar nes. Inyikokini bon naelilimikini esimu.</string>
+  <string name="pause_battery_low">Ebetiri ekidioko</string>
+  <string name="pause_battery_low_detail">Eyai ebetiri kwap ka 30%%, do <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> esiomi ikiroria ka akiro bon kanuka aidar yen esalit. Inyikokini bon naicajar esimu.</string>
+  <string name="pause_user">Itapaarit jo</string>
+  <string name="pause_user_detail">Aisiom itapaaritai. Aimo eswamai ber kotoma nuisisia <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> toni kwana.</string>
+  <string name="pause_no_permission">Ipuda acamakinet naka aanyun ifailin kon</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mam epedori aanyun ifailin kon toni nainakini jo acamakinet naka ifailin kere. Esiomi bon ido mam ijulakini ibore.</string>
+  <string name="pause_storage_low">Aiboisit naka esimu edolokinit aileleb</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ipuda aiboisit nadidi kanuka aidar eindeksi ke. Kolac aiboisit ido inyikokini.</string>
+  <string name="action_pause">Kitapaar</string>
+  <string name="action_resume">Kinyikokin</string>
+  <string name="action_read_on_battery">Kosiom keda ebetiri karaida</string>
+  <string name="action_allow_access">Kinak acamakinet</string>
+  <string name="action_free_space">Kolac aiboisit</string>
+  <string name="action_retry">Kitam bobo</string>
+  <string name="eta_under_minute">kwap ka adakika</string>
+  <string name="eta_minutes">adak %d</string>
+  <string name="eta_hours_single">esawa %d</string>
+  <string name="eta_hours_range">isawan %1$d toni %2$d</string>
+  <string name="eta_while_charging">%1$s koecaja</string>
+  <string name="sheet_title">Esiomi ifailin kon</string>
+  <string name="sheet_detail_up_to_date">Ngol fail yenepedori <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aanyun ekapakina. Luitete elimorio naepotu.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> itolomuni ekokoro loka ifailin kon. Na eyangari adakika adiopet arai aarei.</string>
+  <string name="sheet_detail_light_on_battery">Ikiroria ka akiro esiomio kwana ido ipican esesenio atipet, tetere aimo iswama kwana. Ajokis naileleba, naeinakini aanyuneta nuejok noi, edaun naicajar esimu.</string>
+  <string name="sheet_detail_needs_charger">Ikiroria ka akiro esiomio kwana, tetere aimo iswama kwana. Amisiikin nuijaas ipican ka aiwadikaeta egeuni naicajar esimu.</string>
+  <string name="sheet_detail_needs_models">Ikiroria ka akiro esiomio kwana, tetere aimo iswama kwana. Amisiikin nuijaas ipican ka aiwadikaeta egeuni naejaar imodelin luka aimo koesimu. Aicajar mam egeuni nin eroko.</string>
+  <string name="sheet_detail_indexing">Ikiroria ka akiro egeete, tetere aimo iswama atipet. Amisiikin nuijaas ipican ka aiwadikaeta eyangari apak nawoi, ido ejok aswam akware koecaja.</string>
+  <string name="sheet_detail_error">Aisiom abu kobaik atipet. Aanyuneta kon nukolo eyuwaritai.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mam eroko egeunit aisiom.</string>
+  <string name="sheet_by_kind">Kotoma epone loka efail</string>
+  <string name="sheet_reading_now">Esiomi kwana</string>
+  <string name="sheet_resumes_by_itself">Inyikokini bon na itemonokinitai na.</string>
+  <string name="level_searchable">Epedorio aimo keda ekiror ka akiro</string>
+  <string name="level_searchable_hint">Atipet. Inakini jo adumun efail keda nuwadikatai tomake.</string>
+  <string name="level_understood">Emisiaikin keda apolou</string>
+  <string name="level_understood_hint">Eyai apak. Inakini jo adumun efail keda nuinerai nes.</string>
+  <string name="level_quicklook">Asesen naatipet: ipican ka ibidion</string>
+  <string name="level_quicklook_hint">Atipet. Emodeli lodidi edumuni ipican keda nuijaas tomakes, kanuka aimo kotoma Aingereza. Akiro nuileleba ebelete nes naemisiaikinio ngol pica.</string>
+  <string name="meter_quicklook">Asesen naatipet: ipican %1$s kotoma %3$s · Akiro nuileleba: %2$s kotoma %3$s</string>
+  <string name="level_a11y">%1$s: %2$s kotoma %3$s</string>
+  <string name="count_of">%1$s kotoma %2$s</string>
+  <string name="stat_time_left">Apak naesalit</string>
+  <string name="stat_speed">Akerit</string>
+  <string name="stat_index_size">Apolou naka eindeksi</string>
+  <string name="stat_model_size">Apolou naka emodeli</string>
+  <string name="stat_when_charging">Egeuni koecaja</string>
+  <string name="stat_estimating">Imari apak</string>
+  <string name="stat_measuring">Itemi</string>
+  <string name="stat_done">Edaun</string>
+  <string name="stat_rate_value">ifailin %1$s/esawa</string>
+  <string name="onb_next">Naitupakini</string>
+  <string name="onb_back">Kau</string>
+  <string name="onb_start">Koge <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ipuda acamakinet naka ifailin kere eroko egeuna</string>
+  <string name="onb_allow_access">Kinak acamakinet naka ifailin</string>
+  <string name="onb_page_of">Akeju %1$d kotoma %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> edumuni aiwadikaeta kon, ipican ka ipican luka esikilin keda nuinerete ka nuitodunete.</string>
+  <string name="welcome_point_ai_body">AI naemisiikini ifailin kon eswamai koesimu kalo. Mam ibore ijukario koseva.</string>
+  <string name="welcome_point_reads_title">Esiomi ifailin kon bon</string>
+  <string name="welcome_point_reads_body">Mam cut ijulakini, iyangaari arai ilemari ibore. Ipedori ailemar nuisisia nes ngol pak.</string>
+  <string name="onb_choose_folders">Koseu ifoldan</string>
+  <string name="onb1_eyebrow">Aiyeiyea kageunet</string>
+  <string name="onb1_title">Ifailin kon mam cut enyounos koesimu kalo.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> edumuni aiwadikaeta, i-PDF, ipican luka esikilin, ipican, imemen ka ibidion keda nuinerete ka nuitodunete. Kere iswamakin kane, koesimu kalo.</string>
+  <string name="onb1_point_internet_title">Mam acamakinet naka intanet</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mam cut epedori aurianar keda intanet. Android bon itikokini nes aijukar ibore kinga.</string>
+  <string name="onb1_point_model_title">AI iboie koesimu kon</string>
+  <string name="onb1_point_model_body">Emodeli loemisiikini ifailin kon, EmbeddingGemma 2 loka Google, eswamai koesimu kalo. Mam ibore ijukario koseva kanuka amisiikin.</string>
+  <string name="onb1_point_delete_title">Ijo iyai keda apedor</string>
+  <string name="onb1_point_delete_body">Kopal ngol folda, arai kolemar kere nuisisia <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, ngol pak naipuda jo.</string>
+  <string name="onb2_eyebrow">Nuitupakinete</string>
+  <string name="onb2_title">Aimo eswamai kotoma adakikan. Amisiikin eyangari akware.</string>
+  <string name="onb2_step1_title">Kotoma adakikan adis</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> itolomuni ekokoro loka ifailin kon ido esisia ikiroria kes ka akiro nuijaas tomakes. Ipedori aimo kwana.</string>
+  <string name="onb2_step2_title">Kotoma isawan luitupakinete</string>
+  <string name="onb2_step2_body">Akaulo kes esisia nuinerai ngol pica ka aiwadikaet, tetere aimo kwape “erisiti naka afiisi nuka esomero” edumuni yenecikakina karaida mam akiro ngun ejaas tomake. Na erai aswam naeyangari apak kanuka esimu.</string>
+  <string name="onb2_step3_title">Noi naicajar</string>
+  <string name="onb2_step3_body">Kanuka aidar ebetiri kon, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iswamai atutubet naeyangari apak koecaja. Konyek nes koecaja akware adiopet. Ipedori asesen akerit, aitapaar arai aijulakin na ngol pak.</string>
+  <string name="onb3_eyebrow">Acamakineta aarei</string>
+  <string name="onb3_title">Kinak <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aanyun ifailin kon</string>
+  <string name="onb3_files_title">Acamakinet naka ifailin kere</string>
+  <string name="onb3_files_body">Ipudai kanuka aanyun ifailin kotoma ngol folda, kwape aiwadikaeta nuka WhatsApp. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> esiomi bon. Mam cut ijulakini, iyangaari arai ilemari ibore.</string>
+  <string name="onb3_files_action">Kopukor aitemonokineta</string>
+  <string name="onb3_files_granted">Ecamakinitai</string>
+  <string name="onb3_files_hint">Kotoma ekokoro loepukor, konok “Camakin apedor naka aitemonokin ifailin kere”, akaulo kobong.</string>
+  <string name="onb3_notif_title">Akiro nuelimorio (aseunet)</string>
+  <string name="onb3_notif_body">Bon tetere <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> epedori alimokin jo naedaunia aisiom. Mam ibore ice.</string>
+  <string name="onb3_notif_action">Kocamakin</string>
+  <string name="onb3_notif_granted">Ecamakinitai</string>
+  <string name="onb4_eyebrow">Nuyatakin nuka aseunet</string>
+  <string name="onb4_title">Kiyatak nuyatakin?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> eswamai komam ngun. Ngol diopet itajoki ibore ediopet. Ngol diopet erai efail loikopi jo kotoma Downloads, naarai <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mam cut elosi kointanet.</string>
+  <string name="onb4_add">Kiyatak</string>
+  <string name="onb4_not_now">Mere kwana</string>
+  <string name="onb4_added">Eyatakitai</string>
+  <string name="onb4_skipped">Epalitai. Ipedori aiyatakin nes kau.</string>
+  <string name="onb4_footer">Ipedori aijulakin na kau kotoma Aitemonokineta → Nuyatakin.</string>
+  <string name="search_hint">Komo ifailin kon</string>
+  <string name="search_hint_a11y">Komo ifailin kon keda nuinerete arai nuitodunete</string>
+  <string name="search_clear">Kopuc aimo</string>
+  <string name="search_searching">Imoi</string>
+  <string name="search_settings">Aitemonokineta</string>
+  <string name="search_nothing_title">Mam ibore edumunitai</string>
+  <string name="search_nothing_body">Mam efail loeriana keda “%1$s”.</string>
+  <string name="search_nothing_try_all">Kitam akiro adis arai nuce, arai komo Kere.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> esisiai ber ifailin kon, do na epedori aijulakin. Kitam bobo kau nadidi.</string>
+  <string name="search_repairing_note">Aimo itemonokini bon. Ikiroria ka akiro eswamaete ber; aimo keda apolou ebonguni kotoma adakikan adis.</string>
+  <string name="search_incomplete_note">Ikiroria ka akiro eswamaete kwana. Aimo keda apolou esisiaio ber, do aanyuneta ace epedorete atakanun.</string>
+  <string name="search_incomplete_note_charger">Ikiroria ka akiro eswamaete kwana. Aimo keda apolou (kwape “boda” kanuka epica loka epikipiki) egeuni naicajar esimu.</string>
+  <string name="search_weak_toggle">Aanyuneta nukalaunak (%1$d)</string>
+  <string name="search_weak_only">Mam aanyuneta nuegogong. Nu kesi eapiete noi.</string>
+  <string name="search_weak_expand">Kitodun aanyuneta nukalaunak</string>
+  <string name="search_weak_collapse">Kiye aanyuneta nukalaunak</string>
+  <string name="search_fresh_title">Mam eroko ibore yenitodunio</string>
+  <string name="search_fresh_body">Napepedorio <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aanyun ifailin kon, luitete noi etakanunete kane. Kowadik kuju kanuka aimo.</string>
+  <string name="search_recent_empty_filter">Mam eroko ifailin luka epone kalo.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mam eroko epedori aanyun ifailin kon</string>
+  <string name="access_banner_body">Kinak acamakinet naka ifailin kere tetere epedori aisiom kes. Mam cut ijulakini ibore.</string>
+  <string name="snack_no_app">Mam app koesimu kalo epedori apukor efail kalo.</string>
+  <string name="snack_sample">Lo erai efail loka aanyunet, do mam epedorio apukor.</string>
+  <string name="settings_title">Aitemonokineta</string>
+  <string name="settings_back">Kau</string>
+  <string name="settings_section_reading">Aisiom</string>
+  <string name="learn_speed_title">Akerit naka aisisia</string>
+  <string name="learn_gentle">Kiyapara</string>
+  <string name="learn_gentle_hint">Esiomi naicajar bon, keda aswam nadidi. Ebetiri ka amonis nadidi noi; ngol bore yenitetet idarit ecaja.</string>
+  <string name="learn_balanced">Naeriana</string>
+  <string name="learn_balanced_hint">Epone loedukokina. Ecaja esiomi igalari kon kere; koebetiri ifailin luitete ka asesen naatipet bon eswamaete.</string>
+  <string name="learn_fast">Atipet</string>
+  <string name="learn_fast_hint">Esiomi kere koebetiri da ido idarit bon naitosoma jo app ace. Edaun atipet, itosoma ebetiri noi ido emona.</string>
+  <string name="settings_section_kinds">Nuesiomio</string>
+  <string name="settings_recordings">Ikiyei luka eporoto ka iporotoi luewadikakinitai</string>
+  <string name="settings_recordings_hint">Kosiom nuinerai ka nuipupio, tetere ipedori aimo kes.</string>
+  <string name="settings_deeper">Aimo eporoto naidul (eyangari apak): ekosio ka iporotoi ice</string>
+  <string name="settings_deeper_hint">Edumuni iporotoi keda eipone loepuporor, mere keda akiro bon. Eyangari arionget isekonden 15 nuka aisiom kanuka ngol dakika naka eporoto koesimu loididi.</string>
+  <string name="settings_section_addons">Nuyatakin</string>
+  <string name="addons_intro">Nuyatakin nuka aseunet nuitajokete aimo. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mam cut elosi kointanet, do ngol diopet erai efail loikopi jo kotoma Downloads ber. Kere iboie koesimu kalo.</string>
+  <string name="addons_status_not_added">Mam eyatakitai</string>
+  <string name="addons_status_adding">Eyatakini</string>
+  <string name="addons_status_added">Eyatakitai</string>
+  <string name="addons_status_soon">Ebunit atipet</string>
+  <string name="addons_size">Apolou: %1$s</string>
+  <string name="addons_add">Kiyatak</string>
+  <string name="addons_add_with_size">Kiyatak (%1$s)</string>
+  <string name="addons_remove">Kolemar, elaci %1$s</string>
+  <string name="addons_on">Enokit</string>
+  <string name="addons_off">Etudunit</string>
+  <string name="addons_adding_pct">Eseseni ido eyatakini… %1$d%%</string>
+  <string name="addons_adding">Eseseni ido eyatakini…</string>
+  <string name="addons_try_again">Kitam bobo</string>
+  <string name="addons_soon_hint">Mam eroko ekapakina. Etakanuni kane naekapakinia.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> mam abu kodum %1$s kotoma Downloads. Kikop nes nen, akaulo kitam bobo.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ipuda acamakinet naka ifailin kere kanuka aisiom Downloads. Konok nes, akaulo kitam bobo.</string>
+  <string name="addons_problem_bad">Efail loejai Downloads emunaara arai erai loemam ebeit, do <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mam abu kitosom nes. Kikop bobo, akaulo kitam bobo.</string>
+  <string name="addons_problem_unavailable">Nuyatakin na mam epedorio aiyatakin kotoma ainyikokinet na kwana.</string>
+  <string name="addons_add_title">Kiyatak %1$s</string>
+  <string name="addons_add_install">Kibwaikin</string>
+  <string name="addons_download_browser">Kodumun kotoma ebrauza</string>
+  <string name="addons_download_return_hint">Akaulo naedaunia efail aidumunio kotoma Downloads, kobong kane ido kotir Kibwaikin.</string>
+  <string name="addons_no_browser">Mam app naka ebrauza edumunitai kanuka apukor aicorunet naka aidumun.</string>
+  <string name="addons_remove_title">Kolemar %1$s?</string>
+  <string name="addons_remove_body">Na elaci %1$s ido ituduni nes. Akiro ka apolou nuisisia <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ber esalete toni naesiomio ifailin ngun bobo. Ipedori aiyatakin nes bobo ngol pak.</string>
+  <string name="addons_remove_confirm">Kolemar</string>
+  <string name="settings_section_excluded">Ifoldan luepalitai</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mam esiomi ibore kotoma ifoldan kalu.</string>
+  <string name="settings_excluded_empty">Mam. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> esiomi ngol folda yenepedori aanyun.</string>
+  <string name="settings_excluded_remove">Kobaik aipal %1$s</string>
+  <string name="settings_excluded_bad">Efolda ngol mam epedorio aseun kane. Koseu ediopet kotoma aiboisit naepol naka esimu.</string>
+  <string name="onb_scope_eyebrow">Aseunet kon</string>
+  <string name="scope_title">Inyo bo ebeit <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aimo?</string>
+  <string name="scope_intro">Kotudun ngol bore yenimam ipuda jo adumun. Ifailin ke elomaros kotoma aimo atipet, ido ebongunete nainokia jo nes bobo.</string>
+  <string name="scope_counts_unknown">Etiai loka ifailin etakanuni napepedorio <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aanyun ifailin kon.</string>
+  <string name="scope_private">Ifoldan lueyeitai, ifoldan luejaas keda .nomedia ka ifoldan lukoiyeiyea luka apps ace mam cut esiomio.</string>
+  <string name="scope_added_title">Ifoldan luiyatakit jo</string>
+  <string name="scope_add">Kiyatak efolda</string>
+  <string name="scope_added_remove">Kobaik aimo %1$s</string>
+  <string name="scope_exclude">Kopal efolda</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">Efail %1$d abu kopol noi kanuka ememori loka esimu kalo, do epalitai. Kere ice epedorio aimo.</item>
+    <item quantity="other">Ifailin %1$d apotu kopoloto noi kanuka ememori loka esimu kalo, do epalitai. Kere ice epedorio aimo.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">Efail %1$d mam epedorio aisiom (emunaara, arai epone loemam esimu kalo epedori apukor). Ipedori ber aimo nes keda ekiror.</item>
+    <item quantity="other">Ifailin %1$d mam epedorio aisiom (emunaara, arai epone loemam esimu kalo epedori apukor). Ipedori ber aimo kes keda ekiror.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">efail %1$s</item>
+    <item quantity="other">ifailin %1$s</item>
+  </plurals>
+  <string name="scope_group_camera">Ekamera</string>
+  <string name="scope_group_screenshots">Ipican luka esikilin</string>
+  <string name="scope_group_whatsapp_images">Ipican luka WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Ibidion luka WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Aiwadikaeta nuka WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Ikiyei luka eporoto luka WhatsApp</string>
+  <string name="scope_group_whatsapp_status">WhatsApp Status</string>
+  <string name="scope_group_downloads">Downloads</string>
+  <string name="scope_group_documents">Aiwadikaeta</string>
+  <string name="scope_group_music">Ekosio ka iporotoi</string>
+  <string name="scope_group_other">Ifoldan ice</string>
+  <string name="settings_section_storage">Aiboisit naitosomaitai</string>
+  <string name="settings_storage_index">Eindeksi loka aimo</string>
+  <string name="settings_storage_model">Emodeli loka AI</string>
+  <string name="settings_delete">Kolemar kere nuijeni <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="settings_delete_hint">Elemari nuisiom <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kotoma ifailin kon, ka ifailin ke luka apak nadidi. Ifailin kon bon mam etiroi.</string>
+  <string name="settings_delete_title">Kolemar kere nuijeni <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> elemari eindeksi ke loka ifailin kon kwana: ikiroria kes, akiro kotoma aiwadikaeta kon, akiro nuisiom kotoma ipican ka ipican luka esikilin, einer loiwadikai kotoma ibidion ka ikiyei luka eporoto, ka nuaiwadikai AI ke kanuka ngol fail. Ifailin ke luka apak nadidi ka alimoret naka atiokisio da elosete.\n\nIfailin kon bon mam etiroi. Aitemonokineta kon esalete, keda ifoldan luepalit jo.\n\n<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ebaikit aisiom. Aimo esali komam ibore toni naitiria jo Kinyikokin.</string>
+  <string name="settings_delete_done">Elemaritai %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> itapaaritai toni naitiria jo Kinyikokin.</string>
+  <string name="settings_storage_model_hint">Ipudai kanuka aimo keda apolou.</string>
+  <string name="settings_storage_index_hint">Edetaibesi ka elogi ke.</string>
+  <string name="settings_storage_estimate">Naesiomio ngol fail</string>
+  <string name="settings_storage_estimate_value">Arionget %1$s</string>
+  <string name="settings_storage_memory">Ememori naimoi</string>
+  <string name="settings_storage_memory_hint">Idaritai bon napukoro <xliff:g id="app_name" example="Trawl">%2$s</xliff:g>. Arionget %1$s naesiomio ngol fail.</string>
+  <string name="settings_storage_remove">Kolemar</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mam cut itosoma edata loka esimu: mam ejaas keda intanet.</string>
+  <string name="settings_delete_confirm">Kolemar</string>
+  <string name="settings_cancel">Kopal</string>
+  <string name="settings_section_appearance">Aiteunet</string>
+  <string name="settings_theme_system">Esisitem</string>
+  <string name="settings_theme_light">Aica</string>
+  <string name="settings_theme_dark">Amuton</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> abu kobaik atipet. Kijukar alimoret kanuka aingarakin aitemonokin?</string>
+  <string name="report_card_body">Alimoret mam ejaas keda ikiroria luka ifailin, aimo arai akiro kotoma ifailin kon. Isiomi jo nes ber, ido mam ibore ijukario toni naitiria jo Kijukar kotoma app kon naka imeili.</string>
+  <string name="report_send">Kijukar</string>
+  <string name="report_not_now">Mere kwana</string>
+  <string name="report_view">Kosesen alimoret</string>
+  <string name="report_close">Kogolok</string>
+  <string name="report_send_email">Kijukar keda imeili</string>
+  <string name="report_send_whatsapp">Kijukar koWhatsApp</string>
+  <string name="report_send_whatsapp_file">Kijukar alimoret naileleba koWhatsApp</string>
+  <string name="report_no_email">Mam app naka imeili edumunitai koesimu kalo. Kitosom Kosesen alimoret kanuka aisiom nes, arai kibwaikin app naka imeili.</string>
+  <string name="report_no_whatsapp">WhatsApp mam epedorio apukor.</string>
+  <string name="report_building">Itemonokini alimoret…</string>
+  <string name="report_dialog_title">Alimoret naka atiokis</string>
+  <string name="report_dialog_hint">Na ngesi kere yenijukario. Ifailin kon, ifoldan ka aimo mam ejaas tomake.</string>
+  <string name="settings_section_report">Kolimor atiokis</string>
+  <string name="settings_report_hint">Epukori app kon naka imeili keda alimoret naekapakina aijukar. Ejai keda ainyikokinet naka esimu ka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, ka aibucareta kere nuabu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> koanyu, komam ikiroria luka ifailin, aimo arai akiro kotoma ifailin kon. Isiomi jo nes ber, ido mam ibore ijukario toni naitiria jo Kijukar nen.</string>
+  <string name="settings_report_note">Inyo bo abu kodak? (aseunet)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> idarit alimoreta nuitomon bon koesimu kalo, arionget 100 KB. “Kolemar kere nuijeni <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>” elemari kes.</string>
+  <string name="settings_section_about">Kanuka</string>
+  <string name="settings_about_version">Ainyikokinet %1$s</string>
+  <string name="settings_about_model">Aimo eswamai koEmbeddingGemma 2 loka Google (Apache 2.0), kere koesimu kalo.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mam ejaas keda acamakinet naka intanet. Ifailin kon ka nuisisia nes kotomakes mam cut enyounos koesimu.</string>
+  <string name="settings_about_maker">Eswam Crane AI Labs.</string>
+  <string name="settings_check_updates">Kosesen nuitete</string>
+  <string name="settings_check_updates_hint">Epukori apapula naka aidumun kotoma ebrauza kon.</string>
+  <string name="settings_licences">Ailaisensin ka aisialamikin</string>
+  <string name="licences_title">Ailaisensin ka aisialamikin</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> eduki koaswam naejai kwap. Alimoreta nu epudai keda ailaisensin, ido erai da epone loesialamikina sio.</string>
+  <string name="licences_section_required">Alimoreta</string>
+  <string name="licences_section_components">Kere ace kotoma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Akiro nuileleba nuka ailaisensin</string>
+  <string name="licences_show">Kitodun akiro nuileleba</string>
+  <string name="licences_hide">Kiye akiro nuileleba</string>
+  <string name="settings_close">Kogolok</string>
+  <string name="section_apps">Apps</string>
+  <string name="app_badge_label">App</string>
+  <string name="app_open_failed">Mam epedorio apukor %1$s.</string>
+  <string name="bg_title">Esimu lo itapaari apps</string>
+  <string name="bg_body">Isimun ice, keda lo, itapaarete apps naetudunit esikilin, do <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> esisiai napukoro nes. Kanuka aisisia igalari loepol, kitosom Kinyikokin aisisia koecaja akware.</string>
+  <string name="bg_open">Kopukor aitemonokineta nuka esimu</string>
+  <string name="bg_settings_section">Koesimu kalo</string>
+  <string name="bg_settings_hint">Isimun ice, keda lo, itapaarete apps naetudunit esikilin, do <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> esisiai napukoro nes. Kanuka igalari loepol, kitosom Kinyikokin aisisia koecaja. Aitemonokinet naka esimu naejai kwap inakini app ageun bobo akaulo na atubor bon.</string>
+  <string name="bgs_title">Samsung epedori aitapaar app na akware</string>
+  <string name="bgs_body">Isimun luka Samsung epedorete aitojo apps arai agolokin kes akware, do <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ebaikit aisisia ifailin kon. Kotoma Battery, koseu Unrestricted kanuka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Kopukor aitemonokineta nuka ebetiri</string>
+  <string name="bgx_title">Kinak <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kinyikokin aisiom namam jo itosomai</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> esiomi ifailin kon kokau ido ebaikit naitosoma jo app ace. Na itikokini Android aitojo nes bon.</string>
+  <string name="bgx_allow">Kocamakin aisiom kokau</string>
+  <string name="bgx_not_now">Mere kwana</string>
+  <string name="bgx_granted">Ecamakinitai. Android mam itojori nes.</string>
+  <string name="bgx_denied">Mam ecamakinitai. Ipedori aijulakin na kau kotoma Aitemonokineta.</string>
+  <string name="bgx_page_hint">Kotoma apapula naepukor, koseu “Unrestricted” (koisimun ice “Not optimised”), akaulo kobong.</string>
+  <string name="bento_offline_badge">KOMAM INTANET</string>
+  <string name="bento_filter_by_kind">KOSEU KOTOMA EPONE</string>
+  <string name="bento_files_offline">IFAILIN %1$s KOMAM INTANET</string>
+  <string name="bento_total_files_compact">ifailin %1$s</string>
+  <string name="bento_open_filters">Kopukor aiseuneta ka aitemonokin</string>
+  <string name="bento_close_filters">Kogolok aiseuneta</string>
+  <string name="bento_expand_search">Kitalala aiboisit naka aimo</string>
+  <string name="bento_search_placeholder_pill">Komo</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Aiboisit naka aimo ididikinitai, %1$s, %2$s. Kotir kanuka aitalala.</string>
+  <string name="bento_more_sorts">Ipone ice luka aitemonokin</string>
+  <string name="bento_sheet_dismiss_desc">Kogolok apapula naka aiseuneta</string>
+  <string name="topics_title">Akiro nuepolok</string>
+  <string name="topics_subtitle">Atukonokineta nuiswamakin bon kotoma ifoldan kon — mam efail eyangario</string>
+  <string name="topics_header_summary">akiro nuepolok %1$s · ifailin %2$s</string>
+  <string name="topics_card_meta">ifailin %1$s · ifoldan %2$s</string>
+  <string name="topics_loading">Imoi akiro nuepolok kotoma ifailin kon…</string>
+  <string name="topics_refresh">Kiteteu akiro nuepolok</string>
+  <string name="topics_empty_title">Mam eroko akiro nuepolok</string>
+  <string name="topics_empty_body">Naedaunia elaebrari kon aisiom ifailin, aiwadikaeta ka ipican lueriana etakanunete kane bon.</string>
+  <string name="clean_retry">Kitam bobo</string>
+  <string name="organize_title">Kitemonok</string>
+  <string name="organize_subtitle">Kosesen ifoldan luecoa ber eroko iyangara ibore</string>
+  <string name="organize_storage_label">Aiboisit</string>
+  <string name="organize_strategy_smart">Ifoldan luecoa</string>
+  <string name="organize_strategy_type">Kotoma epone loka efail</string>
+  <string name="organize_strategy_date">Kotoma apaaran</string>
+  <string name="organize_access_needed">Kinak acamakinet naka ifailin kere tetere <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> epedori aiyanga ifailin kotoma ifoldan jokan.</string>
+  <string name="organize_allow_access">Kinak acamakinet</string>
+  <string name="organize_scanning">Itemonokini akeju nuka ifoldan…</string>
+  <string name="organize_no_folders">Mam eroko ifoldan luekapakina aitemonokin.</string>
+  <string name="organize_nothing_to_move">Efolda lo etakani ejok kwana.</string>
+  <string name="organize_plan_summary">ifailin %1$s kotoma ifoldan %2$s</string>
+  <string name="organize_badge_existing">Efolda loejai</string>
+  <string name="organize_badge_new">Efolda loitetet</string>
+  <string name="organize_folder_count">ifailin %1$s</string>
+  <string name="organize_apply_cta">Kitemonok ifailin %1$s</string>
+  <string name="organize_applying">Itemonokini…</string>
+  <string name="organize_undo">Kinyaku</string>
+  <string name="organize_applied_summary">Etemonokinitai ifailin %1$s.</string>
+  <string name="organize_undone_summary">Enyakunitai ifailin %1$s ne ajaas.</string>
+  <string name="datamap_title">Emapu Kon Loka Edata</string>
+  <string name="datamap_counts">ifailin %1$s · atukot nuka aacer %2$s</string>
+  <string name="datamap_controls_hint">Korii kanuka airim · Konyik kanuka aitapol · Kotir aacer</string>
+  <string name="datamap_reset_view">Kinyaku asesen</string>
+  <string name="datamap_close">Kogolok emapu loka edata</string>
+  <string name="datamap_loading">Iwadikai elaebrari kon…</string>
+  <string name="datamap_empty_title">Akuju kon ililingit ber</string>
+  <string name="datamap_empty_body">Naesiomio ifailin luipu, atukot nuka aacer nuka elaebrari kon etakanunete kane.</string>
+  <string name="datamap_open_file">Kopukor</string>
+  <string name="datamap_all_stars">Kere</string>
+  <string name="datamap_zoom_in">Kitapol</string>
+  <string name="datamap_zoom_out">Kididik</string>
+  <string name="bento_tools_heading">ATUKONOKINETA &amp; AITALAU</string>
+  <string name="top_clean_action">Kitalau</string>
+  <string name="clean_hub_title">Kitalau</string>
+  <string name="clean_hub_tab_clean">Kitalau</string>
+  <string name="clean_hub_tab_organize">Kitemonok</string>
+  <string name="clean_hub_refresh">Kosesen bobo</string>
+  <string name="clean_scanning">Imoi aiboisit naipedori jo ailac…</string>
+  <string name="clean_hero_reclaim_title">Kolac toni %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">ikopin luyatakin %1$s &amp; ipican luka esikilin lumojo ekapakina asesen</string>
+  <string name="clean_hero_large_only_title">%1$s kotoma ifailin luepolok</string>
+  <string name="clean_hero_large_only_subtitle">Mam ikopin lueriana edumunitai — kosesen ifailin luepolok %1$s arai ipuda aiboisit</string>
+  <string name="clean_hero_tidy_title">Aiboisit kon etakani elai</string>
+  <string name="clean_hero_tidy_subtitle">Mam ikopin lueriana, ipican lueputos, arai ipican luka esikilin lumojo edumunitai.</string>
+  <string name="clean_hero_cta_duplicates">Kosesen lueriana</string>
+  <string name="clean_hero_cta_similar">Kosesen ipican lueputos</string>
+  <string name="clean_hero_cta_screenshots">Kosesen ipican luka esikilin lumojo</string>
+  <string name="clean_hero_cta_large">Kosesen ifailin luepolok</string>
+  <string name="clean_hero_cta_organize">Kitemonok ifoldan</string>
+  <string name="clean_bucket_exact_title">Lueriana cut</string>
+  <string name="clean_bucket_exact_sub">Ikopin lueriana cut lueyangaete aiboisit nayatakin</string>
+  <string name="clean_bucket_similar_title">Ipican lueputos</string>
+  <string name="clean_bucket_similar_sub">Ipican luekamunitai atipet ka lueapiete airiana</string>
+  <string name="clean_bucket_similar_go_note">Airiana ipican keda akoongu ejai kotoma ainyikokinet naileleba</string>
+  <string name="clean_bucket_large_title">Ifailin luepolok</string>
+  <string name="clean_bucket_large_sub">Ifailin luka 25 MB arai adepar</string>
+  <string name="clean_bucket_screenshots_title">Ipican luka esikilin lumojo</string>
+  <string name="clean_bucket_screenshots_sub">Ipican luka esikilin luadeparitos apaarasia 30</string>
+  <string name="clean_bucket_groups_meta">atukon %1$s · %2$s</string>
+  <string name="clean_bucket_files_meta">ifailin %1$s · %2$s</string>
+  <string name="clean_bucket_empty">Mam edumunitai</string>
+  <string name="clean_bucket_detail_empty">Mam ibore esalit aitalau kane.</string>
+  <string name="clean_match_exact">Eriri cut</string>
+  <string name="clean_match_similar">eputos %1$s%%</string>
+  <string name="clean_reclaim_amount">Kolac %1$s</string>
+  <string name="clean_keep_project">KIDAR · Efail loka eprojekti</string>
+  <string name="clean_keep_quality">KIDAR · Ajokis naepol</string>
+  <string name="clean_keep_original">KIDAR · Loka ageunet</string>
+  <string name="clean_keep_folder">KIDAR · Efolda loetemonokinitai</string>
+  <string name="clean_keep_name">KIDAR · Ekiror loka ageunet</string>
+  <string name="clean_keep_larger">KIDAR · Efail loepol</string>
+  <string name="clean_select_extras">Koseu luyatakin</string>
+  <string name="clean_clear_selection">Kopuc</string>
+  <string name="clean_trash_cta">Koyanga %1$s koadere (%2$s)</string>
+  <string name="clean_trashing">Eyangari koadere…</string>
+  <string name="clean_trash_confirm_title">Koyanga ifailin %1$s koadere?</string>
+  <string name="clean_trash_confirm_body">Na elaci %1$s. Ifailin lueyangaritai koadere epedorio ainyakun kotoma adere naka esimu kon apaarasia 30.</string>
+  <string name="clean_trash_confirm_direct_body">Na elemari ikar kere %1$s luka ifailin luemam epedorete aitosom Adere naka esisitem. Kosesen aseunet kon ber eroko inyikokina.</string>
+  <string name="clean_trash_confirm_action">Koyanga koadere</string>
+  <string name="clean_trash_cancel">Kopal</string>
+  <string name="clean_trash_done">Eyangaritai ifailin %1$s koadere (elacitai %2$s).</string>
+  <string name="clean_trash_partial_error">Mam epedorio aiyanga ifailin %1$s. Kosesen acamakinet naka aiboisit ido kitam bobo.</string>
+  <string name="organize_folder_label">Efolda</string>
+  <string name="organize_choose_folder">Koseu efolda</string>
+  <string name="organize_strategy_short_smart">Ecoa</string>
+  <string name="organize_strategy_short_type">Epone</string>
+  <string name="organize_strategy_short_date">Apaaran</string>
+  <string name="clean_preview_action">Kosesen efail</string>
+  <string name="clean_preview_open_external">Kopukor kotoma app</string>
+  <string name="clean_preview_share">Kikor</string>
+  <string name="clean_preview_close">Kogolok</string>
+  <string name="clean_preview_private_title">Epica lokoiyeiyea eyeitai</string>
+  <string name="clean_preview_private_reveal">Kotir kanuka aitodun</string>
+  <string name="clean_preview_unavailable">Asesen mam ejai kanuka epone loka efail kalo.</string>
+  <string name="clean_bucket_one_group">atukot 1 · %1$s</string>
+  <string name="clean_bucket_one_file">efail 1 · %1$s</string>
+  <string name="clean_badge_keep_short">KIDAR</string>
+  <string name="clean_reason_project_short">Efail loka eprojekti</string>
+  <string name="clean_reason_quality_short">Ajokis naepol</string>
+  <string name="clean_reason_original_short">Loka ageunet</string>
+  <string name="clean_reason_folder_short">Efolda loetemonokinitai</string>
+  <string name="clean_reason_name_short">Ekiror loka ageunet</string>
+  <string name="clean_reason_larger_short">Efail loepol</string>
+  <string name="clean_compare_action">Kitem</string>
+  <string name="clean_compare_title">Kitem ipican</string>
+  <string name="clean_compare_top_label">KUJU</string>
+  <string name="clean_compare_bottom_label">KWAP</string>
+  <string name="clean_compare_copy_of">Ekopi %1$s kotoma %2$s</string>
+  <string name="clean_compare_pinch_hint">Konyik kanuka aitapol nepepe</string>
+  <string name="clean_compare_keep_top">Kidar Lokuju</string>
+  <string name="clean_compare_keep_bottom">Kidar Lokwap</string>
+  <string name="clean_compare_keep_both">Kidar Kere Aarei</string>
+  <string name="clean_compare_zoom_reset">Kinyaku aitapol</string>
+  <string name="clean_tile_select_trash">Koseu kanuka Adere</string>
+  <string name="clean_tile_selected_trash">Eseunitai kanuka Adere</string>
+  <string name="clean_section_visual_media">Ipican &amp; ibidion</string>
+  <string name="clean_section_other_files">Aiwadikaeta &amp; ifailin ice</string>
+  <string name="clean_deselect_all">Kolemar aseunet kere</string>
+  <string name="clean_select_duplicates">Koseu lueriana</string>
+  <string name="clean_select_all">Koseu kere</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> itukuriani aseseneta nuepedorete araun nukoiyeiyea. Kotir kanuka aitodun. Ipedori aitudun na kotoma Aitemonokineta.</string>
+  <string name="models_eyebrow">Aidumun adiopet</string>
+  <string name="models_title">Kodum imodelin luka aimo</string>
+  <string name="models_body">Kitosom Wi-Fi arai ipedori: efail ediopet loka %1$d MB, idumunio irwan adiopet. Ikiroria ka akiro eswamaete kwana. Aimo keda apolou itajoki naesisia <xliff:g id="app_name" example="Trawl">%2$s</xliff:g>, ejok noi akaulo naka akware koecaja.</string>
+  <string name="models_get">Kodum imodelin (%1$d MB)</string>
+  <string name="models_search_installed">Emodeli loka aimo ebwaikinitai.</string>
+  <string name="models_missing_packs">Emodeli loka aimo ebwaikinitai. Ipaket luemam: %1$s.</string>
+  <string name="models_missing_full_bundle">Aidumunio naepetaritai kanuka ipaketin lu mam ejai kane. Kodum atukot naileleba kanuka aiyatakin kes.</string>
+  <string name="models_get_full_bundle">Kodum atukot naileleba (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Efail loedumunitai mam epedorio aitosom. Emodeli kon loka aimo loebwaikinitai ejai ber.</string>
+  <string name="models_choose">Koseu efail</string>
+  <string name="models_hint_choose">Ijaas ber keda efail? Koseu nes koesimu kon.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> eyatakini efail bon naedaunia aidumunio, nainakina jo acamakinet naka ifailin kon. Arai kitosom Koseu efail.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> eyatakini efail bon naedaunia aidumunio. Ipedori ageun kwana.</string>
+  <string name="models_no_browser">Mam ebrauza edumunitai koesimu kalo. Kikop efail koesimu keda erot ece, akaulo koseu nes kane.</string>
+  <string name="models_downloading">Edumuni… %1$s toni kwana</string>
+  <string name="models_installing_pct">Eseseni ido eyatakini imodelin… %1$d%%</string>
+  <string name="models_installing">Eseseni ido eyatakini imodelin…</string>
+  <string name="models_cancel">Kopal</string>
+  <string name="models_done">Imodelin ebwaikinitai. Aimo ekapakina.</string>
+  <string name="models_done_already">Imodelin ebwaikinitai ber.</string>
+  <string name="models_ok">Ejok</string>
+  <string name="models_free_question">Kolemar efail loedumunitai kanuka ailac %1$s?</string>
+  <string name="models_free_yes">Eebo, kolemar nes</string>
+  <string name="models_free_no">Mam, kidar nes</string>
+  <string name="models_try_again">Kitam bobo</string>
+  <string name="models_refused_wrong_class">Efail lo erai kanuka epone ece loka esimu. Kitosom Kodum imodelin kanuka aidumun yenika esimu kalo.</string>
+  <string name="models_refused_damaged">Efail loedumunitai emunaara, do <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mam abu kitosom nes. Kodumun nes bobo, akaulo kitam bobo.</string>
+  <string name="models_refused_incomplete">Aidumun mam abu kedaun. Kotir ebutoni loka aidumun bobo tetere ebrauza kon inyikokini.</string>
+  <string name="models_refused_incomplete_progress">%1$d kotoma %2$d MB edolunit.</string>
+  <string name="models_refused_unreadable">Efail mam epedorio apukor. Kosesen ebe ejai ber koesimu kon, akaulo kitam bobo.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mam abu kepedo aicikakin ebe efail lo erai loka abeit, do mam abu kitosom nes. Kitosom Kodum imodelin kanuka aidumun nes bobo.</string>
+  <string name="models_refused_older">Efail lo erai lomojo adepar imodelin luejaas ber koesimu kalo, do <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> abu kidar luitete.</string>
+  <string name="models_refused_no_space">Mam aiboisit naedolit koesimu kalo. Kolac arionget %1$d MB, akaulo kitam bobo.</string>
+  <string name="models_refused_cancelled">Ebaikitai. Mam ibore ejulakinitai.</string>
+  <string name="models_choice_title">Koseu etiai loka aidumun</string>
+  <string name="models_choice_standard">Standard: %1$d MB (esinyikoikinitai)</string>
+  <string name="models_choice_standard_hint">Aimo naejok noi kotoma ngol ngajep, einer kotoma ibidion ka ikiyei luka eporoto.</string>
+  <string name="models_choice_save">Kidar edata: %1$d MB</string>
+  <string name="models_choice_save_hint">Aimo kotoma Aingereza ejok kwape; aimo ipican kotoma Oluganda ka Ekiswahili ekalauna; mam einer kotoma ibidion arai ikiyei luka eporoto. Ipedori aiyatakin nuisalito kau.</string>
+  <string name="models_choice_switch_standard">Kitosom Standard (%1$d MB)</string>
+  <string name="models_choice_switch_save">Kitosom Kidar edata (%1$d MB)</string>
+  <string name="models_pack_title">Epaketi kon loka emodeli</string>
+  <string name="models_pack_save_body">Ijaas jo keda epaketi loka Kidar edata. Aimo kotoma Aingereza ejok kwape; aimo ipican kotoma Oluganda ka Ekiswahili ekalauna, ido ibidion ka ikiyei luka eporoto mam esiomio kanuka einer.</string>
+  <string name="models_pack_standard_body">Ijaas jo keda epaketi loka Standard: aimo naejok noi kotoma ngol ngajep, ka einer kotoma ibidion ka ikiyei luka eporoto.</string>
+  <string name="models_pack_upgrade_note">Aiyatakin epaketi loka Standard iswamai <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aisiom ifailin kon bobo keda emodeli loejok. Ekokoro kon loka ifailin esali: aimo keda ekiror loka efail ka adumun ipican keda asesen naatipet inyikokinete aswam kwanin. Akiro kotoma aiwadikaeta ka ipican luka esikilin, ka aimo keda apolou, ebongunete naesiomio ngol fail bobo, ejok noi naicajar esimu.</string>
+  <string name="models_pack_get_standard">Kodum epaketi loka Standard (%1$d MB)</string>
+  <string name="models_pack_upgraded">Epaketi loka Standard ebwaikinitai. Kogolok <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ido kopukor bobo kanuka ageun aitosom nes. Esiomi do ifailin kon bobo keda emodeli loejok. Ikiroria luka ifailin ka aimo ipican naatipet inyikokinete aswam kwanin; akiro kotoma aiwadikaeta ka ipican luka esikilin ebongunete naesiomio ifailin.</string>
+  <string name="models_update_title">Emodeli loejok ejai</string>
+  <string name="models_update_body_reread">Aiyatakin nes iswamai <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aisiom ifailin kon bobo. Nin iswamakin naicajar esimu, ido aimo inyikokini aswam kwanin.</string>
+  <string name="models_update_body_light">Aiyatakin nes mam iswamai <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aisiom ifailin kon bobo.</string>
+  <string name="models_update_get">Kodum nuitete (%1$d MB)</string>
+  <string name="models_update_not_now">Mere kwana</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> abu kedidiar ememori kanuka aswam na. Kitam efolda lodidi arai kogolok apps ace ido kitam bobo.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mam ejaas keda acamakinet naka adolokin ediopet kotoma ifailin arai ifoldan ngun.</string>
+  <string name="err_file_missing">Ediopet kotoma ifailin ngun eyangaritai arai elemaritai eroko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> edauna.</string>
+  <string name="err_disk_full">Aiboisit na ileleba. Kolac aiboisit ido kitam bobo.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ipolokinit eiteteuni elaebrari kon. Kidar apak nadidi ido kitam bobo.</string>
+  <string name="err_generic_action_failed">Eyai ibore yenemam ejok. Kidar apak nadidi ido kitam bobo.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Aimo einer</string>
+  <string name="pack_speech_benefit">Edumuni nuinerai kotoma ibidion ka ikiyei luka eporoto: efail loecikakina ber %1$d%% naka apak koboisit naka %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Eyatakini arionget asekonde %1$d kanuka ngol dakika naka ebidio naisiomio. Einer loka Aingereza bon kwana.</item>
+    <item quantity="other">Eyatakini arionget isekonden %1$d kanuka ngol dakika naka ebidio naisiomio. Einer loka Aingereza bon kwana.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Asesen naatipet kanuka ipican</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Itarauni igalari kon kere epedorio aimo keda apolou kotoma adakikan koboisit naka isawan: arionget epica %1$s kotoma esawa koboisit naka %2$d koesimu loididi (aimo naka Aingereza). Akiro nuileleba inyikokinete aileleb kokau ke.</item>
+    <item quantity="other">Itarauni igalari kon kere epedorio aimo keda apolou kotoma adakikan koboisit naka isawan: arionget ipican %1$s kotoma esawa koboisit naka %2$d koesimu loididi (aimo naka Aingereza). Akiro nuileleba inyikokinete aileleb kokau ke.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Aimo naka Aingereza bon: aimo kotoma angajepa ace edarete aisiom naileleba. Aisiom naileleba eswamai kiyapara arionget %1$d%% naeswama na, ido itosoma ememori loiyatakinitai lodidi naisiomio.</string>
+  <string name="pack_privacy_name">Kitukurian aseseneta nuetakani erai nukoiyeiyea</string>
+  <string name="pack_privacy_benefit">Itukuriani asesen nadidi naka epica loetakani erai lokoiyeiyea (aomoom, inapen lukotoma), tetere esikilin loisesenio kuju ka eket kon itoduni nadidi. Kotir asesen kanuka aitodun nes. Itukuriani bon: mam ibore eyeitai arai eyangario kotoma aanyuneta.</string>
+  <string name="pack_privacy_cost">Epedori aibucar koiponei kere iarei, ido ipican luka angaleu (akwan naemeri, toto naitanakini) epedorete aitukurianio. Esiomi ipican kokau naicajar, ido itiyapari aisiom naileleba arionget %1$d%% naeswama nes.</string>
+  <string name="pack_privacy_recommended">Esinyikoikinitai arai itosomai jo epaneli loka aimo naatipet</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> mam cut elosi kointanet, do mam epedori aidumun na bon. Kodum efail %1$s (%2$s) kane ejai Crane AI Labs ido kikop nes kotoma efolda loka Downloads loka esimu kalo. Akaulo kotir Kibwaikin: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> eseseni efail ido eyatakini nes. Ipedori ailemar .zip akaulo.</string>
+  <string name="pack_how_to_add_play">Play eyauni %1$s (%2$s) naitiria jo Kibwaikin. Mam ibore ice yeniswamao.</string>
+  <string name="notif_channel_name">Esisiai esimu kon</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> esisiai esimu kon</string>
+  <string name="notif_getting_ready">Ekapakini…</string>
+  <string name="notif_reading_photo">Esiomi epica</string>
+  <string name="notif_reading_screenshot">Esiomi epica loka esikilin</string>
+  <string name="notif_reading_video">Esiomi ebidio</string>
+  <string name="notif_reading_document">Esiomi aiwadikaet</string>
+  <string name="notif_reading_recording">Esiomi eporoto</string>
+  <string name="notif_reading_file">Esiomi efail</string>
+  <string name="notif_waiting_polite">Idarit naitosoma jo esimu kon</string>
+  <string name="notif_waiting_other_app">Idarit naitosoma jo app ace</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Epukori eindeksi kon</string>
+  <string name="index_opening_detail">Aanyuneta etakanunete naekapakinia eindeksi.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mam abu kepedo apukor eindeksi ke; itami bobo</string>
+  <string name="open_problem_busy">Aswam ace itosomai nes. Itami bobo atipet.</string>
+  <string name="open_problem_storage_full">Aiboisit naka esimu ileleba. Itami bobo atipet.</string>
+  <string name="open_problem_io">Esimu mam abu kepedo aisiom nes. Itami bobo atipet.</string>
+  <string name="open_problem_memory">Esimu ekidioko ememori. Itami bobo atipet.</string>
+  <string name="open_problem_other">Itami bobo atipet.</string>
+  <string name="open_problem_detail">Aanyuneta kon nukolo eyuwaritai ido mam ibore elemaritai. Itami bobo bon, arai kotir Kitam bobo.</string>
+  <string name="keep_action">Kinyikokin aisisia kwana</string>
+  <string name="keep_action_hint">Idari esikilin enokit, etudikitai aica, tetere <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> epedori aisisia namam jo itosomai esimu. Ejok noi koecaja. Esimu esali epukoro naeswama nes, do koswam na koiboisit naimuno jo bon.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> esisiai ifailin kon</string>
+  <string name="keep_counts">ifailin %1$s kotoma %2$s emisiaikin</string>
+  <string name="keep_time_left">Apak naesalit: %1$s</string>
+  <string name="keep_time_unknown">Imari apak naeyangari na</string>
+  <string name="keep_charging">Icajari</string>
+  <string name="keep_on_battery">Mam icajari. Ekeri noi koecaja.</string>
+  <string name="keep_unlocked">Esikilin esali enokit ido esimu esali epukoro naesisia <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Konyek nes koiboisit naimuno jo bon.</string>
+  <string name="keep_tap_to_stop">Kotir nepepe kanuka aitapaar</string>
+  <string name="keep_stop_done_title">Kere edaun</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> esisia ifailin kon kere. Aimo ejeni kes kwana.</string>
+  <string name="keep_stop_battery_title">Ebaikitai: ebetiri ekidioko</string>
+  <string name="keep_stop_battery">Eyai ebetiri kwap ka apesenti 20. Kibwaikin ecaja, akaulo koge bobo koesikilin loka akerit.</string>
+  <string name="keep_stop_hot_title">Ebaikitai: esimu emona</string>
+  <string name="keep_stop_hot">Esimu abu komona noi, do <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> abu kobaik kanuka ainakin nes elilimikin. Ipedori ageun bobo kau.</string>
+  <string name="keep_stop_unplugged_title">Ebaikitai: ecaja elacitai</string>
+  <string name="keep_stop_unplugged">Kibwaikin ecaja bobo, akaulo koge bobo koesikilin loka akerit.</string>
+  <string name="keep_stop_charger_title">Idarit ecaja</string>
+  <string name="keep_stop_charger">Koebetiri, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iswamai aswam naka apatan bon, ido nin edaun. Kibwaikin ecaja, akaulo koge bobo.</string>
+  <string name="keep_stop_paused_title">Ebaikitai: aisisia itapaaritai</string>
+  <string name="keep_stop_paused">Kopukor esikilin loka akerit kotoma <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kanuka aanyun kanuinyo ido kinyikokin.</string>
+  <string name="keep_screen_will_sleep">Esikilin etudunio bon kwana kwape edukokina.</string>
+  <string name="keep_close">Kogolok</string>
+  <string name="section_photos_videos_count">Ipican ka ibidion (%1$d)</string>
+  <string name="scope_add_files">Kiyatak ifailin</string>
+  <string name="scope_added_files_one">Eyatakitai efolda 1 kotoma ifailin lueseunitai</string>
+  <string name="scope_added_files_many">Eyatakitai ifoldan %1$d kotoma ifailin lueseunitai</string>
+  <string name="scope_added_files_partial">Eyatakitai ifoldan %1$d; epalitai ifailin luemam ecamakinitai arai luka edou %2$d.</string>
+  <string name="scope_add_files_bad">Mam epedorio aisiom efolda loka ifailin ngun. Koseu ifailin luedaritai koibore kalo, mere iboro luka edou bon.</string>
+  <string name="action_more_for_file">Aswamisio ace kanuka %1$s</string>
+  <string name="action_open_containing_folder">Kopukor efolda loejai nes</string>
+  <string name="action_copy_file_path">Kikop erot loka efail</string>
+  <string name="action_open_with">Kopukor keda…</string>
+  <string name="snack_path_copied">Erot loka efail ekopitai</string>
+  <string name="snack_no_folder_app">Mam app naka aitemonokin ifailin edumunitai kanuka apukor efolda lo.</string>
+  <string name="report_copy">Kikop alimoret</string>
+  <string name="report_copied">Alimoret ekopitai</string>
+  <string name="player_play">Kibola</string>
+  <string name="player_pause">Kitapaar</string>
+  <string name="player_rewind_10">Kau isekonden 10</string>
+  <string name="player_forward_10">Ngaren isekonden 10</string>
+  <string name="player_jump_match">Kudumakin %1$s</string>
+  <string name="player_open_external">Kopukor kotoma app</string>
+  <string name="player_error">Efail lo mam epedorio aibola kane.</string>
+  <string name="player_loading">Ekapakini aibola…</string>
+  <string name="player_seek_position">Aiboisit naka aibola</string>
+  <string name="action_preview">Kosesen ber</string>
+  <string name="action_show_preview">Kitodun asesen</string>
+  <string name="preview_loading">Ekapakini asesen…</string>
+  <string name="preview_unavailable">Asesen mam ejai kanuka efail lo.</string>
+  <string name="preview_empty">Efail lo mam ejaas keda ibore.</string>
+  <string name="preview_truncated">Itoduni ikokoroi lugeete %1$d</string>
+  <string name="preview_bytes_truncated">Itoduni atutubet nageet naka efail lo</string>
+  <string name="preview_rows_cols">ikokoroi %1$d · isafun %2$d</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> egolitai</string>
+  <string name="lock_body">Kopukor keda ekimoin loka esimu kon, akou, PIN arai apateni.</string>
+  <string name="lock_button">Kopukor</string>
+  <string name="quick_device_locked">Kopukor esimu kon kanuka aimo.</string>
+  <string name="lock_prompt_title">Kopukor <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Kitosom aigol naka esikilin loka esimu kon</string>
+  <string name="settings_section_privacy">Nukoiyeiyea</string>
+  <string name="privacy_lock_title">Kogol <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Kingit ekimoin kon, akou, PIN arai apateni eroko itoduna ibore.</string>
+  <string name="privacy_lock_needs_screen_lock">Kibwaikin aigol naka esikilin koesimu kon ber (Aitemonokineta, Ayuwara). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> itosoma apukor naeriana.</string>
+  <string name="privacy_lock_on_prompt">Konok aigol naka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Kotudun aigol naka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Kogol bobo akaulo ka</string>
+  <string name="privacy_lock_after_now">Ngol pak</string>
+  <string name="privacy_lock_after_minutes">adak %1$d</string>
+  <string name="privacy_lock_after_hint">Apak naepedori <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> asali kokau eroko ingita bobo. Egolio da naetudunio esikilin.</string>
+  <string name="privacy_recents_title">Kiye <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kotoma apps nukwana</string>
+  <string name="privacy_recents_hint">Ekadi loka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> erauni komam ibore kotoma ekokoro loka apps nukwana. Aijulakinet: ipican luka esikilin luka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> da etikoikinitai.</string>
+  <string name="privacy_show_title">Kitodun aanyuneta nueyaitai</string>
+  <string name="privacy_show_hint">Etudunit: ifailin luibwaikini jo akanyet naka ayait, ka ifailin kotoma ifoldan lukoiyeiyea, esalete kinga ka aanyuneta ka epaneli loatipet toni naipukoria jo kes.</string>
+  <string name="privacy_show_prompt">Kitodun aanyuneta nueyaitai</string>
+  <string name="privacy_pin_note">Ngol tunganan yenijeni PIN naka esimu kon epedori aitodun aanyuneta nueyaitai. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mam ejaas keda PIN ke bon.</string>
+  <string name="privacy_no_screen_lock_note">Esimu kon mam ejaas keda aigol naka esikilin, do ngol tunganan yenitingit nes epedori apukor <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ido koanyu kere. Kibwaikin aigol naka esikilin kanuka aidar nes.</string>
+  <string name="privacy_folders_title">Ifoldan lukoiyeiyea</string>
+  <string name="privacy_folders_hint">Kere kotoma efolda lokoiyeiyea idaritai kwape eyaitai. Kwape mere ifoldan luepalitai, esiomio ber, tetere ipedori aimo kes akaulo na apukor.</string>
+  <string name="privacy_folders_empty">Mam ifoldan lukoiyeiyea.</string>
+  <string name="privacy_folders_add">Kiyatak efolda lokoiyeiyea</string>
+  <string name="privacy_folders_bad">Efolda ngol mam epedorio aibwaikin akanyet naka aiyeiyea. Koseu efolda kotoma aiboisit naepol naka esimu.</string>
+  <string name="privacy_folders_remove">Kobaik aitosom %1$s kwape lokoiyeiyea</string>
+  <string name="privacy_folders_remove_prompt">Kitaraun efolda mere lokoiyeiyea</string>
+  <string name="onb_lock_title">Kogol <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (aseunet)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> epedori aingit ekimoin loka esimu kon, akou, PIN arai apateni eroko itoduna ibore, tetere itunganan yenitingit esimu kon mam epedori aimo tomake. Ipedori aijulakin na kotoma Aitemonokineta.</string>
+  <string name="onb_lock_action">Konok aigol</string>
+  <string name="onb_lock_on">Aigol enokit</string>
+  <string name="onb_lock_no_screen_lock">Esimu kon mam eroko ejaas keda aigol naka esikilin. Kibwaikin ediopet kotoma Aitemonokineta nuka esimu kanuka aitosom na.</string>
+  <string name="privacy_hidden_chip">%1$d eyeitai</string>
+  <string name="privacy_hidden_action">Kitodun</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">Aanyunet naeyaitai %1$d eyeitai. Kotir irwan aarei kanuka apukor ka aitodun nes.</item>
+    <item quantity="other">Aanyuneta nueyaitai %1$d eyeitai. Kotir irwan aarei kanuka apukor ka aitodun kes.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Aanyuneta nueyaitai itodunitai</string>
+  <string name="privacy_shown_action">Kiye</string>
+  <string name="privacy_reveal_title">Kitodun aanyuneta nueyaitai</string>
+  <string name="privacy_reveal_subtitle">Kitosom aigol naka esikilin loka esimu kon</string>
+  <string name="action_mark_sensitive">Kibwaikin akanyet naka ayait</string>
+  <string name="action_unmark_sensitive">Mere eyaitai</string>
+  <string name="snack_marked_sensitive">Ebwaikinitai akanyet naka ayait. Eyeitai kotoma aanyuneta kwana.</string>
+  <string name="snack_unmarked_sensitive">Mam bobo eyaitai.</string>
+  <string name="sensitive_share_title">Kikor ibore yeneyaitai?</string>
+  <string name="sensitive_share_body">Ibwaikinit jo na akanyet naka ayait. Ngol yenidumuni nes epedori aidar nes ido kitulor luice.</string>
+  <string name="sensitive_share_confirm">Kikor</string>
+  <string name="sensitive_copy_title">Kikop ibore yeneyaitai?</string>
+  <string name="sensitive_copy_body">Ibwaikinit jo na akanyet naka ayait. Ngol bore yenibwaikini jo nes tomake edumuni efail bon.</string>
+  <string name="sensitive_copy_confirm">Kikop</string>
+  <string name="sensitive_cancel">Kopal</string>
+  <string name="settings_section_previews">Aseseneta</string>
+  <string name="settings_blur_title">Kitukurian aseseneta nuetakani erai nukoiyeiyea</string>
+  <string name="settings_blur_hint">Iswamai bon, do epedori aibucar. Epica lodidi bon itukurianio; efail edumunio ber. Kotir akongu kanuka aitodun nes.</string>
+  <string name="settings_blur_panel_title">Kitukurian kotoma aimo naatipet</string>
+  <string name="settings_blur_panel_hint">Iswamai bon, do epedori aibucar. Enokit kageunet kane, naarai epaneli epukori kuju ka apps ace. Aitodun epica ipuda esimu kon epukoro.</string>
+  <string name="settings_blur_needs_pack">Ipuda nuyatakin naka \"Kitukurian aseseneta nuetakani erai nukoiyeiyea\" kwap. Toni naiyatakina nes, mam ibore itukurianio.</string>
+  <string name="action_show_picture">Kitodun epica</string>
+  <string name="preview_hidden">asesen eyeitai, epedori araun nakoiyeiyea</string>
+  <string name="preview_checking">asesen eyeitai toni nasesenio</string>
+  <string name="quick_unlock_to_show">Kopukor esimu kon kanuka aitodun epica lo.</string>
+  <string name="quick_name">Aimo naatipet</string>
+  <string name="quick_shortcut_long">Komo ifailin kon atipet</string>
+  <string name="quick_widget_hint">Komo ifailin kon</string>
+  <string name="quick_widget_description">Aiboisit naka aimo naepukori aimo naatipet naka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kuju ka app naijai jo.</string>
+  <string name="quick_hint">Komo ifailin kon</string>
+  <string name="quick_close">Kogolok aimo naatipet</string>
+  <string name="quick_clear">Kopuc</string>
+  <string name="quick_nothing">Mam ibore edumunitai kanuka “%1$s”.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> esisiai ber ifailin kon, do na epedori aijulakin.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mam eroko esiom ifailin kon. Kopukor <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kanuka ageun.</string>
+  <string name="quick_open_findr">Kopukor <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Imoi apolou…</string>
+  <string name="quick_copied">Ekopitai. Kibwaikin nes kotoma einer.</string>
+  <string name="quick_copy_failed">Mam epedorio aikop efail lo.</string>
+  <string name="quick_no_app">Mam app epedori apukor efail lo.</string>
+  <string name="quick_add_tile_title">Kiyatak Aimo naatipet kotoma aitemonokineta kon nuatipet?</string>
+  <string name="quick_add_tile_body">Akaulo ipedori jo aimo ifailin kon kotoma ngol app keda ariit aarei.</string>
+  <string name="quick_add_tile_yes">Kiyatak atail</string>
+  <string name="quick_add_tile_no">Mere kwana</string>
+  <string name="quick_widget_hint_expanded">Komo ipican, i-PDF, eporoto…</string>
+  <string name="quick_widget_chip_photos">Ipican</string>
+  <string name="quick_widget_chip_docs">i-PDF</string>
+  <string name="quick_widget_chip_screens">Isikilinin</string>
+  <string name="quick_widget_chip_voice">Eporoto</string>
+  <string name="quick_widget_chip_video">Ebidio</string>
+  <string name="quick_full_app">App naileleba</string>
+  <string name="quick_settings_card_title">Komo kotoma esikilin kon loka ore</string>
+  <string name="quick_settings_card_body">Kiyatak aiboisit naka aimo koesikilin kon loka ore kanuka adumun ipican, irisitin ka aiwadikaeta kotoma ngol app.</string>
+  <string name="quick_settings_add_widget">Kiyatak koEsikilin loka Ore</string>
+  <string name="quick_settings_add_tile">Kiyatak atail naka Aitemonokineta Nuatipet</string>
+  <string name="quick_settings_pin_manual_hint">Kotir noi koesikilin kon loka ore, kopukor Widgets, ido koseu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Kosesen esikilin kon loka ore kanuka aibwaikin aiboisit naka aimo.</string>
+  <string name="quick_settings_tile_added">Atail naka aimo naatipet eyatakitai.</string>
+  <string name="quick_share_action">Kikor</string>
+  <string name="quick_calc_label">Aanyunet</string>
+  <string name="quick_calc_copy">Kikop</string>
+  <string name="quick_calc_copied">Ekopitai</string>
+  <string name="settings_storage_remove_named">Kolemar <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Kitodun akiro nuileleba nuka <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Kiye akiro nuileleba nuka <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Atiokis</string>
+  <string name="action_find_similar">Kodum lueputos</string>
+  <string name="action_find_similar_help">Kodum lueputos itoduni ipican lueputos ka lo.</string>
+  <string name="similar_chip">Eputos ka %1$s</string>
+  <string name="similar_remove">Kobaik adumun lueputos</string>
+  <string name="similar_nothing_body">Mam ibore kotoma ifailin kon eputosi ka %1$s kwana.</string>
+  <string name="sort_best">Aanyunet naejok noi</string>
+  <string name="sort_newest">Apaaran naejulakinio (nuitete)</string>
+  <string name="sort_oldest">Apaaran naejulakinio (numojo)</string>
+  <string name="sort_created_newest">Apaaran naeswamio (nuitete)</string>
+  <string name="sort_created_oldest">Apaaran naeswamio (numojo)</string>
+  <string name="sort_largest">Nuepolok noi</string>
+  <string name="sort_smallest">Nudidik noi</string>
+  <string name="sort_name">A toni Z</string>
+  <string name="sort_chip_best">Airiana</string>
+  <string name="sort_chip_newest">Nuitete</string>
+  <string name="sort_chip_oldest">Numojo</string>
+  <string name="sort_chip_created_newest">Eswamitai</string>
+  <string name="sort_chip_created_oldest">Eswamitai</string>
+  <string name="sort_chip_largest">Nuepolok</string>
+  <string name="sort_chip_smallest">Nudidik</string>
+  <string name="sort_chip_name">Ekiror</string>
+  <string name="sort_group">Kitemonok keda</string>
+  <string name="subtype_group">Epone loka efail</string>
+  <string name="subtype_all">Iponei kere</string>
+  <string name="subtype_remove">Kolemar aiseunet naka epone loka efail</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Akiro &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Akiro / MD</string>
+  <string name="subtype_code_menu">Ekodi &amp; Edata (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Ekodi / Edata</string>
+  <string name="view_mode_group">Epone loka asesen</string>
+  <string name="view_grid">Asaduku</string>
+  <string name="view_list">Ekokoro</string>
+  <string name="label_modified_short">Ejulak %1$s</string>
+  <string name="label_created_short">Eswam %1$s</string>
+  <string name="date_any_time">Apaaran</string>
+  <string name="date_group">Apaaran</string>
+  <string name="date_today">Lolo</string>
+  <string name="date_yesterday">Bian</string>
+  <string name="date_this_week">Esabiiti lo</string>
+  <string name="date_last_week">Esabiiti loatubor</string>
+  <string name="date_this_month">Elap lo</string>
+  <string name="date_last_month">Elap loatubor</string>
+  <string name="date_this_year">Ekaru lo</string>
+  <string name="date_last_year">Ekaru loatubor</string>
+  <string name="date_weekend">Asabiti naatubor</string>
+  <string name="date_last_night">Bian akware</string>
+  <string name="date_this_morning">Lolo tupuruc</string>
+  <string name="date_this_afternoon">Lolo paaran</string>
+  <string name="date_this_evening">Lolo ebong</string>
+  <string name="date_yesterday_morning">Bian tupuruc</string>
+  <string name="date_yesterday_afternoon">Bian paaran</string>
+  <string name="date_yesterday_evening">Bian ebong</string>
+  <string name="date_pick_range">Koseu apaarasia…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Kolemar aiseunet naka apaaran</string>
+  <string name="date_from_words">%1$s, kotoma akiro kon nuka aimo</string>
+  <string name="date_picker_title">Koseu apaaran nageet ka naesalit</string>
+  <string name="date_picker_ok">Kitosom</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Apaaran %d naatubor</item>
+    <item quantity="other">Apaarasia %d nuatubor</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Esabiiti %d loatubor</item>
+    <item quantity="other">Isabiitin %d luatubor</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Elap %d loatubor</item>
+    <item quantity="other">Ilapio %d luatubor</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Ekaru %d loatubor</item>
+    <item quantity="other">Ikaru %d luatubor</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">apaaran %d naatubor</item>
+    <item quantity="other">apaarasia %d nuatubor</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">esabiiti %d loatubor</item>
+    <item quantity="other">isabiitin %d luatubor</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">elap %d loatubor</item>
+    <item quantity="other">ilapio %d luatubor</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">ekaru %d loatubor</item>
+    <item quantity="other">ikaru %d luatubor</item>
+  </plurals>
+  <string name="action_select">Koseu</string>
+  <plurals name="select_count">
+    <item quantity="one">%d eseunitai</item>
+    <item quantity="other">%d eseunitai</item>
+  </plurals>
+  <string name="select_all">Koseu kere</string>
+  <string name="select_none">Mam iseuni ibore</string>
+  <string name="select_exit">Kobaik aseun</string>
+  <string name="select_share_limit">Ipedori aikor ifailin toni %d kopak adiopet.</string>
+  <string name="sensitive_share_body_many">Ace kotoma nu ebwaikinitai akanyet naka ayait. Ngol yenidumuni kes epedori aidar kes ido kitulor luice.</string>
+  <string name="sensitive_copy_body_many">Ace kotoma nu ebwaikinitai akanyet naka ayait. Ngol bore yenibwaikini jo kes tomake edumuni ifailin bon.</string>
+  <string name="snack_marked_sensitive_many">Ebwaikinitai akanyet naka ayait. Eyeitai kotoma aanyuneta kwana.</string>
+  <string name="snack_unmarked_sensitive_many">Elemaritai akanyet. Epedorete atakanun kotoma aanyuneta bobo.</string>
+  <string name="nothing_in_dates">Mam ibore edumunitai kotoma %1$s. Kitam apaaran ace.</string>
+  <string name="pack_speech_lg_name">Einer kotoma Oluganda</string>
+  <string name="pack_speech_nyn_name">Einer kotoma Orunyankole</string>
+  <string name="pack_speech_ach_name">Einer kotoma Acholi</string>
+  <string name="pack_speech_sw_name">Einer kotoma Ekiswahili</string>
+  <string name="pack_speech_xog_name">Einer kotoma Olusoga (beta)</string>
+  <string name="speech_language_lg">Oluganda</string>
+  <string name="speech_language_nyn">Orunyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Ekiswahili</string>
+  <string name="speech_language_xog">Olusoga</string>
+  <string name="pack_speech_language_benefit">Edumuni nuinerai kotoma ikiyei luka eporoto ka ibidion luka %1$s, luemam aimo einer naka Aingereza epedori aisiom. Kotoma aitemeta wok ekiye loka eporoto loecikakina abu kobu ber %2$d%% naka apak, kotemakinitai ka %3$d%% komam nes.</string>
+  <string name="pack_speech_language_cost">Esiomi einer loemam erai Aingereza irwan naka aarei, do ifailin ngun eyangarete apak nawoi kanuka aisiom, ido mam edolit cut: kidar akiro ace nuibucaritai. Einer loka Aingereza esiomio cut kwape ber. Angajep adiopet naka einer kopak adiopet; ipuda ememori loiyatakinitai bon naeswama nes.</string>
+  <string name="switch_on">Enokit</string>
+  <string name="switch_off">Etudunit</string>
+  <string name="language_title">Koseu angajep kon</string>
+  <string name="language_intro">Isikilinin luka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> eraunos kotoma angajep na. Ipedori aijulakin nes kau kotoma Aitemonokineta.</string>
+  <string name="language_system">Angajep naka esimu</string>
+  <string name="language_system_hint">Etupi aitemonokineta nuka esimu kon</string>
+  <string name="language_preview">Kosesen ber</string>
+  <string name="settings_language">Angajep</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">%1$d toni kwana · apolou kotoma apak nadidi</item>
+    <item quantity="other">%1$d toni kwana · apolou kotoma apak nadidi</item>
+  </plurals>
+  <string name="search_status_words">Akiro kwana · apolou kotoma apak nadidi</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d edumunitai</item>
+    <item quantity="other">%1$d edumunitai</item>
+  </plurals>
+  <string name="action_share_file">Kikor %1$s</string>
+  <string name="action_copy_file">Kikop %1$s</string>
+  <string name="preview_hidden_words">Etakani lokoiyeiyea · kotir kanuka aanyun</string>
+  <string name="preview_checking_words">Eseseni · kotir kanuka aanyun</string>
+  <string name="filter_group">Kitodun ifailin luani</string>
+  <string name="typing_learning">Esisiai ber: %1$s kotoma %2$s · aanyuneta ace epedorete atakanun</string>
+  <string name="typing_learning_charger">Esisiai ber: %1$s kotoma %2$s · ace naicajar jo</string>
+  <string name="typing_learning_paused">Esisia %1$s kotoma %2$s toni kwana · aanyuneta ace epedorete atakanun</string>
+  <string name="settings_colours">Irangin</string>
+  <string name="colours_sunlight">Aica naka akolong</string>
+  <string name="colours_sunlight_hint">Apapula naemona ka erangi ediopet loenyang, epatana aisiom koakolong naeca.</string>
+  <string name="colours_wallpaper">Irangin luka epica loka esikilin</string>
+  <string name="colours_wallpaper_hint">Elemi irangin ke kotoma epica kon loka esikilin, ido ijulakin naejulakinio ngol.</string>
+  <string name="settings_brightness">Aica arai amuton</string>
+  <string name="strip_group">Ipican kotoma ebidio kotoma %1$s</string>
+  <string name="strip_open_at">Kopukor ebidio kotoma %1$s</string>
+  <string name="strip_open_at_match">Kopukor ebidio kotoma %1$s, apak naeriana</string>
+  <string name="strip_peek_label">Kitodun ipican kotoma apak na</string>
+  <string name="strip_peek_around">Kotoma %1$s</string>
+  <string name="strip_peek_hint">Kotir epica kanuka apukor ebidio koiboisit nin.</string>
+</resources>

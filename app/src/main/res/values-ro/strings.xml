@@ -1,0 +1,920 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Document</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Fotografie</string>
+  <string name="kind_screenshot">Captură de ecran</string>
+  <string name="kind_video">Videoclip</string>
+  <string name="kind_audio">Audio</string>
+  <string name="kind_other">Fișier</string>
+  <string name="filter_all">Toate</string>
+  <string name="filter_photos">Fotografii</string>
+  <string name="filter_screenshots">Capturi</string>
+  <string name="filter_videos">Video</string>
+  <string name="filter_documents">Documente</string>
+  <string name="filter_audio">Audio</string>
+  <string name="kind_plural_screenshots">Capturi de ecran</string>
+  <string name="kind_plural_photos">Fotografii</string>
+  <string name="kind_plural_documents">Documente și PDF-uri</string>
+  <string name="kind_plural_videos">Videoclipuri</string>
+  <string name="kind_plural_audio">Audio</string>
+  <string name="section_photos_videos">Fotografii și videoclipuri</string>
+  <string name="section_documents_text">Documente și text</string>
+  <string name="section_recent_documents">Documente recente</string>
+  <string name="section_recent_photos_videos">Fotografii și videoclipuri recente</string>
+  <string name="badge_page">p. %1$d</string>
+  <string name="badge_at_time">la %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d pagină</item>
+    <item quantity="few">%d pagini</item>
+    <item quantity="other">%d de pagini</item>
+  </plurals>
+  <string name="action_open">Deschide</string>
+  <string name="action_share">Distribuie</string>
+  <string name="action_copy">Copiază</string>
+  <string name="action_show_folder">Arată în dosar</string>
+  <string name="action_more">Mai multe acțiuni</string>
+  <string name="snack_copied">Copiat</string>
+  <string name="meter_title_not_started">Nu citește încă</string>
+  <string name="meter_title_scanning">Se scanează telefonul</string>
+  <string name="meter_title_indexing">Îți învață fișierele</string>
+  <string name="meter_title_needs_models">Se așteaptă modelele de căutare</string>
+  <string name="meter_title_up_to_date">Totul este la zi</string>
+  <string name="meter_title_error">A apărut o problemă</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> va porni imediat ce îți poate vedea fișierele.</string>
+  <string name="meter_sub_scanning">S-au găsit %1$s fișiere până acum.</string>
+  <string name="meter_sub_names_first">Mai întâi numele și cuvintele, ca să poți căuta deja.</string>
+  <string name="meter_sub_progress_eta">%1$s din %2$s înțelese · mai durează cam %3$s</string>
+  <string name="meter_sub_progress_estimating">%1$s din %2$s înțelese · se estimează durata</string>
+  <string name="meter_sub_needs_charger">Nume și cuvinte acum. Înțelegerea pornește la încărcat.</string>
+  <string name="meter_sub_needs_models">Numele și cuvintele funcționează acum. Înțelegerea pornește după ce modelele sunt pe telefon.</string>
+  <string name="meter_sub_reembed">Se actualizează fotografiile pentru noul model: %1$s din %2$s. Căutarea funcționează în continuare.</string>
+  <string name="meter_sub_reembed_eta">Se actualizează fotografiile pentru noul model: %1$s din %2$s · mai durează cam %3$s</string>
+  <string name="meter_sub_reembed_battery">Se actualizează fotografiile pentru noul model: %1$s din %2$s. Restul continuă la încărcat.</string>
+  <string name="meter_sub_light_reading">Se citesc fotografiile pentru căutare rapidă. Calitatea completă se termină la încărcat.</string>
+  <string name="meter_sub_light_done">Totul poate fi căutat acum. Calitatea completă se termină la încărcat.</string>
+  <string name="meter_sub_paused">%1$s din %2$s înțelese. Căutarea funcționează în continuare.</string>
+  <string name="meter_sub_up_to_date">%1$s fișiere sunt gata de căutare.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">%1$s fișiere sunt gata de căutare. %2$d nu a putut fi citit, dar îl poți găsi după nume.</item>
+    <item quantity="few">%1$s fișiere sunt gata de căutare. %2$d nu au putut fi citite, dar le poți găsi după nume.</item>
+    <item quantity="other">%1$s fișiere sunt gata de căutare. %2$d nu au putut fi citite, dar le poți găsi după nume.</item>
+  </plurals>
+  <string name="meter_sub_error">Atinge pentru detalii.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d la sută înțeles.</string>
+  <string name="meter_open_details">Arată detaliile citirii</string>
+  <string name="pause_not_charging">Se așteaptă încărcătorul</string>
+  <string name="pause_not_charging_detail">Citirea tuturor fișierelor la calitate completă consumă multă baterie, așa că <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> face asta cât telefonul se încarcă. Căutarea funcționează între timp.</string>
+  <string name="pause_too_hot">Se răcește</string>
+  <string name="pause_too_hot_detail">Telefonul este cald, așa că <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> face o pauză ca să îl protejeze. Continuă singur după ce se răcește.</string>
+  <string name="pause_battery_low">Baterie descărcată</string>
+  <string name="pause_battery_low_detail">Bateria este sub 30%%, așa că <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> citește doar nume și cuvinte ca să economisească energie. Continuă singur când pui telefonul la încărcat.</string>
+  <string name="pause_user">Pus pe pauză de tine</string>
+  <string name="pause_user_detail">Citirea este în pauză. Căutarea funcționează în continuare pe ce a învățat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> până acum.</string>
+  <string name="pause_no_permission">Are nevoie de acces la fișierele tale</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nu îți poate vedea fișierele până nu permiți accesul la toate fișierele. Doar le citește și nu modifică niciodată nimic.</string>
+  <string name="pause_storage_low">Spațiul de stocare al telefonului este aproape plin</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> are nevoie de puțin loc pentru index. Eliberează puțin spațiu și va continua.</string>
+  <string name="action_pause">Pauză</string>
+  <string name="action_resume">Continuă</string>
+  <string name="action_read_on_battery">Citește și pe baterie</string>
+  <string name="action_allow_access">Permite accesul</string>
+  <string name="action_free_space">Eliberează spațiu</string>
+  <string name="action_retry">Încearcă din nou</string>
+  <string name="eta_under_minute">sub un minut</string>
+  <string name="eta_minutes">%d min</string>
+  <string name="eta_hours_single">%d h</string>
+  <string name="eta_hours_range">%1$d–%2$d h</string>
+  <string name="eta_while_charging">%1$s la încărcat</string>
+  <string name="sheet_title">Citirea fișierelor tale</string>
+  <string name="sheet_detail_up_to_date">Fiecare fișier pe care <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> îl vede este pregătit. Cele noi sunt preluate pe măsură ce apar.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> face o listă a fișierelor tale. Durează un minut sau două.</string>
+  <string name="sheet_detail_light_on_battery">Numele și cuvintele se citesc acum, iar fotografiile primesc o analiză rapidă, astfel încât căutarea funcționează deja. Calitatea completă, pentru cele mai bune rezultate, se termină la încărcat.</string>
+  <string name="sheet_detail_needs_charger">Numele și cuvintele se citesc acum, astfel încât căutarea funcționează deja. Înțelegerea conținutului fotografiilor și documentelor începe când telefonul se încarcă.</string>
+  <string name="sheet_detail_needs_models">Numele și cuvintele se citesc acum, astfel încât căutarea funcționează deja. Înțelegerea conținutului fotografiilor și documentelor începe după ce modelele sunt pe telefon. Încărcarea singură nu o pornește.</string>
+  <string name="sheet_detail_indexing">Numele și cuvintele vin primele, așa că poți căuta aproape imediat. Înțelegerea fotografiilor și documentelor durează mai mult și se face cel mai bine noaptea, la încărcat.</string>
+  <string name="sheet_detail_error">Citirea s-a oprit neașteptat. Rezultatele tale anterioare sunt în siguranță.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nu a început încă să citească.</string>
+  <string name="sheet_by_kind">După tipul de fișier</string>
+  <string name="sheet_reading_now">Se citește acum</string>
+  <string name="sheet_resumes_by_itself">Continuă singur după ce rezolvi asta.</string>
+  <string name="level_searchable">Căutabil după nume și cuvinte</string>
+  <string name="level_searchable_hint">Rapid. Îți permite să găsești un fișier după ce scrie în el.</string>
+  <string name="level_understood">Înțeles după sens</string>
+  <string name="level_understood_hint">Mai lent. Îți permite să găsești un fișier după despre ce este vorba.</string>
+  <string name="level_quicklook">Analiză rapidă: fotografii și videoclipuri</string>
+  <string name="level_quicklook_hint">Rapid. Un model mai mic găsește fotografiile după ce arată, pentru căutări în engleză. Detaliul complet îl înlocuiește pe măsură ce fiecare fotografie este înțeleasă.</string>
+  <string name="meter_quicklook">Analiză rapidă: %1$s din %3$s fotografii · Detaliu complet: %2$s din %3$s</string>
+  <string name="level_a11y">%1$s: %2$s din %3$s</string>
+  <string name="count_of">%1$s din %2$s</string>
+  <string name="stat_time_left">Timp rămas</string>
+  <string name="stat_speed">Viteză</string>
+  <string name="stat_index_size">Dimensiune index</string>
+  <string name="stat_model_size">Dimensiune model</string>
+  <string name="stat_when_charging">Pornește la încărcat</string>
+  <string name="stat_estimating">Se estimează</string>
+  <string name="stat_measuring">Se măsoară</string>
+  <string name="stat_done">Gata</string>
+  <string name="stat_rate_value">%1$s fișiere/h</string>
+  <string name="onb_next">Înainte</string>
+  <string name="onb_back">Înapoi</string>
+  <string name="onb_start">Pornește <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> are nevoie de acces la toate fișierele înainte să poată porni</string>
+  <string name="onb_allow_access">Permite accesul la fișiere</string>
+  <string name="onb_page_of">Pasul %1$d din %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> îți găsește documentele, fotografiile și capturile de ecran după ce spun și ce arată.</string>
+  <string name="welcome_point_ai_body">AI-ul care îți înțelege fișierele rulează pe acest telefon. Nimic nu este trimis la vreun server.</string>
+  <string name="welcome_point_reads_title">Doar îți citește fișierele</string>
+  <string name="welcome_point_reads_body">Nu modifică, nu mută și nu șterge niciodată nimic. Poți șterge oricând ce a învățat.</string>
+  <string name="onb_choose_folders">Alege dosarele</string>
+  <string name="onb1_eyebrow">Privat din start</string>
+  <string name="onb1_title">Fișierele tale nu părăsesc niciodată acest telefon.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> găsește documente, PDF-uri, capturi de ecran, fotografii, meme-uri și videoclipuri după ce scrie în ele și ce arată. Totul se întâmplă aici, pe telefonul tău.</string>
+  <string name="onb1_point_internet_title">Fără permisiune de internet</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nu se poate conecta deloc la internet. Însuși Android îl împiedică să trimită ceva în exterior.</string>
+  <string name="onb1_point_model_title">AI-ul rulează pe telefonul tău</string>
+  <string name="onb1_point_model_body">Modelul care îți înțelege fișierele, EmbeddingGemma 2 de la Google, rulează pe acest telefon. Nimic nu este trimis la un server pentru a fi procesat.</string>
+  <string name="onb1_point_delete_title">Tu ești la control</string>
+  <string name="onb1_point_delete_body">Poți sări orice dosar sau șterge tot ce a învățat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, oricând dorești.</string>
+  <string name="onb2_eyebrow">Ce urmează</string>
+  <string name="onb2_title">Căutarea merge în câteva minute. Înțelegerea durează o noapte.</string>
+  <string name="onb2_step1_title">În câteva minute</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> face o listă cu fișierele tale și le învață numele și cuvintele din interior. Poți căuta imediat.</string>
+  <string name="onb2_step2_title">În orele următoare</string>
+  <string name="onb2_step2_body">Apoi învață despre ce este fiecare fotografie și document, astfel încât o căutare ca „chitanță taxă școlară” o găsește pe cea potrivită chiar dacă acele cuvinte nu apar în ea. Pentru un telefon, asta durează.</string>
+  <string name="onb2_step3_title">Mai ales la încărcat</string>
+  <string name="onb2_step3_body">Ca să îți protejeze bateria, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> face partea lentă la încărcător. Lasă-l o dată peste noapte la priză. Poți urmări progresul, pune pauză sau schimba asta oricând.</string>
+  <string name="onb3_eyebrow">Două permisiuni</string>
+  <string name="onb3_title">Lasă <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> să îți vadă fișierele</string>
+  <string name="onb3_files_title">Acces la toate fișierele</string>
+  <string name="onb3_files_body">Necesar pentru a vedea fișierele din toate dosarele, cum ar fi documentele WhatsApp. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> doar citește. Nu modifică, nu mută și nu șterge niciodată nimic.</string>
+  <string name="onb3_files_action">Deschide setările</string>
+  <string name="onb3_files_granted">Permis</string>
+  <string name="onb3_files_hint">În lista care se deschide, activează „Permite accesul pentru gestionarea tuturor fișierelor”, apoi revino aici.</string>
+  <string name="onb3_notif_title">Notificări (opțional)</string>
+  <string name="onb3_notif_body">Doar ca <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> să te anunțe când a terminat de citit. Nimic altceva.</string>
+  <string name="onb3_notif_action">Permite</string>
+  <string name="onb3_notif_granted">Permis</string>
+  <string name="onb4_eyebrow">Extensii opționale</string>
+  <string name="onb4_title">Adaugi extensii?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> funcționează și fără ele. Fiecare îmbunătățește câte ceva. Fiecare este un fișier pe care îl copiezi în Descărcări, deoarece <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nu intră niciodată online.</string>
+  <string name="onb4_add">Adaugă</string>
+  <string name="onb4_not_now">Nu acum</string>
+  <string name="onb4_added">Adăugat</string>
+  <string name="onb4_skipped">Sărit. Îl poți adăuga mai târziu.</string>
+  <string name="onb4_footer">Poți schimba asta mai târziu în Setări → Extensii.</string>
+  <string name="search_hint">Caută în fișierele tale</string>
+  <string name="search_hint_a11y">Caută în fișierele tale după ce spun sau arată</string>
+  <string name="search_clear">Șterge căutarea</string>
+  <string name="search_searching">Se caută</string>
+  <string name="search_settings">Setări</string>
+  <string name="search_nothing_title">Nimic găsit</string>
+  <string name="search_nothing_body">Niciun fișier nu se potrivește cu „%1$s”.</string>
+  <string name="search_nothing_try_all">Încearcă mai puține cuvinte, alte cuvinte sau caută în Toate.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> încă îți învață fișierele, așa că asta se poate schimba. Încearcă din nou puțin mai târziu.</string>
+  <string name="search_repairing_note">Căutarea se repară singură. Numele și cuvintele funcționează în continuare; căutarea după sens revine în câteva minute.</string>
+  <string name="search_incomplete_note">Numele și cuvintele funcționează acum. Căutarea după sens încă învață, așa că pot apărea mai multe rezultate.</string>
+  <string name="search_incomplete_note_charger">Numele și cuvintele funcționează acum. Căutarea după sens (de ex. „motocicletă” pentru o poză cu un motor) pornește când telefonul se încarcă.</string>
+  <string name="search_weak_toggle">Potriviri mai slabe (%1$d)</string>
+  <string name="search_weak_only">Nicio potrivire puternică. Acestea sunt cele mai apropiate.</string>
+  <string name="search_weak_expand">Arată potrivirile mai slabe</string>
+  <string name="search_weak_collapse">Ascunde potrivirile mai slabe</string>
+  <string name="search_fresh_title">Nimic de arătat încă</string>
+  <string name="search_fresh_body">De îndată ce <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> îți vede fișierele, cele mai noi apar aici. Scrie mai sus ca să cauți.</string>
+  <string name="search_recent_empty_filter">Nu există încă fișiere de acest tip.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nu îți poate vedea încă fișierele</string>
+  <string name="access_banner_body">Permite accesul la toate fișierele ca să le poată citi. Nu modifică niciodată nimic.</string>
+  <string name="snack_no_app">Nicio aplicație de pe acest telefon nu poate deschide acest fișier.</string>
+  <string name="snack_sample">Acesta este un fișier demonstrativ și nu poate fi deschis.</string>
+  <string name="settings_title">Setări</string>
+  <string name="settings_back">Înapoi</string>
+  <string name="settings_section_reading">Citire</string>
+  <string name="learn_speed_title">Viteză de învățare</string>
+  <string name="learn_gentle">Blândă</string>
+  <string name="learn_gentle_hint">Citește doar la încărcat, cu mai puține fire. Consum și încălzire minime; fișierele noi așteaptă încărcătorul.</string>
+  <string name="learn_balanced">Echilibrată</string>
+  <string name="learn_balanced_hint">Modul obișnuit. La încărcat citește toată galeria; pe baterie rulează doar fișierele noi și analiza rapidă.</string>
+  <string name="learn_fast">Rapidă</string>
+  <string name="learn_fast_hint">Citește totul și pe baterie și face pauză doar când folosești altă aplicație. Termină mai repede, dar consumă mai multă baterie și încălzește mai mult telefonul.</string>
+  <string name="settings_section_kinds">Ce să citească</string>
+  <string name="settings_recordings">Mesaje vocale și înregistrări</string>
+  <string name="settings_recordings_hint">Citește ce s-a spus și ce se aude, ca să le poți căuta.</string>
+  <string name="settings_deeper">Căutare audio mai profundă (lentă): muzică și alte sunete</string>
+  <string name="settings_deeper_hint">Găsește sunete după cum sună, nu doar după cuvinte. Durează cam 15 secunde de citire pentru fiecare minut de sunet pe un telefon obișnuit.</string>
+  <string name="settings_section_addons">Extensii</string>
+  <string name="addons_intro">Extensii opționale care fac căutarea mai bună. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nu intră niciodată online, așa că fiecare este un fișier pe care îl copiezi mai întâi în Descărcări. Totul rămâne pe acest telefon.</string>
+  <string name="addons_status_not_added">Neadăugat</string>
+  <string name="addons_status_adding">Se adaugă</string>
+  <string name="addons_status_added">Adăugat</string>
+  <string name="addons_status_soon">În curând</string>
+  <string name="addons_size">Dimensiune: %1$s</string>
+  <string name="addons_add">Adaugă</string>
+  <string name="addons_add_with_size">Adaugă (%1$s)</string>
+  <string name="addons_remove">Elimină, eliberează %1$s</string>
+  <string name="addons_on">Activat</string>
+  <string name="addons_off">Dezactivat</string>
+  <string name="addons_adding_pct">Se verifică și se adaugă… %1$d%%</string>
+  <string name="addons_adding">Se verifică și se adaugă…</string>
+  <string name="addons_try_again">Încearcă din nou</string>
+  <string name="addons_soon_hint">Nu este gata încă. Va apărea aici când va fi disponibil.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> nu a găsit %1$s în Descărcări. Copiază-l acolo, apoi încearcă din nou.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> are nevoie de acces la toate fișierele pentru a citi Descărcări. Activează-l, apoi încearcă din nou.</string>
+  <string name="addons_problem_bad">Fișierul din Descărcări este deteriorat sau greșit, așa că <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nu l-a folosit. Copiază-l din nou și încearcă iar.</string>
+  <string name="addons_problem_unavailable">Această extensie nu poate fi adăugată încă în această versiune.</string>
+  <string name="addons_add_title">Adaugă %1$s</string>
+  <string name="addons_add_install">Instalează</string>
+  <string name="addons_download_browser">Descarcă în browser</string>
+  <string name="addons_download_return_hint">După ce fișierul se termină de descărcat în Descărcări, revino aici și atinge Instalează.</string>
+  <string name="addons_no_browser">Nu s-a găsit niciun browser pentru a deschide linkul de descărcare.</string>
+  <string name="addons_remove_title">Elimini %1$s?</string>
+  <string name="addons_remove_body">Aceasta eliberează %1$s și dezactivează extensia. Cuvintele și sensurile pe care <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> le-a învățat deja rămân până când acele fișiere sunt recitite. O poți adăuga din nou oricând.</string>
+  <string name="addons_remove_confirm">Elimină</string>
+  <string name="settings_section_excluded">Dosare excluse</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nu va citi nimic din aceste dosare.</string>
+  <string name="settings_excluded_empty">Niciunul. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> citește toate dosarele pe care le vede.</string>
+  <string name="settings_excluded_remove">Nu mai exclude %1$s</string>
+  <string name="settings_excluded_bad">Acel dosar nu poate fi ales de aici. Alege unul din stocarea principală a telefonului.</string>
+  <string name="onb_scope_eyebrow">Alegerea ta</string>
+  <string name="scope_title">Ce ar trebui să caute <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="scope_intro">Dezactivează tot ce nu vrei să apară. Fișierele sale dispar imediat din căutare și revin dacă îl activezi din nou.</string>
+  <string name="scope_counts_unknown">Numărul de fișiere apare odată ce <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> îți poate vedea fișierele.</string>
+  <string name="scope_private">Dosarele ascunse, dosarele marcate .nomedia și dosarele private ale altor aplicații nu sunt citite niciodată.</string>
+  <string name="scope_added_title">Dosare adăugate de tine</string>
+  <string name="scope_add">Adaugă un dosar</string>
+  <string name="scope_added_remove">Oprește căutarea în %1$s</string>
+  <string name="scope_exclude">Exclude un dosar</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d fișier a fost prea mare pentru memoria acestui telefon, așa că a fost omis. Restul poate fi căutat.</item>
+    <item quantity="few">%1$d fișiere au fost prea mari pentru memoria acestui telefon, așa că au fost omise. Restul poate fi căutat.</item>
+    <item quantity="other">%1$d de fișiere au fost prea mari pentru memoria acestui telefon, așa că au fost omise. Restul poate fi căutat.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d fișier nu a putut fi citit (deteriorat sau format pe care telefonul nu îl poate deschide). Îl poți găsi totuși după nume.</item>
+    <item quantity="few">%1$d fișiere nu au putut fi citite (deteriorate sau format pe care telefonul nu îl poate deschide). Le poți găsi totuși după nume.</item>
+    <item quantity="other">%1$d de fișiere nu au putut fi citite (deteriorate sau format pe care telefonul nu îl poate deschide). Le poți găsi totuși după nume.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s fișier</item>
+    <item quantity="few">%1$s fișiere</item>
+    <item quantity="other">%1$s de fișiere</item>
+  </plurals>
+  <string name="scope_group_camera">Cameră</string>
+  <string name="scope_group_screenshots">Capturi de ecran</string>
+  <string name="scope_group_whatsapp_images">Imagini WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Videoclipuri WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Documente WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Mesaje vocale WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Stări WhatsApp</string>
+  <string name="scope_group_downloads">Descărcări</string>
+  <string name="scope_group_documents">Documente</string>
+  <string name="scope_group_music">Muzică și înregistrări</string>
+  <string name="scope_group_other">Alte dosare</string>
+  <string name="settings_section_storage">Spațiu folosit</string>
+  <string name="settings_storage_index">Index de căutare</string>
+  <string name="settings_storage_model">Model AI</string>
+  <string name="settings_delete">Șterge tot ce știe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="settings_delete_hint">Șterge ce a citit <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> din fișierele tale și fișierele sale temporare. Fișierele tale nu sunt atinse.</string>
+  <string name="settings_delete_title">Ștergi tot ce știe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> își șterge acum indexul fișierelor tale: numele lor, cuvintele din documente, textul citit în fotografii și capturi de ecran, vorbirea transcrisă din videoclipuri și mesaje vocale și ce a notat AI-ul despre fiecare fișier. Dispar și fișierele temporare și rapoartele de probleme.\n\nFișierele tale nu sunt atinse. Setările tale rămân, inclusiv dosarele excluse.\n\n<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oprește apoi citirea. Căutarea rămâne goală până atingi Continuă.</string>
+  <string name="settings_delete_done">S-au șters %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> este pus pe pauză până atingi Continuă.</string>
+  <string name="settings_storage_model_hint">Necesar pentru căutarea după sens.</string>
+  <string name="settings_storage_index_hint">Baza de date și jurnalul ei.</string>
+  <string name="settings_storage_estimate">Când fiecare fișier este citit</string>
+  <string name="settings_storage_estimate_value">Cam %1$s</string>
+  <string name="settings_storage_memory">Memorie în timpul căutării</string>
+  <string name="settings_storage_memory_hint">Folosită doar cât timp <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> este deschis. Cam %1$s când toate fișierele sunt citite.</string>
+  <string name="settings_storage_remove">Elimină</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nu consumă niciodată date mobile: nu are acces la internet.</string>
+  <string name="settings_delete_confirm">Șterge</string>
+  <string name="settings_cancel">Anulează</string>
+  <string name="settings_section_appearance">Aspect</string>
+  <string name="settings_theme_system">Sistem</string>
+  <string name="settings_theme_light">Luminos</string>
+  <string name="settings_theme_dark">Întunecat</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> s-a oprit neașteptat. Trimiți un raport ca să ajute la remediere?</string>
+  <string name="report_card_body">Raportul nu conține nume de fișiere, căutări sau text din fișierele tale. Îl citești mai întâi și nimic nu pleacă până nu apeși Trimite în aplicația ta de e-mail.</string>
+  <string name="report_send">Trimite</string>
+  <string name="report_not_now">Nu acum</string>
+  <string name="report_view">Vezi raportul</string>
+  <string name="report_close">Închide</string>
+  <string name="report_send_email">Trimite prin e-mail</string>
+  <string name="report_send_whatsapp">Trimite pe WhatsApp</string>
+  <string name="report_send_whatsapp_file">Trimite raportul complet pe WhatsApp</string>
+  <string name="report_no_email">Nu s-a găsit nicio aplicație de e-mail pe acest telefon. Folosește Vezi raportul ca să îl citești sau instalează o aplicație de e-mail.</string>
+  <string name="report_no_whatsapp">WhatsApp nu a putut fi deschis.</string>
+  <string name="report_building">Se pregătește raportul…</string>
+  <string name="report_dialog_title">Raport de problemă</string>
+  <string name="report_dialog_hint">Acesta este tot conținutul care ar fi trimis. Fișierele, dosarele și căutările tale nu sunt incluse.</string>
+  <string name="settings_section_report">Raportează o problemă</string>
+  <string name="settings_report_hint">Deschide aplicația ta de e-mail cu un raport pregătit. Conține telefonul, versiunea <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> și erorile întâlnite de <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, fără nume de fișiere, căutări sau text din fișierele tale. Îl citești mai întâi și nimic nu pleacă până nu apeși Trimite acolo.</string>
+  <string name="settings_report_note">Ce nu a mers? (opțional)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> păstrează cel mult 10 rapoarte pe acest telefon, cam 100 KB. Opțiunea „Șterge tot ce știe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>” le elimină.</string>
+  <string name="settings_section_about">Despre</string>
+  <string name="settings_about_version">Versiunea %1$s</string>
+  <string name="settings_about_model">Căutarea rulează pe EmbeddingGemma 2 de la Google (Apache 2.0), în întregime pe acest telefon.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nu are permisiune de internet. Fișierele tale și ce învață din ele nu părăsesc niciodată telefonul.</string>
+  <string name="settings_about_maker">Realizat de Crane AI Labs.</string>
+  <string name="settings_check_updates">Verifică actualizări</string>
+  <string name="settings_check_updates_hint">Deschide pagina de descărcări în browser.</string>
+  <string name="settings_licences">Licențe și credite</string>
+  <string name="licences_title">Licențe și credite</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> se bazează pe proiectele de mai jos. Aceste notificări sunt cerute de licențe și reprezintă și felul nostru de a spune mulțumim.</string>
+  <string name="licences_section_required">Notificări</string>
+  <string name="licences_section_components">Tot restul din <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Textele integrale ale licențelor</string>
+  <string name="licences_show">Arată textul complet</string>
+  <string name="licences_hide">Ascunde textul complet</string>
+  <string name="settings_close">Închide</string>
+  <string name="section_apps">Aplicații</string>
+  <string name="app_badge_label">Aplicație</string>
+  <string name="app_open_failed">Nu s-a putut deschide %1$s.</string>
+  <string name="bg_title">Acest telefon pune aplicațiile în pauză</string>
+  <string name="bg_body">Unele telefoane, inclusiv acesta, pun aplicațiile în pauză când ecranul este oprit, așa că <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> învață cât timp este deschis. Pentru o galerie mare, folosește Continuă învățarea acum la încărcat peste noapte.</string>
+  <string name="bg_open">Deschide setările telefonului</string>
+  <string name="bg_settings_section">Pe acest telefon</string>
+  <string name="bg_settings_hint">Unele telefoane, inclusiv acesta, pun aplicațiile în pauză când ecranul este oprit, așa că <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> învață cât timp este deschis. Pentru o galerie mare, folosește Continuă învățarea acum la încărcat. Setarea de mai jos permite aplicației doar să repornească după un restart.</string>
+  <string name="bgs_title">Samsung poate opri această aplicație noaptea</string>
+  <string name="bgs_body">Telefoanele Samsung pot adormi sau închide aplicațiile peste noapte, așa că <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> se oprește din învățat. În Baterie, alege Nerestricționat pentru <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Deschide setările bateriei</string>
+  <string name="bgx_title">Lasă <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> să citească și când nu îl folosești</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> îți citește fișierele în fundal și se oprește ori de câte ori folosești altă aplicație. Asta doar oprește Android din a-l adormi.</string>
+  <string name="bgx_allow">Permite citirea în fundal</string>
+  <string name="bgx_not_now">Nu acum</string>
+  <string name="bgx_granted">Permis. Android nu îl va adormi.</string>
+  <string name="bgx_denied">Nepermis. Poți schimba asta mai târziu în Setări.</string>
+  <string name="bgx_page_hint">În pagina care s-a deschis, alege „Nerestricționat” (pe unele telefoane „Neoptimizat”), apoi revino aici.</string>
+  <string name="bento_offline_badge">OFFLINE</string>
+  <string name="bento_filter_by_kind">FILTREAZĂ DUPĂ TIP</string>
+  <string name="bento_files_offline">%1$s FIȘIERE OFFLINE</string>
+  <string name="bento_total_files_compact">%1$s fișiere</string>
+  <string name="bento_open_filters">Deschide filtrele și sortarea</string>
+  <string name="bento_close_filters">Închide filtrele</string>
+  <string name="bento_expand_search">Extinde bara de căutare</string>
+  <string name="bento_search_placeholder_pill">Caută</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Bara de căutare minimizată, %1$s, %2$s. Atinge pentru a extinde.</string>
+  <string name="bento_more_sorts">Mai multe opțiuni de sortare</string>
+  <string name="bento_sheet_dismiss_desc">Închide panoul de filtre</string>
+  <string name="topics_title">Subiecte</string>
+  <string name="topics_subtitle">Colecții automate din dosarele tale — fără a muta fișiere</string>
+  <string name="topics_header_summary">%1$s subiecte · %2$s fișiere</string>
+  <string name="topics_card_meta">%1$s fișiere · %2$s dosare</string>
+  <string name="topics_loading">Se caută subiecte în fișierele tale…</string>
+  <string name="topics_refresh">Actualizează subiectele</string>
+  <string name="topics_empty_title">Încă nu există subiecte</string>
+  <string name="topics_empty_body">Pe măsură ce biblioteca termină de citit fișierele, documentele și fotografiile înrudite apar aici automat.</string>
+  <string name="clean_retry">Încearcă din nou</string>
+  <string name="organize_title">Organizează</string>
+  <string name="organize_subtitle">Previzualizează dosarele inteligente înainte de a muta ceva</string>
+  <string name="organize_storage_label">Stocare</string>
+  <string name="organize_strategy_smart">Dosare inteligente</string>
+  <string name="organize_strategy_type">După tipul de fișier</string>
+  <string name="organize_strategy_date">După dată</string>
+  <string name="organize_access_needed">Permite accesul la toate fișierele ca <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> să poată muta fișierele curat în dosare.</string>
+  <string name="organize_allow_access">Permite accesul</string>
+  <string name="organize_scanning">Se pregătesc sugestiile de dosare…</string>
+  <string name="organize_no_folders">Nu există încă dosare gata de organizat.</string>
+  <string name="organize_nothing_to_move">Acest dosar arată deja ordonat.</string>
+  <string name="organize_plan_summary">%1$s fișiere în %2$s dosare</string>
+  <string name="organize_badge_existing">Dosar existent</string>
+  <string name="organize_badge_new">Dosar nou</string>
+  <string name="organize_folder_count">%1$s fișiere</string>
+  <string name="organize_apply_cta">Organizează %1$s fișiere</string>
+  <string name="organize_applying">Se organizează…</string>
+  <string name="organize_undo">Anulează</string>
+  <string name="organize_applied_summary">S-au organizat %1$s fișiere.</string>
+  <string name="organize_undone_summary">S-au readus %1$s fișiere la locul lor inițial.</string>
+  <string name="datamap_title">Harta datelor tale</string>
+  <string name="datamap_counts">%1$s fișiere · %2$s constelații</string>
+  <string name="datamap_controls_hint">Trage pentru a roti · Ciupire pentru zoom · Atinge o stea</string>
+  <string name="datamap_reset_view">Resetează vederea</string>
+  <string name="datamap_close">Închide harta datelor</string>
+  <string name="datamap_loading">Se cartografiază biblioteca ta…</string>
+  <string name="datamap_empty_title">Cerul tău este încă liniștit</string>
+  <string name="datamap_empty_body">După ce vor fi citite mai multe fișiere, constelațiile bibliotecii tale vor apărea aici.</string>
+  <string name="datamap_open_file">Deschide</string>
+  <string name="datamap_all_stars">Toate</string>
+  <string name="datamap_zoom_in">Mărește</string>
+  <string name="datamap_zoom_out">Micșorează</string>
+  <string name="bento_tools_heading">COLECȚII &amp; ORDINE</string>
+  <string name="top_clean_action">Curăță</string>
+  <string name="clean_hub_title">Curăță</string>
+  <string name="clean_hub_tab_clean">Curăță</string>
+  <string name="clean_hub_tab_organize">Organizează</string>
+  <string name="clean_hub_refresh">Scanează din nou</string>
+  <string name="clean_scanning">Se caută spațiu pe care îl poți elibera…</string>
+  <string name="clean_hero_reclaim_title">Recuperează până la %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s copii în plus &amp; capturi vechi gata de verificat</string>
+  <string name="clean_hero_large_only_title">%1$s în fișiere mari</string>
+  <string name="clean_hero_large_only_subtitle">Nu s-au găsit duplicate — verifică %1$s fișiere mari dacă ai nevoie de spațiu</string>
+  <string name="clean_hero_tidy_title">Stocarea ta arată curată</string>
+  <string name="clean_hero_tidy_subtitle">Nu s-au găsit copii duplicate, rafale de poze sau capturi de ecran vechi.</string>
+  <string name="clean_hero_cta_duplicates">Verifică duplicatele</string>
+  <string name="clean_hero_cta_similar">Verifică fotografiile similare</string>
+  <string name="clean_hero_cta_screenshots">Verifică capturile vechi</string>
+  <string name="clean_hero_cta_large">Verifică fișierele mari</string>
+  <string name="clean_hero_cta_organize">Organizează dosarele</string>
+  <string name="clean_bucket_exact_title">Duplicate exacte</string>
+  <string name="clean_bucket_exact_sub">Copii identice care ocupă spațiu în plus</string>
+  <string name="clean_bucket_similar_title">Fotografii similare</string>
+  <string name="clean_bucket_similar_sub">Fotografii în rafală și aproape identice</string>
+  <string name="clean_bucket_similar_go_note">Compararea vizuală a fotografiilor este disponibilă în ediția completă</string>
+  <string name="clean_bucket_large_title">Fișiere mari</string>
+  <string name="clean_bucket_large_sub">Fișiere de 25 MB sau mai mari</string>
+  <string name="clean_bucket_screenshots_title">Capturi de ecran vechi</string>
+  <string name="clean_bucket_screenshots_sub">Capturi mai vechi de 30 de zile</string>
+  <string name="clean_bucket_groups_meta">%1$s grupuri · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s fișiere · %2$s</string>
+  <string name="clean_bucket_empty">Nimic găsit</string>
+  <string name="clean_bucket_detail_empty">Nu a mai rămas nimic de curățat aici.</string>
+  <string name="clean_match_exact">Potrivire exactă</string>
+  <string name="clean_match_similar">%1$s%% similar</string>
+  <string name="clean_reclaim_amount">Eliberează %1$s</string>
+  <string name="clean_keep_project">PĂSTREAZĂ · Fișier de proiect</string>
+  <string name="clean_keep_quality">PĂSTREAZĂ · Cea mai bună calitate</string>
+  <string name="clean_keep_original">PĂSTREAZĂ · Original</string>
+  <string name="clean_keep_folder">PĂSTREAZĂ · Dosar organizat</string>
+  <string name="clean_keep_name">PĂSTREAZĂ · Nume original</string>
+  <string name="clean_keep_larger">PĂSTREAZĂ · Fișier mai mare</string>
+  <string name="clean_select_extras">Selectează copiile</string>
+  <string name="clean_clear_selection">Deselectează</string>
+  <string name="clean_trash_cta">Mută %1$s în Coș (%2$s)</string>
+  <string name="clean_trashing">Se mută în Coș…</string>
+  <string name="clean_trash_confirm_title">Muți %1$s fișiere în Coș?</string>
+  <string name="clean_trash_confirm_body">Se eliberează %1$s. Fișierele mutate în Coș pot fi recuperate din Coșul telefonului timp de 30 de zile.</string>
+  <string name="clean_trash_confirm_direct_body">Aceasta șterge definitiv %1$s din fișiere care nu pot folosi Coșul sistemului. Verifică selecția înainte de a continua.</string>
+  <string name="clean_trash_confirm_action">Mută în Coș</string>
+  <string name="clean_trash_cancel">Anulează</string>
+  <string name="clean_trash_done">S-au mutat %1$s fișiere în Coș (%2$s eliberați).</string>
+  <string name="clean_trash_partial_error">Nu s-au putut muta %1$s fișiere. Verifică accesul la stocare și încearcă din nou.</string>
+  <string name="organize_folder_label">Dosar</string>
+  <string name="organize_choose_folder">Alege dosarul</string>
+  <string name="organize_strategy_short_smart">Inteligent</string>
+  <string name="organize_strategy_short_type">Tip</string>
+  <string name="organize_strategy_short_date">Dată</string>
+  <string name="clean_preview_action">Previzualizează fișierul</string>
+  <string name="clean_preview_open_external">Deschide în aplicație</string>
+  <string name="clean_preview_share">Distribuie</string>
+  <string name="clean_preview_close">Închide</string>
+  <string name="clean_preview_private_title">Fotografie privată ascunsă</string>
+  <string name="clean_preview_private_reveal">Atinge pentru a arăta</string>
+  <string name="clean_preview_unavailable">Previzualizarea vizuală nu este disponibilă pentru acest tip de fișier.</string>
+  <string name="clean_bucket_one_group">1 grup · %1$s</string>
+  <string name="clean_bucket_one_file">1 fișier · %1$s</string>
+  <string name="clean_badge_keep_short">PĂSTREAZĂ</string>
+  <string name="clean_reason_project_short">Fișier de proiect</string>
+  <string name="clean_reason_quality_short">Cea mai bună calitate</string>
+  <string name="clean_reason_original_short">Original</string>
+  <string name="clean_reason_folder_short">Dosar organizat</string>
+  <string name="clean_reason_name_short">Nume original</string>
+  <string name="clean_reason_larger_short">Fișier mai mare</string>
+  <string name="clean_compare_action">Compară</string>
+  <string name="clean_compare_title">Compară fotografiile</string>
+  <string name="clean_compare_top_label">SUS</string>
+  <string name="clean_compare_bottom_label">JOS</string>
+  <string name="clean_compare_copy_of">Copia %1$s din %2$s</string>
+  <string name="clean_compare_pinch_hint">Ciupire pentru zoom sincronizat</string>
+  <string name="clean_compare_keep_top">Păstrează sus</string>
+  <string name="clean_compare_keep_bottom">Păstrează jos</string>
+  <string name="clean_compare_keep_both">Păstrează ambele</string>
+  <string name="clean_compare_zoom_reset">Resetează zoomul</string>
+  <string name="clean_tile_select_trash">Selectează pentru Coș</string>
+  <string name="clean_tile_selected_trash">Selectat pentru Coș</string>
+  <string name="clean_section_visual_media">Fotografii &amp; videoclipuri</string>
+  <string name="clean_section_other_files">Documente &amp; alte fișiere</string>
+  <string name="clean_deselect_all">Deselectează tot</string>
+  <string name="clean_select_duplicates">Selectează duplicatele</string>
+  <string name="clean_select_all">Selectează tot</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> estompează previzualizările care pot fi private. Atinge pentru a vedea. Poți dezactiva asta în Setări.</string>
+  <string name="models_eyebrow">O singură descărcare</string>
+  <string name="models_title">Descarcă modelele de căutare</string>
+  <string name="models_body">Folosește Wi-Fi dacă poți: un singur fișier de %1$d MB, descărcat o dată. Numele și cuvintele merg imediat. Căutarea după sens devine mai bună pe măsură ce <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> învață, cel mai bine după o noapte la încărcat.</string>
+  <string name="models_get">Descarcă modelele (%1$d MB)</string>
+  <string name="models_search_installed">Modelul de căutare este instalat.</string>
+  <string name="models_missing_packs">Modelul de căutare este instalat. Pachete lipsă: %1$s.</string>
+  <string name="models_missing_full_bundle">Descărcări separate pentru aceste pachete nu sunt disponibile aici. Descarcă pachetul complet ca să le adaugi.</string>
+  <string name="models_get_full_bundle">Descarcă pachetul complet (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Fișierul descărcat nu a putut fi folosit. Modelul de căutare instalat rămâne intact.</string>
+  <string name="models_choose">Alege fișierul</string>
+  <string name="models_hint_choose">Ai deja fișierul? Alege-l de pe telefon.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> adaugă fișierul singur când se termină descărcarea, după ce permiți accesul la fișiere. Sau folosește Alege fișierul.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> adaugă fișierul singur când se termină descărcarea. Poți începe de acum.</string>
+  <string name="models_no_browser">Nu s-a găsit niciun browser pe acest telefon. Copiază fișierul pe telefon în alt mod, apoi alege-l aici.</string>
+  <string name="models_downloading">Se descarcă… %1$s până acum</string>
+  <string name="models_installing_pct">Se verifică și se adaugă modelele… %1$d%%</string>
+  <string name="models_installing">Se verifică și se adaugă modelele…</string>
+  <string name="models_cancel">Anulează</string>
+  <string name="models_done">Modelele sunt instalate. Căutarea este pregătită.</string>
+  <string name="models_done_already">Modelele sunt deja instalate.</string>
+  <string name="models_ok">OK</string>
+  <string name="models_free_question">Ștergi fișierul descărcat ca să eliberezi %1$s?</string>
+  <string name="models_free_yes">Da, șterge-l</string>
+  <string name="models_free_no">Nu, păstrează-l</string>
+  <string name="models_try_again">Încearcă din nou</string>
+  <string name="models_refused_wrong_class">Acest fișier este pentru alt tip de telefon. Folosește Descarcă modelele ca să îl iei pe cel potrivit acestui telefon.</string>
+  <string name="models_refused_damaged">Fișierul descărcat este deteriorat, așa că <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nu l-a folosit. Descarcă-l din nou și încearcă iar.</string>
+  <string name="models_refused_incomplete">Descărcarea nu s-a terminat. Atinge din nou butonul de descărcare ca browserul să o continue.</string>
+  <string name="models_refused_incomplete_progress">Au ajuns %1$d din %2$d MB.</string>
+  <string name="models_refused_unreadable">Fișierul nu a putut fi deschis. Verifică dacă este încă pe telefon, apoi încearcă din nou.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nu a putut confirma că fișierul este autentic, așa că nu l-a folosit. Folosește Descarcă modelele ca să îl descarci din nou.</string>
+  <string name="models_refused_older">Acest fișier este mai vechi decât modelele deja instalate pe telefon, așa că <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> le-a păstrat pe cele noi.</string>
+  <string name="models_refused_no_space">Nu este destul spațiu liber pe acest telefon. Eliberează cam %1$d MB, apoi încearcă din nou.</string>
+  <string name="models_refused_cancelled">Oprit. Nu s-a schimbat nimic.</string>
+  <string name="models_choice_title">Alege cât să descarci</string>
+  <string name="models_choice_standard">Standard: %1$d MB (recomandat)</string>
+  <string name="models_choice_standard_hint">Cea mai bună căutare în orice limbă, plus vorbire în videoclipuri și mesaje vocale.</string>
+  <string name="models_choice_save">Economisire date: %1$d MB</string>
+  <string name="models_choice_save_hint">Căutarea în engleză la fel de bună; căutarea de fotografii în luganda și swahili mai slabă; fără vorbire în videoclipuri și mesaje vocale. Poți adăuga restul mai târziu.</string>
+  <string name="models_choice_switch_standard">Folosește Standard (%1$d MB)</string>
+  <string name="models_choice_switch_save">Folosește Economisire date (%1$d MB)</string>
+  <string name="models_pack_title">Pachetul tău de modele</string>
+  <string name="models_pack_save_body">Ai pachetul Economisire date. Căutarea în engleză este la fel de bună; căutarea de fotografii în luganda și swahili este mai slabă, iar vorbirea din videoclipuri și mesaje vocale nu este citită.</string>
+  <string name="models_pack_standard_body">Ai pachetul Standard: cea mai bună căutare în orice limbă și vorbire în videoclipuri și mesaje vocale.</string>
+  <string name="models_pack_upgrade_note">Adăugarea pachetului Standard face ca <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> să îți recitească fișierele cu modelul mai bun. Lista ta de fișiere rămâne: căutarea după nume și analiza rapidă a fotografiilor funcționează între timp. Cuvintele din documente și capturi, precum și căutarea după sens, revin pe măsură ce fișierele sunt recitite, cel mai bine la încărcat.</string>
+  <string name="models_pack_get_standard">Descarcă pachetul Standard (%1$d MB)</string>
+  <string name="models_pack_upgraded">Pachetul Standard este instalat. Închide <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> și deschide-l din nou ca să începi să îl folosești. Apoi va reciti fișierele cu modelul mai bun. Numele fișierelor și căutarea rapidă de fotografii funcționează între timp; cuvintele din documente și capturi revin pe măsură ce fișierele sunt citite.</string>
+  <string name="models_update_title">Este disponibil un model mai bun</string>
+  <string name="models_update_body_reread">Adăugarea lui face ca <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> să îți recitească fișierele. Asta se întâmplă la încărcat, iar căutarea funcționează între timp.</string>
+  <string name="models_update_body_light">Adăugarea lui nu face ca <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> să îți recitească fișierele.</string>
+  <string name="models_update_get">Descarcă actualizarea (%1$d MB)</string>
+  <string name="models_update_not_now">Nu acum</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a rămas cu puțină memorie pentru această acțiune. Încearcă un dosar mai mic sau închide alte aplicații și încearcă din nou.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nu are permisiunea de a accesa unul dintre acele fișiere sau dosare.</string>
+  <string name="err_file_missing">Unul dintre acele fișiere a fost mutat sau șters înainte ca <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> să termine.</string>
+  <string name="err_disk_full">Acest spațiu de stocare este plin. Eliberează puțin loc și încearcă din nou.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> este ocupat cu actualizarea bibliotecii. Așteaptă o clipă și încearcă din nou.</string>
+  <string name="err_generic_action_failed">A apărut o problemă. Așteaptă o clipă și încearcă din nou.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Căutare vocală</string>
+  <string name="pack_speech_benefit">Găsește ce s-a spus în videoclipuri și mesaje vocale: fișierul corect apare primul în %1$d%% din cazuri față de %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Adaugă cam %1$d secundă pe minut de videoclip la citire. Doar vorbire în engleză deocamdată.</item>
+    <item quantity="few">Adaugă cam %1$d secunde pe minut de videoclip la citire. Doar vorbire în engleză deocamdată.</item>
+    <item quantity="other">Adaugă cam %1$d de secunde pe minut de videoclip la citire. Doar vorbire în engleză deocamdată.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Analiză rapidă pentru fotografii</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Face întreaga galerie căutabilă după sens în câteva minute în loc de ore: cam %1$s fotografie pe oră față de %2$d pe un telefon accesibil (căutări în engleză). Detaliul complet continuă să se completeze în fundal.</item>
+    <item quantity="few">Face întreaga galerie căutabilă după sens în câteva minute în loc de ore: cam %1$s fotografii pe oră față de %2$d pe un telefon accesibil (căutări în engleză). Detaliul complet continuă să se completeze în fundal.</item>
+    <item quantity="other">Face întreaga galerie căutabilă după sens în câteva minute în loc de ore: cam %1$s de fotografii pe oră față de %2$d pe un telefon accesibil (căutări în engleză). Detaliul complet continuă să se completeze în fundal.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Doar pentru căutări în engleză: căutările în alte limbi așteaptă citirea completă. Citirea completă este cu aproximativ %1$d%% mai lentă cât timp rulează și folosește puțină memorie în plus.</string>
+  <string name="pack_privacy_name">Estompează previzualizările private</string>
+  <string name="pack_privacy_benefit">Estompează previzualizarea mică a unei fotografii care pare privată (nuditate, lenjerie), ca o privire peste umăr să vadă mai puțin. Atinge previzualizarea ca să o arăți. Doar estompează: nimic nu este ascuns sau mutat din rezultate.</string>
+  <string name="pack_privacy_cost">Poate greși în ambele sensuri, iar fotografiile medicale (o erupție, o mamă care alăptează) pot fi estompate. Citește fotografiile în fundal la încărcat și încetinește citirea completă cu aproximativ %1$d%% cât timp rulează.</string>
+  <string name="pack_privacy_recommended">Recomandat dacă folosești panoul de căutare rapidă</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> nu intră niciodată online, așa că nu poate descărca asta singur. Ia fișierul %1$s (%2$s) de la Crane AI Labs și copiază-l în dosarul Descărcări al telefonului. Apoi atinge Instalează: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> îl verifică și îl adaugă. Poți șterge fișierul .zip după aceea.</string>
+  <string name="pack_how_to_add_play">Google Play va livra %1$s (%2$s) când atingi Instalează. Nu mai trebuie să faci nimic altceva.</string>
+  <string name="notif_channel_name">Învățarea telefonului</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> îți învață telefonul</string>
+  <string name="notif_getting_ready">Se pregătește…</string>
+  <string name="notif_reading_photo">Se citește o fotografie</string>
+  <string name="notif_reading_screenshot">Se citește o captură de ecran</string>
+  <string name="notif_reading_video">Se citește un videoclip</string>
+  <string name="notif_reading_document">Se citește un document</string>
+  <string name="notif_reading_recording">Se citește o înregistrare</string>
+  <string name="notif_reading_file">Se citește un fișier</string>
+  <string name="notif_waiting_polite">Așteaptă cât timp folosești telefonul</string>
+  <string name="notif_waiting_other_app">Așteaptă cât timp folosești altă aplicație</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Se deschide indexul</string>
+  <string name="index_opening_detail">Rezultatele vor apărea când indexul este pregătit.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nu a putut deschide indexul; se reîncearcă</string>
+  <string name="open_problem_busy">Alt proces îl folosește. Va încerca din nou imediat.</string>
+  <string name="open_problem_storage_full">Spațiul de stocare al telefonului este plin. Va încerca din nou imediat.</string>
+  <string name="open_problem_io">Telefonul nu l-a putut citi. Va încerca din nou imediat.</string>
+  <string name="open_problem_memory">Telefonul nu are destulă memorie. Va încerca din nou imediat.</string>
+  <string name="open_problem_other">Va încerca din nou imediat.</string>
+  <string name="open_problem_detail">Rezultatele tale anterioare sunt în siguranță și nimic nu s-a șters. Încearcă singur din nou sau atinge Încearcă din nou.</string>
+  <string name="keep_action">Continuă învățarea acum</string>
+  <string name="keep_action_hint">Ține ecranul aprins, cu luminozitate redusă, ca <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> să învețe cât nu folosești telefonul. Cel mai bine la încărcat. Telefonul rămâne deblocat cât rulează, așa că fă asta doar într-un loc de încredere.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> îți învață fișierele</string>
+  <string name="keep_counts">%1$s din %2$s fișiere înțelese</string>
+  <string name="keep_time_left">Timp rămas: %1$s</string>
+  <string name="keep_time_unknown">Se estimează cât durează</string>
+  <string name="keep_charging">Se încarcă</string>
+  <string name="keep_on_battery">Nu se încarcă. Merge mai repede la încărcător.</string>
+  <string name="keep_unlocked">Ecranul rămâne aprins și telefonul deblocat cât timp <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> învață. Lasă-l doar într-un loc de încredere.</string>
+  <string name="keep_tap_to_stop">Atinge oriunde pentru a opri</string>
+  <string name="keep_stop_done_title">Totul este gata</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> a învățat toate fișierele tale. Căutarea le cunoaște acum.</string>
+  <string name="keep_stop_battery_title">Oprit: bateria este descărcată</string>
+  <string name="keep_stop_battery">Bateria este sub 20 la sută. Conectează încărcătorul, apoi pornește din nou din ecranul de progres.</string>
+  <string name="keep_stop_hot_title">Oprit: telefonul este cald</string>
+  <string name="keep_stop_hot">Telefonul s-a încălzit prea tare, așa că <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> s-a oprit să îl lase să se răcească. Poți porni din nou mai târziu.</string>
+  <string name="keep_stop_unplugged_title">Oprit: încărcătorul a fost scos</string>
+  <string name="keep_stop_unplugged">Conectează din nou încărcătorul, apoi pornește din ecranul de progres.</string>
+  <string name="keep_stop_charger_title">Se așteaptă încărcătorul</string>
+  <string name="keep_stop_charger">Pe baterie, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> face doar partea ușoară, iar aceea este gata. Conectează încărcătorul, apoi pornește din nou.</string>
+  <string name="keep_stop_paused_title">Oprit: învățarea este în pauză</string>
+  <string name="keep_stop_paused">Deschide ecranul de progres în <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ca să vezi motivul și să continui.</string>
+  <string name="keep_screen_will_sleep">Ecranul se va stinge acum singur, ca de obicei.</string>
+  <string name="keep_close">Închide</string>
+  <string name="section_photos_videos_count">Fotografii și videoclipuri (%1$d)</string>
+  <string name="scope_add_files">Adaugă fișiere</string>
+  <string name="scope_added_files_one">S-a adăugat 1 dosar din fișierele selectate</string>
+  <string name="scope_added_files_many">S-au adăugat %1$d dosare din fișierele selectate</string>
+  <string name="scope_added_files_partial">S-au adăugat %1$d dosar(e); %2$d fișier(e) neacceptate sau din cloud au fost omise.</string>
+  <string name="scope_add_files_bad">Nu s-a putut citi dosarul acelor fișiere. Alege fișiere stocate pe acest dispozitiv, nu elemente doar din cloud.</string>
+  <string name="action_more_for_file">Mai multe acțiuni pentru %1$s</string>
+  <string name="action_open_containing_folder">Deschide dosarul care îl conține</string>
+  <string name="action_copy_file_path">Copiază calea fișierului</string>
+  <string name="action_open_with">Deschide cu…</string>
+  <string name="snack_path_copied">Calea fișierului a fost copiată</string>
+  <string name="snack_no_folder_app">Nu s-a găsit niciun manager de fișiere pentru a deschide acest dosar.</string>
+  <string name="report_copy">Copiază raportul</string>
+  <string name="report_copied">Raport copiat</string>
+  <string name="player_play">Redă</string>
+  <string name="player_pause">Pauză</string>
+  <string name="player_rewind_10">Înapoi 10 secunde</string>
+  <string name="player_forward_10">Înainte 10 secunde</string>
+  <string name="player_jump_match">Sari la %1$s</string>
+  <string name="player_open_external">Deschide în aplicație</string>
+  <string name="player_error">Acest fișier nu a putut fi redat aici.</string>
+  <string name="player_loading">Se încarcă redarea…</string>
+  <string name="player_seek_position">Poziția de redare</string>
+  <string name="action_preview">Previzualizează</string>
+  <string name="action_show_preview">Arată previzualizarea</string>
+  <string name="preview_loading">Se încarcă previzualizarea…</string>
+  <string name="preview_unavailable">Previzualizarea nu este disponibilă pentru acest fișier.</string>
+  <string name="preview_empty">Acest fișier este gol.</string>
+  <string name="preview_truncated">Se arată primele %1$d rânduri</string>
+  <string name="preview_bytes_truncated">Se arată prima parte a acestui fișier</string>
+  <string name="preview_rows_cols">%1$d rânduri · %2$d coloane</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> este blocat</string>
+  <string name="lock_body">Deblochează cu amprenta, fața, codul PIN sau modelul telefonului.</string>
+  <string name="lock_button">Deblochează</string>
+  <string name="quick_device_locked">Deblochează telefonul ca să cauți.</string>
+  <string name="lock_prompt_title">Deblochează <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Folosește blocarea ecranului telefonului</string>
+  <string name="settings_section_privacy">Confidențialitate</string>
+  <string name="privacy_lock_title">Blochează <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Cere amprenta, fața, codul PIN sau modelul înainte de a arăta ceva.</string>
+  <string name="privacy_lock_needs_screen_lock">Setează mai întâi o blocare a ecranului pe telefon (Setări → Securitate). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> folosește aceeași deblocare.</string>
+  <string name="privacy_lock_on_prompt">Activează blocarea <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Dezactivează blocarea <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Blochează din nou după</string>
+  <string name="privacy_lock_after_now">De fiecare dată</string>
+  <string name="privacy_lock_after_minutes">%1$d min</string>
+  <string name="privacy_lock_after_hint">Cât timp poate rămâne <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> în fundal înainte să ceară din nou deblocarea. Se blochează și când se oprește ecranul.</string>
+  <string name="privacy_recents_title">Ascunde <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> în aplicațiile recente</string>
+  <string name="privacy_recents_hint">Cardul <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> devine alb în lista de aplicații recente. Compromis: sunt blocate și capturile de ecran din <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="privacy_show_title">Arată rezultatele sensibile</string>
+  <string name="privacy_show_hint">Dezactivat: fișierele marcate ca sensibile și cele din dosare private nu apar în rezultate și în panoul rapid până nu le deblochezi.</string>
+  <string name="privacy_show_prompt">Arată rezultatele sensibile</string>
+  <string name="privacy_pin_note">Oricine știe PIN-ul telefonului tău poate arăta rezultatele sensibile. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nu are un PIN propriu.</string>
+  <string name="privacy_no_screen_lock_note">Telefonul tău nu are blocare de ecran, așa că oricine îl ține poate deschide <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> și vedea totul. Setează o blocare de ecran ca să îl protejezi.</string>
+  <string name="privacy_folders_title">Dosare private</string>
+  <string name="privacy_folders_hint">Tot ce este într-un dosar privat este tratat ca sensibil. Spre deosebire de dosarele excluse, este totuși citit, ca să îl poți căuta după deblocare.</string>
+  <string name="privacy_folders_empty">Niciun dosar privat.</string>
+  <string name="privacy_folders_add">Adaugă dosar privat</string>
+  <string name="privacy_folders_bad">Acel dosar nu poate fi marcat ca privat. Alege un dosar din stocarea principală a telefonului.</string>
+  <string name="privacy_folders_remove">Nu mai trata %1$s ca privat</string>
+  <string name="privacy_folders_remove_prompt">Scoate dosarul din private</string>
+  <string name="onb_lock_title">Blochează <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (opțional)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> poate cere amprenta, fața, PIN-ul sau modelul telefonului înainte să arate ceva, ca altcineva care îți ține telefonul să nu poată căuta în el. Poți schimba asta în Setări.</string>
+  <string name="onb_lock_action">Activează blocarea</string>
+  <string name="onb_lock_on">Blocarea este activată</string>
+  <string name="onb_lock_no_screen_lock">Telefonul tău nu are încă blocare de ecran. Setează una în Setările telefonului ca să folosești asta.</string>
+  <string name="privacy_hidden_chip">%1$d ascunse</string>
+  <string name="privacy_hidden_action">Arată</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">%1$d rezultat sensibil este ascuns. Atinge de două ori pentru a debloca și a-l arăta.</item>
+    <item quantity="few">%1$d rezultate sensibile sunt ascunse. Atinge de două ori pentru a debloca și a le arăta.</item>
+    <item quantity="other">%1$d de rezultate sensibile sunt ascunse. Atinge de două ori pentru a debloca și a le arăta.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Rezultate sensibile afișate</string>
+  <string name="privacy_shown_action">Ascunde</string>
+  <string name="privacy_reveal_title">Arată rezultatele sensibile</string>
+  <string name="privacy_reveal_subtitle">Folosește blocarea ecranului telefonului</string>
+  <string name="action_mark_sensitive">Marchează sensibil</string>
+  <string name="action_unmark_sensitive">Nu e sensibil</string>
+  <string name="snack_marked_sensitive">Marcat ca sensibil. Acum este ascuns din rezultate.</string>
+  <string name="snack_unmarked_sensitive">Nu mai este sensibil.</string>
+  <string name="sensitive_share_title">Distribui un element sensibil?</string>
+  <string name="sensitive_share_body">L-ai marcat ca sensibil. Oricine îl primește îl poate păstra și trimite mai departe.</string>
+  <string name="sensitive_share_confirm">Distribuie</string>
+  <string name="sensitive_copy_title">Copiezi un element sensibil?</string>
+  <string name="sensitive_copy_body">L-ai marcat ca sensibil. Orice aplicație în care îl lipești primește fișierul în sine.</string>
+  <string name="sensitive_copy_confirm">Copiază</string>
+  <string name="sensitive_cancel">Anulează</string>
+  <string name="settings_section_previews">Previzualizări</string>
+  <string name="settings_blur_title">Estompează previzualizările private</string>
+  <string name="settings_blur_hint">Automat, deci poate greși. Doar imaginea mică este estompată; fișierul este găsit în continuare. Atinge ochiul ca să o vezi.</string>
+  <string name="settings_blur_panel_title">Estompează în căutarea rapidă</string>
+  <string name="settings_blur_panel_hint">Automat, deci poate greși. Activat implicit aici, deoarece panoul se deschide peste alte aplicații. Afișarea unei imagini necesită telefonul deblocat.</string>
+  <string name="settings_blur_needs_pack">Necesită extensia „Estompează previzualizările private” de mai jos. Până nu este adăugată, nimic nu este estompat.</string>
+  <string name="action_show_picture">Arată imaginea</string>
+  <string name="preview_hidden">previzualizare ascunsă, poate fi privată</string>
+  <string name="preview_checking">previzualizare ascunsă până la verificare</string>
+  <string name="quick_unlock_to_show">Deblochează telefonul ca să vezi această imagine.</string>
+  <string name="quick_name">Căutare rapidă</string>
+  <string name="quick_shortcut_long">Căutare rapidă în fișierele tale</string>
+  <string name="quick_widget_hint">Caută în fișierele tale</string>
+  <string name="quick_widget_description">O bară de căutare care deschide căutarea rapidă <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> peste aplicația în care te afli.</string>
+  <string name="quick_hint">Caută în fișierele tale</string>
+  <string name="quick_close">Închide căutarea rapidă</string>
+  <string name="quick_clear">Șterge</string>
+  <string name="quick_nothing">Nimic găsit pentru „%1$s”.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> încă îți învață fișierele, așa că asta se poate schimba.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nu ți-a citit încă fișierele. Deschide <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ca să începi.</string>
+  <string name="quick_open_findr">Deschide <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Se caută după sens…</string>
+  <string name="quick_copied">Copiat. Lipește-l în chat.</string>
+  <string name="quick_copy_failed">Nu s-a putut copia acest fișier.</string>
+  <string name="quick_no_app">Nicio aplicație nu poate deschide acest fișier.</string>
+  <string name="quick_add_tile_title">Adaugi Căutare rapidă în setările rapide?</string>
+  <string name="quick_add_tile_body">Astfel poți căuta în fișiere din orice aplicație cu două glisări.</string>
+  <string name="quick_add_tile_yes">Adaugă dală</string>
+  <string name="quick_add_tile_no">Nu acum</string>
+  <string name="quick_widget_hint_expanded">Caută fotografii, PDF-uri, voce…</string>
+  <string name="quick_widget_chip_photos">Foto</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Capturi</string>
+  <string name="quick_widget_chip_voice">Voce</string>
+  <string name="quick_widget_chip_video">Video</string>
+  <string name="quick_full_app">Aplicația completă</string>
+  <string name="quick_settings_card_title">Caută de pe ecranul principal</string>
+  <string name="quick_settings_card_body">Adaugă o bară de căutare pe ecranul principal ca să găsești fotografii, bonuri și notițe din orice aplicație.</string>
+  <string name="quick_settings_add_widget">Adaugă pe ecranul principal</string>
+  <string name="quick_settings_add_tile">Adaugă dala în Setări rapide</string>
+  <string name="quick_settings_pin_manual_hint">Apasă lung pe ecranul principal, deschide Widgeturi și alege <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Verifică ecranul principal pentru a plasa bara de căutare.</string>
+  <string name="quick_settings_tile_added">Dala Căutare rapidă a fost adăugată.</string>
+  <string name="quick_share_action">Distribuie</string>
+  <string name="quick_calc_label">Rezultat</string>
+  <string name="quick_calc_copy">Copiază</string>
+  <string name="quick_calc_copied">Copiat</string>
+  <string name="settings_storage_remove_named">Elimină <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Arată textul complet pentru <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Ascunde textul complet pentru <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Problemă</string>
+  <string name="action_find_similar">Găsește similare</string>
+  <string name="action_find_similar_help">Găsește similare arată fotografii care seamănă cu aceasta.</string>
+  <string name="similar_chip">Similar cu %1$s</string>
+  <string name="similar_remove">Oprește căutarea de similare</string>
+  <string name="similar_nothing_body">Nimic din fișierele tale nu seamănă încă cu %1$s.</string>
+  <string name="sort_best">Cea mai bună potrivire</string>
+  <string name="sort_newest">Data modificării (cele mai noi)</string>
+  <string name="sort_oldest">Data modificării (cele mai vechi)</string>
+  <string name="sort_created_newest">Data creării (cele mai noi)</string>
+  <string name="sort_created_oldest">Data creării (cele mai vechi)</string>
+  <string name="sort_largest">Cele mai mari</string>
+  <string name="sort_smallest">Cele mai mici</string>
+  <string name="sort_name">De la A la Z</string>
+  <string name="sort_chip_best">Potrivire</string>
+  <string name="sort_chip_newest">Cele mai noi</string>
+  <string name="sort_chip_oldest">Cele mai vechi</string>
+  <string name="sort_chip_created_newest">Creat</string>
+  <string name="sort_chip_created_oldest">Creat</string>
+  <string name="sort_chip_largest">Cele mai mari</string>
+  <string name="sort_chip_smallest">Cele mai mici</string>
+  <string name="sort_chip_name">Nume</string>
+  <string name="sort_group">Sortează după</string>
+  <string name="subtype_group">Tip fișier</string>
+  <string name="subtype_all">Toate tipurile</string>
+  <string name="subtype_remove">Elimină filtrul de tip fișier</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Text &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Text / MD</string>
+  <string name="subtype_code_menu">Cod &amp; Date (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Cod / Date</string>
+  <string name="view_mode_group">Mod de vizualizare</string>
+  <string name="view_grid">Grilă</string>
+  <string name="view_list">Listă</string>
+  <string name="label_modified_short">Mod. %1$s</string>
+  <string name="label_created_short">Creat %1$s</string>
+  <string name="date_any_time">Dată</string>
+  <string name="date_group">Dată</string>
+  <string name="date_today">Astăzi</string>
+  <string name="date_yesterday">Ieri</string>
+  <string name="date_this_week">Săptămâna aceasta</string>
+  <string name="date_last_week">Săptămâna trecută</string>
+  <string name="date_this_month">Luna aceasta</string>
+  <string name="date_last_month">Luna trecută</string>
+  <string name="date_this_year">Anul acesta</string>
+  <string name="date_last_year">Anul trecut</string>
+  <string name="date_weekend">Weekendul trecut</string>
+  <string name="date_last_night">Noaptea trecută</string>
+  <string name="date_this_morning">Azi dimineață</string>
+  <string name="date_this_afternoon">Azi după-amiază</string>
+  <string name="date_this_evening">Azi seară</string>
+  <string name="date_yesterday_morning">Ieri dimineață</string>
+  <string name="date_yesterday_afternoon">Ieri după-amiază</string>
+  <string name="date_yesterday_evening">Ieri seară</string>
+  <string name="date_pick_range">Alege datele…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Elimină filtrul de dată</string>
+  <string name="date_from_words">%1$s, din cuvintele căutate</string>
+  <string name="date_picker_title">Alege prima și ultima zi</string>
+  <string name="date_picker_ok">Aplică</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Ultima %d zi</item>
+    <item quantity="few">Ultimele %d zile</item>
+    <item quantity="other">Ultimele %d de zile</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Ultima %d săptămână</item>
+    <item quantity="few">Ultimele %d săptămâni</item>
+    <item quantity="other">Ultimele %d de săptămâni</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Ultima %d lună</item>
+    <item quantity="few">Ultimele %d luni</item>
+    <item quantity="other">Ultimele %d de luni</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Ultimul %d an</item>
+    <item quantity="few">Ultimii %d ani</item>
+    <item quantity="other">Ultimii %d de ani</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">acum %d zi</item>
+    <item quantity="few">acum %d zile</item>
+    <item quantity="other">acum %d de zile</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">acum %d săptămână</item>
+    <item quantity="few">acum %d săptămâni</item>
+    <item quantity="other">acum %d de săptămâni</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">acum %d lună</item>
+    <item quantity="few">acum %d luni</item>
+    <item quantity="other">acum %d de luni</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">acum %d an</item>
+    <item quantity="few">acum %d ani</item>
+    <item quantity="other">acum %d de ani</item>
+  </plurals>
+  <string name="action_select">Selectează</string>
+  <plurals name="select_count">
+    <item quantity="one">%d selectat</item>
+    <item quantity="few">%d selectate</item>
+    <item quantity="other">%d selectate</item>
+  </plurals>
+  <string name="select_all">Selectează tot</string>
+  <string name="select_none">Deselectează tot</string>
+  <string name="select_exit">Oprește selecția</string>
+  <string name="select_share_limit">Poți distribui până la %d fișiere odată.</string>
+  <string name="sensitive_share_body_many">Unele dintre acestea sunt marcate ca sensibile. Oricine le primește le poate păstra și trimite mai departe.</string>
+  <string name="sensitive_copy_body_many">Unele dintre acestea sunt marcate ca sensibile. Orice aplicație în care le lipești primește fișierele în sine.</string>
+  <string name="snack_marked_sensitive_many">Marcate ca sensibile. Acum sunt ascunse din rezultate.</string>
+  <string name="snack_unmarked_sensitive_many">Marcaj eliminat. Pot apărea din nou în rezultate.</string>
+  <string name="nothing_in_dates">Nimic găsit în %1$s. Încearcă altă dată.</string>
+  <string name="pack_speech_lg_name">Vorbire în luganda</string>
+  <string name="pack_speech_nyn_name">Vorbire în runyankole</string>
+  <string name="pack_speech_ach_name">Vorbire în acholi</string>
+  <string name="pack_speech_sw_name">Vorbire în swahili</string>
+  <string name="pack_speech_xog_name">Vorbire în lusoga (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Swahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Găsește ce s-a spus în mesajele vocale și videoclipurile în %1$s, pe care căutarea vocală în engleză nu o poate citi. În testele noastre, mesajul vocal potrivit a apărut primul în %2$d%% din cazuri, față de %3$d%% fără ea.</string>
+  <string name="pack_speech_language_cost">Citește vorbirea care nu este în engleză a doua oară, așa că acele fișiere durează mai mult și nu este perfect: pot apărea unele cuvinte greșite. Vorbirea în engleză se citește exact ca înainte. Câte o limbă de vorbire odată; folosește memorie în plus doar cât lucrează.</string>
+  <string name="switch_on">Activat</string>
+  <string name="switch_off">Dezactivat</string>
+  <string name="language_title">Alege limba ta</string>
+  <string name="language_intro">Ecranele <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vor fi în această limbă. O poți schimba mai târziu în Setări.</string>
+  <string name="language_system">Limba telefonului</string>
+  <string name="language_system_hint">Urmează setările telefonului tău</string>
+  <string name="language_preview">Previzualizare</string>
+  <string name="settings_language">Limbă</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">%1$d până acum · sensul într-o clipă</item>
+    <item quantity="few">%1$d până acum · sensul într-o clipă</item>
+    <item quantity="other">%1$d până acum · sensul într-o clipă</item>
+  </plurals>
+  <string name="search_status_words">Cuvinte acum · sensul într-o clipă</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d găsit</item>
+    <item quantity="few">%1$d găsite</item>
+    <item quantity="other">%1$d găsite</item>
+  </plurals>
+  <string name="action_share_file">Distribuie %1$s</string>
+  <string name="action_copy_file">Copiază %1$s</string>
+  <string name="preview_hidden_words">Pare privat · atinge pentru a vedea</string>
+  <string name="preview_checking_words">Se verifică · atinge pentru a vedea</string>
+  <string name="filter_group">Ce fișiere să arate</string>
+  <string name="typing_learning">Încă învață: %1$s din %2$s · pot apărea mai multe rezultate</string>
+  <string name="typing_learning_charger">Încă învață: %1$s din %2$s · restul la încărcat</string>
+  <string name="typing_learning_paused">A învățat %1$s din %2$s până acum · pot apărea mai multe rezultate</string>
+  <string name="settings_colours">Culori</string>
+  <string name="colours_sunlight">Lumină solară</string>
+  <string name="colours_sunlight_hint">Hârtie caldă și un singur galben, ușor de citit în soare puternic.</string>
+  <string name="colours_wallpaper">Culorile fundalului</string>
+  <string name="colours_wallpaper_hint">Preia culorile de pe fundalul tău și se schimbă odată cu el.</string>
+  <string name="settings_brightness">Luminos sau întunecat</string>
+  <string name="strip_group">Cadre din videoclip în jur de %1$s</string>
+  <string name="strip_open_at">Deschide videoclipul la %1$s</string>
+  <string name="strip_open_at_match">Deschide videoclipul la %1$s, momentul găsit</string>
+  <string name="strip_peek_label">Arată cadre în jurul acestui moment</string>
+  <string name="strip_peek_around">În jur de %1$s</string>
+  <string name="strip_peek_hint">Atinge un cadru ca să deschizi videoclipul la acel moment.</string>
+</resources>

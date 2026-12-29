@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Document</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Foto</string>
+  <string name="kind_screenshot">Schermafbeelding</string>
+  <string name="kind_video">Video</string>
+  <string name="kind_audio">Audio</string>
+  <string name="kind_other">Bestand</string>
+  <string name="filter_all">Alles</string>
+  <string name="filter_photos">Foto\'s</string>
+  <string name="filter_screenshots">Schermafbeeldingen</string>
+  <string name="filter_videos">Video\'s</string>
+  <string name="filter_documents">Documenten</string>
+  <string name="filter_audio">Audio</string>
+  <string name="kind_plural_screenshots">Schermafbeeldingen</string>
+  <string name="kind_plural_photos">Foto\'s</string>
+  <string name="kind_plural_documents">Documenten en pdf\'s</string>
+  <string name="kind_plural_videos">Video\'s</string>
+  <string name="kind_plural_audio">Audio</string>
+  <string name="section_photos_videos">Foto\'s en video\'s</string>
+  <string name="section_documents_text">Documenten en tekst</string>
+  <string name="section_recent_documents">Recente documenten</string>
+  <string name="section_recent_photos_videos">Recente foto\'s en video\'s</string>
+  <string name="badge_page">p. %1$d</string>
+  <string name="badge_at_time">op %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d pagina</item>
+    <item quantity="other">%d pagina\'s</item>
+  </plurals>
+  <string name="action_open">Openen</string>
+  <string name="action_share">Delen</string>
+  <string name="action_copy">Kopiëren</string>
+  <string name="action_show_folder">Toon in map</string>
+  <string name="action_more">Meer acties</string>
+  <string name="snack_copied">Gekopieerd</string>
+  <string name="meter_title_not_started">Nog niet aan het lezen</string>
+  <string name="meter_title_scanning">Je telefoon doorzoeken</string>
+  <string name="meter_title_indexing">Je bestanden leren kennen</string>
+  <string name="meter_title_needs_models">Wachten op de zoekmodellen</string>
+  <string name="meter_title_up_to_date">Helemaal bijgewerkt</string>
+  <string name="meter_title_error">Er ging iets mis</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> begint zodra het je bestanden kan zien.</string>
+  <string name="meter_sub_scanning">Tot nu toe %1$s bestanden gevonden.</string>
+  <string name="meter_sub_names_first">Eerst namen en woorden, zodat je al kunt zoeken.</string>
+  <string name="meter_sub_progress_eta">%1$s van %2$s begrepen · nog ongeveer %3$s</string>
+  <string name="meter_sub_progress_estimating">%1$s van %2$s begrepen · tijd inschatten</string>
+  <string name="meter_sub_needs_charger">Namen en woorden nu. Zoeken op betekenis start tijdens het opladen.</string>
+  <string name="meter_sub_needs_models">Namen en woorden werken nu al. Betekenis start zodra de modellen op je telefoon staan.</string>
+  <string name="meter_sub_reembed">Foto\'s bijwerken voor het nieuwe model: %1$s van %2$s. Zoeken blijft werken.</string>
+  <string name="meter_sub_reembed_eta">Foto\'s bijwerken voor het nieuwe model: %1$s van %2$s · nog ongeveer %3$s</string>
+  <string name="meter_sub_reembed_battery">Foto\'s bijwerken voor het nieuwe model: %1$s van %2$s. De rest gaat door tijdens het opladen.</string>
+  <string name="meter_sub_light_reading">Je foto\'s snel lezen om vlug te zoeken. Volledige kwaliteit volgt tijdens het opladen.</string>
+  <string name="meter_sub_light_done">Alles is nu doorzoekbaar. Volledige kwaliteit volgt tijdens het opladen.</string>
+  <string name="meter_sub_paused">%1$s van %2$s begrepen. Zoeken werkt nog steeds.</string>
+  <string name="meter_sub_up_to_date">%1$s bestanden klaar om te doorzoeken.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">%1$s bestanden klaar om te doorzoeken. %2$d kon niet worden gelezen, maar je vindt het nog wel op naam.</item>
+    <item quantity="other">%1$s bestanden klaar om te doorzoeken. %2$d konden niet worden gelezen, maar je vindt ze nog wel op naam.</item>
+  </plurals>
+  <string name="meter_sub_error">Tik voor details.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d procent begrepen.</string>
+  <string name="meter_open_details">Leesdetails tonen</string>
+  <string name="pause_not_charging">Wachten op de oplader</string>
+  <string name="pause_not_charging_detail">Alles op volledige kwaliteit lezen kost veel batterij, dus doet <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dat deel tijdens het opladen. Zoeken werkt intussen gewoon.</string>
+  <string name="pause_too_hot">Afkoelen</string>
+  <string name="pause_too_hot_detail">De telefoon is warm, dus neemt <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> even pauze om hem te beschermen. Het gaat vanzelf verder zodra de telefoon is afgekoeld.</string>
+  <string name="pause_battery_low">Batterij bijna leeg</string>
+  <string name="pause_battery_low_detail">De batterij is onder de 30%%, dus leest <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> alleen namen en woorden om stroom te besparen. Het gaat vanzelf verder zodra de telefoon oplaadt.</string>
+  <string name="pause_user">Door jou gepauzeerd</string>
+  <string name="pause_user_detail">Lezen is gepauzeerd. Zoeken werkt nog steeds op wat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tot nu toe heeft geleerd.</string>
+  <string name="pause_no_permission">Toegang tot je bestanden nodig</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan je bestanden pas zien als je toegang tot alle bestanden toestaat. Het leest ze alleen en verandert nooit iets.</string>
+  <string name="pause_storage_low">Opslag van telefoon bijna vol</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> heeft een beetje ruimte nodig voor de index. Maak wat ruimte vrij, dan gaat het verder.</string>
+  <string name="action_pause">Pauzeren</string>
+  <string name="action_resume">Hervatten</string>
+  <string name="action_read_on_battery">Toch op batterij lezen</string>
+  <string name="action_allow_access">Toegang toestaan</string>
+  <string name="action_free_space">Ruimte vrijmaken</string>
+  <string name="action_retry">Opnieuw proberen</string>
+  <string name="eta_under_minute">minder dan een minuut</string>
+  <string name="eta_minutes">%d min</string>
+  <string name="eta_hours_single">%d u</string>
+  <string name="eta_hours_range">%1$d tot %2$d u</string>
+  <string name="eta_while_charging">%1$s aan de oplader</string>
+  <string name="sheet_title">Je bestanden lezen</string>
+  <string name="sheet_detail_up_to_date">Elk bestand dat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan zien is klaar. Nieuwe bestanden worden automatisch meegenomen.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> maakt een lijst van je bestanden. Dit duurt een minuut of twee.</string>
+  <string name="sheet_detail_light_on_battery">Namen en woorden worden nu gelezen en foto\'s krijgen een snelle blik, zodat zoeken al werkt. Volledige kwaliteit, voor de beste resultaten, volgt tijdens het opladen.</string>
+  <string name="sheet_detail_needs_charger">Namen en woorden worden nu gelezen, dus zoeken werkt al. Begrijpen waar foto\'s en documenten over gaan begint zodra de telefoon oplaadt.</string>
+  <string name="sheet_detail_needs_models">Namen en woorden worden nu gelezen, dus zoeken werkt al. Begrijpen waar foto\'s en documenten over gaan begint zodra de zoekmodellen op de telefoon staan. Opladen start dit nog niet eerder.</string>
+  <string name="sheet_detail_indexing">Namen en woorden komen eerst, dus zoeken werkt bijna meteen. Begrijpen waar foto\'s en documenten over gaan duurt langer en gaat het best \'s nachts aan de oplader.</string>
+  <string name="sheet_detail_error">Het lezen is onverwacht gestopt. Je eerdere resultaten zijn veilig.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> is nog niet begonnen met lezen.</string>
+  <string name="sheet_by_kind">Per soort bestand</string>
+  <string name="sheet_reading_now">Nu aan het lezen</string>
+  <string name="sheet_resumes_by_itself">Gaat vanzelf verder zodra dit is opgelost.</string>
+  <string name="level_searchable">Doorzoekbaar op naam en woorden</string>
+  <string name="level_searchable_hint">Snel. Vind een bestand op wat erin staat geschreven.</string>
+  <string name="level_understood">Begrepen op betekenis</string>
+  <string name="level_understood_hint">Langzamer. Vind een bestand op waar het over gaat.</string>
+  <string name="level_quicklook">Snelle blik: foto\'s en video\'s</string>
+  <string name="level_quicklook_hint">Snel. Een kleiner model vindt foto\'s op wat erop staat, bij Engelse zoekopdrachten. Volledige kwaliteit vervangt dit zodra elke foto is begrepen.</string>
+  <string name="meter_quicklook">Snelle blik: %1$s van %3$s foto\'s · Volledig detail: %2$s van %3$s</string>
+  <string name="level_a11y">%1$s: %2$s van %3$s</string>
+  <string name="count_of">%1$s van %2$s</string>
+  <string name="stat_time_left">Resterende tijd</string>
+  <string name="stat_speed">Snelheid</string>
+  <string name="stat_index_size">Grootte van index</string>
+  <string name="stat_model_size">Grootte van model</string>
+  <string name="stat_when_charging">Start aan de oplader</string>
+  <string name="stat_estimating">Berekenen</string>
+  <string name="stat_measuring">Meten</string>
+  <string name="stat_done">Klaar</string>
+  <string name="stat_rate_value">%1$s bestanden/u</string>
+  <string name="onb_next">Volgende</string>
+  <string name="onb_back">Terug</string>
+  <string name="onb_start">Start <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> heeft toegang tot alle bestanden nodig om te starten</string>
+  <string name="onb_allow_access">Bestandstoegang toestaan</string>
+  <string name="onb_page_of">Stap %1$d van %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vindt je documenten, foto\'s en schermafbeeldingen op wat ze zeggen en laten zien.</string>
+  <string name="welcome_point_ai_body">De AI die je bestanden begrijpt draait op deze telefoon. Niets wordt naar een server gestuurd.</string>
+  <string name="welcome_point_reads_title">Leest alleen je bestanden</string>
+  <string name="welcome_point_reads_body">Het wijzigt, verplaatst of verwijdert nooit iets. Je kunt alles wat het heeft geleerd op elk moment verwijderen.</string>
+  <string name="onb_choose_folders">Mappen kiezen</string>
+  <string name="onb1_eyebrow">Privé vanaf de basis</string>
+  <string name="onb1_title">Je bestanden verlaten deze telefoon nooit.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vindt documenten, pdf\'s, schermafbeeldingen, foto\'s, memes en video\'s op wat ze zeggen en laten zien. Alles gebeurt hier, op deze telefoon.</string>
+  <string name="onb1_point_internet_title">Geen internettoegang</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan überhaupt geen verbinding met internet maken. Android zelf voorkomt dat er iets wordt verstuurd.</string>
+  <string name="onb1_point_model_title">De AI woont op je telefoon</string>
+  <string name="onb1_point_model_body">Het model dat je bestanden begrijpt, EmbeddingGemma 2 van Google, draait op deze telefoon. Niets wordt naar een server gestuurd om begrepen te worden.</string>
+  <string name="onb1_point_delete_title">Jij hebt de controle</string>
+  <string name="onb1_point_delete_body">Sla elke gewenste map over, of verwijder alles wat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> heeft geleerd, wanneer je maar wilt.</string>
+  <string name="onb2_eyebrow">Wat er daarna gebeurt</string>
+  <string name="onb2_title">Zoeken werkt binnen minuten. Begrijpen duurt een nacht.</string>
+  <string name="onb2_step1_title">Binnen een paar minuten</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> maakt een lijst van je bestanden en leert hun namen en de woorden erin. Je kunt meteen zoeken.</string>
+  <string name="onb2_step2_title">In de uren daarna</string>
+  <string name="onb2_step2_body">Daarna leert het waar elke foto en elk document over gaat, zodat een zoekopdracht als “bonnetje schoolgeld” het juiste bestand vindt, zelfs als die woorden er niet in staan. Voor een telefoon is dat traag werk.</string>
+  <string name="onb2_step3_title">Vooral tijdens het opladen</string>
+  <string name="onb2_step3_body">Om je batterij te sparen doet <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> het langzame deel aan de oplader. Laat hem één nacht opladen. Je kunt de voortgang volgen, pauzeren of dit altijd aanpassen.</string>
+  <string name="onb3_eyebrow">Twee machtigingen</string>
+  <string name="onb3_title">Laat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> je bestanden zien</string>
+  <string name="onb3_files_title">Toegang tot alle bestanden</string>
+  <string name="onb3_files_body">Nodig om bestanden in elke map te zien, zoals WhatsApp-documenten. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leest alleen. Het wijzigt, verplaatst of verwijdert nooit iets.</string>
+  <string name="onb3_files_action">Instellingen openen</string>
+  <string name="onb3_files_granted">Toegestaan</string>
+  <string name="onb3_files_hint">Zet in de lijst die opent “Toegang toestaan om alle bestanden te beheren” aan en kom terug.</string>
+  <string name="onb3_notif_title">Meldingen (optioneel)</string>
+  <string name="onb3_notif_body">Alleen zodat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> je kan laten weten wanneer het klaar is met lezen. Verder niets.</string>
+  <string name="onb3_notif_action">Toestaan</string>
+  <string name="onb3_notif_granted">Toegestaan</string>
+  <string name="onb4_eyebrow">Optionele extra\'s</string>
+  <string name="onb4_title">Extra\'s toevoegen?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> werkt ook zonder deze extra\'s. Elke extra maakt één ding beter. Het is steeds een bestand dat je naar Downloads kopieert, omdat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nooit online gaat.</string>
+  <string name="onb4_add">Toevoegen</string>
+  <string name="onb4_not_now">Niet nu</string>
+  <string name="onb4_added">Toegevoegd</string>
+  <string name="onb4_skipped">Overgeslagen. Je kunt dit later toevoegen.</string>
+  <string name="onb4_footer">Je kunt dit later aanpassen via Instellingen → Add-ons.</string>
+  <string name="search_hint">Zoek in je bestanden</string>
+  <string name="search_hint_a11y">Zoek in je bestanden op wat ze zeggen of laten zien</string>
+  <string name="search_clear">Zoekopdracht wissen</string>
+  <string name="search_searching">Zoeken</string>
+  <string name="search_settings">Instellingen</string>
+  <string name="search_nothing_title">Niets gevonden</string>
+  <string name="search_nothing_body">Geen bestand komt overeen met “%1$s”.</string>
+  <string name="search_nothing_try_all">Probeer minder of andere woorden, of zoek in Alles.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> is je bestanden nog aan het leren, dus dit kan nog veranderen. Probeer het later nog eens.</string>
+  <string name="search_repairing_note">Zoeken herstelt zichzelf. Namen en woorden werken nog; zoeken op betekenis is over een paar minuten terug.</string>
+  <string name="search_incomplete_note">Namen en woorden werken nu al. Zoeken op betekenis wordt nog geleerd, dus er kunnen meer resultaten verschijnen.</string>
+  <string name="search_incomplete_note_charger">Namen en woorden werken nu al. Zoeken op betekenis (zoals “motor” voor een foto van een motorfiets) start zodra de telefoon oplaadt.</string>
+  <string name="search_weak_toggle">Zwakkere resultaten (%1$d)</string>
+  <string name="search_weak_only">Geen sterke overeenkomsten. Dit komt het dichtst in de buurt.</string>
+  <string name="search_weak_expand">Zwakkere resultaten tonen</string>
+  <string name="search_weak_collapse">Zwakkere resultaten verbergen</string>
+  <string name="search_fresh_title">Nog niets om te tonen</string>
+  <string name="search_fresh_body">Zodra <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> je bestanden ziet, verschijnen de nieuwste hier. Typ hierboven om te zoeken.</string>
+  <string name="search_recent_empty_filter">Nog geen bestanden van dit type.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan je bestanden nog niet zien</string>
+  <string name="access_banner_body">Sta toegang tot alle bestanden toe zodat het ze kan lezen. Het verandert nooit iets.</string>
+  <string name="snack_no_app">Geen app op deze telefoon kan dit bestand openen.</string>
+  <string name="snack_sample">Dit is een voorbeeldbestand en kan niet worden geopend.</string>
+  <string name="settings_title">Instellingen</string>
+  <string name="settings_back">Terug</string>
+  <string name="settings_section_reading">Lezen</string>
+  <string name="learn_speed_title">Leersnelheid</string>
+  <string name="learn_gentle">Rustig</string>
+  <string name="learn_gentle_hint">Leest alleen tijdens het opladen, met minder threads. Minste batterijverbruik en warmte; alles wat nieuw is wacht op de oplader.</string>
+  <string name="learn_balanced">Gebalanceerd</string>
+  <string name="learn_balanced_hint">De gebruikelijke stand. Aan de oplader wordt je hele galerij gelezen; op batterij alleen nieuwe bestanden en snelle blik.</string>
+  <string name="learn_fast">Snel</string>
+  <string name="learn_fast_hint">Leest ook alles op batterij en wacht alleen terwijl je een andere app gebruikt. Sneller klaar, kost meer batterij en wordt warmer.</string>
+  <string name="settings_section_kinds">Wat te lezen</string>
+  <string name="settings_recordings">Spraakberichten en opnamen</string>
+  <string name="settings_recordings_hint">Leest wat er gezegd en gehoord wordt, zodat je ze kunt doorzoeken.</string>
+  <string name="settings_deeper">Dieper zoeken in geluid (langzaam): muziek en andere geluiden</string>
+  <string name="settings_deeper_hint">Vindt geluiden op hoe ze klinken, niet alleen op woorden. Kost ongeveer 15 seconden leestijd per minuut geluid op een eenvoudige telefoon.</string>
+  <string name="settings_section_addons">Add-ons</string>
+  <string name="addons_intro">Optionele extra\'s die het zoeken verbeteren. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gaat nooit online, dus kopieer je elk bestand eerst naar Downloads. Alles blijft op deze telefoon.</string>
+  <string name="addons_status_not_added">Niet toegevoegd</string>
+  <string name="addons_status_adding">Toevoegen</string>
+  <string name="addons_status_added">Toegevoegd</string>
+  <string name="addons_status_soon">Binnenkort</string>
+  <string name="addons_size">Grootte: %1$s</string>
+  <string name="addons_add">Toevoegen</string>
+  <string name="addons_add_with_size">Toevoegen (%1$s)</string>
+  <string name="addons_remove">Verwijderen, maakt %1$s vrij</string>
+  <string name="addons_on">Aan</string>
+  <string name="addons_off">Uit</string>
+  <string name="addons_adding_pct">Controleren en toevoegen… %1$d%%</string>
+  <string name="addons_adding">Controleren en toevoegen…</string>
+  <string name="addons_try_again">Opnieuw proberen</string>
+  <string name="addons_soon_hint">Nog niet klaar. Verschijnt hier zodra het zover is.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> kon %1$s niet vinden in Downloads. Kopieer het daarheen en probeer het opnieuw.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> heeft toegang tot alle bestanden nodig om Downloads te lezen. Zet dit aan en probeer het opnieuw.</string>
+  <string name="addons_problem_bad">Het bestand in Downloads is beschadigd of het verkeerde bestand, dus heeft <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> het niet gebruikt. Kopieer het opnieuw en probeer het nog eens.</string>
+  <string name="addons_problem_unavailable">Deze add-on kan in deze versie nog niet worden toegevoegd.</string>
+  <string name="addons_add_title">%1$s toevoegen</string>
+  <string name="addons_add_install">Installeren</string>
+  <string name="addons_download_browser">Downloaden in browser</string>
+  <string name="addons_download_return_hint">Kom na het downloaden in Downloads hier terug en tik op Installeren.</string>
+  <string name="addons_no_browser">Geen browser gevonden om de downloadlink te openen.</string>
+  <string name="addons_remove_title">%1$s verwijderen?</string>
+  <string name="addons_remove_body">Dit maakt %1$s vrij en schakelt het uit. Woorden en betekenissen die <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> al leerde blijven bewaard tot die bestanden opnieuw worden gelezen. Je kunt het altijd weer toevoegen.</string>
+  <string name="addons_remove_confirm">Verwijderen</string>
+  <string name="settings_section_excluded">Overgeslagen mappen</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leest niets binnen deze mappen.</string>
+  <string name="settings_excluded_empty">Geen. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leest elke map die het kan zien.</string>
+  <string name="settings_excluded_remove">%1$s niet meer overslaan</string>
+  <string name="settings_excluded_bad">Die map kan hier niet worden gekozen. Kies een map op de hoofdopslag van de telefoon.</string>
+  <string name="onb_scope_eyebrow">Jouw keuze</string>
+  <string name="scope_title">Wat moet <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> doorzoeken?</string>
+  <string name="scope_intro">Zet alles uit wat je niet wilt terugvinden. Die bestanden verdwijnen meteen uit het zoeken en komen terug als je het weer aanzet.</string>
+  <string name="scope_counts_unknown">Bestandsaantallen verschijnen zodra <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> je bestanden kan zien.</string>
+  <string name="scope_private">Verborgen mappen, mappen met .nomedia en privémappen van andere apps worden nooit gelezen.</string>
+  <string name="scope_added_title">Door jou toegevoegde mappen</string>
+  <string name="scope_add">Map toevoegen</string>
+  <string name="scope_added_remove">Stop met zoeken in %1$s</string>
+  <string name="scope_exclude">Map uitsluiten</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d bestand was te groot voor het geheugen van deze telefoon en is overgeslagen. Al het andere is doorzoekbaar.</item>
+    <item quantity="other">%1$d bestanden waren te groot voor het geheugen van deze telefoon en zijn overgeslagen. Al het andere is doorzoekbaar.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d bestand kon niet worden gelezen (beschadigd of een indeling die deze telefoon niet kan openen). Je vindt het nog wel op naam.</item>
+    <item quantity="other">%1$d bestanden konden niet worden gelezen (beschadigd of een indeling die deze telefoon niet kan openen). Je vindt ze nog wel op naam.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s bestand</item>
+    <item quantity="other">%1$s bestanden</item>
+  </plurals>
+  <string name="scope_group_camera">Camera</string>
+  <string name="scope_group_screenshots">Schermafbeeldingen</string>
+  <string name="scope_group_whatsapp_images">WhatsApp-afbeeldingen</string>
+  <string name="scope_group_whatsapp_video">WhatsApp-video\'s</string>
+  <string name="scope_group_whatsapp_documents">WhatsApp-documenten</string>
+  <string name="scope_group_whatsapp_voice">WhatsApp-spraakberichten</string>
+  <string name="scope_group_whatsapp_status">WhatsApp-status</string>
+  <string name="scope_group_downloads">Downloads</string>
+  <string name="scope_group_documents">Documenten</string>
+  <string name="scope_group_music">Muziek en opnamen</string>
+  <string name="scope_group_other">Andere mappen</string>
+  <string name="settings_section_storage">Gebruikte opslag</string>
+  <string name="settings_storage_index">Zoekindex</string>
+  <string name="settings_storage_model">AI-model</string>
+  <string name="settings_delete">Verwijder alles wat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> weet</string>
+  <string name="settings_delete_hint">Verwijdert wat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uit je bestanden heeft gelezen en de tijdelijke bestanden. Je eigen bestanden blijven onaangeroerd.</string>
+  <string name="settings_delete_title">Alles verwijderen wat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> weet?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> verwijdert nu de index van je bestanden: hun namen, de woorden in je documenten, de tekst die uit foto\'s en schermafbeeldingen is gelezen, de uitgeschreven spraak uit video\'s en spraakberichten en wat de AI over elk bestand noteerde. Tijdelijke bestanden en eventuele probleemrapporten worden ook verwijderd.\n\nJe eigen bestanden blijven onaangeroerd. Je instellingen blijven bewaard, inclusief overgeslagen mappen.\n\n<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> stopt daarna met lezen. Zoeken blijft leeg tot je op Hervatten tikt.</string>
+  <string name="settings_delete_done">%1$s verwijderd. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> blijft gepauzeerd tot je op Hervatten tikt.</string>
+  <string name="settings_storage_model_hint">Nodig voor zoeken op betekenis.</string>
+  <string name="settings_storage_index_hint">De database en het logboek.</string>
+  <string name="settings_storage_estimate">Wanneer elk bestand gelezen is</string>
+  <string name="settings_storage_estimate_value">Ongeveer %1$s</string>
+  <string name="settings_storage_memory">Geheugen tijdens het zoeken</string>
+  <string name="settings_storage_memory_hint">Alleen in gebruik zolang <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> open is. Ongeveer %1$s wanneer elk bestand gelezen is.</string>
+  <string name="settings_storage_remove">Verwijderen</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> verbruikt nooit mobiele data: het heeft geen internettoegang.</string>
+  <string name="settings_delete_confirm">Verwijderen</string>
+  <string name="settings_cancel">Annuleren</string>
+  <string name="settings_section_appearance">Weergave</string>
+  <string name="settings_theme_system">Systeem</string>
+  <string name="settings_theme_light">Licht</string>
+  <string name="settings_theme_dark">Donker</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> is onverwacht gestopt. Een rapport sturen om het op te lossen?</string>
+  <string name="report_card_body">Het rapport bevat geen bestandsnamen, zoekopdrachten of tekst uit je bestanden. Je leest het eerst zelf en er wordt niets verstuurd tot je op Verzenden tikt in je eigen e-mailapp.</string>
+  <string name="report_send">Verzenden</string>
+  <string name="report_not_now">Niet nu</string>
+  <string name="report_view">Rapport bekijken</string>
+  <string name="report_close">Sluiten</string>
+  <string name="report_send_email">Versturen per e-mail</string>
+  <string name="report_send_whatsapp">Versturen via WhatsApp</string>
+  <string name="report_send_whatsapp_file">Volledig rapport via WhatsApp sturen</string>
+  <string name="report_no_email">Geen e-mailapp gevonden op deze telefoon. Gebruik Rapport bekijken om het te lezen, of installeer een e-mailapp.</string>
+  <string name="report_no_whatsapp">Kon WhatsApp niet openen.</string>
+  <string name="report_building">Rapport voorbereiden…</string>
+  <string name="report_dialog_title">Probleemrapport</string>
+  <string name="report_dialog_hint">Dit is alles wat zou worden verstuurd. Je bestanden, mappen en zoekopdrachten staan er niet in.</string>
+  <string name="settings_section_report">Probleem melden</string>
+  <string name="settings_report_hint">Opent je e-mailapp met een kant-en-klaar rapport. Het bevat de telefoon- en <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-versie en eventuele fouten die <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zag, zonder bestandsnamen, zoekopdrachten of tekst uit je bestanden. Je leest het eerst zelf en er wordt niets verstuurd tot je daar op Verzenden tikt.</string>
+  <string name="settings_report_note">Wat ging er mis? (optioneel)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bewaart maximaal 10 rapporten op deze telefoon, ongeveer 100 KB. “Verwijder alles wat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> weet” wist ze.</string>
+  <string name="settings_section_about">Over</string>
+  <string name="settings_about_version">Versie %1$s</string>
+  <string name="settings_about_model">Zoeken draait op EmbeddingGemma 2 van Google (Apache 2.0), volledig op deze telefoon.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> heeft geen internettoegang. Je bestanden en wat het ervan leert verlaten de telefoon nooit.</string>
+  <string name="settings_about_maker">Gemaakt door Crane AI Labs.</string>
+  <string name="settings_check_updates">Controleren op updates</string>
+  <string name="settings_check_updates_hint">Opent de downloadpagina in je browser.</string>
+  <string name="settings_licences">Licenties en dankwoord</string>
+  <string name="licences_title">Licenties en dankwoord</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bouwt voort op het werk hieronder. Deze meldingen zijn vereist door de licenties, en ze zijn ook onze manier om dank je wel te zeggen.</string>
+  <string name="licences_section_required">Meldingen</string>
+  <string name="licences_section_components">Al het andere in <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Volledige licentieteksten</string>
+  <string name="licences_show">Volledige tekst tonen</string>
+  <string name="licences_hide">Volledige tekst verbergen</string>
+  <string name="settings_close">Sluiten</string>
+  <string name="section_apps">Apps</string>
+  <string name="app_badge_label">App</string>
+  <string name="app_open_failed">Kon %1$s niet openen.</string>
+  <string name="bg_title">Deze telefoon pauzeert apps</string>
+  <string name="bg_body">Sommige telefoons, waaronder deze, pauzeren apps wanneer het scherm uit is, dus leert <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> terwijl het openstaat. Gebruik voor een grote galerij Nu blijven leren aan de oplader, \'s nachts.</string>
+  <string name="bg_open">Telefooninstellingen openen</string>
+  <string name="bg_settings_section">Op deze telefoon</string>
+  <string name="bg_settings_hint">Sommige telefoons, waaronder deze, pauzeren apps wanneer het scherm uit is, dus leert <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> terwijl het openstaat. Gebruik voor een grote galerij Nu blijven leren aan de oplader. De instelling hieronder laat de app alleen weer starten na een herstart.</string>
+  <string name="bgs_title">Samsung kan deze app \'s nachts stoppen</string>
+  <string name="bgs_body">Samsung-telefoons kunnen apps \'s nachts in slaapstand zetten of sluiten, waardoor <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> stopt met het leren van je bestanden. Kies bij Batterij voor Onbeperkt voor <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Batterij-instellingen openen</string>
+  <string name="bgx_title">Laat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> blijven lezen als je het niet gebruikt</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leest je bestanden op de achtergrond en stopt zodra je een andere app gebruikt. Dit voorkomt alleen dat Android de app in slaapstand zet.</string>
+  <string name="bgx_allow">Lezen op de achtergrond toestaan</string>
+  <string name="bgx_not_now">Niet nu</string>
+  <string name="bgx_granted">Toegestaan. Android zet het niet in slaapstand.</string>
+  <string name="bgx_denied">Niet toegestaan. Je kunt dit later wijzigen in Instellingen.</string>
+  <string name="bgx_page_hint">Kies op de geopende pagina “Onbeperkt” (op sommige telefoons “Niet geoptimaliseerd”) en kom terug.</string>
+  <string name="bento_offline_badge">OFFLINE</string>
+  <string name="bento_filter_by_kind">FILTER OP SOORT</string>
+  <string name="bento_files_offline">%1$s BESTANDEN OFFLINE</string>
+  <string name="bento_total_files_compact">%1$s bestanden</string>
+  <string name="bento_open_filters">Filters en sorteren openen</string>
+  <string name="bento_close_filters">Filters sluiten</string>
+  <string name="bento_expand_search">Zoekbalk uitklappen</string>
+  <string name="bento_search_placeholder_pill">Zoeken</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Zoekbalk geminimaliseerd, %1$s, %2$s. Tik om uit te klappen.</string>
+  <string name="bento_more_sorts">Meer sorteervolgorden</string>
+  <string name="bento_sheet_dismiss_desc">Filterpaneel sluiten</string>
+  <string name="topics_title">Onderwerpen</string>
+  <string name="topics_subtitle">Automatische verzamelingen uit je mappen — er worden geen bestanden verplaatst</string>
+  <string name="topics_header_summary">%1$s onderwerpen · %2$s bestanden</string>
+  <string name="topics_card_meta">%1$s bestanden · %2$s mappen</string>
+  <string name="topics_loading">Onderwerpen zoeken in je bestanden…</string>
+  <string name="topics_refresh">Onderwerpen vernieuwen</string>
+  <string name="topics_empty_title">Nog geen onderwerpen</string>
+  <string name="topics_empty_body">Zodra je bibliotheek klaar is met lezen, verschijnen bij elkaar horende documenten en foto\'s hier automatisch.</string>
+  <string name="clean_retry">Opnieuw proberen</string>
+  <string name="organize_title">Ordenen</string>
+  <string name="organize_subtitle">Bekijk slimme mappen voordat je iets verplaatst</string>
+  <string name="organize_storage_label">Opslag</string>
+  <string name="organize_strategy_smart">Slimme mappen</string>
+  <string name="organize_strategy_type">Op bestandstype</string>
+  <string name="organize_strategy_date">Op datum</string>
+  <string name="organize_access_needed">Sta toegang tot alle bestanden toe zodat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bestanden netjes in mappen kan verplaatsen.</string>
+  <string name="organize_allow_access">Toegang toestaan</string>
+  <string name="organize_scanning">Mapvoorstellen voorbereiden…</string>
+  <string name="organize_no_folders">Nog geen mappen klaar om te ordenen.</string>
+  <string name="organize_nothing_to_move">Deze map ziet er al netjes uit.</string>
+  <string name="organize_plan_summary">%1$s bestanden in %2$s mappen</string>
+  <string name="organize_badge_existing">Bestaande map</string>
+  <string name="organize_badge_new">Nieuwe map</string>
+  <string name="organize_folder_count">%1$s bestanden</string>
+  <string name="organize_apply_cta">%1$s bestanden ordenen</string>
+  <string name="organize_applying">Ordenen…</string>
+  <string name="organize_undo">Ongedaan maken</string>
+  <string name="organize_applied_summary">%1$s bestanden geordend.</string>
+  <string name="organize_undone_summary">%1$s bestanden teruggezet op hun oude plek.</string>
+  <string name="datamap_title">Jouw Datakaart</string>
+  <string name="datamap_counts">%1$s bestanden · %2$s sterrenbeelden</string>
+  <string name="datamap_controls_hint">Sleep om te draaien · Knijp om te zoomen · Tik op een ster</string>
+  <string name="datamap_reset_view">Weergave resetten</string>
+  <string name="datamap_close">Datakaart sluiten</string>
+  <string name="datamap_loading">Je bibliotheek in kaart brengen…</string>
+  <string name="datamap_empty_title">Je hemel is nog rustig</string>
+  <string name="datamap_empty_body">Zodra er meer bestanden zijn gelezen, verschijnen de sterrenbeelden van je bibliotheek hier.</string>
+  <string name="datamap_open_file">Openen</string>
+  <string name="datamap_all_stars">Alles</string>
+  <string name="datamap_zoom_in">Inzoomen</string>
+  <string name="datamap_zoom_out">Uitzoomen</string>
+  <string name="bento_tools_heading">VERZAMELINGEN &amp; OPRUIMEN</string>
+  <string name="top_clean_action">Opruimen</string>
+  <string name="clean_hub_title">Opruimen</string>
+  <string name="clean_hub_tab_clean">Opruimen</string>
+  <string name="clean_hub_tab_organize">Ordenen</string>
+  <string name="clean_hub_refresh">Opnieuw scannen</string>
+  <string name="clean_scanning">Zoeken naar ruimte die je kunt vrijmaken…</string>
+  <string name="clean_hero_reclaim_title">Win tot %1$s terug</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s extra kopieën &amp; oude schermafbeeldingen klaar om te bekijken</string>
+  <string name="clean_hero_large_only_title">%1$s aan grote bestanden</string>
+  <string name="clean_hero_large_only_subtitle">Geen dubbele rommel gevonden — bekijk %1$s grote bestanden als je ruimte nodig hebt</string>
+  <string name="clean_hero_tidy_title">Je opslag ziet er opgeruimd uit</string>
+  <string name="clean_hero_tidy_subtitle">Geen dubbele kopieën, reeksfoto\'s of oude schermafbeeldingen gevonden.</string>
+  <string name="clean_hero_cta_duplicates">Duplicaten bekijken</string>
+  <string name="clean_hero_cta_similar">Vergelijkbare foto\'s bekijken</string>
+  <string name="clean_hero_cta_screenshots">Oude schermafbeeldingen bekijken</string>
+  <string name="clean_hero_cta_large">Grote bestanden bekijken</string>
+  <string name="clean_hero_cta_organize">Mappen ordenen</string>
+  <string name="clean_bucket_exact_title">Exacte duplicaten</string>
+  <string name="clean_bucket_exact_sub">Identieke kopieën die extra ruimte innemen</string>
+  <string name="clean_bucket_similar_title">Vergelijkbare foto\'s</string>
+  <string name="clean_bucket_similar_sub">Reeksopnamen en bijna identieke foto\'s</string>
+  <string name="clean_bucket_similar_go_note">Visuele fotovergelijking is beschikbaar in de volledige versie</string>
+  <string name="clean_bucket_large_title">Grote bestanden</string>
+  <string name="clean_bucket_large_sub">Bestanden van 25 MB of groter</string>
+  <string name="clean_bucket_screenshots_title">Oude schermafbeeldingen</string>
+  <string name="clean_bucket_screenshots_sub">Schermafbeeldingen ouder dan 30 dagen</string>
+  <string name="clean_bucket_groups_meta">%1$s groepen · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s bestanden · %2$s</string>
+  <string name="clean_bucket_empty">Niets gevonden</string>
+  <string name="clean_bucket_detail_empty">Hier is niets meer op te ruimen.</string>
+  <string name="clean_match_exact">Exact gelijk</string>
+  <string name="clean_match_similar">%1$s%% vergelijkbaar</string>
+  <string name="clean_reclaim_amount">Maak %1$s vrij</string>
+  <string name="clean_keep_project">BEWAREN · Projectbestand</string>
+  <string name="clean_keep_quality">BEWAREN · Beste kwaliteit</string>
+  <string name="clean_keep_original">BEWAREN · Origineel</string>
+  <string name="clean_keep_folder">BEWAREN · Geordende map</string>
+  <string name="clean_keep_name">BEWAREN · Originele naam</string>
+  <string name="clean_keep_larger">BEWAREN · Groter bestand</string>
+  <string name="clean_select_extras">Extra\'s selecteren</string>
+  <string name="clean_clear_selection">Wissen</string>
+  <string name="clean_trash_cta">%1$s naar Prullenbak (%2$s)</string>
+  <string name="clean_trashing">Verplaatsen naar Prullenbak…</string>
+  <string name="clean_trash_confirm_title">%1$s bestanden naar Prullenbak verplaatsen?</string>
+  <string name="clean_trash_confirm_body">Dit maakt %1$s vrij. Bestanden in de Prullenbak kunnen nog 30 dagen worden teruggezet vanuit de Prullenbak van je telefoon.</string>
+  <string name="clean_trash_confirm_direct_body">Dit verwijdert %1$s aan bestanden definitief omdat ze de systeemprullenbak niet kunnen gebruiken. Controleer je selectie voordat je doorgaat.</string>
+  <string name="clean_trash_confirm_action">Naar Prullenbak</string>
+  <string name="clean_trash_cancel">Annuleren</string>
+  <string name="clean_trash_done">%1$s bestanden naar Prullenbak verplaatst (%2$s vrijgemaakt).</string>
+  <string name="clean_trash_partial_error">Kon %1$s bestanden niet verplaatsen. Controleer de opslagtoegang en probeer opnieuw.</string>
+  <string name="organize_folder_label">Map</string>
+  <string name="organize_choose_folder">Map kiezen</string>
+  <string name="organize_strategy_short_smart">Slim</string>
+  <string name="organize_strategy_short_type">Type</string>
+  <string name="organize_strategy_short_date">Datum</string>
+  <string name="clean_preview_action">Bestand bekijken</string>
+  <string name="clean_preview_open_external">Openen in app</string>
+  <string name="clean_preview_share">Delen</string>
+  <string name="clean_preview_close">Sluiten</string>
+  <string name="clean_preview_private_title">Privéfoto verborgen</string>
+  <string name="clean_preview_private_reveal">Tik om te tonen</string>
+  <string name="clean_preview_unavailable">Visueel voorbeeld is niet beschikbaar voor dit bestandstype.</string>
+  <string name="clean_bucket_one_group">1 groep · %1$s</string>
+  <string name="clean_bucket_one_file">1 bestand · %1$s</string>
+  <string name="clean_badge_keep_short">BEWAREN</string>
+  <string name="clean_reason_project_short">Projectbestand</string>
+  <string name="clean_reason_quality_short">Beste kwaliteit</string>
+  <string name="clean_reason_original_short">Origineel</string>
+  <string name="clean_reason_folder_short">Geordende map</string>
+  <string name="clean_reason_name_short">Originele naam</string>
+  <string name="clean_reason_larger_short">Groter bestand</string>
+  <string name="clean_compare_action">Vergelijken</string>
+  <string name="clean_compare_title">Foto\'s vergelijken</string>
+  <string name="clean_compare_top_label">BOVEN</string>
+  <string name="clean_compare_bottom_label">ONDER</string>
+  <string name="clean_compare_copy_of">Kopie %1$s van %2$s</string>
+  <string name="clean_compare_pinch_hint">Knijp om tegelijk in te zoomen</string>
+  <string name="clean_compare_keep_top">Bovenste bewaren</string>
+  <string name="clean_compare_keep_bottom">Onderste bewaren</string>
+  <string name="clean_compare_keep_both">Beide bewaren</string>
+  <string name="clean_compare_zoom_reset">Zoom resetten</string>
+  <string name="clean_tile_select_trash">Selecteren voor Prullenbak</string>
+  <string name="clean_tile_selected_trash">Geselecteerd voor Prullenbak</string>
+  <string name="clean_section_visual_media">Foto\'s &amp; video\'s</string>
+  <string name="clean_section_other_files">Documenten &amp; andere bestanden</string>
+  <string name="clean_deselect_all">Alles deselecteren</string>
+  <string name="clean_select_duplicates">Duplicaten selecteren</string>
+  <string name="clean_select_all">Alles selecteren</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vervaagt voorbeelden die privé lijken. Tik om te tonen. Je kunt dit uitschakelen in Instellingen.</string>
+  <string name="models_eyebrow">Eén download</string>
+  <string name="models_title">Haal de zoekmodellen op</string>
+  <string name="models_body">Gebruik wifi als dat kan: één bestand van %1$d MB, één keer gedownload. Namen en woorden werken meteen. Zoeken op betekenis wordt beter naarmate <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> leert, het best na een nacht aan de oplader.</string>
+  <string name="models_get">Modellen ophalen (%1$d MB)</string>
+  <string name="models_search_installed">Het zoekmodel is geïnstalleerd.</string>
+  <string name="models_missing_packs">Het zoekmodel is geïnstalleerd. Ontbrekende pakketten: %1$s.</string>
+  <string name="models_missing_full_bundle">Losse downloads voor deze pakketten zijn hier niet beschikbaar. Haal het volledige pakket op om ze toe te voegen.</string>
+  <string name="models_get_full_bundle">Volledig pakket ophalen (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Het gedownloade bestand kon niet worden gebruikt. Je geïnstalleerde zoekmodel blijft gewoon staan.</string>
+  <string name="models_choose">Bestand kiezen</string>
+  <string name="models_hint_choose">Heb je het bestand al? Kies het op je telefoon.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> voegt het bestand vanzelf toe zodra de download klaar is, nadat je toegang tot je bestanden hebt gegeven. Of gebruik Bestand kiezen.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> voegt het bestand vanzelf toe zodra de download klaar is. Je kunt nu beginnen.</string>
+  <string name="models_no_browser">Geen browser gevonden op deze telefoon. Zet het bestand op een andere manier op je telefoon en kies het hier.</string>
+  <string name="models_downloading">Downloaden… tot nu toe %1$s</string>
+  <string name="models_installing_pct">Modellen controleren en toevoegen… %1$d%%</string>
+  <string name="models_installing">Modellen controleren en toevoegen…</string>
+  <string name="models_cancel">Annuleren</string>
+  <string name="models_done">De modellen zijn geïnstalleerd. Zoeken is klaar.</string>
+  <string name="models_done_already">De modellen zijn al geïnstalleerd.</string>
+  <string name="models_ok">OK</string>
+  <string name="models_free_question">Het gedownloade bestand verwijderen om %1$s vrij te maken?</string>
+  <string name="models_free_yes">Ja, verwijderen</string>
+  <string name="models_free_no">Nee, bewaren</string>
+  <string name="models_try_again">Opnieuw proberen</string>
+  <string name="models_refused_wrong_class">Dit bestand is voor een ander soort telefoon. Gebruik Modellen ophalen om de juiste voor deze telefoon te downloaden.</string>
+  <string name="models_refused_damaged">Het gedownloade bestand is beschadigd, dus heeft <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> het niet gebruikt. Download het opnieuw en probeer het nog eens.</string>
+  <string name="models_refused_incomplete">De download is niet voltooid. Tik opnieuw op de downloadknop om je browser verder te laten gaan.</string>
+  <string name="models_refused_incomplete_progress">%1$d van %2$d MB binnen.</string>
+  <string name="models_refused_unreadable">Het bestand kon niet worden geopend. Controleer of het nog op je telefoon staat en probeer opnieuw.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kon niet bevestigen dat dit bestand echt is, dus is het niet gebruikt. Gebruik Modellen ophalen om het opnieuw te downloaden.</string>
+  <string name="models_refused_older">Dit bestand is ouder dan de modellen die al op deze telefoon staan, dus heeft <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> de nieuwere gehouden.</string>
+  <string name="models_refused_no_space">Er is te weinig vrije ruimte op deze telefoon. Maak ongeveer %1$d MB vrij en probeer opnieuw.</string>
+  <string name="models_refused_cancelled">Gestopt. Er is niets gewijzigd.</string>
+  <string name="models_choice_title">Kies hoeveel je wilt downloaden</string>
+  <string name="models_choice_standard">Standaard: %1$d MB (aanbevolen)</string>
+  <string name="models_choice_standard_hint">Beste zoekresultaten in elke taal, plus spraak in video\'s en spraakberichten.</string>
+  <string name="models_choice_save">Data besparen: %1$d MB</string>
+  <string name="models_choice_save_hint">Zoeken in het Engels net zo goed; foto\'s zoeken in Luganda en Swahili zwakker; geen spraak in video\'s of spraakberichten. Je kunt de rest later toevoegen.</string>
+  <string name="models_choice_switch_standard">Standaard gebruiken (%1$d MB)</string>
+  <string name="models_choice_switch_save">Data besparen gebruiken (%1$d MB)</string>
+  <string name="models_pack_title">Jouw modelpakket</string>
+  <string name="models_pack_save_body">Je hebt het pakket Data besparen. Zoeken in het Engels is net zo goed; foto\'s zoeken in Luganda en Swahili is zwakker en spraak in video\'s en spraakberichten wordt niet gelezen.</string>
+  <string name="models_pack_standard_body">Je hebt het Standaardpakket: de beste zoekresultaten in elke taal en spraak in video\'s en spraakberichten.</string>
+  <string name="models_pack_upgrade_note">Door het Standaardpakket toe te voegen leest <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> je bestanden opnieuw met het betere model. Je bestandslijst blijft: zoeken op bestandsnaam en foto\'s vinden via snelle blik blijven intussen werken. Woorden in documenten en schermafbeeldingen, en zoeken op betekenis, keren terug terwijl elk bestand opnieuw wordt gelezen, het best tijdens het opladen.</string>
+  <string name="models_pack_get_standard">Standaardpakket ophalen (%1$d MB)</string>
+  <string name="models_pack_upgraded">Het Standaardpakket is geïnstalleerd. Sluit <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> en open het opnieuw om het te gaan gebruiken. Daarna leest het je bestanden opnieuw met het betere model. Bestandsnamen en snel foto\'s zoeken blijven intussen werken; woorden in documenten en schermafbeeldingen keren terug terwijl bestanden worden gelezen.</string>
+  <string name="models_update_title">Er is een beter model beschikbaar</string>
+  <string name="models_update_body_reread">Door dit toe te voegen leest <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> je bestanden opnieuw. Dat gebeurt tijdens het opladen en zoeken blijft intussen werken.</string>
+  <string name="models_update_body_light">Door dit toe te voegen hoeft <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> je bestanden niet opnieuw te lezen.</string>
+  <string name="models_update_get">Update ophalen (%1$d MB)</string>
+  <string name="models_update_not_now">Niet nu</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> had te weinig geheugen voor deze actie. Probeer een kleinere map of sluit andere apps en probeer opnieuw.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> heeft geen toestemming om een van die bestanden of mappen te openen.</string>
+  <string name="err_file_missing">Een van die bestanden werd verplaatst of verwijderd voordat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> klaar was.</string>
+  <string name="err_disk_full">Deze opslag is vol. Maak wat ruimte vrij en probeer opnieuw.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> is bezig je bibliotheek bij te werken. Wacht een moment en probeer opnieuw.</string>
+  <string name="err_generic_action_failed">Er ging iets mis. Wacht een moment en probeer opnieuw.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Zoeken op spraak</string>
+  <string name="pack_speech_benefit">Vindt wat er gezegd is in video\'s en spraakberichten: het juiste bestand bovenaan in %1$d%% van de gevallen in plaats van %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Voegt tijdens het lezen ongeveer %1$d seconde per minuut video toe. Voorlopig alleen Engelse spraak.</item>
+    <item quantity="other">Voegt tijdens het lezen ongeveer %1$d seconden per minuut video toe. Voorlopig alleen Engelse spraak.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Snelle blik voor foto\'s</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Maakt je hele galerij in minuten in plaats van uren doorzoekbaar op betekenis: ongeveer %1$s foto per uur in plaats van %2$d op een budgettelefoon (Engelse zoekopdrachten). Volledige details worden erachter alsnog aangevuld.</item>
+    <item quantity="other">Maakt je hele galerij in minuten in plaats van uren doorzoekbaar op betekenis: ongeveer %1$s foto\'s per uur in plaats van %2$d op een budgettelefoon (Engelse zoekopdrachten). Volledige details worden erachter alsnog aangevuld.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Alleen Engelse zoekopdrachten: zoeken in andere talen wacht op de volledige lezing. Volledig lezen gaat ongeveer %1$d%% trager terwijl dit werkt en gebruikt wat extra geheugen tijdens het lezen.</string>
+  <string name="pack_privacy_name">Privé ogende voorbeelden vervagen</string>
+  <string name="pack_privacy_benefit">Vervaagt het kleine voorbeeld van een foto die privé oogt (naakt, ondergoed), zodat iemand die meekijkt minder ziet. Tik op een voorbeeld om het te tonen. Het vervaagt alleen: niets wordt verborgen of verplaatst in de resultaten.</string>
+  <string name="pack_privacy_cost">Het kan beide kanten op miszitten en medische foto\'s (uitslag, borstvoeding) kunnen worden vervaagd. Leest foto\'s op de achtergrond tijdens het opladen en vertraagt het volledige lezen met ongeveer %1$d%% tijdens het werk.</string>
+  <string name="pack_privacy_recommended">Aanbevolen als je het snelzoekpaneel gebruikt</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> gaat nooit online en kan dit dus niet zelf downloaden. Haal het bestand %1$s (%2$s) bij Crane AI Labs en kopieer het naar de map Downloads op deze telefoon. Tik daarna op Installeren: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> controleert het bestand en voegt het toe. Daarna kun je de .zip verwijderen.</string>
+  <string name="pack_how_to_add_play">Play levert %1$s (%2$s) zodra je op Installeren tikt. Verder hoef je niets te doen.</string>
+  <string name="notif_channel_name">Je telefoon leren kennen</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leert je telefoon kennen</string>
+  <string name="notif_getting_ready">Voorbereiden…</string>
+  <string name="notif_reading_photo">Foto lezen</string>
+  <string name="notif_reading_screenshot">Schermafbeelding lezen</string>
+  <string name="notif_reading_video">Video lezen</string>
+  <string name="notif_reading_document">Document lezen</string>
+  <string name="notif_reading_recording">Opname lezen</string>
+  <string name="notif_reading_file">Bestand lezen</string>
+  <string name="notif_waiting_polite">Wachten terwijl je je telefoon gebruikt</string>
+  <string name="notif_waiting_other_app">Wachten terwijl je een andere app gebruikt</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Je index openen</string>
+  <string name="index_opening_detail">Resultaten verschijnen zodra de index klaar is.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kon de index niet openen; opnieuw proberen</string>
+  <string name="open_problem_busy">Een andere taak gebruikt hem. Probeert het zo meteen opnieuw.</string>
+  <string name="open_problem_storage_full">De opslag van de telefoon is vol. Probeert het zo meteen opnieuw.</string>
+  <string name="open_problem_io">De telefoon kon hem niet lezen. Probeert het zo meteen opnieuw.</string>
+  <string name="open_problem_memory">De telefoon heeft te weinig geheugen. Probeert het zo meteen opnieuw.</string>
+  <string name="open_problem_other">Probeert het zo meteen opnieuw.</string>
+  <string name="open_problem_detail">Je eerdere resultaten zijn veilig en er is niets verwijderd. Het probeert zelf opnieuw, of tik op Opnieuw proberen.</string>
+  <string name="keep_action">Nu blijven leren</string>
+  <string name="keep_action_hint">Houdt het scherm gedimd aan zodat <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan leren terwijl je de telefoon niet gebruikt. Het best aan de oplader. De telefoon blijft ontgrendeld zolang dit loopt, dus doe dit alleen op een vertrouwde plek.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leert je bestanden kennen</string>
+  <string name="keep_counts">%1$s van %2$s bestanden begrepen</string>
+  <string name="keep_time_left">Resterende tijd: %1$s</string>
+  <string name="keep_time_unknown">Inschatten hoe lang dit duurt</string>
+  <string name="keep_charging">Opladen</string>
+  <string name="keep_on_battery">Niet aan het opladen. Aan de oplader gaat het sneller.</string>
+  <string name="keep_unlocked">Het scherm blijft aan en de telefoon blijft ontgrendeld terwijl <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> leert. Laat hem alleen achter op een vertrouwde plek.</string>
+  <string name="keep_tap_to_stop">Tik ergens om te stoppen</string>
+  <string name="keep_stop_done_title">Helemaal klaar</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> heeft al je bestanden geleerd. Zoeken kent ze nu.</string>
+  <string name="keep_stop_battery_title">Gestopt: batterij bijna leeg</string>
+  <string name="keep_stop_battery">De batterij is onder de 20 procent. Sluit de oplader aan en start opnieuw vanaf het voortgangsscherm.</string>
+  <string name="keep_stop_hot_title">Gestopt: de telefoon is warm</string>
+  <string name="keep_stop_hot">De telefoon werd te warm, dus is <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gestopt om hem te laten afkoelen. Je kunt later weer starten.</string>
+  <string name="keep_stop_unplugged_title">Gestopt: oplader losgekoppeld</string>
+  <string name="keep_stop_unplugged">Sluit de oplader weer aan en start opnieuw vanaf het voortgangsscherm.</string>
+  <string name="keep_stop_charger_title">Wachten op de oplader</string>
+  <string name="keep_stop_charger">Op batterij doet <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> alleen het lichte werk, en dat is klaar. Sluit de oplader aan en start opnieuw.</string>
+  <string name="keep_stop_paused_title">Gestopt: leren is gepauzeerd</string>
+  <string name="keep_stop_paused">Open het voortgangsscherm in <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> om te zien waarom en verder te gaan.</string>
+  <string name="keep_screen_will_sleep">Het scherm gaat nu weer vanzelf uit zoals gewoonlijk.</string>
+  <string name="keep_close">Sluiten</string>
+  <string name="section_photos_videos_count">Foto\'s en video\'s (%1$d)</string>
+  <string name="scope_add_files">Bestanden toevoegen</string>
+  <string name="scope_added_files_one">1 map toegevoegd uit gekozen bestanden</string>
+  <string name="scope_added_files_many">%1$d mappen toegevoegd uit gekozen bestanden</string>
+  <string name="scope_added_files_partial">%1$d map(pen) toegevoegd; %2$d niet-ondersteunde of cloudbestanden overgeslagen.</string>
+  <string name="scope_add_files_bad">Kon de map van die bestanden niet lezen. Kies bestanden die op dit apparaat staan, niet alleen in de cloud.</string>
+  <string name="action_more_for_file">Meer acties voor %1$s</string>
+  <string name="action_open_containing_folder">Bovenliggende map openen</string>
+  <string name="action_copy_file_path">Bestandspad kopiëren</string>
+  <string name="action_open_with">Openen met…</string>
+  <string name="snack_path_copied">Bestandspad gekopieerd</string>
+  <string name="snack_no_folder_app">Geen bestandsbeheer-app gevonden om deze map te openen.</string>
+  <string name="report_copy">Rapport kopiëren</string>
+  <string name="report_copied">Rapport gekopieerd</string>
+  <string name="player_play">Afspelen</string>
+  <string name="player_pause">Pauzeren</string>
+  <string name="player_rewind_10">10 seconden terug</string>
+  <string name="player_forward_10">10 seconden vooruit</string>
+  <string name="player_jump_match">Ga naar %1$s</string>
+  <string name="player_open_external">Openen in app</string>
+  <string name="player_error">Dit bestand kon hier niet worden afgespeeld.</string>
+  <string name="player_loading">Afspelen laden…</string>
+  <string name="player_seek_position">Afspeelpositie</string>
+  <string name="action_preview">Voorbeeld</string>
+  <string name="action_show_preview">Voorbeeld tonen</string>
+  <string name="preview_loading">Voorbeeld laden…</string>
+  <string name="preview_unavailable">Voorbeeld is niet beschikbaar voor dit bestand.</string>
+  <string name="preview_empty">Dit bestand is leeg.</string>
+  <string name="preview_truncated">Eerste %1$d rijen getoond</string>
+  <string name="preview_bytes_truncated">Eerste deel van dit bestand getoond</string>
+  <string name="preview_rows_cols">%1$d rijen · %2$d kolommen</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> is vergrendeld</string>
+  <string name="lock_body">Ontgrendel met vingerafdruk, gezicht, pincode of patroon van je telefoon.</string>
+  <string name="lock_button">Ontgrendelen</string>
+  <string name="quick_device_locked">Ontgrendel je telefoon om te zoeken.</string>
+  <string name="lock_prompt_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ontgrendelen</string>
+  <string name="lock_prompt_subtitle">Gebruik de schermvergrendeling van je telefoon</string>
+  <string name="settings_section_privacy">Privacy</string>
+  <string name="privacy_lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vergrendelen</string>
+  <string name="privacy_lock_hint">Vraag om je vingerafdruk, gezicht, pincode of patroon voordat er iets wordt getoond.</string>
+  <string name="privacy_lock_needs_screen_lock">Stel eerst een schermvergrendeling in op je telefoon (Instellingen, Beveiliging). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gebruikt dezelfde ontgrendeling.</string>
+  <string name="privacy_lock_on_prompt">Vergrendeling van <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> inschakelen</string>
+  <string name="privacy_lock_off_prompt">Vergrendeling van <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> uitschakelen</string>
+  <string name="privacy_lock_after_title">Opnieuw vergrendelen na</string>
+  <string name="privacy_lock_after_now">Elke keer</string>
+  <string name="privacy_lock_after_minutes">%1$d min</string>
+  <string name="privacy_lock_after_hint">Hoe lang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> op de achtergrond mag blijven voordat het opnieuw vraagt. Vergrendelt ook wanneer het scherm uitgaat.</string>
+  <string name="privacy_recents_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> verbergen in recente apps</string>
+  <string name="privacy_recents_hint">De kaart van <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> blijft blanco in de lijst met recente apps. Nadeel: schermafbeeldingen van <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> worden dan ook geblokkeerd.</string>
+  <string name="privacy_show_title">Gevoelige resultaten tonen</string>
+  <string name="privacy_show_hint">Uit: bestanden die je als gevoelig markeert en bestanden in privémappen blijven buiten de resultaten en het snelpaneel tot je ze ontgrendelt.</string>
+  <string name="privacy_show_prompt">Gevoelige resultaten tonen</string>
+  <string name="privacy_pin_note">Iedereen die de pincode van je telefoon kent kan gevoelige resultaten tonen. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> heeft geen eigen pincode.</string>
+  <string name="privacy_no_screen_lock_note">Je telefoon heeft geen schermvergrendeling, dus iedereen die hem vasthoudt kan <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> openen en alles zien. Stel een schermvergrendeling in om hem te beschermen.</string>
+  <string name="privacy_folders_title">Privémappen</string>
+  <string name="privacy_folders_hint">Alles in een privémap wordt als gevoelig behandeld. Anders dan uitgesloten mappen wordt hij wel gelezen, zodat je er na ontgrendeling in kunt zoeken.</string>
+  <string name="privacy_folders_empty">Geen privémappen.</string>
+  <string name="privacy_folders_add">Privémap toevoegen</string>
+  <string name="privacy_folders_bad">Die map kan niet als privé worden gemarkeerd. Kies een map op de hoofdopslag van de telefoon.</string>
+  <string name="privacy_folders_remove">%1$s niet meer als privé behandelen</string>
+  <string name="privacy_folders_remove_prompt">Map niet meer privé maken</string>
+  <string name="onb_lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vergrendelen (optioneel)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kan vragen om vingerafdruk, gezicht, pincode of patroon voordat er iets wordt getoond, zodat iemand met je telefoon er niet in kan zoeken. Je kunt dit wijzigen in Instellingen.</string>
+  <string name="onb_lock_action">Vergrendeling aanzetten</string>
+  <string name="onb_lock_on">Vergrendeling staat aan</string>
+  <string name="onb_lock_no_screen_lock">Je telefoon heeft nog geen schermvergrendeling. Stel er een in bij de telefooninstellingen om dit te gebruiken.</string>
+  <string name="privacy_hidden_chip">%1$d verborgen</string>
+  <string name="privacy_hidden_action">Tonen</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">%1$d gevoelig resultaat is verborgen. Tik twee keer om te ontgrendelen en te tonen.</item>
+    <item quantity="other">%1$d gevoelige resultaten zijn verborgen. Tik twee keer om te ontgrendelen en te tonen.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Gevoelige resultaten getoond</string>
+  <string name="privacy_shown_action">Verbergen</string>
+  <string name="privacy_reveal_title">Gevoelige resultaten tonen</string>
+  <string name="privacy_reveal_subtitle">Gebruik de schermvergrendeling van je telefoon</string>
+  <string name="action_mark_sensitive">Als gevoelig markeren</string>
+  <string name="action_unmark_sensitive">Niet gevoelig</string>
+  <string name="snack_marked_sensitive">Als gevoelig gemarkeerd. Nu verborgen in resultaten.</string>
+  <string name="snack_unmarked_sensitive">Niet langer gevoelig.</string>
+  <string name="sensitive_share_title">Gevoelig item delen?</string>
+  <string name="sensitive_share_body">Je hebt dit als gevoelig gemarkeerd. Wie het ontvangt kan het bewaren en doorsturen.</string>
+  <string name="sensitive_share_confirm">Delen</string>
+  <string name="sensitive_copy_title">Gevoelig item kopiëren?</string>
+  <string name="sensitive_copy_body">Je hebt dit als gevoelig gemarkeerd. Alles waarin je het plakt ontvangt het bestand zelf.</string>
+  <string name="sensitive_copy_confirm">Kopiëren</string>
+  <string name="sensitive_cancel">Annuleren</string>
+  <string name="settings_section_previews">Voorbeelden</string>
+  <string name="settings_blur_title">Privé ogende voorbeelden vervagen</string>
+  <string name="settings_blur_hint">Automatisch, dus het kan ernaast zitten. Alleen de kleine afbeelding wordt vervaagd; het bestand wordt nog steeds gevonden. Tik op het oog om het te tonen.</string>
+  <string name="settings_blur_panel_title">Vervagen in snel zoeken</string>
+  <string name="settings_blur_panel_hint">Automatisch, dus het kan ernaast zitten. Hier standaard aan, omdat het paneel boven andere apps opent. Om een afbeelding te tonen moet je telefoon ontgrendeld zijn.</string>
+  <string name="settings_blur_needs_pack">Vereist de add-on \"Privé ogende voorbeelden vervagen\" hieronder. Tot die is toegevoegd wordt er niets vervaagd.</string>
+  <string name="action_show_picture">Afbeelding tonen</string>
+  <string name="preview_hidden">voorbeeld verborgen, mogelijk privé</string>
+  <string name="preview_checking">voorbeeld verborgen tot controle klaar is</string>
+  <string name="quick_unlock_to_show">Ontgrendel je telefoon om deze afbeelding te tonen.</string>
+  <string name="quick_name">Snel zoeken</string>
+  <string name="quick_shortcut_long">Snel zoeken in je bestanden</string>
+  <string name="quick_widget_hint">Zoek in je bestanden</string>
+  <string name="quick_widget_description">Een zoekbalk die snel zoeken van <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> opent boven de app die je gebruikt.</string>
+  <string name="quick_hint">Zoek in je bestanden</string>
+  <string name="quick_close">Snel zoeken sluiten</string>
+  <string name="quick_clear">Wissen</string>
+  <string name="quick_nothing">Niets gevonden voor “%1$s”.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> is je bestanden nog aan het leren, dus dit kan nog veranderen.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> heeft je bestanden nog niet gelezen. Open <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> om te beginnen.</string>
+  <string name="quick_open_findr"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> openen</string>
+  <string name="quick_still_meaning">Zoeken op betekenis…</string>
+  <string name="quick_copied">Gekopieerd. Plak het in de chat.</string>
+  <string name="quick_copy_failed">Kon dit bestand niet kopiëren.</string>
+  <string name="quick_no_app">Geen app kan dit bestand openen.</string>
+  <string name="quick_add_tile_title">Snel zoeken toevoegen aan je snelle instellingen?</string>
+  <string name="quick_add_tile_body">Dan kun je vanuit elke app met twee veegbewegingen in je bestanden zoeken.</string>
+  <string name="quick_add_tile_yes">Tegel toevoegen</string>
+  <string name="quick_add_tile_no">Niet nu</string>
+  <string name="quick_widget_hint_expanded">Zoek foto\'s, pdf\'s, spraak…</string>
+  <string name="quick_widget_chip_photos">Foto\'s</string>
+  <string name="quick_widget_chip_docs">Pdf\'s</string>
+  <string name="quick_widget_chip_screens">Scherm</string>
+  <string name="quick_widget_chip_voice">Spraak</string>
+  <string name="quick_widget_chip_video">Video</string>
+  <string name="quick_full_app">Volledige app</string>
+  <string name="quick_settings_card_title">Zoek vanaf je startscherm</string>
+  <string name="quick_settings_card_body">Voeg een zoekbalk toe aan je startscherm om vanuit elke app foto\'s, bonnetjes en notities te vinden.</string>
+  <string name="quick_settings_add_widget">Toevoegen aan startscherm</string>
+  <string name="quick_settings_add_tile">Tegel voor Snelle instellingen toevoegen</string>
+  <string name="quick_settings_pin_manual_hint">Houd je startscherm ingedrukt, open Widgets en kies <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Kijk op je startscherm om de zoekbalk te plaatsen.</string>
+  <string name="quick_settings_tile_added">Tegel voor Snel zoeken toegevoegd.</string>
+  <string name="quick_share_action">Delen</string>
+  <string name="quick_calc_label">Uitkomst</string>
+  <string name="quick_calc_copy">Kopiëren</string>
+  <string name="quick_calc_copied">Gekopieerd</string>
+  <string name="settings_storage_remove_named"><xliff:g id="item" example="Speech pack">%1$s</xliff:g> verwijderen</string>
+  <string name="licences_show_named">Volledige tekst van <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> tonen</string>
+  <string name="licences_hide_named">Volledige tekst van <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> verbergen</string>
+  <string name="sheet_error_word">Probleem</string>
+  <string name="action_find_similar">Vergelijkbare zoeken</string>
+  <string name="action_find_similar_help">Vergelijkbare zoeken toont foto\'s die op deze lijken.</string>
+  <string name="similar_chip">Lijkt op %1$s</string>
+  <string name="similar_remove">Stop met vergelijkbare zoeken</string>
+  <string name="similar_nothing_body">Niets in je bestanden lijkt nog op %1$s.</string>
+  <string name="sort_best">Beste match</string>
+  <string name="sort_newest">Gewijzigd (nieuwste)</string>
+  <string name="sort_oldest">Gewijzigd (oudste)</string>
+  <string name="sort_created_newest">Gemaakt (nieuwste)</string>
+  <string name="sort_created_oldest">Gemaakt (oudste)</string>
+  <string name="sort_largest">Grootste</string>
+  <string name="sort_smallest">Kleinste</string>
+  <string name="sort_name">A tot Z</string>
+  <string name="sort_chip_best">Match</string>
+  <string name="sort_chip_newest">Nieuwste</string>
+  <string name="sort_chip_oldest">Oudste</string>
+  <string name="sort_chip_created_newest">Gemaakt</string>
+  <string name="sort_chip_created_oldest">Gemaakt</string>
+  <string name="sort_chip_largest">Grootste</string>
+  <string name="sort_chip_smallest">Kleinste</string>
+  <string name="sort_chip_name">Naam</string>
+  <string name="sort_group">Sorteren op</string>
+  <string name="subtype_group">Bestandstype</string>
+  <string name="subtype_all">Alle typen</string>
+  <string name="subtype_remove">Filter voor bestandstype verwijderen</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Tekst &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Tekst / MD</string>
+  <string name="subtype_code_menu">Code &amp; gegevens (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Code / Gegevens</string>
+  <string name="view_mode_group">Weergave</string>
+  <string name="view_grid">Raster</string>
+  <string name="view_list">Lijst</string>
+  <string name="label_modified_short">Gew. %1$s</string>
+  <string name="label_created_short">Gemaakt %1$s</string>
+  <string name="date_any_time">Datum</string>
+  <string name="date_group">Datum</string>
+  <string name="date_today">Vandaag</string>
+  <string name="date_yesterday">Gisteren</string>
+  <string name="date_this_week">Deze week</string>
+  <string name="date_last_week">Vorige week</string>
+  <string name="date_this_month">Deze maand</string>
+  <string name="date_last_month">Vorige maand</string>
+  <string name="date_this_year">Dit jaar</string>
+  <string name="date_last_year">Vorig jaar</string>
+  <string name="date_weekend">Afgelopen weekend</string>
+  <string name="date_last_night">Gisteravond</string>
+  <string name="date_this_morning">Vanochtend</string>
+  <string name="date_this_afternoon">Vanmiddag</string>
+  <string name="date_this_evening">Vanavond</string>
+  <string name="date_yesterday_morning">Gisterochtend</string>
+  <string name="date_yesterday_afternoon">Gistermiddag</string>
+  <string name="date_yesterday_evening">Gisteravond</string>
+  <string name="date_pick_range">Datums kiezen…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Datumfilter verwijderen</string>
+  <string name="date_from_words">%1$s, uit je zoekwoorden</string>
+  <string name="date_picker_title">Kies de eerste en laatste dag</string>
+  <string name="date_picker_ok">Toepassen</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Afgelopen %d dag</item>
+    <item quantity="other">Afgelopen %d dagen</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Afgelopen %d week</item>
+    <item quantity="other">Afgelopen %d weken</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Afgelopen %d maand</item>
+    <item quantity="other">Afgelopen %d maanden</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Afgelopen %d jaar</item>
+    <item quantity="other">Afgelopen %d jaar</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">%d dag geleden</item>
+    <item quantity="other">%d dagen geleden</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">%d week geleden</item>
+    <item quantity="other">%d weken geleden</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">%d maand geleden</item>
+    <item quantity="other">%d maanden geleden</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">%d jaar geleden</item>
+    <item quantity="other">%d jaar geleden</item>
+  </plurals>
+  <string name="action_select">Selecteren</string>
+  <plurals name="select_count">
+    <item quantity="one">%d geselecteerd</item>
+    <item quantity="other">%d geselecteerd</item>
+  </plurals>
+  <string name="select_all">Alles selecteren</string>
+  <string name="select_none">Niets selecteren</string>
+  <string name="select_exit">Selecteren stoppen</string>
+  <string name="select_share_limit">Je kunt maximaal %d bestanden tegelijk delen.</string>
+  <string name="sensitive_share_body_many">Sommige hiervan zijn als gevoelig gemarkeerd. Wie ze ontvangt kan ze bewaren en doorsturen.</string>
+  <string name="sensitive_copy_body_many">Sommige hiervan zijn als gevoelig gemarkeerd. Alles waarin je ze plakt ontvangt de bestanden zelf.</string>
+  <string name="snack_marked_sensitive_many">Als gevoelig gemarkeerd. Nu verborgen in resultaten.</string>
+  <string name="snack_unmarked_sensitive_many">Markering verwijderd. Ze kunnen weer in resultaten verschijnen.</string>
+  <string name="nothing_in_dates">Niets gevonden in %1$s. Probeer een andere datum.</string>
+  <string name="pack_speech_lg_name">Spraak in het Luganda</string>
+  <string name="pack_speech_nyn_name">Spraak in het Runyankole</string>
+  <string name="pack_speech_ach_name">Spraak in het Acholi</string>
+  <string name="pack_speech_sw_name">Spraak in het Swahili</string>
+  <string name="pack_speech_xog_name">Spraak in het Lusoga (bèta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Swahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Vindt wat er gezegd is in spraakberichten en video\'s in het %1$s, die de Engelse spraakzoeker niet kan lezen. In onze tests stond het juiste spraakbericht in %2$d%% van de gevallen bovenaan, tegen %3$d%% zonder dit pakket.</string>
+  <string name="pack_speech_language_cost">Leest niet-Engelse spraak een tweede keer, dus die bestanden duren langer en het is niet foutloos: verwacht af en toe een verkeerd woord. Engelse spraak wordt precies zo gelezen als voorheen. Eén spraaktaal tegelijk; gebruikt alleen extra geheugen tijdens het werk.</string>
+  <string name="switch_on">Aan</string>
+  <string name="switch_off">Uit</string>
+  <string name="language_title">Kies je taal</string>
+  <string name="language_intro">De schermen van <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> worden in deze taal getoond. Je kunt dit later wijzigen in Instellingen.</string>
+  <string name="language_system">De taal van de telefoon</string>
+  <string name="language_system_hint">Volgt de instellingen van je telefoon</string>
+  <string name="language_preview">Voorbeeld</string>
+  <string name="settings_language">Taal</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">%1$d tot nu toe · betekenis zo meteen</item>
+    <item quantity="other">%1$d tot nu toe · betekenis zo meteen</item>
+  </plurals>
+  <string name="search_status_words">Nu op woorden · betekenis zo meteen</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d gevonden</item>
+    <item quantity="other">%1$d gevonden</item>
+  </plurals>
+  <string name="action_share_file">%1$s delen</string>
+  <string name="action_copy_file">%1$s kopiëren</string>
+  <string name="preview_hidden_words">Lijkt privé · tik om te zien</string>
+  <string name="preview_checking_words">Controleren · tik om te zien</string>
+  <string name="filter_group">Welke bestanden tonen</string>
+  <string name="typing_learning">Nog aan het leren: %1$s van %2$s · er kunnen meer resultaten verschijnen</string>
+  <string name="typing_learning_charger">Nog aan het leren: %1$s van %2$s · de rest tijdens het opladen</string>
+  <string name="typing_learning_paused">Tot nu toe %1$s van %2$s geleerd · er kunnen meer resultaten verschijnen</string>
+  <string name="settings_colours">Kleuren</string>
+  <string name="colours_sunlight">Zonlicht</string>
+  <string name="colours_sunlight_hint">Warm papier en één geel, prettig leesbaar in felle zon.</string>
+  <string name="colours_wallpaper">Achtergrondkleuren</string>
+  <string name="colours_wallpaper_hint">Neemt kleuren over van je achtergrond en verandert mee.</string>
+  <string name="settings_brightness">Licht of donker</string>
+  <string name="strip_group">Beelden uit de video rond %1$s</string>
+  <string name="strip_open_at">Video openen op %1$s</string>
+  <string name="strip_open_at_match">Video openen op %1$s, het gevonden moment</string>
+  <string name="strip_peek_label">Beelden rond dit moment tonen</string>
+  <string name="strip_peek_around">Rond %1$s</string>
+  <string name="strip_peek_hint">Tik op een beeld om de video op dat punt te openen.</string>
+</resources>

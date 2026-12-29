@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Agbalẽ</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Foto</string>
+  <string name="kind_screenshot">Skrin-foto</string>
+  <string name="kind_video">Video</string>
+  <string name="kind_audio">Gbeɖiɖi</string>
+  <string name="kind_other">Fael</string>
+  <string name="filter_all">Wo katã</string>
+  <string name="filter_photos">Fotowo</string>
+  <string name="filter_screenshots">Skrin-fotowo</string>
+  <string name="filter_videos">Videowo</string>
+  <string name="filter_documents">Agbalẽwo</string>
+  <string name="filter_audio">Gbeɖiɖi</string>
+  <string name="kind_plural_screenshots">Skrin-fotowo</string>
+  <string name="kind_plural_photos">Fotowo</string>
+  <string name="kind_plural_documents">Agbalẽwo kple PDF</string>
+  <string name="kind_plural_videos">Videowo</string>
+  <string name="kind_plural_audio">Gbeɖiɖi</string>
+  <string name="section_photos_videos">Fotowo kple videowo</string>
+  <string name="section_documents_text">Agbalẽwo kple nuŋɔŋlɔ</string>
+  <string name="section_recent_documents">Agbalẽ yeyewo</string>
+  <string name="section_recent_photos_videos">Foto kple video yeyewo</string>
+  <string name="badge_page">ax. %1$d</string>
+  <string name="badge_at_time">le %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">axa %d</item>
+    <item quantity="other">axa %d</item>
+  </plurals>
+  <string name="action_open">Ʋu</string>
+  <string name="action_share">Ma</string>
+  <string name="action_copy">Kɔpi</string>
+  <string name="action_show_folder">Fia le folda me</string>
+  <string name="action_more">Nuwɔna bubuwo</string>
+  <string name="snack_copied">Wokɔpii</string>
+  <string name="meter_title_not_started">Meɖe gɔme xexlẽ haɖe o</string>
+  <string name="meter_title_scanning">Ele wò fon me kpɔm</string>
+  <string name="meter_title_indexing">Ele wò faelwo srɔ̃m</string>
+  <string name="meter_title_needs_models">Ele didi mɔdelwo lalam</string>
+  <string name="meter_title_up_to_date">Wo katã vɔ</string>
+  <string name="meter_title_error">Vodada aɖe dzɔ</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> adze egɔme ne ekpɔ wò faelwo ko.</string>
+  <string name="meter_sub_scanning">Wokpɔ fael %1$s va se ɖe fifia.</string>
+  <string name="meter_sub_names_first">Ŋkɔwo kple nyawo gbã, be nàte ŋu adi fifia ke.</string>
+  <string name="meter_sub_progress_eta">Wose %1$s le %2$s me gɔme · anɔ %3$s susɔ</string>
+  <string name="meter_sub_progress_estimating">Wose %1$s le %2$s me gɔme · ele ɣeyiɣi si susɔ bum</string>
+  <string name="meter_sub_needs_charger">Ŋkɔwo kple nyawo fifia. Gɔmesese adze egɔme ne èle tsadz wɔm.</string>
+  <string name="meter_sub_needs_models">Ŋkɔwo kple nyawo le dɔ wɔm fifia. Gɔmesese adze egɔme ne mɔdelwo va wò fon dzi ko.</string>
+  <string name="meter_sub_reembed">Ele fotowo wɔm yeye na mɔdel yeyea: %1$s le %2$s me. Didi gale dɔ wɔm.</string>
+  <string name="meter_sub_reembed_eta">Ele fotowo wɔm yeye na mɔdel yeyea: %1$s le %2$s me · anɔ %3$s susɔ</string>
+  <string name="meter_sub_reembed_battery">Ele fotowo wɔm yeye na mɔdel yeyea: %1$s le %2$s me. Mamlɛa ayi edzi ne èle tsadz wɔm.</string>
+  <string name="meter_sub_light_reading">Ele wò fotowo xlẽm na didi kabakaba. Nyonyo blibo awu enu ne èle tsadz wɔm.</string>
+  <string name="meter_sub_light_done">Àte ŋu adi nu sia nu fifia. Nyonyo blibo awu enu ne èle tsadz wɔm.</string>
+  <string name="meter_sub_paused">Wose %1$s le %2$s me gɔme. Didi gale dɔ wɔm.</string>
+  <string name="meter_sub_up_to_date">Fael %1$s le klalo na didi.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">Fael %1$s le klalo na didi. Womenya %2$d xlẽ o, gake àte ŋu atsɔ eƒe ŋkɔ adii.</item>
+    <item quantity="other">Fael %1$s le klalo na didi. Womenya %2$d xlẽ o, gake àte ŋu atsɔ woƒe ŋkɔwo adii.</item>
+  </plurals>
+  <string name="meter_sub_error">Tɔ asi edzi be nàkpɔ nyatakakawo.</string>
+  <string name="meter_a11y">%1$s. %2$s. Wose alafa me %3$d gɔme.</string>
+  <string name="meter_open_details">Fia xexlẽ ŋuti nyatakakawo</string>
+  <string name="pause_not_charging">Ele tsadzɛ lalam</string>
+  <string name="pause_not_charging_detail">Nu sia nu xexlẽ le nyonyo blibo me zãa batri geɖe, eya ta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> wɔa akpa ma ne fon la le tsadz dzi. Didi le dɔ wɔm le ɣeyiɣi ma me.</string>
+  <string name="pause_too_hot">Ele fafam</string>
+  <string name="pause_too_hot_detail">Fon la xɔ dzo, eya ta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> le gbɔɖeme xɔm be yeakpɔ eta. Eya ŋutɔ ayi edzi ne fon la fa ko.</string>
+  <string name="pause_battery_low">Batri la ɖiɖi</string>
+  <string name="pause_battery_low_detail">Batri la le 30%% te, eya ta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> xlẽa ŋkɔwo kple nyawo ko be yeadzra esi susɔ ɖo. Eya ŋutɔ ayi edzi ne fon la de tsadz dzi.</string>
+  <string name="pause_user">Wòe tɔe te</string>
+  <string name="pause_user_detail">Wotɔ xexlẽ la te. Didi gale dɔ wɔm le nu siwo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> srɔ̃ va se ɖe fifia dzi.</string>
+  <string name="pause_no_permission">Ehiã mɔɖeɖe ɖe wò faelwo ŋu</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mate ŋu akpɔ wò faelwo o negbe èna Faelwo katã ƒe mɔɖeɖe ko. Exlẽa wo ko eye metrɔa naneke o.</string>
+  <string name="pause_storage_low">Fon ƒe nudzraɖoƒe kloe be wòayɔ</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hiã teƒe sue aɖe be wòadzra eƒe nyaɖoɖoa ɖo. Ɖe teƒe aɖe ɖi eye wòayi edzi.</string>
+  <string name="action_pause">Tɔ te</string>
+  <string name="action_resume">Yi edzi</string>
+  <string name="action_read_on_battery">Xlẽ le batri dzi nenema</string>
+  <string name="action_allow_access">Na mɔɖeɖe</string>
+  <string name="action_free_space">Ɖe teƒe ɖi</string>
+  <string name="action_retry">Gadze agbagba ake</string>
+  <string name="eta_under_minute">mede aɖabaƒoƒo ɖeka o</string>
+  <string name="eta_minutes">aɖab. %d</string>
+  <string name="eta_hours_single">gaƒ. %d</string>
+  <string name="eta_hours_range">gaƒ. %1$d va %2$d</string>
+  <string name="eta_while_charging">%1$s le tsadzɛ dzi</string>
+  <string name="sheet_title">Ele wò faelwo xlẽm</string>
+  <string name="sheet_detail_up_to_date">Fael sia fael si <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ate ŋu akpɔ le klalo. Woxɔa yeyewo kpena ɖe eŋu ne wodo ko.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> le wò faelwo ƒe xexlẽme wɔm. Esia xɔa aɖabaƒoƒo ɖeka alo eve.</string>
+  <string name="sheet_detail_light_on_battery">Wole ŋkɔwo kple nyawo xlẽm fifia eye fotowo xɔa kpɔkpɔ kabakaba, eya ta didi le dɔ wɔm xoxo. Nyonyo blibo, si naa ŋuɖoɖo nyuitɔwo, awu enu ne fon la le tsadz dzi.</string>
+  <string name="sheet_detail_needs_charger">Wole ŋkɔwo kple nyawo xlẽm fifia, eya ta didi le dɔ wɔm xoxo. Nu si fotowo kple agbalẽwo le eŋu gɔmesese adze egɔme ne fon la le tsadz dzi.</string>
+  <string name="sheet_detail_needs_models">Wole ŋkɔwo kple nyawo xlẽm fifia, eya ta didi le dɔ wɔm xoxo. Nu si fotowo kple agbalẽwo le eŋu gɔmesese adze egɔme ne didi mɔdelwo va fon la dzi ko. Tsadz wɔwɔ madze egɔme do ŋgɔ na ema o.</string>
+  <string name="sheet_detail_indexing">Ŋkɔwo kple nyawo vaa gbã, eya ta didi wɔa dɔ enumake. Nu si fotowo kple agbalẽwo le eŋu gɔmesese xɔa ɣeyiɣi didi, eye enyo wu be woawɔe le zã me le tsadzɛ dzi.</string>
+  <string name="sheet_detail_error">Xexlẽ tɔ te kpata. Wò ŋuɖoɖo xoxoawo le dedie.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> medze xexlẽ gɔme haɖe o.</string>
+  <string name="sheet_by_kind">Le fael ƒomevi nu</string>
+  <string name="sheet_reading_now">Ele xexlẽm fifia</string>
+  <string name="sheet_resumes_by_itself">Eya ŋutɔ ayi edzi ne wodzra esia ɖo ko.</string>
+  <string name="level_searchable">Wòate ŋu adii kple ŋkɔ kple nyawo</string>
+  <string name="level_searchable_hint">Kabakaba. Ena nàte ŋu akpɔ fael to nu si woŋlɔ ɖe eme dzi.</string>
+  <string name="level_understood">Wose egɔme le gɔmesese nu</string>
+  <string name="level_understood_hint">Blewu. Ena nàte ŋu akpɔ fael to nu si wòle eŋu dzi.</string>
+  <string name="level_quicklook">Kpɔkpɔ kabakaba: fotowo kple videowo</string>
+  <string name="level_quicklook_hint">Kabakaba. Mɔdel sue aɖe kpɔa fotowo to nu si le wo me dzi, na Eŋlisigbe me didi. Nyatakaka blibo xɔa eteƒe ne wose foto sia foto gɔme.</string>
+  <string name="meter_quicklook">Kpɔkpɔ kabakaba: foto %1$s le %3$s me · Blibo: %2$s le %3$s me</string>
+  <string name="level_a11y">%1$s: %2$s le %3$s me</string>
+  <string name="count_of">%1$s le %2$s me</string>
+  <string name="stat_time_left">Ɣeyiɣi si susɔ</string>
+  <string name="stat_speed">Duƒuƒu</string>
+  <string name="stat_index_size">Nyaɖoɖo ƒe lolome</string>
+  <string name="stat_model_size">Mɔdel ƒe lolome</string>
+  <string name="stat_when_charging">Edzea egɔme le tsadzɛ dzi</string>
+  <string name="stat_estimating">Ele ebum</string>
+  <string name="stat_measuring">Ele edzidzem</string>
+  <string name="stat_done">Ewɔ vɔ</string>
+  <string name="stat_rate_value">fael %1$s/gaƒ.</string>
+  <string name="onb_next">Yi ŋgɔ</string>
+  <string name="onb_back">Trɔ yi megbe</string>
+  <string name="onb_start">Dze <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gɔme</string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hiã Faelwo katã ƒe mɔɖeɖe hafi ate ŋu adze egɔme</string>
+  <string name="onb_allow_access">Na faelwo ƒe mɔɖeɖe</string>
+  <string name="onb_page_of">Afɔɖeɖe %1$d le %2$d me</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kpɔa wò agbalẽwo, fotowo kple skrin-fotowo to nu si wogblɔ kple nu si wofia dzi.</string>
+  <string name="welcome_point_ai_body">AI si sea wò faelwo gɔme la wɔa dɔ le fon sia ŋutɔ dzi. Womeɖoa naneke ɖe sɛva aɖeke o.</string>
+  <string name="welcome_point_reads_title">Exlẽa wò faelwo ko</string>
+  <string name="welcome_point_reads_body">Metrɔa, meʋãa alo tutua naneke gbeɖe o. Àte ŋu atutu nu si wòsrɔ̃ ɣesiaɣi.</string>
+  <string name="onb_choose_folders">Tia foldawo</string>
+  <string name="onb1_eyebrow">Ɣaɣla tso gɔmedzedze</string>
+  <string name="onb1_title">Wò faelwo medzoa le fon sia dzi gbeɖe o.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kpɔa agbalẽwo, PDF, skrin-fotowo, fotowo, nukokoe-fotowo kple videowo to nu si wogblɔ kple nu si wofia dzi. Wo katã dzɔna le afi sia, le fon sia dzi.</string>
+  <string name="onb1_point_internet_title">Intanɛt mɔɖeɖe aɖeke meli o</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mate ŋu ade intanɛt dzi kura o. Android ŋutɔ xea mɔ nɛ be magaɖo naneke ɖe gota o.</string>
+  <string name="onb1_point_model_title">AI la nɔa wò fon dzi</string>
+  <string name="onb1_point_model_body">Mɔdel si sea wò faelwo gɔme, EmbeddingGemma 2 tso Google gbɔ, wɔa dɔ le fon sia dzi. Womeɖoa naneke ɖe sɛva dzi be woase egɔme o.</string>
+  <string name="onb1_point_delete_title">Wòe le ŋgɔ nɛ</string>
+  <string name="onb1_point_delete_body">Gbɔ folda sia folda ŋu, alo tutu nu sia nu si <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> srɔ̃, ɣesiaɣi si nèdi.</string>
+  <string name="onb2_eyebrow">Nu si kplɔe ɖo</string>
+  <string name="onb2_title">Didi wɔa dɔ le aɖabaƒoƒo ʋɛ me. Gɔmesese xɔa zã ɖeka.</string>
+  <string name="onb2_step1_title">Le aɖabaƒoƒo ʋɛ aɖewo me</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> wɔa wò faelwo ƒe xexlẽme eye wòsrɔ̃a woƒe ŋkɔwo kple nya siwo le wo me. Àte ŋu adi enumake.</string>
+  <string name="onb2_step2_title">Le gaƒoƒo siwo gbɔna me</string>
+  <string name="onb2_step2_body">Eyome esrɔ̃a nu si foto kple agbalẽ sia agbalẽ le eŋu, be didi abe “sukuga risit” ene nakpɔ nyuitɔ ne nya mawo mele eme o gɔ̃ hã. Esia nye dɔ blewu na fon.</string>
+  <string name="onb2_step3_title">Veviɛtɔ ne èle tsadz wɔm</string>
+  <string name="onb2_step3_body">Be wòadzra wò batri ɖo la, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> wɔa akpa blewu la le tsadzɛ dzi. Gblẽe ɖe tsadz dzi zã ɖeka zi ɖeka. Àte ŋu akpɔ ŋgɔyiyia, atɔe te, alo atrɔ esia ɣesiaɣi.</string>
+  <string name="onb3_eyebrow">Mɔɖeɖe eve</string>
+  <string name="onb3_title">Na <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nakpɔ wò faelwo</string>
+  <string name="onb3_files_title">Faelwo katã ƒe mɔɖeɖe</string>
+  <string name="onb3_files_body">Ehiã be wòakpɔ faelwo le folda sia folda me, abe WhatsApp agbalẽwo ene. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> xlẽa wo ko. Metrɔa, meʋãa alo tutua naneke gbeɖe o.</string>
+  <string name="onb3_files_action">Ʋu ɖoɖowo</string>
+  <string name="onb3_files_granted">Wona mɔɖeɖe</string>
+  <string name="onb3_files_hint">Le xexlẽme si aʋu me la, si “Na mɔɖeɖe be wòakpɔ faelwo katã dzi”, eye nàtrɔ gbɔ.</string>
+  <string name="onb3_notif_title">Nyamenyawo (tiatia)</string>
+  <string name="onb3_notif_body">Be <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nate ŋu agblɔ na wò ne ewu xexlẽ nu ko. Naneke bubu meli o.</string>
+  <string name="onb3_notif_action">Na mɔɖeɖe</string>
+  <string name="onb3_notif_granted">Wona mɔɖeɖe</string>
+  <string name="onb4_eyebrow">Nukpekpeɖeŋu tiatiawo</string>
+  <string name="onb4_title">Tsɔ nukpekpeɖeŋuwo kpee?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> wɔa dɔ esiawo manɔmee. Wo dometɔ ɖe sia ɖe naa nu ɖeka nyoa ɖe edzi. Ɖe sia ɖe nye fael si nàkɔpi ade Downloads me, elabena <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> medea intanɛt dzi gbeɖe o.</string>
+  <string name="onb4_add">Tsɔ kpee</string>
+  <string name="onb4_not_now">Menye fifia o</string>
+  <string name="onb4_added">Wotsɔe kpee</string>
+  <string name="onb4_skipped">Wogbɔ eŋu. Àte ŋu atsɔe kpee emegbe.</string>
+  <string name="onb4_footer">Àte ŋu atrɔ esia emegbe le Ɖoɖowo → Nukpekpeɖeŋuwo me.</string>
+  <string name="search_hint">Di wò faelwo me</string>
+  <string name="search_hint_a11y">Di wò faelwo to nu si wogblɔ alo fia dzi</string>
+  <string name="search_clear">Tutu didi</string>
+  <string name="search_searching">Ele didim</string>
+  <string name="search_settings">Ɖoɖowo</string>
+  <string name="search_nothing_title">Womekpɔ naneke o</string>
+  <string name="search_nothing_body">Fael aɖeke mesɔ kple “%1$s” o.</string>
+  <string name="search_nothing_try_all">Te nya ʋɛ alo bubuwo kpɔ, alo di le Wo katã me.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gale wò faelwo srɔ̃m, eya ta esia ate ŋu atrɔ. Gadze agbagba ake le ɣeyiɣi vi aɖe megbe.</string>
+  <string name="search_repairing_note">Didi le eɖokui dzram ɖo. Ŋkɔwo kple nyawo gale dɔ wɔm; didi le gɔmesese nu agava le aɖabaƒoƒo ʋɛ me.</string>
+  <string name="search_incomplete_note">Ŋkɔwo kple nyawo le dɔ wɔm fifia. Wogale gɔmesese didi srɔ̃m, eya ta ŋuɖoɖo bubuwo ate ŋu ado.</string>
+  <string name="search_incomplete_note_charger">Ŋkɔwo kple nyawo le dɔ wɔm fifia. Didi le gɔmesese nu (abe “okada” na mɔtɔ foto ene) dzea egɔme ne fon la le tsadz dzi.</string>
+  <string name="search_weak_toggle">Ŋuɖoɖo gbɔdzɔgbɔdzɔwo (%1$d)</string>
+  <string name="search_weak_only">Ŋuɖoɖo sesẽ aɖeke meli o. Esiawoe te ɖe eŋu wu.</string>
+  <string name="search_weak_expand">Fia ŋuɖoɖo gbɔdzɔgbɔdzɔwo</string>
+  <string name="search_weak_collapse">Ɣla ŋuɖoɖo gbɔdzɔgbɔdzɔwo</string>
+  <string name="search_fresh_title">Naneke meli woafia haɖe o</string>
+  <string name="search_fresh_body">Ne <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kpɔ wò faelwo ko la, yeyetɔwo ado ɖe afi sia. Ŋlɔ nu ɖe etame be nàdi.</string>
+  <string name="search_recent_empty_filter">Fael ƒomevi sia aɖeke meli haɖe o.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mate ŋu akpɔ wò faelwo haɖe o</string>
+  <string name="access_banner_body">Na Faelwo katã ƒe mɔɖeɖe be wòate ŋu axlẽ wo. Metrɔa naneke gbeɖe o.</string>
+  <string name="snack_no_app">Ap aɖeke meli le fon sia dzi si ate ŋu aʋu fael sia o.</string>
+  <string name="snack_sample">Esia nye kpɔɖeŋu fael, eya ta womate ŋu aʋui o.</string>
+  <string name="settings_title">Ɖoɖowo</string>
+  <string name="settings_back">Trɔ yi megbe</string>
+  <string name="settings_section_reading">Xexlẽ</string>
+  <string name="learn_speed_title">Nusrɔ̃ duƒuƒu</string>
+  <string name="learn_gentle">Blewu</string>
+  <string name="learn_gentle_hint">Exlẽna ne èle tsadz dzi ko, kple ŋusẽ sue. Ezãa batri sue eye fon mexɔa dzo o; nu yeye sia nu yeye lalaa tsadzɛ.</string>
+  <string name="learn_balanced">Sɔsɔe</string>
+  <string name="learn_balanced_hint">Mɔ si wozãna edziedzi. Tsadzɛ xlẽa wò fotowo katã; le batri dzi la fael yeyewo kple kpɔkpɔ kabakaba ko wɔa dɔ.</string>
+  <string name="learn_fast">Kabakaba</string>
+  <string name="learn_fast_hint">Exlẽa nu sia nu le batri dzi hã eye wòtɔna te ne èle ap bubu zãm ko. Ewu enu kaba, zãa batri geɖe eye wòxɔa dzo wu.</string>
+  <string name="settings_section_kinds">Nu si woaxlẽ</string>
+  <string name="settings_recordings">Gbe-nyawo kple gbe-léléwo</string>
+  <string name="settings_recordings_hint">Xlẽ nu si wogblɔ kple nu si wose, be nàte ŋu adi wo.</string>
+  <string name="settings_deeper">Gbeɖiɖi didi deto (blewu): hawo kple gbeɖiɖi bubuwo</string>
+  <string name="settings_deeper_hint">Ekpɔa gbeɖiɖiwo to alesi wole dzi, menye nyawo ko o. Exɔa abe sɛkɛnd 15 xexlẽ le gbeɖiɖi aɖabaƒoƒo ɖe sia ɖe ŋu le fon sue dzi.</string>
+  <string name="settings_section_addons">Nukpekpeɖeŋuwo</string>
+  <string name="addons_intro">Nukpekpeɖeŋu tiatiawo siwo naa didi nyoa ɖe edzi. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> medea intanɛt dzi gbeɖe o, eya ta ɖe sia ɖe nye fael si nàkɔpi ade Downloads me gbã. Nu sia nu nɔa fon sia dzi.</string>
+  <string name="addons_status_not_added">Wometsɔe kpee o</string>
+  <string name="addons_status_adding">Ele tsɔm kpee</string>
+  <string name="addons_status_added">Wotsɔe kpee</string>
+  <string name="addons_status_soon">Egbɔna kpuie</string>
+  <string name="addons_size">Lolome: %1$s</string>
+  <string name="addons_add">Tsɔ kpee</string>
+  <string name="addons_add_with_size">Tsɔ kpee (%1$s)</string>
+  <string name="addons_remove">Ɖee ɖa, ɖea %1$s ɖi</string>
+  <string name="addons_on">Si</string>
+  <string name="addons_off">Tsi</string>
+  <string name="addons_adding_pct">Ele edzi kpɔm tsɔm kpee… %1$d%%</string>
+  <string name="addons_adding">Ele edzi kpɔm tsɔm kpee…</string>
+  <string name="addons_try_again">Gadze agbagba ake</string>
+  <string name="addons_soon_hint">Mele klalo haɖe o. Ado ɖe afi sia ne ele klalo.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> mekpɔ %1$s le Downloads me o. Kɔpii de afi ma, eye nàgadze agbagba ake.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hiã Faelwo katã ƒe mɔɖeɖe be wòaxlẽ Downloads. Sii, eye nàgadze agbagba ake.</string>
+  <string name="addons_problem_bad">Fael si le Downloads me la gblẽ alo menye etɔ o, eya ta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mezãe o. Gakɔpii ake, eye nàgadze agbagba ake.</string>
+  <string name="addons_problem_unavailable">Womate ŋu atsɔ nukpekpeɖeŋu sia akpee le tata sia me haɖe o.</string>
+  <string name="addons_add_title">Tsɔ %1$s kpee</string>
+  <string name="addons_add_install">De eme</string>
+  <string name="addons_download_browser">Ɖɔnlod le brawsa me</string>
+  <string name="addons_download_return_hint">Ne fael la wu ɖɔnlod nu ɖe Downloads me la, trɔ va afi sia nàtɔ asi De eme dzi.</string>
+  <string name="addons_no_browser">Womekpɔ brawsa ap aɖeke si aʋu ɖɔnlod link la o.</string>
+  <string name="addons_remove_title">Ɖe %1$s ɖa?</string>
+  <string name="addons_remove_body">Esia ɖea %1$s ɖi eye wòtsinɛ. Nyawo kple gɔmesese siwo <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> srɔ̃ xoxo nɔa anyi va se ɖe esime wogaxlẽ fael mawo ake. Àte ŋu agatsɔe kpee ɣesiaɣi.</string>
+  <string name="addons_remove_confirm">Ɖee ɖa</string>
+  <string name="settings_section_excluded">Folda siwo wogbɔ ŋu</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> maxlẽ naneke le folda siawo me o.</string>
+  <string name="settings_excluded_empty">Aɖeke meli o. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> xlẽa folda sia folda si wòate ŋu akpɔ.</string>
+  <string name="settings_excluded_remove">Dzudzɔ %1$s ŋugbɔgbɔ</string>
+  <string name="settings_excluded_bad">Womate ŋu atia folda ma tso afi sia o. Tia ɖeka le fon la ƒe nudzraɖoƒe gã dzi.</string>
+  <string name="onb_scope_eyebrow">Wò tiatia</string>
+  <string name="scope_title">Nu ka wòle be <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nadi?</string>
+  <string name="scope_intro">Tsi nu sia nu si mèdi be woakpɔ o. Eƒe faelwo dzona le didi me enumake, eye wogatrɔna gbɔna ne ègasi eke.</string>
+  <string name="scope_counts_unknown">Fael xexlẽme adze ne <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> te ŋu kpɔ wò faelwo ko.</string>
+  <string name="scope_private">Womexlẽa folda ɣaɣlawo, folda siwo ŋu .nomedia le kple ap bubuwo ƒe folda ɣaɣlawo gbeɖe o.</string>
+  <string name="scope_added_title">Folda siwo nètsɔ kpee</string>
+  <string name="scope_add">Tsɔ folda kpee</string>
+  <string name="scope_added_remove">Dzudzɔ %1$s me didi</string>
+  <string name="scope_exclude">Ɖe folda ɖa</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">Fael %1$d lolo akpa na fon sia ƒe nuxlẽƒe, eya ta wogblẽe ɖi. Nu bubuwo katã ate ŋu adi.</item>
+    <item quantity="other">Fael %1$d lolo akpa na fon sia ƒe nuxlẽƒe, eya ta wogblẽ wo ɖi. Nu bubuwo katã ate ŋu adi.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">Womenya fael %1$d xlẽ o (egblẽ, alo eƒe nɔnɔme nye esi fon sia mate ŋu aʋu o). Àte ŋu atsɔ eƒe ŋkɔ adii.</item>
+    <item quantity="other">Womenya fael %1$d xlẽ o (wogblẽ, alo woƒe nɔnɔme nye esi fon sia mate ŋu aʋu o). Àte ŋu atsɔ woƒe ŋkɔwo adii.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">fael %1$s</item>
+    <item quantity="other">fael %1$s</item>
+  </plurals>
+  <string name="scope_group_camera">Kamera</string>
+  <string name="scope_group_screenshots">Skrin-fotowo</string>
+  <string name="scope_group_whatsapp_images">WhatsApp fotowo</string>
+  <string name="scope_group_whatsapp_video">WhatsApp videowo</string>
+  <string name="scope_group_whatsapp_documents">WhatsApp agbalẽwo</string>
+  <string name="scope_group_whatsapp_voice">WhatsApp gbe-nyawo</string>
+  <string name="scope_group_whatsapp_status">WhatsApp Status</string>
+  <string name="scope_group_downloads">Downloads</string>
+  <string name="scope_group_documents">Agbalẽwo</string>
+  <string name="scope_group_music">Hawo kple gbe-léléwo</string>
+  <string name="scope_group_other">Folda bubuwo</string>
+  <string name="settings_section_storage">Nudzraɖoƒe si wozã</string>
+  <string name="settings_storage_index">Didi nyaɖoɖo</string>
+  <string name="settings_storage_model">AI mɔdel</string>
+  <string name="settings_delete">Tutu nu sia nu si <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nya</string>
+  <string name="settings_delete_hint">Etutua nu si <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> xlẽ tso wò faelwo me, kple eƒe fael ɣeyiɣi kpuiwo. Womekaa asii wò ŋutɔ wò faelwo o.</string>
+  <string name="settings_delete_title">Tutu nu sia nu si <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nya?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> le wò faelwo ƒe nyaɖoɖo tutum fifia: woƒe ŋkɔwo, nya siwo le wò agbalẽwo me, nuŋɔŋlɔ si wòxlẽ le fotowo kple skrin-fotowo me, nuƒoƒo si wòŋlɔ tso videowo kple gbe-nyawo me, kple nu si eƒe AI de dzesii le fael sia fael ŋu. Eƒe fael ɣeyiɣi kpuiwo kple kuxi nyatakakawo katã hã yina.\n\nWomekaa asii wò ŋutɔ wò faelwo o. Wò ɖoɖowo nɔa anyi, kple folda siwo nègbɔ ŋu.\n\nEyome <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dzudzɔa xexlẽ. Didi nɔa ƒuƒlu va se ɖe esime nàtɔ asi Yi edzi dzi.</string>
+  <string name="settings_delete_done">Wotutu %1$s. Wotɔ <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> te va se ɖe esime nàtɔ asi Yi edzi dzi.</string>
+  <string name="settings_storage_model_hint">Ehiã na didi le gɔmesese nu.</string>
+  <string name="settings_storage_index_hint">Nyatakakadzraɖoƒe la kple eƒe nuŋlɔɖi.</string>
+  <string name="settings_storage_estimate">Ne woxlẽ fael sia fael vɔ</string>
+  <string name="settings_storage_estimate_value">Anɔ %1$s</string>
+  <string name="settings_storage_memory">Nuxlẽƒe le didi ɣeyiɣi me</string>
+  <string name="settings_storage_memory_hint">Wolea eme ne <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> le ʋuʋu ko. Anɔ %1$s ne woxlẽ fael sia fael vɔ.</string>
+  <string name="settings_storage_remove">Ɖee ɖa</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mezãa fon data gbeɖe o: intanɛt mɔɖeɖe aɖeke mele esi o.</string>
+  <string name="settings_delete_confirm">Tutu</string>
+  <string name="settings_cancel">Ɖe asi le eŋu</string>
+  <string name="settings_section_appearance">Nɔnɔme</string>
+  <string name="settings_theme_system">Fon ɖoɖo</string>
+  <string name="settings_theme_light">Kekeli</string>
+  <string name="settings_theme_dark">Viviti</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tɔ te kpata. Ɖo nyatakaka ɖa be wòakpe ɖe eɖɔɖɔɖo ŋu?</string>
+  <string name="report_card_body">Fael ŋkɔ, didi alo nuŋɔŋlɔ aɖeke tso wò faelwo me mele nyatakaka la me o. Èxlẽnɛ gbã, eye womeɖoa naneke ɖa o va se ɖe esime nàzi Ɖo ɖa dzi le wò ŋutɔ wò imel ap me.</string>
+  <string name="report_send">Ɖo ɖa</string>
+  <string name="report_not_now">Menye fifia o</string>
+  <string name="report_view">Kpɔ nyatakaka</string>
+  <string name="report_close">Tu</string>
+  <string name="report_send_email">Ɖo ɖa to imel dzi</string>
+  <string name="report_send_whatsapp">Ɖo ɖa le WhatsApp dzi</string>
+  <string name="report_send_whatsapp_file">Ɖo nyatakaka bliboa ɖa le WhatsApp me</string>
+  <string name="report_no_email">Womekpɔ imel ap aɖeke le fon sia dzi o. Zã Kpɔ nyatakaka nàxlẽe, alo de imel ap aɖe eme.</string>
+  <string name="report_no_whatsapp">Womenya WhatsApp ʋu o.</string>
+  <string name="report_building">Ele nyatakaka dzram ɖo…</string>
+  <string name="report_dialog_title">Kuxi nyatakaka</string>
+  <string name="report_dialog_hint">Esia nye nu sia nu si woaɖo ɖa. Wò faelwo, foldawo kple didiwo mele eme o.</string>
+  <string name="settings_section_report">Gblɔ kuxi aɖe</string>
+  <string name="settings_report_hint">Eʋua wò imel ap kple nyatakaka si le klalo na ɖoɖo ɖa. Fon la kple <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ƒe tata, kple vodada siwo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kpɔ ye le eme, fael ŋkɔ, didi alo nuŋɔŋlɔ aɖeke mele eme o. Èxlẽnɛ gbã, eye womeɖoa naneke ɖa o va se ɖe esime nàzi Ɖo ɖa dzi le afi ma.</string>
+  <string name="settings_report_note">Nu kae gblẽ? (tiatia)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dzraa nyatakaka 10 ko ɖo le fon sia dzi, anɔ 100 KB. “Tutu nu sia nu si <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nya” ɖea wo ɖa.</string>
+  <string name="settings_section_about">Eŋuti nya</string>
+  <string name="settings_about_version">Tata %1$s</string>
+  <string name="settings_about_model">Didi wɔa dɔ le EmbeddingGemma 2 tso Google gbɔ (Apache 2.0) dzi, bliboe le fon sia dzi.</string>
+  <string name="settings_about_private">Intanɛt mɔɖeɖe aɖeke mele <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> si o. Wò faelwo kple nu si wòsrɔ̃ tso wo me medzoa le fon la dzi gbeɖe o.</string>
+  <string name="settings_about_maker">Crane AI Labs ye wɔe.</string>
+  <string name="settings_check_updates">Kpɔ ne tata yeye li</string>
+  <string name="settings_check_updates_hint">Eʋua ɖɔnlod axa la le wò brawsa me.</string>
+  <string name="settings_licences">Mɔɖeɖegbalẽwo kple akpedada</string>
+  <string name="licences_title">Mɔɖeɖegbalẽwo kple akpedada</string>
+  <string name="licences_intro">Wotsɔ dɔ siwo le ete la tu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Mɔɖeɖegbalẽawo bia nyamenya siawo, eye enye mɔ si dzi míetona daa akpe hã.</string>
+  <string name="licences_section_required">Nyamenyawo</string>
+  <string name="licences_section_components">Nu bubuwo katã le <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> me</string>
+  <string name="licences_section_texts">Mɔɖeɖegbalẽ nya blibowo</string>
+  <string name="licences_show">Fia nya bliboa</string>
+  <string name="licences_hide">Ɣla nya bliboa</string>
+  <string name="settings_close">Tu</string>
+  <string name="section_apps">Apwo</string>
+  <string name="app_badge_label">Ap</string>
+  <string name="app_open_failed">Womenya %1$s ʋu o.</string>
+  <string name="bg_title">Fon sia tɔa apwo te</string>
+  <string name="bg_body">Fon aɖewo, esia hã le eme, tɔa apwo te ne skrin la tsi, eya ta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> srɔ̃a nu ne ele ʋuʋu. Be wòasrɔ̃ fotowo geɖe la, zã Yi nusrɔ̃ dzi le tsadzɛ dzi le zã me.</string>
+  <string name="bg_open">Ʋu fon ɖoɖowo</string>
+  <string name="bg_settings_section">Le fon sia dzi</string>
+  <string name="bg_settings_hint">Fon aɖewo, esia hã le eme, tɔa apwo te ne skrin la tsi, eya ta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> srɔ̃a nu ne ele ʋuʋu. Na fotowo geɖe la, zã Yi nusrɔ̃ dzi le tsadzɛ dzi. Fon ɖoɖo si le ete la ɖea mɔ na ap la be wòagadzo ake le fon gbugbɔsi megbe ko.</string>
+  <string name="bgs_title">Samsung ate ŋu atɔ ap sia te le zã me</string>
+  <string name="bgs_body">Samsung fonwo ate ŋu ana apwo nadɔ alɔ̃ alo atu wo le zã me, eya ta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dzudzɔa wò faelwo sɔsrɔ̃. Le Batri me la, tia Mɔxexe manɔmee na <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Ʋu batri ɖoɖowo</string>
+  <string name="bgx_title">Na <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nayi xexlẽ dzi ne mèle ezãm o</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> xlẽa wò faelwo le megbe eye wòtɔna te ɣesiaɣi si nèle ap bubu zãm. Esia naa Android dzudzɔa eƒe alɔ̃dɔdɔ ko.</string>
+  <string name="bgx_allow">Na megbe xexlẽ ƒe mɔɖeɖe</string>
+  <string name="bgx_not_now">Menye fifia o</string>
+  <string name="bgx_granted">Wona mɔɖeɖe. Android mana wòadɔ alɔ̃ o.</string>
+  <string name="bgx_denied">Womena mɔɖeɖe o. Àte ŋu atrɔ esia emegbe le Ɖoɖowo me.</string>
+  <string name="bgx_page_hint">Le axa si aʋu me la, tia “Mɔxexe manɔmee” (le fon aɖewo dzi “Womeɖɔe ɖo o”), eye nàtrɔ gbɔ.</string>
+  <string name="bento_offline_badge">INTANƐT MELI O</string>
+  <string name="bento_filter_by_kind">TIA LE ƑOMEVI NU</string>
+  <string name="bento_files_offline">FAEL %1$s INTANƐT MANƆMEE</string>
+  <string name="bento_total_files_compact">fael %1$s</string>
+  <string name="bento_open_filters">Ʋu tiatiawo kple ɖoɖo</string>
+  <string name="bento_close_filters">Tu tiatiawo</string>
+  <string name="bento_expand_search">Keke didi teƒea</string>
+  <string name="bento_search_placeholder_pill">Di</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Wosue didi teƒea, %1$s, %2$s. Tɔ asi edzi be nàkekee.</string>
+  <string name="bento_more_sorts">Ɖoɖo mɔ bubuwo</string>
+  <string name="bento_sheet_dismiss_desc">Tu tiatia axa la</string>
+  <string name="topics_title">Tanyawo</string>
+  <string name="topics_subtitle">Nuƒoƒoƒu le eɖokui si le wò foldawo me — womeʋã fael aɖeke o</string>
+  <string name="topics_header_summary">tanya %1$s · fael %2$s</string>
+  <string name="topics_card_meta">fael %1$s · folda %2$s</string>
+  <string name="topics_loading">Ele tanyawo dim le wò faelwo me…</string>
+  <string name="topics_refresh">Gbugbɔ di tanyawo</string>
+  <string name="topics_empty_title">Tanya aɖeke meli haɖe o</string>
+  <string name="topics_empty_body">Ne wò nudzraɖoƒe wu faelwo xexlẽ nu la, agbalẽ kple foto siwo do ƒome ado ɖe afi sia le wo ɖokui si.</string>
+  <string name="clean_retry">Gadze agbagba ake</string>
+  <string name="organize_title">Ɖo ɖe ɖoɖo nu</string>
+  <string name="organize_subtitle">Kpɔ folda nyanyawo do ŋgɔ hafi nàʋã naneke</string>
+  <string name="organize_storage_label">Nudzraɖoƒe</string>
+  <string name="organize_strategy_smart">Folda nyanyawo</string>
+  <string name="organize_strategy_type">Le fael ƒomevi nu</string>
+  <string name="organize_strategy_date">Le ŋkeke nu</string>
+  <string name="organize_access_needed">Na faelwo katã ƒe mɔɖeɖe be <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nate ŋu aʋã faelwo ɖe foldawo me nyuie.</string>
+  <string name="organize_allow_access">Na mɔɖeɖe</string>
+  <string name="organize_scanning">Ele folda ɖaŋuɖoɖowo dzram ɖo…</string>
+  <string name="organize_no_folders">Folda aɖeke mele klalo be woaɖoe ɖe ɖoɖo nu haɖe o.</string>
+  <string name="organize_nothing_to_move">Folda sia le dzadzɛ xoxo.</string>
+  <string name="organize_plan_summary">fael %1$s ɖe folda %2$s me</string>
+  <string name="organize_badge_existing">Folda si li xoxo</string>
+  <string name="organize_badge_new">Folda yeye</string>
+  <string name="organize_folder_count">fael %1$s</string>
+  <string name="organize_apply_cta">Ɖo fael %1$s ɖe ɖoɖo nu</string>
+  <string name="organize_applying">Ele ɖoɖom ɖe ɖoɖo nu…</string>
+  <string name="organize_undo">Trɔ megbe</string>
+  <string name="organize_applied_summary">Woɖo fael %1$s ɖe ɖoɖo nu.</string>
+  <string name="organize_undone_summary">Wogbugbɔ fael %1$s ɖo afi si wonɔ tsã.</string>
+  <string name="datamap_title">Wò Data Mɛp</string>
+  <string name="datamap_counts">fael %1$s · ɣletivi ƒuƒoƒo %2$s</string>
+  <string name="datamap_controls_hint">Hee be nàtrɔ · Mia eve be nàlolo · Tɔ asi ɣletivi dzi</string>
+  <string name="datamap_reset_view">Gbugbɔ nukpɔkpɔ ɖo</string>
+  <string name="datamap_close">Tu data mɛp</string>
+  <string name="datamap_loading">Ele wò nudzraɖoƒe mɛp tam…</string>
+  <string name="datamap_empty_title">Wò dziƒo gale kpoo</string>
+  <string name="datamap_empty_body">Ne woxlẽ fael geɖe wu la, wò nudzraɖoƒe ɣletivi ƒuƒoƒowo ado ɖe afi sia.</string>
+  <string name="datamap_open_file">Ʋu</string>
+  <string name="datamap_all_stars">Wo katã</string>
+  <string name="datamap_zoom_in">Loloe ɖe edzi</string>
+  <string name="datamap_zoom_out">Suee ɖe edzi</string>
+  <string name="bento_tools_heading">NUƑOƑOƑU &amp; DZADZƐNYENYE</string>
+  <string name="top_clean_action">Kɔ</string>
+  <string name="clean_hub_title">Kɔ</string>
+  <string name="clean_hub_tab_clean">Kɔ</string>
+  <string name="clean_hub_tab_organize">Ɖo ɖe ɖoɖo nu</string>
+  <string name="clean_hub_refresh">Gbugbɔ kpɔ me</string>
+  <string name="clean_scanning">Ele teƒe si nàte ŋu aɖe ɖi dim…</string>
+  <string name="clean_hero_reclaim_title">Gaxɔ va se ɖe %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">kɔpi eve-eve %1$s &amp; skrin-foto xoxowo le klalo na kpɔkpɔ</string>
+  <string name="clean_hero_large_only_title">%1$s le fael gãwo me</string>
+  <string name="clean_hero_large_only_subtitle">Womekpɔ fael eve-eve aɖeke o — kpɔ fael gã %1$s ne èhiã teƒe</string>
+  <string name="clean_hero_tidy_title">Wò nudzraɖoƒe le dzadzɛ</string>
+  <string name="clean_hero_tidy_subtitle">Womekpɔ fael eve-eve, foto ɖeɖe kabakaba alo skrin-foto xoxo aɖeke o.</string>
+  <string name="clean_hero_cta_duplicates">Kpɔ eve-evewo</string>
+  <string name="clean_hero_cta_similar">Kpɔ foto siwo sɔ</string>
+  <string name="clean_hero_cta_screenshots">Kpɔ skrin-foto xoxowo</string>
+  <string name="clean_hero_cta_large">Kpɔ fael gãwo</string>
+  <string name="clean_hero_cta_organize">Ɖo foldawo ɖe ɖoɖo nu</string>
+  <string name="clean_bucket_exact_title">Eve-eve pɛpɛpɛ</string>
+  <string name="clean_bucket_exact_sub">Kɔpi siwo sɔ pɛpɛpɛ siwo le teƒe xɔm</string>
+  <string name="clean_bucket_similar_title">Foto siwo sɔ</string>
+  <string name="clean_bucket_similar_sub">Foto ɖeɖe kabakaba kple esiwo kloe be woasɔ</string>
+  <string name="clean_bucket_similar_go_note">Foto tsɔtsɔ sɔ kple ŋku li le tata bliboa me ko</string>
+  <string name="clean_bucket_large_title">Fael gãwo</string>
+  <string name="clean_bucket_large_sub">Fael siwo nye 25 MB alo wu</string>
+  <string name="clean_bucket_screenshots_title">Skrin-foto xoxowo</string>
+  <string name="clean_bucket_screenshots_sub">Skrin-foto siwo wu ŋkeke 30</string>
+  <string name="clean_bucket_groups_meta">ƒuƒoƒo %1$s · %2$s</string>
+  <string name="clean_bucket_files_meta">fael %1$s · %2$s</string>
+  <string name="clean_bucket_empty">Womekpɔ aɖeke o</string>
+  <string name="clean_bucket_detail_empty">Naneke mesusɔ woakɔ le afi sia o.</string>
+  <string name="clean_match_exact">Esɔ pɛpɛpɛ</string>
+  <string name="clean_match_similar">esɔ %1$s%%</string>
+  <string name="clean_reclaim_amount">Ɖe %1$s ɖi</string>
+  <string name="clean_keep_project">DZRA ƉO · Dɔwɔ fael</string>
+  <string name="clean_keep_quality">DZRA ƉO · Nyonyo nyuitɔ</string>
+  <string name="clean_keep_original">DZRA ƉO · Gɔmedzedze tɔ</string>
+  <string name="clean_keep_folder">DZRA ƉO · Folda si le ɖoɖo nu</string>
+  <string name="clean_keep_name">DZRA ƉO · Gɔmedzedze ŋkɔ</string>
+  <string name="clean_keep_larger">DZRA ƉO · Fael lolotɔ</string>
+  <string name="clean_select_extras">Tia esiwo gbɔ eme</string>
+  <string name="clean_clear_selection">Tutu</string>
+  <string name="clean_trash_cta">Ʋã %1$s yi Gbeɖuɖɔ me (%2$s)</string>
+  <string name="clean_trashing">Ele ʋãm yi Gbeɖuɖɔ me…</string>
+  <string name="clean_trash_confirm_title">Ʋã fael %1$s yi Gbeɖuɖɔ me?</string>
+  <string name="clean_trash_confirm_body">Esia ɖea %1$s ɖi. Àte ŋu agbugbɔ fael siwo woʋã yi Gbeɖuɖɔ me tso wò fon Gbeɖuɖɔ me le ŋkeke 30 me.</string>
+  <string name="clean_trash_confirm_direct_body">Esia tutua fael %1$s ɖa tegbee siwo mate ŋu azã fon Gbeɖuɖɔ o. Kpɔ wò tiatia dzi nyuie hafi nàyi edzi.</string>
+  <string name="clean_trash_confirm_action">Ʋã yi Gbeɖuɖɔ me</string>
+  <string name="clean_trash_cancel">Ɖe asi le eŋu</string>
+  <string name="clean_trash_done">Woʋã fael %1$s yi Gbeɖuɖɔ me (woɖe %2$s ɖi).</string>
+  <string name="clean_trash_partial_error">Womenya fael %1$s ʋã o. Kpɔ nudzraɖoƒe mɔɖeɖe dzi eye nàgadze agbagba ake.</string>
+  <string name="organize_folder_label">Folda</string>
+  <string name="organize_choose_folder">Tia folda</string>
+  <string name="organize_strategy_short_smart">Nyanya</string>
+  <string name="organize_strategy_short_type">Ƒomevi</string>
+  <string name="organize_strategy_short_date">Ŋkeke</string>
+  <string name="clean_preview_action">Kpɔ fael do ŋgɔ</string>
+  <string name="clean_preview_open_external">Ʋu le ap me</string>
+  <string name="clean_preview_share">Ma</string>
+  <string name="clean_preview_close">Tu</string>
+  <string name="clean_preview_private_title">Woɣla foto ɣaɣla</string>
+  <string name="clean_preview_private_reveal">Tɔ asi edzi be wòaɖee fia</string>
+  <string name="clean_preview_unavailable">Ŋkukpɔkpɔ do ŋgɔ meli na fael ƒomevi sia o.</string>
+  <string name="clean_bucket_one_group">ƒuƒoƒo 1 · %1$s</string>
+  <string name="clean_bucket_one_file">fael 1 · %1$s</string>
+  <string name="clean_badge_keep_short">DZRA ƉO</string>
+  <string name="clean_reason_project_short">Dɔwɔ fael</string>
+  <string name="clean_reason_quality_short">Nyonyo nyuitɔ</string>
+  <string name="clean_reason_original_short">Gɔmedzedze tɔ</string>
+  <string name="clean_reason_folder_short">Folda si le ɖoɖo nu</string>
+  <string name="clean_reason_name_short">Gɔmedzedze ŋkɔ</string>
+  <string name="clean_reason_larger_short">Fael lolotɔ</string>
+  <string name="clean_compare_action">Tsɔ sɔ</string>
+  <string name="clean_compare_title">Tsɔ fotowo sɔ</string>
+  <string name="clean_compare_top_label">ETAME</string>
+  <string name="clean_compare_bottom_label">ETE</string>
+  <string name="clean_compare_copy_of">Kɔpi %1$s le %2$s me</string>
+  <string name="clean_compare_pinch_hint">Mia eve be nàlolo wo katã ɖekae</string>
+  <string name="clean_compare_keep_top">Dzra Etame tɔ ɖo</string>
+  <string name="clean_compare_keep_bottom">Dzra Ete tɔ ɖo</string>
+  <string name="clean_compare_keep_both">Dzra Evea Katã ɖo</string>
+  <string name="clean_compare_zoom_reset">Gbugbɔ lolome ɖo</string>
+  <string name="clean_tile_select_trash">Tia na Gbeɖuɖɔ</string>
+  <string name="clean_tile_selected_trash">Wotiae na Gbeɖuɖɔ</string>
+  <string name="clean_section_visual_media">Fotowo &amp; videowo</string>
+  <string name="clean_section_other_files">Agbalẽwo &amp; fael bubuwo</string>
+  <string name="clean_deselect_all">Ɖe tiatiawo katã ɖa</string>
+  <string name="clean_select_duplicates">Tia eve-evewo</string>
+  <string name="clean_select_all">Tia wo katã</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tsyaa nukpɔkpɔ do ŋgɔ siwo ate ŋu anye ɣaɣla. Tɔ asi edzi be wòafiae. Àte ŋu atsi esia le Ɖoɖowo me.</string>
+  <string name="models_eyebrow">Ɖɔnlod ɖeka</string>
+  <string name="models_title">Xɔ didi mɔdelwo</string>
+  <string name="models_body">Zã Wi-Fi ne àte ŋu: fael ɖeka si nye %1$d MB, woɖɔnlod zi ɖeka. Ŋkɔwo kple nyawo wɔa dɔ enumake. Didi le gɔmesese nu nyoa ɖe edzi ne <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> le nusrɔ̃m, enyo wu le zã ɖeka le tsadzɛ dzi megbe.</string>
+  <string name="models_get">Xɔ mɔdelwo (%1$d MB)</string>
+  <string name="models_search_installed">Wode didi mɔdel la eme.</string>
+  <string name="models_missing_packs">Wode didi mɔdel la eme. Akpa siwo susɔ: %1$s.</string>
+  <string name="models_missing_full_bundle">Ɖɔnlod vovo na akpa siawo meli le afi sia o. Xɔ babla bliboa be nàtsɔ wo kpee.</string>
+  <string name="models_get_full_bundle">Xɔ babla bliboa (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Womate ŋu azã fael si woɖɔnlod la o. Wò didi mɔdel si le eme gale eteƒe.</string>
+  <string name="models_choose">Tia fael la</string>
+  <string name="models_hint_choose">Fael la le asiwò xoxo? Tiae tso wò fon dzi.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ŋutɔ tsɔa fael la kpena ɖe eŋu ne ɖɔnlod la vɔ, ne èna mɔɖeɖe ɖe wò faelwo ŋu. Alo zã Tia fael la.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ŋutɔ tsɔa fael la kpena ɖe eŋu ne ɖɔnlod la vɔ. Àte ŋu adze egɔme fifia.</string>
+  <string name="models_no_browser">Womekpɔ brawsa aɖeke le fon sia dzi o. Kɔpi fael la ɖe edzi to mɔ bubu dzi, eye nàtiae le afi sia.</string>
+  <string name="models_downloading">Ele ɖɔnlod wɔm… %1$s va se ɖe fifia</string>
+  <string name="models_installing_pct">Ele edzi kpɔm tsɔ mɔdelwo kpee… %1$d%%</string>
+  <string name="models_installing">Ele edzi kpɔm tsɔ mɔdelwo kpee…</string>
+  <string name="models_cancel">Ɖe asi le eŋu</string>
+  <string name="models_done">Wode mɔdelwo eme. Didi le klalo.</string>
+  <string name="models_done_already">Wode mɔdelwo eme xoxo.</string>
+  <string name="models_ok">Enyo</string>
+  <string name="models_free_question">Ɖe fael si woɖɔnlod la ɖa be nàɖe %1$s ɖi?</string>
+  <string name="models_free_yes">Ɛ̃, ɖee ɖa</string>
+  <string name="models_free_no">Ao, dzrae ɖo</string>
+  <string name="models_try_again">Gadze agbagba ake</string>
+  <string name="models_refused_wrong_class">Fael sia nye fon ƒomevi bubu tɔ. Zã Xɔ mɔdelwo be nàɖɔnlod fon sia tɔ.</string>
+  <string name="models_refused_damaged">Fael si woɖɔnlod la gblẽ, eya ta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mezãe o. Gaɖɔnlode ake, eye nàgadze agbagba ake.</string>
+  <string name="models_refused_incomplete">Ɖɔnlod la mewu enu o. Tɔ asi ɖɔnlod bɔtɔn la dzi ake be wò brawsa nayi edzi.</string>
+  <string name="models_refused_incomplete_progress">%1$d le %2$d MB me va ɖo.</string>
+  <string name="models_refused_unreadable">Womenya fael la ʋu o. Kpɔ ne egale wò fon dzi, eye nàgadze agbagba ake.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mete ŋu ka ɖe edzi be fael sia nye vavãtɔ o, eya ta mezãe o. Zã Xɔ mɔdelwo be nàgaɖɔnlode ake.</string>
+  <string name="models_refused_older">Fael sia xoxo wu mɔdel siwo le fon sia dzi xoxo, eya ta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dzra yeyeawo ɖo.</string>
+  <string name="models_refused_no_space">Teƒe ƒuƒlu mesɔ gbɔ le fon sia dzi o. Ɖe abe %1$d MB ɖi, eye nàgadze agbagba ake.</string>
+  <string name="models_refused_cancelled">Wotɔe te. Wometrɔ naneke o.</string>
+  <string name="models_choice_title">Tia agbɔsɔsɔ si nàɖɔnlod</string>
+  <string name="models_choice_standard">Gãtɔ (Standard): %1$d MB (woɖo aɖaŋu eŋu)</string>
+  <string name="models_choice_standard_hint">Didi nyuitɔ le gbe sia gbe me, nuƒoƒo le videowo kple gbe-nyawo me.</string>
+  <string name="models_choice_save">Dzra data ɖo: %1$d MB</string>
+  <string name="models_choice_save_hint">Eŋlisigbe didi nyo nenema ke; Luganda kple Swahili foto didi gbɔdzɔ; nuƒoƒo aɖeke mele videowo alo gbe-nyawo me o. Àte ŋu atsɔ mamlɛa akpee emegbe.</string>
+  <string name="models_choice_switch_standard">Zã Gãtɔ (Standard) (%1$d MB)</string>
+  <string name="models_choice_switch_save">Zã Dzra data ɖo (%1$d MB)</string>
+  <string name="models_pack_title">Wò mɔdel babla</string>
+  <string name="models_pack_save_body">Dzra data ɖo babla le asiwò. Eŋlisigbe didi nyo nenema ke; Luganda kple Swahili foto didi gbɔdzɔ, eye womexlẽa nuƒoƒo le videowo kple gbe-nyawo me o.</string>
+  <string name="models_pack_standard_body">Gãtɔ (Standard) babla le asiwò: didi nyuitɔ le gbe sia gbe me, kple nuƒoƒo le videowo kple gbe-nyawo me.</string>
+  <string name="models_pack_upgrade_note">Gãtɔ (Standard) babla tsɔtsɔ kpee nana <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gaxlẽa wò faelwo kple mɔdel nyuitɔ. Wò faelwo ƒe xexlẽme nɔa anyi: fael ŋkɔ didi kple foto kpɔkpɔ kabakaba yia edzi wɔa dɔ le ɣeyiɣi ma me. Nya siwo le agbalẽwo kple skrin-fotowo me, kple didi le gɔmesese nu, gatrɔna vaa ne wogaxlẽ fael sia fael, enyo wu ne fon la le tsadz dzi.</string>
+  <string name="models_pack_get_standard">Xɔ Gãtɔ (Standard) babla (%1$d MB)</string>
+  <string name="models_pack_upgraded">Wode Gãtɔ (Standard) babla eme. Tu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> eye nàgaʋui ake be nàdze ezazã gɔme. Eyome agaxlẽ wò faelwo kple mɔdel nyuitɔ. Fael ŋkɔwo kple foto didi kabakaba yia edzi wɔa dɔ le ɣeyiɣi ma me; nya siwo le agbalẽwo kple skrin-fotowo me gatrɔna vaa ne woxlẽ faelwo.</string>
+  <string name="models_update_title">Mɔdel nyuitɔ bubu li</string>
+  <string name="models_update_body_reread">Etsɔtsɔ kpee nana <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gaxlẽa wò faelwo. Ema dzɔna ne fon la le tsadz dzi, eye didi gale dɔ wɔm le ɣeyiɣi ma me.</string>
+  <string name="models_update_body_light">Etsɔtsɔ kpee menana <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gaxlẽa wò faelwo o.</string>
+  <string name="models_update_get">Xɔ tata yeyea (%1$d MB)</string>
+  <string name="models_update_not_now">Menye fifia o</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ƒe nuxlẽƒe ɖiɖi na nuwɔna sia. Te folda sue kpɔ alo tu ap bubuwo eye nàgadze agbagba ake.</string>
+  <string name="err_permission_denied">Mɔɖeɖe mele <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> si be wòage ɖe fael alo folda mawo dometɔ ɖeka me o.</string>
+  <string name="err_file_missing">Woʋã alo tutu fael mawo dometɔ ɖeka hafi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> te ŋu wu enu.</string>
+  <string name="err_disk_full">Nudzraɖoƒe sia yɔ. Ɖe teƒe aɖe ɖi eye nàgadze agbagba ake.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> le dɔ wɔm le wò nudzraɖoƒe yeyewɔwɔ ŋu. Lala vie eye nàgadze agbagba ake.</string>
+  <string name="err_generic_action_failed">Vodada aɖe dzɔ. Lala vie eye nàgadze agbagba ake.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Nuƒoƒo didi</string>
+  <string name="pack_speech_benefit">Ekpɔa nu si wogblɔ le videowo kple gbe-nyawo me: fael nyuitɔ vaa gbã %1$d%% ɖe %2$d%% teƒe.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Etsɔa abe sɛkɛnd %1$d kpena ɖe video aɖabaƒoƒo ɖe sia ɖe ŋu le xexlẽ me. Eŋlisigbe nuƒoƒo ko fifia.</item>
+    <item quantity="other">Etsɔa abe sɛkɛnd %1$d kpena ɖe video aɖabaƒoƒo ɖe sia ɖe ŋu le xexlẽ me. Eŋlisigbe nuƒoƒo ko fifia.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Kpɔkpɔ kabakaba na fotowo</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Enana wò fotowo katã zu esiwo àte ŋu adi le gɔmesese nu le aɖabaƒoƒo ʋɛ me ɖe gaƒoƒowo teƒe: anɔ foto %1$s gaƒoƒo ɖeka me ɖe %2$d teƒe le fon sue dzi (Eŋlisigbe didi). Nyatakaka blibo gayia edzi le emegbe.</item>
+    <item quantity="other">Enana wò fotowo katã zu esiwo àte ŋu adi le gɔmesese nu le aɖabaƒoƒo ʋɛ me ɖe gaƒoƒowo teƒe: anɔ foto %1$s gaƒoƒo ɖeka me ɖe %2$d teƒe le fon sue dzi (Eŋlisigbe didi). Nyatakaka blibo gayia edzi le emegbe.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Eŋlisigbe didi ko: gbe bubuwo me didi lalaa xexlẽ blibo. Xexlẽ blibo wɔa dɔ blewu abe %1$d%% ne ele dɔ wɔm, eye wòzãa nuxlẽƒe sue bubu le xexlẽ me.</string>
+  <string name="pack_privacy_name">Tsya nukpɔkpɔ do ŋgɔ siwo dze abe ɣaɣla</string>
+  <string name="pack_privacy_benefit">Etsyaa foto sue ƒe nukpɔkpɔ do ŋgɔ si dze abe ɣaɣla (amama, awu siwo le ete), be ame si kpɔ wò skrin dzi tso megbe makpɔ nu geɖe o. Tɔ asi nukpɔkpɔ do ŋgɔ dzi be wòaɖee fia. Etsyanɛ ko: womeɣlaa alo ʋãa naneke le ŋuɖoɖowo me o.</string>
+  <string name="pack_privacy_cost">Ate ŋu ada vo le mɔ eveawo katã dzi, eye lãmesẽ fotowo (ŋutigbalẽ dɔ, dada si le no nam vi) ate ŋu atsyɔ. Exlẽa fotowo le megbe ne èle tsadz dzi, eye wònaa xexlẽ blibo wɔa dɔ blewu abe %1$d%% ne ele dɔ wɔm.</string>
+  <string name="pack_privacy_recommended">Woɖo aɖaŋu eŋu ne èzãa didi kabakaba teƒea</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> medea intanɛt dzi gbeɖe o, eya ta mate ŋu aɖɔnlod esia le eɖokui si o. Xɔ fael %1$s (%2$s) tso Crane AI Labs eye nàkɔpii ade fon sia ƒe Downloads folda me. Eyome tɔ asi De eme dzi: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> kpɔa fael la dzi tsɔnɛ kpee. Àte ŋu atutu .zip la emegbe.</string>
+  <string name="pack_how_to_add_play">Play atsɔ %1$s (%2$s) avɛ ne ètɔ asi De eme dzi. Naneke bubu meli nàwɔ o.</string>
+  <string name="notif_channel_name">Ele wò fon srɔ̃m</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> le wò fon srɔ̃m</string>
+  <string name="notif_getting_ready">Ele dzadzram ɖo…</string>
+  <string name="notif_reading_photo">Ele foto xlẽm</string>
+  <string name="notif_reading_screenshot">Ele skrin-foto xlẽm</string>
+  <string name="notif_reading_video">Ele video xlẽm</string>
+  <string name="notif_reading_document">Ele agbalẽ xlẽm</string>
+  <string name="notif_reading_recording">Ele gbe-lélé xlẽm</string>
+  <string name="notif_reading_file">Ele fael xlẽm</string>
+  <string name="notif_waiting_polite">Ele lalam ne èle wò fon zãm</string>
+  <string name="notif_waiting_other_app">Ele lalam ne èle ap bubu zãm</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Ele wò nyaɖoɖo ʋum</string>
+  <string name="index_opening_detail">Ŋuɖoɖowo ado ne nyaɖoɖo la le klalo.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mete ŋu ʋu eƒe nyaɖoɖo o; egale agbagba dzem</string>
+  <string name="open_problem_busy">Dɔ bubu le ezãm. Agadze agbagba ake kpuie.</string>
+  <string name="open_problem_storage_full">Fon la ƒe nudzraɖoƒe yɔ. Agadze agbagba ake kpuie.</string>
+  <string name="open_problem_io">Fon la mete ŋu xlẽe o. Agadze agbagba ake kpuie.</string>
+  <string name="open_problem_memory">Fon la ƒe nuxlẽƒe mede o. Agadze agbagba ake kpuie.</string>
+  <string name="open_problem_other">Agadze agbagba ake kpuie.</string>
+  <string name="open_problem_detail">Wò ŋuɖoɖo xoxoawo le dedie eye wometutu naneke o. Eya ŋutɔ gadzea agbagba ake, alo tɔ asi Gadze agbagba ake dzi.</string>
+  <string name="keep_action">Yi nusrɔ̃ dzi fifia</string>
+  <string name="keep_action_hint">Enana skrin la nɔa sisi, viviti vie, be <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nate ŋu asrɔ̃ nu ne mèle fon la zãm o. Enyo wu le tsadzɛ dzi. Fon la nɔa ʋuʋu ne ele dɔ wɔm, eya ta wɔ esia le afi si nèka ɖo ko.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> le wò faelwo srɔ̃m</string>
+  <string name="keep_counts">Wose fael %1$s le %2$s me gɔme</string>
+  <string name="keep_time_left">Ɣeyiɣi si susɔ: %1$s</string>
+  <string name="keep_time_unknown">Ele ɣeyiɣi si esia axɔ bum</string>
+  <string name="keep_charging">Ele tsadz dzi</string>
+  <string name="keep_on_battery">Mele tsadz dzi o. Ewɔa dɔ kabakaba wu le tsadzɛ dzi.</string>
+  <string name="keep_unlocked">Skrin la nɔa sisi eye fon la nɔa ʋuʋu ne <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> le nusrɔ̃m. Gblẽe ɖe afi si nèka ɖo ko.</string>
+  <string name="keep_tap_to_stop">Tɔ asi afi sia afi be nàtɔe te</string>
+  <string name="keep_stop_done_title">Wo katã vɔ</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> srɔ̃ wò faelwo katã. Didi nya wo fifia.</string>
+  <string name="keep_stop_battery_title">Etɔ te: batri la ɖiɖi</string>
+  <string name="keep_stop_battery">Batri la le alafa me 20 te. De tsadzɛ me, eye nàgadze egɔme tso ŋgɔyiyi skrin la dzi.</string>
+  <string name="keep_stop_hot_title">Etɔ te: fon la xɔ dzo</string>
+  <string name="keep_stop_hot">Fon la xɔ dzo akpa, eya ta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tɔ te be wòafa. Àte ŋu agadze egɔme emegbe.</string>
+  <string name="keep_stop_unplugged_title">Etɔ te: woɖe tsadzɛ la ɖa</string>
+  <string name="keep_stop_unplugged">Gade tsadzɛ la me, eye nàgadze egɔme tso ŋgɔyiyi skrin la dzi.</string>
+  <string name="keep_stop_charger_title">Ele tsadzɛ lalam</string>
+  <string name="keep_stop_charger">Le batri dzi la, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> wɔa dɔ bɔbɔe la ko, eye ema vɔ. De tsadzɛ me, eye nàgadze egɔme.</string>
+  <string name="keep_stop_paused_title">Etɔ te: wotɔ nusrɔ̃ te</string>
+  <string name="keep_stop_paused">Ʋu ŋgɔyiyi skrin la le <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> me be nàkpɔ susu la eye nàyi edzi.</string>
+  <string name="keep_screen_will_sleep">Skrin la atsi le eɖokui si fifia abe alesi wòwɔna ene.</string>
+  <string name="keep_close">Tu</string>
+  <string name="section_photos_videos_count">Fotowo kple videowo (%1$d)</string>
+  <string name="scope_add_files">Tsɔ faelwo kpee</string>
+  <string name="scope_added_files_one">Wotsɔ folda 1 kpee tso fael tiatiawo me</string>
+  <string name="scope_added_files_many">Wotsɔ folda %1$d kpee tso fael tiatiawo me</string>
+  <string name="scope_added_files_partial">Wotsɔ folda %1$d kpee; wogbɔ fael %2$d siwo womexɔ o alo le klaud dzi ŋu.</string>
+  <string name="scope_add_files_bad">Womenya folda la xlẽ na fael mawo o. Tia fael siwo le mɔ̃ sia dzi, menye klaud ko tɔwo o.</string>
+  <string name="action_more_for_file">Nuwɔna bubuwo na %1$s</string>
+  <string name="action_open_containing_folder">Ʋu folda si me wòle</string>
+  <string name="action_copy_file_path">Kɔpi fael mɔ</string>
+  <string name="action_open_with">Ʋu kple…</string>
+  <string name="snack_path_copied">Wokɔpi fael mɔ</string>
+  <string name="snack_no_folder_app">Womekpɔ fael dzikpɔla ap aɖeke si aʋu folda sia o.</string>
+  <string name="report_copy">Kɔpi nyatakaka</string>
+  <string name="report_copied">Wokɔpi nyatakaka</string>
+  <string name="player_play">Ƒo</string>
+  <string name="player_pause">Tɔ te</string>
+  <string name="player_rewind_10">Trɔ yi megbe sɛkɛnd 10</string>
+  <string name="player_forward_10">Yi ŋgɔ sɛkɛnd 10</string>
+  <string name="player_jump_match">Dzo yi %1$s</string>
+  <string name="player_open_external">Ʋu le ap me</string>
+  <string name="player_error">Womenya fael sia ƒo le afi sia o.</string>
+  <string name="player_loading">Ele ƒoƒo dzram ɖo…</string>
+  <string name="player_seek_position">Ƒoƒo nɔƒe</string>
+  <string name="action_preview">Kpɔ do ŋgɔ</string>
+  <string name="action_show_preview">Fia nukpɔkpɔ do ŋgɔ</string>
+  <string name="preview_loading">Ele nukpɔkpɔ do ŋgɔ dzram ɖo…</string>
+  <string name="preview_unavailable">Nukpɔkpɔ do ŋgɔ meli na fael sia o.</string>
+  <string name="preview_empty">Fael sia le ƒuƒlu.</string>
+  <string name="preview_truncated">Ele fli %1$d gbãtɔwo fiam</string>
+  <string name="preview_bytes_truncated">Ele fael sia ƒe akpa gbãtɔ fiam</string>
+  <string name="preview_rows_cols">fli %1$d · kɔlɔm %2$d</string>
+  <string name="lock_title">Wotu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_body">Ʋu kple wò fon asibidɛ, mo, PIN alo nɔnɔme.</string>
+  <string name="lock_button">Ʋu</string>
+  <string name="quick_device_locked">Ʋu wò fon be nàdi.</string>
+  <string name="lock_prompt_title">Ʋu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Zã wò fon skrin tutu</string>
+  <string name="settings_section_privacy">Ɣaɣla</string>
+  <string name="privacy_lock_title">Tu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Bia wò asibidɛ, mo, PIN alo nɔnɔme hafi wòafia naneke.</string>
+  <string name="privacy_lock_needs_screen_lock">Ɖo skrin tutu ɖe wò fon dzi gbã (Ɖoɖowo, Dedienɔnɔ). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zãa ʋuʋu ma ke.</string>
+  <string name="privacy_lock_on_prompt">Si <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tutu</string>
+  <string name="privacy_lock_off_prompt">Tsi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tutu</string>
+  <string name="privacy_lock_after_title">Gatu ake le megbe</string>
+  <string name="privacy_lock_after_now">Ɣesiaɣi</string>
+  <string name="privacy_lock_after_minutes">aɖab. %1$d</string>
+  <string name="privacy_lock_after_hint">Ɣeyiɣi si <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ate ŋu anɔ megbe hafi wòagabia ake. Etuna hã ne skrin la tsi.</string>
+  <string name="privacy_recents_title">Ɣla <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> le ap yeyewo me</string>
+  <string name="privacy_recents_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ƒe kad zua ƒuƒlu le ap yeyewo ƒe xexlẽme me. Eƒe emetsonue nye: woxea mɔ ɖe <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> skrin-fotowo hã nu.</string>
+  <string name="privacy_show_title">Fia ŋuɖoɖo ɣaɣlawo</string>
+  <string name="privacy_show_hint">Tsi: fael siwo nèdzesi be woanye ɣaɣla, kple fael siwo le folda ɣaɣlawo me, nɔa ŋuɖoɖowo kple didi kabakaba teƒea gota va se ɖe esime nàʋu wo.</string>
+  <string name="privacy_show_prompt">Fia ŋuɖoɖo ɣaɣlawo</string>
+  <string name="privacy_pin_note">Ame sia ame si nya wò fon PIN ate ŋu aɖe ŋuɖoɖo ɣaɣlawo afia. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ŋutɔ ƒe PIN aɖeke meli o.</string>
+  <string name="privacy_no_screen_lock_note">Skrin tutu aɖeke mele wò fon dzi o, eya ta ame sia ame si lé eɖe asi ate ŋu aʋu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> akpɔ nu sia nu. Ɖo skrin tutu be nàkpɔ eta.</string>
+  <string name="privacy_folders_title">Folda ɣaɣlawo</string>
+  <string name="privacy_folders_hint">Wobua nu sia nu si le folda ɣaɣla me be enye ɣaɣla. Menye abe folda siwo woɖe ɖa ene o, wogaxlẽnɛ, be nàte ŋu adii le ʋuʋu megbe.</string>
+  <string name="privacy_folders_empty">Folda ɣaɣla aɖeke meli o.</string>
+  <string name="privacy_folders_add">Tsɔ folda ɣaɣla kpee</string>
+  <string name="privacy_folders_bad">Womate ŋu adzesi folda ma be wòanye ɣaɣla o. Tia folda le fon la ƒe nudzraɖoƒe gã dzi.</string>
+  <string name="privacy_folders_remove">Dzudzɔ %1$s bubu be enye ɣaɣla</string>
+  <string name="privacy_folders_remove_prompt">Ɖe folda tso ɣaɣla me</string>
+  <string name="onb_lock_title">Tu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (tiatia)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ate ŋu abia wò fon asibidɛ, mo, PIN alo nɔnɔme hafi wòafia naneke, be ame si lé wò fon ɖe asi magate ŋu adii o. Àte ŋu atrɔ esia le Ɖoɖowo me.</string>
+  <string name="onb_lock_action">Si tutu</string>
+  <string name="onb_lock_on">Tutu la le sisi</string>
+  <string name="onb_lock_no_screen_lock">Skrin tutu aɖeke mele wò fon dzi haɖe o. Ɖo ɖeka le fon la ƒe Ɖoɖowo me be nàzã esia.</string>
+  <string name="privacy_hidden_chip">woɣla %1$d</string>
+  <string name="privacy_hidden_action">Fia</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">Woɣla ŋuɖoɖo ɣaɣla %1$d. Tɔ asi edzi zi eve be nàʋui afiae.</item>
+    <item quantity="other">Woɣla ŋuɖoɖo ɣaɣla %1$d. Tɔ asi edzi zi eve be nàʋu wo afia wo.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Wole ŋuɖoɖo ɣaɣlawo fiam</string>
+  <string name="privacy_shown_action">Ɣla</string>
+  <string name="privacy_reveal_title">Fia ŋuɖoɖo ɣaɣlawo</string>
+  <string name="privacy_reveal_subtitle">Zã wò fon skrin tutu</string>
+  <string name="action_mark_sensitive">Dzesi be enye ɣaɣla</string>
+  <string name="action_unmark_sensitive">Menye ɣaɣla o</string>
+  <string name="snack_marked_sensitive">Wodzesii be enye ɣaɣla. Woɣlae tso ŋuɖoɖowo me fifia.</string>
+  <string name="snack_unmarked_sensitive">Meganye ɣaɣla azɔ o.</string>
+  <string name="sensitive_share_title">Ma nu ɣaɣla aɖe?</string>
+  <string name="sensitive_share_body">Èdzesi esia be enye ɣaɣla. Ame sia ame si xɔe ate ŋu adzrae ɖo eye wòamae na ame bubuwo.</string>
+  <string name="sensitive_share_confirm">Ma</string>
+  <string name="sensitive_copy_title">Kɔpi nu ɣaɣla aɖe?</string>
+  <string name="sensitive_copy_body">Èdzesi esia be enye ɣaɣla. Nu sia nu si nàtsɔe atre ɖe eme la xɔa fael la ŋutɔ.</string>
+  <string name="sensitive_copy_confirm">Kɔpi</string>
+  <string name="sensitive_cancel">Ɖe asi le eŋu</string>
+  <string name="settings_section_previews">Nukpɔkpɔ do ŋgɔwo</string>
+  <string name="settings_blur_title">Tsya nukpɔkpɔ do ŋgɔ siwo dze abe ɣaɣla</string>
+  <string name="settings_blur_hint">Ewɔnɛ le eɖokui si, eya ta ate ŋu ada vo. Foto sue la ko wotsyana; wogakpɔa fael la kokoko. Tɔ asi ŋku la dzi be nàfiae.</string>
+  <string name="settings_blur_panel_title">Tsya le didi kabakaba me</string>
+  <string name="settings_blur_panel_hint">Ewɔnɛ le eɖokui si, eya ta ate ŋu ada vo. Ele sisi tso gɔmedzedze le afi sia, elabena teƒea ʋua le ap bubuwo dzi. Foto fiafia hiã be wò fon naʋu.</string>
+  <string name="settings_blur_needs_pack">Ehiã nukpekpeɖeŋu \"Tsya nukpɔkpɔ do ŋgɔ siwo dze abe ɣaɣla\" si le ete. Va se ɖe esime wotsɔe kpee la, wometsyana naneke o.</string>
+  <string name="action_show_picture">Fia foto</string>
+  <string name="preview_hidden">woɣla nukpɔkpɔ do ŋgɔ, ate ŋu anye ɣaɣla</string>
+  <string name="preview_checking">woɣla nukpɔkpɔ do ŋgɔ va se ɖe esime wokpɔ edzi</string>
+  <string name="quick_unlock_to_show">Ʋu wò fon be nàfia foto sia.</string>
+  <string name="quick_name">Didi kabakaba</string>
+  <string name="quick_shortcut_long">Di wò faelwo me kabakaba</string>
+  <string name="quick_widget_hint">Di wò faelwo me</string>
+  <string name="quick_widget_description">Didi teƒe si ʋua <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ƒe didi kabakaba le ap si me nèle dzi.</string>
+  <string name="quick_hint">Di wò faelwo me</string>
+  <string name="quick_close">Tu didi kabakaba</string>
+  <string name="quick_clear">Tutu</string>
+  <string name="quick_nothing">Womekpɔ naneke na “%1$s” o.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gale wò faelwo srɔ̃m, eya ta esia ate ŋu atrɔ.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mexlẽ wò faelwo haɖe o. Ʋu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> be nàdze egɔme.</string>
+  <string name="quick_open_findr">Ʋu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Ele gɔmesese dim…</string>
+  <string name="quick_copied">Wokɔpii. Tree ɖe dzeɖoɖo la me.</string>
+  <string name="quick_copy_failed">Womenya fael sia kɔpi o.</string>
+  <string name="quick_no_app">Ap aɖeke mate ŋu aʋu fael sia o.</string>
+  <string name="quick_add_tile_title">Tsɔ Didi kabakaba kpe ɖe wò ɖoɖo kabakabawo ŋu?</string>
+  <string name="quick_add_tile_body">Ekema àte ŋu adi wò faelwo me tso ap sia ap me kple asihehe eve.</string>
+  <string name="quick_add_tile_yes">Tsɔ bɔtɔn kpee</string>
+  <string name="quick_add_tile_no">Menye fifia o</string>
+  <string name="quick_widget_hint_expanded">Di fotowo, PDF, gbeɖiɖi…</string>
+  <string name="quick_widget_chip_photos">Fotowo</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Skrin</string>
+  <string name="quick_widget_chip_voice">Gbe</string>
+  <string name="quick_widget_chip_video">Video</string>
+  <string name="quick_full_app">Ap bliboa</string>
+  <string name="quick_settings_card_title">Di tso wò aƒe skrin dzi</string>
+  <string name="quick_settings_card_body">Tsɔ didi teƒe kpe ɖe wò aƒe skrin ŋu be nàkpɔ fotowo, risitwo kple nuŋlɔɖiwo tso ap sia ap me.</string>
+  <string name="quick_settings_add_widget">Tsɔ kpe ɖe Aƒe Skrin ŋu</string>
+  <string name="quick_settings_add_tile">Tsɔ Ɖoɖo Kabakaba bɔtɔn kpee</string>
+  <string name="quick_settings_pin_manual_hint">Tɔ asi wò aƒe skrin dzi didi, ʋu Widgets, eye nàtia <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Kpɔ wò aƒe skrin dzi be nàtsɔ didi teƒea aɖo edzi.</string>
+  <string name="quick_settings_tile_added">Wotsɔ didi kabakaba bɔtɔn kpee.</string>
+  <string name="quick_share_action">Ma</string>
+  <string name="quick_calc_label">Ŋuɖoɖo</string>
+  <string name="quick_calc_copy">Kɔpi</string>
+  <string name="quick_calc_copied">Wokɔpii</string>
+  <string name="settings_storage_remove_named">Ɖe <xliff:g id="item" example="Speech pack">%1$s</xliff:g> ɖa</string>
+  <string name="licences_show_named">Fia <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> nya bliboa</string>
+  <string name="licences_hide_named">Ɣla <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> nya bliboa</string>
+  <string name="sheet_error_word">Kuxi</string>
+  <string name="action_find_similar">Di esiwo sɔ</string>
+  <string name="action_find_similar_help">Di esiwo sɔ fiaa fotowo siwo ɖi esia.</string>
+  <string name="similar_chip">Eɖi %1$s</string>
+  <string name="similar_remove">Dzudzɔ esiwo sɔ didi</string>
+  <string name="similar_nothing_body">Naneke mele wò faelwo me si ɖi %1$s haɖe o.</string>
+  <string name="sort_best">Esɔ wu</string>
+  <string name="sort_newest">Ŋkeke si wotrɔe (yeyetɔ)</string>
+  <string name="sort_oldest">Ŋkeke si wotrɔe (xoxotɔ)</string>
+  <string name="sort_created_newest">Ŋkeke si wowɔe (yeyetɔ)</string>
+  <string name="sort_created_oldest">Ŋkeke si wowɔe (xoxotɔ)</string>
+  <string name="sort_largest">Lolotɔ</string>
+  <string name="sort_smallest">Suetɔ</string>
+  <string name="sort_name">A va Z</string>
+  <string name="sort_chip_best">Sɔsɔ</string>
+  <string name="sort_chip_newest">Yeyetɔ</string>
+  <string name="sort_chip_oldest">Xoxotɔ</string>
+  <string name="sort_chip_created_newest">Wowɔe</string>
+  <string name="sort_chip_created_oldest">Wowɔe</string>
+  <string name="sort_chip_largest">Lolotɔ</string>
+  <string name="sort_chip_smallest">Suetɔ</string>
+  <string name="sort_chip_name">Ŋkɔ</string>
+  <string name="sort_group">Ɖoe ɖe ɖoɖo nu</string>
+  <string name="subtype_group">Fael ƒomevi</string>
+  <string name="subtype_all">Ƒomeviwo katã</string>
+  <string name="subtype_remove">Ɖe fael ƒomevi tiatia ɖa</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Nuŋɔŋlɔ &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Nuŋɔŋlɔ / MD</string>
+  <string name="subtype_code_menu">Kod &amp; Data (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Kod / Data</string>
+  <string name="view_mode_group">Kpɔkpɔ mɔ</string>
+  <string name="view_grid">Aɖakawo</string>
+  <string name="view_list">Xexlẽme</string>
+  <string name="label_modified_short">Trɔ %1$s</string>
+  <string name="label_created_short">Wɔ %1$s</string>
+  <string name="date_any_time">Ŋkeke</string>
+  <string name="date_group">Ŋkeke</string>
+  <string name="date_today">Egbe</string>
+  <string name="date_yesterday">Etsɔ si va yi</string>
+  <string name="date_this_week">Kwasiɖa sia</string>
+  <string name="date_last_week">Kwasiɖa si va yi</string>
+  <string name="date_this_month">Ɣleti sia</string>
+  <string name="date_last_month">Ɣleti si va yi</string>
+  <string name="date_this_year">Ƒe sia</string>
+  <string name="date_last_year">Ƒe si va yi</string>
+  <string name="date_weekend">Kwasiɖa nuwuwu si va yi</string>
+  <string name="date_last_night">Zã si va yi</string>
+  <string name="date_this_morning">Egbe ŋdi</string>
+  <string name="date_this_afternoon">Egbe ŋdɔ</string>
+  <string name="date_this_evening">Egbe fiẽ</string>
+  <string name="date_yesterday_morning">Etsɔ ŋdi</string>
+  <string name="date_yesterday_afternoon">Etsɔ ŋdɔ</string>
+  <string name="date_yesterday_evening">Etsɔ fiẽ</string>
+  <string name="date_pick_range">Tia ŋkekewo…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Ɖe ŋkeke tiatia ɖa</string>
+  <string name="date_from_words">%1$s, tso wò didi nyawo me</string>
+  <string name="date_picker_title">Tia ŋkeke gbãtɔ kple mamlɛtɔ</string>
+  <string name="date_picker_ok">Zãe</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Ŋkeke %d si va yi</item>
+    <item quantity="other">Ŋkeke %d siwo va yi</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Kwasiɖa %d si va yi</item>
+    <item quantity="other">Kwasiɖa %d siwo va yi</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Ɣleti %d si va yi</item>
+    <item quantity="other">Ɣleti %d siwo va yi</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Ƒe %d si va yi</item>
+    <item quantity="other">Ƒe %d siwo va yi</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">ŋkeke %d si va yi</item>
+    <item quantity="other">ŋkeke %d siwo va yi</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">kwasiɖa %d si va yi</item>
+    <item quantity="other">kwasiɖa %d siwo va yi</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">ɣleti %d si va yi</item>
+    <item quantity="other">ɣleti %d siwo va yi</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">ƒe %d si va yi</item>
+    <item quantity="other">ƒe %d siwo va yi</item>
+  </plurals>
+  <string name="action_select">Tia</string>
+  <plurals name="select_count">
+    <item quantity="one">wotia %d</item>
+    <item quantity="other">wotia %d</item>
+  </plurals>
+  <string name="select_all">Tia wo katã</string>
+  <string name="select_none">Mègatia aɖeke o</string>
+  <string name="select_exit">Dzudzɔ tiatia</string>
+  <string name="select_share_limit">Àte ŋu ama fael va se ɖe %d zi ɖeka.</string>
+  <string name="sensitive_share_body_many">Wodzesi esiawo dometɔ aɖewo be wonye ɣaɣla. Ame sia ame si xɔ wo ate ŋu adzra wo ɖo eye wòama wo na ame bubuwo.</string>
+  <string name="sensitive_copy_body_many">Wodzesi esiawo dometɔ aɖewo be wonye ɣaɣla. Nu sia nu si nàtsɔ wo atre ɖe eme la xɔa faelwo ŋutɔ.</string>
+  <string name="snack_marked_sensitive_many">Wodzesi wo be wonye ɣaɣla. Woɣla wo tso ŋuɖoɖowo me fifia.</string>
+  <string name="snack_unmarked_sensitive_many">Woɖe dzesi la ɖa. Woate ŋu agadze le ŋuɖoɖowo me ake.</string>
+  <string name="nothing_in_dates">Womekpɔ naneke le %1$s me o. Te ŋkeke bubu kpɔ.</string>
+  <string name="pack_speech_lg_name">Nuƒoƒo le Luganda me</string>
+  <string name="pack_speech_nyn_name">Nuƒoƒo le Runyankole me</string>
+  <string name="pack_speech_ach_name">Nuƒoƒo le Acholi me</string>
+  <string name="pack_speech_sw_name">Nuƒoƒo le Swahili me</string>
+  <string name="pack_speech_xog_name">Nuƒoƒo le Lusoga me (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Swahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Ekpɔa nu si wogblɔ le %1$s gbe-nyawo kple videowo me, si Eŋlisigbe nuƒoƒo didi mate ŋu axlẽ o. Le míaƒe dodokpɔwo me la gbe-nya nyuitɔ va gbã %2$d%%, le %3$d%% si me mele o gbɔ.</string>
+  <string name="pack_speech_language_cost">Exlẽa nuƒoƒo si menye Eŋlisigbe o zi eve, eya ta fael mawo xɔa ɣeyiɣi didi wu le xexlẽ me, eye mede blibo o: kpɔ mɔ na nya aɖewo siwo da vo. Woxlẽa Eŋlisigbe nuƒoƒo abe tsã ene. Nuƒoƒo gbe ɖeka ɣeyiɣi ɖeka me; ehiã nuxlẽƒe bubu ne ele dɔ wɔm ko.</string>
+  <string name="switch_on">Si</string>
+  <string name="switch_off">Tsi</string>
+  <string name="language_title">Tia wò gbe</string>
+  <string name="language_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ƒe skrinwo anɔ gbe sia me. Àte ŋu atrɔe emegbe le Ɖoɖowo me.</string>
+  <string name="language_system">Fon la ƒe gbe</string>
+  <string name="language_system_hint">Ekplɔa wò fon ɖoɖowo ɖo</string>
+  <string name="language_preview">Kpɔ do ŋgɔ</string>
+  <string name="settings_language">Gbe</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">%1$d va se ɖe fifia · gɔmesese gbɔna kpuie</item>
+    <item quantity="other">%1$d va se ɖe fifia · gɔmesese gbɔna kpuie</item>
+  </plurals>
+  <string name="search_status_words">Nyawo fifia · gɔmesese gbɔna kpuie</string>
+  <plurals name="search_status_found">
+    <item quantity="one">Wokpɔ %1$d</item>
+    <item quantity="other">Wokpɔ %1$d</item>
+  </plurals>
+  <string name="action_share_file">Ma %1$s</string>
+  <string name="action_copy_file">Kɔpi %1$s</string>
+  <string name="preview_hidden_words">Edze abe ɣaɣla · tɔ asi edzi nàkpɔe</string>
+  <string name="preview_checking_words">Ele edzi kpɔm · tɔ asi edzi nàkpɔe</string>
+  <string name="filter_group">Fia fael kawo</string>
+  <string name="typing_learning">Egale nusrɔ̃m: %1$s le %2$s me · ŋuɖoɖo bubuwo ate ŋu ado</string>
+  <string name="typing_learning_charger">Egale nusrɔ̃m: %1$s le %2$s me · mamlɛa ne èle tsadz wɔm</string>
+  <string name="typing_learning_paused">Esrɔ̃ %1$s le %2$s me va se ɖe fifia · ŋuɖoɖo bubuwo ate ŋu ado</string>
+  <string name="settings_colours">Amadedewo</string>
+  <string name="colours_sunlight">Ɣe kekeli</string>
+  <string name="colours_sunlight_hint">Pepa xɔdzo kple aŋuti-ɖiɖi ɖeka, ele bɔbɔe be woaxlẽ le ɣe sesẽ me.</string>
+  <string name="colours_wallpaper">Skrin foto amadedewo</string>
+  <string name="colours_wallpaper_hint">Exɔa eƒe amadedewo tso wò skrin foto me, eye wòtrɔna ne ema trɔ.</string>
+  <string name="settings_brightness">Kekeli alo viviti</string>
+  <string name="strip_group">Fotowo tso video la me anɔ %1$s</string>
+  <string name="strip_open_at">Ʋu video la le %1$s</string>
+  <string name="strip_open_at_match">Ʋu video la le %1$s, ɣeyiɣi si sɔ la</string>
+  <string name="strip_peek_label">Fia fotowo siwo te ɖe ɣeyiɣi sia ŋu</string>
+  <string name="strip_peek_around">Anɔ %1$s</string>
+  <string name="strip_peek_hint">Tɔ asi foto dzi be nàʋu video la le teƒe ma.</string>
+</resources>

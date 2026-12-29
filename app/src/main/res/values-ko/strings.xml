@@ -1,0 +1,882 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">문서</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">사진</string>
+  <string name="kind_screenshot">스크린샷</string>
+  <string name="kind_video">동영상</string>
+  <string name="kind_audio">오디오</string>
+  <string name="kind_other">파일</string>
+  <string name="filter_all">전체</string>
+  <string name="filter_photos">사진</string>
+  <string name="filter_screenshots">스크린샷</string>
+  <string name="filter_videos">동영상</string>
+  <string name="filter_documents">문서</string>
+  <string name="filter_audio">오디오</string>
+  <string name="kind_plural_screenshots">스크린샷</string>
+  <string name="kind_plural_photos">사진</string>
+  <string name="kind_plural_documents">문서 및 PDF</string>
+  <string name="kind_plural_videos">동영상</string>
+  <string name="kind_plural_audio">오디오</string>
+  <string name="section_photos_videos">사진 및 동영상</string>
+  <string name="section_documents_text">문서 및 텍스트</string>
+  <string name="section_recent_documents">최근 문서</string>
+  <string name="section_recent_photos_videos">최근 사진 및 동영상</string>
+  <string name="badge_page">%1$d쪽</string>
+  <string name="badge_at_time">%1$s 지점</string>
+  <plurals name="pages_count">
+    <item quantity="other">%d페이지</item>
+  </plurals>
+  <string name="action_open">열기</string>
+  <string name="action_share">공유</string>
+  <string name="action_copy">복사</string>
+  <string name="action_show_folder">폴더에서 보기</string>
+  <string name="action_more">더보기</string>
+  <string name="snack_copied">복사됨</string>
+  <string name="meter_title_not_started">아직 읽지 않음</string>
+  <string name="meter_title_scanning">휴대전화 살펴보는 중</string>
+  <string name="meter_title_indexing">파일 학습 중</string>
+  <string name="meter_title_needs_models">검색 모델 대기 중</string>
+  <string name="meter_title_up_to_date">모두 최신 상태</string>
+  <string name="meter_title_error">문제가 발생했습니다</string>
+  <string name="meter_sub_not_started">파일을 볼 수 있게 되면 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 읽기를 시작합니다.</string>
+  <string name="meter_sub_scanning">지금까지 파일 %1$s개를 찾았습니다.</string>
+  <string name="meter_sub_names_first">파일 이름과 글자를 먼저 읽으므로 바로 검색할 수 있습니다.</string>
+  <string name="meter_sub_progress_eta">%2$s개 중 %1$s개 이해함 · 약 %3$s 남음</string>
+  <string name="meter_sub_progress_estimating">%2$s개 중 %1$s개 이해함 · 남은 시간 계산 중</string>
+  <string name="meter_sub_needs_charger">지금은 이름과 글자로 검색할 수 있습니다. 의미 학습은 충전할 때 시작됩니다.</string>
+  <string name="meter_sub_needs_models">지금은 이름과 글자로 검색할 수 있습니다. 의미 검색은 휴대전화에 모델을 설치하면 시작됩니다.</string>
+  <string name="meter_sub_reembed">새 모델에 맞춰 사진 업데이트 중: %2$s개 중 %1$s개. 검색은 계속 이용할 수 있습니다.</string>
+  <string name="meter_sub_reembed_eta">새 모델에 맞춰 사진 업데이트 중: %2$s개 중 %1$s개 · 약 %3$s 남음</string>
+  <string name="meter_sub_reembed_battery">새 모델에 맞춰 사진 업데이트 중: %2$s개 중 %1$s개. 나머지는 충전할 때 이어서 진행됩니다.</string>
+  <string name="meter_sub_light_reading">빠른 검색을 위해 사진을 가볍게 읽고 있습니다. 전체 품질 처리는 충전할 때 완료됩니다.</string>
+  <string name="meter_sub_light_done">이제 모든 파일을 검색할 수 있습니다. 전체 품질 처리는 충전할 때 완료됩니다.</string>
+  <string name="meter_sub_paused">%2$s개 중 %1$s개 이해함. 검색은 계속 이용할 수 있습니다.</string>
+  <string name="meter_sub_up_to_date">파일 %1$s개를 검색할 준비가 되었습니다.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="other">파일 %1$s개를 검색할 준비가 되었습니다. %2$d개는 읽지 못했지만 파일 이름으로 찾을 수 있습니다.</item>
+  </plurals>
+  <string name="meter_sub_error">자세히 보려면 탭하세요.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d퍼센트 이해함.</string>
+  <string name="meter_open_details">읽기 상세 정보 보기</string>
+  <string name="pause_not_charging">충전 대기 중</string>
+  <string name="pause_not_charging_detail">전체 품질로 모든 파일을 읽으면 배터리를 많이 쓰기 때문에 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>은(는) 충전 중일 때 그 작업을 진행합니다. 그사이에도 검색은 이용할 수 있습니다.</string>
+  <string name="pause_too_hot">온도 식히는 중</string>
+  <string name="pause_too_hot_detail">휴대전화가 따뜻해져서 기기를 보호하기 위해 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 잠시 쉬고 있습니다. 식으면 자동으로 이어서 진행합니다.</string>
+  <string name="pause_battery_low">배터리 부족</string>
+  <string name="pause_battery_low_detail">배터리가 30%% 미만이어서 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 절약을 위해 이름과 글자만 읽습니다. 충전하면 자동으로 이어서 진행합니다.</string>
+  <string name="pause_user">일시정지됨</string>
+  <string name="pause_user_detail">읽기가 일시정지되었습니다. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 지금까지 학습한 내용은 계속 검색할 수 있습니다.</string>
+  <string name="pause_no_permission">파일 접근 권한 필요</string>
+  <string name="pause_no_permission_detail">모든 파일 접근 권한을 허용해야 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 파일을 볼 수 있습니다. 읽기만 하며 파일은 절대 변경하지 않습니다.</string>
+  <string name="pause_storage_low">저장공간이 거의 가득 참</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 색인을 저장할 약간의 공간이 필요합니다. 공간을 확보하면 자동으로 이어서 진행합니다.</string>
+  <string name="action_pause">일시정지</string>
+  <string name="action_resume">재개</string>
+  <string name="action_read_on_battery">배터리로 계속 읽기</string>
+  <string name="action_allow_access">접근 허용</string>
+  <string name="action_free_space">공간 확보</string>
+  <string name="action_retry">다시 시도</string>
+  <string name="eta_under_minute">1분 미만</string>
+  <string name="eta_minutes">%d분</string>
+  <string name="eta_hours_single">%d시간</string>
+  <string name="eta_hours_range">%1$d~%2$d시간</string>
+  <string name="eta_while_charging">충전 시 %1$s</string>
+  <string name="sheet_title">파일 읽는 중</string>
+  <string name="sheet_detail_up_to_date"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 볼 수 있는 모든 파일이 준비되었습니다. 새 파일이 생기면 자동으로 반영됩니다.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 파일 목록을 만들고 있습니다. 1~2분 정도 걸립니다.</string>
+  <string name="sheet_detail_light_on_battery">이름과 글자를 읽고 사진도 빠르게 훑어보므로 지금 바로 검색할 수 있습니다. 가장 정확한 전체 품질 처리는 충전 중에 완료됩니다.</string>
+  <string name="sheet_detail_needs_charger">이름과 글자를 읽고 있으므로 지금 바로 검색할 수 있습니다. 사진과 문서의 내용을 이해하는 작업은 충전할 때 시작됩니다.</string>
+  <string name="sheet_detail_needs_models">이름과 글자를 읽고 있으므로 지금 바로 검색할 수 있습니다. 사진과 문서의 내용을 이해하는 작업은 검색 모델을 설치한 뒤 시작됩니다. 그전에는 충전해도 시작되지 않습니다.</string>
+  <string name="sheet_detail_indexing">이름과 글자를 먼저 읽으므로 거의 바로 검색할 수 있습니다. 사진과 문서의 의미를 이해하는 작업은 시간이 더 걸리므로 밤사이 충전하면서 진행하는 것이 좋습니다.</string>
+  <string name="sheet_detail_error">읽기가 예기치 않게 중단되었습니다. 이전 검색 결과는 안전하게 보관되어 있습니다.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 아직 읽기를 시작하지 않았습니다.</string>
+  <string name="sheet_by_kind">파일 종류별</string>
+  <string name="sheet_reading_now">지금 읽는 중</string>
+  <string name="sheet_resumes_by_itself">문제가 해결되면 자동으로 다시 시작됩니다.</string>
+  <string name="level_searchable">이름과 글자로 검색 가능</string>
+  <string name="level_searchable_hint">빠름. 파일 이름이나 안에 적힌 글자로 파일을 찾을 수 있습니다.</string>
+  <string name="level_understood">의미까지 이해함</string>
+  <string name="level_understood_hint">느림. 파일이 다루는 내용과 맥락으로 찾을 수 있습니다.</string>
+  <string name="level_quicklook">빠른 살펴보기: 사진 및 동영상</string>
+  <string name="level_quicklook_hint">빠름. 작은 모델이 사진에 담긴 내용으로 영어 검색을 지원합니다. 각 사진의 전체 이해가 끝나면 자동으로 대체됩니다.</string>
+  <string name="meter_quicklook">빠른 살펴보기: 사진 %3$s장 중 %1$s장 · 전체 분석: %3$s장 중 %2$s장</string>
+  <string name="level_a11y">%1$s: %3$s개 중 %2$s개</string>
+  <string name="count_of">%1$s / %2$s</string>
+  <string name="stat_time_left">남은 시간</string>
+  <string name="stat_speed">속도</string>
+  <string name="stat_index_size">색인 크기</string>
+  <string name="stat_model_size">모델 크기</string>
+  <string name="stat_when_charging">충전 시 시작</string>
+  <string name="stat_estimating">계산 중</string>
+  <string name="stat_measuring">측정 중</string>
+  <string name="stat_done">완료</string>
+  <string name="stat_rate_value">시간당 %1$s개</string>
+  <string name="onb_next">다음</string>
+  <string name="onb_back">뒤로</string>
+  <string name="onb_start"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> 시작하기</string>
+  <string name="onb_start_locked">시작하려면 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>에 모든 파일 접근 권한이 필요합니다</string>
+  <string name="onb_allow_access">파일 접근 허용</string>
+  <string name="onb_page_of">%2$d단계 중 %1$d단계</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>은(는) 적힌 내용과 담긴 장면으로 문서, 사진, 스크린샷을 찾아줍니다.</string>
+  <string name="welcome_point_ai_body">파일을 이해하는 AI가 이 휴대전화 안에서 실행됩니다. 서버로 전송되는 것은 없습니다.</string>
+  <string name="welcome_point_reads_title">파일을 읽기만 합니다</string>
+  <string name="welcome_point_reads_body">파일을 바꾸거나 옮기거나 삭제하지 않습니다. 학습한 내용은 언제든 지울 수 있습니다.</string>
+  <string name="onb_choose_folders">폴더 선택</string>
+  <string name="onb1_eyebrow">설계부터 프라이버시 우선</string>
+  <string name="onb1_title">파일은 휴대전화 밖으로 나가지 않습니다.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>은(는) 문서, PDF, 스크린샷, 사진, 밈, 동영상을 적힌 글과 보이는 장면으로 찾습니다. 모든 과정은 이 휴대전화 안에서 이루어집니다.</string>
+  <string name="onb1_point_internet_title">인터넷 권한 없음</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>은(는) 인터넷에 전혀 연결할 수 없습니다. Android 자체가 외부 전송을 차단합니다.</string>
+  <string name="onb1_point_model_title">AI가 기기 안에 있습니다</string>
+  <string name="onb1_point_model_body">파일을 이해하는 모델인 Google의 EmbeddingGemma 2가 이 휴대전화에서 직접 실행됩니다. 분석을 위해 서버로 보내는 데이터는 없습니다.</string>
+  <string name="onb1_point_delete_title">모든 권한은 사용자에게</string>
+  <string name="onb1_point_delete_body">원하는 폴더를 건너뛰거나, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 학습한 모든 내용을 언제든 삭제할 수 있습니다.</string>
+  <string name="onb2_eyebrow">진행 순서</string>
+  <string name="onb2_title">검색은 몇 분 만에, 깊은 이해는 하룻밤 사이에.</string>
+  <string name="onb2_step1_title">몇 분 이내</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 파일 목록을 만들고 이름과 안의 글자를 읽습니다. 바로 검색할 수 있습니다.</string>
+  <string name="onb2_step2_title">이후 몇 시간에 걸쳐</string>
+  <string name="onb2_step2_body">이어서 사진과 문서의 내용을 이해하므로 “등록금 영수증”처럼 그 단어가 직접 적혀 있지 않은 파일도 찾아냅니다. 휴대전화에서는 시간이 좀 걸리는 작업입니다.</string>
+  <string name="onb2_step3_title">주로 충전할 때</string>
+  <string name="onb2_step3_body">배터리를 아끼기 위해 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>은(는) 시간이 걸리는 작업을 충전 중에 처리합니다. 첫날 밤에 한 번 충전기에 꽂아두세요. 진행 상황을 보거나 일시정지하고 설정을 언제든 바꿀 수 있습니다.</string>
+  <string name="onb3_eyebrow">두 가지 권한</string>
+  <string name="onb3_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 파일을 볼 수 있게 허용해 주세요</string>
+  <string name="onb3_files_title">모든 파일 접근 권한</string>
+  <string name="onb3_files_body">WhatsApp 문서처럼 모든 폴더의 파일을 보려면 필요합니다. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>은(는) 읽기만 하며 절대 수정, 이동, 삭제하지 않습니다.</string>
+  <string name="onb3_files_action">설정 열기</string>
+  <string name="onb3_files_granted">허용됨</string>
+  <string name="onb3_files_hint">열리는 목록에서 “모든 파일 관리 접근 허용”을 켠 다음 돌아오세요.</string>
+  <string name="onb3_notif_title">알림(선택)</string>
+  <string name="onb3_notif_body">읽기가 끝났을 때 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 알려드리기 위한 용도로만 사용합니다. 그 외에는 알림을 보내지 않습니다.</string>
+  <string name="onb3_notif_action">허용</string>
+  <string name="onb3_notif_granted">허용됨</string>
+  <string name="onb4_eyebrow">선택 추가 기능</string>
+  <string name="onb4_title">추가 기능을 넣을까요?</string>
+  <string name="onb4_body">이 기능 없이도 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>은(는) 잘 작동합니다. 각 기능은 특정 검색을 더 좋게 만들어 줍니다. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>은(는) 인터넷에 연결하지 않으므로 다운로드 폴더에 파일을 복사해서 추가합니다.</string>
+  <string name="onb4_add">추가</string>
+  <string name="onb4_not_now">나중에</string>
+  <string name="onb4_added">추가됨</string>
+  <string name="onb4_skipped">건너뛰었습니다. 나중에 추가할 수 있습니다.</string>
+  <string name="onb4_footer">나중에 설정 → 애드온에서 변경할 수 있습니다.</string>
+  <string name="search_hint">파일 검색</string>
+  <string name="search_hint_a11y">적힌 내용이나 보이는 장면으로 파일 검색</string>
+  <string name="search_clear">검색어 지우기</string>
+  <string name="search_searching">검색 중</string>
+  <string name="search_settings">설정</string>
+  <string name="search_nothing_title">결과가 없습니다</string>
+  <string name="search_nothing_body">“%1$s”와(과) 일치하는 파일이 없습니다.</string>
+  <string name="search_nothing_try_all">단어를 줄이거나 다른 표현을 입력하거나 “전체”에서 검색해 보세요.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 아직 파일을 학습하고 있어서 결과가 달라질 수 있습니다. 잠시 후 다시 시도해 보세요.</string>
+  <string name="search_repairing_note">검색 색인을 자동으로 복구하는 중입니다. 이름과 글자 검색은 계속 되며, 의미 검색은 몇 분 안에 돌아옵니다.</string>
+  <string name="search_incomplete_note">지금은 이름과 글자 검색이 됩니다. 의미 검색은 아직 학습 중이라 결과가 더 늘어날 수 있습니다.</string>
+  <string name="search_incomplete_note_charger">지금은 이름과 글자 검색이 됩니다. 의미 검색(예: “오토바이”로 관련 사진 찾기)은 충전이 시작되면 진행됩니다.</string>
+  <string name="search_weak_toggle">관련도가 낮은 결과 (%1$d)</string>
+  <string name="search_weak_only">정확히 일치하는 결과가 없습니다. 가장 가까운 항목입니다.</string>
+  <string name="search_weak_expand">관련도가 낮은 결과 보기</string>
+  <string name="search_weak_collapse">관련도가 낮은 결과 숨기기</string>
+  <string name="search_fresh_title">아직 표시할 항목이 없습니다</string>
+  <string name="search_fresh_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 파일을 확인하는 대로 최신 파일이 여기에 표시됩니다. 위에서 검색어를 입력해 보세요.</string>
+  <string name="search_recent_empty_filter">이 종류의 파일이 아직 없습니다.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 아직 파일을 볼 수 없습니다</string>
+  <string name="access_banner_body">파일을 읽을 수 있도록 모든 파일 접근 권한을 허용해 주세요. 파일은 절대 변경되지 않습니다.</string>
+  <string name="snack_no_app">이 휴대전화에 이 파일을 열 수 있는 앱이 없습니다.</string>
+  <string name="snack_sample">샘플 파일이므로 열 수 없습니다.</string>
+  <string name="settings_title">설정</string>
+  <string name="settings_back">뒤로</string>
+  <string name="settings_section_reading">읽기</string>
+  <string name="learn_speed_title">학습 속도</string>
+  <string name="learn_gentle">조용하게</string>
+  <string name="learn_gentle_hint">충전 중일 때만 적은 스레드로 읽습니다. 배터리 소모와 발열이 가장 적으며, 새 파일은 충전할 때까지 기다립니다.</string>
+  <string name="learn_balanced">균형</string>
+  <string name="learn_balanced_hint">기본 방식입니다. 충전할 때 갤러리 전체를 읽고, 배터리 사용 중에는 새 파일과 빠른 살펴보기만 실행합니다.</string>
+  <string name="learn_fast">빠르게</string>
+  <string name="learn_fast_hint">배터리 사용 중에도 모든 파일을 읽고 다른 앱을 쓸 때만 잠시 멈춥니다. 더 빨리 끝나지만 배터리를 더 쓰고 발열이 늘어납니다.</string>
+  <string name="settings_section_kinds">읽을 항목</string>
+  <string name="settings_recordings">음성 메모 및 녹음</string>
+  <string name="settings_recordings_hint">말한 내용과 들리는 소리를 읽어 검색할 수 있게 합니다.</string>
+  <string name="settings_deeper">심층 소리 검색(느림): 음악 및 기타 소리</string>
+  <string name="settings_deeper_hint">말뿐 아니라 소리의 특징으로도 찾습니다. 보급형 휴대전화 기준 소리 1분당 약 15초의 읽기 시간이 걸립니다.</string>
+  <string name="settings_section_addons">애드온</string>
+  <string name="addons_intro">검색 성능을 높여주는 선택 기능입니다. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>은(는) 인터넷에 연결하지 않으므로 먼저 파일을 다운로드 폴더에 복사해야 합니다. 모든 데이터는 이 기기 안에 머뭅니다.</string>
+  <string name="addons_status_not_added">추가되지 않음</string>
+  <string name="addons_status_adding">추가 중</string>
+  <string name="addons_status_added">추가됨</string>
+  <string name="addons_status_soon">출시 예정</string>
+  <string name="addons_size">크기: %1$s</string>
+  <string name="addons_add">추가</string>
+  <string name="addons_add_with_size">추가 (%1$s)</string>
+  <string name="addons_remove">제거 (%1$s 확보)</string>
+  <string name="addons_on">켜짐</string>
+  <string name="addons_off">꺼짐</string>
+  <string name="addons_adding_pct">확인 및 추가 중… %1$d%%</string>
+  <string name="addons_adding">확인 및 추가 중…</string>
+  <string name="addons_try_again">다시 시도</string>
+  <string name="addons_soon_hint">아직 준비 중입니다. 준비되면 여기에 표시됩니다.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g>이(가) 다운로드 폴더에서 %1$s을(를) 찾지 못했습니다. 파일을 복사한 뒤 다시 시도해 주세요.</string>
+  <string name="addons_problem_access">다운로드 폴더를 읽으려면 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>에 모든 파일 접근 권한이 필요합니다. 권한을 켠 뒤 다시 시도해 주세요.</string>
+  <string name="addons_problem_bad">다운로드 폴더의 파일이 손상되었거나 다른 파일이어서 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 사용하지 않았습니다. 다시 복사한 뒤 시도해 주세요.</string>
+  <string name="addons_problem_unavailable">이 애드온은 현재 버전에서 아직 추가할 수 없습니다.</string>
+  <string name="addons_add_title">%1$s 추가</string>
+  <string name="addons_add_install">설치</string>
+  <string name="addons_download_browser">브라우저에서 다운로드</string>
+  <string name="addons_download_return_hint">파일이 다운로드 폴더에 저장되면 여기로 돌아와 설치를 탭하세요.</string>
+  <string name="addons_no_browser">다운로드 링크를 열 수 있는 브라우저 앱이 없습니다.</string>
+  <string name="addons_remove_title">%1$s을(를) 제거할까요?</string>
+  <string name="addons_remove_body">%1$s의 공간이 확보되고 기능이 꺼집니다. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g>이(가) 이미 학습한 단어와 의미는 해당 파일을 다시 읽을 때까지 유지됩니다. 언제든 다시 추가할 수 있습니다.</string>
+  <string name="addons_remove_confirm">제거</string>
+  <string name="settings_section_excluded">제외한 폴더</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>은(는) 이 폴더 안의 파일을 전혀 읽지 않습니다.</string>
+  <string name="settings_excluded_empty">없음. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 볼 수 있는 모든 폴더를 읽습니다.</string>
+  <string name="settings_excluded_remove">%1$s 제외 해제</string>
+  <string name="settings_excluded_bad">해당 폴더는 여기에서 선택할 수 없습니다. 휴대전화의 기본 저장공간에 있는 폴더를 선택하세요.</string>
+  <string name="onb_scope_eyebrow">검색 범위</string>
+  <string name="scope_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 무엇을 검색할까요?</string>
+  <string name="scope_intro">검색되지 않았으면 하는 항목은 끄세요. 해당 파일은 즉시 검색에서 빠지며, 다시 켜면 돌아옵니다.</string>
+  <string name="scope_counts_unknown"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 파일을 볼 수 있게 되면 파일 개수가 표시됩니다.</string>
+  <string name="scope_private">숨김 폴더, .nomedia가 있는 폴더, 다른 앱의 비공개 폴더는 절대 읽지 않습니다.</string>
+  <string name="scope_added_title">직접 추가한 폴더</string>
+  <string name="scope_add">폴더 추가</string>
+  <string name="scope_added_remove">%1$s 검색 중단</string>
+  <string name="scope_exclude">폴더 제외</string>
+  <plurals name="sheet_too_large">
+    <item quantity="other">파일 %1$d개가 이 휴대전화의 메모리에 비해 너무 커서 제외되었습니다. 나머지 파일은 모두 검색할 수 있습니다.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="other">파일 %1$d개를 읽지 못했습니다(손상되었거나 이 기기에서 열 수 없는 형식). 파일 이름으로는 계속 찾을 수 있습니다.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="other">파일 %1$s개</item>
+  </plurals>
+  <string name="scope_group_camera">카메라</string>
+  <string name="scope_group_screenshots">스크린샷</string>
+  <string name="scope_group_whatsapp_images">WhatsApp 이미지</string>
+  <string name="scope_group_whatsapp_video">WhatsApp 동영상</string>
+  <string name="scope_group_whatsapp_documents">WhatsApp 문서</string>
+  <string name="scope_group_whatsapp_voice">WhatsApp 음성 메모</string>
+  <string name="scope_group_whatsapp_status">WhatsApp 상태</string>
+  <string name="scope_group_downloads">다운로드</string>
+  <string name="scope_group_documents">문서</string>
+  <string name="scope_group_music">음악 및 녹음</string>
+  <string name="scope_group_other">기타 폴더</string>
+  <string name="settings_section_storage">사용 중인 저장공간</string>
+  <string name="settings_storage_index">검색 색인</string>
+  <string name="settings_storage_model">AI 모델</string>
+  <string name="settings_delete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 학습한 내용 모두 삭제</string>
+  <string name="settings_delete_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 파일에서 읽은 내용과 임시 파일을 삭제합니다. 사용자의 원본 파일은 건드리지 않습니다.</string>
+  <string name="settings_delete_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 학습한 내용을 모두 삭제할까요?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 파일 색인을 지금 삭제합니다. 파일 이름, 문서 안의 단어, 사진과 스크린샷에서 읽은 글자, 동영상과 음성 메모의 받아쓰기, AI가 기록한 각 파일의 정보가 모두 지워집니다. 임시 파일과 문제 보고서도 함께 삭제됩니다.\n\n사용자의 파일은 전혀 건드리지 않으며, 제외한 폴더 등 설정도 그대로 유지됩니다.\n\n이후 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>은(는) 읽기를 멈춥니다. 재개를 탭하기 전까지 검색 결과는 비어 있습니다.</string>
+  <string name="settings_delete_done">%1$s 삭제됨. 재개를 탭할 때까지 <xliff:g id="app_name" example="Trawl">%2$s</xliff:g>이(가) 일시정지됩니다.</string>
+  <string name="settings_storage_model_hint">의미 검색에 필요합니다.</string>
+  <string name="settings_storage_index_hint">데이터베이스와 로그.</string>
+  <string name="settings_storage_estimate">모든 파일을 읽었을 때 예상 크기</string>
+  <string name="settings_storage_estimate_value">약 %1$s</string>
+  <string name="settings_storage_memory">검색 중 메모리 사용량</string>
+  <string name="settings_storage_memory_hint"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g>이(가) 열려 있을 때만 사용됩니다. 모든 파일을 읽으면 약 %1$s입니다.</string>
+  <string name="settings_storage_remove">제거</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>은(는) 인터넷 접근 권한이 없어 모바일 데이터를 전혀 쓰지 않습니다.</string>
+  <string name="settings_delete_confirm">삭제</string>
+  <string name="settings_cancel">취소</string>
+  <string name="settings_section_appearance">화면</string>
+  <string name="settings_theme_system">시스템 설정</string>
+  <string name="settings_theme_light">라이트</string>
+  <string name="settings_theme_dark">다크</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 예기치 않게 중단되었습니다. 해결에 도움이 되도록 보고서를 보낼까요?</string>
+  <string name="report_card_body">보고서에는 파일 이름, 검색어, 파일 내용 텍스트가 포함되지 않습니다. 먼저 내용을 확인할 수 있으며, 이메일 앱에서 보내기를 누르기 전까지는 아무것도 전송되지 않습니다.</string>
+  <string name="report_send">보내기</string>
+  <string name="report_not_now">나중에</string>
+  <string name="report_view">보고서 보기</string>
+  <string name="report_close">닫기</string>
+  <string name="report_send_email">이메일로 보내기</string>
+  <string name="report_send_whatsapp">WhatsApp으로 보내기</string>
+  <string name="report_send_whatsapp_file">WhatsApp으로 전체 보고서 보내기</string>
+  <string name="report_no_email">이 휴대전화에 이메일 앱이 없습니다. 보고서 보기로 내용을 확인하거나 이메일 앱을 설치해 주세요.</string>
+  <string name="report_no_whatsapp">WhatsApp을 열 수 없습니다.</string>
+  <string name="report_building">보고서 준비 중…</string>
+  <string name="report_dialog_title">문제 보고서</string>
+  <string name="report_dialog_hint">전송될 내용의 전부입니다. 파일, 폴더, 검색어는 들어 있지 않습니다.</string>
+  <string name="settings_section_report">문제 신고</string>
+  <string name="settings_report_hint">보낼 준비가 된 보고서와 함께 이메일 앱을 엽니다. 휴대전화 정보, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> 버전, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>에서 발생한 오류만 담기며 파일 이름, 검색어, 파일 텍스트는 포함되지 않습니다. 먼저 확인한 뒤 이메일 앱에서 보내기를 눌러야 전송됩니다.</string>
+  <string name="settings_report_note">어떤 문제가 있었나요? (선택)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>은(는) 이 기기에 보고서를 최대 10개(약 100 KB) 보관합니다. “<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 학습한 내용 모두 삭제”를 실행하면 함께 삭제됩니다.</string>
+  <string name="settings_section_about">정보</string>
+  <string name="settings_about_version">버전 %1$s</string>
+  <string name="settings_about_model">검색은 Google의 EmbeddingGemma 2(Apache 2.0)로 이 휴대전화 안에서 완전히 실행됩니다.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>은(는) 인터넷 권한이 없습니다. 파일과 학습된 내용은 절대 기기 밖으로 나가지 않습니다.</string>
+  <string name="settings_about_maker">Crane AI Labs 제작.</string>
+  <string name="settings_check_updates">업데이트 확인</string>
+  <string name="settings_check_updates_hint">브라우저에서 다운로드 페이지를 엽니다.</string>
+  <string name="settings_licences">라이선스 및 크레딧</string>
+  <string name="licences_title">라이선스 및 크레딧</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>은(는) 아래 오픈소스 프로젝트를 기반으로 만들어졌습니다. 이 고지 사항은 라이선스 의무이자 감사의 표시입니다.</string>
+  <string name="licences_section_required">고지 사항</string>
+  <string name="licences_section_components"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>의 기타 구성 요소</string>
+  <string name="licences_section_texts">라이선스 전문</string>
+  <string name="licences_show">전문 보기</string>
+  <string name="licences_hide">전문 숨기기</string>
+  <string name="settings_close">닫기</string>
+  <string name="section_apps">앱</string>
+  <string name="app_badge_label">앱</string>
+  <string name="app_open_failed">%1$s을(를) 열 수 없습니다.</string>
+  <string name="bg_title">이 휴대전화는 앱을 일시정지합니다</string>
+  <string name="bg_body">이 기기를 비롯한 일부 휴대전화는 화면이 꺼지면 앱을 일시정지하므로, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>은(는) 열려 있을 때 학습합니다. 큰 갤러리를 학습하려면 밤사이 충전 중에 “지금 계속 학습” 기능을 사용해 보세요.</string>
+  <string name="bg_open">휴대전화 설정 열기</string>
+  <string name="bg_settings_section">이 휴대전화에서</string>
+  <string name="bg_settings_hint">이 기기를 비롯한 일부 휴대전화는 화면이 꺼지면 앱을 일시정지하므로, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>은(는) 열려 있을 때 학습합니다. 갤러리가 크다면 충전 중에 “지금 계속 학습”을 사용하세요. 아래 기기 설정은 재부팅 후 자동 시작만 허용합니다.</string>
+  <string name="bgs_title">Samsung 기기가 밤사이 이 앱을 중단할 수 있습니다</string>
+  <string name="bgs_body">Samsung 휴대전화는 밤에 앱을 절전하거나 종료하여 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>의 파일 학습을 멈출 수 있습니다. 배터리 설정에서 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>을(를) “제한 없음”으로 선택하세요.</string>
+  <string name="bgs_open">배터리 설정 열기</string>
+  <string name="bgx_title">사용하지 않을 때도 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 계속 읽도록 허용</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>은(는) 백그라운드에서 파일을 읽고, 다른 앱을 쓰면 즉시 멈춥니다. 이 설정은 Android가 앱을 절전 모드로 전환하지 않게 하는 역할만 합니다.</string>
+  <string name="bgx_allow">백그라운드 읽기 허용</string>
+  <string name="bgx_not_now">나중에</string>
+  <string name="bgx_granted">허용됨. Android가 이 앱을 절전 상태로 두지 않습니다.</string>
+  <string name="bgx_denied">허용되지 않음. 나중에 설정에서 변경할 수 있습니다.</string>
+  <string name="bgx_page_hint">열린 화면에서 “제한 없음”(일부 기기에서는 “최적화 안 함”)을 선택한 뒤 돌아오세요.</string>
+  <string name="bento_offline_badge">오프라인</string>
+  <string name="bento_filter_by_kind">종류별 필터</string>
+  <string name="bento_files_offline">오프라인 파일 %1$s개</string>
+  <string name="bento_total_files_compact">파일 %1$s개</string>
+  <string name="bento_open_filters">필터 및 정렬 열기</string>
+  <string name="bento_close_filters">필터 닫기</string>
+  <string name="bento_expand_search">검색창 펼치기</string>
+  <string name="bento_search_placeholder_pill">검색</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">검색창 축소됨, %1$s, %2$s. 탭하여 펼치기.</string>
+  <string name="bento_more_sorts">정렬 기준 더보기</string>
+  <string name="bento_sheet_dismiss_desc">필터 시트 닫기</string>
+  <string name="topics_title">주제</string>
+  <string name="topics_subtitle">폴더를 넘나드는 자동 모음 — 파일을 이동하지 않습니다</string>
+  <string name="topics_header_summary">주제 %1$s개 · 파일 %2$s개</string>
+  <string name="topics_card_meta">파일 %1$s개 · 폴더 %2$s개</string>
+  <string name="topics_loading">파일에서 주제를 찾는 중…</string>
+  <string name="topics_refresh">주제 새로고침</string>
+  <string name="topics_empty_title">아직 주제가 없습니다</string>
+  <string name="topics_empty_body">라이브러리에서 파일 읽기가 끝나면 관련 문서와 사진이 여기에 자동으로 모입니다.</string>
+  <string name="clean_retry">다시 시도</string>
+  <string name="organize_title">정리</string>
+  <string name="organize_subtitle">파일을 옮기기 전에 스마트 폴더를 미리 확인하세요</string>
+  <string name="organize_storage_label">저장공간</string>
+  <string name="organize_strategy_smart">스마트 폴더</string>
+  <string name="organize_strategy_type">파일 종류별</string>
+  <string name="organize_strategy_date">날짜별</string>
+  <string name="organize_access_needed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 파일을 폴더로 깔끔하게 정리할 수 있도록 모든 파일 접근 권한을 허용해 주세요.</string>
+  <string name="organize_allow_access">접근 허용</string>
+  <string name="organize_scanning">폴더 정리안 준비 중…</string>
+  <string name="organize_no_folders">아직 정리할 폴더가 없습니다.</string>
+  <string name="organize_nothing_to_move">이 폴더는 이미 깔끔하게 정리되어 있습니다.</string>
+  <string name="organize_plan_summary">파일 %1$s개를 폴더 %2$s개로</string>
+  <string name="organize_badge_existing">기존 폴더</string>
+  <string name="organize_badge_new">새 폴더</string>
+  <string name="organize_folder_count">파일 %1$s개</string>
+  <string name="organize_apply_cta">파일 %1$s개 정리</string>
+  <string name="organize_applying">정리 중…</string>
+  <string name="organize_undo">실행 취소</string>
+  <string name="organize_applied_summary">파일 %1$s개를 정리했습니다.</string>
+  <string name="organize_undone_summary">파일 %1$s개를 원래 위치로 되돌렸습니다.</string>
+  <string name="datamap_title">내 데이터 맵</string>
+  <string name="datamap_counts">파일 %1$s개 · 별자리 %2$s개</string>
+  <string name="datamap_controls_hint">드래그하여 회전 · 핀치로 확대/축소 · 별 탭하기</string>
+  <string name="datamap_reset_view">보기 초기화</string>
+  <string name="datamap_close">데이터 맵 닫기</string>
+  <string name="datamap_loading">라이브러리 지도 그리는 중…</string>
+  <string name="datamap_empty_title">하늘이 아직 조용합니다</string>
+  <string name="datamap_empty_body">파일을 더 읽고 나면 라이브러리 별자리가 여기에 나타납니다.</string>
+  <string name="datamap_open_file">열기</string>
+  <string name="datamap_all_stars">전체</string>
+  <string name="datamap_zoom_in">확대</string>
+  <string name="datamap_zoom_out">축소</string>
+  <string name="bento_tools_heading">모음 및 정리</string>
+  <string name="top_clean_action">정리</string>
+  <string name="clean_hub_title">정리</string>
+  <string name="clean_hub_tab_clean">비우기</string>
+  <string name="clean_hub_tab_organize">정돈</string>
+  <string name="clean_hub_refresh">다시 스캔</string>
+  <string name="clean_scanning">확보할 수 있는 공간을 찾는 중…</string>
+  <string name="clean_hero_reclaim_title">최대 %1$s 확보 가능</string>
+  <string name="clean_hero_reclaim_subtitle">중복 파일 및 오래된 스크린샷 %1$s개 검토 가능</string>
+  <string name="clean_hero_large_only_title">큰 파일 %1$s</string>
+  <string name="clean_hero_large_only_subtitle">중복 파일이 없습니다. 공간이 필요하면 큰 파일 %1$s개를 확인해 보세요</string>
+  <string name="clean_hero_tidy_title">저장공간이 깔끔합니다</string>
+  <string name="clean_hero_tidy_subtitle">중복 사본, 연사 사진, 오래된 스크린샷이 발견되지 않았습니다.</string>
+  <string name="clean_hero_cta_duplicates">중복 파일 검토</string>
+  <string name="clean_hero_cta_similar">비슷한 사진 검토</string>
+  <string name="clean_hero_cta_screenshots">오래된 스크린샷 검토</string>
+  <string name="clean_hero_cta_large">큰 파일 검토</string>
+  <string name="clean_hero_cta_organize">폴더 정리</string>
+  <string name="clean_bucket_exact_title">완전히 같은 중복 파일</string>
+  <string name="clean_bucket_exact_sub">불필요하게 공간을 차지하는 동일 사본</string>
+  <string name="clean_bucket_similar_title">비슷한 사진</string>
+  <string name="clean_bucket_similar_sub">연사 및 거의 동일한 사진</string>
+  <string name="clean_bucket_similar_go_note">비슷한 사진 매칭은 일반 버전에서 이용할 수 있습니다</string>
+  <string name="clean_bucket_large_title">큰 파일</string>
+  <string name="clean_bucket_large_sub">25 MB 이상 파일</string>
+  <string name="clean_bucket_screenshots_title">오래된 스크린샷</string>
+  <string name="clean_bucket_screenshots_sub">30일 이상 된 스크린샷</string>
+  <string name="clean_bucket_groups_meta">그룹 %1$s개 · %2$s</string>
+  <string name="clean_bucket_files_meta">파일 %1$s개 · %2$s</string>
+  <string name="clean_bucket_empty">없음</string>
+  <string name="clean_bucket_detail_empty">여기에 더 정리할 항목이 없습니다.</string>
+  <string name="clean_match_exact">완전 일치</string>
+  <string name="clean_match_similar">%1$s%% 유사</string>
+  <string name="clean_reclaim_amount">%1$s 확보</string>
+  <string name="clean_keep_project">보관 · 프로젝트 파일</string>
+  <string name="clean_keep_quality">보관 · 최고 화질</string>
+  <string name="clean_keep_original">보관 · 원본</string>
+  <string name="clean_keep_folder">보관 · 정리된 폴더</string>
+  <string name="clean_keep_name">보관 · 원래 이름</string>
+  <string name="clean_keep_larger">보관 · 더 큰 파일</string>
+  <string name="clean_select_extras">중복만 선택</string>
+  <string name="clean_clear_selection">선택 해제</string>
+  <string name="clean_trash_cta">%1$s개 휴지통으로 이동 (%2$s)</string>
+  <string name="clean_trashing">휴지통으로 이동 중…</string>
+  <string name="clean_trash_confirm_title">파일 %1$s개를 휴지통으로 옮길까요?</string>
+  <string name="clean_trash_confirm_body">%1$s의 공간이 확보됩니다. 휴지통으로 옮긴 파일은 30일 동안 휴대전화 휴지통에서 복원할 수 있습니다.</string>
+  <string name="clean_trash_confirm_direct_body">시스템 휴지통을 사용할 수 없는 파일 %1$s이(가) 영구 삭제됩니다. 계속하기 전에 선택한 항목을 확인해 주세요.</string>
+  <string name="clean_trash_confirm_action">휴지통으로 이동</string>
+  <string name="clean_trash_cancel">취소</string>
+  <string name="clean_trash_done">파일 %1$s개를 휴지통으로 옮겼습니다 (%2$s 확보).</string>
+  <string name="clean_trash_partial_error">파일 %1$s개를 옮기지 못했습니다. 저장공간 권한을 확인하고 다시 시도해 주세요.</string>
+  <string name="organize_folder_label">폴더</string>
+  <string name="organize_choose_folder">폴더 선택</string>
+  <string name="organize_strategy_short_smart">스마트</string>
+  <string name="organize_strategy_short_type">종류</string>
+  <string name="organize_strategy_short_date">날짜</string>
+  <string name="clean_preview_action">파일 미리보기</string>
+  <string name="clean_preview_open_external">다른 앱에서 열기</string>
+  <string name="clean_preview_share">공유</string>
+  <string name="clean_preview_close">닫기</string>
+  <string name="clean_preview_private_title">비공개 사진 숨김</string>
+  <string name="clean_preview_private_reveal">탭하여 보기</string>
+  <string name="clean_preview_unavailable">이 파일 형식은 시각적 미리보기를 지원하지 않습니다.</string>
+  <string name="clean_bucket_one_group">그룹 1개 · %1$s</string>
+  <string name="clean_bucket_one_file">파일 1개 · %1$s</string>
+  <string name="clean_badge_keep_short">보관</string>
+  <string name="clean_reason_project_short">프로젝트</string>
+  <string name="clean_reason_quality_short">최고 화질</string>
+  <string name="clean_reason_original_short">원본</string>
+  <string name="clean_reason_folder_short">정리된 폴더</string>
+  <string name="clean_reason_name_short">원래 이름</string>
+  <string name="clean_reason_larger_short">더 큰 파일</string>
+  <string name="clean_compare_action">비교</string>
+  <string name="clean_compare_title">사진 비교</string>
+  <string name="clean_compare_top_label">위</string>
+  <string name="clean_compare_bottom_label">아래</string>
+  <string name="clean_compare_copy_of">%2$s장 중 %1$s번째</string>
+  <string name="clean_compare_pinch_hint">핀치로 동시 확대/축소</string>
+  <string name="clean_compare_keep_top">위 사진 보관</string>
+  <string name="clean_compare_keep_bottom">아래 사진 보관</string>
+  <string name="clean_compare_keep_both">둘 다 보관</string>
+  <string name="clean_compare_zoom_reset">확대 초기화</string>
+  <string name="clean_tile_select_trash">휴지통 이동 선택</string>
+  <string name="clean_tile_selected_trash">휴지통 이동 선택됨</string>
+  <string name="clean_section_visual_media">사진 및 동영상</string>
+  <string name="clean_section_other_files">문서 및 기타 파일</string>
+  <string name="clean_deselect_all">모두 선택 해제</string>
+  <string name="clean_select_duplicates">중복 선택</string>
+  <string name="clean_select_all">모두 선택</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>은(는) 비공개로 보이는 미리보기를 흐리게 처리합니다. 탭하면 볼 수 있으며 설정에서 끌 수 있습니다.</string>
+  <string name="models_eyebrow">한 번만 다운로드</string>
+  <string name="models_title">검색 모델 받기</string>
+  <string name="models_body">가능하면 Wi-Fi를 사용하세요. %1$d MB 파일 하나를 한 번만 다운로드합니다. 이름과 글자 검색은 바로 작동하며, 의미 검색은 <xliff:g id="app_name" example="Trawl">%2$s</xliff:g>이(가) 학습할수록 좋아지고 밤사이 충전 후 가장 정확해집니다.</string>
+  <string name="models_get">모델 받기 (%1$d MB)</string>
+  <string name="models_search_installed">검색 모델이 설치되어 있습니다.</string>
+  <string name="models_missing_packs">검색 모델이 설치되어 있습니다. 누락된 팩: %1$s.</string>
+  <string name="models_missing_full_bundle">이 팩들의 개별 다운로드는 여기에서 제공되지 않습니다. 추가하려면 전체 번들을 받으세요.</string>
+  <string name="models_get_full_bundle">전체 번들 받기 (%1$d MB)</string>
+  <string name="models_refused_installed_safe">다운로드한 파일을 사용할 수 없었습니다. 기존 검색 모델은 그대로 유지됩니다.</string>
+  <string name="models_choose">파일 선택</string>
+  <string name="models_hint_choose">이미 파일이 있나요? 휴대전화에서 선택하세요.</string>
+  <string name="models_hint_access">파일 접근을 허용하면 다운로드 완료 후 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 파일을 자동으로 추가합니다. 또는 파일 선택을 이용하세요.</string>
+  <string name="models_hint_wait">다운로드가 끝나면 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 자동으로 파일을 추가합니다. 지금 시작할 수 있습니다.</string>
+  <string name="models_no_browser">이 휴대전화에 브라우저가 없습니다. 다른 방법으로 파일을 옮긴 뒤 여기에서 선택해 주세요.</string>
+  <string name="models_downloading">다운로드 중… 현재 %1$s</string>
+  <string name="models_installing_pct">모델 확인 및 추가 중… %1$d%%</string>
+  <string name="models_installing">모델 확인 및 추가 중…</string>
+  <string name="models_cancel">취소</string>
+  <string name="models_done">모델이 설치되었습니다. 검색할 준비가 되었습니다.</string>
+  <string name="models_done_already">모델이 이미 설치되어 있습니다.</string>
+  <string name="models_ok">확인</string>
+  <string name="models_free_question">다운로드한 파일을 삭제해 %1$s의 공간을 확보할까요?</string>
+  <string name="models_free_yes">네, 삭제합니다</string>
+  <string name="models_free_no">아니요, 유지합니다</string>
+  <string name="models_try_again">다시 시도</string>
+  <string name="models_refused_wrong_class">이 파일은 다른 기종용입니다. 모델 받기를 이용해 이 휴대전화에 맞는 파일을 다운로드하세요.</string>
+  <string name="models_refused_damaged">다운로드한 파일이 손상되어 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 사용하지 않았습니다. 다시 다운로드한 뒤 시도해 주세요.</string>
+  <string name="models_refused_incomplete">다운로드가 끝나지 않았습니다. 다운로드 버튼을 다시 탭해 브라우저에서 이어서 받으세요.</string>
+  <string name="models_refused_incomplete_progress">%2$d MB 중 %1$d MB 받음.</string>
+  <string name="models_refused_unreadable">파일을 열 수 없습니다. 휴대전화에 파일이 남아 있는지 확인한 뒤 다시 시도해 주세요.</string>
+  <string name="models_refused_not_signed">정품 파일인지 확인할 수 없어 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 사용하지 않았습니다. 모델 받기에서 다시 다운로드해 주세요.</string>
+  <string name="models_refused_older">이 파일은 이미 설치된 모델보다 오래된 버전이므로 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 최신 버전을 유지했습니다.</string>
+  <string name="models_refused_no_space">휴대전화에 여유 공간이 부족합니다. 약 %1$d MB를 확보한 뒤 다시 시도해 주세요.</string>
+  <string name="models_refused_cancelled">중지되었습니다. 변경된 내용은 없습니다.</string>
+  <string name="models_choice_title">다운로드 용량 선택</string>
+  <string name="models_choice_standard">표준: %1$d MB (권장)</string>
+  <string name="models_choice_standard_hint">모든 언어에서 최고 수준의 검색과 동영상·음성 메모 음성 검색을 제공합니다.</string>
+  <string name="models_choice_save">데이터 절약: %1$d MB</string>
+  <string name="models_choice_save_hint">영어 검색은 동일하게 우수하지만, 루간다어와 스와힐리어 사진 검색은 약해지며 동영상·음성 메모의 음성 검색은 제외됩니다. 나머지는 나중에 추가할 수 있습니다.</string>
+  <string name="models_choice_switch_standard">표준 사용 (%1$d MB)</string>
+  <string name="models_choice_switch_save">데이터 절약 사용 (%1$d MB)</string>
+  <string name="models_pack_title">내 모델 팩</string>
+  <string name="models_pack_save_body">데이터 절약 팩을 사용 중입니다. 영어 검색은 동일하지만, 루간다어와 스와힐리어 사진 검색은 약하며 동영상과 음성 메모의 음성은 읽지 않습니다.</string>
+  <string name="models_pack_standard_body">표준 팩을 사용 중입니다. 모든 언어에서 최상의 검색을 제공하며 동영상과 음성 메모의 음성도 검색합니다.</string>
+  <string name="models_pack_upgrade_note">표준 팩을 추가하면 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 더 좋은 모델로 파일을 다시 읽습니다. 파일 목록은 유지되며, 그사이에도 파일 이름 검색과 사진 빠른 살펴보기는 계속 작동합니다. 문서와 스크린샷 속 글자 및 의미 검색은 충전 중 재읽기가 진행되며 차례로 복원됩니다.</string>
+  <string name="models_pack_get_standard">표준 팩 받기 (%1$d MB)</string>
+  <string name="models_pack_upgraded">표준 팩이 설치되었습니다. 적용하려면 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>을(를) 닫았다가 다시 여세요. 이후 더 좋은 모델로 파일을 다시 읽습니다. 그사이에도 파일 이름과 빠른 사진 검색은 작동하며 문서·스크린샷의 글자도 차례로 돌아옵니다.</string>
+  <string name="models_update_title">더 나은 모델이 있습니다</string>
+  <string name="models_update_body_reread">추가하면 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 파일을 다시 읽습니다. 충전 중에 진행되며 그사이에도 검색은 계속 작동합니다.</string>
+  <string name="models_update_body_light">추가해도 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 파일을 다시 읽지 않습니다.</string>
+  <string name="models_update_get">업데이트 받기 (%1$d MB)</string>
+  <string name="models_update_not_now">나중에</string>
+  <string name="err_out_of_memory">이 작업을 수행하기에 메모리가 부족합니다(<xliff:g id="app_name" example="Trawl">%1$s</xliff:g>). 더 작은 폴더를 시도하거나 다른 앱을 닫고 다시 시도해 주세요.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>에 해당 파일 또는 폴더에 접근할 권한이 없습니다.</string>
+  <string name="err_file_missing"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 작업을 마치기 전에 파일이 이동되거나 삭제되었습니다.</string>
+  <string name="err_disk_full">저장공간이 가득 찼습니다. 공간을 확보한 뒤 다시 시도해 주세요.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 라이브러리를 업데이트하는 중입니다. 잠시 후 다시 시도해 주세요.</string>
+  <string name="err_generic_action_failed">문제가 발생했습니다. 잠시 후 다시 시도해 주세요.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">음성 검색</string>
+  <string name="pack_speech_benefit">동영상과 음성 메모에서 말한 내용을 찾아줍니다. 원하는 파일이 첫 결과로 나올 확률이 %2$d%%에서 %1$d%%로 높아집니다.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="other">읽을 때 동영상 1분당 약 %1$d초가 추가됩니다. 현재는 영어 음성만 지원합니다.</item>
+  </plurals>
+  <string name="pack_quicklook_name">사진 빠른 살펴보기</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="other">몇 시간 기다릴 필요 없이 몇 분 만에 갤러리 전체를 의미로 검색할 수 있게 합니다. 보급형 기기에서 시간당 %2$d장 대신 약 %1$s장을 처리합니다(영어 검색). 전체 분석도 뒤에서 계속 채워집니다.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">영어 검색 전용이며 다른 언어 검색은 전체 읽기를 기다립니다. 실행 중에는 전체 읽기가 약 %1$d%% 느려지고 약간의 추가 메모리를 사용합니다.</string>
+  <string name="pack_privacy_name">비공개로 보이는 미리보기 흐리게</string>
+  <string name="pack_privacy_benefit">비공개로 보이는 사진(나체, 속옷 등)의 작은 미리보기를 흐리게 표시해 옆에서 화면을 흘깃 보아도 덜 보이게 합니다. 탭하면 선명하게 볼 수 있습니다. 흐리게만 할 뿐 결과에서 숨기거나 이동하지 않습니다.</string>
+  <string name="pack_privacy_cost">오탐이나 미탐이 있을 수 있으며 건강 관련 사진(발진, 수유 등)도 흐려질 수 있습니다. 충전 중 백그라운드에서 사진을 읽으며 실행 중에는 전체 읽기가 약 %1$d%% 느려집니다.</string>
+  <string name="pack_privacy_recommended">빠른 검색 패널을 쓴다면 권장</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g>은(는) 인터넷에 연결하지 않으므로 직접 다운로드할 수 없습니다. Crane AI Labs에서 %1$s (%2$s) 파일을 받아 이 휴대전화의 다운로드 폴더에 복사한 뒤 설치를 탭하세요. <xliff:g id="app_name" example="Trawl">%3$s</xliff:g>이(가) 파일을 검증하고 추가합니다. 설치 후 .zip 파일은 지워도 됩니다.</string>
+  <string name="pack_how_to_add_play">설치를 탭하면 Google Play가 %1$s (%2$s)을(를) 전달합니다. 따로 할 일은 없습니다.</string>
+  <string name="notif_channel_name">기기 학습 상태</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 기기를 학습하는 중</string>
+  <string name="notif_getting_ready">준비 중…</string>
+  <string name="notif_reading_photo">사진 읽는 중</string>
+  <string name="notif_reading_screenshot">스크린샷 읽는 중</string>
+  <string name="notif_reading_video">동영상 읽는 중</string>
+  <string name="notif_reading_document">문서 읽는 중</string>
+  <string name="notif_reading_recording">녹음 읽는 중</string>
+  <string name="notif_reading_file">파일 읽는 중</string>
+  <string name="notif_waiting_polite">휴대전화 사용 중 대기</string>
+  <string name="notif_waiting_other_app">다른 앱 사용 중 대기</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">색인 여는 중</string>
+  <string name="index_opening_detail">색인이 준비되면 결과가 표시됩니다.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 색인을 열지 못해 다시 시도 중입니다</string>
+  <string name="open_problem_busy">다른 작업에서 사용 중입니다. 곧 다시 시도합니다.</string>
+  <string name="open_problem_storage_full">휴대전화 저장공간이 가득 찼습니다. 곧 다시 시도합니다.</string>
+  <string name="open_problem_io">휴대전화에서 읽지 못했습니다. 곧 다시 시도합니다.</string>
+  <string name="open_problem_memory">휴대전화 메모리가 부족합니다. 곧 다시 시도합니다.</string>
+  <string name="open_problem_other">곧 다시 시도합니다.</string>
+  <string name="open_problem_detail">이전 결과는 안전하며 삭제된 것은 없습니다. 자동으로 다시 시도하거나 다시 시도를 탭할 수 있습니다.</string>
+  <string name="keep_action">지금 계속 학습</string>
+  <string name="keep_action_hint">휴대전화를 쓰지 않는 동안 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 학습할 수 있도록 화면을 어둡게 켠 채 유지합니다. 충전 중일 때 가장 좋습니다. 실행 중에는 잠금이 풀려 있으므로 믿을 수 있는 장소에서만 사용하세요.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 파일을 학습하는 중</string>
+  <string name="keep_counts">파일 %2$s개 중 %1$s개 이해함</string>
+  <string name="keep_time_left">남은 시간: %1$s</string>
+  <string name="keep_time_unknown">소요 시간 계산 중</string>
+  <string name="keep_charging">충전 중</string>
+  <string name="keep_on_battery">충전 중이 아닙니다. 충전기에 연결하면 더 빠릅니다.</string>
+  <string name="keep_unlocked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 학습하는 동안 화면이 켜지고 잠금이 해제된 상태로 유지됩니다. 안전한 곳에만 두세요.</string>
+  <string name="keep_tap_to_stop">중지하려면 아무 곳이나 탭하세요</string>
+  <string name="keep_stop_done_title">모두 완료됨</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 모든 파일을 학습했습니다. 이제 검색할 수 있습니다.</string>
+  <string name="keep_stop_battery_title">중지됨: 배터리 부족</string>
+  <string name="keep_stop_battery">배터리가 20% 미만입니다. 충전기를 연결한 뒤 진행 화면에서 다시 시작하세요.</string>
+  <string name="keep_stop_hot_title">중지됨: 기기 온도 높음</string>
+  <string name="keep_stop_hot">휴대전화가 너무 뜨거워져 식히기 위해 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 중지되었습니다. 나중에 다시 시작할 수 있습니다.</string>
+  <string name="keep_stop_unplugged_title">중지됨: 충전기 분리됨</string>
+  <string name="keep_stop_unplugged">충전기를 다시 연결한 뒤 진행 화면에서 다시 시작하세요.</string>
+  <string name="keep_stop_charger_title">충전 대기 중</string>
+  <string name="keep_stop_charger">배터리 사용 중에는 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 가벼운 작업만 진행하며, 그 작업은 끝났습니다. 충전기를 연결한 뒤 다시 시작하세요.</string>
+  <string name="keep_stop_paused_title">중지됨: 학습 일시정지됨</string>
+  <string name="keep_stop_paused"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>의 진행 화면을 열어 이유를 확인하고 이어서 진행하세요.</string>
+  <string name="keep_screen_will_sleep">이제 화면이 평소처럼 자동으로 꺼집니다.</string>
+  <string name="keep_close">닫기</string>
+  <string name="section_photos_videos_count">사진 및 동영상 (%1$d)</string>
+  <string name="scope_add_files">파일 추가</string>
+  <string name="scope_added_files_one">선택한 파일에서 폴더 1개를 추가했습니다</string>
+  <string name="scope_added_files_many">선택한 파일에서 폴더 %1$d개를 추가했습니다</string>
+  <string name="scope_added_files_partial">폴더 %1$d개 추가됨, 지원하지 않거나 클라우드 전용 파일 %2$d개는 건너뜀.</string>
+  <string name="scope_add_files_bad">해당 파일들의 폴더를 읽지 못했습니다. 클라우드 전용 항목이 아닌 이 기기에 저장된 파일을 선택해 주세요.</string>
+  <string name="action_more_for_file">%1$s 추가 작업</string>
+  <string name="action_open_containing_folder">저장된 폴더 열기</string>
+  <string name="action_copy_file_path">파일 경로 복사</string>
+  <string name="action_open_with">연결 프로그램으로 열기…</string>
+  <string name="snack_path_copied">파일 경로를 복사했습니다</string>
+  <string name="snack_no_folder_app">이 폴더를 열 수 있는 파일 관리자 앱이 없습니다.</string>
+  <string name="report_copy">보고서 복사</string>
+  <string name="report_copied">보고서를 복사했습니다</string>
+  <string name="player_play">재생</string>
+  <string name="player_pause">일시정지</string>
+  <string name="player_rewind_10">10초 뒤로</string>
+  <string name="player_forward_10">10초 앞으로</string>
+  <string name="player_jump_match">%1$s(으)로 이동</string>
+  <string name="player_open_external">다른 앱에서 열기</string>
+  <string name="player_error">여기에서 이 파일을 재생할 수 없습니다.</string>
+  <string name="player_loading">재생 불러오는 중…</string>
+  <string name="player_seek_position">재생 위치</string>
+  <string name="action_preview">미리보기</string>
+  <string name="action_show_preview">미리보기 표시</string>
+  <string name="preview_loading">미리보기 불러오는 중…</string>
+  <string name="preview_unavailable">이 파일은 미리보기를 사용할 수 없습니다.</string>
+  <string name="preview_empty">빈 파일입니다.</string>
+  <string name="preview_truncated">처음 %1$d행만 표시합니다</string>
+  <string name="preview_bytes_truncated">이 파일의 앞부분만 표시합니다</string>
+  <string name="preview_rows_cols">%1$d행 · %2$d열</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 잠겨 있습니다</string>
+  <string name="lock_body">휴대전화의 지문, 얼굴, PIN 또는 패턴으로 잠금을 해제하세요.</string>
+  <string name="lock_button">잠금 해제</string>
+  <string name="quick_device_locked">검색하려면 휴대전화 잠금을 해제하세요.</string>
+  <string name="lock_prompt_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> 잠금 해제</string>
+  <string name="lock_prompt_subtitle">휴대전화의 화면 잠금 사용</string>
+  <string name="settings_section_privacy">프라이버시</string>
+  <string name="privacy_lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> 잠금</string>
+  <string name="privacy_lock_hint">항목을 보여주기 전에 지문, 얼굴, PIN 또는 패턴을 확인합니다.</string>
+  <string name="privacy_lock_needs_screen_lock">먼저 휴대전화의 화면 잠금을 설정하세요(설정 → 보안). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>은(는) 같은 잠금 해제를 사용합니다.</string>
+  <string name="privacy_lock_on_prompt"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> 잠금 켜기</string>
+  <string name="privacy_lock_off_prompt"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> 잠금 끄기</string>
+  <string name="privacy_lock_after_title">다시 잠금 시간</string>
+  <string name="privacy_lock_after_now">매번</string>
+  <string name="privacy_lock_after_minutes">%1$d분 후</string>
+  <string name="privacy_lock_after_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 백그라운드에 머문 뒤 다시 인증을 요구하기까지의 시간입니다. 화면이 꺼지면 바로 잠깁니다.</string>
+  <string name="privacy_recents_title">최근 앱 목록에서 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> 숨기기</string>
+  <string name="privacy_recents_hint">최근 앱 목록에서 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> 화면이 빈 카드로 보입니다. 대신 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>의 스크린샷 촬영도 차단됩니다.</string>
+  <string name="privacy_show_title">민감한 결과 표시</string>
+  <string name="privacy_show_hint">꺼두면 민감하게 표시한 파일과 비공개 폴더의 파일이 잠금을 해제하기 전까지 결과와 빠른 패널에 나오지 않습니다.</string>
+  <string name="privacy_show_prompt">민감한 결과 표시</string>
+  <string name="privacy_pin_note">휴대전화 PIN을 아는 사람은 누구나 민감한 결과를 볼 수 있습니다. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>은(는) 별도 PIN을 두지 않습니다.</string>
+  <string name="privacy_no_screen_lock_note">휴대전화에 화면 잠금이 없어서 기기를 잡은 사람은 누구나 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>을(를) 열어 모든 내용을 볼 수 있습니다. 보호하려면 화면 잠금을 설정하세요.</string>
+  <string name="privacy_folders_title">비공개 폴더</string>
+  <string name="privacy_folders_hint">비공개 폴더 안의 모든 파일은 민감한 항목으로 취급됩니다. 제외한 폴더와 달리 읽기는 계속되므로 잠금을 해제하면 검색할 수 있습니다.</string>
+  <string name="privacy_folders_empty">비공개 폴더가 없습니다.</string>
+  <string name="privacy_folders_add">비공개 폴더 추가</string>
+  <string name="privacy_folders_bad">해당 폴더는 비공개로 지정할 수 없습니다. 휴대전화 기본 저장공간의 폴더를 선택해 주세요.</string>
+  <string name="privacy_folders_remove">%1$s 비공개 해제</string>
+  <string name="privacy_folders_remove_prompt">폴더 비공개 해제</string>
+  <string name="onb_lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> 잠금 (선택)</string>
+  <string name="onb_lock_body">아무것도 보여주기 전에 휴대전화의 지문, 얼굴, PIN 또는 패턴을 확인하도록 하여 다른 사람이 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>에서 검색하지 못하게 합니다. 설정에서 변경할 수 있습니다.</string>
+  <string name="onb_lock_action">잠금 켜기</string>
+  <string name="onb_lock_on">잠금 켜짐</string>
+  <string name="onb_lock_no_screen_lock">휴대전화에 아직 화면 잠금이 없습니다. 이 기능을 쓰려면 휴대전화 설정에서 먼저 설정하세요.</string>
+  <string name="privacy_hidden_chip">%1$d개 숨김</string>
+  <string name="privacy_hidden_action">보기</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="other">민감한 결과 %1$d개가 숨겨져 있습니다. 잠금을 해제하고 보려면 두 번 탭하세요.</item>
+  </plurals>
+  <string name="privacy_shown_chip">민감한 결과 표시 중</string>
+  <string name="privacy_shown_action">숨기기</string>
+  <string name="privacy_reveal_title">민감한 결과 표시</string>
+  <string name="privacy_reveal_subtitle">휴대전화의 화면 잠금 사용</string>
+  <string name="action_mark_sensitive">민감 항목으로 표시</string>
+  <string name="action_unmark_sensitive">민감 표시 해제</string>
+  <string name="snack_marked_sensitive">민감 항목으로 표시했습니다. 이제 결과에서 숨겨집니다.</string>
+  <string name="snack_unmarked_sensitive">민감 표시를 해제했습니다.</string>
+  <string name="sensitive_share_title">민감한 항목을 공유할까요?</string>
+  <string name="sensitive_share_body">민감 항목으로 표시한 파일입니다. 받는 사람이 저장하거나 전달할 수 있습니다.</string>
+  <string name="sensitive_share_confirm">공유</string>
+  <string name="sensitive_copy_title">민감한 항목을 복사할까요?</string>
+  <string name="sensitive_copy_body">민감 항목으로 표시한 파일입니다. 붙여넣는 앱에 파일 자체가 전달됩니다.</string>
+  <string name="sensitive_copy_confirm">복사</string>
+  <string name="sensitive_cancel">취소</string>
+  <string name="settings_section_previews">미리보기</string>
+  <string name="settings_blur_title">비공개로 보이는 미리보기 흐리게</string>
+  <string name="settings_blur_hint">자동 판단이므로 틀릴 수 있습니다. 작은 미리보기만 흐려지며 파일은 정상적으로 검색됩니다. 눈 아이콘을 탭하면 볼 수 있습니다.</string>
+  <string name="settings_blur_panel_title">빠른 검색에서도 흐리게</string>
+  <string name="settings_blur_panel_hint">자동 판단이므로 틀릴 수 있습니다. 다른 앱 위에 열리므로 기본으로 켜져 있습니다. 사진을 보려면 휴대전화 잠금이 해제되어 있어야 합니다.</string>
+  <string name="settings_blur_needs_pack">아래의 \"비공개로 보이는 미리보기 흐리게\" 애드온이 필요합니다. 추가하기 전에는 흐림 처리가 되지 않습니다.</string>
+  <string name="action_show_picture">사진 보기</string>
+  <string name="preview_hidden">비공개일 수 있어 미리보기 숨김</string>
+  <string name="preview_checking">확인될 때까지 미리보기 숨김</string>
+  <string name="quick_unlock_to_show">이 사진을 보려면 휴대전화 잠금을 해제하세요.</string>
+  <string name="quick_name">빠른 검색</string>
+  <string name="quick_shortcut_long">파일 빠른 검색</string>
+  <string name="quick_widget_hint">파일 검색</string>
+  <string name="quick_widget_description">사용 중인 앱 위에서 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> 빠른 검색을 열어주는 검색창입니다.</string>
+  <string name="quick_hint">파일 검색</string>
+  <string name="quick_close">빠른 검색 닫기</string>
+  <string name="quick_clear">지우기</string>
+  <string name="quick_nothing">“%1$s”에 대한 결과가 없습니다.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 아직 파일을 학습하고 있어 결과가 바뀔 수 있습니다.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>이(가) 아직 파일을 읽지 않았습니다. 시작하려면 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>을(를) 여세요.</string>
+  <string name="quick_open_findr"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> 열기</string>
+  <string name="quick_still_meaning">의미로 찾는 중…</string>
+  <string name="quick_copied">복사됨. 채팅에 붙여넣으세요.</string>
+  <string name="quick_copy_failed">이 파일을 복사할 수 없습니다.</string>
+  <string name="quick_no_app">이 파일을 열 수 있는 앱이 없습니다.</string>
+  <string name="quick_add_tile_title">빠른 설정에 빠른 검색을 추가할까요?</string>
+  <string name="quick_add_tile_body">어느 앱에서나 두 번만 쓸어내려 파일을 검색할 수 있습니다.</string>
+  <string name="quick_add_tile_yes">타일 추가</string>
+  <string name="quick_add_tile_no">나중에</string>
+  <string name="quick_widget_hint_expanded">사진, PDF, 음성 검색…</string>
+  <string name="quick_widget_chip_photos">사진</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">스크린샷</string>
+  <string name="quick_widget_chip_voice">음성</string>
+  <string name="quick_widget_chip_video">동영상</string>
+  <string name="quick_full_app">전체 앱</string>
+  <string name="quick_settings_card_title">홈 화면에서 바로 검색</string>
+  <string name="quick_settings_card_body">홈 화면에 검색창을 추가하면 어느 앱에서나 사진, 영수증, 메모를 바로 찾을 수 있습니다.</string>
+  <string name="quick_settings_add_widget">홈 화면에 추가</string>
+  <string name="quick_settings_add_tile">빠른 설정 타일 추가</string>
+  <string name="quick_settings_pin_manual_hint">홈 화면을 길게 누르고 위젯을 연 뒤 <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>을(를) 선택하세요.</string>
+  <string name="quick_settings_widget_requested">홈 화면에서 검색창을 배치해 주세요.</string>
+  <string name="quick_settings_tile_added">빠른 검색 타일이 추가되었습니다.</string>
+  <string name="quick_share_action">공유</string>
+  <string name="quick_calc_label">계산 결과</string>
+  <string name="quick_calc_copy">복사</string>
+  <string name="quick_calc_copied">복사됨</string>
+  <string name="settings_storage_remove_named"><xliff:g id="item" example="Speech pack">%1$s</xliff:g> 제거</string>
+  <string name="licences_show_named"><xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> 전문 보기</string>
+  <string name="licences_hide_named"><xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> 전문 숨기기</string>
+  <string name="sheet_error_word">문제</string>
+  <string name="action_find_similar">비슷한 사진 찾기</string>
+  <string name="action_find_similar_help">이 사진과 비슷해 보이는 다른 사진을 보여줍니다.</string>
+  <string name="similar_chip">%1$s과(와) 비슷함</string>
+  <string name="similar_remove">비슷한 사진 찾기 해제</string>
+  <string name="similar_nothing_body">아직 %1$s과(와) 비슷한 파일이 없습니다.</string>
+  <string name="sort_best">정확도순</string>
+  <string name="sort_newest">수정일 (최신순)</string>
+  <string name="sort_oldest">수정일 (오래된순)</string>
+  <string name="sort_created_newest">생성일 (최신순)</string>
+  <string name="sort_created_oldest">생성일 (오래된순)</string>
+  <string name="sort_largest">크기 큰 순</string>
+  <string name="sort_smallest">크기 작은 순</string>
+  <string name="sort_name">이름순 (A–Z)</string>
+  <string name="sort_chip_best">정확도</string>
+  <string name="sort_chip_newest">최신순</string>
+  <string name="sort_chip_oldest">오래된순</string>
+  <string name="sort_chip_created_newest">생성일</string>
+  <string name="sort_chip_created_oldest">생성일</string>
+  <string name="sort_chip_largest">큰 순</string>
+  <string name="sort_chip_smallest">작은 순</string>
+  <string name="sort_chip_name">이름</string>
+  <string name="sort_group">정렬 기준</string>
+  <string name="subtype_group">파일 형식</string>
+  <string name="subtype_all">모든 형식</string>
+  <string name="subtype_remove">파일 형식 필터 해제</string>
+  <string name="subtype_spreadsheet_menu">Excel 및 CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">텍스트 및 Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">텍스트 / MD</string>
+  <string name="subtype_code_menu">코드 및 데이터 (.json, .xml, …)</string>
+  <string name="subtype_code_chip">코드 / 데이터</string>
+  <string name="view_mode_group">보기 방식</string>
+  <string name="view_grid">격자</string>
+  <string name="view_list">목록</string>
+  <string name="label_modified_short">수정 %1$s</string>
+  <string name="label_created_short">생성 %1$s</string>
+  <string name="date_any_time">날짜</string>
+  <string name="date_group">날짜</string>
+  <string name="date_today">오늘</string>
+  <string name="date_yesterday">어제</string>
+  <string name="date_this_week">이번 주</string>
+  <string name="date_last_week">지난주</string>
+  <string name="date_this_month">이번 달</string>
+  <string name="date_last_month">지난달</string>
+  <string name="date_this_year">올해</string>
+  <string name="date_last_year">작년</string>
+  <string name="date_weekend">지난 주말</string>
+  <string name="date_last_night">어젯밤</string>
+  <string name="date_this_morning">오늘 아침</string>
+  <string name="date_this_afternoon">오늘 오후</string>
+  <string name="date_this_evening">오늘 저녁</string>
+  <string name="date_yesterday_morning">어제 아침</string>
+  <string name="date_yesterday_afternoon">어제 오후</string>
+  <string name="date_yesterday_evening">어제 저녁</string>
+  <string name="date_pick_range">날짜 선택…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">날짜 필터 해제</string>
+  <string name="date_from_words">%1$s (검색어에서 인식)</string>
+  <string name="date_picker_title">시작일과 종료일 선택</string>
+  <string name="date_picker_ok">적용</string>
+  <plurals name="date_past_days">
+    <item quantity="other">최근 %d일</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="other">최근 %d주</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="other">최근 %d개월</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="other">최근 %d년</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="other">%d일 전</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="other">%d주 전</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="other">%d개월 전</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="other">%d년 전</item>
+  </plurals>
+  <string name="action_select">선택</string>
+  <plurals name="select_count">
+    <item quantity="other">%d개 선택됨</item>
+  </plurals>
+  <string name="select_all">모두 선택</string>
+  <string name="select_none">선택 해제</string>
+  <string name="select_exit">선택 종료</string>
+  <string name="select_share_limit">한 번에 최대 %d개 파일까지 공유할 수 있습니다.</string>
+  <string name="sensitive_share_body_many">이 중 일부가 민감 항목으로 표시되어 있습니다. 받는 사람이 저장하거나 전달할 수 있습니다.</string>
+  <string name="sensitive_copy_body_many">이 중 일부가 민감 항목으로 표시되어 있습니다. 붙여넣는 앱에 파일 자체가 전달됩니다.</string>
+  <string name="snack_marked_sensitive_many">민감 항목으로 표시했습니다. 이제 결과에서 숨겨집니다.</string>
+  <string name="snack_unmarked_sensitive_many">표시를 해제했습니다. 다시 검색 결과에 나타날 수 있습니다.</string>
+  <string name="nothing_in_dates">%1$s에는 결과가 없습니다. 다른 날짜를 시도해 보세요.</string>
+  <string name="pack_speech_lg_name">루간다어 음성</string>
+  <string name="pack_speech_nyn_name">루냔콜레어 음성</string>
+  <string name="pack_speech_ach_name">아촐리어 음성</string>
+  <string name="pack_speech_sw_name">스와힐리어 음성</string>
+  <string name="pack_speech_xog_name">루소가어 음성(베타)</string>
+  <string name="speech_language_lg">루간다어</string>
+  <string name="speech_language_nyn">루냔콜레어</string>
+  <string name="speech_language_ach">아촐리어</string>
+  <string name="speech_language_sw">스와힐리어</string>
+  <string name="speech_language_xog">루소가어</string>
+  <string name="pack_speech_language_benefit">영어 음성 검색이 읽지 못하는 %1$s 음성 메모와 동영상의 발화 내용을 찾습니다. 테스트에서 원하는 음성 메모가 첫 번째로 나온 비율이 미설치 시 %3$d%%에서 %2$d%%로 올라갔습니다.</string>
+  <string name="pack_speech_language_cost">영어가 아닌 음성을 한 번 더 읽으므로 해당 파일의 읽기 시간이 늘어나고 일부 오인식이 있을 수 있습니다. 영어 음성은 이전과 똑같이 읽습니다. 한 번에 하나의 음성 언어만 사용할 수 있으며, 작업 중에만 추가 메모리를 씁니다.</string>
+  <string name="switch_on">켜짐</string>
+  <string name="switch_off">꺼짐</string>
+  <string name="language_title">언어 선택</string>
+  <string name="language_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> 화면이 이 언어로 표시됩니다. 나중에 설정에서 변경할 수 있습니다.</string>
+  <string name="language_system">휴대전화 언어</string>
+  <string name="language_system_hint">휴대전화 설정을 따릅니다</string>
+  <string name="language_preview">미리보기</string>
+  <string name="settings_language">언어</string>
+  <plurals name="search_status_so_far">
+    <item quantity="other">지금까지 %1$d개 · 곧 의미 검색 반영</item>
+  </plurals>
+  <string name="search_status_words">단어 결과 먼저 표시 · 곧 의미 검색 반영</string>
+  <plurals name="search_status_found">
+    <item quantity="other">%1$d개 찾음</item>
+  </plurals>
+  <string name="action_share_file">%1$s 공유</string>
+  <string name="action_copy_file">%1$s 복사</string>
+  <string name="preview_hidden_words">비공개로 보임 · 탭하여 보기</string>
+  <string name="preview_checking_words">확인 중 · 탭하여 보기</string>
+  <string name="filter_group">표시할 파일</string>
+  <string name="typing_learning">학습 중: %2$s개 중 %1$s개 · 결과가 더 나타날 수 있습니다</string>
+  <string name="typing_learning_charger">학습 중: %2$s개 중 %1$s개 · 나머지는 충전 시 진행</string>
+  <string name="typing_learning_paused">지금까지 %2$s개 중 %1$s개 학습함 · 결과가 더 나타날 수 있습니다</string>
+  <string name="settings_colours">색상</string>
+  <string name="colours_sunlight">선라이트</string>
+  <string name="colours_sunlight_hint">따뜻한 종이 색감과 노란 포인트로 밝은 햇볕 아래서도 읽기 편합니다.</string>
+  <string name="colours_wallpaper">배경화면 색상</string>
+  <string name="colours_wallpaper_hint">배경화면에서 색상을 가져오며 배경화면이 바뀌면 함께 바뀝니다.</string>
+  <string name="settings_brightness">라이트 또는 다크</string>
+  <string name="strip_group">%1$s 주변 동영상 장면</string>
+  <string name="strip_open_at">%1$s에서 동영상 열기</string>
+  <string name="strip_open_at_match">일치한 지점(%1$s)에서 동영상 열기</string>
+  <string name="strip_peek_label">이 지점 주변 장면 보기</string>
+  <string name="strip_peek_around">%1$s 부근</string>
+  <string name="strip_peek_hint">장면을 탭하면 해당 시점부터 동영상을 엽니다.</string>
+</resources>

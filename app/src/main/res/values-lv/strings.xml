@@ -1,0 +1,920 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Dokuments</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Fotoattēls</string>
+  <string name="kind_screenshot">Ekrānuzņēmums</string>
+  <string name="kind_video">Video</string>
+  <string name="kind_audio">Audio</string>
+  <string name="kind_other">Fails</string>
+  <string name="filter_all">Visi</string>
+  <string name="filter_photos">Fotoattēli</string>
+  <string name="filter_screenshots">Ekrānuzņēmumi</string>
+  <string name="filter_videos">Video</string>
+  <string name="filter_documents">Dokumenti</string>
+  <string name="filter_audio">Audio</string>
+  <string name="kind_plural_screenshots">Ekrānuzņēmumi</string>
+  <string name="kind_plural_photos">Fotoattēli</string>
+  <string name="kind_plural_documents">Dokumenti un PDF</string>
+  <string name="kind_plural_videos">Video</string>
+  <string name="kind_plural_audio">Audio</string>
+  <string name="section_photos_videos">Fotoattēli un video</string>
+  <string name="section_documents_text">Dokumenti un teksts</string>
+  <string name="section_recent_documents">Nesenie dokumenti</string>
+  <string name="section_recent_photos_videos">Nesenie fotoattēli un video</string>
+  <string name="badge_page">%1$d. lpp.</string>
+  <string name="badge_at_time">pie %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="zero">%d lappušu</item>
+    <item quantity="one">%d lappuse</item>
+    <item quantity="other">%d lappuses</item>
+  </plurals>
+  <string name="action_open">Atvērt</string>
+  <string name="action_share">Kopīgot</string>
+  <string name="action_copy">Kopēt</string>
+  <string name="action_show_folder">Rādīt mapē</string>
+  <string name="action_more">Vairāk darbību</string>
+  <string name="snack_copied">Nokopēts</string>
+  <string name="meter_title_not_started">Vēl nelasa</string>
+  <string name="meter_title_scanning">Pārlūko tālruni</string>
+  <string name="meter_title_indexing">Iepazīst failus</string>
+  <string name="meter_title_needs_models">Gaida meklēšanas modeļus</string>
+  <string name="meter_title_up_to_date">Viss ir atjaunināts</string>
+  <string name="meter_title_error">Kaut kas nogāja greizi</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sāks darbu, tiklīdz varēs redzēt jūsu failus.</string>
+  <string name="meter_sub_scanning">Līdz šim atrasti faili: %1$s.</string>
+  <string name="meter_sub_names_first">Vispirms nosaukumi un vārdi, lai jau varētu meklēt.</string>
+  <string name="meter_sub_progress_eta">Izprasti %1$s no %2$s · atlicis ap %3$s</string>
+  <string name="meter_sub_progress_estimating">Izprasti %1$s no %2$s · aprēķina laiku</string>
+  <string name="meter_sub_needs_charger">Tagad darbojas nosaukumi un vārdi. Meklēšana pēc nozīmes sākas uzlādes laikā.</string>
+  <string name="meter_sub_needs_models">Nosaukumi un vārdi jau darbojas. Nozīme sākas, kad modeļi ir tālrunī.</string>
+  <string name="meter_sub_reembed">Fotoattēlu atjaunināšana jaunajam modelim: %1$s no %2$s. Meklēšana turpina darboties.</string>
+  <string name="meter_sub_reembed_eta">Fotoattēlu atjaunināšana jaunajam modelim: %1$s no %2$s · atlicis ap %3$s</string>
+  <string name="meter_sub_reembed_battery">Fotoattēlu atjaunināšana jaunajam modelim: %1$s no %2$s. Pārējais turpināsies uzlādes laikā.</string>
+  <string name="meter_sub_light_reading">Ātra fotoattēlu apskate meklēšanai. Pilna kvalitāte pabeidzas uzlādes laikā.</string>
+  <string name="meter_sub_light_done">Tagad var meklēt visā saturā. Pilna kvalitāte pabeidzas uzlādes laikā.</string>
+  <string name="meter_sub_paused">Izprasti %1$s no %2$s. Meklēšana joprojām darbojas.</string>
+  <string name="meter_sub_up_to_date">Meklēšanai gatavi faili: %1$s.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="zero">Meklēšanai gatavi faili: %1$s. %2$d nevarēja nolasīt, bet tos joprojām var atrast pēc nosaukuma.</item>
+    <item quantity="one">Meklēšanai gatavi faili: %1$s. %2$d nevarēja nolasīt, bet to joprojām var atrast pēc nosaukuma.</item>
+    <item quantity="other">Meklēšanai gatavi faili: %1$s. %2$d nevarēja nolasīt, bet tos joprojām var atrast pēc nosaukuma.</item>
+  </plurals>
+  <string name="meter_sub_error">Pieskarieties sīkākai informācijai.</string>
+  <string name="meter_a11y">%1$s. %2$s. Izprasti %3$d procenti.</string>
+  <string name="meter_open_details">Rādīt lasīšanas detaļas</string>
+  <string name="pause_not_charging">Gaida lādētāju</string>
+  <string name="pause_not_charging_detail">Visa satura lasīšana pilnā kvalitātē patērē daudz akumulatora, tāpēc <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> to dara, kad tālrunis lādējas. Meklēšana tikmēr darbojas.</string>
+  <string name="pause_too_hot">Atdziest</string>
+  <string name="pause_too_hot_detail">Tālrunis ir silts, tāpēc <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> paņem pauzi, lai to pasargātu. Tas pats turpinās, kad tālrunis atdzisīs.</string>
+  <string name="pause_battery_low">Zems akumulatora līmenis</string>
+  <string name="pause_battery_low_detail">Akumulators ir zem 30 %%, tāpēc <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lasa tikai nosaukumus un vārdus, lai taupītu atlikumu. Tas pats turpinās, kad tālrunis lādēsies.</string>
+  <string name="pause_user">Jūsu nopauzēts</string>
+  <string name="pause_user_detail">Lasīšana ir nopauzēta. Meklēšana joprojām darbojas ar to, ko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jau ir iemācījies.</string>
+  <string name="pause_no_permission">Nepieciešama piekļuve failiem</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> neredz jūsu failus, kamēr neatļaujat piekļuvi visiem failiem. Tas tos tikai lasa un nekad neko nemaina.</string>
+  <string name="pause_storage_low">Tālruņa krātuve ir gandrīz pilna</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vajag nedaudz vietas savam indeksam. Atbrīvojiet vietu, un tas turpinās pats.</string>
+  <string name="action_pause">Pauzēt</string>
+  <string name="action_resume">Turpināt</string>
+  <string name="action_read_on_battery">Tomēr lasīt ar akumulatoru</string>
+  <string name="action_allow_access">Atļaut piekļuvi</string>
+  <string name="action_free_space">Atbrīvot vietu</string>
+  <string name="action_retry">Mēģināt vēlreiz</string>
+  <string name="eta_under_minute">mazāk par minūti</string>
+  <string name="eta_minutes">%d min</string>
+  <string name="eta_hours_single">%d h</string>
+  <string name="eta_hours_range">%1$d līdz %2$d h</string>
+  <string name="eta_while_charging">%1$s pie lādētāja</string>
+  <string name="sheet_title">Jūsu failu lasīšana</string>
+  <string name="sheet_detail_up_to_date">Katrs fails, ko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> redz, ir gatavs. Jaunie tiek pievienoti, tiklīdz parādās.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> veido jūsu failu sarakstu. Tas aizņem minūti vai divas.</string>
+  <string name="sheet_detail_light_on_battery">Nosaukumi un vārdi tiek lasīti tagad, un fotoattēli saņem ātro apskati, tāpēc meklēšana jau darbojas. Pilna kvalitāte, kas dod labākos rezultātus, pabeidzas uzlādes laikā.</string>
+  <string name="sheet_detail_needs_charger">Nosaukumi un vārdi tiek lasīti tagad, tāpēc meklēšana jau darbojas. Fotoattēlu un dokumentu nozīmes izpratne sākas, kad tālrunis lādējas.</string>
+  <string name="sheet_detail_needs_models">Nosaukumi un vārdi tiek lasīti tagad, tāpēc meklēšana jau darbojas. Fotoattēlu un dokumentu nozīmes izpratne sākas, kad meklēšanas modeļi ir tālrunī. Uzlāde to pirms tam nesāks.</string>
+  <string name="sheet_detail_indexing">Vispirms tiek apstrādāti nosaukumi un vārdi, tāpēc meklēšana darbojas gandrīz uzreiz. Fotoattēlu un dokumentu nozīmes izpratne aizņem vairāk laika, un vislabāk to paveikt pa nakti pie lādētāja.</string>
+  <string name="sheet_detail_error">Lasīšana negaidīti apstājās. Jūsu iepriekšējie rezultāti ir drošībā.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vēl nav sācis lasīt.</string>
+  <string name="sheet_by_kind">Pēc faila veida</string>
+  <string name="sheet_reading_now">Tagad lasa</string>
+  <string name="sheet_resumes_by_itself">Turpinās pats, kad tas tiks novērsts.</string>
+  <string name="level_searchable">Meklējams pēc nosaukuma un vārdiem</string>
+  <string name="level_searchable_hint">Ātri. Ļauj atrast failu pēc tā, kas tajā rakstīts.</string>
+  <string name="level_understood">Izprasts pēc nozīmes</string>
+  <string name="level_understood_hint">Lēnāk. Ļauj atrast failu pēc tā, par ko tas ir.</string>
+  <string name="level_quicklook">Ātrā apskate: fotoattēli un video</string>
+  <string name="level_quicklook_hint">Ātri. Mazāks modelis atrod fotoattēlus pēc tajos redzamā, meklējot angļu valodā. Pilna kvalitāte to aizstāj, kad katrs fotoattēls ir izprasts.</string>
+  <string name="meter_quicklook">Ātrā apskate: %1$s no %3$s fotoattēliem · Pilnas detaļas: %2$s no %3$s</string>
+  <string name="level_a11y">%1$s: %2$s no %3$s</string>
+  <string name="count_of">%1$s no %2$s</string>
+  <string name="stat_time_left">Atlikušais laiks</string>
+  <string name="stat_speed">Ātrums</string>
+  <string name="stat_index_size">Indeksa izmērs</string>
+  <string name="stat_model_size">Modeļa izmērs</string>
+  <string name="stat_when_charging">Sākas pie lādētāja</string>
+  <string name="stat_estimating">Aprēķina</string>
+  <string name="stat_measuring">Mēra</string>
+  <string name="stat_done">Pabeigts</string>
+  <string name="stat_rate_value">%1$s faili/h</string>
+  <string name="onb_next">Tālāk</string>
+  <string name="onb_back">Atpakaļ</string>
+  <string name="onb_start">Sākt <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pirms darba sākšanas vajag piekļuvi visiem failiem</string>
+  <string name="onb_allow_access">Atļaut piekļuvi failiem</string>
+  <string name="onb_page_of">%1$d. solis no %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> atrod jūsu dokumentus, fotoattēlus un ekrānuzņēmumus pēc tā, kas tajos rakstīts un redzams.</string>
+  <string name="welcome_point_ai_body">Mākslīgais intelekts, kas izprot jūsu failus, darbojas šajā tālrunī. Nekas netiek sūtīts uz serveri.</string>
+  <string name="welcome_point_reads_title">Tikai lasa jūsu failus</string>
+  <string name="welcome_point_reads_body">Tas nekad neko nemaina, nepārvieto un nedzēš. Jebkurā brīdī varat dzēst visu, ko tas ir iemācījies.</string>
+  <string name="onb_choose_folders">Izvēlēties mapes</string>
+  <string name="onb1_eyebrow">Privāts pēc būtības</string>
+  <string name="onb1_title">Jūsu faili nekad nepamet šo tālruni.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> atrod dokumentus, PDF, ekrānuzņēmumus, fotoattēlus, mēmes un video pēc tā, kas tajos rakstīts un redzams. Viss notiek šeit, šajā tālrunī.</string>
+  <string name="onb1_point_internet_title">Bez interneta atļaujas</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vispār nevar izveidot savienojumu ar internetu. Pats Android neļauj tam neko nosūtīt uz āru.</string>
+  <string name="onb1_point_model_title">MI dzīvo jūsu tālrunī</string>
+  <string name="onb1_point_model_body">Modelis, kas izprot jūsu failus, Google izstrādātais EmbeddingGemma 2, darbojas šajā tālrunī. Nekas netiek sūtīts apstrādei uz serveri.</string>
+  <string name="onb1_point_delete_title">Noteicējs esat jūs</string>
+  <string name="onb1_point_delete_body">Izlaidiet jebkuru mapi vai dzēsiet visu, ko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ir iemācījies, kad vien vēlaties.</string>
+  <string name="onb2_eyebrow">Kas notiek tālāk</string>
+  <string name="onb2_title">Meklēšana darbojas dažu minūšu laikā. Izpratne aizņem nakti.</string>
+  <string name="onb2_step1_title">Dažu minūšu laikā</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> izveido jūsu failu sarakstu un apgūst to nosaukumus un vārdus tajos. Varat meklēt uzreiz.</string>
+  <string name="onb2_step2_title">Nākamajās stundās</string>
+  <string name="onb2_step2_body">Pēc tam tas iemācās, par ko ir katrs fotoattēls un dokuments, tāpēc meklējums „mācību maksas kvīts“ atrod īsto failu pat tad, ja šo vārdu tajā nav. Tālrunim tas ir lēns darbs.</string>
+  <string name="onb2_step3_title">Galvenokārt uzlādes laikā</string>
+  <string name="onb2_step3_body">Lai taupītu akumulatoru, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lēno daļu paveic pie lādētāja. Vienu nakti atstājiet tālruni uzlādēties. Jebkurā brīdī varat sekot gaitai, pauzēt vai to mainīt.</string>
+  <string name="onb3_eyebrow">Divas atļaujas</string>
+  <string name="onb3_title">Ļaujiet <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> redzēt jūsu failus</string>
+  <string name="onb3_files_title">Piekļuve visiem failiem</string>
+  <string name="onb3_files_body">Nepieciešama, lai redzētu failus visās mapēs, piemēram, WhatsApp dokumentus. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tikai lasa. Tas nekad neko nemaina, nepārvieto un nedzēš.</string>
+  <string name="onb3_files_action">Atvērt iestatījumus</string>
+  <string name="onb3_files_granted">Atļauts</string>
+  <string name="onb3_files_hint">Atvērtajā sarakstā ieslēdziet „Atļaut piekļuvi visu failu pārvaldībai“, tad atgriezieties.</string>
+  <string name="onb3_notif_title">Paziņojumi (neobligāti)</string>
+  <string name="onb3_notif_body">Tikai tam, lai <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> varētu paziņot, kad lasīšana ir pabeigta. Nekam citam.</string>
+  <string name="onb3_notif_action">Atļaut</string>
+  <string name="onb3_notif_granted">Atļauts</string>
+  <string name="onb4_eyebrow">Papildu iespējas</string>
+  <string name="onb4_title">Pievienot papildinājumus?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> darbojas arī bez tiem. Katrs uzlabo vienu lietu. Katrs ir fails, ko iekopējat mapē Lejupielādes, jo <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nekad nepieslēdzas internetam.</string>
+  <string name="onb4_add">Pievienot</string>
+  <string name="onb4_not_now">Ne tagad</string>
+  <string name="onb4_added">Pievienots</string>
+  <string name="onb4_skipped">Izlaists. Varat pievienot vēlāk.</string>
+  <string name="onb4_footer">To var mainīt vēlāk sadaļā Iestatījumi → Papildinājumi.</string>
+  <string name="search_hint">Meklēt savos failos</string>
+  <string name="search_hint_a11y">Meklējiet failus pēc tā, kas tajos rakstīts vai redzams</string>
+  <string name="search_clear">Notīrīt meklēšanu</string>
+  <string name="search_searching">Meklē</string>
+  <string name="search_settings">Iestatījumi</string>
+  <string name="search_nothing_title">Nekas netika atrasts</string>
+  <string name="search_nothing_body">Neviens fails neatbilst vaicājumam „%1$s“.</string>
+  <string name="search_nothing_try_all">Izmēģiniet mazāk vai citus vārdus vai meklējiet sadaļā Visi.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vēl iepazīst jūsu failus, tāpēc tas var mainīties. Mēģiniet vēlāk.</string>
+  <string name="search_repairing_note">Meklēšana pati sevi labo. Nosaukumi un vārdi joprojām darbojas; meklēšana pēc nozīmes atgriezīsies pēc dažām minūtēm.</string>
+  <string name="search_incomplete_note">Nosaukumi un vārdi jau darbojas. Meklēšana pēc nozīmes vēl tiek apgūta, tāpēc var parādīties vairāk rezultātu.</string>
+  <string name="search_incomplete_note_charger">Nosaukumi un vārdi jau darbojas. Meklēšana pēc nozīmes (piemēram, „motocikls“ fotoattēlam) sāksies, kad tālrunis lādēsies.</string>
+  <string name="search_weak_toggle">Vājākas atbilstības (%1$d)</string>
+  <string name="search_weak_only">Nav precīzu atbilstību. Šīs ir tuvākās.</string>
+  <string name="search_weak_expand">Rādīt vājākas atbilstības</string>
+  <string name="search_weak_collapse">Slēpt vājākas atbilstības</string>
+  <string name="search_fresh_title">Vēl nav ko rādīt</string>
+  <string name="search_fresh_body">Tiklīdz <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ieraudzīs jūsu failus, jaunākie parādīsies šeit. Rakstiet augšā, lai meklētu.</string>
+  <string name="search_recent_empty_filter">Šāda veida failu vēl nav.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vēl neredz jūsu failus</string>
+  <string name="access_banner_body">Atļaujiet piekļuvi visiem failiem, lai tas varētu tos lasīt. Tas nekad neko nemaina.</string>
+  <string name="snack_no_app">Neviena lietotne šajā tālrunī nevar atvērt šo failu.</string>
+  <string name="snack_sample">Šis ir parauga fails, tāpēc to nevar atvērt.</string>
+  <string name="settings_title">Iestatījumi</string>
+  <string name="settings_back">Atpakaļ</string>
+  <string name="settings_section_reading">Lasīšana</string>
+  <string name="learn_speed_title">Mācīšanās ātrums</string>
+  <string name="learn_gentle">Saudzīgs</string>
+  <string name="learn_gentle_hint">Lasa tikai uzlādes laikā ar mazāk pavedieniem. Vismazākais akumulatora patēriņš un siltums; viss jaunais gaida lādētāju.</string>
+  <string name="learn_balanced">Līdzsvarots</string>
+  <string name="learn_balanced_hint">Parastais režīms. Pie lādētāja nolasa visu galeriju; ar akumulatoru darbojas tikai jaunie faili un ātrā apskate.</string>
+  <string name="learn_fast">Ātrs</string>
+  <string name="learn_fast_hint">Lasa visu arī ar akumulatoru un pagaida tikai tad, kad lietojat citu lietotni. Pabeidz ātrāk, patērē vairāk akumulatora un vairāk silst.</string>
+  <string name="settings_section_kinds">Ko lasīt</string>
+  <string name="settings_recordings">Balss ziņas un ieraksti</string>
+  <string name="settings_recordings_hint">Nolasa pateikto un dzirdamās skaņas, lai tajos varētu meklēt.</string>
+  <string name="settings_deeper">Dziļāka skaņu meklēšana (lēna): mūzika un citas skaņas</string>
+  <string name="settings_deeper_hint">Atrod skaņas pēc to skanējuma, ne tikai pēc vārdiem. Vienkāršā tālrunī tas aizņem ap 15 sekundēm uz katru skaņas minūti.</string>
+  <string name="settings_section_addons">Papildinājumi</string>
+  <string name="addons_intro">Papildu līdzekļi, kas uzlabo meklēšanu. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nekad nepieslēdzas internetam, tāpēc katru vispirms iekopējiet mapē Lejupielādes. Viss paliek šajā tālrunī.</string>
+  <string name="addons_status_not_added">Nav pievienots</string>
+  <string name="addons_status_adding">Pievieno</string>
+  <string name="addons_status_added">Pievienots</string>
+  <string name="addons_status_soon">Drīzumā</string>
+  <string name="addons_size">Izmērs: %1$s</string>
+  <string name="addons_add">Pievienot</string>
+  <string name="addons_add_with_size">Pievienot (%1$s)</string>
+  <string name="addons_remove">Noņemt, atbrīvo %1$s</string>
+  <string name="addons_on">Ieslēgts</string>
+  <string name="addons_off">Izslēgts</string>
+  <string name="addons_adding_pct">Pārbauda un pievieno… %1$d%%</string>
+  <string name="addons_adding">Pārbauda un pievieno…</string>
+  <string name="addons_try_again">Mēģināt vēlreiz</string>
+  <string name="addons_soon_hint">Vēl nav gatavs. Tas parādīsies šeit, kad būs.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> neatrada %1$s mapē Lejupielādes. Iekopējiet to tur un mēģiniet vēlreiz.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vajag piekļuvi visiem failiem, lai lasītu mapi Lejupielādes. Ieslēdziet to un mēģiniet vēlreiz.</string>
+  <string name="addons_problem_bad">Fails mapē Lejupielādes ir bojāts vai nepareizs, tāpēc <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> to neizmantoja. Iekopējiet vēlreiz un mēģiniet atkal.</string>
+  <string name="addons_problem_unavailable">Šo papildinājumu šajā versijā vēl nevar pievienot.</string>
+  <string name="addons_add_title">Pievienot %1$s</string>
+  <string name="addons_add_install">Instalēt</string>
+  <string name="addons_download_browser">Lejupielādēt pārlūkā</string>
+  <string name="addons_download_return_hint">Kad fails ir lejupielādēts mapē Lejupielādes, atgriezieties šeit un pieskarieties Instalēt.</string>
+  <string name="addons_no_browser">Nav atrasta pārlūkprogramma lejupielādes saites atvēršanai.</string>
+  <string name="addons_remove_title">Noņemt %1$s?</string>
+  <string name="addons_remove_body">Tas atbrīvo %1$s un izslēdz papildinājumu. Vārdi un nozīmes, ko <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> jau iemācījies, paliek, līdz šie faili tiek lasīti no jauna. Jebkurā laikā varat to pievienot atpakaļ.</string>
+  <string name="addons_remove_confirm">Noņemt</string>
+  <string name="settings_section_excluded">Izlaistās mapes</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nelasīs neko šajās mapēs.</string>
+  <string name="settings_excluded_empty">Nav nevienas. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lasa visas redzamās mapes.</string>
+  <string name="settings_excluded_remove">Pārtraukt izlaist %1$s</string>
+  <string name="settings_excluded_bad">Šo mapi no šejienes nevar izvēlēties. Izvēlieties mapi tālruņa galvenajā krātuvē.</string>
+  <string name="onb_scope_eyebrow">Jūsu izvēle</string>
+  <string name="scope_title">Ko lai <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> meklē?</string>
+  <string name="scope_intro">Izslēdziet visu, ko nevēlaties atrast. Šie faili uzreiz pazūd no meklēšanas un atgriežas, ja tos atkal ieslēdzat.</string>
+  <string name="scope_counts_unknown">Failu skaits parādīsies, kad <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> varēs redzēt jūsu failus.</string>
+  <string name="scope_private">Slēptās mapes, mapes ar .nomedia un citu lietotņu privātās mapes nekad netiek lasītas.</string>
+  <string name="scope_added_title">Jūsu pievienotās mapes</string>
+  <string name="scope_add">Pievienot mapi</string>
+  <string name="scope_added_remove">Pārtraukt meklēt mapē %1$s</string>
+  <string name="scope_exclude">Izslēgt mapi</string>
+  <plurals name="sheet_too_large">
+    <item quantity="zero">%1$d failu bija pārāk lieli šī tālruņa atmiņai, tāpēc tie tika izlaisti. Viss pārējais ir meklējams.</item>
+    <item quantity="one">%1$d fails bija pārāk liels šī tālruņa atmiņai, tāpēc tas tika izlaists. Viss pārējais ir meklējams.</item>
+    <item quantity="other">%1$d faili bija pārāk lieli šī tālruņa atmiņai, tāpēc tie tika izlaisti. Viss pārējais ir meklējams.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="zero">%1$d failu nevarēja nolasīt (bojāti vai formāts, ko šis tālrunis neatver). Tos joprojām var atrast pēc nosaukuma.</item>
+    <item quantity="one">%1$d failu nevarēja nolasīt (bojāts vai formāts, ko šis tālrunis neatver). To joprojām var atrast pēc nosaukuma.</item>
+    <item quantity="other">%1$d failus nevarēja nolasīt (bojāti vai formāts, ko šis tālrunis neatver). Tos joprojām var atrast pēc nosaukuma.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="zero">%1$s failu</item>
+    <item quantity="one">%1$s fails</item>
+    <item quantity="other">%1$s faili</item>
+  </plurals>
+  <string name="scope_group_camera">Kamera</string>
+  <string name="scope_group_screenshots">Ekrānuzņēmumi</string>
+  <string name="scope_group_whatsapp_images">WhatsApp attēli</string>
+  <string name="scope_group_whatsapp_video">WhatsApp video</string>
+  <string name="scope_group_whatsapp_documents">WhatsApp dokumenti</string>
+  <string name="scope_group_whatsapp_voice">WhatsApp balss ziņas</string>
+  <string name="scope_group_whatsapp_status">WhatsApp statuss</string>
+  <string name="scope_group_downloads">Lejupielādes</string>
+  <string name="scope_group_documents">Dokumenti</string>
+  <string name="scope_group_music">Mūzika un ieraksti</string>
+  <string name="scope_group_other">Citas mapes</string>
+  <string name="settings_section_storage">Izmantotā krātuve</string>
+  <string name="settings_storage_index">Meklēšanas indekss</string>
+  <string name="settings_storage_model">MI modelis</string>
+  <string name="settings_delete">Dzēst visu, ko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zina</string>
+  <string name="settings_delete_hint">Dzēš visu, ko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nolasījis no jūsu failiem, un pagaidu failus. Jūsu pašu faili netiek aiztikti.</string>
+  <string name="settings_delete_title">Dzēst visu, ko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zina?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tagad dzēsīs jūsu failu indeksu: to nosaukumus, dokumentu vārdus, tekstu no fotoattēliem un ekrānuzņēmumiem, runu no video un balss ziņām un to, ko MI piefiksējis par katru failu. Tiks dzēsti arī pagaidu faili un kļūdu ziņojumi.\n\nJūsu pašu faili netiek aiztikti. Iestatījumi paliek, ieskaitot izlaistās mapes.\n\nPēc tam <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pārtrauc lasīšanu. Meklēšana paliek tukša, līdz pieskaraties Turpināt.</string>
+  <string name="settings_delete_done">Dzēsts %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ir nopauzēts, līdz pieskaraties Turpināt.</string>
+  <string name="settings_storage_model_hint">Nepieciešams meklēšanai pēc nozīmes.</string>
+  <string name="settings_storage_index_hint">Datubāze un tās žurnāls.</string>
+  <string name="settings_storage_estimate">Kad visi faili būs nolasīti</string>
+  <string name="settings_storage_estimate_value">Apmēram %1$s</string>
+  <string name="settings_storage_memory">Atmiņa meklēšanas laikā</string>
+  <string name="settings_storage_memory_hint">Tiek izmantota tikai tad, kad <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ir atvērts. Apmēram %1$s, kad visi faili būs nolasīti.</string>
+  <string name="settings_storage_remove">Noņemt</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nekad neizmanto mobilos datus: tam nav piekļuves internetam.</string>
+  <string name="settings_delete_confirm">Dzēst</string>
+  <string name="settings_cancel">Atcelt</string>
+  <string name="settings_section_appearance">Izskats</string>
+  <string name="settings_theme_system">Sistēmas</string>
+  <string name="settings_theme_light">Gaišs</string>
+  <string name="settings_theme_dark">Tumšs</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> negaidīti apstājās. Nosūtīt ziņojumu, lai palīdzētu to izlabot?</string>
+  <string name="report_card_body">Ziņojumā nav failu nosaukumu, meklējumu vai teksta no jūsu failiem. Vispirms to izlasāt, un nekas netiek sūtīts, kamēr nepiespiežat Sūtīt savā e-pasta lietotnē.</string>
+  <string name="report_send">Sūtīt</string>
+  <string name="report_not_now">Ne tagad</string>
+  <string name="report_view">Skatīt ziņojumu</string>
+  <string name="report_close">Aizvērt</string>
+  <string name="report_send_email">Sūtīt pa e-pastu</string>
+  <string name="report_send_whatsapp">Sūtīt lietotnē WhatsApp</string>
+  <string name="report_send_whatsapp_file">Sūtīt pilnu ziņojumu lietotnē WhatsApp</string>
+  <string name="report_no_email">Šajā tālrunī nav atrasta e-pasta lietotne. Lai to izlasītu, izmantojiet Skatīt ziņojumu vai instalējiet e-pasta lietotni.</string>
+  <string name="report_no_whatsapp">Nevarēja atvērt WhatsApp.</string>
+  <string name="report_building">Sagatavo ziņojumu…</string>
+  <string name="report_dialog_title">Kļūdas ziņojums</string>
+  <string name="report_dialog_hint">Tas ir viss, kas tiktu nosūtīts. Jūsu faili, mapes un meklējumi tajā nav iekļauti.</string>
+  <string name="settings_section_report">Ziņot par problēmu</string>
+  <string name="settings_report_hint">Atver jūsu e-pasta lietotni ar sagatavotu ziņojumu. Tajā ir tālruņa un <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> versija, kā arī kļūdas, ko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pamanījis, bez failu nosaukumiem, meklējumiem vai teksta no jūsu failiem. Vispirms to izlasāt, un nekas netiek sūtīts, kamēr tur nepiespiežat Sūtīt.</string>
+  <string name="settings_report_note">Kas nogāja greizi? (neobligāti)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> šajā tālrunī glabā ne vairāk kā 10 ziņojumus, ap 100 KB. „Dzēst visu, ko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> zina“ tos noņem.</string>
+  <string name="settings_section_about">Par lietotni</string>
+  <string name="settings_about_version">Versija %1$s</string>
+  <string name="settings_about_model">Meklēšanu nodrošina Google modelis EmbeddingGemma 2 (Apache 2.0), pilnībā šajā tālrunī.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nav interneta atļaujas. Jūsu faili un viss, ko tas no tiem iemācās, nekad nepamet tālruni.</string>
+  <string name="settings_about_maker">Veidojis Crane AI Labs.</string>
+  <string name="settings_check_updates">Pārbaudīt atjauninājumus</string>
+  <string name="settings_check_updates_hint">Atver lejupielāžu lapu jūsu pārlūkā.</string>
+  <string name="settings_licences">Licences un pateicības</string>
+  <string name="licences_title">Licences un pateicības</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> balstās uz tālāk minētajiem darbiem. Šos paziņojumus prasa licences, un tā mēs arī sakām paldies.</string>
+  <string name="licences_section_required">Paziņojumi</string>
+  <string name="licences_section_components">Viss pārējais lietotnē <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Pilni licenču teksti</string>
+  <string name="licences_show">Rādīt pilnu tekstu</string>
+  <string name="licences_hide">Slēpt pilnu tekstu</string>
+  <string name="settings_close">Aizvērt</string>
+  <string name="section_apps">Lietotnes</string>
+  <string name="app_badge_label">Lietotne</string>
+  <string name="app_open_failed">Nevarēja atvērt %1$s.</string>
+  <string name="bg_title">Šis tālrunis aptur lietotnes</string>
+  <string name="bg_body">Daži tālruņi, tostarp šis, aptur lietotnes, kad ekrāns ir izslēgts, tāpēc <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mācās, kamēr ir atvērts. Lielai galerijai izmantojiet Turpināt mācīties pa nakti pie lādētāja.</string>
+  <string name="bg_open">Atvērt tālruņa iestatījumus</string>
+  <string name="bg_settings_section">Šajā tālrunī</string>
+  <string name="bg_settings_hint">Daži tālruņi, tostarp šis, aptur lietotnes, kad ekrāns ir izslēgts, tāpēc <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mācās, kamēr ir atvērts. Lielai galerijai izmantojiet Turpināt mācīties pie lādētāja. Zemāk redzamais tālruņa iestatījums tikai ļauj lietotnei atkal startēt pēc restartēšanas.</string>
+  <string name="bgs_title">Samsung naktī var apturēt šo lietotni</string>
+  <string name="bgs_body">Samsung tālruņi naktī var iemidzināt vai aizvērt lietotnes, tāpēc <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pārstāj iepazīt jūsu failus. Sadaļā Akumulators izvēlieties Neierobežots lietotnei <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Atvērt akumulatora iestatījumus</string>
+  <string name="bgx_title">Ļaujiet <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lasīt arī tad, kad to nelietojat</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lasa jūsu failus fonā un apstājas, kad lietojat citu lietotni. Tas tikai liedz Android to iemidzināt.</string>
+  <string name="bgx_allow">Atļaut lasīšanu fonā</string>
+  <string name="bgx_not_now">Ne tagad</string>
+  <string name="bgx_granted">Atļauts. Android to neiemidzinās.</string>
+  <string name="bgx_denied">Nav atļauts. To var mainīt vēlāk Iestatījumos.</string>
+  <string name="bgx_page_hint">Atvērtajā lapā izvēlieties „Neierobežots“ (dažos tālruņos „Nav optimizēts“), tad atgriezieties.</string>
+  <string name="bento_offline_badge">BEZSAISTĒ</string>
+  <string name="bento_filter_by_kind">FILTRĒT PĒC VEIDA</string>
+  <string name="bento_files_offline">%1$s FAILI BEZSAISTĒ</string>
+  <string name="bento_total_files_compact">%1$s faili</string>
+  <string name="bento_open_filters">Atvērt filtrus un kārtošanu</string>
+  <string name="bento_close_filters">Aizvērt filtrus</string>
+  <string name="bento_expand_search">Izvērst meklēšanas joslu</string>
+  <string name="bento_search_placeholder_pill">Meklēt</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Meklēšanas josla sakļauta, %1$s, %2$s. Pieskarieties, lai izvērstu.</string>
+  <string name="bento_more_sorts">Citas kārtošanas kārtības</string>
+  <string name="bento_sheet_dismiss_desc">Aizvērt filtru logu</string>
+  <string name="topics_title">Tēmas</string>
+  <string name="topics_subtitle">Automātiskas kolekcijas no jūsu mapēm — nepārvietojot failus</string>
+  <string name="topics_header_summary">Tēmas: %1$s · Faili: %2$s</string>
+  <string name="topics_card_meta">Faili: %1$s · Mapes: %2$s</string>
+  <string name="topics_loading">Meklē tēmas jūsu failos…</string>
+  <string name="topics_refresh">Atsvaidzināt tēmas</string>
+  <string name="topics_empty_title">Vēl nav tēmu</string>
+  <string name="topics_empty_body">Kad bibliotēka pabeigs lasīt failus, saistītie dokumenti un fotoattēli šeit parādīsies automātiski.</string>
+  <string name="clean_retry">Mēģināt vēlreiz</string>
+  <string name="organize_title">Sakārtot</string>
+  <string name="organize_subtitle">Pirms pārvietošanas apskatiet viedo mapju priekšskatījumu</string>
+  <string name="organize_storage_label">Krātuve</string>
+  <string name="organize_strategy_smart">Viedās mapes</string>
+  <string name="organize_strategy_type">Pēc faila veida</string>
+  <string name="organize_strategy_date">Pēc datuma</string>
+  <string name="organize_access_needed">Atļaujiet piekļuvi visiem failiem, lai <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> varētu kārtīgi pārvietot failus uz mapēm.</string>
+  <string name="organize_allow_access">Atļaut piekļuvi</string>
+  <string name="organize_scanning">Sagatavo mapju ieteikumus…</string>
+  <string name="organize_no_folders">Vēl nav mapju, kas gatavas kārtošanai.</string>
+  <string name="organize_nothing_to_move">Šī mape jau izskatās sakārtota.</string>
+  <string name="organize_plan_summary">%1$s faili %2$s mapēs</string>
+  <string name="organize_badge_existing">Esoša mape</string>
+  <string name="organize_badge_new">Jauna mape</string>
+  <string name="organize_folder_count">Faili: %1$s</string>
+  <string name="organize_apply_cta">Sakārtot failus (%1$s)</string>
+  <string name="organize_applying">Kārto…</string>
+  <string name="organize_undo">Atsaukt</string>
+  <string name="organize_applied_summary">Sakārtoti faili: %1$s.</string>
+  <string name="organize_undone_summary">Atjaunoti faili iepriekšējā vietā: %1$s.</string>
+  <string name="datamap_title">Jūsu datu karte</string>
+  <string name="datamap_counts">Faili: %1$s · Zvaigznāji: %2$s</string>
+  <string name="datamap_controls_hint">Velciet, lai grieztu · Saspiediet, lai tuvinātu · Pieskarieties zvaigznei</string>
+  <string name="datamap_reset_view">Atiestatīt skatu</string>
+  <string name="datamap_close">Aizvērt datu karti</string>
+  <string name="datamap_loading">Zīmē jūsu bibliotēku…</string>
+  <string name="datamap_empty_title">Jūsu debesis vēl ir klusas</string>
+  <string name="datamap_empty_body">Kad būs nolasīts vairāk failu, šeit parādīsies jūsu bibliotēkas zvaigznāji.</string>
+  <string name="datamap_open_file">Atvērt</string>
+  <string name="datamap_all_stars">Visi</string>
+  <string name="datamap_zoom_in">Tuvināt</string>
+  <string name="datamap_zoom_out">Tālināt</string>
+  <string name="bento_tools_heading">KOLEKCIJAS UN KĀRTOŠANA</string>
+  <string name="top_clean_action">Tīrīt</string>
+  <string name="clean_hub_title">Tīrīt</string>
+  <string name="clean_hub_tab_clean">Tīrīt</string>
+  <string name="clean_hub_tab_organize">Sakārtot</string>
+  <string name="clean_hub_refresh">Skenēt vēlreiz</string>
+  <string name="clean_scanning">Meklē vietu, ko var atbrīvot…</string>
+  <string name="clean_hero_reclaim_title">Atbrīvojiet līdz %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">Papildu kopijas un veci ekrānuzņēmumi pārskatīšanai: %1$s</string>
+  <string name="clean_hero_large_only_title">%1$s lielos failos</string>
+  <string name="clean_hero_large_only_subtitle">Dublikāti nav atrasti — pārskatiet lielos failus (%1$s), ja vajag vietu</string>
+  <string name="clean_hero_tidy_title">Jūsu krātuve izskatās kārtīga</string>
+  <string name="clean_hero_tidy_subtitle">Nav atrasti dublikāti, sērijuzņēmumu liekie kadri vai veci ekrānuzņēmumi.</string>
+  <string name="clean_hero_cta_duplicates">Pārskatīt dublikātus</string>
+  <string name="clean_hero_cta_similar">Pārskatīt līdzīgus fotoattēlus</string>
+  <string name="clean_hero_cta_screenshots">Pārskatīt vecus ekrānuzņēmumus</string>
+  <string name="clean_hero_cta_large">Pārskatīt lielus failus</string>
+  <string name="clean_hero_cta_organize">Sakārtot mapes</string>
+  <string name="clean_bucket_exact_title">Precīzi dublikāti</string>
+  <string name="clean_bucket_exact_sub">Identiskas kopijas, kas aizņem lieku vietu</string>
+  <string name="clean_bucket_similar_title">Līdzīgi fotoattēli</string>
+  <string name="clean_bucket_similar_sub">Sērijuzņēmumi un gandrīz vienādi fotoattēli</string>
+  <string name="clean_bucket_similar_go_note">Vizuāla fotoattēlu salīdzināšana pieejama pilnajā versijā</string>
+  <string name="clean_bucket_large_title">Lieli faili</string>
+  <string name="clean_bucket_large_sub">Faili, kas ir 25 MB vai lielāki</string>
+  <string name="clean_bucket_screenshots_title">Veci ekrānuzņēmumi</string>
+  <string name="clean_bucket_screenshots_sub">Ekrānuzņēmumi, kas vecāki par 30 dienām</string>
+  <string name="clean_bucket_groups_meta">Grupas: %1$s · %2$s</string>
+  <string name="clean_bucket_files_meta">Faili: %1$s · %2$s</string>
+  <string name="clean_bucket_empty">Nav atrasts</string>
+  <string name="clean_bucket_detail_empty">Šeit vairs nav ko tīrīt.</string>
+  <string name="clean_match_exact">Precīza sakritība</string>
+  <string name="clean_match_similar">%1$s %% līdzīgs</string>
+  <string name="clean_reclaim_amount">Atbrīvot %1$s</string>
+  <string name="clean_keep_project">PATURĒT · Projekta fails</string>
+  <string name="clean_keep_quality">PATURĒT · Labākā kvalitāte</string>
+  <string name="clean_keep_original">PATURĒT · Oriģināls</string>
+  <string name="clean_keep_folder">PATURĒT · Sakārtota mape</string>
+  <string name="clean_keep_name">PATURĒT · Oriģinālais nosaukums</string>
+  <string name="clean_keep_larger">PATURĒT · Lielāks fails</string>
+  <string name="clean_select_extras">Atlasīt liekos</string>
+  <string name="clean_clear_selection">Notīrīt</string>
+  <string name="clean_trash_cta">Pārvietot uz Miskasti: %1$s (%2$s)</string>
+  <string name="clean_trashing">Pārvieto uz Miskasti…</string>
+  <string name="clean_trash_confirm_title">Pārvietot %1$s failus uz Miskasti?</string>
+  <string name="clean_trash_confirm_body">Tas atbrīvo %1$s. Uz Miskasti pārvietotos failus var atjaunot no tālruņa Miskastes 30 dienu laikā.</string>
+  <string name="clean_trash_confirm_direct_body">Tas neatgriezeniski dzēsīs %1$s failu, kas nevar izmantot sistēmas Miskasti. Pirms turpināšanas pārbaudiet atlasi.</string>
+  <string name="clean_trash_confirm_action">Pārvietot uz Miskasti</string>
+  <string name="clean_trash_cancel">Atcelt</string>
+  <string name="clean_trash_done">Uz Miskasti pārvietoti faili: %1$s (atbrīvoti %2$s).</string>
+  <string name="clean_trash_partial_error">Nevarēja pārvietot %1$s failus. Pārbaudiet piekļuvi krātuvei un mēģiniet vēlreiz.</string>
+  <string name="organize_folder_label">Mape</string>
+  <string name="organize_choose_folder">Izvēlēties mapi</string>
+  <string name="organize_strategy_short_smart">Viedi</string>
+  <string name="organize_strategy_short_type">Veids</string>
+  <string name="organize_strategy_short_date">Datums</string>
+  <string name="clean_preview_action">Priekšskatīt failu</string>
+  <string name="clean_preview_open_external">Atvērt lietotnē</string>
+  <string name="clean_preview_share">Kopīgot</string>
+  <string name="clean_preview_close">Aizvērt</string>
+  <string name="clean_preview_private_title">Privāts fotoattēls ir paslēpts</string>
+  <string name="clean_preview_private_reveal">Pieskarieties, lai parādītu</string>
+  <string name="clean_preview_unavailable">Šim faila veidam vizuālais priekšskatījums nav pieejams.</string>
+  <string name="clean_bucket_one_group">1 grupa · %1$s</string>
+  <string name="clean_bucket_one_file">1 fails · %1$s</string>
+  <string name="clean_badge_keep_short">PATURĒT</string>
+  <string name="clean_reason_project_short">Projekta fails</string>
+  <string name="clean_reason_quality_short">Labākā kvalitāte</string>
+  <string name="clean_reason_original_short">Oriģināls</string>
+  <string name="clean_reason_folder_short">Sakārtota mape</string>
+  <string name="clean_reason_name_short">Oriģinālais nosaukums</string>
+  <string name="clean_reason_larger_short">Lielāks fails</string>
+  <string name="clean_compare_action">Salīdzināt</string>
+  <string name="clean_compare_title">Salīdzināt fotoattēlus</string>
+  <string name="clean_compare_top_label">AUGŠĀ</string>
+  <string name="clean_compare_bottom_label">APAKŠĀ</string>
+  <string name="clean_compare_copy_of">%1$s. kopija no %2$s</string>
+  <string name="clean_compare_pinch_hint">Saspiediet sinhronizētai tālummaiņai</string>
+  <string name="clean_compare_keep_top">Paturēt augšējo</string>
+  <string name="clean_compare_keep_bottom">Paturēt apakšējo</string>
+  <string name="clean_compare_keep_both">Paturēt abus</string>
+  <string name="clean_compare_zoom_reset">Atiestatīt tālummaiņu</string>
+  <string name="clean_tile_select_trash">Atlasīt Miskastei</string>
+  <string name="clean_tile_selected_trash">Atlasīts Miskastei</string>
+  <string name="clean_section_visual_media">Fotoattēli un video</string>
+  <string name="clean_section_other_files">Dokumenti un citi faili</string>
+  <string name="clean_deselect_all">Noņemt visu atlasi</string>
+  <string name="clean_select_duplicates">Atlasīt dublikātus</string>
+  <string name="clean_select_all">Atlasīt visus</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aizmiglo priekšskatījumus, kas var būt privāti. Pieskarieties, lai parādītu. To var izslēgt Iestatījumos.</string>
+  <string name="models_eyebrow">Viena lejupielāde</string>
+  <string name="models_title">Iegūstiet meklēšanas modeļus</string>
+  <string name="models_body">Ja varat, izmantojiet Wi-Fi: viens %1$d MB fails, lejupielādējams vienreiz. Nosaukumi un vārdi darbojas uzreiz. Meklēšana pēc nozīmes kļūst labāka, kad <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> mācās, un vislabākā pēc nakts pie lādētāja.</string>
+  <string name="models_get">Iegūt modeļus (%1$d MB)</string>
+  <string name="models_search_installed">Meklēšanas modelis ir instalēts.</string>
+  <string name="models_missing_packs">Meklēšanas modelis ir instalēts. Trūkstošās pakotnes: %1$s.</string>
+  <string name="models_missing_full_bundle">Atsevišķas lejupielādes šīm pakotnēm šeit nav pieejamas. Lai tās pievienotu, iegūstiet pilno komplektu.</string>
+  <string name="models_get_full_bundle">Iegūt pilno komplektu (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Lejupielādēto failu nevarēja izmantot. Jūsu instalētais meklēšanas modelis joprojām ir vietā.</string>
+  <string name="models_choose">Izvēlēties failu</string>
+  <string name="models_hint_choose">Fails jums jau ir? Izvēlieties to savā tālrunī.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pats pievieno failu pēc lejupielādes pabeigšanas, tiklīdz atļaujat piekļuvi failiem. Vai izmantojiet Izvēlēties failu.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pats pievieno failu pēc lejupielādes pabeigšanas. Varat sākt tagad.</string>
+  <string name="models_no_browser">Šajā tālrunī nav atrasta pārlūkprogramma. Pārsūtiet failu uz to citā veidā, tad izvēlieties šeit.</string>
+  <string name="models_downloading">Lejupielādē… līdz šim %1$s</string>
+  <string name="models_installing_pct">Pārbauda un pievieno modeļus… %1$d%%</string>
+  <string name="models_installing">Pārbauda un pievieno modeļus…</string>
+  <string name="models_cancel">Atcelt</string>
+  <string name="models_done">Modeļi ir instalēti. Meklēšana ir gatava.</string>
+  <string name="models_done_already">Modeļi jau ir instalēti.</string>
+  <string name="models_ok">Labi</string>
+  <string name="models_free_question">Noņemt lejupielādēto failu, lai atbrīvotu %1$s?</string>
+  <string name="models_free_yes">Jā, noņemt to</string>
+  <string name="models_free_no">Nē, paturēt to</string>
+  <string name="models_try_again">Mēģināt vēlreiz</string>
+  <string name="models_refused_wrong_class">Šis fails ir paredzēts citam tālruņa veidam. Izmantojiet Iegūt modeļus, lai lejupielādētu šim tālrunim paredzēto failu.</string>
+  <string name="models_refused_damaged">Lejupielādētais fails ir bojāts, tāpēc <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> to neizmantoja. Lejupielādējiet vēlreiz un mēģiniet atkal.</string>
+  <string name="models_refused_incomplete">Lejupielāde netika pabeigta. Pieskarieties lejupielādes pogai vēlreiz, lai pārlūkprogramma to turpinātu.</string>
+  <string name="models_refused_incomplete_progress">Saņemti %1$d no %2$d MB.</string>
+  <string name="models_refused_unreadable">Failu nevarēja atvērt. Pārbaudiet, vai tas joprojām ir tālrunī, un mēģiniet vēlreiz.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nevarēja apstiprināt, ka šis fails ir īsts, tāpēc to neizmantoja. Izmantojiet Iegūt modeļus, lai lejupielādētu no jauna.</string>
+  <string name="models_refused_older">Šis fails ir vecāks par modeļiem, kas jau ir tālrunī, tāpēc <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> paturēja jaunākos.</string>
+  <string name="models_refused_no_space">Šajā tālrunī nepietiek brīvas vietas. Atbrīvojiet apmēram %1$d MB un mēģiniet vēlreiz.</string>
+  <string name="models_refused_cancelled">Apturēts. Nekas netika mainīts.</string>
+  <string name="models_choice_title">Izvēlieties, cik daudz lejupielādēt</string>
+  <string name="models_choice_standard">Standarta: %1$d MB (ieteicams)</string>
+  <string name="models_choice_standard_hint">Labākā meklēšana visās valodās, runa video un balss ziņās.</string>
+  <string name="models_choice_save">Taupīt datus: %1$d MB</string>
+  <string name="models_choice_save_hint">Meklēšana angļu valodā tikpat laba; fotoattēlu meklēšana lugandas un svahili valodā vājāka; bez runas video un balss ziņās. Pārējo var pievienot vēlāk.</string>
+  <string name="models_choice_switch_standard">Izmantot Standarta (%1$d MB)</string>
+  <string name="models_choice_switch_save">Izmantot Taupīt datus (%1$d MB)</string>
+  <string name="models_pack_title">Jūsu modeļu pakotne</string>
+  <string name="models_pack_save_body">Jums ir pakotne Taupīt datus. Meklēšana angļu valodā ir tikpat laba; fotoattēlu meklēšana lugandas un svahili valodā ir vājāka, un video un balss ziņās runa netiek lasīta.</string>
+  <string name="models_pack_standard_body">Jums ir Standarta pakotne: labākā meklēšana visās valodās un runa video un balss ziņās.</string>
+  <string name="models_pack_upgrade_note">Pievienojot Standarta pakotni, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> no jauna nolasa jūsu failus ar labāko modeli. Failu saraksts paliek: meklēšana pēc faila nosaukuma un ātrā fotoattēlu apskate tikmēr darbojas. Vārdi dokumentos un ekrānuzņēmumos, kā arī meklēšana pēc nozīmes atgriežas, kad katrs fails tiek nolasīts no jauna — vislabāk tālruņa uzlādes laikā.</string>
+  <string name="models_pack_get_standard">Iegūt Standarta pakotni (%1$d MB)</string>
+  <string name="models_pack_upgraded">Standarta pakotne ir instalēta. Aizveriet <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> un atveriet to vēlreiz, lai sāktu to izmantot. Tad tas no jauna nolasīs jūsu failus ar labāko modeli. Failu nosaukumi un ātrā fotoattēlu meklēšana tikmēr darbojas; vārdi dokumentos un ekrānuzņēmumos atgriežas, failiem tiekot lasītiem.</string>
+  <string name="models_update_title">Pieejams labāks modelis</string>
+  <string name="models_update_body_reread">Tā pievienošana liek <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> no jauna nolasīt jūsu failus. Tas notiek tālruņa uzlādes laikā, un meklēšana tikmēr darbojas.</string>
+  <string name="models_update_body_light">Tā pievienošana neliek <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> no jauna lasīt jūsu failus.</string>
+  <string name="models_update_get">Iegūt atjauninājumu (%1$d MB)</string>
+  <string name="models_update_not_now">Ne tagad</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> šai darbībai pietrūka atmiņas. Mēģiniet mazāku mapi vai aizveriet citas lietotnes un mēģiniet vēlreiz.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nav atļaujas piekļūt kādam no šiem failiem vai mapēm.</string>
+  <string name="err_file_missing">Kāds no šiem failiem tika pārvietots vai dzēsts, pirms <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> paspēja pabeigt.</string>
+  <string name="err_disk_full">Šī krātuve ir pilna. Atbrīvojiet vietu un mēģiniet vēlreiz.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pašlaik atjaunina jūsu bibliotēku. Uzgaidiet mirkli un mēģiniet vēlreiz.</string>
+  <string name="err_generic_action_failed">Kaut kas nogāja greizi. Uzgaidiet mirkli un mēģiniet vēlreiz.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Runas meklēšana</string>
+  <string name="pack_speech_benefit">Atrod pateikto video un balss ziņās: īstais fails ir pirmais %1$d %% gadījumu %2$d %% vietā.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="zero">Lasot pievieno apmēram %1$d sekunžu uz katru video minūti. Pagaidām tikai angļu valodai.</item>
+    <item quantity="one">Lasot pievieno apmēram %1$d sekundi uz katru video minūti. Pagaidām tikai angļu valodai.</item>
+    <item quantity="other">Lasot pievieno apmēram %1$d sekundes uz katru video minūti. Pagaidām tikai angļu valodai.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Ātrā apskate fotoattēliem</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="zero">Padara visu galeriju meklējamu pēc nozīmes dažu minūšu, nevis stundu laikā: apmēram %1$s fotoattēlu stundā %2$d vietā budžeta tālrunī (meklēšanai angļu valodā). Pilnas detaļas joprojām aizpildās fonā.</item>
+    <item quantity="one">Padara visu galeriju meklējamu pēc nozīmes dažu minūšu, nevis stundu laikā: apmēram %1$s fotoattēls stundā %2$d vietā budžeta tālrunī (meklēšanai angļu valodā). Pilnas detaļas joprojām aizpildās fonā.</item>
+    <item quantity="other">Padara visu galeriju meklējamu pēc nozīmes dažu minūšu, nevis stundu laikā: apmēram %1$s fotoattēli stundā %2$d vietā budžeta tālrunī (meklēšanai angļu valodā). Pilnas detaļas joprojām aizpildās fonā.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Tikai meklēšanai angļu valodā: meklēšana citās valodās gaida pilno lasīšanu. Pilnā lasīšana tikmēr darbojas par apmēram %1$d %% lēnāk un patērē nedaudz vairāk atmiņas.</string>
+  <string name="pack_privacy_name">Aizmiglot privāta izskata priekšskatījumus</string>
+  <string name="pack_privacy_benefit">Aizmiglo nelielo priekšskatījumu fotoattēlam, kas izskatās privāts (kailums, apakšveļa), lai skatiens pār plecu rādītu mazāk. Pieskarieties priekšskatījumam, lai to atklātu. Tikai aizmiglo: rezultātos nekas netiek slēpts vai pārvietots.</string>
+  <string name="pack_privacy_cost">Var kļūdīties abos virzienos, un arī veselības fotoattēli (izsitumi, māte, kas baro bērnu) var tikt aizmigloti. Lasa fotoattēlus fonā uzlādes laikā un darbības laikā palēnina pilno lasīšanu par apmēram %1$d %%.</string>
+  <string name="pack_privacy_recommended">Ieteicams, ja izmantojat ātrās meklēšanas paneli</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> nekad nepieslēdzas internetam, tāpēc pats to nevar lejupielādēt. Iegūstiet failu %1$s (%2$s) no Crane AI Labs un iekopējiet to šī tālruņa mapē Lejupielādes. Tad pieskarieties Instalēt: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> pārbauda failu un to pievieno. Pēc tam .zip failu varat dzēst.</string>
+  <string name="pack_how_to_add_play">Play piegādās %1$s (%2$s), kad pieskarsieties Instalēt. Nekas cits nav jādara.</string>
+  <string name="notif_channel_name">Tālruņa iepazīšana</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iepazīst jūsu tālruni</string>
+  <string name="notif_getting_ready">Gatavojas…</string>
+  <string name="notif_reading_photo">Lasa fotoattēlu</string>
+  <string name="notif_reading_screenshot">Lasa ekrānuzņēmumu</string>
+  <string name="notif_reading_video">Lasa video</string>
+  <string name="notif_reading_document">Lasa dokumentu</string>
+  <string name="notif_reading_recording">Lasa ierakstu</string>
+  <string name="notif_reading_file">Lasa failu</string>
+  <string name="notif_waiting_polite">Gaida, kamēr lietojat tālruni</string>
+  <string name="notif_waiting_other_app">Gaida, kamēr lietojat citu lietotni</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Atver indeksu</string>
+  <string name="index_opening_detail">Rezultāti parādīsies, kad indekss būs gatavs.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nevarēja atvērt indeksu; mēģina vēlreiz</string>
+  <string name="open_problem_busy">To izmanto cits uzdevums. Drīz mēģinās vēlreiz.</string>
+  <string name="open_problem_storage_full">Tālruņa krātuve ir pilna. Drīz mēģinās vēlreiz.</string>
+  <string name="open_problem_io">Tālrunis nevarēja to nolasīt. Drīz mēģinās vēlreiz.</string>
+  <string name="open_problem_memory">Tālrunim trūkst atmiņas. Drīz mēģinās vēlreiz.</string>
+  <string name="open_problem_other">Drīz mēģinās vēlreiz.</string>
+  <string name="open_problem_detail">Jūsu iepriekšējie rezultāti ir drošībā un nekas netika dzēsts. Tas mēģinās vēlreiz pats, vai pieskarieties Mēģināt vēlreiz.</string>
+  <string name="keep_action">Turpināt mācīties tagad</string>
+  <string name="keep_action_hint">Tur ekrānu ieslēgtu un aptumšotu, lai <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> varētu mācīties, kad nelietojat tālruni. Vislabāk pie lādētāja. Tālrunis darbības laikā paliek atbloķēts, tāpēc dariet to tikai uzticamā vietā.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iepazīst jūsu failus</string>
+  <string name="keep_counts">Izprasti %1$s no %2$s failiem</string>
+  <string name="keep_time_left">Atlikušais laiks: %1$s</string>
+  <string name="keep_time_unknown">Aprēķina, cik ilgi tas aizņems</string>
+  <string name="keep_charging">Lādējas</string>
+  <string name="keep_on_battery">Nelādējas. Pie lādētāja notiek ātrāk.</string>
+  <string name="keep_unlocked">Ekrāns paliek ieslēgts un tālrunis paliek atbloķēts, kamēr <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mācās. Atstājiet to tikai vietā, kurai uzticaties.</string>
+  <string name="keep_tap_to_stop">Pieskarieties jebkur, lai apturētu</string>
+  <string name="keep_stop_done_title">Viss pabeigts</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ir iepazinis visus jūsu failus. Meklēšana tos tagad zina.</string>
+  <string name="keep_stop_battery_title">Apturēts: zems akumulatora līmenis</string>
+  <string name="keep_stop_battery">Akumulators ir zem 20 procentiem. Pievienojiet lādētāju un sāciet vēlreiz no progresa ekrāna.</string>
+  <string name="keep_stop_hot_title">Apturēts: tālrunis ir silts</string>
+  <string name="keep_stop_hot">Tālrunis pārāk uzsila, tāpēc <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> apstājās, lai tas atdzistu. Varat sākt atkal vēlāk.</string>
+  <string name="keep_stop_unplugged_title">Apturēts: lādētājs atvienots</string>
+  <string name="keep_stop_unplugged">Pievienojiet lādētāju atpakaļ un sāciet vēlreiz no progresa ekrāna.</string>
+  <string name="keep_stop_charger_title">Gaida lādētāju</string>
+  <string name="keep_stop_charger">Ar akumulatoru <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> veic tikai vieglo darbu, un tas ir pabeigts. Pievienojiet lādētāju un sāciet vēlreiz.</string>
+  <string name="keep_stop_paused_title">Apturēts: mācīšanās ir nopauzēta</string>
+  <string name="keep_stop_paused">Atveriet progresa ekrānu lietotnē <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, lai redzētu iemeslu un turpinātu.</string>
+  <string name="keep_screen_will_sleep">Ekrāns tagad izslēgsies pats kā parasti.</string>
+  <string name="keep_close">Aizvērt</string>
+  <string name="section_photos_videos_count">Fotoattēli un video (%1$d)</string>
+  <string name="scope_add_files">Pievienot failus</string>
+  <string name="scope_added_files_one">Pievienota 1 mape no atlasītajiem failiem</string>
+  <string name="scope_added_files_many">Pievienotas mapes no atlasītajiem failiem: %1$d</string>
+  <string name="scope_added_files_partial">Pievienotas mapes: %1$d; izlaisti neatbalstīti vai mākoņa faili: %2$d.</string>
+  <string name="scope_add_files_bad">Nevarēja nolasīt mapi šiem failiem. Izvēlieties failus, kas saglabāti šajā ierīcē, nevis tikai mākonī.</string>
+  <string name="action_more_for_file">Vairāk darbību failam %1$s</string>
+  <string name="action_open_containing_folder">Atvērt saturošo mapi</string>
+  <string name="action_copy_file_path">Kopēt faila ceļu</string>
+  <string name="action_open_with">Atvērt ar…</string>
+  <string name="snack_path_copied">Faila ceļš nokopēts</string>
+  <string name="snack_no_folder_app">Nav atrasta failu pārvaldnieka lietotne šīs mapes atvēršanai.</string>
+  <string name="report_copy">Kopēt ziņojumu</string>
+  <string name="report_copied">Ziņojums nokopēts</string>
+  <string name="player_play">Atskaņot</string>
+  <string name="player_pause">Pauzēt</string>
+  <string name="player_rewind_10">Atpakaļ 10 sekundes</string>
+  <string name="player_forward_10">Uz priekšu 10 sekundes</string>
+  <string name="player_jump_match">Pāriet uz %1$s</string>
+  <string name="player_open_external">Atvērt lietotnē</string>
+  <string name="player_error">Šo failu šeit nevarēja atskaņot.</string>
+  <string name="player_loading">Ielādē atskaņošanu…</string>
+  <string name="player_seek_position">Atskaņošanas pozīcija</string>
+  <string name="action_preview">Priekšskatījums</string>
+  <string name="action_show_preview">Rādīt priekšskatījumu</string>
+  <string name="preview_loading">Ielādē priekšskatījumu…</string>
+  <string name="preview_unavailable">Šim failam priekšskatījums nav pieejams.</string>
+  <string name="preview_empty">Šis fails ir tukšs.</string>
+  <string name="preview_truncated">Rāda pirmās %1$d rindas</string>
+  <string name="preview_bytes_truncated">Rāda šī faila sākuma daļu</string>
+  <string name="preview_rows_cols">Rindas: %1$d · Kolonnas: %2$d</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ir bloķēts</string>
+  <string name="lock_body">Atbloķējiet ar tālruņa pirksta nospiedumu, seju, PIN vai shēmu.</string>
+  <string name="lock_button">Atbloķēt</string>
+  <string name="quick_device_locked">Atbloķējiet tālruni, lai meklētu.</string>
+  <string name="lock_prompt_title">Atbloķēt <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Izmantojiet tālruņa ekrāna bloķēšanu</string>
+  <string name="settings_section_privacy">Privātums</string>
+  <string name="privacy_lock_title">Bloķēt <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Pirms jebkā rādīšanas prasīt pirksta nospiedumu, seju, PIN vai shēmu.</string>
+  <string name="privacy_lock_needs_screen_lock">Vispirms iestatiet tālruņa ekrāna bloķēšanu (Iestatījumi, Drošība). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> izmanto to pašu atbloķēšanu.</string>
+  <string name="privacy_lock_on_prompt">Ieslēgt <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bloķēšanu</string>
+  <string name="privacy_lock_off_prompt">Izslēgt <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bloķēšanu</string>
+  <string name="privacy_lock_after_title">Bloķēt atkal pēc</string>
+  <string name="privacy_lock_after_now">Katru reizi</string>
+  <string name="privacy_lock_after_minutes">%1$d min</string>
+  <string name="privacy_lock_after_hint">Cik ilgi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> var palikt fonā, pirms atkal prasa atbloķēšanu. Tas bloķējas arī tad, kad ekrāns izslēdzas.</string>
+  <string name="privacy_recents_title">Slēpt <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nesenajās lietotnēs</string>
+  <string name="privacy_recents_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kartīte neseno lietotņu sarakstā ir tukša. Kompromiss: tiek bloķēti arī <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ekrānuzņēmumi.</string>
+  <string name="privacy_show_title">Rādīt sensitīvus rezultātus</string>
+  <string name="privacy_show_hint">Izslēgts: faili, ko atzīmējat kā sensitīvus, un faili privātajās mapēs paliek ārpus rezultātiem un ātrā paneļa, līdz tos atbloķējat.</string>
+  <string name="privacy_show_prompt">Rādīt sensitīvus rezultātus</string>
+  <string name="privacy_pin_note">Ikviens, kurš zina jūsu tālruņa PIN, var atklāt sensitīvos rezultātus. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nav sava atsevišķa PIN.</string>
+  <string name="privacy_no_screen_lock_note">Jūsu tālrunim nav ekrāna bloķēšanas, tāpēc ikviens, kas to tur rokās, var atvērt <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> un redzēt visu. Iestatiet ekrāna bloķēšanu aizsardzībai.</string>
+  <string name="privacy_folders_title">Privātās mapes</string>
+  <string name="privacy_folders_hint">Viss privātajā mapē tiek uzskatīts par sensitīvu. Atšķirībā no izslēgtajām mapēm tā joprojām tiek lasīta, tāpēc pēc atbloķēšanas varat tajā meklēt.</string>
+  <string name="privacy_folders_empty">Nav privāto mapju.</string>
+  <string name="privacy_folders_add">Pievienot privāto mapi</string>
+  <string name="privacy_folders_bad">Šo mapi nevar atzīmēt kā privātu. Izvēlieties mapi tālruņa galvenajā krātuvē.</string>
+  <string name="privacy_folders_remove">Pārtraukt uzskatīt %1$s par privātu</string>
+  <string name="privacy_folders_remove_prompt">Noņemt privātās mapes atzīmi</string>
+  <string name="onb_lock_title">Bloķēt <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (neobligāti)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> var prasīt jūsu tālruņa pirksta nospiedumu, seju, PIN vai shēmu pirms jebkā rādīšanas, lai kāds cits ar jūsu tālruni nevarētu tajā meklēt. To var mainīt Iestatījumos.</string>
+  <string name="onb_lock_action">Ieslēgt bloķēšanu</string>
+  <string name="onb_lock_on">Bloķēšana ieslēgta</string>
+  <string name="onb_lock_no_screen_lock">Jūsu tālrunim vēl nav ekrāna bloķēšanas. Lai to izmantotu, iestatiet to tālruņa iestatījumos.</string>
+  <string name="privacy_hidden_chip">Paslēpti: %1$d</string>
+  <string name="privacy_hidden_action">Rādīt</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="zero">Paslēpti %1$d sensitīvu rezultātu. Divreiz pieskarieties, lai atbloķētu un parādītu.</item>
+    <item quantity="one">Paslēpts %1$d sensitīvs rezultāts. Divreiz pieskarieties, lai atbloķētu un parādītu.</item>
+    <item quantity="other">Paslēpti %1$d sensitīvi rezultāti. Divreiz pieskarieties, lai atbloķētu un parādītu.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Sensitīvie rezultāti tiek rādīti</string>
+  <string name="privacy_shown_action">Slēpt</string>
+  <string name="privacy_reveal_title">Rādīt sensitīvus rezultātus</string>
+  <string name="privacy_reveal_subtitle">Izmantojiet tālruņa ekrāna bloķēšanu</string>
+  <string name="action_mark_sensitive">Atzīmēt kā sensitīvu</string>
+  <string name="action_unmark_sensitive">Nav sensitīvs</string>
+  <string name="snack_marked_sensitive">Atzīmēts kā sensitīvs. Tagad paslēpts no rezultātiem.</string>
+  <string name="snack_unmarked_sensitive">Vairs nav sensitīvs.</string>
+  <string name="sensitive_share_title">Kopīgot sensitīvu vienumu?</string>
+  <string name="sensitive_share_body">Jūs to atzīmējāt kā sensitīvu. Saņēmējs to varēs saglabāt un pārsūtīt tālāk.</string>
+  <string name="sensitive_share_confirm">Kopīgot</string>
+  <string name="sensitive_copy_title">Kopēt sensitīvu vienumu?</string>
+  <string name="sensitive_copy_body">Jūs to atzīmējāt kā sensitīvu. Viss, kur to ielīmēsiet, saņems pašu failu.</string>
+  <string name="sensitive_copy_confirm">Kopēt</string>
+  <string name="sensitive_cancel">Atcelt</string>
+  <string name="settings_section_previews">Priekšskatījumi</string>
+  <string name="settings_blur_title">Aizmiglot privāta izskata priekšskatījumus</string>
+  <string name="settings_blur_hint">Automātiski, tāpēc var kļūdīties. Aizmiglots tiek tikai mazais attēls; fails joprojām tiek atrasts. Pieskarieties acij, lai parādītu.</string>
+  <string name="settings_blur_panel_title">Aizmiglot ātrajā meklēšanā</string>
+  <string name="settings_blur_panel_hint">Automātiski, tāpēc var kļūdīties. Šeit ieslēgts pēc noklusējuma, jo panelis atveras virs citām lietotnēm. Lai parādītu attēlu, tālrunim jābūt atbloķētam.</string>
+  <string name="settings_blur_needs_pack">Nepieciešams zemāk esošais papildinājums „Aizmiglot privāta izskata priekšskatījumus“. Kamēr tas nav pievienots, nekas netiek aizmiglots.</string>
+  <string name="action_show_picture">Rādīt attēlu</string>
+  <string name="preview_hidden">priekšskatījums paslēpts, var būt privāts</string>
+  <string name="preview_checking">priekšskatījums paslēpts, kamēr pārbauda</string>
+  <string name="quick_unlock_to_show">Atbloķējiet tālruni, lai redzētu šo attēlu.</string>
+  <string name="quick_name">Ātrā meklēšana</string>
+  <string name="quick_shortcut_long">Ātrā meklēšana jūsu failos</string>
+  <string name="quick_widget_hint">Meklēt savos failos</string>
+  <string name="quick_widget_description">Meklēšanas josla, kas atver <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ātro meklēšanu virs lietotnes, kurā atrodaties.</string>
+  <string name="quick_hint">Meklēt savos failos</string>
+  <string name="quick_close">Aizvērt ātro meklēšanu</string>
+  <string name="quick_clear">Notīrīt</string>
+  <string name="quick_nothing">Nekas nav atrasts vaicājumam „%1$s“.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vēl iepazīst jūsu failus, tāpēc tas var mainīties.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vēl nav nolasījis jūsu failus. Atveriet <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, lai sāktu.</string>
+  <string name="quick_open_findr">Atvērt <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Meklē pēc nozīmes…</string>
+  <string name="quick_copied">Nokopēts. Ielīmējiet tērzēšanā.</string>
+  <string name="quick_copy_failed">Nevarēja nokopēt šo failu.</string>
+  <string name="quick_no_app">Neviena lietotne nevar atvērt šo failu.</string>
+  <string name="quick_add_tile_title">Pievienot Ātro meklēšanu ātrajiem iestatījumiem?</string>
+  <string name="quick_add_tile_body">Tad varēsiet meklēt failus no jebkuras lietotnes ar diviem vilcieniem.</string>
+  <string name="quick_add_tile_yes">Pievienot flīzi</string>
+  <string name="quick_add_tile_no">Ne tagad</string>
+  <string name="quick_widget_hint_expanded">Meklēt foto, PDF, balsi…</string>
+  <string name="quick_widget_chip_photos">Foto</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Ekrāni</string>
+  <string name="quick_widget_chip_voice">Balss</string>
+  <string name="quick_widget_chip_video">Video</string>
+  <string name="quick_full_app">Pilna lietotne</string>
+  <string name="quick_settings_card_title">Meklējiet no sākuma ekrāna</string>
+  <string name="quick_settings_card_body">Pievienojiet meklēšanas joslu sākuma ekrānam, lai no jebkuras lietotnes atrastu fotoattēlus, čekus un piezīmes.</string>
+  <string name="quick_settings_add_widget">Pievienot sākuma ekrānam</string>
+  <string name="quick_settings_add_tile">Pievienot ātro iestatījumu flīzi</string>
+  <string name="quick_settings_pin_manual_hint">Ilgi nospiediet sākuma ekrānu, atveriet Logrīki un izvēlieties <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Pārbaudiet sākuma ekrānu, lai novietotu meklēšanas joslu.</string>
+  <string name="quick_settings_tile_added">Ātrās meklēšanas flīze pievienota.</string>
+  <string name="quick_share_action">Kopīgot</string>
+  <string name="quick_calc_label">Rezultāts</string>
+  <string name="quick_calc_copy">Kopēt</string>
+  <string name="quick_calc_copied">Nokopēts</string>
+  <string name="settings_storage_remove_named">Noņemt <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Rādīt pilnu <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> tekstu</string>
+  <string name="licences_hide_named">Slēpt pilnu <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> tekstu</string>
+  <string name="sheet_error_word">Problēma</string>
+  <string name="action_find_similar">Atrast līdzīgus</string>
+  <string name="action_find_similar_help">Atrast līdzīgus parāda fotoattēlus, kas izskatās līdzīgi šim.</string>
+  <string name="similar_chip">Līdzīgs %1$s</string>
+  <string name="similar_remove">Pārtraukt meklēt līdzīgus</string>
+  <string name="similar_nothing_body">Nekas jūsu failos vēl nelīdzinās %1$s.</string>
+  <string name="sort_best">Labākā atbilstība</string>
+  <string name="sort_newest">Mainīšanas datums (jaunākie)</string>
+  <string name="sort_oldest">Mainīšanas datums (vecākie)</string>
+  <string name="sort_created_newest">Izveides datums (jaunākie)</string>
+  <string name="sort_created_oldest">Izveides datums (vecākie)</string>
+  <string name="sort_largest">Lielākie</string>
+  <string name="sort_smallest">Mazākie</string>
+  <string name="sort_name">No A līdz Ž</string>
+  <string name="sort_chip_best">Atbilstība</string>
+  <string name="sort_chip_newest">Jaunākie</string>
+  <string name="sort_chip_oldest">Vecākie</string>
+  <string name="sort_chip_created_newest">Izveidots</string>
+  <string name="sort_chip_created_oldest">Izveidots</string>
+  <string name="sort_chip_largest">Lielākie</string>
+  <string name="sort_chip_smallest">Mazākie</string>
+  <string name="sort_chip_name">Nosaukums</string>
+  <string name="sort_group">Kārtot pēc</string>
+  <string name="subtype_group">Faila veids</string>
+  <string name="subtype_all">Visi veidi</string>
+  <string name="subtype_remove">Noņemt faila veida filtru</string>
+  <string name="subtype_spreadsheet_menu">Excel un CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Teksts un Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Teksts / MD</string>
+  <string name="subtype_code_menu">Kods un dati (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Kods / dati</string>
+  <string name="view_mode_group">Skata režīms</string>
+  <string name="view_grid">Režģis</string>
+  <string name="view_list">Saraksts</string>
+  <string name="label_modified_short">Main. %1$s</string>
+  <string name="label_created_short">Izv. %1$s</string>
+  <string name="date_any_time">Datums</string>
+  <string name="date_group">Datums</string>
+  <string name="date_today">Šodien</string>
+  <string name="date_yesterday">Vakar</string>
+  <string name="date_this_week">Šonedēļ</string>
+  <string name="date_last_week">Pagājušajā nedēļā</string>
+  <string name="date_this_month">Šomēnes</string>
+  <string name="date_last_month">Pagājušajā mēnesī</string>
+  <string name="date_this_year">Šogad</string>
+  <string name="date_last_year">Pagājušajā gadā</string>
+  <string name="date_weekend">Pagājušajā nedēļas nogalē</string>
+  <string name="date_last_night">Pagājušajā naktī</string>
+  <string name="date_this_morning">Šorīt</string>
+  <string name="date_this_afternoon">Šopēcpusdien</string>
+  <string name="date_this_evening">Šovakar</string>
+  <string name="date_yesterday_morning">Vakar no rīta</string>
+  <string name="date_yesterday_afternoon">Vakar pēcpusdienā</string>
+  <string name="date_yesterday_evening">Vakar vakarā</string>
+  <string name="date_pick_range">Izvēlēties datumus…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Noņemt datuma filtru</string>
+  <string name="date_from_words">%1$s, no jūsu meklēšanas vārdiem</string>
+  <string name="date_picker_title">Izvēlieties pirmo un pēdējo dienu</string>
+  <string name="date_picker_ok">Lietot</string>
+  <plurals name="date_past_days">
+    <item quantity="zero">Pēdējās %d dienas</item>
+    <item quantity="one">Pēdējā %d diena</item>
+    <item quantity="other">Pēdējās %d dienas</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="zero">Pēdējās %d nedēļas</item>
+    <item quantity="one">Pēdējā %d nedēļa</item>
+    <item quantity="other">Pēdējās %d nedēļas</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="zero">Pēdējie %d mēneši</item>
+    <item quantity="one">Pēdējais %d mēnesis</item>
+    <item quantity="other">Pēdējie %d mēneši</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="zero">Pēdējie %d gadi</item>
+    <item quantity="one">Pēdējais %d gads</item>
+    <item quantity="other">Pēdējie %d gadi</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="zero">Pirms %d dienām</item>
+    <item quantity="one">Pirms %d dienas</item>
+    <item quantity="other">Pirms %d dienām</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="zero">Pirms %d nedēļām</item>
+    <item quantity="one">Pirms %d nedēļas</item>
+    <item quantity="other">Pirms %d nedēļām</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="zero">Pirms %d mēnešiem</item>
+    <item quantity="one">Pirms %d mēneša</item>
+    <item quantity="other">Pirms %d mēnešiem</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="zero">Pirms %d gadiem</item>
+    <item quantity="one">Pirms %d gada</item>
+    <item quantity="other">Pirms %d gadiem</item>
+  </plurals>
+  <string name="action_select">Atlasīt</string>
+  <plurals name="select_count">
+    <item quantity="zero">Atlasīti: %d</item>
+    <item quantity="one">Atlasīts: %d</item>
+    <item quantity="other">Atlasīti: %d</item>
+  </plurals>
+  <string name="select_all">Atlasīt visus</string>
+  <string name="select_none">Neatlasīt nevienu</string>
+  <string name="select_exit">Pārtraukt atlasi</string>
+  <string name="select_share_limit">Vienlaikus varat kopīgot līdz %d failiem.</string>
+  <string name="sensitive_share_body_many">Daži no šiem vienumiem ir atzīmēti kā sensitīvi. Saņēmējs tos varēs saglabāt un pārsūtīt tālāk.</string>
+  <string name="sensitive_copy_body_many">Daži no šiem vienumiem ir atzīmēti kā sensitīvi. Viss, kur tos ielīmēsiet, saņems pašus failus.</string>
+  <string name="snack_marked_sensitive_many">Atzīmēti kā sensitīvi. Tagad tie ir paslēpti no rezultātiem.</string>
+  <string name="snack_unmarked_sensitive_many">Atzīmes noņemtas. Tie atkal var parādīties rezultātos.</string>
+  <string name="nothing_in_dates">Laikposmā %1$s nekas netika atrasts. Mēģiniet citu datumu.</string>
+  <string name="pack_speech_lg_name">Runa lugandas valodā</string>
+  <string name="pack_speech_nyn_name">Runa ruņankoles valodā</string>
+  <string name="pack_speech_ach_name">Runa ačoli valodā</string>
+  <string name="pack_speech_sw_name">Runa svahili valodā</string>
+  <string name="pack_speech_xog_name">Runa lusogas valodā (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Ruņankole</string>
+  <string name="speech_language_ach">Ačoli</string>
+  <string name="speech_language_sw">Svahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Atrod pateikto %1$s balss ziņās un video, ko angļu valodas runas meklēšana nespēj nolasīt. Mūsu testos īstā balss ziņa bija pirmā %2$d %% gadījumu salīdzinājumā ar %3$d %% bez tā.</string>
+  <string name="pack_speech_language_cost">Lasa ne-angļu runu otru reizi, tāpēc šo failu lasīšana ilgst vairāk, un rezultāts nav ideāls: rēķinieties ar dažiem kļūdainiem vārdiem. Angļu runa tiek lasīta tieši tāpat kā iepriekš. Viena runas valoda vienlaikus; papildu atmiņu izmanto tikai darba laikā.</string>
+  <string name="switch_on">Ieslēgts</string>
+  <string name="switch_off">Izslēgts</string>
+  <string name="language_title">Izvēlieties savu valodu</string>
+  <string name="language_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ekrāni būs šajā valodā. To var mainīt vēlāk Iestatījumos.</string>
+  <string name="language_system">Tālruņa valoda</string>
+  <string name="language_system_hint">Atbilst jūsu tālruņa iestatījumiem</string>
+  <string name="language_preview">Priekšskatījums</string>
+  <string name="settings_language">Valoda</string>
+  <plurals name="search_status_so_far">
+    <item quantity="zero">Līdz šim %1$d · nozīme pēc mirkļa</item>
+    <item quantity="one">Līdz šim %1$d · nozīme pēc mirkļa</item>
+    <item quantity="other">Līdz šim %1$d · nozīme pēc mirkļa</item>
+  </plurals>
+  <string name="search_status_words">Vārdi tagad · nozīme pēc mirkļa</string>
+  <plurals name="search_status_found">
+    <item quantity="zero">Atrasti: %1$d</item>
+    <item quantity="one">Atrasts: %1$d</item>
+    <item quantity="other">Atrasti: %1$d</item>
+  </plurals>
+  <string name="action_share_file">Kopīgot %1$s</string>
+  <string name="action_copy_file">Kopēt %1$s</string>
+  <string name="preview_hidden_words">Izskatās privāti · pieskarieties, lai redzētu</string>
+  <string name="preview_checking_words">Pārbauda · pieskarieties, lai redzētu</string>
+  <string name="filter_group">Kurus failus rādīt</string>
+  <string name="typing_learning">Vēl mācās: %1$s no %2$s · var parādīties vairāk rezultātu</string>
+  <string name="typing_learning_charger">Vēl mācās: %1$s no %2$s · pārējais uzlādes laikā</string>
+  <string name="typing_learning_paused">Līdz šim apgūti %1$s no %2$s · var parādīties vairāk rezultātu</string>
+  <string name="settings_colours">Krāsas</string>
+  <string name="colours_sunlight">Saules gaisma</string>
+  <string name="colours_sunlight_hint">Silts papīrs un viens dzeltens tonis, viegli lasāms spilgtā saulē.</string>
+  <string name="colours_wallpaper">Fona attēla krāsas</string>
+  <string name="colours_wallpaper_hint">Pārņem krāsas no jūsu fona attēla un mainās kopā ar to.</string>
+  <string name="settings_brightness">Gaišs vai tumšs</string>
+  <string name="strip_group">Video kadri ap %1$s</string>
+  <string name="strip_open_at">Atvērt video pie %1$s</string>
+  <string name="strip_open_at_match">Atvērt video pie %1$s, sakritības brīdī</string>
+  <string name="strip_peek_label">Rādīt kadrus ap šo mirkli</string>
+  <string name="strip_peek_around">Ap %1$s</string>
+  <string name="strip_peek_hint">Pieskarieties attēlam, lai atvērtu video tajā vietā.</string>
+</resources>

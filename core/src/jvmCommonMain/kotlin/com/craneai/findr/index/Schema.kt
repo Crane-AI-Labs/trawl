@@ -54,6 +54,22 @@ object Schema {
     END
     """
 
+  val COMPRESSION_DICTS_DDL: String = """
+    CREATE TABLE IF NOT EXISTS compression_dicts(
+      dict_id INTEGER PRIMARY KEY,
+      created_at INTEGER NOT NULL,
+      sample_count INTEGER NOT NULL,
+      bytes BLOB NOT NULL
+    )
+    """.trimIndent()
+
+  val SEGMENT_TEXT_DDL: String = """
+    CREATE TABLE IF NOT EXISTS segment_text(
+      segment_id INTEGER PRIMARY KEY REFERENCES segments(id) ON DELETE CASCADE,
+      body_zstd BLOB NOT NULL
+    )
+    """.trimIndent()
+
   /** Additive v9 partial and range indexes (used in both [CREATE] and migration 8 -> 9). */
   private val V9_INDEXES: List<String> = listOf(
     "CREATE INDEX IF NOT EXISTS files_volume_uri ON files(volume, uri)",
@@ -177,6 +193,8 @@ object Schema {
     , marks TEXT)
     """,
     "CREATE INDEX segments_file ON segments(file)",
+    COMPRESSION_DICTS_DDL,
+    SEGMENT_TEXT_DDL,
     "CREATE VIRTUAL TABLE fts USING fts5(name, body, tokenize = '$FTS_TOKENIZER')",
     FTS_FOLD_CREATE,
     "CREATE VIRTUAL TABLE sees_fts USING fts5(body, tokenize = '$SEES_FTS_TOKENIZER')",
@@ -299,6 +317,10 @@ object Schema {
     const val RULES_FINGERPRINT = "rules_fingerprint"
     /** Highest `fts` rowid backfilled into `fts_fold` after a v9 -> v10 upgrade; absent once backfill is complete. */
     const val FTS_FOLD_CURSOR = "fts_fold_backfill_cursor"
+    /** Active `compression_dicts.dict_id` used for new compressed `segment_text` writes (1 = bundled generic dict, 2+ = on-device personal dict). */
+    const val ACTIVE_DICT_ID = "active_dict_id"
+    /** `'1'` once `fts` has been explicitly migrated to contentless FTS5 (`content=''`); absent/0 on standard dual-read indexes. */
+    const val CONTENTLESS_FTS = "contentless_fts"
     fun mediaVersion(volume: String) = "ms_version:$volume"
     fun mediaGeneration(volume: String) = "ms_generation:$volume"
   }

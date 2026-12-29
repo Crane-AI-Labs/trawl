@@ -1,0 +1,920 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Документ</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Фотографија</string>
+  <string name="kind_screenshot">Снимак екрана</string>
+  <string name="kind_video">Видео</string>
+  <string name="kind_audio">Аудио</string>
+  <string name="kind_other">Датотека</string>
+  <string name="filter_all">Све</string>
+  <string name="filter_photos">Фотографије</string>
+  <string name="filter_screenshots">Снимци екрана</string>
+  <string name="filter_videos">Видео-снимци</string>
+  <string name="filter_documents">Документи</string>
+  <string name="filter_audio">Аудио</string>
+  <string name="kind_plural_screenshots">Снимци екрана</string>
+  <string name="kind_plural_photos">Фотографије</string>
+  <string name="kind_plural_documents">Документи и PDF-ови</string>
+  <string name="kind_plural_videos">Видео-снимци</string>
+  <string name="kind_plural_audio">Аудио</string>
+  <string name="section_photos_videos">Фотографије и видео-снимци</string>
+  <string name="section_documents_text">Документи и текст</string>
+  <string name="section_recent_documents">Недавни документи</string>
+  <string name="section_recent_photos_videos">Недавне фотографије и видео-снимци</string>
+  <string name="badge_page">стр. %1$d</string>
+  <string name="badge_at_time">на %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d страна</item>
+    <item quantity="few">%d стране</item>
+    <item quantity="other">%d страна</item>
+  </plurals>
+  <string name="action_open">Отвори</string>
+  <string name="action_share">Подели</string>
+  <string name="action_copy">Копирај</string>
+  <string name="action_show_folder">Прикажи у фасцикли</string>
+  <string name="action_more">Више радњи</string>
+  <string name="snack_copied">Копирано</string>
+  <string name="meter_title_not_started">Читање још није почело</string>
+  <string name="meter_title_scanning">Прегледање телефона</string>
+  <string name="meter_title_indexing">Упознавање датотека</string>
+  <string name="meter_title_needs_models">Чекање модела за претрагу</string>
+  <string name="meter_title_up_to_date">Све је ажурно</string>
+  <string name="meter_title_error">Нешто је пошло наопако</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ће почети чим буде могао да види ваше датотеке.</string>
+  <string name="meter_sub_scanning">До сада пронађено датотека: %1$s.</string>
+  <string name="meter_sub_names_first">Прво називи и речи, тако да већ можете да претражујете.</string>
+  <string name="meter_sub_progress_eta">Обрађено %1$s од %2$s · преостало око %3$s</string>
+  <string name="meter_sub_progress_estimating">Обрађено %1$s од %2$s · процена преосталог времена</string>
+  <string name="meter_sub_needs_charger">Сада раде називи и речи. Претрага по значењу почиње на пуњачу.</string>
+  <string name="meter_sub_needs_models">Називи и речи већ раде. Значење почиње чим модели буду на телефону.</string>
+  <string name="meter_sub_reembed">Ажурирање фотографија за нови модел: %1$s од %2$s. Претрага и даље ради.</string>
+  <string name="meter_sub_reembed_eta">Ажурирање фотографија за нови модел: %1$s од %2$s · преостало око %3$s</string>
+  <string name="meter_sub_reembed_battery">Ажурирање фотографија за нови модел: %1$s од %2$s. Остатак се наставља на пуњачу.</string>
+  <string name="meter_sub_light_reading">Брз преглед фотографија за претрагу. Пун квалитет се завршава на пуњачу.</string>
+  <string name="meter_sub_light_done">Све се сада може претраживати. Пун квалитет се завршава на пуњачу.</string>
+  <string name="meter_sub_paused">Обрађено %1$s од %2$s. Претрага и даље ради.</string>
+  <string name="meter_sub_up_to_date">Датотека спремних за претрагу: %1$s.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">Датотека спремних за претрагу: %1$s. %2$d није могла да се прочита, али је и даље можете наћи по називу.</item>
+    <item quantity="few">Датотека спремних за претрагу: %1$s. %2$d нису могле да се прочитају, али их и даље можете наћи по називу.</item>
+    <item quantity="other">Датотека спремних за претрагу: %1$s. %2$d није могло да се прочита, али их и даље можете наћи по називу.</item>
+  </plurals>
+  <string name="meter_sub_error">Додирните за детаље.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d процената обрађено.</string>
+  <string name="meter_open_details">Прикажи детаље читања</string>
+  <string name="pause_not_charging">Чека се пуњач</string>
+  <string name="pause_not_charging_detail">Читање свега у пуном квалитету троши доста батерије, па <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> тај део ради док се телефон пуни. Претрага у међувремену ради.</string>
+  <string name="pause_too_hot">Хлађење</string>
+  <string name="pause_too_hot_detail">Телефон је загрејан, па <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> прави паузу да би га заштитио. Наставиће сам чим се телефон охлади.</string>
+  <string name="pause_battery_low">Батерија је при крају</string>
+  <string name="pause_battery_low_detail">Батерија је испод 30%%, па <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> чита само називе и речи да сачува преостало. Наставиће сам чим се телефон стави на пуњач.</string>
+  <string name="pause_user">Паузирали сте</string>
+  <string name="pause_user_detail">Читање је паузирано. Претрага и даље ради над оним што је <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> до сада научио.</string>
+  <string name="pause_no_permission">Потребан је приступ датотекама</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> не може да види ваше датотеке док не дозволите приступ свим датотекама. Он их само чита и никада ништа не мења.</string>
+  <string name="pause_storage_low">Меморија телефона је скоро пуна</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> треба мало простора за свој индекс. Ослободите мало места и наставиће сам.</string>
+  <string name="action_pause">Паузирај</string>
+  <string name="action_resume">Настави</string>
+  <string name="action_read_on_battery">Ипак читај на батерији</string>
+  <string name="action_allow_access">Дозволи приступ</string>
+  <string name="action_free_space">Ослободи простор</string>
+  <string name="action_retry">Покушај поново</string>
+  <string name="eta_under_minute">мање од минута</string>
+  <string name="eta_minutes">%d мин</string>
+  <string name="eta_hours_single">%d ч</string>
+  <string name="eta_hours_range">%1$d до %2$d ч</string>
+  <string name="eta_while_charging">%1$s на пуњачу</string>
+  <string name="sheet_title">Читање ваших датотека</string>
+  <string name="sheet_detail_up_to_date">Свака датотека коју <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> може да види је спремна. Нове се додају чим се појаве.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> прави списак ваших датотека. Ово траје минут или два.</string>
+  <string name="sheet_detail_light_on_battery">Називи и речи се читају одмах, а фотографије добијају брз преглед, тако да претрага већ ради. Пун квалитет, који даје најбоља поклапања, завршава се док се телефон пуни.</string>
+  <string name="sheet_detail_needs_charger">Називи и речи се читају одмах, тако да претрага већ ради. Разумевање садржаја фотографија и докумената почиње када се телефон стави на пуњач.</string>
+  <string name="sheet_detail_needs_models">Називи и речи се читају одмах, тако да претрага већ ради. Разумевање садржаја фотографија и докумената почиње чим модели за претрагу буду на телефону. Пуњење га неће покренути пре тога.</string>
+  <string name="sheet_detail_indexing">Називи и речи долазе први, тако да претрага ради готово одмах. Разумевање садржаја фотографија и докумената траје дуже и најбоље је да се обави преко ноћи на пуњачу.</string>
+  <string name="sheet_detail_error">Читање се неочекивано зауставило. Ваши ранији резултати су безбедни.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> још није почео са читањем.</string>
+  <string name="sheet_by_kind">По врсти датотеке</string>
+  <string name="sheet_reading_now">Тренутно чита</string>
+  <string name="sheet_resumes_by_itself">Наставља самостално када се ово реши.</string>
+  <string name="level_searchable">Претраживо по називу и речима</string>
+  <string name="level_searchable_hint">Брзо. Омогућава да нађете датотеку по ономе што пише у њој.</string>
+  <string name="level_understood">Разумљиво по значењу</string>
+  <string name="level_understood_hint">Спорије. Омогућава да нађете датотеку по ономе о чему је.</string>
+  <string name="level_quicklook">Брзи преглед: фотографије и видео-снимци</string>
+  <string name="level_quicklook_hint">Брзо. Мањи модел проналази фотографије по ономе што је на њима, за претраге на енглеском. Пуни детаљи га замењују како се свака фотографија обради.</string>
+  <string name="meter_quicklook">Брзи преглед: %1$s од %3$s фотографија · Пуни детаљи: %2$s од %3$s</string>
+  <string name="level_a11y">%1$s: %2$s од %3$s</string>
+  <string name="count_of">%1$s од %2$s</string>
+  <string name="stat_time_left">Преостало време</string>
+  <string name="stat_speed">Брзина</string>
+  <string name="stat_index_size">Величина индекса</string>
+  <string name="stat_model_size">Величина модела</string>
+  <string name="stat_when_charging">Почиње на пуњачу</string>
+  <string name="stat_estimating">Рачунање</string>
+  <string name="stat_measuring">Мерење</string>
+  <string name="stat_done">Готово</string>
+  <string name="stat_rate_value">%1$s дат./ч</string>
+  <string name="onb_next">Даље</string>
+  <string name="onb_back">Назад</string>
+  <string name="onb_start">Покрени <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> тражи приступ свим датотекама пре покретања</string>
+  <string name="onb_allow_access">Дозволи приступ датотекама</string>
+  <string name="onb_page_of">Корак %1$d од %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> проналази ваше документе, фотографије и снимке екрана по ономе што пише и шта се види на њима.</string>
+  <string name="welcome_point_ai_body">Вештачка интелигенција која разуме ваше датотеке ради на овом телефону. Ништа се не шаље на сервер.</string>
+  <string name="welcome_point_reads_title">Само чита ваше датотеке</string>
+  <string name="welcome_point_reads_body">Никада ништа не мења, не премешта нити брише. У сваком тренутку можете обрисати све што је научио.</string>
+  <string name="onb_choose_folders">Изабери фасцикле</string>
+  <string name="onb1_eyebrow">Приватно по замисли</string>
+  <string name="onb1_title">Ваше датотеке никада не напуштају овај телефон.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> проналази документе, PDF-ове, снимке екрана, фотографије, мимове и видео-снимке по ономе што пишу и показују. Све се дешава овде, на овом телефону.</string>
+  <string name="onb1_point_internet_title">Без дозволе за интернет</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> уопште не може да се повеже на интернет. Сам Android му не дозвољава да било шта пошаље напоље.</string>
+  <string name="onb1_point_model_title">ВИ живи на вашем телефону</string>
+  <string name="onb1_point_model_body">Модел који разуме ваше датотеке, EmbeddingGemma 2 компаније Google, ради на овом телефону. Ништа се не шаље на сервер ради обраде.</string>
+  <string name="onb1_point_delete_title">Ви имате контролу</string>
+  <string name="onb1_point_delete_body">Прескочите било коју фасциклу или обришите све што је <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> научио, кад год пожелите.</string>
+  <string name="onb2_eyebrow">Шта следи</string>
+  <string name="onb2_title">Претрага ради за неколико минута. Разумевање траје једну ноћ.</string>
+  <string name="onb2_step1_title">За неколико минута</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> прави списак ваших датотека и учи њихове називе и речи у њима. Можете претраживати одмах.</string>
+  <string name="onb2_step2_title">Током наредних сати</string>
+  <string name="onb2_step2_body">Затим учи о чему је свака фотографија и документ, па претрага попут „рачун за школарину“ налази прави документ чак и када тих речи нема у њему. То је спор посао за телефон.</string>
+  <string name="onb2_step3_title">Углавном док се пуни</string>
+  <string name="onb2_step3_body">Да би сачувао батерију, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> спорији део ради на пуњачу. Оставите га на пуњачу једну ноћ. Можете пратити напредак, паузирати или променити ово у било ком тренутку.</string>
+  <string name="onb3_eyebrow">Две дозволе</string>
+  <string name="onb3_title">Дозволите апликацији <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> да види ваше датотеке</string>
+  <string name="onb3_files_title">Приступ свим датотекама</string>
+  <string name="onb3_files_body">Потребно да би видео датотеке у свим фасциклама, као што су WhatsApp документи. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> само чита. Никада ништа не мења, не премешта нити брише.</string>
+  <string name="onb3_files_action">Отвори подешавања</string>
+  <string name="onb3_files_granted">Дозвољено</string>
+  <string name="onb3_files_hint">На листи која се отвори укључите „Дозволи приступ за управљање свим датотекама“, па се вратите.</string>
+  <string name="onb3_notif_title">Обавештења (опционо)</string>
+  <string name="onb3_notif_body">Само да би вам <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> јавио када заврши читање. Ништа друго.</string>
+  <string name="onb3_notif_action">Дозволи</string>
+  <string name="onb3_notif_granted">Дозвољено</string>
+  <string name="onb4_eyebrow">Опциони додаци</string>
+  <string name="onb4_title">Додати додатке?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ради и без њих. Сваки побољшава једну ствар. Сваки је датотека коју копирате у Преузимања, јер <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> никада не излази на интернет.</string>
+  <string name="onb4_add">Додај</string>
+  <string name="onb4_not_now">Не сада</string>
+  <string name="onb4_added">Додато</string>
+  <string name="onb4_skipped">Прескочено. Можете додати касније.</string>
+  <string name="onb4_footer">Ово можете променити касније у Подешавања → Додаци.</string>
+  <string name="search_hint">Претражите датотеке</string>
+  <string name="search_hint_a11y">Претражите датотеке по ономе што пишу или показују</string>
+  <string name="search_clear">Обриши претрагу</string>
+  <string name="search_searching">Претраживање</string>
+  <string name="search_settings">Подешавања</string>
+  <string name="search_nothing_title">Ништа није пронађено</string>
+  <string name="search_nothing_body">Ниједна датотека не одговара упиту „%1$s“.</string>
+  <string name="search_nothing_try_all">Покушајте са мање или другачијим речима, или претражите Све.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> још увек учи ваше датотеке, па се ово може променити. Покушајте поново мало касније.</string>
+  <string name="search_repairing_note">Претрага се сама поправља. Називи и речи и даље раде; претрага по значењу се враћа за неколико минута.</string>
+  <string name="search_incomplete_note">Називи и речи већ раде. Претрага по значењу се још учи, па се може појавити још резултата.</string>
+  <string name="search_incomplete_note_charger">Називи и речи већ раде. Претрага по значењу (на пример „мотор“ за фотографију мотора) почиње када се телефон пуни.</string>
+  <string name="search_weak_toggle">Слабија поклапања (%1$d)</string>
+  <string name="search_weak_only">Нема јаких поклапања. Ово су најближа.</string>
+  <string name="search_weak_expand">Прикажи слабија поклапања</string>
+  <string name="search_weak_collapse">Сакриј слабија поклапања</string>
+  <string name="search_fresh_title">Још нема ничега за приказ</string>
+  <string name="search_fresh_body">Чим <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> види ваше датотеке, најновије ће се појавити овде. Укуцајте изнад да бисте претраживали.</string>
+  <string name="search_recent_empty_filter">Још нема датотека ове врсте.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> још не може да види ваше датотеке</string>
+  <string name="access_banner_body">Дозволите приступ свим датотекама да би могао да их чита. Никада ништа не мења.</string>
+  <string name="snack_no_app">Ниједна апликација на овом телефону не може да отвори ову датотеку.</string>
+  <string name="snack_sample">Ово је пример датотеке, па не може да се отвори.</string>
+  <string name="settings_title">Подешавања</string>
+  <string name="settings_back">Назад</string>
+  <string name="settings_section_reading">Читање</string>
+  <string name="learn_speed_title">Брзина учења</string>
+  <string name="learn_gentle">Лагано</string>
+  <string name="learn_gentle_hint">Чита само на пуњачу, са мање нити. Најмања потрошња батерије и загревање; све ново чека пуњач.</string>
+  <string name="learn_balanced">Уравнотежено</string>
+  <string name="learn_balanced_hint">Уобичајен начин. На пуњачу чита целу галерију; на батерији раде само нове датотеке и брзи преглед.</string>
+  <string name="learn_fast">Брзо</string>
+  <string name="learn_fast_hint">Чита све и на батерији и чека само док користите другу апликацију. Брже завршава, троши више батерије и више греје телефон.</string>
+  <string name="settings_section_kinds">Шта да чита</string>
+  <string name="settings_recordings">Гласовне поруке и снимци</string>
+  <string name="settings_recordings_hint">Чита изговорено и звукове да бисте могли да их претражујете.</string>
+  <string name="settings_deeper">Дубља претрага звука (споро): музика и други звуци</string>
+  <string name="settings_deeper_hint">Проналази звукове по томе како звуче, не само по речима. Потребно је око 15 секунди обраде по минуту звука на слабијем телефону.</string>
+  <string name="settings_section_addons">Додаци</string>
+  <string name="addons_intro">Опциони додаци који побољшавају претрагу. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> никада не излази на интернет, па сваки додатак прво копирате у Преузимања. Све остаје на овом телефону.</string>
+  <string name="addons_status_not_added">Није додато</string>
+  <string name="addons_status_adding">Додавање</string>
+  <string name="addons_status_added">Додато</string>
+  <string name="addons_status_soon">Ускоро</string>
+  <string name="addons_size">Величина: %1$s</string>
+  <string name="addons_add">Додај</string>
+  <string name="addons_add_with_size">Додај (%1$s)</string>
+  <string name="addons_remove">Уклони, ослобађа %1$s</string>
+  <string name="addons_on">Укључено</string>
+  <string name="addons_off">Искључено</string>
+  <string name="addons_adding_pct">Провера и додавање… %1$d%%</string>
+  <string name="addons_adding">Провера и додавање…</string>
+  <string name="addons_try_again">Покушај поново</string>
+  <string name="addons_soon_hint">Још није спремно. Појавиће се овде чим буде.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> није могао да пронађе %1$s у Преузимањима. Копирајте га тамо, па покушајте поново.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> захтева приступ свим датотекама да би читао Преузимања. Укључите га, па покушајте поново.</string>
+  <string name="addons_problem_bad">Датотека у Преузимањима је оштећена или погрешна, па је <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> није употребио. Копирајте је поново, па покушајте опет.</string>
+  <string name="addons_problem_unavailable">Овај додатак још не може да се дода у овој верзији.</string>
+  <string name="addons_add_title">Додај %1$s</string>
+  <string name="addons_add_install">Инсталирај</string>
+  <string name="addons_download_browser">Преузми у прегледачу</string>
+  <string name="addons_download_return_hint">Када се датотека преузме у Преузимања, вратите се овде и додирните Инсталирај.</string>
+  <string name="addons_no_browser">Није пронађен прегледач за отварање линка за преузимање.</string>
+  <string name="addons_remove_title">Уклонити %1$s?</string>
+  <string name="addons_remove_body">Ово ослобађа %1$s и искључује додатак. Речи и значења које је <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> већ научио остају док се те датотеке поново не прочитају. Можете га вратити у сваком тренутку.</string>
+  <string name="addons_remove_confirm">Уклони</string>
+  <string name="settings_section_excluded">Прескочене фасцикле</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> неће читати ништа унутар ових фасцикли.</string>
+  <string name="settings_excluded_empty">Нема их. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> чита сваку фасциклу коју може да види.</string>
+  <string name="settings_excluded_remove">Престани да прескачеш %1$s</string>
+  <string name="settings_excluded_bad">Та фасцикла не може да се изабере одавде. Изаберите фасциклу у главној меморији телефона.</string>
+  <string name="onb_scope_eyebrow">Ваш избор</string>
+  <string name="scope_title">Шта да <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> претражује?</string>
+  <string name="scope_intro">Искључите све што не желите да се појављује у претрази. Те датотеке одмах нестају из претраге, а враћају се ако их поново укључите.</string>
+  <string name="scope_counts_unknown">Број датотека се приказује чим <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> буде могао да их види.</string>
+  <string name="scope_private">Скривене фасцикле, фасцикле са ознаком .nomedia и приватне фасцикле других апликација се никада не читају.</string>
+  <string name="scope_added_title">Фасцикле које сте додали</string>
+  <string name="scope_add">Додај фасциклу</string>
+  <string name="scope_added_remove">Престани да претражујеш %1$s</string>
+  <string name="scope_exclude">Изузми фасциклу</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d датотека је била превелика за меморију овог телефона, па је изостављена. Све остало може да се претражује.</item>
+    <item quantity="few">%1$d датотеке су биле превелике за меморију овог телефона, па су изостављене. Све остало може да се претражује.</item>
+    <item quantity="other">%1$d датотека је било превелико за меморију овог телефона, па су изостављене. Све остало може да се претражује.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d датотека није могла да се прочита (оштећена је или формат који овај телефон не може да отвори). И даље можете да је нађете по називу.</item>
+    <item quantity="few">%1$d датотеке нису могле да се прочитају (оштећене су или формат који овај телефон не може да отвори). И даље можете да их нађете по називу.</item>
+    <item quantity="other">%1$d датотека није могло да се прочита (оштећене су или формат који овај телефон не може да отвори). И даље можете да их нађете по називу.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s датотека</item>
+    <item quantity="few">%1$s датотеке</item>
+    <item quantity="other">%1$s датотека</item>
+  </plurals>
+  <string name="scope_group_camera">Камера</string>
+  <string name="scope_group_screenshots">Снимци екрана</string>
+  <string name="scope_group_whatsapp_images">WhatsApp слике</string>
+  <string name="scope_group_whatsapp_video">WhatsApp видео-снимци</string>
+  <string name="scope_group_whatsapp_documents">WhatsApp документи</string>
+  <string name="scope_group_whatsapp_voice">WhatsApp гласовне поруке</string>
+  <string name="scope_group_whatsapp_status">WhatsApp статус</string>
+  <string name="scope_group_downloads">Преузимања</string>
+  <string name="scope_group_documents">Документи</string>
+  <string name="scope_group_music">Музика и снимци</string>
+  <string name="scope_group_other">Остале фасцикле</string>
+  <string name="settings_section_storage">Заузети простор</string>
+  <string name="settings_storage_index">Индекс претраге</string>
+  <string name="settings_storage_model">ВИ модел</string>
+  <string name="settings_delete">Обриши све што <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> зна</string>
+  <string name="settings_delete_hint">Брише све што је <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> прочитао из ваших датотека и привремене датотеке. Ваше датотеке остају нетакнуте.</string>
+  <string name="settings_delete_title">Обрисати све што <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> зна?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> сада брише свој индекс ваших датотека: њихове називе, речи у документима, текст прочитан са фотографија и снимака екрана, говор записан из видео-снимака и гласовних порука, као и оно што је његова ВИ забележила о свакој датотеци. Бришу се и привремене датотеке и извештаји о проблемима.\n\nВаше датотеке остају нетакнуте. Подешавања остају, укључујући фасцикле које сте прескочили.\n\n<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> затим престаје са читањем. Претрага остаје празна док не додирнете Настави.</string>
+  <string name="settings_delete_done">Обрисано %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> је паузиран док не додирнете Настави.</string>
+  <string name="settings_storage_model_hint">Потребно за претрагу по значењу.</string>
+  <string name="settings_storage_index_hint">База података и њен дневник.</string>
+  <string name="settings_storage_estimate">Када се прочитају све датотеке</string>
+  <string name="settings_storage_estimate_value">Око %1$s</string>
+  <string name="settings_storage_memory">Меморија током претраге</string>
+  <string name="settings_storage_memory_hint">Користи се само док је <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> отворен. Око %1$s када се прочитају све датотеке.</string>
+  <string name="settings_storage_remove">Уклони</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> никада не користи мобилне податке: нема приступ интернету.</string>
+  <string name="settings_delete_confirm">Обриши</string>
+  <string name="settings_cancel">Откажи</string>
+  <string name="settings_section_appearance">Изглед</string>
+  <string name="settings_theme_system">Системска</string>
+  <string name="settings_theme_light">Светла</string>
+  <string name="settings_theme_dark">Тамна</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> се неочекивано зауставио. Послати извештај да помогнете у исправци?</string>
+  <string name="report_card_body">Извештај не садржи називе датотека, претраге нити текст из ваших датотека. Прво га прочитате, а ништа се не шаље док не притиснете Пошаљи у својој апликацији за имејл.</string>
+  <string name="report_send">Пошаљи</string>
+  <string name="report_not_now">Не сада</string>
+  <string name="report_view">Прикажи извештај</string>
+  <string name="report_close">Затвори</string>
+  <string name="report_send_email">Пошаљи имејлом</string>
+  <string name="report_send_whatsapp">Пошаљи преко WhatsApp-а</string>
+  <string name="report_send_whatsapp_file">Пошаљи цео извештај преко WhatsApp-а</string>
+  <string name="report_no_email">На овом телефону није пронађена апликација за имејл. Користите Прикажи извештај да га прочитате или инсталирајте апликацију за имејл.</string>
+  <string name="report_no_whatsapp">Није могуће отворити WhatsApp.</string>
+  <string name="report_building">Припрема извештаја…</string>
+  <string name="report_dialog_title">Извештај о проблему</string>
+  <string name="report_dialog_hint">Ово је све што би било послато. Ваше датотеке, фасцикле и претраге нису у њему.</string>
+  <string name="settings_section_report">Пријави проблем</string>
+  <string name="settings_report_hint">Отвара вашу апликацију за имејл са спремним извештајем. Садржи податке о телефону, верзију апликације <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> и грешке које је <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> забележио, без назива датотека, претрага и текста из датотека. Прво га прегледате и ништа се не шаље док тамо не притиснете Пошаљи.</string>
+  <string name="settings_report_note">Шта је пошло наопако? (опционо)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> чува највише 10 извештаја на овом телефону, око 100 KB. Опција „Обриши све што <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> зна“ их уклања.</string>
+  <string name="settings_section_about">О апликацији</string>
+  <string name="settings_about_version">Верзија %1$s</string>
+  <string name="settings_about_model">Претрагу покреће EmbeddingGemma 2 компаније Google (Apache 2.0), у потпуности на овом телефону.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> нема дозволу за интернет. Ваше датотеке и оно што научи из њих никада не напуштају телефон.</string>
+  <string name="settings_about_maker">Направио Crane AI Labs.</string>
+  <string name="settings_check_updates">Провери ажурирања</string>
+  <string name="settings_check_updates_hint">Отвара страницу за преузимање у вашем прегледачу.</string>
+  <string name="settings_licences">Лиценце и заслуге</string>
+  <string name="licences_title">Лиценце и заслуге</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> се ослања на пројекте у наставку. Ова обавештења захтевају лиценце, а то је и наш начин да кажемо хвала.</string>
+  <string name="licences_section_required">Обавештења</string>
+  <string name="licences_section_components">Све остало у апликацији <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Пуни текстови лиценци</string>
+  <string name="licences_show">Прикажи цео текст</string>
+  <string name="licences_hide">Сакриј цео текст</string>
+  <string name="settings_close">Затвори</string>
+  <string name="section_apps">Апликације</string>
+  <string name="app_badge_label">Апликација</string>
+  <string name="app_open_failed">Није могуће отворити %1$s.</string>
+  <string name="bg_title">Овај телефон паузира апликације</string>
+  <string name="bg_body">Неки телефони, укључујући овај, паузирају апликације када је екран искључен, па <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> учи док је отворен. За велику галерију користите Настави учење преко ноћи на пуњачу.</string>
+  <string name="bg_open">Отвори подешавања телефона</string>
+  <string name="bg_settings_section">На овом телефону</string>
+  <string name="bg_settings_hint">Неки телефони, укључујући овај, паузирају апликације када је екран искључен, па <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> учи док је отворен. За велику галерију користите Настави учење на пуњачу. Подешавање телефона испод само омогућава да се апликација поново покрене након рестарта.</string>
+  <string name="bgs_title">Samsung може зауставити ову апликацију ноћу</string>
+  <string name="bgs_body">Samsung телефони могу да успавају или затворе апликације током ноћи, па <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> престане да учи ваше датотеке. У одељку Батерија изаберите Неограничено за <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Отвори подешавања батерије</string>
+  <string name="bgx_title">Дозволите апликацији <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> да чита и када је не користите</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> чита ваше датотеке у позадини и зауставља се чим користите другу апликацију. Ово само спречава Android да је успава.</string>
+  <string name="bgx_allow">Дозволи читање у позадини</string>
+  <string name="bgx_not_now">Не сада</string>
+  <string name="bgx_granted">Дозвољено. Android је неће успављивати.</string>
+  <string name="bgx_denied">Није дозвољено. Ово можете променити касније у Подешавањима.</string>
+  <string name="bgx_page_hint">На страници која се отвори изаберите „Неограничено“ (на неким телефонима „Није оптимизовано“), па се вратите.</string>
+  <string name="bento_offline_badge">ВАН МРЕЖЕ</string>
+  <string name="bento_filter_by_kind">ФИЛТРИРАЈ ПО ВРСТИ</string>
+  <string name="bento_files_offline">%1$s ДАТОТЕКА ВАН МРЕЖЕ</string>
+  <string name="bento_total_files_compact">%1$s дат.</string>
+  <string name="bento_open_filters">Отвори филтере и сортирање</string>
+  <string name="bento_close_filters">Затвори филтере</string>
+  <string name="bento_expand_search">Прошири траку за претрагу</string>
+  <string name="bento_search_placeholder_pill">Претрага</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Трака за претрагу је умањена, %1$s, %2$s. Додирните да проширите.</string>
+  <string name="bento_more_sorts">Више начина сортирања</string>
+  <string name="bento_sheet_dismiss_desc">Затвори панел са филтерима</string>
+  <string name="topics_title">Теме</string>
+  <string name="topics_subtitle">Аутоматске колекције из ваших фасцикли — без премештања датотека</string>
+  <string name="topics_header_summary">Теме: %1$s · Датотеке: %2$s</string>
+  <string name="topics_card_meta">Датотеке: %1$s · Фасцикле: %2$s</string>
+  <string name="topics_loading">Проналажење тема у вашим датотекама…</string>
+  <string name="topics_refresh">Освежи теме</string>
+  <string name="topics_empty_title">Још нема тема</string>
+  <string name="topics_empty_body">Како библиотека завршава читање датотека, сродни документи и фотографије се овде појављују аутоматски.</string>
+  <string name="clean_retry">Покушај поново</string>
+  <string name="organize_title">Организуј</string>
+  <string name="organize_subtitle">Прегледајте паметне фасцикле пре него што се било шта премести</string>
+  <string name="organize_storage_label">Меморија</string>
+  <string name="organize_strategy_smart">Паметне фасцикле</string>
+  <string name="organize_strategy_type">По врсти датотеке</string>
+  <string name="organize_strategy_date">По датуму</string>
+  <string name="organize_access_needed">Дозволите приступ свим датотекама да би <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> могао уредно да их распореди у фасцикле.</string>
+  <string name="organize_allow_access">Дозволи приступ</string>
+  <string name="organize_scanning">Припрема предлога фасцикли…</string>
+  <string name="organize_no_folders">Још нема фасцикли спремних за организовање.</string>
+  <string name="organize_nothing_to_move">Ова фасцикла већ изгледа уредно.</string>
+  <string name="organize_plan_summary">%1$s датотека у %2$s фасцикли</string>
+  <string name="organize_badge_existing">Постојећа фасцикла</string>
+  <string name="organize_badge_new">Нова фасцикла</string>
+  <string name="organize_folder_count">%1$s датотека</string>
+  <string name="organize_apply_cta">Организуј %1$s датотека</string>
+  <string name="organize_applying">Организовање…</string>
+  <string name="organize_undo">Опозови</string>
+  <string name="organize_applied_summary">Организовано датотека: %1$s.</string>
+  <string name="organize_undone_summary">Враћено датотека на претходно место: %1$s.</string>
+  <string name="datamap_title">Ваша мапа података</string>
+  <string name="datamap_counts">%1$s датотека · %2$s сазвежђа</string>
+  <string name="datamap_controls_hint">Превуците за ротацију · Штипните за зум · Додирните звезду</string>
+  <string name="datamap_reset_view">Ресетуј приказ</string>
+  <string name="datamap_close">Затвори мапу података</string>
+  <string name="datamap_loading">Цртање ваше библиотеке…</string>
+  <string name="datamap_empty_title">Ваше небо је још мирно</string>
+  <string name="datamap_empty_body">Када се прочита више датотека, овде ће се појавити сазвежђа ваше библиотеке.</string>
+  <string name="datamap_open_file">Отвори</string>
+  <string name="datamap_all_stars">Све</string>
+  <string name="datamap_zoom_in">Увећај</string>
+  <string name="datamap_zoom_out">Умањи</string>
+  <string name="bento_tools_heading">КОЛЕКЦИЈЕ И СРЕЂИВАЊЕ</string>
+  <string name="top_clean_action">Очисти</string>
+  <string name="clean_hub_title">Очисти</string>
+  <string name="clean_hub_tab_clean">Очисти</string>
+  <string name="clean_hub_tab_organize">Организуј</string>
+  <string name="clean_hub_refresh">Скенирај поново</string>
+  <string name="clean_scanning">Тражење простора који можете ослободити…</string>
+  <string name="clean_hero_reclaim_title">Ослободите до %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">Додатне копије и стари снимци екрана спремни за преглед: %1$s</string>
+  <string name="clean_hero_large_only_title">%1$s у великим датотекама</string>
+  <string name="clean_hero_large_only_subtitle">Нису нађени дупликати — прегледајте велике датотеке (%1$s) ако вам треба простор</string>
+  <string name="clean_hero_tidy_title">Ваша меморија изгледа уредно</string>
+  <string name="clean_hero_tidy_subtitle">Нису пронађени дупликати, вишкови серијских снимака нити стари снимци екрана.</string>
+  <string name="clean_hero_cta_duplicates">Прегледај дупликате</string>
+  <string name="clean_hero_cta_similar">Прегледај сличне фотографије</string>
+  <string name="clean_hero_cta_screenshots">Прегледај старе снимке екрана</string>
+  <string name="clean_hero_cta_large">Прегледај велике датотеке</string>
+  <string name="clean_hero_cta_organize">Организуј фасцикле</string>
+  <string name="clean_bucket_exact_title">Тачни дупликати</string>
+  <string name="clean_bucket_exact_sub">Идентичне копије које заузимају додатни простор</string>
+  <string name="clean_bucket_similar_title">Сличне фотографије</string>
+  <string name="clean_bucket_similar_sub">Серијски снимци и готово исте фотографије</string>
+  <string name="clean_bucket_similar_go_note">Визуелно поређење фотографија доступно је у пуној верзији</string>
+  <string name="clean_bucket_large_title">Велике датотеке</string>
+  <string name="clean_bucket_large_sub">Датотеке од 25 MB или веће</string>
+  <string name="clean_bucket_screenshots_title">Стари снимци екрана</string>
+  <string name="clean_bucket_screenshots_sub">Снимци екрана старији од 30 дана</string>
+  <string name="clean_bucket_groups_meta">Група: %1$s · %2$s</string>
+  <string name="clean_bucket_files_meta">Датотека: %1$s · %2$s</string>
+  <string name="clean_bucket_empty">Ништа није пронађено</string>
+  <string name="clean_bucket_detail_empty">Овде више нема ничега за чишћење.</string>
+  <string name="clean_match_exact">Тачно поклапање</string>
+  <string name="clean_match_similar">%1$s%% слично</string>
+  <string name="clean_reclaim_amount">Ослободи %1$s</string>
+  <string name="clean_keep_project">ЗАДРЖИ · Датотека пројекта</string>
+  <string name="clean_keep_quality">ЗАДРЖИ · Најбољи квалитет</string>
+  <string name="clean_keep_original">ЗАДРЖИ · Оригинал</string>
+  <string name="clean_keep_folder">ЗАДРЖИ · Уређена фасцикла</string>
+  <string name="clean_keep_name">ЗАДРЖИ · Оригинални назив</string>
+  <string name="clean_keep_larger">ЗАДРЖИ · Већа датотека</string>
+  <string name="clean_select_extras">Изабери вишкове</string>
+  <string name="clean_clear_selection">Очисти</string>
+  <string name="clean_trash_cta">Премести у Корпу: %1$s (%2$s)</string>
+  <string name="clean_trashing">Премештање у Корпу…</string>
+  <string name="clean_trash_confirm_title">Преместити %1$s датотека у Корпу?</string>
+  <string name="clean_trash_confirm_body">Ово ослобађа %1$s. Датотеке премештене у Корпу могу да се врате из Корпе телефона у року од 30 дана.</string>
+  <string name="clean_trash_confirm_direct_body">Ово трајно уклања %1$s датотека које не могу да користе системску Корпу. Проверите избор пре наставка.</string>
+  <string name="clean_trash_confirm_action">Премести у Корпу</string>
+  <string name="clean_trash_cancel">Откажи</string>
+  <string name="clean_trash_done">Премештено датотека у Корпу: %1$s (ослобођено %2$s).</string>
+  <string name="clean_trash_partial_error">Није могуће преместити %1$s датотека. Проверите приступ меморији и покушајте поново.</string>
+  <string name="organize_folder_label">Фасцикла</string>
+  <string name="organize_choose_folder">Изабери фасциклу</string>
+  <string name="organize_strategy_short_smart">Паметно</string>
+  <string name="organize_strategy_short_type">Врста</string>
+  <string name="organize_strategy_short_date">Датум</string>
+  <string name="clean_preview_action">Прегледај датотеку</string>
+  <string name="clean_preview_open_external">Отвори у апликацији</string>
+  <string name="clean_preview_share">Подели</string>
+  <string name="clean_preview_close">Затвори</string>
+  <string name="clean_preview_private_title">Приватна фотографија је сакривена</string>
+  <string name="clean_preview_private_reveal">Додирните да прикажете</string>
+  <string name="clean_preview_unavailable">Визуелни преглед није доступан за ову врсту датотеке.</string>
+  <string name="clean_bucket_one_group">1 група · %1$s</string>
+  <string name="clean_bucket_one_file">1 датотека · %1$s</string>
+  <string name="clean_badge_keep_short">ЗАДРЖИ</string>
+  <string name="clean_reason_project_short">Датотека пројекта</string>
+  <string name="clean_reason_quality_short">Најбољи квалитет</string>
+  <string name="clean_reason_original_short">Оригинал</string>
+  <string name="clean_reason_folder_short">Уређена фасцикла</string>
+  <string name="clean_reason_name_short">Оригинални назив</string>
+  <string name="clean_reason_larger_short">Већа датотека</string>
+  <string name="clean_compare_action">Упореди</string>
+  <string name="clean_compare_title">Упореди фотографије</string>
+  <string name="clean_compare_top_label">ГОРЕ</string>
+  <string name="clean_compare_bottom_label">ДОЛЕ</string>
+  <string name="clean_compare_copy_of">Копија %1$s од %2$s</string>
+  <string name="clean_compare_pinch_hint">Штипните за синхронизовани зум</string>
+  <string name="clean_compare_keep_top">Задржи горњу</string>
+  <string name="clean_compare_keep_bottom">Задржи доњу</string>
+  <string name="clean_compare_keep_both">Задржи обе</string>
+  <string name="clean_compare_zoom_reset">Ресетуј зум</string>
+  <string name="clean_tile_select_trash">Изабери за Корпу</string>
+  <string name="clean_tile_selected_trash">Изабрано за Корпу</string>
+  <string name="clean_section_visual_media">Фотографије и видео-снимци</string>
+  <string name="clean_section_other_files">Документи и остале датотеке</string>
+  <string name="clean_deselect_all">Поништи све</string>
+  <string name="clean_select_duplicates">Изабери дупликате</string>
+  <string name="clean_select_all">Изабери све</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> замућује прегледе који могу бити приватни. Додирните за приказ. Ово можете искључити у Подешавањима.</string>
+  <string name="models_eyebrow">Једно преузимање</string>
+  <string name="models_title">Преузмите моделе за претрагу</string>
+  <string name="models_body">Користите Wi-Fi ако можете: једна датотека од %1$d MB, преузима се једном. Називи и речи раде одмах. Претрага по значењу постаје све боља како <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> учи, а најбоља је после једне ноћи на пуњачу.</string>
+  <string name="models_get">Преузми моделе (%1$d MB)</string>
+  <string name="models_search_installed">Модел за претрагу је инсталиран.</string>
+  <string name="models_missing_packs">Модел за претрагу је инсталиран. Недостају пакети: %1$s.</string>
+  <string name="models_missing_full_bundle">Засебна преузимања за ове пакете овде нису доступна. Преузмите цео пакет да их додате.</string>
+  <string name="models_get_full_bundle">Преузми цео пакет (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Преузета датотека не може да се користи. Ваш инсталирани модел за претрагу је и даље на месту.</string>
+  <string name="models_choose">Изабери датотеку</string>
+  <string name="models_hint_choose">Већ имате датотеку? Изаберите је са телефона.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> сам додаје датотеку када се преузимање заврши, чим дозволите приступ датотекама. Или користите Изабери датотеку.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> сам додаје датотеку када се преузимање заврши. Можете почети одмах.</string>
+  <string name="models_no_browser">На овом телефону није пронађен прегледач. Пребаците датотеку на телефон на други начин, па је изаберите овде.</string>
+  <string name="models_downloading">Преузимање… до сада %1$s</string>
+  <string name="models_installing_pct">Провера и додавање модела… %1$d%%</string>
+  <string name="models_installing">Провера и додавање модела…</string>
+  <string name="models_cancel">Откажи</string>
+  <string name="models_done">Модели су инсталирани. Претрага је спремна.</string>
+  <string name="models_done_already">Модели су већ инсталирани.</string>
+  <string name="models_ok">У реду</string>
+  <string name="models_free_question">Уклонити преузету датотеку да ослободите %1$s?</string>
+  <string name="models_free_yes">Да, уклони је</string>
+  <string name="models_free_no">Не, задржи је</string>
+  <string name="models_try_again">Покушај поново</string>
+  <string name="models_refused_wrong_class">Ова датотека је за другу врсту телефона. Користите Преузми моделе да преузмете верзију за овај телефон.</string>
+  <string name="models_refused_damaged">Преузета датотека је оштећена, па је <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> није употребио. Преузмите је поново, па покушајте опет.</string>
+  <string name="models_refused_incomplete">Преузимање није завршено. Додирните дугме за преузимање поново да прегледач настави.</string>
+  <string name="models_refused_incomplete_progress">Стигло је %1$d од %2$d MB.</string>
+  <string name="models_refused_unreadable">Датотека не може да се отвори. Проверите да ли је још на телефону, па покушајте поново.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> није могао да потврди да је ова датотека аутентична, па је није употребио. Користите Преузми моделе да је преузмете поново.</string>
+  <string name="models_refused_older">Ова датотека је старија од модела који су већ на телефону, па је <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> задржао новије.</string>
+  <string name="models_refused_no_space">Нема довољно слободног простора на телефону. Ослободите око %1$d MB, па покушајте поново.</string>
+  <string name="models_refused_cancelled">Заустављено. Ништа није промењено.</string>
+  <string name="models_choice_title">Изаберите колико да преузмете</string>
+  <string name="models_choice_standard">Стандардни: %1$d MB (препоручено)</string>
+  <string name="models_choice_standard_hint">Најбоља претрага на свим језицима, говор у видео-снимцима и гласовним порукама.</string>
+  <string name="models_choice_save">Уштеда података: %1$d MB</string>
+  <string name="models_choice_save_hint">Претрага на енглеском подједнако добра; претрага фотографија на луганди и свахилију слабија; без говора у видео-снимцима и гласовним порукама. Остало можете додати касније.</string>
+  <string name="models_choice_switch_standard">Користи Стандардни (%1$d MB)</string>
+  <string name="models_choice_switch_save">Користи Уштеду података (%1$d MB)</string>
+  <string name="models_pack_title">Ваш пакет модела</string>
+  <string name="models_pack_save_body">Имате пакет Уштеда података. Претрага на енглеском је подједнако добра; претрага фотографија на луганди и свахилију је слабија, а видео-снимци и гласовне поруке се не читају за говор.</string>
+  <string name="models_pack_standard_body">Имате Стандардни пакет: најбоља претрага на свим језицима и говор у видео-снимцима и гласовним порукама.</string>
+  <string name="models_pack_upgrade_note">Додавањем Стандардног пакета <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> поново чита ваше датотеке бољим моделом. Списак датотека остаје: претрага по називу и брзи преглед фотографија и даље раде. Речи у документима и снимцима екрана, као и претрага по значењу, враћају се како се свака датотека поново прочита, најбоље док се телефон пуни.</string>
+  <string name="models_pack_get_standard">Преузми Стандардни пакет (%1$d MB)</string>
+  <string name="models_pack_upgraded">Стандардни пакет је инсталиран. Затворите <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> и отворите га поново да бисте почели да га користите. Затим ће поново прочитати ваше датотеке бољим моделом. Називи датотека и брза претрага фотографија и даље раде; речи у документима и снимцима екрана враћају се како се датотеке читају.</string>
+  <string name="models_update_title">Доступан је бољи модел</string>
+  <string name="models_update_body_reread">Додавањем овог модела <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> поново чита ваше датотеке. То се дешава док се телефон пуни, а претрага у међувремену ради.</string>
+  <string name="models_update_body_light">Додавање овог модела не захтева да <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> поново чита ваше датотеке.</string>
+  <string name="models_update_get">Преузми ажурирање (%1$d MB)</string>
+  <string name="models_update_not_now">Не сада</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> нема довољно меморије за ову радњу. Покушајте са мањом фасциклом или затворите друге апликације па покушајте поново.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> нема дозволу за приступ некој од тих датотека или фасцикли.</string>
+  <string name="err_file_missing">Нека од тих датотека је премештена или уклоњена пре него што је <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> успео да заврши.</string>
+  <string name="err_disk_full">Ова меморија је пуна. Ослободите простор и покушајте поново.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> тренутно ажурира вашу библиотеку. Сачекајте тренутак и покушајте поново.</string>
+  <string name="err_generic_action_failed">Нешто је пошло наопако. Сачекајте тренутак и покушајте поново.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Претрага говора</string>
+  <string name="pack_speech_benefit">Проналази изговорено у видео-снимцима и гласовним порукама: права датотека на првом месту у %1$d%% случајева уместо %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Додаје око %1$d секунду по минуту видеа при читању. За сада само енглески говор.</item>
+    <item quantity="few">Додаје око %1$d секунде по минуту видеа при читању. За сада само енглески говор.</item>
+    <item quantity="other">Додаје око %1$d секунди по минуту видеа при читању. За сада само енглески говор.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Брзи преглед фотографија</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Омогућава претрагу целе галерије по значењу за неколико минута уместо сати: око %1$s фотографија на сат уместо %2$d на скромнијем телефону (претраге на енглеском). Пуни детаљи се попуњавају у позадини.</item>
+    <item quantity="few">Омогућава претрагу целе галерије по значењу за неколико минута уместо сати: око %1$s фотографије на сат уместо %2$d на скромнијем телефону (претраге на енглеском). Пуни детаљи се попуњавају у позадини.</item>
+    <item quantity="other">Омогућава претрагу целе галерије по значењу за неколико минута уместо сати: око %1$s фотографија на сат уместо %2$d на скромнијем телефону (претраге на енглеском). Пуни детаљи се попуњавају у позадини.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Само претраге на енглеском: претраге на другим језицима чекају пуно читање. Пуно читање ради око %1$d%% спорије док ово траје и користи мало додатне меморије.</string>
+  <string name="pack_privacy_name">Замути потенцијално приватне прегледе</string>
+  <string name="pack_privacy_benefit">Замућује мали преглед фотографије која делује приватно (голотиња, доњи веш), па поглед преко рамена открива мање. Додирните преглед да га прикажете. Само замућује: ништа се не скрива нити премешта у резултатима.</string>
+  <string name="pack_privacy_cost">Може да погреши на обе стране, па и здравствене фотографије (осип, мајка која доји) могу бити замућене. Чита фотографије у позадини док се пуни и успорава пуно читање за око %1$d%% док ради.</string>
+  <string name="pack_privacy_recommended">Препоручено ако користите панел за брзу претрагу</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> никада не излази на интернет, па ово не може сам да преузме. Преузмите датотеку %1$s (%2$s) од Crane AI Labs и копирајте је у фасциклу Преузимања на овом телефону. Затим додирните Инсталирај: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> проверава датотеку и додаје је. После можете обрисати .zip датотеку.</string>
+  <string name="pack_how_to_add_play">Play ће преузети %1$s (%2$s) када додирнете Инсталирај. Ништа друго није потребно.</string>
+  <string name="notif_channel_name">Упознавање телефона</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> упознаје ваш телефон</string>
+  <string name="notif_getting_ready">Припрема…</string>
+  <string name="notif_reading_photo">Читање фотографије</string>
+  <string name="notif_reading_screenshot">Читање снимка екрана</string>
+  <string name="notif_reading_video">Читање видеа</string>
+  <string name="notif_reading_document">Читање документа</string>
+  <string name="notif_reading_recording">Читање снимка</string>
+  <string name="notif_reading_file">Читање датотеке</string>
+  <string name="notif_waiting_polite">Чека док користите телефон</string>
+  <string name="notif_waiting_other_app">Чека док користите другу апликацију</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Отварање индекса</string>
+  <string name="index_opening_detail">Резултати ће се појавити чим индекс буде спреман.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> није могао да отвори индекс; нови покушај</string>
+  <string name="open_problem_busy">Други задатак га користи. Покушаће поново ускоро.</string>
+  <string name="open_problem_storage_full">Меморија телефона је пуна. Покушаће поново ускоро.</string>
+  <string name="open_problem_io">Телефон није могао да га прочита. Покушаће поново ускоро.</string>
+  <string name="open_problem_memory">Телефону недостаје меморије. Покушаће поново ускоро.</string>
+  <string name="open_problem_other">Покушаће поново ускоро.</string>
+  <string name="open_problem_detail">Ваши ранији резултати су безбедни и ништа није обрисано. Покушаће поново сам, или додирните Покушај поново.</string>
+  <string name="keep_action">Настави учење сада</string>
+  <string name="keep_action_hint">Одржава екран укљученим и пригушеним, да би <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> могао да учи док не користите телефон. Најбоље на пуњачу. Телефон остаје откључан док ово ради, па користите само на сигурном месту.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> учи ваше датотеке</string>
+  <string name="keep_counts">Обрађено %1$s од %2$s датотека</string>
+  <string name="keep_time_left">Преостало време: %1$s</string>
+  <string name="keep_time_unknown">Процена колико ће ово трајати</string>
+  <string name="keep_charging">Пуни се</string>
+  <string name="keep_on_battery">Не пуни се. Иде брже на пуњачу.</string>
+  <string name="keep_unlocked">Екран остаје укључен и телефон остаје откључан док <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> учи. Оставите га само на месту коме верујете.</string>
+  <string name="keep_tap_to_stop">Додирните било где да зауставите</string>
+  <string name="keep_stop_done_title">Све је готово</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> је научио све ваше датотеке. Претрага их сада познаје.</string>
+  <string name="keep_stop_battery_title">Заустављено: батерија је при крају</string>
+  <string name="keep_stop_battery">Батерија је испод 20 процената. Прикључите пуњач, па покрените поново са екрана напретка.</string>
+  <string name="keep_stop_hot_title">Заустављено: телефон је загрејан</string>
+  <string name="keep_stop_hot">Телефон се превише загрејао, па је <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> стао да се охлади. Можете покренути поново касније.</string>
+  <string name="keep_stop_unplugged_title">Заустављено: пуњач је искључен</string>
+  <string name="keep_stop_unplugged">Поново прикључите пуњач, па покрените са екрана напретка.</string>
+  <string name="keep_stop_charger_title">Чека се пуњач</string>
+  <string name="keep_stop_charger">На батерији <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ради само лагани део и то је завршено. Прикључите пуњач, па покрените поново.</string>
+  <string name="keep_stop_paused_title">Заустављено: учење је паузирано</string>
+  <string name="keep_stop_paused">Отворите екран напретка у апликацији <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> да видите зашто и да наставите.</string>
+  <string name="keep_screen_will_sleep">Екран ће се сада сам искључити као и обично.</string>
+  <string name="keep_close">Затвори</string>
+  <string name="section_photos_videos_count">Фотографије и видео-снимци (%1$d)</string>
+  <string name="scope_add_files">Додај датотеке</string>
+  <string name="scope_added_files_one">Додата 1 фасцикла из изабраних датотека</string>
+  <string name="scope_added_files_many">Додато фасцикли из изабраних датотека: %1$d</string>
+  <string name="scope_added_files_partial">Додато фасцикли: %1$d; прескочено неподржаних или датотека из облака: %2$d.</string>
+  <string name="scope_add_files_bad">Није могуће прочитати фасциклу за те датотеке. Изаберите датотеке сачуване на овом уређају, а не ставке само у облаку.</string>
+  <string name="action_more_for_file">Више радњи за %1$s</string>
+  <string name="action_open_containing_folder">Отвори матичну фасциклу</string>
+  <string name="action_copy_file_path">Копирај путању датотеке</string>
+  <string name="action_open_with">Отвори помоћу…</string>
+  <string name="snack_path_copied">Путања датотеке је копирана</string>
+  <string name="snack_no_folder_app">Није пронађен менаџер датотека за отварање ове фасцикле.</string>
+  <string name="report_copy">Копирај извештај</string>
+  <string name="report_copied">Извештај је копиран</string>
+  <string name="player_play">Пусти</string>
+  <string name="player_pause">Паузирај</string>
+  <string name="player_rewind_10">Назад 10 секунди</string>
+  <string name="player_forward_10">Напред 10 секунди</string>
+  <string name="player_jump_match">Пређи на %1$s</string>
+  <string name="player_open_external">Отвори у апликацији</string>
+  <string name="player_error">Ова датотека не може да се пусти овде.</string>
+  <string name="player_loading">Учитавање репродукције…</string>
+  <string name="player_seek_position">Позиција репродукције</string>
+  <string name="action_preview">Преглед</string>
+  <string name="action_show_preview">Прикажи преглед</string>
+  <string name="preview_loading">Учитавање прегледа…</string>
+  <string name="preview_unavailable">Преглед није доступан за ову датотеку.</string>
+  <string name="preview_empty">Ова датотека је празна.</string>
+  <string name="preview_truncated">Приказано првих %1$d редова</string>
+  <string name="preview_bytes_truncated">Приказан је почетни део ове датотеке</string>
+  <string name="preview_rows_cols">Редова: %1$d · Колона: %2$d</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> је закључан</string>
+  <string name="lock_body">Откључајте отиском прста, лицем, PIN-ом или шаблоном телефона.</string>
+  <string name="lock_button">Откључај</string>
+  <string name="quick_device_locked">Откључајте телефон да бисте претраживали.</string>
+  <string name="lock_prompt_title">Откључај <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Користите закључавање екрана телефона</string>
+  <string name="settings_section_privacy">Приватност</string>
+  <string name="privacy_lock_title">Закључај <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Тражи отисак прста, лице, PIN или шаблон пре него што било шта прикаже.</string>
+  <string name="privacy_lock_needs_screen_lock">Прво поставите закључавање екрана на телефону (Подешавања, Безбедност). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> користи исто откључавање.</string>
+  <string name="privacy_lock_on_prompt">Укључи закључавање за <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Искључи закључавање за <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Поново закључај после</string>
+  <string name="privacy_lock_after_now">Сваки пут</string>
+  <string name="privacy_lock_after_minutes">%1$d мин</string>
+  <string name="privacy_lock_after_hint">Колико дуго <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> може да остане у позадини пре него што поново затражи откључавање. Такође се закључава када се екран искључи.</string>
+  <string name="privacy_recents_title">Сакриј <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> у недавним апликацијама</string>
+  <string name="privacy_recents_hint">Картица апликације <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> остаје празна у списку недавних апликација. Недостатак: блокирани су и снимци екрана у апликацији <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="privacy_show_title">Прикажи осетљиве резултате</string>
+  <string name="privacy_show_hint">Искључено: датотеке које означите као осетљиве и датотеке у приватним фасциклама не појављују се у резултатима ни у брзом панелу док их не откључате.</string>
+  <string name="privacy_show_prompt">Прикажи осетљиве резултате</string>
+  <string name="privacy_pin_note">Свако ко зна PIN вашег телефона може приказати осетљиве резултате. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> нема свој засебан PIN.</string>
+  <string name="privacy_no_screen_lock_note">Ваш телефон нема закључавање екрана, па свако ко га узме може отворити <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> и видети све. Поставите закључавање екрана да га заштитите.</string>
+  <string name="privacy_folders_title">Приватне фасцикле</string>
+  <string name="privacy_folders_hint">Све у приватној фасцикли третира се као осетљиво. За разлику од прескочених фасцикли, и даље се чита, па можете претраживати након откључавања.</string>
+  <string name="privacy_folders_empty">Нема приватних фасцикли.</string>
+  <string name="privacy_folders_add">Додај приватну фасциклу</string>
+  <string name="privacy_folders_bad">Та фасцикла не може бити означена као приватна. Изаберите фасциклу у главној меморији телефона.</string>
+  <string name="privacy_folders_remove">Престани да третираш %1$s као приватну</string>
+  <string name="privacy_folders_remove_prompt">Уклони ознаку приватне фасцикле</string>
+  <string name="onb_lock_title">Закључај <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (опционо)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> може да тражи отисак прста, лице, PIN или шаблон вашег телефона пре него што било шта прикаже, да неко са вашим телефоном не би могао да претражује. Ово можете променити у Подешавањима.</string>
+  <string name="onb_lock_action">Укључи закључавање</string>
+  <string name="onb_lock_on">Закључавање је укључено</string>
+  <string name="onb_lock_no_screen_lock">Ваш телефон још нема закључавање екрана. Поставите га у подешавањима телефона да бисте користили ово.</string>
+  <string name="privacy_hidden_chip">Сакривено: %1$d</string>
+  <string name="privacy_hidden_action">Прикажи</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">%1$d осетљив резултат је сакривен. Двапут додирните да откључате и прикажете га.</item>
+    <item quantity="few">%1$d осетљива резултата су сакривена. Двапут додирните да откључате и прикажете их.</item>
+    <item quantity="other">%1$d осетљивих резултата је сакривено. Двапут додирните да откључате и прикажете их.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Осетљиви резултати су приказани</string>
+  <string name="privacy_shown_action">Сакриј</string>
+  <string name="privacy_reveal_title">Прикажи осетљиве резултате</string>
+  <string name="privacy_reveal_subtitle">Користите закључавање екрана телефона</string>
+  <string name="action_mark_sensitive">Означи као осетљиво</string>
+  <string name="action_unmark_sensitive">Није осетљиво</string>
+  <string name="snack_marked_sensitive">Означено као осетљиво. Сада је сакривено из резултата.</string>
+  <string name="snack_unmarked_sensitive">Више није осетљиво.</string>
+  <string name="sensitive_share_title">Поделити осетљиву ставку?</string>
+  <string name="sensitive_share_body">Означили сте ово као осетљиво. Онај ко га прими може да га сачува и проследи даље.</string>
+  <string name="sensitive_share_confirm">Подели</string>
+  <string name="sensitive_copy_title">Копирати осетљиву ставку?</string>
+  <string name="sensitive_copy_body">Означили сте ово као осетљиво. Све у шта га налепите добија саму датотеку.</string>
+  <string name="sensitive_copy_confirm">Копирај</string>
+  <string name="sensitive_cancel">Откажи</string>
+  <string name="settings_section_previews">Прегледи</string>
+  <string name="settings_blur_title">Замути потенцијално приватне прегледе</string>
+  <string name="settings_blur_hint">Аутоматски, па може да погреши. Замућује се само мала сличица; датотека се и даље проналази. Додирните око да је прикажете.</string>
+  <string name="settings_blur_panel_title">Замути у брзој претрази</string>
+  <string name="settings_blur_panel_hint">Аутоматски, па може да погреши. Подразумевано укључено овде, јер се панел отвара преко других апликација. За приказ слике телефон мора бити откључан.</string>
+  <string name="settings_blur_needs_pack">Потребан је додатак „Замути потенцијално приватне прегледе“ испод. Док се не дода, ништа се не замућује.</string>
+  <string name="action_show_picture">Прикажи слику</string>
+  <string name="preview_hidden">преглед сакривен, можда је приватно</string>
+  <string name="preview_checking">преглед сакривен док се проверава</string>
+  <string name="quick_unlock_to_show">Откључајте телефон да бисте видели ову слику.</string>
+  <string name="quick_name">Брза претрага</string>
+  <string name="quick_shortcut_long">Брза претрага ваших датотека</string>
+  <string name="quick_widget_hint">Претражите датотеке</string>
+  <string name="quick_widget_description">Трака за претрагу која отвара брзу претрагу апликације <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> преко апликације у којој сте.</string>
+  <string name="quick_hint">Претражите датотеке</string>
+  <string name="quick_close">Затвори брзу претрагу</string>
+  <string name="quick_clear">Очисти</string>
+  <string name="quick_nothing">Ништа није пронађено за „%1$s“.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> још учи ваше датотеке, па се ово може променити.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> још није прочитао ваше датотеке. Отворите <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> да почнете.</string>
+  <string name="quick_open_findr">Отвори <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Тражење по значењу…</string>
+  <string name="quick_copied">Копирано. Налепите у ћаскање.</string>
+  <string name="quick_copy_failed">Није могуће копирати ову датотеку.</string>
+  <string name="quick_no_app">Ниједна апликација не може да отвори ову датотеку.</string>
+  <string name="quick_add_tile_title">Додати Брзу претрагу у брза подешавања?</string>
+  <string name="quick_add_tile_body">Тада можете претраживати датотеке из било које апликације са два потеза прстом.</string>
+  <string name="quick_add_tile_yes">Додај плочицу</string>
+  <string name="quick_add_tile_no">Не сада</string>
+  <string name="quick_widget_hint_expanded">Претражи слике, PDF, глас…</string>
+  <string name="quick_widget_chip_photos">Слике</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Екран</string>
+  <string name="quick_widget_chip_voice">Глас</string>
+  <string name="quick_widget_chip_video">Видео</string>
+  <string name="quick_full_app">Цела апликација</string>
+  <string name="quick_settings_card_title">Претражујте са почетног екрана</string>
+  <string name="quick_settings_card_body">Додајте траку за претрагу на почетни екран да нађете фотографије, рачуне и белешке из било које апликације.</string>
+  <string name="quick_settings_add_widget">Додај на почетни екран</string>
+  <string name="quick_settings_add_tile">Додај плочицу у брза подешавања</string>
+  <string name="quick_settings_pin_manual_hint">Дуго притисните почетни екран, отворите Виџети и изаберите <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Проверите почетни екран да поставите траку за претрагу.</string>
+  <string name="quick_settings_tile_added">Плочица за брзу претрагу је додата.</string>
+  <string name="quick_share_action">Подели</string>
+  <string name="quick_calc_label">Резултат</string>
+  <string name="quick_calc_copy">Копирај</string>
+  <string name="quick_calc_copied">Копирано</string>
+  <string name="settings_storage_remove_named">Уклони <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Прикажи цео текст за <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Сакриј цео текст за <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Проблем</string>
+  <string name="action_find_similar">Нађи сличне</string>
+  <string name="action_find_similar_help">Нађи сличне приказује фотографије које личе на ову.</string>
+  <string name="similar_chip">Слично са %1$s</string>
+  <string name="similar_remove">Престани са тражењем сличних</string>
+  <string name="similar_nothing_body">Ништа у вашим датотекама још не личи на %1$s.</string>
+  <string name="sort_best">Најбоље поклапање</string>
+  <string name="sort_newest">Датум измене (најновије)</string>
+  <string name="sort_oldest">Датум измене (најстарије)</string>
+  <string name="sort_created_newest">Датум настанка (најновије)</string>
+  <string name="sort_created_oldest">Датум настанка (најстарије)</string>
+  <string name="sort_largest">Највеће</string>
+  <string name="sort_smallest">Најмање</string>
+  <string name="sort_name">Од А до Ш</string>
+  <string name="sort_chip_best">Поклапање</string>
+  <string name="sort_chip_newest">Најновије</string>
+  <string name="sort_chip_oldest">Најстарије</string>
+  <string name="sort_chip_created_newest">Настало</string>
+  <string name="sort_chip_created_oldest">Настало</string>
+  <string name="sort_chip_largest">Највеће</string>
+  <string name="sort_chip_smallest">Најмање</string>
+  <string name="sort_chip_name">Назив</string>
+  <string name="sort_group">Сортирај по</string>
+  <string name="subtype_group">Врста датотеке</string>
+  <string name="subtype_all">Све врсте</string>
+  <string name="subtype_remove">Уклони филтер врсте датотеке</string>
+  <string name="subtype_spreadsheet_menu">Excel и CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Текст и Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Текст / MD</string>
+  <string name="subtype_code_menu">Кôд и подаци (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Кôд / подаци</string>
+  <string name="view_mode_group">Начин приказа</string>
+  <string name="view_grid">Мрежа</string>
+  <string name="view_list">Листа</string>
+  <string name="label_modified_short">Изм. %1$s</string>
+  <string name="label_created_short">Наст. %1$s</string>
+  <string name="date_any_time">Датум</string>
+  <string name="date_group">Датум</string>
+  <string name="date_today">Данас</string>
+  <string name="date_yesterday">Јуче</string>
+  <string name="date_this_week">Ове недеље</string>
+  <string name="date_last_week">Прошле недеље</string>
+  <string name="date_this_month">Овог месеца</string>
+  <string name="date_last_month">Прошлог месеца</string>
+  <string name="date_this_year">Ове године</string>
+  <string name="date_last_year">Прошле године</string>
+  <string name="date_weekend">Прошлог викенда</string>
+  <string name="date_last_night">Синоћ</string>
+  <string name="date_this_morning">Јутрос</string>
+  <string name="date_this_afternoon">Данас поподне</string>
+  <string name="date_this_evening">Вечерас</string>
+  <string name="date_yesterday_morning">Јуче ујутру</string>
+  <string name="date_yesterday_afternoon">Јуче поподне</string>
+  <string name="date_yesterday_evening">Јуче увече</string>
+  <string name="date_pick_range">Изабери датуме…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Уклони филтер датума</string>
+  <string name="date_from_words">%1$s, из ваших речи претраге</string>
+  <string name="date_picker_title">Изаберите први и последњи дан</string>
+  <string name="date_picker_ok">Примени</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Последњи %d дан</item>
+    <item quantity="few">Последња %d дана</item>
+    <item quantity="other">Последњих %d дана</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Последња %d недеља</item>
+    <item quantity="few">Последње %d недеље</item>
+    <item quantity="other">Последњих %d недеља</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Последњи %d месец</item>
+    <item quantity="few">Последња %d месеца</item>
+    <item quantity="other">Последњих %d месеци</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Последња %d година</item>
+    <item quantity="few">Последње %d године</item>
+    <item quantity="other">Последњих %d година</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">Пре %d дан</item>
+    <item quantity="few">Пре %d дана</item>
+    <item quantity="other">Пре %d дана</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">Пре %d недељу</item>
+    <item quantity="few">Пре %d недеље</item>
+    <item quantity="other">Пре %d недеља</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">Пре %d месец</item>
+    <item quantity="few">Пре %d месеца</item>
+    <item quantity="other">Пре %d месеци</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">Пре %d годину</item>
+    <item quantity="few">Пре %d године</item>
+    <item quantity="other">Пре %d година</item>
+  </plurals>
+  <string name="action_select">Изабери</string>
+  <plurals name="select_count">
+    <item quantity="one">Изабрано: %d</item>
+    <item quantity="few">Изабрано: %d</item>
+    <item quantity="other">Изабрано: %d</item>
+  </plurals>
+  <string name="select_all">Изабери све</string>
+  <string name="select_none">Не изабери ништа</string>
+  <string name="select_exit">Заврши избор</string>
+  <string name="select_share_limit">Можете поделити највише %d датотека одједном.</string>
+  <string name="sensitive_share_body_many">Неке од ових ставки су означене као осетљиве. Онај ко их прими може да их сачува и проследи даље.</string>
+  <string name="sensitive_copy_body_many">Неке од ових ставки су означене као осетљиве. Све у шта их налепите добија саме датотеке.</string>
+  <string name="snack_marked_sensitive_many">Означено као осетљиво. Сада су сакривене из резултата.</string>
+  <string name="snack_unmarked_sensitive_many">Ознака уклоњена. Поново могу да се појаве у резултатима.</string>
+  <string name="nothing_in_dates">Ништа није пронађено за %1$s. Покушајте други датум.</string>
+  <string name="pack_speech_lg_name">Говор на луганди</string>
+  <string name="pack_speech_nyn_name">Говор на руњанколеу</string>
+  <string name="pack_speech_ach_name">Говор на ачолију</string>
+  <string name="pack_speech_sw_name">Говор на свахилију</string>
+  <string name="pack_speech_xog_name">Говор на лусоги (бета)</string>
+  <string name="speech_language_lg">Луганда</string>
+  <string name="speech_language_nyn">Руњанколе</string>
+  <string name="speech_language_ach">Ачоли</string>
+  <string name="speech_language_sw">Свахили</string>
+  <string name="speech_language_xog">Лусога</string>
+  <string name="pack_speech_language_benefit">Проналази изговорено у гласовним порукама и видео-снимцима на језику %1$s, које енглеска претрага говора не може да прочита. У нашим тестовима права гласовна порука је била прва у %2$d%% случајева, наспрам %3$d%% без овог пакета.</string>
+  <string name="pack_speech_language_cost">Чита говор који није на енглеском још једном, па те датотеке трају дуже за обраду, и није савршено: очекујте по неку погрешну реч. Енглески говор се чита потпуно исто као раније. Један језик говора истовремено; додатну меморију користи само док ради.</string>
+  <string name="switch_on">Укључено</string>
+  <string name="switch_off">Искључено</string>
+  <string name="language_title">Изаберите језик</string>
+  <string name="language_intro">Екрани апликације <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> биће на овом језику. То можете променити касније у Подешавањима.</string>
+  <string name="language_system">Језик телефона</string>
+  <string name="language_system_hint">Прати подешавања вашег телефона</string>
+  <string name="language_preview">Преглед</string>
+  <string name="settings_language">Језик</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">До сада %1$d · значење за тренутак</item>
+    <item quantity="few">До сада %1$d · значење за тренутак</item>
+    <item quantity="other">До сада %1$d · значење за тренутак</item>
+  </plurals>
+  <string name="search_status_words">Речи одмах · значење за тренутак</string>
+  <plurals name="search_status_found">
+    <item quantity="one">Пронађено: %1$d</item>
+    <item quantity="few">Пронађено: %1$d</item>
+    <item quantity="other">Пронађено: %1$d</item>
+  </plurals>
+  <string name="action_share_file">Подели %1$s</string>
+  <string name="action_copy_file">Копирај %1$s</string>
+  <string name="preview_hidden_words">Делује приватно · додирните за приказ</string>
+  <string name="preview_checking_words">Провера · додирните за приказ</string>
+  <string name="filter_group">Које датотеке приказати</string>
+  <string name="typing_learning">Још учи: %1$s од %2$s · може се појавити још резултата</string>
+  <string name="typing_learning_charger">Још учи: %1$s од %2$s · остатак на пуњачу</string>
+  <string name="typing_learning_paused">До сада научено %1$s од %2$s · може се појавити још резултата</string>
+  <string name="settings_colours">Боје</string>
+  <string name="colours_sunlight">Сунчева светлост</string>
+  <string name="colours_sunlight_hint">Топли папир и једна жута, лако за читање на јаком сунцу.</string>
+  <string name="colours_wallpaper">Боје позадине</string>
+  <string name="colours_wallpaper_hint">Преузима боје са ваше позадине и мења их кад и она.</string>
+  <string name="settings_brightness">Светло или тамно</string>
+  <string name="strip_group">Слике из видеа око %1$s</string>
+  <string name="strip_open_at">Отвори видео на %1$s</string>
+  <string name="strip_open_at_match">Отвори видео на %1$s, где је поклапање</string>
+  <string name="strip_peek_label">Прикажи слике око овог тренутка</string>
+  <string name="strip_peek_around">Око %1$s</string>
+  <string name="strip_peek_hint">Додирните слику да отворите видео на том месту.</string>
+</resources>

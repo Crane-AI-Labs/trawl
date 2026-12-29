@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Asiakirja</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Kuva</string>
+  <string name="kind_screenshot">Kuvakaappaus</string>
+  <string name="kind_video">Video</string>
+  <string name="kind_audio">Ääni</string>
+  <string name="kind_other">Tiedosto</string>
+  <string name="filter_all">Kaikki</string>
+  <string name="filter_photos">Kuvat</string>
+  <string name="filter_screenshots">Kuvakaappaukset</string>
+  <string name="filter_videos">Videot</string>
+  <string name="filter_documents">Asiakirjat</string>
+  <string name="filter_audio">Ääni</string>
+  <string name="kind_plural_screenshots">Kuvakaappaukset</string>
+  <string name="kind_plural_photos">Kuvat</string>
+  <string name="kind_plural_documents">Asiakirjat ja PDF:t</string>
+  <string name="kind_plural_videos">Videot</string>
+  <string name="kind_plural_audio">Ääni</string>
+  <string name="section_photos_videos">Kuvat ja videot</string>
+  <string name="section_documents_text">Asiakirjat ja tekstit</string>
+  <string name="section_recent_documents">Viimeisimmät asiakirjat</string>
+  <string name="section_recent_photos_videos">Viimeisimmät kuvat ja videot</string>
+  <string name="badge_page">s. %1$d</string>
+  <string name="badge_at_time">kohdassa %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d sivu</item>
+    <item quantity="other">%d sivua</item>
+  </plurals>
+  <string name="action_open">Avaa</string>
+  <string name="action_share">Jaa</string>
+  <string name="action_copy">Kopioi</string>
+  <string name="action_show_folder">Näytä kansiossa</string>
+  <string name="action_more">Lisää toimintoja</string>
+  <string name="snack_copied">Kopioitu</string>
+  <string name="meter_title_not_started">Ei vielä lueta</string>
+  <string name="meter_title_scanning">Käydään puhelinta läpi</string>
+  <string name="meter_title_indexing">Opitaan tiedostojasi</string>
+  <string name="meter_title_needs_models">Odotetaan hakumalleja</string>
+  <string name="meter_title_up_to_date">Kaikki ajan tasalla</string>
+  <string name="meter_title_error">Jotain meni pieleen</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> aloittaa heti, kun se näkee tiedostosi.</string>
+  <string name="meter_sub_scanning">Löydetty %1$s tiedostoa tähän mennessä.</string>
+  <string name="meter_sub_names_first">Nimet ja sanat ensin, joten voit jo hakea.</string>
+  <string name="meter_sub_progress_eta">%1$s / %2$s ymmärretty · arviolta %3$s jäljellä</string>
+  <string name="meter_sub_progress_estimating">%1$s / %2$s ymmärretty · arvioidaan kestoa</string>
+  <string name="meter_sub_needs_charger">Nimet ja sanat nyt. Merkityshaku alkaa latauksen aikana.</string>
+  <string name="meter_sub_needs_models">Nimet ja sanat toimivat nyt. Merkityshaku alkaa, kun mallit ovat puhelimessa.</string>
+  <string name="meter_sub_reembed">Päivitetään kuvia uutta mallia varten: %1$s / %2$s. Haku toimii koko ajan.</string>
+  <string name="meter_sub_reembed_eta">Päivitetään kuvia uutta mallia varten: %1$s / %2$s · arviolta %3$s jäljellä</string>
+  <string name="meter_sub_reembed_battery">Päivitetään kuvia uutta mallia varten: %1$s / %2$s. Loput jatkuvat latauksen aikana.</string>
+  <string name="meter_sub_light_reading">Luetaan kuviasi pikahakua varten. Täysi laatu valmistuu latauksen aikana.</string>
+  <string name="meter_sub_light_done">Kaikki on nyt haettavissa. Täysi laatu valmistuu latauksen aikana.</string>
+  <string name="meter_sub_paused">%1$s / %2$s ymmärretty. Haku toimii yhä.</string>
+  <string name="meter_sub_up_to_date">%1$s tiedostoa on valmiina hakuun.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">%1$s tiedostoa on valmiina hakuun. %2$d tiedostoa ei voitu lukea, mutta löydät sen silti nimellä.</item>
+    <item quantity="other">%1$s tiedostoa on valmiina hakuun. %2$d tiedostoa ei voitu lukea, mutta löydät ne silti nimellä.</item>
+  </plurals>
+  <string name="meter_sub_error">Napauta nähdäksesi tiedot.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d prosenttia ymmärretty.</string>
+  <string name="meter_open_details">Näytä lukemisen tiedot</string>
+  <string name="pause_not_charging">Odotetaan laturia</string>
+  <string name="pause_not_charging_detail">Kaiken lukeminen täydellä laadulla kuluttaa paljon akkua, joten <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tekee sen puhelimen latautuessa. Haku toimii sillä välin.</string>
+  <string name="pause_too_hot">Jäähtyy</string>
+  <string name="pause_too_hot_detail">Puhelin on lämmin, joten <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pitää tauon suojellakseen sitä. Se jatkaa itsestään, kun puhelin jäähtyy.</string>
+  <string name="pause_battery_low">Akku on vähissä</string>
+  <string name="pause_battery_low_detail">Akkua on alle 30%%, joten <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lukee vain nimet ja sanat säästääkseen virtaa. Se jatkaa itsestään puhelimen latautuessa.</string>
+  <string name="pause_user">Keskeytit lukemisen</string>
+  <string name="pause_user_detail">Lukeminen on keskeytetty. Haku toimii yhä sillä, minkä <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> on tähän mennessä oppinut.</string>
+  <string name="pause_no_permission">Tarvitsee pääsyn tiedostoihisi</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei näe tiedostojasi ennen kuin sallit pääsyn kaikkiin tiedostoihin. Se vain lukee niitä eikä koskaan muuta mitään.</string>
+  <string name="pause_storage_low">Puhelimen tallennustila on lähes täynnä</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tarvitsee hieman tilaa hakemistolleen. Vapauta tilaa, niin se jatkaa.</string>
+  <string name="action_pause">Keskeytä</string>
+  <string name="action_resume">Jatka</string>
+  <string name="action_read_on_battery">Lue silti akulla</string>
+  <string name="action_allow_access">Salli pääsy</string>
+  <string name="action_free_space">Vapauta tilaa</string>
+  <string name="action_retry">Yritä uudelleen</string>
+  <string name="eta_under_minute">alle minuutti</string>
+  <string name="eta_minutes">%d min</string>
+  <string name="eta_hours_single">%d t</string>
+  <string name="eta_hours_range">%1$d–%2$d t</string>
+  <string name="eta_while_charging">%1$s laturissa</string>
+  <string name="sheet_title">Luetaan tiedostojasi</string>
+  <string name="sheet_detail_up_to_date">Kaikki tiedostot, jotka <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> näkee, ovat valmiina. Uudet tiedostot otetaan mukaan sitä mukaa kun niitä ilmestyy.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kokoaa luetteloa tiedostoistasi. Tämä vie minuutin tai kaksi.</string>
+  <string name="sheet_detail_light_on_battery">Nimet ja sanat luetaan nyt ja kuvat käydään nopeasti läpi, joten haku toimii jo. Täysi laatu, joka antaa parhaat osumat, valmistuu puhelimen latautuessa.</string>
+  <string name="sheet_detail_needs_charger">Nimet ja sanat luetaan nyt, joten haku toimii jo. Kuvien ja asiakirjojen sisällön ymmärtäminen alkaa puhelimen latautuessa.</string>
+  <string name="sheet_detail_needs_models">Nimet ja sanat luetaan nyt, joten haku toimii jo. Kuvien ja asiakirjojen sisällön ymmärtäminen alkaa, kun hakumallit ovat puhelimessa. Lataaminen ei käynnistä sitä ennen sitä.</string>
+  <string name="sheet_detail_indexing">Nimet ja sanat tulevat ensin, joten haku toimii lähes heti. Kuvien ja asiakirjojen sisällön ymmärtäminen kestää kauemmin, ja se sujuu parhaiten yön yli laturissa.</string>
+  <string name="sheet_detail_error">Lukeminen pysähtyi odottamatta. Aiemmat tuloksesi ovat tallessa.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei ole vielä aloittanut lukemista.</string>
+  <string name="sheet_by_kind">Tiedostotyypeittäin</string>
+  <string name="sheet_reading_now">Luetaan nyt</string>
+  <string name="sheet_resumes_by_itself">Jatkuu itsestään, kun tämä on korjattu.</string>
+  <string name="level_searchable">Haettavissa nimellä ja sanoilla</string>
+  <string name="level_searchable_hint">Nopea. Auttaa löytämään tiedoston siinä olevan tekstin perusteella.</string>
+  <string name="level_understood">Ymmärretty merkityksen perusteella</string>
+  <string name="level_understood_hint">Hitaampi. Auttaa löytämään tiedoston sen perusteella, mistä se kertoo.</string>
+  <string name="level_quicklook">Pikakatselu: kuvat ja videot</string>
+  <string name="level_quicklook_hint">Nopea. Pienempi malli löytää kuvia niiden sisällön perusteella englanninkielisillä hauilla. Täysi tarkkuus korvaa sen sitä mukaa kun jokainen kuva ymmärretään.</string>
+  <string name="meter_quicklook">Pikakatselu: %1$s / %3$s kuvaa · Täysi tarkkuus: %2$s / %3$s</string>
+  <string name="level_a11y">%1$s: %2$s / %3$s</string>
+  <string name="count_of">%1$s / %2$s</string>
+  <string name="stat_time_left">Aikaa jäljellä</string>
+  <string name="stat_speed">Nopeus</string>
+  <string name="stat_index_size">Hakemiston koko</string>
+  <string name="stat_model_size">Mallin koko</string>
+  <string name="stat_when_charging">Alkaa laturissa</string>
+  <string name="stat_estimating">Arvioidaan</string>
+  <string name="stat_measuring">Mitataan</string>
+  <string name="stat_done">Valmis</string>
+  <string name="stat_rate_value">%1$s tiedostoa/t</string>
+  <string name="onb_next">Seuraava</string>
+  <string name="onb_back">Takaisin</string>
+  <string name="onb_start">Käynnistä <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tarvitsee pääsyn kaikkiin tiedostoihin ennen käynnistämistä</string>
+  <string name="onb_allow_access">Salli pääsy tiedostoihin</string>
+  <string name="onb_page_of">Vaihe %1$d / %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> löytää asiakirjasi, kuvasi ja kuvakaappauksesi sen perusteella, mitä ne sanovat ja näyttävät.</string>
+  <string name="welcome_point_ai_body">Tiedostojasi ymmärtävä tekoäly toimii tällä puhelimella. Mitään ei lähetetä palvelimelle.</string>
+  <string name="welcome_point_reads_title">Vain lukee tiedostojasi</string>
+  <string name="welcome_point_reads_body">Se ei koskaan muuta, siirrä tai poista mitään. Voit poistaa sen oppimat tiedot milloin tahansa.</string>
+  <string name="onb_choose_folders">Valitse kansiot</string>
+  <string name="onb1_eyebrow">Yksityinen alusta alkaen</string>
+  <string name="onb1_title">Tiedostosi eivät koskaan lähde tästä puhelimesta.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> löytää asiakirjat, PDF:t, kuvakaappaukset, kuvat, meemit ja videot sen perusteella, mitä ne sanovat ja näyttävät. Kaikki tapahtuu täällä, tässä puhelimessa.</string>
+  <string name="onb1_point_internet_title">Ei verkkoyhteyslupaa</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei pysty yhdistämään internetiin lainkaan. Android itse estää sitä lähettämästä mitään ulos.</string>
+  <string name="onb1_point_model_title">Tekoäly asuu puhelimessasi</string>
+  <string name="onb1_point_model_body">Tiedostojasi ymmärtävä malli, Googlen EmbeddingGemma 2, toimii tällä puhelimella. Mitään ei lähetetä palvelimelle ymmärrettäväksi.</string>
+  <string name="onb1_point_delete_title">Sinä päätät</string>
+  <string name="onb1_point_delete_body">Ohita haluamasi kansiot tai poista kaikki, minkä <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> on oppinut, milloin haluat.</string>
+  <string name="onb2_eyebrow">Mitä tapahtuu seuraavaksi</string>
+  <string name="onb2_title">Haku toimii minuuteissa. Ymmärtäminen vie yön.</string>
+  <string name="onb2_step1_title">Muutamassa minuutissa</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tekee luettelon tiedostoistasi ja oppii niiden nimet sekä niissä olevat sanat. Voit hakea heti.</string>
+  <string name="onb2_step2_title">Seuraavien tuntien aikana</string>
+  <string name="onb2_step2_body">Sitten se oppii, mistä kukin kuva ja asiakirja kertoo, jotta haku kuten ”koulumaksukuitti” löytää oikean tiedoston, vaikka noita sanoja ei siinä olisi. Tämä on puhelimelle hidasta työtä.</string>
+  <string name="onb2_step3_title">Pääosin latauksen aikana</string>
+  <string name="onb2_step3_body">Akun säästämiseksi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tekee raskaan osuuden laturissa. Jätä puhelin latautumaan yhdeksi yöksi. Voit seurata edistymistä, keskeyttää tai muuttaa tätä milloin tahansa.</string>
+  <string name="onb3_eyebrow">Kaksi lupaa</string>
+  <string name="onb3_title">Anna <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-sovelluksen nähdä tiedostosi</string>
+  <string name="onb3_files_title">Pääsy kaikkiin tiedostoihin</string>
+  <string name="onb3_files_body">Tarvitaan kaikkien kansioiden, kuten WhatsApp-asiakirjojen, näkemiseen. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> vain lukee. Se ei koskaan muuta, siirrä tai poista mitään.</string>
+  <string name="onb3_files_action">Avaa asetukset</string>
+  <string name="onb3_files_granted">Sallittu</string>
+  <string name="onb3_files_hint">Kytke avautuvassa luettelossa päälle ”Salli pääsy kaikkien tiedostojen hallintaan” ja palaa sitten takaisin.</string>
+  <string name="onb3_notif_title">Ilmoitukset (valinnainen)</string>
+  <string name="onb3_notif_body">Vain jotta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> voi kertoa, kun lukeminen on valmis. Ei muuhun.</string>
+  <string name="onb3_notif_action">Salli</string>
+  <string name="onb3_notif_granted">Sallittu</string>
+  <string name="onb4_eyebrow">Valinnaiset lisäosat</string>
+  <string name="onb4_title">Lisätäänkö lisäosia?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> toimii ilmankin näitä. Kukin lisäosa parantaa yhtä asiaa. Jokainen on tiedosto, jonka kopioit Lataukset-kansioon, koska <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei koskaan mene verkkoon.</string>
+  <string name="onb4_add">Lisää</string>
+  <string name="onb4_not_now">Ei nyt</string>
+  <string name="onb4_added">Lisätty</string>
+  <string name="onb4_skipped">Ohitettu. Voit lisätä sen myöhemmin.</string>
+  <string name="onb4_footer">Voit muuttaa tätä myöhemmin kohdassa Asetukset → Lisäosat.</string>
+  <string name="search_hint">Hae tiedostoistasi</string>
+  <string name="search_hint_a11y">Hae tiedostoistasi sen perusteella, mitä ne sanovat tai näyttävät</string>
+  <string name="search_clear">Tyhjennä haku</string>
+  <string name="search_searching">Haetaan</string>
+  <string name="search_settings">Asetukset</string>
+  <string name="search_nothing_title">Mitään ei löytynyt</string>
+  <string name="search_nothing_body">Mikään tiedosto ei vastaa hakua ”%1$s”.</string>
+  <string name="search_nothing_try_all">Kokeile vähemmän tai eri sanoja tai hae kohdasta Kaikki.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oppii vielä tiedostojasi, joten tämä voi muuttua. Kokeile hetken päästä uudelleen.</string>
+  <string name="search_repairing_note">Haku korjaa itseään. Nimet ja sanat toimivat yhä; merkityshaku palaa muutaman minuutin kuluttua.</string>
+  <string name="search_incomplete_note">Nimet ja sanat toimivat nyt. Merkityshakua opetellaan vielä, joten lisää osumia voi ilmestyä.</string>
+  <string name="search_incomplete_note_charger">Nimet ja sanat toimivat nyt. Merkityshaku (kuten ”moottoripyörä” pyörän kuvalle) alkaa, kun puhelin latautuu.</string>
+  <string name="search_weak_toggle">Heikommat osumat (%1$d)</string>
+  <string name="search_weak_only">Ei vahvoja osumia. Nämä ovat lähimpänä.</string>
+  <string name="search_weak_expand">Näytä heikommat osumat</string>
+  <string name="search_weak_collapse">Piilota heikommat osumat</string>
+  <string name="search_fresh_title">Ei vielä näytettävää</string>
+  <string name="search_fresh_body">Heti kun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> näkee tiedostosi, uusimmat ilmestyvät tänne. Kirjoita ylös hakeaksesi.</string>
+  <string name="search_recent_empty_filter">Ei vielä tämän tyyppisiä tiedostoja.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei vielä näe tiedostojasi</string>
+  <string name="access_banner_body">Salli pääsy kaikkiin tiedostoihin, jotta se voi lukea niitä. Se ei koskaan muuta mitään.</string>
+  <string name="snack_no_app">Mikään puhelimen sovellus ei pysty avaamaan tätä tiedostoa.</string>
+  <string name="snack_sample">Tämä on esimerkkitiedosto, joten sitä ei voi avata.</string>
+  <string name="settings_title">Asetukset</string>
+  <string name="settings_back">Takaisin</string>
+  <string name="settings_section_reading">Lukeminen</string>
+  <string name="learn_speed_title">Oppimisnopeus</string>
+  <string name="learn_gentle">Kevyt</string>
+  <string name="learn_gentle_hint">Lukee vain latauksen aikana vähemmillä säikeillä. Vähiten akun kulutusta ja lämpöä; uudet tiedostot odottavat laturia.</string>
+  <string name="learn_balanced">Tasapainotettu</string>
+  <string name="learn_balanced_hint">Tavallinen tapa. Laturissa luetaan koko galleria; akulla luetaan vain uudet tiedostot ja pikakatselu.</string>
+  <string name="learn_fast">Nopea</string>
+  <string name="learn_fast_hint">Lukee kaiken myös akulla ja odottaa vain kun käytät toista sovellusta. Valmistuu nopeammin, kuluttaa enemmän akkua ja lämpiää enemmän.</string>
+  <string name="settings_section_kinds">Mitä luetaan</string>
+  <string name="settings_recordings">Ääniviestit ja äänitteet</string>
+  <string name="settings_recordings_hint">Luetaan puhe ja äänet, jotta voit hakea niitä.</string>
+  <string name="settings_deeper">Syvempi äänihaku (hidas): musiikki ja muut äänet</string>
+  <string name="settings_deeper_hint">Löytää ääniä niiden kaltaisuuden, ei vain sanojen perusteella. Vie noin 15 sekuntia lukuaikaa ääniminuuttia kohden peruspuhelimella.</string>
+  <string name="settings_section_addons">Lisäosat</string>
+  <string name="addons_intro">Valinnaisia lisäosia, jotka parantavat hakua. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei koskaan mene verkkoon, joten jokainen on tiedosto, jonka kopioit ensin Lataukset-kansioon. Kaikki pysyy tällä puhelimella.</string>
+  <string name="addons_status_not_added">Ei lisätty</string>
+  <string name="addons_status_adding">Lisätään</string>
+  <string name="addons_status_added">Lisätty</string>
+  <string name="addons_status_soon">Tulossa pian</string>
+  <string name="addons_size">Koko: %1$s</string>
+  <string name="addons_add">Lisää</string>
+  <string name="addons_add_with_size">Lisää (%1$s)</string>
+  <string name="addons_remove">Poista, vapauttaa %1$s</string>
+  <string name="addons_on">Päällä</string>
+  <string name="addons_off">Pois</string>
+  <string name="addons_adding_pct">Tarkistetaan ja lisätään… %1$d%%</string>
+  <string name="addons_adding">Tarkistetaan ja lisätään…</string>
+  <string name="addons_try_again">Yritä uudelleen</string>
+  <string name="addons_soon_hint">Ei vielä valmis. Ilmestyy tänne, kun se on saatavilla.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ei löytänyt tiedostoa %1$s Lataukset-kansiosta. Kopioi se sinne ja yritä uudelleen.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tarvitsee pääsyn kaikkiin tiedostoihin lukeakseen Lataukset-kansiota. Ota se käyttöön ja yritä uudelleen.</string>
+  <string name="addons_problem_bad">Lataukset-kansiossa oleva tiedosto on vioittunut tai väärä, joten <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei käyttänyt sitä. Kopioi se uudelleen ja yritä uudelleen.</string>
+  <string name="addons_problem_unavailable">Tätä lisäosaa ei voi vielä lisätä tässä versiossa.</string>
+  <string name="addons_add_title">Lisää %1$s</string>
+  <string name="addons_add_install">Asenna</string>
+  <string name="addons_download_browser">Lataa selaimessa</string>
+  <string name="addons_download_return_hint">Kun tiedosto on latautunut Lataukset-kansioon, palaa tänne ja napauta Asenna.</string>
+  <string name="addons_no_browser">Latauslinkin avaamiseen ei löytynyt selainsovellusta.</string>
+  <string name="addons_remove_title">Poistetaanko %1$s?</string>
+  <string name="addons_remove_body">Tämä vapauttaa %1$s ja poistaa sen käytöstä. Sanat ja merkitykset, jotka <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> on jo oppinut, säilyvät kunnes tiedostot luetaan uudelleen. Voit lisätä sen takaisin milloin tahansa.</string>
+  <string name="addons_remove_confirm">Poista</string>
+  <string name="settings_section_excluded">Ohitetut kansiot</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei lue mitään näiden kansioiden sisältä.</string>
+  <string name="settings_excluded_empty">Ei yhtään. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lukee kaikki näkemänsä kansiot.</string>
+  <string name="settings_excluded_remove">Älä enää ohita kansiota %1$s</string>
+  <string name="settings_excluded_bad">Tuota kansiota ei voi valita tästä. Valitse kansio puhelimen päätallennustilasta.</string>
+  <string name="onb_scope_eyebrow">Sinun valintasi</string>
+  <string name="scope_title">Mistä <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> hakee?</string>
+  <string name="scope_intro">Poista käytöstä kaikki, mitä et halua löytää. Sen tiedostot poistuvat hausta heti ja palaavat, jos otat sen taas käyttöön.</string>
+  <string name="scope_counts_unknown">Tiedostomäärät näkyvät heti, kun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> näkee tiedostosi.</string>
+  <string name="scope_private">Piilotettuja kansioita, .nomedia-merkittyjä kansioita ja muiden sovellusten yksityisiä kansioita ei lueta koskaan.</string>
+  <string name="scope_added_title">Lisäämäsi kansiot</string>
+  <string name="scope_add">Lisää kansio</string>
+  <string name="scope_added_remove">Lopeta haku kansiosta %1$s</string>
+  <string name="scope_exclude">Ohita kansio</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d tiedosto oli liian suuri tämän puhelimen muistiin, joten se jätettiin pois. Kaikki muu on haettavissa.</item>
+    <item quantity="other">%1$d tiedostoa oli liian suuria tämän puhelimen muistiin, joten ne jätettiin pois. Kaikki muu on haettavissa.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d tiedostoa ei voitu lukea (vioittunut tai muoto, jota tämä puhelin ei voi avata). Löydät sen silti nimellä.</item>
+    <item quantity="other">%1$d tiedostoa ei voitu lukea (vioittuneita tai muoto, jota tämä puhelin ei voi avata). Löydät ne silti nimellä.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s tiedosto</item>
+    <item quantity="other">%1$s tiedostoa</item>
+  </plurals>
+  <string name="scope_group_camera">Kamera</string>
+  <string name="scope_group_screenshots">Kuvakaappaukset</string>
+  <string name="scope_group_whatsapp_images">WhatsApp-kuvat</string>
+  <string name="scope_group_whatsapp_video">WhatsApp-videot</string>
+  <string name="scope_group_whatsapp_documents">WhatsApp-asiakirjat</string>
+  <string name="scope_group_whatsapp_voice">WhatsApp-ääniviestit</string>
+  <string name="scope_group_whatsapp_status">WhatsApp-tila</string>
+  <string name="scope_group_downloads">Lataukset</string>
+  <string name="scope_group_documents">Asiakirjat</string>
+  <string name="scope_group_music">Musiikki ja äänitteet</string>
+  <string name="scope_group_other">Muut kansiot</string>
+  <string name="settings_section_storage">Käytetty tallennustila</string>
+  <string name="settings_storage_index">Hakuhakemisto</string>
+  <string name="settings_storage_model">Tekoälymalli</string>
+  <string name="settings_delete">Poista kaikki, minkä <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tietää</string>
+  <string name="settings_delete_hint">Poistaa kaiken, minkä <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> on lukenut tiedostoistasi, sekä väliaikaiset tiedostot. Omiin tiedostoihisi ei kosketa.</string>
+  <string name="settings_delete_title">Poistetaanko kaikki, minkä <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tietää?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> poistaa nyt hakemistonsa tiedostoistasi: niiden nimet, asiakirjojen sanat, kuvista ja kuvakaappauksista luetun tekstin, videoista ja ääniviesteistä kirjatun puheen sekä tekoälyn muistiinpanot kustakin tiedostosta. Myös väliaikaiset tiedostot ja virheraportit poistetaan.\n\nOmiin tiedostoihisi ei kosketa. Asetuksesi säilyvät, myös ohitetut kansiot.\n\n<xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lopettaa sitten lukemisen. Haku pysyy tyhjänä, kunnes napautat Jatka.</string>
+  <string name="settings_delete_done">Poistettu %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> on keskeytetty, kunnes napautat Jatka.</string>
+  <string name="settings_storage_model_hint">Tarvitaan merkityshakuun.</string>
+  <string name="settings_storage_index_hint">Tietokanta ja sen loki.</string>
+  <string name="settings_storage_estimate">Kun kaikki tiedostot on luettu</string>
+  <string name="settings_storage_estimate_value">Noin %1$s</string>
+  <string name="settings_storage_memory">Muisti haun aikana</string>
+  <string name="settings_storage_memory_hint">Käytössä vain kun <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> on auki. Noin %1$s, kun kaikki tiedostot on luettu.</string>
+  <string name="settings_storage_remove">Poista</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei koskaan käytä mobiilidataa: sillä ei ole verkkoyhteyttä.</string>
+  <string name="settings_delete_confirm">Poista</string>
+  <string name="settings_cancel">Peruuta</string>
+  <string name="settings_section_appearance">Ulkoasu</string>
+  <string name="settings_theme_system">Järjestelmä</string>
+  <string name="settings_theme_light">Vaalea</string>
+  <string name="settings_theme_dark">Tumma</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pysähtyi odottamatta. Lähetetäänkö raportti vian korjaamiseksi?</string>
+  <string name="report_card_body">Raportissa ei ole tiedostonimiä, hakuja eikä tekstiä tiedostoistasi. Luet sen ensin, eikä mitään lähetetä ennen kuin painat Lähetä omassa sähköpostisovelluksessasi.</string>
+  <string name="report_send">Lähetä</string>
+  <string name="report_not_now">Ei nyt</string>
+  <string name="report_view">Näytä raportti</string>
+  <string name="report_close">Sulje</string>
+  <string name="report_send_email">Lähetä sähköpostilla</string>
+  <string name="report_send_whatsapp">Lähetä WhatsAppissa</string>
+  <string name="report_send_whatsapp_file">Lähetä koko raportti WhatsAppissa</string>
+  <string name="report_no_email">Tästä puhelimesta ei löytynyt sähköpostisovellusta. Lue raportti kohdasta Näytä raportti tai asenna sähköpostisovellus.</string>
+  <string name="report_no_whatsapp">WhatsAppia ei voitu avata.</string>
+  <string name="report_building">Valmistellaan raporttia…</string>
+  <string name="report_dialog_title">Ongelmaraportti</string>
+  <string name="report_dialog_hint">Tässä on kaikki, mikä lähetettäisiin. Tiedostosi, kansiosi ja hakusi eivät ole mukana.</string>
+  <string name="settings_section_report">Ilmoita ongelmasta</string>
+  <string name="settings_report_hint">Avaa sähköpostisovelluksesi valmiin raportin kanssa. Se sisältää puhelimen ja <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-sovelluksen version sekä mahdolliset <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-sovelluksen havaitsemat virheet ilman tiedostonimiä, hakuja tai tiedostojesi tekstiä. Luet sen ensin, eikä mitään lähetetä ennen kuin painat Lähetä.</string>
+  <string name="settings_report_note">Mikä meni pieleen? (valinnainen)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> säilyttää puhelimessa enintään 10 raporttia, noin 100 kt. ”Poista kaikki, minkä <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tietää” poistaa ne.</string>
+  <string name="settings_section_about">Tietoja</string>
+  <string name="settings_about_version">Versio %1$s</string>
+  <string name="settings_about_model">Haku toimii Googlen EmbeddingGemma 2 -mallilla (Apache 2.0), kokonaan tällä puhelimella.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei sisällä verkkoyhteyslupaa. Tiedostosi ja niistä opitut tiedot eivät koskaan lähde puhelimesta.</string>
+  <string name="settings_about_maker">Tekijä: Crane AI Labs.</string>
+  <string name="settings_check_updates">Tarkista päivitykset</string>
+  <string name="settings_check_updates_hint">Avaa lataussivun selaimessasi.</string>
+  <string name="settings_licences">Lisenssit ja tekijät</string>
+  <string name="licences_title">Lisenssit ja tekijät</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> rakentuu alla olevalle työlle. Lisenssit edellyttävät nämä ilmoitukset, ja samalla ne ovat tapamme kiittää.</string>
+  <string name="licences_section_required">Ilmoitukset</string>
+  <string name="licences_section_components">Kaikki muu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-sovelluksessa</string>
+  <string name="licences_section_texts">Täydet lisenssitekstit</string>
+  <string name="licences_show">Näytä koko teksti</string>
+  <string name="licences_hide">Piilota koko teksti</string>
+  <string name="settings_close">Sulje</string>
+  <string name="section_apps">Sovellukset</string>
+  <string name="app_badge_label">Sovellus</string>
+  <string name="app_open_failed">Kohdetta %1$s ei voitu avata.</string>
+  <string name="bg_title">Tämä puhelin keskeyttää sovellukset</string>
+  <string name="bg_body">Jotkin puhelimet, mukaan lukien tämä, keskeyttävät sovellukset näytön ollessa pois päältä, joten <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oppii ollessaan auki. Suuren gallerian oppimiseksi käytä Jatka oppimista -toimintoa laturissa yön yli.</string>
+  <string name="bg_open">Avaa puhelimen asetukset</string>
+  <string name="bg_settings_section">Tällä puhelimella</string>
+  <string name="bg_settings_hint">Jotkin puhelimet, mukaan lukien tämä, keskeyttävät sovellukset näytön ollessa pois päältä, joten <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oppii ollessaan auki. Käytä suurelle gallerialle Jatka oppimista -toimintoa laturissa. Alla oleva puhelimen asetus sallii sovelluksen käynnistyä uudelleen vain uudelleenkäynnistyksen jälkeen.</string>
+  <string name="bgs_title">Samsung voi pysäyttää tämän sovelluksen yöllä</string>
+  <string name="bgs_body">Samsung-puhelimet voivat asettaa sovelluksia lepotilaan tai sulkea ne yöllä, jolloin <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lopettaa tiedostojesi oppimisen. Valitse kohdasta Akku vaihtoehto Rajoittamaton sovellukselle <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Avaa akkuasetukset</string>
+  <string name="bgx_title">Anna <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-sovelluksen jatkaa lukemista, kun et käytä sitä</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lukee tiedostojasi taustalla ja pysähtyy aina kun käytät toista sovellusta. Tämä vain estää Androidia laittamasta sitä lepotilaan.</string>
+  <string name="bgx_allow">Salli lukeminen taustalla</string>
+  <string name="bgx_not_now">Ei nyt</string>
+  <string name="bgx_granted">Sallittu. Android ei laita sitä lepotilaan.</string>
+  <string name="bgx_denied">Ei sallittu. Voit muuttaa tätä myöhemmin Asetuksissa.</string>
+  <string name="bgx_page_hint">Valitse avautuneelta sivulta ”Rajoittamaton” (joissakin puhelimissa ”Ei optimoitu”) ja palaa sitten takaisin.</string>
+  <string name="bento_offline_badge">OFFLINE</string>
+  <string name="bento_filter_by_kind">SUODATA TYYPIN MUKAAN</string>
+  <string name="bento_files_offline">%1$s TIEDOSTOA PAIKALLISESTI</string>
+  <string name="bento_total_files_compact">%1$s tiedostoa</string>
+  <string name="bento_open_filters">Avaa suodattimet ja järjestys</string>
+  <string name="bento_close_filters">Sulje suodattimet</string>
+  <string name="bento_expand_search">Laajenna hakupalkki</string>
+  <string name="bento_search_placeholder_pill">Haku</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Hakupalkki pienennetty, %1$s, %2$s. Laajenna napauttamalla.</string>
+  <string name="bento_more_sorts">Lisää lajittelutapoja</string>
+  <string name="bento_sheet_dismiss_desc">Sulje suodatinpaneeli</string>
+  <string name="topics_title">Aiheet</string>
+  <string name="topics_subtitle">Automaattiset kokoelmat kansioistasi — tiedostoja ei siirretä</string>
+  <string name="topics_header_summary">%1$s aihetta · %2$s tiedostoa</string>
+  <string name="topics_card_meta">%1$s tiedostoa · %2$s kansiota</string>
+  <string name="topics_loading">Etsitään aiheita tiedostoistasi…</string>
+  <string name="topics_refresh">Päivitä aiheet</string>
+  <string name="topics_empty_title">Ei vielä aiheita</string>
+  <string name="topics_empty_body">Kun kirjastosi saa tiedostoja luettua, toisiinsa liittyvät asiakirjat ja kuvat ilmestyvät tänne automaattisesti.</string>
+  <string name="clean_retry">Yritä uudelleen</string>
+  <string name="organize_title">Järjestä</string>
+  <string name="organize_subtitle">Esikatsele älykkäät kansiot ennen kuin mitään siirretään</string>
+  <string name="organize_storage_label">Tallennustila</string>
+  <string name="organize_strategy_smart">Älykkäät kansiot</string>
+  <string name="organize_strategy_type">Tiedostotyypin mukaan</string>
+  <string name="organize_strategy_date">Päivämäärän mukaan</string>
+  <string name="organize_access_needed">Salli pääsy kaikkiin tiedostoihin, jotta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> voi siirtää tiedostot siististi kansioihin.</string>
+  <string name="organize_allow_access">Salli pääsy</string>
+  <string name="organize_scanning">Valmistellaan kansioehdotuksia…</string>
+  <string name="organize_no_folders">Ei vielä järjestettäviä kansioita.</string>
+  <string name="organize_nothing_to_move">Tämä kansio näyttää jo siistiltä.</string>
+  <string name="organize_plan_summary">%1$s tiedostoa %2$s kansioon</string>
+  <string name="organize_badge_existing">Olemassa oleva kansio</string>
+  <string name="organize_badge_new">Uusi kansio</string>
+  <string name="organize_folder_count">%1$s tiedostoa</string>
+  <string name="organize_apply_cta">Järjestä %1$s tiedostoa</string>
+  <string name="organize_applying">Järjestetään…</string>
+  <string name="organize_undo">Kumoa</string>
+  <string name="organize_applied_summary">Järjestettiin %1$s tiedostoa.</string>
+  <string name="organize_undone_summary">Palautettiin %1$s tiedostoa takaisin paikoilleen.</string>
+  <string name="datamap_title">Datakarttasi</string>
+  <string name="datamap_counts">%1$s tiedostoa · %2$s tähtikuviota</string>
+  <string name="datamap_controls_hint">Kierrä vetämällä · Zoomaa nipistämällä · Napauta tähteä</string>
+  <string name="datamap_reset_view">Palauta näkymä</string>
+  <string name="datamap_close">Sulje datakartta</string>
+  <string name="datamap_loading">Kartoitetaan kirjastoasi…</string>
+  <string name="datamap_empty_title">Taivaasi on vielä hiljainen</string>
+  <string name="datamap_empty_body">Kun lisää tiedostoja on luettu, kirjastosi tähtikuviot ilmestyvät tänne.</string>
+  <string name="datamap_open_file">Avaa</string>
+  <string name="datamap_all_stars">Kaikki</string>
+  <string name="datamap_zoom_in">Lähennä</string>
+  <string name="datamap_zoom_out">Loitonna</string>
+  <string name="bento_tools_heading">KOKOELMAT &amp; SIIVOUS</string>
+  <string name="top_clean_action">Siivoa</string>
+  <string name="clean_hub_title">Siivoa</string>
+  <string name="clean_hub_tab_clean">Siivoa</string>
+  <string name="clean_hub_tab_organize">Järjestä</string>
+  <string name="clean_hub_refresh">Skannaa uudelleen</string>
+  <string name="clean_scanning">Etsitään vapautettavaa tilaa…</string>
+  <string name="clean_hero_reclaim_title">Vapauta jopa %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s ylimääräistä kopiota &amp; vanhaa kuvakaappausta tarkistettavana</string>
+  <string name="clean_hero_large_only_title">%1$s suurissa tiedostoissa</string>
+  <string name="clean_hero_large_only_subtitle">Kaksoiskappaleita ei löytynyt — tarkista %1$s suurta tiedostoa, jos tarvitset tilaa</string>
+  <string name="clean_hero_tidy_title">Tallennustilasi näyttää siistiltä</string>
+  <string name="clean_hero_tidy_subtitle">Kaksoiskappaleita, sarjakuvia tai vanhoja kuvakaappauksia ei löytynyt.</string>
+  <string name="clean_hero_cta_duplicates">Tarkista kaksoiskappaleet</string>
+  <string name="clean_hero_cta_similar">Tarkista samankaltaiset kuvat</string>
+  <string name="clean_hero_cta_screenshots">Tarkista vanhat kuvakaappaukset</string>
+  <string name="clean_hero_cta_large">Tarkista suuret tiedostot</string>
+  <string name="clean_hero_cta_organize">Järjestä kansiot</string>
+  <string name="clean_bucket_exact_title">Tarkat kaksoiskappaleet</string>
+  <string name="clean_bucket_exact_sub">Identtiset kopiot, jotka vievät ylimääräistä tilaa</string>
+  <string name="clean_bucket_similar_title">Samankaltaiset kuvat</string>
+  <string name="clean_bucket_similar_sub">Sarjakuvaukset ja lähes samanlaiset kuvat</string>
+  <string name="clean_bucket_similar_go_note">Visuaalinen kuvavertailu on saatavilla täysversiossa</string>
+  <string name="clean_bucket_large_title">Suuret tiedostot</string>
+  <string name="clean_bucket_large_sub">Vähintään 25 Mt:n kokoiset tiedostot</string>
+  <string name="clean_bucket_screenshots_title">Vanhat kuvakaappaukset</string>
+  <string name="clean_bucket_screenshots_sub">Yli 30 päivää vanhat kuvakaappaukset</string>
+  <string name="clean_bucket_groups_meta">%1$s ryhmää · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s tiedostoa · %2$s</string>
+  <string name="clean_bucket_empty">Ei löytynyt</string>
+  <string name="clean_bucket_detail_empty">Täällä ei ole enää siivottavaa.</string>
+  <string name="clean_match_exact">Täysi vastaavuus</string>
+  <string name="clean_match_similar">%1$s%% samanlainen</string>
+  <string name="clean_reclaim_amount">Vapauta %1$s</string>
+  <string name="clean_keep_project">SÄILYTÄ · Projektitiedosto</string>
+  <string name="clean_keep_quality">SÄILYTÄ · Paras laatu</string>
+  <string name="clean_keep_original">SÄILYTÄ · Alkuperäinen</string>
+  <string name="clean_keep_folder">SÄILYTÄ · Järjestetty kansio</string>
+  <string name="clean_keep_name">SÄILYTÄ · Alkuperäinen nimi</string>
+  <string name="clean_keep_larger">SÄILYTÄ · Suurempi tiedosto</string>
+  <string name="clean_select_extras">Valitse ylimääräiset</string>
+  <string name="clean_clear_selection">Tyhjennä</string>
+  <string name="clean_trash_cta">Siirrä %1$s roskakoriin (%2$s)</string>
+  <string name="clean_trashing">Siirretään roskakoriin…</string>
+  <string name="clean_trash_confirm_title">Siirretäänkö %1$s tiedostoa roskakoriin?</string>
+  <string name="clean_trash_confirm_body">Tämä vapauttaa %1$s. Roskakoriin siirretyt tiedostot voi palauttaa puhelimen roskakorista 30 päivän ajan.</string>
+  <string name="clean_trash_confirm_direct_body">Tämä poistaa pysyvästi %1$s tiedostoja, jotka eivät voi käyttää järjestelmän roskakoria. Tarkista valintasi ennen jatkamista.</string>
+  <string name="clean_trash_confirm_action">Siirrä roskakoriin</string>
+  <string name="clean_trash_cancel">Peruuta</string>
+  <string name="clean_trash_done">Siirrettiin %1$s tiedostoa roskakoriin (%2$s vapautettu).</string>
+  <string name="clean_trash_partial_error">%1$s tiedostoa ei voitu siirtää. Tarkista tallennustilan käyttöoikeus ja yritä uudelleen.</string>
+  <string name="organize_folder_label">Kansio</string>
+  <string name="organize_choose_folder">Valitse kansio</string>
+  <string name="organize_strategy_short_smart">Älykäs</string>
+  <string name="organize_strategy_short_type">Tyyppi</string>
+  <string name="organize_strategy_short_date">Päiväys</string>
+  <string name="clean_preview_action">Esikatsele tiedosto</string>
+  <string name="clean_preview_open_external">Avaa sovelluksessa</string>
+  <string name="clean_preview_share">Jaa</string>
+  <string name="clean_preview_close">Sulje</string>
+  <string name="clean_preview_private_title">Yksityinen kuva piilotettu</string>
+  <string name="clean_preview_private_reveal">Paljasta napauttamalla</string>
+  <string name="clean_preview_unavailable">Visuaalinen esikatselu ei ole saatavilla tälle tiedostotyypille.</string>
+  <string name="clean_bucket_one_group">1 ryhmä · %1$s</string>
+  <string name="clean_bucket_one_file">1 tiedosto · %1$s</string>
+  <string name="clean_badge_keep_short">SÄILYTÄ</string>
+  <string name="clean_reason_project_short">Projektitiedosto</string>
+  <string name="clean_reason_quality_short">Paras laatu</string>
+  <string name="clean_reason_original_short">Alkuperäinen</string>
+  <string name="clean_reason_folder_short">Järjestetty kansio</string>
+  <string name="clean_reason_name_short">Alkuperäinen nimi</string>
+  <string name="clean_reason_larger_short">Suurempi tiedosto</string>
+  <string name="clean_compare_action">Vertaa</string>
+  <string name="clean_compare_title">Vertaa kuvia</string>
+  <string name="clean_compare_top_label">YLÄ</string>
+  <string name="clean_compare_bottom_label">ALA</string>
+  <string name="clean_compare_copy_of">Kopio %1$s / %2$s</string>
+  <string name="clean_compare_pinch_hint">Zoomaa yhdessä nipistämällä</string>
+  <string name="clean_compare_keep_top">Säilytä ylin</string>
+  <string name="clean_compare_keep_bottom">Säilytä alin</string>
+  <string name="clean_compare_keep_both">Säilytä molemmat</string>
+  <string name="clean_compare_zoom_reset">Palauta zoomaus</string>
+  <string name="clean_tile_select_trash">Valitse roskakoriin</string>
+  <string name="clean_tile_selected_trash">Valittu roskakoriin</string>
+  <string name="clean_section_visual_media">Kuvat &amp; videot</string>
+  <string name="clean_section_other_files">Asiakirjat &amp; muut tiedostot</string>
+  <string name="clean_deselect_all">Poista kaikki valinnat</string>
+  <string name="clean_select_duplicates">Valitse kaksoiskappaleet</string>
+  <string name="clean_select_all">Valitse kaikki</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sumentaa esikatselut, jotka voivat olla yksityisiä. Näytä napauttamalla. Voit poistaa tämän käytöstä Asetuksissa.</string>
+  <string name="models_eyebrow">Yksi lataus</string>
+  <string name="models_title">Hanki hakumallit</string>
+  <string name="models_body">Käytä Wi-Fiä jos mahdollista: yksi %1$d Mt:n tiedosto, joka ladataan kerran. Nimet ja sanat toimivat heti. Merkityshaku paranee, kun <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> oppii, parhaimmillaan yön yli latauksen jälkeen.</string>
+  <string name="models_get">Hanki mallit (%1$d Mt)</string>
+  <string name="models_search_installed">Hakumalli on asennettu.</string>
+  <string name="models_missing_packs">Hakumalli on asennettu. Puuttuvat paketit: %1$s.</string>
+  <string name="models_missing_full_bundle">Erillisiä latauksia näille paketeille ei ole saatavilla tästä. Hanki täysi paketti lisätäksesi ne.</string>
+  <string name="models_get_full_bundle">Hanki täysi paketti (%1$d Mt)</string>
+  <string name="models_refused_installed_safe">Ladattua tiedostoa ei voitu käyttää. Asennettu hakumallisi on yhä tallella.</string>
+  <string name="models_choose">Valitse tiedosto</string>
+  <string name="models_hint_choose">Onko sinulla jo tiedosto? Valitse se puhelimestasi.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lisää tiedoston itse latauksen valmistuttua, kun olet sallinut pääsyn tiedostoihisi. Tai käytä Valitse tiedosto -toimintoa.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lisää tiedoston itse, kun lataus valmistuu. Voit aloittaa nyt.</string>
+  <string name="models_no_browser">Puhelimesta ei löytynyt selainta. Kopioi tiedosto puhelimeen muulla tavalla ja valitse se sitten tästä.</string>
+  <string name="models_downloading">Ladataan… %1$s tähän mennessä</string>
+  <string name="models_installing_pct">Tarkistetaan ja lisätään malleja… %1$d%%</string>
+  <string name="models_installing">Tarkistetaan ja lisätään malleja…</string>
+  <string name="models_cancel">Peruuta</string>
+  <string name="models_done">Mallit on asennettu. Haku on valmis.</string>
+  <string name="models_done_already">Mallit on jo asennettu.</string>
+  <string name="models_ok">OK</string>
+  <string name="models_free_question">Poistetaanko ladattu tiedosto %1$s tilan vapauttamiseksi?</string>
+  <string name="models_free_yes">Kyllä, poista se</string>
+  <string name="models_free_no">Ei, säilytä se</string>
+  <string name="models_try_again">Yritä uudelleen</string>
+  <string name="models_refused_wrong_class">Tämä tiedosto on tarkoitettu toisenlaiselle puhelimelle. Lataa tälle puhelimelle sopiva tiedosto valitsemalla Hanki mallit.</string>
+  <string name="models_refused_damaged">Ladattu tiedosto on vioittunut, joten <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei käyttänyt sitä. Lataa se uudelleen ja yritä taas.</string>
+  <string name="models_refused_incomplete">Lataus ei valmistunut. Napauta latauspainiketta uudelleen, jotta selain voi jatkaa sitä.</string>
+  <string name="models_refused_incomplete_progress">%1$d / %2$d Mt ladattu.</string>
+  <string name="models_refused_unreadable">Tiedostoa ei voitu avata. Tarkista, että se on yhä puhelimessasi, ja yritä uudelleen.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei pystynyt varmistamaan tiedoston aitoutta, joten sitä ei käytetty. Lataa se uudelleen valitsemalla Hanki mallit.</string>
+  <string name="models_refused_older">Tämä tiedosto on vanhempi kuin puhelimessa jo olevat mallit, joten <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> piti uudemmat.</string>
+  <string name="models_refused_no_space">Puhelimessa ei ole tarpeeksi vapaata tilaa. Vapauta noin %1$d Mt ja yritä uudelleen.</string>
+  <string name="models_refused_cancelled">Pysäytetty. Mitään ei muutettu.</string>
+  <string name="models_choice_title">Valitse ladattava koko</string>
+  <string name="models_choice_standard">Vakio: %1$d Mt (suositeltu)</string>
+  <string name="models_choice_standard_hint">Paras haku kaikilla kielillä sekä puhehaku videoissa ja ääniviesteissä.</string>
+  <string name="models_choice_save">Säästä dataa: %1$d Mt</string>
+  <string name="models_choice_save_hint">Englanninkielinen haku yhtä hyvä; lugandan ja swahilin kuvahaku heikompi; ei puhehakua videoissa tai ääniviesteissä. Voit lisätä loput myöhemmin.</string>
+  <string name="models_choice_switch_standard">Käytä Vakiota (%1$d Mt)</string>
+  <string name="models_choice_switch_save">Käytä Datan säästöä (%1$d Mt)</string>
+  <string name="models_pack_title">Mallipakettisi</string>
+  <string name="models_pack_save_body">Käytössäsi on Säästä dataa -paketti. Englanninkielinen haku on yhtä hyvä; lugandan ja swahilin kuvahaku on heikompi, eikä videoista ja ääniviesteistä lueta puhetta.</string>
+  <string name="models_pack_standard_body">Käytössäsi on Vakiopaketti: paras haku kaikilla kielillä sekä puhe videoissa ja ääniviesteissä.</string>
+  <string name="models_pack_upgrade_note">Vakiopaketin lisääminen saa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-sovelluksen lukemaan tiedostosi uudelleen paremmalla mallilla. Tiedostoluettelosi säilyy: tiedostonimihaku ja kuvien pikakatselu toimivat sillä välin. Asiakirjojen ja kuvakaappausten sanat sekä merkityshaku palaavat sitä mukaa kun tiedostot luetaan uudelleen, parhaiten latauksen aikana.</string>
+  <string name="models_pack_get_standard">Hanki Vakiopaketti (%1$d Mt)</string>
+  <string name="models_pack_upgraded">Vakiopaketti on asennettu. Sulje <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ja avaa se uudelleen ottaaksesi sen käyttöön. Se lukee sitten tiedostosi uudelleen paremmalla mallilla. Tiedostonimet ja pikakuvahaku toimivat sillä välin; asiakirjojen ja kuvakaappausten sanat palaavat lukemisen edetessä.</string>
+  <string name="models_update_title">Parempi malli on saatavilla</string>
+  <string name="models_update_body_reread">Sen lisääminen saa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-sovelluksen lukemaan tiedostosi uudelleen. Se tapahtuu puhelimen latautuessa, ja haku toimii sillä välin.</string>
+  <string name="models_update_body_light">Sen lisääminen ei vaadi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-sovellusta lukemaan tiedostojasi uudelleen.</string>
+  <string name="models_update_get">Hanki päivitys (%1$d Mt)</string>
+  <string name="models_update_not_now">Ei nyt</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jäi ilman riittävää muistia tälle toiminnolle. Kokeile pienempää kansiota tai sulje muita sovelluksia ja yritä uudelleen.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei saanut lupaa käyttää yhtä näistä tiedostoista tai kansioista.</string>
+  <string name="err_file_missing">Yksi näistä tiedostoista siirrettiin tai poistettiin ennen kuin <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ehti valmiiksi.</string>
+  <string name="err_disk_full">Tallennustila on täynnä. Vapauta hieman tilaa ja yritä uudelleen.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> päivittää parhaillaan kirjastoasi. Odota hetki ja yritä uudelleen.</string>
+  <string name="err_generic_action_failed">Jotain meni pieleen. Odota hetki ja yritä uudelleen.</string>
+  <string name="pack_size_mb">%1$d Mt</string>
+  <string name="pack_speech_name">Puhehaku</string>
+  <string name="pack_speech_benefit">Löytää videoissa ja ääniviesteissä sanotut asiat: oikea tiedosto ensin %1$d%% kerroista %2$d%% sijaan.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Lisää lukuaikaan noin %1$d sekunnin videominuuttia kohden. Toistaiseksi vain englanninkielinen puhe.</item>
+    <item quantity="other">Lisää lukuaikaan noin %1$d sekuntia videominuuttia kohden. Toistaiseksi vain englanninkielinen puhe.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Kuvien pikakatselu</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Tekee koko galleriastasi merkityshaettavan minuuteissa tuntien sijaan: noin %1$s kuva tunnissa %2$d sijaan edullisella puhelimella (englanninkieliset haut). Täysi tarkkuus täydentyy silti taustalla.</item>
+    <item quantity="other">Tekee koko galleriastasi merkityshaettavan minuuteissa tuntien sijaan: noin %1$s kuvaa tunnissa %2$d sijaan edullisella puhelimella (englanninkieliset haut). Täysi tarkkuus täydentyy silti taustalla.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Vain englanninkieliset haut: muunkieliset haut odottavat täyttä lukemista. Täysi lukeminen on noin %1$d%% hitaampaa tämän toimiessa, ja se käyttää hieman lisämuistia lukemisen aikana.</string>
+  <string name="pack_privacy_name">Sumenna yksityisiltä vaikuttavat esikatselut</string>
+  <string name="pack_privacy_benefit">Sumentaa yksityiseltä vaikuttavan kuvan pienen esikatselun (alastomuus, alusvaatteet), jotta olkasi yli vilkaiseva näkee vähemmän. Paljasta esikatselu napauttamalla. Se vain sumentaa: mitään ei piiloteta tai siirretä tuloksista.</string>
+  <string name="pack_privacy_cost">Se voi erehtyä kumpaankin suuntaan, ja terveyskuvia (ihottuma, imettävä äiti) voidaan sumentaa. Lukee kuvia taustalla latauksen aikana ja hidastaa täyttä lukemista noin %1$d%% toimiessaan.</string>
+  <string name="pack_privacy_recommended">Suositeltu, jos käytät pikahakupaneelia</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> ei koskaan mene verkkoon, joten se ei voi ladata tätä itse. Hanki tiedosto %1$s (%2$s) Crane AI Labsilta ja kopioi se tämän puhelimen Lataukset-kansioon. Napauta sitten Asenna: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> tarkistaa tiedoston ja lisää sen. Voit poistaa .zip-tiedoston jälkeenpäin.</string>
+  <string name="pack_how_to_add_play">Play toimittaa tiedoston %1$s (%2$s), kun napautat Asenna. Muuta ei tarvita.</string>
+  <string name="notif_channel_name">Puhelimesi oppiminen</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oppii puhelintasi</string>
+  <string name="notif_getting_ready">Valmistellaan…</string>
+  <string name="notif_reading_photo">Luetaan kuvaa</string>
+  <string name="notif_reading_screenshot">Luetaan kuvakaappausta</string>
+  <string name="notif_reading_video">Luetaan videota</string>
+  <string name="notif_reading_document">Luetaan asiakirjaa</string>
+  <string name="notif_reading_recording">Luetaan äänitettä</string>
+  <string name="notif_reading_file">Luetaan tiedostoa</string>
+  <string name="notif_waiting_polite">Odotetaan, kun käytät puhelintasi</string>
+  <string name="notif_waiting_other_app">Odotetaan, kun käytät toista sovellusta</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Avataan hakemistoasi</string>
+  <string name="index_opening_detail">Tulokset näkyvät, kun hakemisto on valmis.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei voinut avata hakemistoaan; yritetään uudelleen</string>
+  <string name="open_problem_busy">Toinen tehtävä käyttää sitä. Yritetään pian uudelleen.</string>
+  <string name="open_problem_storage_full">Puhelimen tallennustila on täynnä. Yritetään pian uudelleen.</string>
+  <string name="open_problem_io">Puhelin ei voinut lukea sitä. Yritetään pian uudelleen.</string>
+  <string name="open_problem_memory">Puhelimessa on vähän muistia. Yritetään pian uudelleen.</string>
+  <string name="open_problem_other">Yritetään pian uudelleen.</string>
+  <string name="open_problem_detail">Aiemmat tuloksesi ovat tallessa eikä mitään poistettu. Se yrittää itse uudelleen, tai napauta Yritä uudelleen.</string>
+  <string name="keep_action">Jatka oppimista nyt</string>
+  <string name="keep_action_hint">Pitää näytön päällä himmennettynä, jotta <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> voi oppia, kun et käytä puhelinta. Parasta laturissa. Puhelin pysyy lukitsemattomana tämän aikana, joten käytä tätä vain luotettavassa paikassa.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oppii tiedostojasi</string>
+  <string name="keep_counts">%1$s / %2$s tiedostoa ymmärretty</string>
+  <string name="keep_time_left">Aikaa jäljellä: %1$s</string>
+  <string name="keep_time_unknown">Arvioidaan, kauanko tämä kestää</string>
+  <string name="keep_charging">Latautuu</string>
+  <string name="keep_on_battery">Ei lataudu. Laturissa työ käy nopeammin.</string>
+  <string name="keep_unlocked">Näyttö pysyy päällä ja puhelin lukitsemattomana, kun <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oppii. Jätä se vain paikkaan, johon luotat.</string>
+  <string name="keep_tap_to_stop">Lopeta napauttamalla mitä tahansa kohtaa</string>
+  <string name="keep_stop_done_title">Kaikki valmista</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> on oppinut kaikki tiedostosi. Haku tuntee ne nyt.</string>
+  <string name="keep_stop_battery_title">Pysäytetty: akku on vähissä</string>
+  <string name="keep_stop_battery">Akkua on alle 20 prosenttia. Kytke laturi ja aloita uudelleen edistymisnäkymästä.</string>
+  <string name="keep_stop_hot_title">Pysäytetty: puhelin on lämmin</string>
+  <string name="keep_stop_hot">Puhelin kuumeni liikaa, joten <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pysähtyi antaakseen sen jäähtyä. Voit aloittaa uudelleen myöhemmin.</string>
+  <string name="keep_stop_unplugged_title">Pysäytetty: laturi irrotettiin</string>
+  <string name="keep_stop_unplugged">Kytke laturi takaisin ja aloita uudelleen edistymisnäkymästä.</string>
+  <string name="keep_stop_charger_title">Odotetaan laturia</string>
+  <string name="keep_stop_charger">Akulla <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tekee vain kevyen työn, ja se on valmis. Kytke laturi ja aloita uudelleen.</string>
+  <string name="keep_stop_paused_title">Pysäytetty: oppiminen on keskeytetty</string>
+  <string name="keep_stop_paused">Avaa edistymisnäkymä <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-sovelluksessa nähdäksesi syyn ja jatkaaksesi.</string>
+  <string name="keep_screen_will_sleep">Näyttö sammuu nyt itsestään tavalliseen tapaan.</string>
+  <string name="keep_close">Sulje</string>
+  <string name="section_photos_videos_count">Kuvat ja videot (%1$d)</string>
+  <string name="scope_add_files">Lisää tiedostoja</string>
+  <string name="scope_added_files_one">Lisättiin 1 kansio valituista tiedostoista</string>
+  <string name="scope_added_files_many">Lisättiin %1$d kansiota valituista tiedostoista</string>
+  <string name="scope_added_files_partial">Lisättiin %1$d kansiota; ohitettiin %2$d tukematonta tai pilvitiedostoa.</string>
+  <string name="scope_add_files_bad">Näiden tiedostojen kansiota ei voitu lukea. Valitse tälle laitteelle tallennettuja tiedostoja, älä pelkästään pilvessä olevia.</string>
+  <string name="action_more_for_file">Lisää toimintoja kohteelle %1$s</string>
+  <string name="action_open_containing_folder">Avaa sijaintikansio</string>
+  <string name="action_copy_file_path">Kopioi tiedostopolku</string>
+  <string name="action_open_with">Avaa sovelluksessa…</string>
+  <string name="snack_path_copied">Tiedostopolku kopioitu</string>
+  <string name="snack_no_folder_app">Tämän kansion avaamiseen ei löytynyt tiedostonhallintasovellusta.</string>
+  <string name="report_copy">Kopioi raportti</string>
+  <string name="report_copied">Raportti kopioitu</string>
+  <string name="player_play">Toista</string>
+  <string name="player_pause">Tauko</string>
+  <string name="player_rewind_10">10 sekuntia taaksepäin</string>
+  <string name="player_forward_10">10 sekuntia eteenpäin</string>
+  <string name="player_jump_match">Hyppää kohtaan %1$s</string>
+  <string name="player_open_external">Avaa sovelluksessa</string>
+  <string name="player_error">Tätä tiedostoa ei voitu toistaa tässä.</string>
+  <string name="player_loading">Ladataan toistoa…</string>
+  <string name="player_seek_position">Toistokohta</string>
+  <string name="action_preview">Esikatsele</string>
+  <string name="action_show_preview">Näytä esikatselu</string>
+  <string name="preview_loading">Ladataan esikatselua…</string>
+  <string name="preview_unavailable">Esikatselu ei ole saatavilla tälle tiedostolle.</string>
+  <string name="preview_empty">Tämä tiedosto on tyhjä.</string>
+  <string name="preview_truncated">Näytetään ensimmäiset %1$d riviä</string>
+  <string name="preview_bytes_truncated">Näytetään tämän tiedoston alkuosa</string>
+  <string name="preview_rows_cols">%1$d riviä · %2$d saraketta</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> on lukittu</string>
+  <string name="lock_body">Avaa lukitus puhelimen sormenjäljellä, kasvoilla, PIN-koodilla tai kuviolla.</string>
+  <string name="lock_button">Avaa lukitus</string>
+  <string name="quick_device_locked">Avaa puhelimen lukitus hakeaksesi.</string>
+  <string name="lock_prompt_title">Avaa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-lukitus</string>
+  <string name="lock_prompt_subtitle">Käytä puhelimen näytön lukitusta</string>
+  <string name="settings_section_privacy">Yksityisyys</string>
+  <string name="privacy_lock_title">Lukitse <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Kysy sormenjälkeä, kasvoja, PIN-koodia tai kuviota ennen kuin mitään näytetään.</string>
+  <string name="privacy_lock_needs_screen_lock">Aseta puhelimeen ensin näytön lukitus (Asetukset, Tietoturva). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> käyttää samaa lukituksen avausta.</string>
+  <string name="privacy_lock_on_prompt">Ota <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-lukitus käyttöön</string>
+  <string name="privacy_lock_off_prompt">Poista <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-lukitus käytöstä</string>
+  <string name="privacy_lock_after_title">Lukitse uudelleen ajan kuluttua</string>
+  <string name="privacy_lock_after_now">Joka kerta</string>
+  <string name="privacy_lock_after_minutes">%1$d min</string>
+  <string name="privacy_lock_after_hint">Kuinka kauan <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> voi olla taustalla ennen kuin se kysyy uudelleen. Se lukittuu myös näytön sammuessa.</string>
+  <string name="privacy_recents_title">Piilota <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> viimeisimmistä sovelluksista</string>
+  <string name="privacy_recents_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-kortti näkyy tyhjänä viimeisimpien sovellusten luettelossa. Haittapuoli: myös kuvakaappaukset <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-sovelluksesta estetään.</string>
+  <string name="privacy_show_title">Näytä arkaluonteiset tulokset</string>
+  <string name="privacy_show_hint">Pois: arkaluonteisiksi merkityt tiedostot ja yksityisten kansioiden tiedostot pysyvät poissa tuloksista ja pikapaneelista, kunnes avaat ne.</string>
+  <string name="privacy_show_prompt">Näytä arkaluonteiset tulokset</string>
+  <string name="privacy_pin_note">Kuka tahansa, joka tietää puhelimesi PIN-koodin, voi paljastaa arkaluonteiset tulokset. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-sovelluksella ei ole omaa PIN-koodia.</string>
+  <string name="privacy_no_screen_lock_note">Puhelimessasi ei ole näytön lukitusta, joten kuka tahansa sitä pitelevä voi avata <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-sovelluksen ja nähdä kaiken. Suojaa se asettamalla näytön lukitus.</string>
+  <string name="privacy_folders_title">Yksityiset kansiot</string>
+  <string name="privacy_folders_hint">Kaikki yksityisessä kansiossa käsitellään arkaluonteisena. Toisin kuin ohitetut kansiot, se luetaan silti, joten voit hakea siitä lukituksen avaamisen jälkeen.</string>
+  <string name="privacy_folders_empty">Ei yksityisiä kansioita.</string>
+  <string name="privacy_folders_add">Lisää yksityinen kansio</string>
+  <string name="privacy_folders_bad">Tätä kansiota ei voi merkitä yksityiseksi. Valitse kansio puhelimen päätallennustilasta.</string>
+  <string name="privacy_folders_remove">Älä enää käsittele kansiota %1$s yksityisenä</string>
+  <string name="privacy_folders_remove_prompt">Poista kansion yksityisyys</string>
+  <string name="onb_lock_title">Lukitse <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (valinnainen)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> voi kysyä puhelimen sormenjälkeä, kasvoja, PIN-koodia tai kuviota ennen kuin mitään näytetään, jotta kukaan puhelintasi pitelevä ei voi tehdä hakuja. Voit muuttaa tätä Asetuksissa.</string>
+  <string name="onb_lock_action">Ota lukitus käyttöön</string>
+  <string name="onb_lock_on">Lukitus on päällä</string>
+  <string name="onb_lock_no_screen_lock">Puhelimessasi ei ole vielä näytön lukitusta. Aseta se puhelimen Asetuksissa käyttääksesi tätä.</string>
+  <string name="privacy_hidden_chip">%1$d piilotettu</string>
+  <string name="privacy_hidden_action">Näytä</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">%1$d arkaluonteinen tulos on piilotettu. Avaa ja näytä kaksoisnapauttamalla.</item>
+    <item quantity="other">%1$d arkaluonteista tulosta on piilotettu. Avaa ja näytä kaksoisnapauttamalla.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Arkaluonteiset tulokset näkyvissä</string>
+  <string name="privacy_shown_action">Piilota</string>
+  <string name="privacy_reveal_title">Näytä arkaluonteiset tulokset</string>
+  <string name="privacy_reveal_subtitle">Käytä puhelimen näytön lukitusta</string>
+  <string name="action_mark_sensitive">Merkitse arkaluonteiseksi</string>
+  <string name="action_unmark_sensitive">Ei arkaluonteinen</string>
+  <string name="snack_marked_sensitive">Merkitty arkaluonteiseksi. Se on nyt piilotettu tuloksista.</string>
+  <string name="snack_unmarked_sensitive">Ei enää arkaluonteinen.</string>
+  <string name="sensitive_share_title">Jaetaanko arkaluonteinen kohde?</string>
+  <string name="sensitive_share_body">Merkitsit tämän arkaluonteiseksi. Vastaanottaja voi säilyttää sen ja lähettää sen eteenpäin.</string>
+  <string name="sensitive_share_confirm">Jaa</string>
+  <string name="sensitive_copy_title">Kopioidaanko arkaluonteinen kohde?</string>
+  <string name="sensitive_copy_body">Merkitsit tämän arkaluonteiseksi. Kaikki, mihin liität sen, saa itse tiedoston.</string>
+  <string name="sensitive_copy_confirm">Kopioi</string>
+  <string name="sensitive_cancel">Peruuta</string>
+  <string name="settings_section_previews">Esikatselut</string>
+  <string name="settings_blur_title">Sumenna yksityisiltä vaikuttavat esikatselut</string>
+  <string name="settings_blur_hint">Automaattinen, joten se voi erehtyä. Vain pieni kuva sumennetaan; tiedosto löytyy silti. Näytä se napauttamalla silmäkuvaketta.</string>
+  <string name="settings_blur_panel_title">Sumenna pikahaussa</string>
+  <string name="settings_blur_panel_hint">Automaattinen, joten se voi erehtyä. Oletuksena päällä täällä, koska paneeli avautuu muiden sovellusten päälle. Kuvan näyttäminen vaatii puhelimen lukituksen avaamisen.</string>
+  <string name="settings_blur_needs_pack">Vaatii alta lisäosan ”Sumenna yksityisiltä vaikuttavat esikatselut”. Ennen sen lisäämistä mitään ei sumenneta.</string>
+  <string name="action_show_picture">Näytä kuva</string>
+  <string name="preview_hidden">esikatselu piilotettu, voi olla yksityinen</string>
+  <string name="preview_checking">esikatselu piilotettu tarkistuksen ajaksi</string>
+  <string name="quick_unlock_to_show">Avaa puhelimen lukitus nähdäksesi tämän kuvan.</string>
+  <string name="quick_name">Pikahaku</string>
+  <string name="quick_shortcut_long">Pikahae tiedostoistasi</string>
+  <string name="quick_widget_hint">Hae tiedostoistasi</string>
+  <string name="quick_widget_description">Hakupalkki, joka avaa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-pikahaun käyttämäsi sovelluksen päälle.</string>
+  <string name="quick_hint">Hae tiedostoistasi</string>
+  <string name="quick_close">Sulje pikahaku</string>
+  <string name="quick_clear">Tyhjennä</string>
+  <string name="quick_nothing">Mitään ei löytynyt haulla ”%1$s”.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> oppii vielä tiedostojasi, joten tämä voi muuttua.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ei ole vielä lukenut tiedostojasi. Aloita avaamalla <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_open_findr">Avaa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Etsitään merkitystä…</string>
+  <string name="quick_copied">Kopioitu. Liitä se keskusteluun.</string>
+  <string name="quick_copy_failed">Tätä tiedostoa ei voitu kopioida.</string>
+  <string name="quick_no_app">Mikään sovellus ei voi avata tätä tiedostoa.</string>
+  <string name="quick_add_tile_title">Lisätäänkö Pikahaku pika-asetuksiin?</string>
+  <string name="quick_add_tile_body">Silloin voit hakea tiedostoistasi mistä tahansa sovelluksesta kahdella pyyhkäisyllä.</string>
+  <string name="quick_add_tile_yes">Lisää ruutu</string>
+  <string name="quick_add_tile_no">Ei nyt</string>
+  <string name="quick_widget_hint_expanded">Hae kuvia, PDF:iä, ääntä…</string>
+  <string name="quick_widget_chip_photos">Kuvat</string>
+  <string name="quick_widget_chip_docs">PDF:t</string>
+  <string name="quick_widget_chip_screens">Kaapp.</string>
+  <string name="quick_widget_chip_voice">Ääni</string>
+  <string name="quick_widget_chip_video">Video</string>
+  <string name="quick_full_app">Koko sovellus</string>
+  <string name="quick_settings_card_title">Hae aloitusnäytöltä</string>
+  <string name="quick_settings_card_body">Lisää hakupalkki aloitusnäytölle löytääksesi kuvat, kuitit ja muistiinpanot mistä tahansa sovelluksesta.</string>
+  <string name="quick_settings_add_widget">Lisää aloitusnäytölle</string>
+  <string name="quick_settings_add_tile">Lisää pika-asetusruutu</string>
+  <string name="quick_settings_pin_manual_hint">Paina aloitusnäyttöä pitkään, avaa Widgetit ja valitse <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Aseta hakupalkki aloitusnäytöllesi.</string>
+  <string name="quick_settings_tile_added">Pikahakuruutu lisätty.</string>
+  <string name="quick_share_action">Jaa</string>
+  <string name="quick_calc_label">Tulos</string>
+  <string name="quick_calc_copy">Kopioi</string>
+  <string name="quick_calc_copied">Kopioitu</string>
+  <string name="settings_storage_remove_named">Poista <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Näytä koko teksti: <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Piilota koko teksti: <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Ongelma</string>
+  <string name="action_find_similar">Etsi samankaltaisia</string>
+  <string name="action_find_similar_help">Etsi samankaltaisia näyttää kuvat, jotka muistuttavat tätä kuvaa.</string>
+  <string name="similar_chip">Samankaltainen kuin %1$s</string>
+  <string name="similar_remove">Lopeta samankaltaisten etsintä</string>
+  <string name="similar_nothing_body">Mikään tiedostoissasi ei vielä muistuta kohdetta %1$s.</string>
+  <string name="sort_best">Paras osuma</string>
+  <string name="sort_newest">Muokattu (uusin)</string>
+  <string name="sort_oldest">Muokattu (vanhin)</string>
+  <string name="sort_created_newest">Luotu (uusin)</string>
+  <string name="sort_created_oldest">Luotu (vanhin)</string>
+  <string name="sort_largest">Suurin</string>
+  <string name="sort_smallest">Pienin</string>
+  <string name="sort_name">A–Ö</string>
+  <string name="sort_chip_best">Osuma</string>
+  <string name="sort_chip_newest">Uusin</string>
+  <string name="sort_chip_oldest">Vanhin</string>
+  <string name="sort_chip_created_newest">Luotu</string>
+  <string name="sort_chip_created_oldest">Luotu</string>
+  <string name="sort_chip_largest">Suurin</string>
+  <string name="sort_chip_smallest">Pienin</string>
+  <string name="sort_chip_name">Nimi</string>
+  <string name="sort_group">Järjestä</string>
+  <string name="subtype_group">Tiedostotyyppi</string>
+  <string name="subtype_all">Kaikki tyypit</string>
+  <string name="subtype_remove">Poista tiedostotyyppisuodatin</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Teksti &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Teksti / MD</string>
+  <string name="subtype_code_menu">Koodi &amp; data (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Koodi / data</string>
+  <string name="view_mode_group">Näkymätila</string>
+  <string name="view_grid">Ruudukko</string>
+  <string name="view_list">Luettelo</string>
+  <string name="label_modified_short">Muok. %1$s</string>
+  <string name="label_created_short">Luotu %1$s</string>
+  <string name="date_any_time">Päiväys</string>
+  <string name="date_group">Päiväys</string>
+  <string name="date_today">Tänään</string>
+  <string name="date_yesterday">Eilen</string>
+  <string name="date_this_week">Tällä viikolla</string>
+  <string name="date_last_week">Viime viikolla</string>
+  <string name="date_this_month">Tässä kuussa</string>
+  <string name="date_last_month">Viime kuussa</string>
+  <string name="date_this_year">Tänä vuonna</string>
+  <string name="date_last_year">Viime vuonna</string>
+  <string name="date_weekend">Viime viikonloppuna</string>
+  <string name="date_last_night">Eilisiltana</string>
+  <string name="date_this_morning">Tänä aamuna</string>
+  <string name="date_this_afternoon">Tänä iltapäivänä</string>
+  <string name="date_this_evening">Tänä iltana</string>
+  <string name="date_yesterday_morning">Eilen aamulla</string>
+  <string name="date_yesterday_afternoon">Eilen iltapäivällä</string>
+  <string name="date_yesterday_evening">Eilen illalla</string>
+  <string name="date_pick_range">Valitse päivät…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Poista päivämääräsuodatin</string>
+  <string name="date_from_words">%1$s, hakusanoistasi</string>
+  <string name="date_picker_title">Valitse ensimmäinen ja viimeinen päivä</string>
+  <string name="date_picker_ok">Käytä</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Viimeinen %d päivä</item>
+    <item quantity="other">Viimeiset %d päivää</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Viimeinen %d viikko</item>
+    <item quantity="other">Viimeiset %d viikkoa</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Viimeinen %d kuukausi</item>
+    <item quantity="other">Viimeiset %d kuukautta</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Viimeinen %d vuosi</item>
+    <item quantity="other">Viimeiset %d vuotta</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">%d päivä sitten</item>
+    <item quantity="other">%d päivää sitten</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">%d viikko sitten</item>
+    <item quantity="other">%d viikkoa sitten</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">%d kuukausi sitten</item>
+    <item quantity="other">%d kuukautta sitten</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">%d vuosi sitten</item>
+    <item quantity="other">%d vuotta sitten</item>
+  </plurals>
+  <string name="action_select">Valitse</string>
+  <plurals name="select_count">
+    <item quantity="one">%d valittu</item>
+    <item quantity="other">%d valittu</item>
+  </plurals>
+  <string name="select_all">Valitse kaikki</string>
+  <string name="select_none">Älä valitse mitään</string>
+  <string name="select_exit">Lopeta valinta</string>
+  <string name="select_share_limit">Voit jakaa enintään %d tiedostoa kerrallaan.</string>
+  <string name="sensitive_share_body_many">Osa näistä on merkitty arkaluonteisiksi. Vastaanottaja voi säilyttää ne ja lähettää ne eteenpäin.</string>
+  <string name="sensitive_copy_body_many">Osa näistä on merkitty arkaluonteisiksi. Kaikki, mihin liität ne, saa itse tiedostot.</string>
+  <string name="snack_marked_sensitive_many">Merkitty arkaluonteisiksi. Ne on nyt piilotettu tuloksista.</string>
+  <string name="snack_unmarked_sensitive_many">Merkintä poistettu. Ne voivat näkyä tuloksissa taas.</string>
+  <string name="nothing_in_dates">Mitään ei löytynyt ajalta %1$s. Kokeile toista päivämäärää.</string>
+  <string name="pack_speech_lg_name">Puhe lugandaksi</string>
+  <string name="pack_speech_nyn_name">Puhe runyankoleksi</string>
+  <string name="pack_speech_ach_name">Puhe acholiksi</string>
+  <string name="pack_speech_sw_name">Puhe swahiliksi</string>
+  <string name="pack_speech_xog_name">Puhe lusogaksi (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Swahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Löytää, mitä sanottiin kielen %1$s ääniviesteissä ja videoissa, joita englanninkielinen puhehaku ei osaa lukea. Testeissämme oikea ääniviesti tuli ensimmäiseksi %2$d%% kerroista, verrattuna %3$d%% ilman tätä.</string>
+  <string name="pack_speech_language_cost">Lukee muun kuin englanninkielisen puheen toisen kerran, joten näiden tiedostojen lukeminen kestää kauemmin, eikä se ole täydellistä: odota joitakin vääriä sanoja. Englanninkielinen puhe luetaan täysin kuten ennenkin. Yksi puhekieli kerrallaan; lisämuistia tarvitaan vain työn aikana.</string>
+  <string name="switch_on">Päällä</string>
+  <string name="switch_off">Pois</string>
+  <string name="language_title">Valitse kielesi</string>
+  <string name="language_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> näkyy tällä kielellä. Voit vaihtaa sen myöhemmin Asetuksissa.</string>
+  <string name="language_system">Puhelimen kieli</string>
+  <string name="language_system_hint">Seuraa puhelimesi asetuksia</string>
+  <string name="language_preview">Esikatselu</string>
+  <string name="settings_language">Kieli</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">%1$d tähän mennessä · merkitys hetken kuluttua</item>
+    <item quantity="other">%1$d tähän mennessä · merkitys hetken kuluttua</item>
+  </plurals>
+  <string name="search_status_words">Sanat nyt · merkitys hetken kuluttua</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d löytyi</item>
+    <item quantity="other">%1$d löytyi</item>
+  </plurals>
+  <string name="action_share_file">Jaa %1$s</string>
+  <string name="action_copy_file">Kopioi %1$s</string>
+  <string name="preview_hidden_words">Vaikuttaa yksityiseltä · näytä napauttamalla</string>
+  <string name="preview_checking_words">Tarkistetaan · näytä napauttamalla</string>
+  <string name="filter_group">Näytettävät tiedostot</string>
+  <string name="typing_learning">Opitaan vielä: %1$s / %2$s · lisää tuloksia voi ilmestyä</string>
+  <string name="typing_learning_charger">Opitaan vielä: %1$s / %2$s · loput latauksen aikana</string>
+  <string name="typing_learning_paused">Opittu %1$s / %2$s tähän mennessä · lisää tuloksia voi ilmestyä</string>
+  <string name="settings_colours">Värit</string>
+  <string name="colours_sunlight">Auringonvalo</string>
+  <string name="colours_sunlight_hint">Lämmin paperinsävy ja yksi keltainen, helppo lukea kirkkaassa auringossa.</string>
+  <string name="colours_wallpaper">Taustakuvan värit</string>
+  <string name="colours_wallpaper_hint">Ottaa värinsä taustakuvastasi ja muuttuu sen mukana.</string>
+  <string name="settings_brightness">Vaalea tai tumma</string>
+  <string name="strip_group">Kuvia videosta kohdan %1$s ympäriltä</string>
+  <string name="strip_open_at">Avaa video kohdassa %1$s</string>
+  <string name="strip_open_at_match">Avaa video kohdassa %1$s, osumahetki</string>
+  <string name="strip_peek_label">Näytä kuvia tämän hetken ympäriltä</string>
+  <string name="strip_peek_around">Kohdan %1$s ympärillä</string>
+  <string name="strip_peek_hint">Napauta kuvaa avataksesi videon siitä kohdasta.</string>
+</resources>

@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Dokumento</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Larawan</string>
+  <string name="kind_screenshot">Screenshot</string>
+  <string name="kind_video">Video</string>
+  <string name="kind_audio">Audio</string>
+  <string name="kind_other">File</string>
+  <string name="filter_all">Lahat</string>
+  <string name="filter_photos">Mga larawan</string>
+  <string name="filter_screenshots">Mga screenshot</string>
+  <string name="filter_videos">Mga video</string>
+  <string name="filter_documents">Mga dokumento</string>
+  <string name="filter_audio">Audio</string>
+  <string name="kind_plural_screenshots">Mga screenshot</string>
+  <string name="kind_plural_photos">Mga larawan</string>
+  <string name="kind_plural_documents">Mga dokumento at PDF</string>
+  <string name="kind_plural_videos">Mga video</string>
+  <string name="kind_plural_audio">Audio</string>
+  <string name="section_photos_videos">Mga larawan at video</string>
+  <string name="section_documents_text">Mga dokumento at teksto</string>
+  <string name="section_recent_documents">Mga kamakailang dokumento</string>
+  <string name="section_recent_photos_videos">Mga kamakailang larawan at video</string>
+  <string name="badge_page">p. %1$d</string>
+  <string name="badge_at_time">sa %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d pahina</item>
+    <item quantity="other">%d pahina</item>
+  </plurals>
+  <string name="action_open">Buksan</string>
+  <string name="action_share">Ibahagi</string>
+  <string name="action_copy">Kopyahin</string>
+  <string name="action_show_folder">Ipakita sa folder</string>
+  <string name="action_more">Higit pang pagkilos</string>
+  <string name="snack_copied">Nakopya</string>
+  <string name="meter_title_not_started">Hindi pa nagbabasa</string>
+  <string name="meter_title_scanning">Sinusuri ang iyong telepono</string>
+  <string name="meter_title_indexing">Pinag-aaralan ang iyong mga file</string>
+  <string name="meter_title_needs_models">Naghihintay ng mga modelo ng paghahanap</string>
+  <string name="meter_title_up_to_date">Naka-update na lahat</string>
+  <string name="meter_title_error">May nangyaring mali</string>
+  <string name="meter_sub_not_started">Magsisimula ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kapag nakikita na nito ang iyong mga file.</string>
+  <string name="meter_sub_scanning">May nakitang %1$s file sa ngayon.</string>
+  <string name="meter_sub_names_first">Pangalan at mga salita muna, kaya maaari ka nang maghanap ngayon.</string>
+  <string name="meter_sub_progress_eta">%1$s sa %2$s ang naunawaan · mga %3$s na lang</string>
+  <string name="meter_sub_progress_estimating">%1$s sa %2$s ang naunawaan · kinakalkula kung gaano katagal</string>
+  <string name="meter_sub_needs_charger">Pangalan at mga salita muna ngayon. Magsisimula ang pag-unawa sa kahulugan kapag nagcha-charge ka.</string>
+  <string name="meter_sub_needs_models">Gumagana na ang pangalan at mga salita. Magsisimula ang paghahanap sa kahulugan kapag nasa telepono na ang mga modelo.</string>
+  <string name="meter_sub_reembed">Ina-update ang mga larawan para sa bagong modelo: %1$s sa %2$s. Tuloy-tuloy pa rin ang paghahanap.</string>
+  <string name="meter_sub_reembed_eta">Ina-update ang mga larawan para sa bagong modelo: %1$s sa %2$s · mga %3$s na lang</string>
+  <string name="meter_sub_reembed_battery">Ina-update ang mga larawan para sa bagong modelo: %1$s sa %2$s. Magpapatuloy ang natitira kapag nagcha-charge ka.</string>
+  <string name="meter_sub_light_reading">Binabasa ang iyong mga larawan para sa mabilisang paghahanap. Matatapos ang buong kalidad kapag nagcha-charge ka.</string>
+  <string name="meter_sub_light_done">Mahahanap na ang lahat ngayon. Matatapos ang buong kalidad kapag nagcha-charge ka.</string>
+  <string name="meter_sub_paused">%1$s sa %2$s ang naunawaan. Gumagana pa rin ang paghahanap.</string>
+  <string name="meter_sub_up_to_date">Handa nang hanapin ang %1$s file.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">Handa nang hanapin ang %1$s file. Hindi mabasa ang %2$d, ngunit mahahanap mo pa rin ito gamit ang pangalan.</item>
+    <item quantity="other">Handa nang hanapin ang %1$s file. Hindi mabasa ang %2$d, ngunit mahahanap mo pa rin ang mga ito gamit ang pangalan.</item>
+  </plurals>
+  <string name="meter_sub_error">I-tap para sa mga detalye.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d porsiyento ang naunawaan.</string>
+  <string name="meter_open_details">Ipakita ang mga detalye ng pagbabasa</string>
+  <string name="pause_not_charging">Naghihintay ng charger</string>
+  <string name="pause_not_charging_detail">Malakas kumonsumo ng baterya ang pagbabasa ng lahat nang may buong kalidad, kaya ginagawa ito ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> habang nagcha-charge ang telepono. Gumagana pa rin ang paghahanap samantala.</string>
+  <string name="pause_too_hot">Nagpapalamig</string>
+  <string name="pause_too_hot_detail">Mainit ang telepono kaya pansamantalang nagpapahinga ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> upang maprotektahan ito. Kusang magpapatuloy ito kapag lumamig na ang telepono.</string>
+  <string name="pause_battery_low">Mababa ang baterya</string>
+  <string name="pause_battery_low_detail">Wala pang 30%% ang baterya, kaya pangalan at mga salita lang ang binabasa ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> para makatipid. Kusang magpapatuloy ito kapag nagcha-charge na ang telepono.</string>
+  <string name="pause_user">Na-pause mo</string>
+  <string name="pause_user_detail">Naka-pause ang pagbabasa. Gumagana pa rin ang paghahanap sa mga napag-aralan na ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="pause_no_permission">Kailangan ng access sa iyong mga file</string>
+  <string name="pause_no_permission_detail">Hindi makita ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang mga file mo hanggang payagan mo ang access sa Lahat ng file. Nagbabasa lang ito at hindi kailanman nagbabago ng anuman.</string>
+  <string name="pause_storage_low">Halos puno na ang storage ng telepono</string>
+  <string name="pause_storage_low_detail">Kailangan ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ng kaunting espasyo para sa index nito. Magbakante ng espasyo at magpapatuloy ito.</string>
+  <string name="action_pause">I-pause</string>
+  <string name="action_resume">Ipagpatuloy</string>
+  <string name="action_read_on_battery">Basahin pa rin gamit ang baterya</string>
+  <string name="action_allow_access">Payagan ang access</string>
+  <string name="action_free_space">Magbakante ng espasyo</string>
+  <string name="action_retry">Subukan muli</string>
+  <string name="eta_under_minute">wala pang isang minuto</string>
+  <string name="eta_minutes">%d min</string>
+  <string name="eta_hours_single">%d oras</string>
+  <string name="eta_hours_range">%1$d hanggang %2$d oras</string>
+  <string name="eta_while_charging">%1$s habang nakasaksak</string>
+  <string name="sheet_title">Binabasa ang iyong mga file</string>
+  <string name="sheet_detail_up_to_date">Handa na ang bawat file na nakikita ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Kusang isasama ang mga bagong file habang lumilitaw ang mga ito.</string>
+  <string name="sheet_detail_scanning">Gumagawa ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ng listahan ng iyong mga file. Aabutin ito ng isa o dalawang minuto.</string>
+  <string name="sheet_detail_light_on_battery">Binabasa na ngayon ang mga pangalan at salita at mabilisang sinisilip ang mga larawan, kaya gumagana na ang paghahanap. Matatapos ang buong kalidad para sa pinakamahusay na tugma kapag nagcha-charge ang telepono.</string>
+  <string name="sheet_detail_needs_charger">Binabasa na ngayon ang mga pangalan at salita, kaya gumagana na ang paghahanap. Magsisimula ang pag-unawa sa nilalaman ng mga larawan at dokumento kapag nagcha-charge ang telepono.</string>
+  <string name="sheet_detail_needs_models">Binabasa na ngayon ang mga pangalan at salita, kaya gumagana na ang paghahanap. Magsisimula ang pag-unawa sa nilalaman ng mga larawan at dokumento kapag nasa telepono na ang mga modelo ng paghahanap. Hindi ito magsisimula kahit mag-charge bago iyon.</string>
+  <string name="sheet_detail_indexing">Nauuna ang mga pangalan at salita kaya agad nang gumagana ang paghahanap. Mas matagal ang pag-unawa sa nilalaman ng mga larawan at dokumento, at pinakamainam itong gawin magdamag habang nagcha-charge.</string>
+  <string name="sheet_detail_error">Biglang huminto ang pagbabasa. Ligtas ang iyong mga naunang resulta.</string>
+  <string name="sheet_detail_not_started">Hindi pa nagsisimulang magbasa ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="sheet_by_kind">Ayon sa uri ng file</string>
+  <string name="sheet_reading_now">Binabasa ngayon</string>
+  <string name="sheet_resumes_by_itself">Kusang magpapatuloy kapag naayos na ito.</string>
+  <string name="level_searchable">Mahahanap sa pangalan at mga salita</string>
+  <string name="level_searchable_hint">Mabilis. Nagbibigay-daan sa iyong mahanap ang file ayon sa nakasulat dito.</string>
+  <string name="level_understood">Naunawaan ayon sa kahulugan</string>
+  <string name="level_understood_hint">Mas mabagal. Nagbibigay-daan sa iyong mahanap ang file ayon sa paksa o nilalaman nito.</string>
+  <string name="level_quicklook">Mabilisang silip: mga larawan at video</string>
+  <string name="level_quicklook_hint">Mabilis. Gumagamit ng mas maliit na modelo para mahanap ang mga larawan ayon sa nasa loob nito, para sa mga paghahanap sa Ingles. Papalitan ito ng buong detalye habang nauunawaan ang bawat larawan.</string>
+  <string name="meter_quicklook">Mabilisang silip: %1$s sa %3$s larawan · Buong detalye: %2$s sa %3$s</string>
+  <string name="level_a11y">%1$s: %2$s sa %3$s</string>
+  <string name="count_of">%1$s sa %2$s</string>
+  <string name="stat_time_left">Natitirang oras</string>
+  <string name="stat_speed">Bilis</string>
+  <string name="stat_index_size">Laki ng index</string>
+  <string name="stat_model_size">Laki ng modelo</string>
+  <string name="stat_when_charging">Magsisimula habang nagcha-charge</string>
+  <string name="stat_estimating">Kinakalkula</string>
+  <string name="stat_measuring">Sinusukat</string>
+  <string name="stat_done">Tapos na</string>
+  <string name="stat_rate_value">%1$s file/oras</string>
+  <string name="onb_next">Susunod</string>
+  <string name="onb_back">Bumalik</string>
+  <string name="onb_start">Simulan ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked">Kailangan ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ng access sa Lahat ng file bago ito makapagsimula</string>
+  <string name="onb_allow_access">Payagan ang access sa mga file</string>
+  <string name="onb_page_of">Hakbang %1$d ng %2$d</string>
+  <string name="welcome_line">Hinahanap ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang iyong mga dokumento, larawan, at screenshot ayon sa nakasulat at ipinapakita ng mga ito.</string>
+  <string name="welcome_point_ai_body">Ang AI na umuunawa sa iyong mga file ay tumatakbo sa teleponong ito. Walang ipinapadala sa server.</string>
+  <string name="welcome_point_reads_title">Nagbabasa lang ng iyong mga file</string>
+  <string name="welcome_point_reads_body">Hindi ito kailanman nagbabago, naglilipat, o nagbubura ng anuman. Maaari mong burahin ang natutunan nito anumang oras.</string>
+  <string name="onb_choose_folders">Pumili ng mga folder</string>
+  <string name="onb1_eyebrow">Pribado ayon sa disenyo</string>
+  <string name="onb1_title">Hindi kailanman lumalabas sa teleponong ito ang iyong mga file.</string>
+  <string name="onb1_body">Hinahanap ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang mga dokumento, PDF, screenshot, larawan, meme, at video ayon sa nakasulat at nakikita sa mga ito. Nangyayari ang lahat dito mismo sa teleponong ito.</string>
+  <string name="onb1_point_internet_title">Walang pahintulot sa internet</string>
+  <string name="onb1_point_internet_body">Hindi kailanman makakakonekta sa internet ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Ang Android mismo ang pumipigil dito na magpadala ng anuman palabas.</string>
+  <string name="onb1_point_model_title">Nasa telepono mo ang AI</string>
+  <string name="onb1_point_model_body">Ang modelong umuunawa sa iyong mga file, ang EmbeddingGemma 2 ng Google, ay tumatakbo sa teleponong ito. Walang ipinapadala sa server para maunawaan.</string>
+  <string name="onb1_point_delete_title">Ikaw ang may kontrol</string>
+  <string name="onb1_point_delete_body">Laktawan ang anumang folder, o burahin ang lahat ng natutunan ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, kailan mo man gusto.</string>
+  <string name="onb2_eyebrow">Ano ang susunod na mangyayari</string>
+  <string name="onb2_title">Gumagana ang paghahanap sa ilang minuto. Isang gabi para sa buong pag-unawa.</string>
+  <string name="onb2_step1_title">Sa loob ng ilang minuto</string>
+  <string name="onb2_step1_body">Gumagawa ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ng listahan ng iyong mga file at inaaral ang mga pangalan at salita sa loob nito. Maaari ka nang maghanap agad.</string>
+  <string name="onb2_step2_title">Sa mga susunod na oras</string>
+  <string name="onb2_step2_body">Pagkatapos, inaaral nito kung tungkol saan ang bawat larawan at dokumento, kaya ang paghahanap ng “resibo ng tuition” ay makakahanap ng tamang file kahit wala roon ang eksaktong salitang iyon. Mabagal ang trabahong ito para sa isang telepono.</string>
+  <string name="onb2_step3_title">Karaniwang habang nagcha-charge</string>
+  <string name="onb2_step3_body">Para makatipid sa baterya, ginagawa ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang mabagal na bahagi habang nakasaksak. Iwanang nakasaksak nang isang magdamag. Maaari mong bantayan ang progreso, i-pause, o baguhin ito anumang oras.</string>
+  <string name="onb3_eyebrow">Dalawang pahintulot</string>
+  <string name="onb3_title">Payagan ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na makita ang mga file mo</string>
+  <string name="onb3_files_title">Access sa lahat ng file</string>
+  <string name="onb3_files_body">Kailangan ito upang makita ang mga file sa bawat folder, tulad ng mga dokumento sa WhatsApp. Nagbabasa lang ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> at hindi kailanman nagbabago, naglilipat, o nagbubura ng anuman.</string>
+  <string name="onb3_files_action">Buksan ang mga setting</string>
+  <string name="onb3_files_granted">Pinayagan</string>
+  <string name="onb3_files_hint">Sa listahang magbubukas, i-on ang “Payagan ang access upang pamahalaan ang lahat ng file”, pagkatapos ay bumalik dito.</string>
+  <string name="onb3_notif_title">Mga notification (opsyonal)</string>
+  <string name="onb3_notif_body">Para lang maabisuhan ka ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kapag tapos na itong magbasa. Wala nang iba.</string>
+  <string name="onb3_notif_action">Payagan</string>
+  <string name="onb3_notif_granted">Pinayagan</string>
+  <string name="onb4_eyebrow">Mga opsyonal na dagdag</string>
+  <string name="onb4_title">Magdagdag ng extras?</string>
+  <string name="onb4_body">Gumagana ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kahit wala ang mga ito. Pinapahusay ng bawat isa ang isang tampok. Bawat isa ay file na kokopyahin mo sa Downloads, dahil hindi kailanman nag-o-online ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="onb4_add">Idagdag</string>
+  <string name="onb4_not_now">Hindi muna</string>
+  <string name="onb4_added">Naidagdag</string>
+  <string name="onb4_skipped">Nilaktawan. Maaari mo itong idagdag mamaya.</string>
+  <string name="onb4_footer">Maaari mo itong baguhin mamaya sa Mga Setting → Mga Add-on.</string>
+  <string name="search_hint">Hanapin ang iyong mga file</string>
+  <string name="search_hint_a11y">Hanapin ang iyong mga file ayon sa nakasulat o ipinapakita</string>
+  <string name="search_clear">Burahin ang paghahanap</string>
+  <string name="search_searching">Naghahanap</string>
+  <string name="search_settings">Mga Setting</string>
+  <string name="search_nothing_title">Walang nahanap</string>
+  <string name="search_nothing_body">Walang file na tumutugma sa “%1$s”.</string>
+  <string name="search_nothing_try_all">Subukan ang mas kaunti o ibang mga salita, o maghanap sa Lahat.</string>
+  <string name="search_nothing_incomplete">Pinag-aaralan pa ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang iyong mga file, kaya maaaring magbago pa ito. Subukan muli mamaya.</string>
+  <string name="search_repairing_note">Inaayos ng paghahanap ang sarili nito. Gumagana pa rin ang pangalan at mga salita; babalik ang paghahanap ayon sa kahulugan sa loob ng ilang minuto.</string>
+  <string name="search_incomplete_note">Gumagana na ang pangalan at mga salita. Pinag-aaralan pa ang paghahanap sa kahulugan, kaya maaaring may lumitaw pang mga tugma.</string>
+  <string name="search_incomplete_note_charger">Gumagana na ang pangalan at mga salita. Magsisimula ang paghahanap ayon sa kahulugan (tulad ng “motor” para sa larawan ng motorsiklo) kapag nagcha-charge ang telepono.</string>
+  <string name="search_weak_toggle">Mas mahihinang tugma (%1$d)</string>
+  <string name="search_weak_only">Walang malakas na tugma. Ito ang mga pinakamalapit.</string>
+  <string name="search_weak_expand">Ipakita ang mas mahihinang tugma</string>
+  <string name="search_weak_collapse">Itago ang mas mahihinang tugma</string>
+  <string name="search_fresh_title">Wala pang maipapakita</string>
+  <string name="search_fresh_body">Sa sandaling makita ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang iyong mga file, lalabas dito ang pinakabago. Mag-type sa itaas para maghanap.</string>
+  <string name="search_recent_empty_filter">Wala pang file na ganitong uri.</string>
+  <string name="access_banner_title">Hindi pa makita ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang iyong mga file</string>
+  <string name="access_banner_body">Payagan ang access sa Lahat ng file upang mabasa nito ang mga ito. Hindi ito kailanman nagbabago ng anuman.</string>
+  <string name="snack_no_app">Walang app sa teleponong ito na makapagbubukas sa file na ito.</string>
+  <string name="snack_sample">Halimbawang file ito, kaya hindi ito mabubuksan.</string>
+  <string name="settings_title">Mga Setting</string>
+  <string name="settings_back">Bumalik</string>
+  <string name="settings_section_reading">Pagbabasa</string>
+  <string name="learn_speed_title">Bilis ng pag-aaral</string>
+  <string name="learn_gentle">Banayad</string>
+  <string name="learn_gentle_hint">Nagbabasa lang habang nagcha-charge gamit ang mas kaunting thread. Pinakakaunting konsumo ng baterya at init; maghihintay sa charger ang mga bagong file.</string>
+  <string name="learn_balanced">Balanse</string>
+  <string name="learn_balanced_hint">Ang karaniwang paraan. Binabasa ang buong gallery kapag nakasaksak; kapag naka-baterya, mga bagong file at mabilisang silip lang ang tumatakbo.</string>
+  <string name="learn_fast">Mabilis</string>
+  <string name="learn_fast_hint">Binabasa ang lahat kahit naka-baterya at naghihintay lang kapag gumagamit ka ng ibang app. Mas mabilis matapos, ngunit mas malakas sa baterya at mas uminit.</string>
+  <string name="settings_section_kinds">Ano ang babasahin</string>
+  <string name="settings_recordings">Mga voice note at recording</string>
+  <string name="settings_recordings_hint">Basahin ang mga sinabi at naririnig na tunog upang mahanap mo ang mga ito.</string>
+  <string name="settings_deeper">Mas malalim na paghahanap ng tunog (mabagal): musika at iba pang tunog</string>
+  <string name="settings_deeper_hint">Hinahanap ang mga tunog ayon sa katangian nito, hindi lang sa mga salita. Gumugugol ng humigit-kumulang 15 segundo ng pagbabasa bawat minuto ng tunog sa karaniwang telepono.</string>
+  <string name="settings_section_addons">Mga Add-on</string>
+  <string name="addons_intro">Mga opsyonal na dagdag na nagpapahusay sa paghahanap. Hindi kailanman nag-o-online ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, kaya bawat isa ay file na kokopyahin mo muna sa Downloads. Nananatili ang lahat sa teleponong ito.</string>
+  <string name="addons_status_not_added">Hindi pa naidagdag</string>
+  <string name="addons_status_adding">Idinaragdag</string>
+  <string name="addons_status_added">Naidagdag</string>
+  <string name="addons_status_soon">Malapit na</string>
+  <string name="addons_size">Laki: %1$s</string>
+  <string name="addons_add">Idagdag</string>
+  <string name="addons_add_with_size">Idagdag (%1$s)</string>
+  <string name="addons_remove">Alisin, magbakante ng %1$s</string>
+  <string name="addons_on">Naka-on</string>
+  <string name="addons_off">Naka-off</string>
+  <string name="addons_adding_pct">Sinusuri at idinaragdag… %1$d%%</string>
+  <string name="addons_adding">Sinusuri at idinaragdag…</string>
+  <string name="addons_try_again">Subukan muli</string>
+  <string name="addons_soon_hint">Hindi pa handa. Lalabas ito rito kapag available na.</string>
+  <string name="addons_problem_not_found">Hindi nakita ng <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ang %1$s sa Downloads. Kopyahin ito roon, pagkatapos ay subukan muli.</string>
+  <string name="addons_problem_access">Kailangan ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ng access sa Lahat ng file upang mabasa ang Downloads. I-on ito, pagkatapos ay subukan muli.</string>
+  <string name="addons_problem_bad">Sira o mali ang file sa Downloads, kaya hindi ito ginamit ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Kopyahin muli, pagkatapos ay subukan muli.</string>
+  <string name="addons_problem_unavailable">Hindi pa maidaragdag ang add-on na ito sa bersyong ito.</string>
+  <string name="addons_add_title">Idagdag ang %1$s</string>
+  <string name="addons_add_install">I-install</string>
+  <string name="addons_download_browser">I-download sa browser</string>
+  <string name="addons_download_return_hint">Kapag tapos nang ma-download ang file sa Downloads, bumalik dito at i-tap ang I-install.</string>
+  <string name="addons_no_browser">Walang nakitang browser app para buksan ang link ng download.</string>
+  <string name="addons_remove_title">Alisin ang %1$s?</string>
+  <string name="addons_remove_body">Magbabakante ito ng %1$s at io-off ito. Mananatili ang mga salita at kahulugang natutunan na ng <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> hanggang mabasa muli ang mga file na iyon. Maaari mo itong ibalik anumang oras.</string>
+  <string name="addons_remove_confirm">Alisin</string>
+  <string name="settings_section_excluded">Mga nilaktawang folder</string>
+  <string name="settings_excluded_hint">Hindi magbabasa ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ng anuman sa loob ng mga folder na ito.</string>
+  <string name="settings_excluded_empty">Wala. Binabasa ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang bawat folder na nakikita nito.</string>
+  <string name="settings_excluded_remove">Itigil ang paglaktaw sa %1$s</string>
+  <string name="settings_excluded_bad">Hindi mapipili ang folder na iyon mula rito. Pumili ng folder sa pangunahing storage ng telepono.</string>
+  <string name="onb_scope_eyebrow">Iyong pili</string>
+  <string name="scope_title">Ano ang dapat hanapin ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="scope_intro">I-off ang anumang ayaw mong mahanap. Agad maaalis sa paghahanap ang mga file nito, at babalik kung io-on mo muli.</string>
+  <string name="scope_counts_unknown">Lalabas ang bilang ng mga file kapag nakita na ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang iyong mga file.</string>
+  <string name="scope_private">Hindi kailanman binabasa ang mga nakatagong folder, folder na may .nomedia, at pribadong folder ng ibang app.</string>
+  <string name="scope_added_title">Mga folder na idinagdag mo</string>
+  <string name="scope_add">Magdagdag ng folder</string>
+  <string name="scope_added_remove">Itigil ang paghahanap sa %1$s</string>
+  <string name="scope_exclude">Ibukod ang isang folder</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">Masyadong malaki ang %1$d file para sa memory ng teleponong ito kaya nilaktawan ito. Mahahanap pa rin ang lahat ng iba pa.</item>
+    <item quantity="other">Masyadong malaki ang %1$d file para sa memory ng teleponong ito kaya nilaktawan ang mga ito. Mahahanap pa rin ang lahat ng iba pa.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">Hindi mabasa ang %1$d file (sira, o format na hindi mabubuksan ng teleponong ito). Mahahanap mo pa rin ito gamit ang pangalan.</item>
+    <item quantity="other">Hindi mabasa ang %1$d file (sira, o format na hindi mabubuksan ng teleponong ito). Mahahanap mo pa rin ang mga ito gamit ang pangalan.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s file</item>
+    <item quantity="other">%1$s file</item>
+  </plurals>
+  <string name="scope_group_camera">Camera</string>
+  <string name="scope_group_screenshots">Mga screenshot</string>
+  <string name="scope_group_whatsapp_images">Mga larawan sa WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Mga video sa WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Mga dokumento sa WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Mga voice note sa WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Status sa WhatsApp</string>
+  <string name="scope_group_downloads">Mga download</string>
+  <string name="scope_group_documents">Mga dokumento</string>
+  <string name="scope_group_music">Musika at mga recording</string>
+  <string name="scope_group_other">Iba pang folder</string>
+  <string name="settings_section_storage">Nagamit na storage</string>
+  <string name="settings_storage_index">Index ng paghahanap</string>
+  <string name="settings_storage_model">Modelong AI</string>
+  <string name="settings_delete">Burahin ang lahat ng alam ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="settings_delete_hint">Binubura ang lahat ng nabasa ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mula sa mga file mo at mga pansamantalang file nito. Hindi gagalawin ang iyong mga file.</string>
+  <string name="settings_delete_title">Burahin ang lahat ng alam ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="settings_delete_body">Buburahin na ngayon ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang index nito sa iyong mga file: mga pangalan, mga salita sa dokumento, tekstong nabasa sa mga larawan at screenshot, mga sinabing isinulat mula sa mga video at voice note, at ang mga tala ng AI tungkol sa bawat file. Mabubura rin ang mga pansamantalang file at ulat ng problema.\n\nHindi gagalawin ang sarili mong mga file. Mananatili ang iyong mga setting, kabilang ang mga nilaktawang folder.\n\nHihinto sa pagbabasa ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Mananatiling walang laman ang paghahanap hanggang i-tap mo ang Ipagpatuloy.</string>
+  <string name="settings_delete_done">Nabura ang %1$s. Naka-pause ang <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> hanggang i-tap mo ang Ipagpatuloy.</string>
+  <string name="settings_storage_model_hint">Kailangan para sa paghahanap ayon sa kahulugan.</string>
+  <string name="settings_storage_index_hint">Ang database at log nito.</string>
+  <string name="settings_storage_estimate">Kapag nabasa na ang bawat file</string>
+  <string name="settings_storage_estimate_value">Mga %1$s</string>
+  <string name="settings_storage_memory">Memory habang naghahanap</string>
+  <string name="settings_storage_memory_hint">Ginagamit lang habang nakabukas ang <xliff:g id="app_name" example="Trawl">%2$s</xliff:g>. Mga %1$s kapag nabasa na ang lahat ng file.</string>
+  <string name="settings_storage_remove">Alisin</string>
+  <string name="settings_storage_no_data">Hindi kailanman gumagamit ng mobile data ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>: wala itong access sa internet.</string>
+  <string name="settings_delete_confirm">Burahin</string>
+  <string name="settings_cancel">Kanselahin</string>
+  <string name="settings_section_appearance">Hitsura</string>
+  <string name="settings_theme_system">Sistema</string>
+  <string name="settings_theme_light">Maliwanag</string>
+  <string name="settings_theme_dark">Madilim</string>
+  <string name="report_card_title">Biglang huminto ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Magpadala ng ulat upang makatulong na maayos ito?</string>
+  <string name="report_card_body">Walang pangalan ng file, paghahanap, o teksto mula sa mga file mo ang ulat. Mababasa mo muna ito, at walang ipapadala hanggang pindutin mo ang Ipadala sa sarili mong email app.</string>
+  <string name="report_send">Ipadala</string>
+  <string name="report_not_now">Hindi muna</string>
+  <string name="report_view">Tingnan ang ulat</string>
+  <string name="report_close">Isara</string>
+  <string name="report_send_email">Ipadala sa email</string>
+  <string name="report_send_whatsapp">Ipadala sa WhatsApp</string>
+  <string name="report_send_whatsapp_file">Ipadala ang buong ulat sa WhatsApp</string>
+  <string name="report_no_email">Walang nakitang email app sa teleponong ito. Gamitin ang Tingnan ang ulat para mabasa ito, o mag-install ng email app.</string>
+  <string name="report_no_whatsapp">Hindi mabuksan ang WhatsApp.</string>
+  <string name="report_building">Inihahanda ang ulat…</string>
+  <string name="report_dialog_title">Ulat ng problema</string>
+  <string name="report_dialog_hint">Ito ang lahat ng ipapadala. Wala rito ang iyong mga file, folder, at paghahanap.</string>
+  <string name="settings_section_report">Mag-ulat ng problema</string>
+  <string name="settings_report_hint">Bubuksan ang iyong email app na may handa nang ulat. Laman lang nito ang bersyon ng telepono at <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, at mga error na nakita ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, nang walang pangalan ng file, paghahanap, o teksto mula sa mga file mo. Mababasa mo muna ito at walang ipapadala hanggang pindutin mo ang Ipadala roon.</string>
+  <string name="settings_report_note">Ano ang nangyari? (opsyonal)</string>
+  <string name="settings_report_kept">Nagtatago ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ng hanggang 10 ulat sa teleponong ito, mga 100 KB. Aalisin ang mga ito ng “Burahin ang lahat ng alam ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>”.</string>
+  <string name="settings_section_about">Tungkol sa app</string>
+  <string name="settings_about_version">Bersyon %1$s</string>
+  <string name="settings_about_model">Tumatakbo ang paghahanap sa EmbeddingGemma 2 ng Google (Apache 2.0), nang buong-buo sa teleponong ito.</string>
+  <string name="settings_about_private">Walang pahintulot sa internet ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Hindi kailanman lumalabas ng telepono ang mga file mo at ang natutunan mula rito.</string>
+  <string name="settings_about_maker">Gawa ng Crane AI Labs.</string>
+  <string name="settings_check_updates">Tingnan kung may update</string>
+  <string name="settings_check_updates_hint">Bubuksan ang pahina ng download sa iyong browser.</string>
+  <string name="settings_licences">Mga lisensya at kredito</string>
+  <string name="licences_title">Mga lisensya at kredito</string>
+  <string name="licences_intro">Binuo ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gamit ang mga gawang nasa ibaba. Kinakailangan ang mga paunawang ito ng mga lisensya, at paraan din namin ito ng pasasalamat.</string>
+  <string name="licences_section_required">Mga paunawa</string>
+  <string name="licences_section_components">Lahat ng iba pa sa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Buong teksto ng mga lisensya</string>
+  <string name="licences_show">Ipakita ang buong teksto</string>
+  <string name="licences_hide">Itago ang buong teksto</string>
+  <string name="settings_close">Isara</string>
+  <string name="section_apps">Mga app</string>
+  <string name="app_badge_label">App</string>
+  <string name="app_open_failed">Hindi mabuksan ang %1$s.</string>
+  <string name="bg_title">Pino-pause ng teleponong ito ang mga app</string>
+  <string name="bg_body">Pino-pause ng ilang telepono, kabilang ito, ang mga app kapag nakapatay ang screen, kaya nag-aaral ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> habang nakabukas ito. Para sa malaking gallery, gamitin ang Magpatuloy sa pag-aaral ngayon habang nakasaksak magdamag.</string>
+  <string name="bg_open">Buksan ang mga setting ng telepono</string>
+  <string name="bg_settings_section">Sa teleponong ito</string>
+  <string name="bg_settings_hint">Pino-pause ng ilang telepono, kabilang ito, ang mga app kapag nakapatay ang screen, kaya nag-aaral ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> habang nakabukas ito. Para sa malaking gallery, gamitin ang Magpatuloy sa pag-aaral ngayon habang nakasaksak. Pinapayagan lang ng setting sa ibaba ang app na magsimula muli pagkatapos ng restart.</string>
+  <string name="bgs_title">Maaaring ihinto ng Samsung ang app na ito sa gabi</string>
+  <string name="bgs_body">Maaaring patulugin o isara ng mga teleponong Samsung ang mga app magdamag, kaya humihinto ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sa pag-aaral ng mga file mo. Sa Baterya, piliin ang Walang paghihigpit para sa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Buksan ang mga setting ng baterya</string>
+  <string name="bgx_title">Hayaang magpatuloy sa pagbabasa ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kapag hindi mo ginagamit</string>
+  <string name="bgx_body">Nagbabasa ng mga file ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sa background at humihinto tuwing gumagamit ka ng ibang app. Pinapayagan lang nito ang Android na huwag itong patulugin.</string>
+  <string name="bgx_allow">Payagan ang pagbabasa sa background</string>
+  <string name="bgx_not_now">Hindi muna</string>
+  <string name="bgx_granted">Pinayagan. Hindi ito patutulugin ng Android.</string>
+  <string name="bgx_denied">Hindi pinayagan. Maaari mo itong baguhin mamaya sa Mga Setting.</string>
+  <string name="bgx_page_hint">Sa pahinang nagbukas, piliin ang “Walang paghihigpit” (sa ilang telepono “Hindi naka-optimize”), pagkatapos ay bumalik.</string>
+  <string name="bento_offline_badge">OFFLINE</string>
+  <string name="bento_filter_by_kind">I-FILTER AYON SA URI</string>
+  <string name="bento_files_offline">%1$s FILE NA OFFLINE</string>
+  <string name="bento_total_files_compact">%1$s file</string>
+  <string name="bento_open_filters">Buksan ang mga filter at ayos</string>
+  <string name="bento_close_filters">Isara ang mga filter</string>
+  <string name="bento_expand_search">Palawakin ang search bar</string>
+  <string name="bento_search_placeholder_pill">Hanapin</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Pinaliit ang search bar, %1$s, %2$s. I-tap upang palawakin.</string>
+  <string name="bento_more_sorts">Higit pang pag-aayos</string>
+  <string name="bento_sheet_dismiss_desc">Isara ang sheet ng filter</string>
+  <string name="topics_title">Mga Paksa</string>
+  <string name="topics_subtitle">Mga kusang koleksyon sa iyong mga folder — walang inililipat na file</string>
+  <string name="topics_header_summary">%1$s paksa · %2$s file</string>
+  <string name="topics_card_meta">%1$s file · %2$s folder</string>
+  <string name="topics_loading">Naghahanap ng mga paksa sa iyong mga file…</string>
+  <string name="topics_refresh">I-refresh ang mga paksa</string>
+  <string name="topics_empty_title">Wala pang mga paksa</string>
+  <string name="topics_empty_body">Habang natatapos basahin ng library ang mga file, kusang lalabas dito ang magkakaugnay na dokumento at larawan.</string>
+  <string name="clean_retry">Subukan muli</string>
+  <string name="organize_title">Ayusin</string>
+  <string name="organize_subtitle">Silipin muna ang mga smart folder bago maglipat ng anuman</string>
+  <string name="organize_storage_label">Storage</string>
+  <string name="organize_strategy_smart">Mga smart folder</string>
+  <string name="organize_strategy_type">Ayon sa uri ng file</string>
+  <string name="organize_strategy_date">Ayon sa petsa</string>
+  <string name="organize_access_needed">Payagan ang access sa lahat ng file upang maayos na mailipat ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang mga file sa mga folder.</string>
+  <string name="organize_allow_access">Payagan ang access</string>
+  <string name="organize_scanning">Inihahanda ang mga mungkahi ng folder…</string>
+  <string name="organize_no_folders">Wala pang folder na handang ayusin.</string>
+  <string name="organize_nothing_to_move">Mukhang maayos na ang folder na ito.</string>
+  <string name="organize_plan_summary">%1$s file sa %2$s folder</string>
+  <string name="organize_badge_existing">Umiiral na folder</string>
+  <string name="organize_badge_new">Bagong folder</string>
+  <string name="organize_folder_count">%1$s file</string>
+  <string name="organize_apply_cta">Ayusin ang %1$s file</string>
+  <string name="organize_applying">Inaayos…</string>
+  <string name="organize_undo">I-undo</string>
+  <string name="organize_applied_summary">Inayos ang %1$s file.</string>
+  <string name="organize_undone_summary">Ibinalik ang %1$s file sa dati nilang kinalalagyan.</string>
+  <string name="datamap_title">Iyong Mapa ng Data</string>
+  <string name="datamap_counts">%1$s file · %2$s konstelasyon</string>
+  <string name="datamap_controls_hint">I-drag upang umikot · Kurot upang mag-zoom · I-tap ang bituin</string>
+  <string name="datamap_reset_view">I-reset ang view</string>
+  <string name="datamap_close">Isara ang mapa ng data</string>
+  <string name="datamap_loading">Ginagawa ang mapa ng library mo…</string>
+  <string name="datamap_empty_title">Tahimik pa ang iyong langit</string>
+  <string name="datamap_empty_body">Kapag mas marami nang file ang nabasa, lalabas dito ang mga konstelasyon ng iyong library.</string>
+  <string name="datamap_open_file">Buksan</string>
+  <string name="datamap_all_stars">Lahat</string>
+  <string name="datamap_zoom_in">Mag-zoom in</string>
+  <string name="datamap_zoom_out">Mag-zoom out</string>
+  <string name="bento_tools_heading">MGA KOLEKSYON AT AYOS</string>
+  <string name="top_clean_action">Linisin</string>
+  <string name="clean_hub_title">Linisin</string>
+  <string name="clean_hub_tab_clean">Linisin</string>
+  <string name="clean_hub_tab_organize">Ayusin</string>
+  <string name="clean_hub_refresh">Mag-scan muli</string>
+  <string name="clean_scanning">Naghahanap ng espasyong mababakante…</string>
+  <string name="clean_hero_reclaim_title">Magbakante ng hanggang %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s sobrang kopya at lumang screenshot na handang suriin</string>
+  <string name="clean_hero_large_only_title">%1$s sa malalaking file</string>
+  <string name="clean_hero_large_only_subtitle">Walang nakitang doble — suriin ang %1$s malalaking file kung kailangan mo ng espasyo</string>
+  <string name="clean_hero_tidy_title">Mukhang malinis ang iyong storage</string>
+  <string name="clean_hero_tidy_subtitle">Walang nakitang dobleng kopya, sunod-sunod na kuha, o lumang screenshot.</string>
+  <string name="clean_hero_cta_duplicates">Suriin ang mga doble</string>
+  <string name="clean_hero_cta_similar">Suriin ang magkatulad na larawan</string>
+  <string name="clean_hero_cta_screenshots">Suriin ang mga lumang screenshot</string>
+  <string name="clean_hero_cta_large">Suriin ang malalaking file</string>
+  <string name="clean_hero_cta_organize">Ayusin ang mga folder</string>
+  <string name="clean_bucket_exact_title">Eksaktong doble</string>
+  <string name="clean_bucket_exact_sub">Magkaparehong kopya na kumukuha ng dagdag na espasyo</string>
+  <string name="clean_bucket_similar_title">Magkatulad na larawan</string>
+  <string name="clean_bucket_similar_sub">Sunod-sunod at halos magkaparehong kuha</string>
+  <string name="clean_bucket_similar_go_note">Available sa buong edisyon ang visual na pagtutugma ng larawan</string>
+  <string name="clean_bucket_large_title">Malalaking file</string>
+  <string name="clean_bucket_large_sub">Mga file na 25 MB o mas malaki</string>
+  <string name="clean_bucket_screenshots_title">Mga lumang screenshot</string>
+  <string name="clean_bucket_screenshots_sub">Mga screenshot na mahigit 30 araw na</string>
+  <string name="clean_bucket_groups_meta">%1$s grupo · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s file · %2$s</string>
+  <string name="clean_bucket_empty">Walang nahanap</string>
+  <string name="clean_bucket_detail_empty">Wala nang natitirang lilinisin dito.</string>
+  <string name="clean_match_exact">Eksaktong tugma</string>
+  <string name="clean_match_similar">%1$s%% magkatulad</string>
+  <string name="clean_reclaim_amount">Magbakante ng %1$s</string>
+  <string name="clean_keep_project">ITABI · File ng proyekto</string>
+  <string name="clean_keep_quality">ITABI · Pinakamataas na kalidad</string>
+  <string name="clean_keep_original">ITABI · Orihinal</string>
+  <string name="clean_keep_folder">ITABI · Maayos na folder</string>
+  <string name="clean_keep_name">ITABI · Orihinal na pangalan</string>
+  <string name="clean_keep_larger">ITABI · Mas malaking file</string>
+  <string name="clean_select_extras">Piliin ang mga sobra</string>
+  <string name="clean_clear_selection">Alisin ang pili</string>
+  <string name="clean_trash_cta">Ilipat ang %1$s sa Basurahan (%2$s)</string>
+  <string name="clean_trashing">Inililipat sa Basurahan…</string>
+  <string name="clean_trash_confirm_title">Ilipat ang %1$s file sa Basurahan?</string>
+  <string name="clean_trash_confirm_body">Magbabakante ito ng %1$s. Maaaring maibalik mula sa Basurahan ng telepono ang mga inilipat na file sa loob ng 30 araw.</string>
+  <string name="clean_trash_confirm_direct_body">Permanenteng buburahin nito ang %1$s ng mga file na hindi gumagamit ng Basurahan ng sistema. Suriin muna ang iyong napili bago magpatuloy.</string>
+  <string name="clean_trash_confirm_action">Ilipat sa Basurahan</string>
+  <string name="clean_trash_cancel">Kanselahin</string>
+  <string name="clean_trash_done">Nailipat ang %1$s file sa Basurahan (%2$s ang nabakante).</string>
+  <string name="clean_trash_partial_error">Hindi mailipat ang %1$s file. Suriin ang access sa storage at subukan muli.</string>
+  <string name="organize_folder_label">Folder</string>
+  <string name="organize_choose_folder">Pumili ng folder</string>
+  <string name="organize_strategy_short_smart">Smart</string>
+  <string name="organize_strategy_short_type">Uri</string>
+  <string name="organize_strategy_short_date">Petsa</string>
+  <string name="clean_preview_action">I-preview ang file</string>
+  <string name="clean_preview_open_external">Buksan sa app</string>
+  <string name="clean_preview_share">Ibahagi</string>
+  <string name="clean_preview_close">Isara</string>
+  <string name="clean_preview_private_title">Nakatago ang pribadong larawan</string>
+  <string name="clean_preview_private_reveal">I-tap upang ipakita</string>
+  <string name="clean_preview_unavailable">Walang visual na preview para sa ganitong uri ng file.</string>
+  <string name="clean_bucket_one_group">1 grupo · %1$s</string>
+  <string name="clean_bucket_one_file">1 file · %1$s</string>
+  <string name="clean_badge_keep_short">ITABI</string>
+  <string name="clean_reason_project_short">File ng proyekto</string>
+  <string name="clean_reason_quality_short">Pinakamataas na kalidad</string>
+  <string name="clean_reason_original_short">Orihinal</string>
+  <string name="clean_reason_folder_short">Maayos na folder</string>
+  <string name="clean_reason_name_short">Orihinal na pangalan</string>
+  <string name="clean_reason_larger_short">Mas malaking file</string>
+  <string name="clean_compare_action">Ihambing</string>
+  <string name="clean_compare_title">Ihambing ang mga larawan</string>
+  <string name="clean_compare_top_label">ITAAS</string>
+  <string name="clean_compare_bottom_label">IBABA</string>
+  <string name="clean_compare_copy_of">Kopya %1$s ng %2$s</string>
+  <string name="clean_compare_pinch_hint">Kurot para sa sabay na zoom</string>
+  <string name="clean_compare_keep_top">Itabi ang Itaas</string>
+  <string name="clean_compare_keep_bottom">Itabi ang Ibaba</string>
+  <string name="clean_compare_keep_both">Itabi Pareho</string>
+  <string name="clean_compare_zoom_reset">I-reset ang zoom</string>
+  <string name="clean_tile_select_trash">Piliin para sa Basurahan</string>
+  <string name="clean_tile_selected_trash">Napili para sa Basurahan</string>
+  <string name="clean_section_visual_media">Mga larawan at video</string>
+  <string name="clean_section_other_files">Mga dokumento at iba pang file</string>
+  <string name="clean_deselect_all">Alisin lahat ng pili</string>
+  <string name="clean_select_duplicates">Piliin ang mga doble</string>
+  <string name="clean_select_all">Piliin lahat</string>
+  <string name="blur_first_hint">Pinapalabo ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang mga preview na mukhang pribado. I-tap para ipakita. Maaari mo itong i-off sa Mga Setting.</string>
+  <string name="models_eyebrow">Isang download lang</string>
+  <string name="models_title">Kunin ang mga modelo ng paghahanap</string>
+  <string name="models_body">Gumamit ng Wi-Fi kung maaari: isang file na %1$d MB, isang beses lang ida-download. Gumagana agad ang pangalan at mga salita. Gumaganda ang paghahanap sa kahulugan habang natututo ang <xliff:g id="app_name" example="Trawl">%2$s</xliff:g>, pinakamahusay pagkatapos ng isang gabing nakasaksak.</string>
+  <string name="models_get">Kunin ang mga modelo (%1$d MB)</string>
+  <string name="models_search_installed">Naka-install na ang modelo ng paghahanap.</string>
+  <string name="models_missing_packs">Naka-install na ang modelo ng paghahanap. Mga kulang na pack: %1$s.</string>
+  <string name="models_missing_full_bundle">Walang hiwalay na download dito para sa mga pack na ito. Kunin ang buong bundle upang idagdag ang mga ito.</string>
+  <string name="models_get_full_bundle">Kunin ang buong bundle (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Hindi magamit ang na-download na file. Ligtas pa rin ang naka-install mong modelo ng paghahanap.</string>
+  <string name="models_choose">Piliin ang file</string>
+  <string name="models_hint_choose">Nasa iyo na ang file? Piliin ito mula sa telepono mo.</string>
+  <string name="models_hint_access">Kusang idaragdag ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang file kapag tapos na ang download, kapag pinayagan mo ang access sa mga file. O gamitin ang Piliin ang file.</string>
+  <string name="models_hint_wait">Kusang idaragdag ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang file kapag natapos ang download. Maaari ka nang magsimula ngayon.</string>
+  <string name="models_no_browser">Walang nakitang browser sa teleponong ito. Kopyahin ang file sa ibang paraan, pagkatapos ay piliin ito rito.</string>
+  <string name="models_downloading">Nagda-download… %1$s pa lang</string>
+  <string name="models_installing_pct">Sinusuri at idinaragdag ang mga modelo… %1$d%%</string>
+  <string name="models_installing">Sinusuri at idinaragdag ang mga modelo…</string>
+  <string name="models_cancel">Kanselahin</string>
+  <string name="models_done">Naka-install na ang mga modelo. Handa na ang paghahanap.</string>
+  <string name="models_done_already">Naka-install na ang mga modelo.</string>
+  <string name="models_ok">OK</string>
+  <string name="models_free_question">Burahin ang na-download na file upang makapagbakante ng %1$s?</string>
+  <string name="models_free_yes">Oo, burahin ito</string>
+  <string name="models_free_no">Hindi, itabi ito</string>
+  <string name="models_try_again">Subukan muli</string>
+  <string name="models_refused_wrong_class">Para sa ibang uri ng telepono ang file na ito. Gamitin ang Kunin ang mga modelo upang i-download ang para sa teleponong ito.</string>
+  <string name="models_refused_damaged">Sira ang na-download na file kaya hindi ito ginamit ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. I-download muli, pagkatapos ay subukan muli.</string>
+  <string name="models_refused_incomplete">Hindi natapos ang download. I-tap muli ang button ng download upang ipagpatuloy ito ng iyong browser.</string>
+  <string name="models_refused_incomplete_progress">%1$d sa %2$d MB ang natanggap.</string>
+  <string name="models_refused_unreadable">Hindi mabuksan ang file. Tiyaking nasa telepono mo pa ito, pagkatapos ay subukan muli.</string>
+  <string name="models_refused_not_signed">Hindi makumpirma ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na lehitimo ang file na ito kaya hindi ito ginamit. Gamitin ang Kunin ang mga modelo para i-download muli.</string>
+  <string name="models_refused_older">Mas luma ang file na ito kaysa sa mga modelong nasa telepono na, kaya pinanatili ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang mas bago.</string>
+  <string name="models_refused_no_space">Walang sapat na libreng espasyo sa teleponong ito. Magbakante ng mga %1$d MB, pagkatapos ay subukan muli.</string>
+  <string name="models_refused_cancelled">Inihinto. Walang binago.</string>
+  <string name="models_choice_title">Piliin kung gaano kalaki ang ida-download</string>
+  <string name="models_choice_standard">Karaniwan: %1$d MB (inirerekomenda)</string>
+  <string name="models_choice_standard_hint">Pinakamahusay na paghahanap sa bawat wika, pati pagsasalita sa mga video at voice note.</string>
+  <string name="models_choice_save">Tipid sa data: %1$d MB</string>
+  <string name="models_choice_save_hint">Kasinghusay ang paghahanap sa Ingles; mas mahina ang paghahanap ng larawan sa Luganda at Swahili; walang pagsasalita sa mga video o voice note. Maaari mong idagdag ang iba mamaya.</string>
+  <string name="models_choice_switch_standard">Gamitin ang Karaniwan (%1$d MB)</string>
+  <string name="models_choice_switch_save">Gamitin ang Tipid sa data (%1$d MB)</string>
+  <string name="models_pack_title">Ang iyong model pack</string>
+  <string name="models_pack_save_body">Nasa iyo ang Tipid sa data pack. Kasinghusay ang paghahanap sa Ingles; mas mahina ang paghahanap ng larawan sa Luganda at Swahili, at hindi binabasa ang pagsasalita sa mga video at voice note.</string>
+  <string name="models_pack_standard_body">Nasa iyo ang Karaniwang pack: ang pinakamahusay na paghahanap sa bawat wika, at pagsasalita sa mga video at voice note.</string>
+  <string name="models_pack_upgrade_note">Kapag idinagdag ang Karaniwang pack, babasahin muli ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang iyong mga file gamit ang mas mahusay na modelo. Mananatili ang listahan ng file: gagana pa rin samantala ang paghahanap sa pangalan at mabilisang silip sa larawan. Babalik ang mga salita sa dokumento at screenshot at ang paghahanap sa kahulugan habang binabasa muli ang bawat file, pinakamainam habang nagcha-charge.</string>
+  <string name="models_pack_get_standard">Kunin ang Karaniwang pack (%1$d MB)</string>
+  <string name="models_pack_upgraded">Naka-install na ang Karaniwang pack. Isara ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> at buksan muli upang magsimula itong gamitin. Babasahin muli nito ang iyong mga file gamit ang mas mahusay na modelo. Gagana pa rin samantala ang pangalan ng file at mabilisang paghahanap ng larawan; babalik ang mga salita sa dokumento at screenshot habang binabasa ang mga file.</string>
+  <string name="models_update_title">May mas mahusay na modelong available</string>
+  <string name="models_update_body_reread">Kapag idinagdag ito, babasahin muli ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang iyong mga file. Mangyayari ito habang nagcha-charge ang telepono, at gagana pa rin ang paghahanap samantala.</string>
+  <string name="models_update_body_light">Hindi nito pababasahin muli ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ng iyong mga file.</string>
+  <string name="models_update_get">Kunin ang update (%1$d MB)</string>
+  <string name="models_update_not_now">Hindi muna</string>
+  <string name="err_out_of_memory">Kulang sa memory ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> para sa pagkilos na ito. Subukan ang mas maliit na folder o isara ang ibang app at subukan muli.</string>
+  <string name="err_permission_denied">Walang pahintulot ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> na ma-access ang isa sa mga file o folder na iyon.</string>
+  <string name="err_file_missing">Nailipat o nabura ang isa sa mga file na iyon bago matapos ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="err_disk_full">Puno na ang storage na ito. Magbakante ng espasyo at subukan muli.</string>
+  <string name="err_index_busy">Abala ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sa pag-update ng library mo. Maghintay sandali at subukan muli.</string>
+  <string name="err_generic_action_failed">May nangyaring mali. Maghintay sandali at subukan muli.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Paghahanap ng pagsasalita</string>
+  <string name="pack_speech_benefit">Hinahanap ang mga sinabi sa mga video at voice note: lumalabas nang una ang tamang file sa %1$d%% ng mga pagkakataon sa halip na %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Nagdaragdag ng mga %1$d segundo bawat minuto ng video habang nagbabasa. Pagsasalita sa Ingles lang muna sa ngayon.</item>
+    <item quantity="other">Nagdaragdag ng mga %1$d segundo bawat minuto ng video habang nagbabasa. Pagsasalita sa Ingles lang muna sa ngayon.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Mabilisang silip para sa mga larawan</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Ginagawang mahahanap ayon sa kahulugan ang buong gallery sa loob ng ilang minuto sa halip na oras: mga %1$s larawan bawat oras sa halip na %2$d sa budget na telepono (paghahanap sa Ingles). Tuloy pa rin sa likuran ang buong detalye.</item>
+    <item quantity="other">Ginagawang mahahanap ayon sa kahulugan ang buong gallery sa loob ng ilang minuto sa halip na oras: mga %1$s larawan bawat oras sa halip na %2$d sa budget na telepono (paghahanap sa Ingles). Tuloy pa rin sa likuran ang buong detalye.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Para sa paghahanap sa Ingles lang: maghihintay sa buong pagbabasa ang ibang wika. Mas mabagal nang mga %1$d%% ang buong pagbabasa habang gumagana ito, at gumagamit ng kaunting dagdag na memory.</string>
+  <string name="pack_privacy_name">Palabuin ang mga preview na mukhang pribado</string>
+  <string name="pack_privacy_benefit">Pinapalabo ang maliit na preview ng larawang mukhang pribado (kahubaran, panloob), para hindi agad makita ng nakasilip sa screen mo. I-tap ang preview para ipakita. Pinapalabo lang nito: walang itinatago o inililipat sa mga resulta.</string>
+  <string name="pack_privacy_cost">Maaaring magkamali sa magkabilang direksyon, at maaaring lumabo ang mga larawang pangkalusugan (pantal, nagpapasusong ina). Binabasa ang mga larawan sa background habang nagcha-charge, at pinapabagal ang buong pagbabasa nang mga %1$d%% habang gumagana.</string>
+  <string name="pack_privacy_recommended">Inirerekomenda kung ginagamit mo ang panel ng mabilisang paghahanap</string>
+  <string name="pack_how_to_add_downloads">Hindi kailanman nag-o-online ang <xliff:g id="app_name" example="Trawl">%3$s</xliff:g>, kaya hindi nito ito mada-download nang mag-isa. Kunin ang file na %1$s (%2$s) mula sa Crane AI Labs at kopyahin ito sa folder na Downloads ng teleponong ito. Pagkatapos ay i-tap ang I-install: susuriin at idaragdag ito ng <xliff:g id="app_name" example="Trawl">%3$s</xliff:g>. Maaari mong burahin ang .zip pagkatapos.</string>
+  <string name="pack_how_to_add_play">Ihahatid ng Google Play ang %1$s (%2$s) kapag na-tap mo ang I-install. Wala nang ibang kailangang gawin.</string>
+  <string name="notif_channel_name">Pinag-aaralan ang iyong telepono</string>
+  <string name="notif_title">Pinag-aaralan ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang telepono mo</string>
+  <string name="notif_getting_ready">Naghahanda…</string>
+  <string name="notif_reading_photo">Nagbabasa ng larawan</string>
+  <string name="notif_reading_screenshot">Nagbabasa ng screenshot</string>
+  <string name="notif_reading_video">Nagbabasa ng video</string>
+  <string name="notif_reading_document">Nagbabasa ng dokumento</string>
+  <string name="notif_reading_recording">Nagbabasa ng recording</string>
+  <string name="notif_reading_file">Nagbabasa ng file</string>
+  <string name="notif_waiting_polite">Naghihintay habang ginagamit mo ang telepono</string>
+  <string name="notif_waiting_other_app">Naghihintay habang gumagamit ka ng ibang app</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Binubuksan ang iyong index</string>
+  <string name="index_opening_detail">Lalabas ang mga resulta kapag handa na ang index.</string>
+  <string name="open_problem_title">Hindi mabuksan ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang index nito; sinusubukan muli</string>
+  <string name="open_problem_busy">Ginagamit ito ng ibang gawain. Susubukan muli maya-maya.</string>
+  <string name="open_problem_storage_full">Puno na ang storage ng telepono. Susubukan muli maya-maya.</string>
+  <string name="open_problem_io">Hindi ito mabasa ng telepono. Susubukan muli maya-maya.</string>
+  <string name="open_problem_memory">Kulang sa memory ang telepono. Susubukan muli maya-maya.</string>
+  <string name="open_problem_other">Susubukan muli maya-maya.</string>
+  <string name="open_problem_detail">Ligtas ang iyong mga naunang resulta at walang nabura. Kusang susubukan muli ito, o i-tap ang Subukan muli.</string>
+  <string name="keep_action">Magpatuloy sa pag-aaral ngayon</string>
+  <string name="keep_action_hint">Pinananatiling nakabukas at madilim ang screen para makapag-aral ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> habang hindi mo ginagamit ang telepono. Pinakamainam habang nagcha-charge. Nananatiling naka-unlock ang telepono habang tumatakbo ito, kaya sa mapagkakatiwalaang lugar lang ito gawin.</string>
+  <string name="keep_heading">Pinag-aaralan ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang iyong mga file</string>
+  <string name="keep_counts">%1$s sa %2$s file ang naunawaan</string>
+  <string name="keep_time_left">Natitirang oras: %1$s</string>
+  <string name="keep_time_unknown">Kinakalkula kung gaano ito katagal</string>
+  <string name="keep_charging">Nagcha-charge</string>
+  <string name="keep_on_battery">Hindi nagcha-charge. Mas mabilis ito kapag nakasaksak.</string>
+  <string name="keep_unlocked">Nananatiling nakabukas ang screen at naka-unlock ang telepono habang nag-aaral ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Iwanan lang ito sa lugar na pinagkakatiwalaan mo.</string>
+  <string name="keep_tap_to_stop">I-tap kahit saan para ihinto</string>
+  <string name="keep_stop_done_title">Tapos na lahat</string>
+  <string name="keep_stop_done">Napag-aralan na ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang lahat ng iyong file. Alam na ng paghahanap ang mga ito ngayon.</string>
+  <string name="keep_stop_battery_title">Huminto: mababa ang baterya</string>
+  <string name="keep_stop_battery">Wala pang 20 porsiyento ang baterya. Isaksak ang charger, pagkatapos ay magsimula muli mula sa screen ng progreso.</string>
+  <string name="keep_stop_hot_title">Huminto: mainit ang telepono</string>
+  <string name="keep_stop_hot">Masyadong uminit ang telepono kaya huminto ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> upang lumamig ito. Maaari kang magsimula muli mamaya.</string>
+  <string name="keep_stop_unplugged_title">Huminto: natanggal ang charger</string>
+  <string name="keep_stop_unplugged">Isaksak muli ang charger, pagkatapos ay magsimula muli mula sa screen ng progreso.</string>
+  <string name="keep_stop_charger_title">Naghihintay ng charger</string>
+  <string name="keep_stop_charger">Kapag naka-baterya, ang magaang gawain lang ang ginagawa ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, at tapos na iyon. Isaksak ang charger, pagkatapos ay magsimula muli.</string>
+  <string name="keep_stop_paused_title">Huminto: naka-pause ang pag-aaral</string>
+  <string name="keep_stop_paused">Buksan ang screen ng progreso sa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> upang makita kung bakit at magpatuloy.</string>
+  <string name="keep_screen_will_sleep">Kusang mamamatay na ngayon ang screen gaya ng dati.</string>
+  <string name="keep_close">Isara</string>
+  <string name="section_photos_videos_count">Mga larawan at video (%1$d)</string>
+  <string name="scope_add_files">Magdagdag ng mga file</string>
+  <string name="scope_added_files_one">Nagdagdag ng 1 folder mula sa mga napiling file</string>
+  <string name="scope_added_files_many">Nagdagdag ng %1$d folder mula sa mga napiling file</string>
+  <string name="scope_added_files_partial">Nagdagdag ng %1$d folder; nilaktawan ang %2$d hindi sinusuportahan o pang-cloud lang na file.</string>
+  <string name="scope_add_files_bad">Hindi mabasa ang folder para sa mga file na iyon. Pumili ng mga file na nakaimbak sa device na ito, hindi pang-cloud lang.</string>
+  <string name="action_more_for_file">Higit pang pagkilos para sa %1$s</string>
+  <string name="action_open_containing_folder">Buksan ang kinalalagyang folder</string>
+  <string name="action_copy_file_path">Kopyahin ang path ng file</string>
+  <string name="action_open_with">Buksan gamit ang…</string>
+  <string name="snack_path_copied">Nakopya ang path ng file</string>
+  <string name="snack_no_folder_app">Walang nakitang file manager app upang buksan ang folder na ito.</string>
+  <string name="report_copy">Kopyahin ang ulat</string>
+  <string name="report_copied">Nakopya ang ulat</string>
+  <string name="player_play">I-play</string>
+  <string name="player_pause">I-pause</string>
+  <string name="player_rewind_10">Bumalik nang 10 segundo</string>
+  <string name="player_forward_10">Umabante nang 10 segundo</string>
+  <string name="player_jump_match">Lumaktaw sa %1$s</string>
+  <string name="player_open_external">Buksan sa app</string>
+  <string name="player_error">Hindi ma-play dito ang file na ito.</string>
+  <string name="player_loading">Nilo-load ang pag-play…</string>
+  <string name="player_seek_position">Posisyon ng pag-play</string>
+  <string name="action_preview">I-preview</string>
+  <string name="action_show_preview">Ipakita ang preview</string>
+  <string name="preview_loading">Nilo-load ang preview…</string>
+  <string name="preview_unavailable">Walang preview para sa file na ito.</string>
+  <string name="preview_empty">Walang laman ang file na ito.</string>
+  <string name="preview_truncated">Ipinapakita ang unang %1$d hilera</string>
+  <string name="preview_bytes_truncated">Ipinapakita ang unang bahagi ng file na ito</string>
+  <string name="preview_rows_cols">%1$d hilera · %2$d hanay</string>
+  <string name="lock_title">Naka-lock ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_body">I-unlock gamit ang fingerprint, mukha, PIN, o pattern ng telepono mo.</string>
+  <string name="lock_button">I-unlock</string>
+  <string name="quick_device_locked">I-unlock ang iyong telepono para maghanap.</string>
+  <string name="lock_prompt_title">I-unlock ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Gamitin ang screen lock ng telepono mo</string>
+  <string name="settings_section_privacy">Privacy</string>
+  <string name="privacy_lock_title">I-lock ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Humingi ng fingerprint, mukha, PIN, o pattern bago magpakita ng anuman.</string>
+  <string name="privacy_lock_needs_screen_lock">Magtakda muna ng screen lock sa telepono mo (Mga Setting, Seguridad). Iyon din ang gagamitin ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="privacy_lock_on_prompt">I-on ang lock ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">I-off ang lock ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">I-lock muli pagkalipas ng</string>
+  <string name="privacy_lock_after_now">Bawat pagkakataon</string>
+  <string name="privacy_lock_after_minutes">%1$d min</string>
+  <string name="privacy_lock_after_hint">Kung gaano katagal maaaring manatili sa background ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> bago humingi muli ng unlock. Nagla-lock din ito kapag namatay ang screen.</string>
+  <string name="privacy_recents_title">Itago ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sa mga kamakailang app</string>
+  <string name="privacy_recents_hint">Magiging blangko ang card ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sa listahan ng mga kamakailang app. Kapalit nito: maba-block din ang pag-screenshot sa <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="privacy_show_title">Ipakita ang mga sensitibong resulta</string>
+  <string name="privacy_show_hint">Naka-off: ang mga file na minarkahan mong sensitibo at mga file sa pribadong folder ay nakatago sa mga resulta at quick panel hanggang i-unlock mo.</string>
+  <string name="privacy_show_prompt">Ipakita ang mga sensitibong resulta</string>
+  <string name="privacy_pin_note">Sinumang nakakaalam ng PIN ng telepono mo ay makapagpapakita ng mga sensitibong resulta. Walang sariling PIN ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="privacy_no_screen_lock_note">Walang screen lock ang telepono mo, kaya sinumang may hawak nito ay makakapagbukas ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> at makikita ang lahat. Magtakda ng screen lock upang maprotektahan ito.</string>
+  <string name="privacy_folders_title">Mga pribadong folder</string>
+  <string name="privacy_folders_hint">Lahat ng nasa pribadong folder ay itinuturing na sensitibo. Hindi tulad ng mga ibinukod na folder, binabasa pa rin ito upang mahanap mo pagkatapos mag-unlock.</string>
+  <string name="privacy_folders_empty">Walang pribadong folder.</string>
+  <string name="privacy_folders_add">Magdagdag ng pribadong folder</string>
+  <string name="privacy_folders_bad">Hindi mamarkahang pribado ang folder na iyon. Pumili ng folder sa pangunahing storage ng telepono.</string>
+  <string name="privacy_folders_remove">Huwag nang ituring na pribado ang %1$s</string>
+  <string name="privacy_folders_remove_prompt">Gawing hindi pribado ang folder</string>
+  <string name="onb_lock_title">I-lock ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (opsyonal)</string>
+  <string name="onb_lock_body">Maaaring humingi ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ng fingerprint, mukha, PIN, o pattern ng telepono mo bago magpakita ng anuman, upang hindi makapaghanap ang ibang may hawak ng telepono mo. Maaari mo itong baguhin sa Mga Setting.</string>
+  <string name="onb_lock_action">I-on ang lock</string>
+  <string name="onb_lock_on">Naka-on ang lock</string>
+  <string name="onb_lock_no_screen_lock">Wala pang screen lock ang telepono mo. Magtakda ng isa sa Mga Setting ng telepono para magamit ito.</string>
+  <string name="privacy_hidden_chip">%1$d nakatago</string>
+  <string name="privacy_hidden_action">Ipakita</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">%1$d sensitibong resulta ang nakatago. I-double tap upang mag-unlock at ipakita ito.</item>
+    <item quantity="other">%1$d sensitibong resulta ang nakatago. I-double tap upang mag-unlock at ipakita ang mga ito.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Ipinapakita ang mga sensitibong resulta</string>
+  <string name="privacy_shown_action">Itago</string>
+  <string name="privacy_reveal_title">Ipakita ang mga sensitibong resulta</string>
+  <string name="privacy_reveal_subtitle">Gamitin ang screen lock ng telepono mo</string>
+  <string name="action_mark_sensitive">Markahang sensitibo</string>
+  <string name="action_unmark_sensitive">Hindi sensitibo</string>
+  <string name="snack_marked_sensitive">Minarkahang sensitibo. Nakatago na ito sa mga resulta ngayon.</string>
+  <string name="snack_unmarked_sensitive">Hindi na sensitibo.</string>
+  <string name="sensitive_share_title">Ibahagi ang sensitibong item?</string>
+  <string name="sensitive_share_body">Minarkahan mo ito bilang sensitibo. Maaaring itabi at ipasa ito ng sinumang makatanggap nito.</string>
+  <string name="sensitive_share_confirm">Ibahagi</string>
+  <string name="sensitive_copy_title">Kopyahin ang sensitibong item?</string>
+  <string name="sensitive_copy_body">Minarkahan mo ito bilang sensitibo. Matatanggap mismo ang file ng anumang app kung saan mo ito ipe-paste.</string>
+  <string name="sensitive_copy_confirm">Kopyahin</string>
+  <string name="sensitive_cancel">Kanselahin</string>
+  <string name="settings_section_previews">Mga preview</string>
+  <string name="settings_blur_title">Palabuin ang mga preview na mukhang pribado</string>
+  <string name="settings_blur_hint">Awtomatiko ito kaya maaaring magkamali. Maliit na larawan lang ang pinapalabo; mahahanap pa rin ang file. I-tap ang mata upang ipakita ito.</string>
+  <string name="settings_blur_panel_title">Palabuin sa mabilisang paghahanap</string>
+  <string name="settings_blur_panel_hint">Awtomatiko ito kaya maaaring magkamali. Naka-on ito bilang default dito dahil nagbubukas ang panel sa ibabaw ng ibang app. Kailangang naka-unlock ang telepono para makita ang larawan.</string>
+  <string name="settings_blur_needs_pack">Kailangan ang add-on na \"Palabuin ang mga preview na mukhang pribado\" sa ibaba. Hanggang hindi pa ito naidaragdag, walang pinapalabo.</string>
+  <string name="action_show_picture">Ipakita ang larawan</string>
+  <string name="preview_hidden">nakatago ang preview, maaaring pribado</string>
+  <string name="preview_checking">nakatago ang preview habang sinusuri pa</string>
+  <string name="quick_unlock_to_show">I-unlock ang telepono mo upang makita ang larawang ito.</string>
+  <string name="quick_name">Mabilisang paghahanap</string>
+  <string name="quick_shortcut_long">Mabilisang hanapin ang mga file mo</string>
+  <string name="quick_widget_hint">Hanapin ang iyong mga file</string>
+  <string name="quick_widget_description">Isang search bar na nagbubukas ng mabilisang paghahanap ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sa ibabaw ng app na gamit mo.</string>
+  <string name="quick_hint">Hanapin ang iyong mga file</string>
+  <string name="quick_close">Isara ang mabilisang paghahanap</string>
+  <string name="quick_clear">Burahin</string>
+  <string name="quick_nothing">Walang nahanap para sa “%1$s”.</string>
+  <string name="quick_nothing_incomplete">Pinag-aaralan pa ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang mga file mo, kaya maaaring magbago pa ito.</string>
+  <string name="quick_not_set_up">Hindi pa nababasa ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ang mga file mo. Buksan ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> upang magsimula.</string>
+  <string name="quick_open_findr">Buksan ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Naghahanap ayon sa kahulugan…</string>
+  <string name="quick_copied">Nakopya. I-paste ito sa chat.</string>
+  <string name="quick_copy_failed">Hindi makopya ang file na ito.</string>
+  <string name="quick_no_app">Walang app na makapagbubukas sa file na ito.</string>
+  <string name="quick_add_tile_title">Idagdag ang Mabilisang paghahanap sa iyong Quick Settings?</string>
+  <string name="quick_add_tile_body">Pagkatapos nito, makakahanap ka na ng mga file mula sa kahit anong app sa dalawang swipe lang.</string>
+  <string name="quick_add_tile_yes">Idagdag ang tile</string>
+  <string name="quick_add_tile_no">Hindi muna</string>
+  <string name="quick_widget_hint_expanded">Maghanap ng larawan, PDF, boses…</string>
+  <string name="quick_widget_chip_photos">Larawan</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Screen</string>
+  <string name="quick_widget_chip_voice">Boses</string>
+  <string name="quick_widget_chip_video">Video</string>
+  <string name="quick_full_app">Buong app</string>
+  <string name="quick_settings_card_title">Maghanap mula sa home screen mo</string>
+  <string name="quick_settings_card_body">Magdagdag ng search bar sa home screen upang makahanap ng mga larawan, resibo, at tala mula sa anumang app.</string>
+  <string name="quick_settings_add_widget">Idagdag sa Home Screen</string>
+  <string name="quick_settings_add_tile">Idagdag ang Quick Settings tile</string>
+  <string name="quick_settings_pin_manual_hint">Pindutin nang matagal ang home screen, buksan ang Mga Widget, at piliin ang <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Tingnan ang home screen mo upang ilagay ang search bar.</string>
+  <string name="quick_settings_tile_added">Naidagdag ang tile ng mabilisang paghahanap.</string>
+  <string name="quick_share_action">Ibahagi</string>
+  <string name="quick_calc_label">Resulta</string>
+  <string name="quick_calc_copy">Kopyahin</string>
+  <string name="quick_calc_copied">Nakopya</string>
+  <string name="settings_storage_remove_named">Alisin ang <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Ipakita ang buong teksto ng <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Itago ang buong teksto ng <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Problema</string>
+  <string name="action_find_similar">Maghanap ng katulad</string>
+  <string name="action_find_similar_help">Nagpapakita ang Maghanap ng katulad ng mga larawang kahawig nito.</string>
+  <string name="similar_chip">Katulad ng %1$s</string>
+  <string name="similar_remove">Itigil ang paghahanap ng katulad</string>
+  <string name="similar_nothing_body">Wala pang mukhang katulad ng %1$s sa mga file mo.</string>
+  <string name="sort_best">Pinakamahusay na tugma</string>
+  <string name="sort_newest">Petsa ng pagbabago (pinakabago)</string>
+  <string name="sort_oldest">Petsa ng pagbabago (pinakaluma)</string>
+  <string name="sort_created_newest">Petsa ng paggawa (pinakabago)</string>
+  <string name="sort_created_oldest">Petsa ng paggawa (pinakaluma)</string>
+  <string name="sort_largest">Pinakamalaki</string>
+  <string name="sort_smallest">Pinakamaliit</string>
+  <string name="sort_name">A hanggang Z</string>
+  <string name="sort_chip_best">Tugma</string>
+  <string name="sort_chip_newest">Pinakabago</string>
+  <string name="sort_chip_oldest">Pinakaluma</string>
+  <string name="sort_chip_created_newest">Ginawa</string>
+  <string name="sort_chip_created_oldest">Ginawa</string>
+  <string name="sort_chip_largest">Pinakamalaki</string>
+  <string name="sort_chip_smallest">Pinakamaliit</string>
+  <string name="sort_chip_name">Pangalan</string>
+  <string name="sort_group">Ayusin ayon sa</string>
+  <string name="subtype_group">Uri ng file</string>
+  <string name="subtype_all">Lahat ng uri</string>
+  <string name="subtype_remove">Alisin ang filter ng uri ng file</string>
+  <string name="subtype_spreadsheet_menu">Excel at CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Teksto at Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Teksto / MD</string>
+  <string name="subtype_code_menu">Code at Data (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Code / Data</string>
+  <string name="view_mode_group">Mode ng view</string>
+  <string name="view_grid">Grid</string>
+  <string name="view_list">Listahan</string>
+  <string name="label_modified_short">Binago %1$s</string>
+  <string name="label_created_short">Ginawa %1$s</string>
+  <string name="date_any_time">Petsa</string>
+  <string name="date_group">Petsa</string>
+  <string name="date_today">Ngayong araw</string>
+  <string name="date_yesterday">Kahapon</string>
+  <string name="date_this_week">Ngayong linggo</string>
+  <string name="date_last_week">Nakaraang linggo</string>
+  <string name="date_this_month">Ngayong buwan</string>
+  <string name="date_last_month">Nakaraang buwan</string>
+  <string name="date_this_year">Ngayong taon</string>
+  <string name="date_last_year">Nakaraang taon</string>
+  <string name="date_weekend">Nakaraang katapusan ng linggo</string>
+  <string name="date_last_night">Kagabi</string>
+  <string name="date_this_morning">Kaninang umaga</string>
+  <string name="date_this_afternoon">Ngayong hapon</string>
+  <string name="date_this_evening">Ngayong gabi</string>
+  <string name="date_yesterday_morning">Kahapon ng umaga</string>
+  <string name="date_yesterday_afternoon">Kahapon ng hapon</string>
+  <string name="date_yesterday_evening">Kahapon ng gabi</string>
+  <string name="date_pick_range">Pumili ng mga petsa…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Alisin ang filter ng petsa</string>
+  <string name="date_from_words">%1$s, mula sa iyong mga salitang hinanap</string>
+  <string name="date_picker_title">Piliin ang una at huling araw</string>
+  <string name="date_picker_ok">Ilapat</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Huling %d araw</item>
+    <item quantity="other">Huling %d araw</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Huling %d linggo</item>
+    <item quantity="other">Huling %d linggo</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Huling %d buwan</item>
+    <item quantity="other">Huling %d buwan</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Huling %d taon</item>
+    <item quantity="other">Huling %d taon</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">%d araw ang nakalipas</item>
+    <item quantity="other">%d araw ang nakalipas</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">%d linggo ang nakalipas</item>
+    <item quantity="other">%d linggo ang nakalipas</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">%d buwan ang nakalipas</item>
+    <item quantity="other">%d buwan ang nakalipas</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">%d taon ang nakalipas</item>
+    <item quantity="other">%d taon ang nakalipas</item>
+  </plurals>
+  <string name="action_select">Piliin</string>
+  <plurals name="select_count">
+    <item quantity="one">%d ang napili</item>
+    <item quantity="other">%d ang napili</item>
+  </plurals>
+  <string name="select_all">Piliin lahat</string>
+  <string name="select_none">Walang piliin</string>
+  <string name="select_exit">Itigil ang pagpili</string>
+  <string name="select_share_limit">Maaari kang magbahagi ng hanggang %d file nang sabay-sabay.</string>
+  <string name="sensitive_share_body_many">Ang ilan sa mga ito ay minarkahang sensitibo. Maaaring itabi at ipasa ang mga ito ng sinumang makatanggap.</string>
+  <string name="sensitive_copy_body_many">Ang ilan sa mga ito ay minarkahang sensitibo. Matatanggap mismo ang mga file ng anumang app kung saan mo ipe-paste ang mga ito.</string>
+  <string name="snack_marked_sensitive_many">Minarkahang sensitibo. Nakatago na ang mga ito sa mga resulta ngayon.</string>
+  <string name="snack_unmarked_sensitive_many">Inalis ang marka. Maaari na muling lumabas ang mga ito sa mga resulta.</string>
+  <string name="nothing_in_dates">Walang nahanap sa %1$s. Subukan ang ibang petsa.</string>
+  <string name="pack_speech_lg_name">Pagsasalita sa Luganda</string>
+  <string name="pack_speech_nyn_name">Pagsasalita sa Runyankole</string>
+  <string name="pack_speech_ach_name">Pagsasalita sa Acholi</string>
+  <string name="pack_speech_sw_name">Pagsasalita sa Swahili</string>
+  <string name="pack_speech_xog_name">Pagsasalita sa Lusoga (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Swahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Hinahanap ang mga sinabi sa mga voice note at video na nasa %1$s, na hindi kayang basahin ng paghahanap ng pagsasalita sa Ingles. Sa mga pagsusuri namin, unang lumabas ang tamang voice note sa %2$d%% ng mga pagkakataon, kumpara sa %3$d%% kung wala ito.</string>
+  <string name="pack_speech_language_cost">Babasahin nang pangalawang beses ang pagsasalitang hindi Ingles, kaya mas matagal basahin ang mga file na iyon at hindi ito perpekto: asahan ang ilang maling salita. Babasahin pa rin nang tulad ng dati ang pagsasalita sa Ingles. Isang wika lang ng pagsasalita sa isang pagkakataon; gumagamit lang ito ng dagdag na memory habang gumagana.</string>
+  <string name="switch_on">Naka-on</string>
+  <string name="switch_off">Naka-off</string>
+  <string name="language_title">Piliin ang iyong wika</string>
+  <string name="language_intro">Magiging nasa wikang ito ang mga screen ng <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>. Maaari mo itong baguhin mamaya sa Mga Setting.</string>
+  <string name="language_system">Wika ng telepono</string>
+  <string name="language_system_hint">Sumusunod sa mga setting ng telepono mo</string>
+  <string name="language_preview">Preview</string>
+  <string name="settings_language">Wika</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">%1$d pa lang · kahulugan maya-maya</item>
+    <item quantity="other">%1$d pa lang · kahulugan maya-maya</item>
+  </plurals>
+  <string name="search_status_words">Mga salita muna · kahulugan maya-maya</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d ang nahanap</item>
+    <item quantity="other">%1$d ang nahanap</item>
+  </plurals>
+  <string name="action_share_file">Ibahagi ang %1$s</string>
+  <string name="action_copy_file">Kopyahin ang %1$s</string>
+  <string name="preview_hidden_words">Mukhang pribado · i-tap para makita</string>
+  <string name="preview_checking_words">Sinusuri · i-tap para makita</string>
+  <string name="filter_group">Aling mga file ang ipapakita</string>
+  <string name="typing_learning">Nag-aaral pa: %1$s sa %2$s · maaaring may lumabas pang resulta</string>
+  <string name="typing_learning_charger">Nag-aaral pa: %1$s sa %2$s · natitira kapag nagcha-charge ka</string>
+  <string name="typing_learning_paused">Napag-aralan ang %1$s sa %2$s pa lang · maaaring may lumabas pang resulta</string>
+  <string name="settings_colours">Mga kulay</string>
+  <string name="colours_sunlight">Sikat ng Araw</string>
+  <string name="colours_sunlight_hint">Mainit na papel at isang dilaw, madaling basahin kahit sa maliwanag na araw.</string>
+  <string name="colours_wallpaper">Mga kulay ng wallpaper</string>
+  <string name="colours_wallpaper_hint">Kinukuha ang mga kulay nito mula sa wallpaper mo, at nagbabago kapag nagpalit ka.</string>
+  <string name="settings_brightness">Maliwanag o madilim</string>
+  <string name="strip_group">Mga larawan mula sa video bandang %1$s</string>
+  <string name="strip_open_at">Buksan ang video sa %1$s</string>
+  <string name="strip_open_at_match">Buksan ang video sa %1$s, ang tumugmang bahagi</string>
+  <string name="strip_peek_label">Ipakita ang mga larawan sa paligid ng sandaling ito</string>
+  <string name="strip_peek_around">Bandang %1$s</string>
+  <string name="strip_peek_hint">I-tap ang isang larawan upang buksan ang video sa mismong bahaging iyon.</string>
+</resources>

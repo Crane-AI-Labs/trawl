@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Ҳуҷҷат</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Акс</string>
+  <string name="kind_screenshot">Скриншот</string>
+  <string name="kind_video">Видео</string>
+  <string name="kind_audio">Аудио</string>
+  <string name="kind_other">Файл</string>
+  <string name="filter_all">Ҳама</string>
+  <string name="filter_photos">Аксҳо</string>
+  <string name="filter_screenshots">Скриншотҳо</string>
+  <string name="filter_videos">Видеоҳо</string>
+  <string name="filter_documents">Ҳуҷҷатҳо</string>
+  <string name="filter_audio">Аудио</string>
+  <string name="kind_plural_screenshots">Скриншотҳо</string>
+  <string name="kind_plural_photos">Аксҳо</string>
+  <string name="kind_plural_documents">Ҳуҷҷатҳо ва PDF-ҳо</string>
+  <string name="kind_plural_videos">Видеоҳо</string>
+  <string name="kind_plural_audio">Аудио</string>
+  <string name="section_photos_videos">Аксҳо ва видеоҳо</string>
+  <string name="section_documents_text">Ҳуҷҷатҳо ва матн</string>
+  <string name="section_recent_documents">Ҳуҷҷатҳои охирин</string>
+  <string name="section_recent_photos_videos">Аксҳо ва видеоҳои охирин</string>
+  <string name="badge_page">саҳ. %1$d</string>
+  <string name="badge_at_time">дар %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d саҳифа</item>
+    <item quantity="other">%d саҳифа</item>
+  </plurals>
+  <string name="action_open">Кушодан</string>
+  <string name="action_share">Мубодила</string>
+  <string name="action_copy">Нусхабардорӣ</string>
+  <string name="action_show_folder">Дар ҷузвдон нишон додан</string>
+  <string name="action_more">Амалҳои дигар</string>
+  <string name="snack_copied">Нусхабардорӣ шуд</string>
+  <string name="meter_title_not_started">Ҳанӯз хонда нашудааст</string>
+  <string name="meter_title_scanning">Телефони шумо санҷида мешавад</string>
+  <string name="meter_title_indexing">Файлҳои шумо омӯхта мешаванд</string>
+  <string name="meter_title_needs_models">Интизории моделҳои ҷустуҷӯ</string>
+  <string name="meter_title_up_to_date">Ҳамааш омода аст</string>
+  <string name="meter_title_error">Хатогие рух дод</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> пас аз дидани файлҳои шумо оғоз мекунад.</string>
+  <string name="meter_sub_scanning">То ҳол %1$s файл ёфт шуд.</string>
+  <string name="meter_sub_names_first">Аввал номҳо ва калимаҳо хонда мешаванд, бинобар ин аллакай ҷустуҷӯ карда метавонед.</string>
+  <string name="meter_sub_progress_eta">%1$s аз %2$s фаҳмида шуд · тақрибан %3$s монд</string>
+  <string name="meter_sub_progress_estimating">%1$s аз %2$s фаҳмида шуд · вақт ҳисоб мешавад</string>
+  <string name="meter_sub_needs_charger">Ҳоло номҳо ва калимаҳо хонда мешаванд. Фаҳмидани маъно ҳангоми барқгирӣ оғоз мешавад.</string>
+  <string name="meter_sub_needs_models">Номҳо ва калимаҳо ҳоло кор мекунанд. Фаҳмидани маъно пас аз насби моделҳо дар телефон оғоз мешавад.</string>
+  <string name="meter_sub_reembed">Навсозии аксҳо барои модели нав: %1$s аз %2$s. Ҷустуҷӯ кор мекунад.</string>
+  <string name="meter_sub_reembed_eta">Навсозии аксҳо барои модели нав: %1$s аз %2$s · тақрибан %3$s монд</string>
+  <string name="meter_sub_reembed_battery">Навсозии аксҳо барои модели нав: %1$s аз %2$s. Боқимонда ҳангоми барқгирӣ идома меёбад.</string>
+  <string name="meter_sub_light_reading">Хондани аксҳо барои ҷустуҷӯи зуд. Сифати пурра ҳангоми барқгирӣ анҷом меёбад.</string>
+  <string name="meter_sub_light_done">Акнун ҳама чизро ҷустуҷӯ кардан мумкин аст. Сифати пурра ҳангоми барқгирӣ анҷом меёбад.</string>
+  <string name="meter_sub_paused">%1$s аз %2$s фаҳмида шуд. Ҷустуҷӯ ҳанӯз кор мекунад.</string>
+  <string name="meter_sub_up_to_date">%1$s файл барои ҷустуҷӯ омода аст.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">%1$s файл барои ҷустуҷӯ омода аст. %2$d файл хонда нашуд, аммо онро аз рӯи ном ёфтан мумкин аст.</item>
+    <item quantity="other">%1$s файл барои ҷустуҷӯ омода аст. %2$d файл хонда нашуд, аммо онҳоро аз рӯи ном ёфтан мумкин аст.</item>
+  </plurals>
+  <string name="meter_sub_error">Барои тафсилот пахш кунед.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d фоиз фаҳмида шуд.</string>
+  <string name="meter_open_details">Намоиши тафсилоти хониш</string>
+  <string name="pause_not_charging">Интизории барқгир</string>
+  <string name="pause_not_charging_detail">Хондани ҳама чиз бо сифати пурра батареяи зиёд сарф мекунад, бинобар ин <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ин қисмро ҳангоми барқгирии телефон иҷро мекунад. Дар ин муддат ҷустуҷӯ кор мекунад.</string>
+  <string name="pause_too_hot">Хунук шуда истодааст</string>
+  <string name="pause_too_hot_detail">Телефон гарм шудааст, бинобар ин <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> барои муҳофизати он таваққуф кард. Пас аз хунук шудани телефон худаш идома медиҳад.</string>
+  <string name="pause_battery_low">Батарея кам аст</string>
+  <string name="pause_battery_low_detail">Батарея аз 30%% камтар аст, бинобар ин <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> барои сарфаи қувва танҳо номҳо ва калимаҳоро мехонад. Ҳангоми барқгирӣ худаш идома медиҳад.</string>
+  <string name="pause_user">Аз ҷониби шумо боздошта шуд</string>
+  <string name="pause_user_detail">Хониш муваққатан боздошта шуд. Ҷустуҷӯ дар файлҳое, ки <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> то ҳол омӯхтааст, кор мекунад.</string>
+  <string name="pause_no_permission">Ба файлҳои шумо иҷозат лозим аст</string>
+  <string name="pause_no_permission_detail">То иҷозати дастрасӣ ба ҳамаи файлҳоро надиҳед, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлҳои шуморо дида наметавонад. Он танҳо мехонад ва чизеро тағйир намедиҳад.</string>
+  <string name="pause_storage_low">Хотираи телефон қариб пур шуд</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> барои нигоҳдории индекси худ каме ҷойи холӣ лозим дорад. Каме ҷой холӣ кунед ва он худаш идома медиҳад.</string>
+  <string name="action_pause">Таваққуф</string>
+  <string name="action_resume">Идома додан</string>
+  <string name="action_read_on_battery">Бо батарея низ хондан</string>
+  <string name="action_allow_access">Иҷозат додан</string>
+  <string name="action_free_space">Ҷой холӣ кардан</string>
+  <string name="action_retry">Дубора кӯшиш кардан</string>
+  <string name="eta_under_minute">камтар аз як дақиқа</string>
+  <string name="eta_minutes">%d дақ</string>
+  <string name="eta_hours_single">%d соат</string>
+  <string name="eta_hours_range">%1$d то %2$d соат</string>
+  <string name="eta_while_charging">%1$s дар барқ</string>
+  <string name="sheet_title">Хондани файлҳои шумо</string>
+  <string name="sheet_detail_up_to_date">Ҳамаи файлҳое, ки <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> мебинад, омодаанд. Файлҳои нав ҳангоми пайдо шудан худкор илова мешаванд.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> рӯйхати файлҳои шуморо тартиб медиҳад. Ин як-ду дақиқа вақт мегирад.</string>
+  <string name="sheet_detail_light_on_battery">Номҳо ва калимаҳо ҳоло хонда мешаванд ва аксҳо зуд дида мешаванд, бинобар ин ҷустуҷӯ аллакай кор мекунад. Сифати пурра, ки беҳтарин натиҷаро медиҳад, ҳангоми барқгирии телефон анҷом меёбад.</string>
+  <string name="sheet_detail_needs_charger">Номҳо ва калимаҳо ҳоло хонда мешаванд, бинобар ин ҷустуҷӯ аллакай кор мекунад. Фаҳмидани мазмуни аксҳо ва ҳуҷҷатҳо ҳангоми барқгирии телефон оғоз мешавад.</string>
+  <string name="sheet_detail_needs_models">Номҳо ва калимаҳо ҳоло хонда мешаванд, бинобар ин ҷустуҷӯ аллакай кор мекунад. Фаҳмидани мазмуни аксҳо ва ҳуҷҷатҳо пас аз насби моделҳои ҷустуҷӯ оғоз мешавад. Пеш аз он барқгирӣ онро оғоз намекунад.</string>
+  <string name="sheet_detail_indexing">Аввал номҳо ва калимаҳо меоянд, бинобар ин ҷустуҷӯ қариб фавран кор мекунад. Фаҳмидани мазмуни аксҳо ва ҳуҷҷатҳо вақти бештар мегирад ва беҳтар аст шабона дар барқ анҷом шавад.</string>
+  <string name="sheet_detail_error">Хониш ногаҳон қатъ шуд. Натиҷаҳои пешинаи шумо эмин ҳастанд.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ҳанӯз хонданро оғоз накардааст.</string>
+  <string name="sheet_by_kind">Аз рӯи намуди файл</string>
+  <string name="sheet_reading_now">Ҳоло хонда мешавад</string>
+  <string name="sheet_resumes_by_itself">Пас аз ҳалли ин масъала худаш идома медиҳад.</string>
+  <string name="level_searchable">Ҷустуҷӯ аз рӯи ном ва калимаҳо</string>
+  <string name="level_searchable_hint">Зуд. Имкон медиҳад файлро аз рӯи навиштаи дохили он ёбед.</string>
+  <string name="level_understood">Аз рӯи маъно фаҳмидашуда</string>
+  <string name="level_understood_hint">Оҳистатар. Имкон медиҳад файлро аз рӯи мазмуни он ёбед.</string>
+  <string name="level_quicklook">Нигоҳи зуд: аксҳо ва видеоҳо</string>
+  <string name="level_quicklook_hint">Зуд. Модели хурдтар барои ҷустуҷӯҳои англисӣ аксҳоро аз рӯи тасвири дохилашон меёбад. Бо фаҳмида шудани ҳар акс сифати пурра ҷойи онро мегирад.</string>
+  <string name="meter_quicklook">Нигоҳи зуд: %1$s аз %3$s акс · Сифати пурра: %2$s аз %3$s</string>
+  <string name="level_a11y">%1$s: %2$s аз %3$s</string>
+  <string name="count_of">%1$s аз %2$s</string>
+  <string name="stat_time_left">Вақти боқимонда</string>
+  <string name="stat_speed">Суръат</string>
+  <string name="stat_index_size">Андозаи индекс</string>
+  <string name="stat_model_size">Андозаи модел</string>
+  <string name="stat_when_charging">Дар барқ оғоз мешавад</string>
+  <string name="stat_estimating">Ҳисоб карда мешавад</string>
+  <string name="stat_measuring">Андозагирӣ мешавад</string>
+  <string name="stat_done">Анҷом ёфт</string>
+  <string name="stat_rate_value">%1$s файл/соат</string>
+  <string name="onb_next">Баъдӣ</string>
+  <string name="onb_back">Бозгашт</string>
+  <string name="onb_start">Оғози <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked">Пеш аз оғоз ба <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> дастрасӣ ба ҳамаи файлҳо лозим аст</string>
+  <string name="onb_allow_access">Иҷозати дастрасӣ ба файлҳо</string>
+  <string name="onb_page_of">Қадами %1$d аз %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ҳуҷҷатҳо, аксҳо ва скриншотҳои шуморо аз рӯи навишта ва тасвирашон меёбад.</string>
+  <string name="welcome_point_ai_body">ЗС, ки файлҳои шуморо мефаҳмад, дар ҳамин телефон кор мекунад. Ба сервер чизе фиристода намешавад.</string>
+  <string name="welcome_point_reads_title">Танҳо файлҳои шуморо мехонад</string>
+  <string name="welcome_point_reads_body">Он ҳеҷ чизро тағйир намедиҳад, намекӯчонад ва нест намекунад. Шумо метавонед омӯхтаҳои онро ҳар вақт нест кунед.</string>
+  <string name="onb_choose_folders">Интихоби ҷузвдонҳо</string>
+  <string name="onb1_eyebrow">Махфият дар асл</string>
+  <string name="onb1_title">Файлҳои шумо ҳеҷ гоҳ аз ин телефон берун намераванд.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ҳуҷҷатҳо, PDF-ҳо, скриншотҳо, аксҳо, мемҳо ва видеоҳоро аз рӯи навишта ва тасвирашон меёбад. Ҳамаи ин дар ҳамин телефон анҷом мешавад.</string>
+  <string name="onb1_point_internet_title">Бе иҷозати интернет</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> умуман ба интернет пайваст шуда наметавонад. Худи Android намегузорад чизе ба берун фиристода шавад.</string>
+  <string name="onb1_point_model_title">ЗС дар телефони шумост</string>
+  <string name="onb1_point_model_body">Модели EmbeddingGemma 2 аз Google, ки файлҳои шуморо мефаҳмад, дар ҳамин телефон кор мекунад. Барои фаҳмидан чизе ба сервер фиристода намешавад.</string>
+  <string name="onb1_point_delete_title">Идоракунӣ дар дасти шумост</string>
+  <string name="onb1_point_delete_body">Ҳар ҷузвдонро гузаронед ё ҳар чизеро, ки <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> омӯхтааст, ҳар вақте хоҳед нест кунед.</string>
+  <string name="onb2_eyebrow">Минбаъд чӣ мешавад</string>
+  <string name="onb2_title">Ҷустуҷӯ дар чанд дақиқа кор мекунад. Фаҳмидан як шаб мегирад.</string>
+  <string name="onb2_step1_title">Дар чанд дақиқа</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> рӯйхати файлҳои шуморо месозад ва номҳою калимаҳои дохили онҳоро меомӯзад. Фавран ҷустуҷӯ карда метавонед.</string>
+  <string name="onb2_step2_title">Дар соатҳои баъдӣ</string>
+  <string name="onb2_step2_body">Сипас меомӯзад, ки ҳар акс ва ҳуҷҷат дар бораи чист — масалан, ҷустуҷӯи «расиди пардохти мактаб» файли лозимиро ҳатто агар ин калимаҳо дар он набошанд меёбад. Ин барои телефон кори оҳиста аст.</string>
+  <string name="onb2_step3_title">Асосан ҳангоми барқгирӣ</string>
+  <string name="onb2_step3_body">Барои сарфаи батарея, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> қисми оҳистаро дар барқ иҷро мекунад. Як шаб онро ба барқ гузоред. Шумо метавонед рафти корро бубинед, боздоред ё инро ҳар вақт тағйир диҳед.</string>
+  <string name="onb3_eyebrow">Ду иҷозат</string>
+  <string name="onb3_title">Ба <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> иҷозат диҳед файлҳои шуморо бубинад</string>
+  <string name="onb3_files_title">Дастрасӣ ба ҳамаи файлҳо</string>
+  <string name="onb3_files_body">Барои дидани файлҳо дар ҳамаи ҷузвдонҳо, ба монанди ҳуҷҷатҳои WhatsApp, лозим аст. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> танҳо мехонад. Ҳеҷ чизро тағйир намедиҳад, намекӯчонад ва нест намекунад.</string>
+  <string name="onb3_files_action">Кушодани танзимот</string>
+  <string name="onb3_files_granted">Иҷозат дода шуд</string>
+  <string name="onb3_files_hint">Дар рӯйхати кушодашуда «Иҷозати дастрасӣ ба идоракунии ҳамаи файлҳо»-ро фаъол кунед ва сипас баргардед.</string>
+  <string name="onb3_notif_title">Огоҳиномаҳо (ихтиёрӣ)</string>
+  <string name="onb3_notif_body">Танҳо барои он ки <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> анҷоми хонданро ба шумо хабар диҳад. Дигар ҳеҷ чиз.</string>
+  <string name="onb3_notif_action">Иҷозат додан</string>
+  <string name="onb3_notif_granted">Иҷозат дода шуд</string>
+  <string name="onb4_eyebrow">Имкониятҳои иловагӣ</string>
+  <string name="onb4_title">Иловаҳоро насб мекунед?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> бе инҳо низ кор мекунад. Ҳар кадом як чизро беҳтар мекунад. Чун <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ҳеҷ гоҳ онлайн намешавад, ҳар як илова файлест, ки ба Боргириҳо нусхабардорӣ мекунед.</string>
+  <string name="onb4_add">Илова кардан</string>
+  <string name="onb4_not_now">Ҳоло не</string>
+  <string name="onb4_added">Илова шуд</string>
+  <string name="onb4_skipped">Гузаронида шуд. Баъдтар илова карда метавонед.</string>
+  <string name="onb4_footer">Инро баъдтар дар Танзимот → Иловаҳо тағйир додан мумкин аст.</string>
+  <string name="search_hint">Ҷустуҷӯи файлҳои шумо</string>
+  <string name="search_hint_a11y">Файлҳои худро аз рӯи навишта ё тасвирашон ҷустуҷӯ кунед</string>
+  <string name="search_clear">Тоза кардани ҷустуҷӯ</string>
+  <string name="search_searching">Ҷустуҷӯ</string>
+  <string name="search_settings">Танзимот</string>
+  <string name="search_nothing_title">Ҳеҷ чиз ёфт нашуд</string>
+  <string name="search_nothing_body">Ҳеҷ файл ба «%1$s» мувофиқ нест.</string>
+  <string name="search_nothing_try_all">Калимаҳои камтар ё дигарро санҷед, ё дар «Ҳама» ҷустуҷӯ кунед.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ҳанӯз файлҳои шуморо меомӯзад, бинобар ин натиҷа метавонад тағйир ёбад. Каме баъдтар дубора санҷед.</string>
+  <string name="search_repairing_note">Ҷустуҷӯ худро барқарор мекунад. Номҳо ва калимаҳо кор мекунанд; ҷустуҷӯи маъноӣ дар чанд дақиқа бармегардад.</string>
+  <string name="search_incomplete_note">Номҳо ва калимаҳо ҳоло кор мекунанд. Ҷустуҷӯи маъноӣ ҳанӯз омӯхта мешавад, бинобар ин натиҷаҳои бештар метавонанд пайдо шаванд.</string>
+  <string name="search_incomplete_note_charger">Номҳо ва калимаҳо ҳоло кор мекунанд. Ҷустуҷӯи маъноӣ (масалан «мотосикл» барои акси мотосикл) ҳангоми барқгирии телефон оғоз мешавад.</string>
+  <string name="search_weak_toggle">Мувофиқатҳои сусттар (%1$d)</string>
+  <string name="search_weak_only">Мувофиқати дақиқ нест. Инҳо наздиктаринҳоянд.</string>
+  <string name="search_weak_expand">Намоиши мувофиқатҳои сусттар</string>
+  <string name="search_weak_collapse">Пинҳони мувофиқатҳои сусттар</string>
+  <string name="search_fresh_title">Ҳанӯз чизе барои намоиш нест</string>
+  <string name="search_fresh_body">Ҳамин ки <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлҳои шуморо бубинад, навтаринҳо дар ин ҷо пайдо мешаванд. Барои ҷустуҷӯ дар боло нависед.</string>
+  <string name="search_recent_empty_filter">Ҳанӯз файлҳои ин намуд нестанд.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ҳанӯз файлҳои шуморо дида наметавонад</string>
+  <string name="access_banner_body">Барои хондани онҳо дастрасӣ ба ҳамаи файлҳоро иҷозат диҳед. Он ҳеҷ чизро тағйир намедиҳад.</string>
+  <string name="snack_no_app">Дар ин телефон барномае барои кушодани ин файл нест.</string>
+  <string name="snack_sample">Ин файли намунавӣ аст, бинобар ин кушода намешавад.</string>
+  <string name="settings_title">Танзимот</string>
+  <string name="settings_back">Бозгашт</string>
+  <string name="settings_section_reading">Хониш</string>
+  <string name="learn_speed_title">Суръати омӯзиш</string>
+  <string name="learn_gentle">Ором</string>
+  <string name="learn_gentle_hint">Танҳо ҳангоми барқгирӣ ва бо ҷараёнҳои камтар мехонад. Камтарин сарфи батарея ва гармӣ; файлҳои нав барқгирро интизор мешаванд.</string>
+  <string name="learn_balanced">Мутавозин</string>
+  <string name="learn_balanced_hint">Тарзи муқаррарӣ. Дар барқ тамоми галерея хонда мешавад; дар батарея танҳо файлҳои нав ва нигоҳи зуд кор мекунанд.</string>
+  <string name="learn_fast">Зуд</string>
+  <string name="learn_fast_hint">Дар батарея низ ҳама чизро мехонад ва танҳо ҳангоми истифодаи барномаи дигар интизор мешавад. Зудтар меанҷомад, аммо батареяи бештар сарф мекунад ва телефон гармтар мешавад.</string>
+  <string name="settings_section_kinds">Чӣ хонда шавад</string>
+  <string name="settings_recordings">Паёмҳои овозӣ ва сабтҳо</string>
+  <string name="settings_recordings_hint">Суханони гуфташуда ва садоҳоро мехонад, то онҳоро ҷустуҷӯ кунед.</string>
+  <string name="settings_deeper">Ҷустуҷӯи амиқи садо (оҳиста): мусиқӣ ва садоҳои дигар</string>
+  <string name="settings_deeper_hint">Садоҳоро на танҳо аз рӯи калима, балки аз рӯи шабоҳаташон меёбад. Дар телефони одӣ барои ҳар дақиқаи садо тақрибан 15 сония хониш сарф мешавад.</string>
+  <string name="settings_section_addons">Иловаҳо</string>
+  <string name="addons_intro">Имкониятҳои иловагӣ барои беҳтар кардани ҷустуҷӯ. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ҳеҷ гоҳ онлайн намешавад, бинобар ин ҳар файлро аввал ба Боргириҳо нусхабардорӣ кунед. Ҳама чиз дар ин телефон мемонад.</string>
+  <string name="addons_status_not_added">Илова нашудааст</string>
+  <string name="addons_status_adding">Илова мешавад</string>
+  <string name="addons_status_added">Илова шудааст</string>
+  <string name="addons_status_soon">Ба наздикӣ</string>
+  <string name="addons_size">Андоза: %1$s</string>
+  <string name="addons_add">Илова кардан</string>
+  <string name="addons_add_with_size">Илова кардан (%1$s)</string>
+  <string name="addons_remove">Нест кардан, %1$s холӣ мешавад</string>
+  <string name="addons_on">Фаъол</string>
+  <string name="addons_off">Хомӯш</string>
+  <string name="addons_adding_pct">Санҷиш ва иловакунӣ… %1$d%%</string>
+  <string name="addons_adding">Санҷиш ва иловакунӣ…</string>
+  <string name="addons_try_again">Дубора кӯшиш кардан</string>
+  <string name="addons_soon_hint">Ҳанӯз омода нест. Вақте омода шуд, дар ин ҷо пайдо мешавад.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> файли %1$s-ро дар Боргириҳо наёфт. Онро ба он ҷо нусхабардорӣ карда, дубора санҷед.</string>
+  <string name="addons_problem_access">Барои хондани Боргириҳо ба <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> дастрасӣ ба ҳамаи файлҳо лозим аст. Онро фаъол карда, дубора санҷед.</string>
+  <string name="addons_problem_bad">Файли дар Боргириҳо буда вайрон ё нодуруст аст, бинобар ин <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> онро истифода набурд. Дубора нусхабардорӣ карда, санҷед.</string>
+  <string name="addons_problem_unavailable">Ин иловаро дар ин версия ҳанӯз насб кардан мумкин нест.</string>
+  <string name="addons_add_title">Илова кардани %1$s</string>
+  <string name="addons_add_install">Насб кардан</string>
+  <string name="addons_download_browser">Боргирӣ дар браузер</string>
+  <string name="addons_download_return_hint">Пас аз анҷоми боргирии файл ба Боргириҳо, ба ин ҷо баргашта «Насб кардан»-ро пахш кунед.</string>
+  <string name="addons_no_browser">Барои кушодани пайванди боргирӣ браузер ёфт нашуд.</string>
+  <string name="addons_remove_title">%1$s нест карда шавад?</string>
+  <string name="addons_remove_body">Ин %1$s ҷой холӣ мекунад ва онро хомӯш месозад. Калимаҳо ва маъноҳое, ки <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> аллакай омӯхтааст, то хондани дубораи он файлҳо боқӣ мемонанд. Ҳар вақт метавонед дубора илова кунед.</string>
+  <string name="addons_remove_confirm">Нест кардан</string>
+  <string name="settings_section_excluded">Ҷузвдонҳои гузаронидашуда</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ҳеҷ чизро дар дохили ин ҷузвдонҳо намехонад.</string>
+  <string name="settings_excluded_empty">Нест. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ҳар ҷузвдонеро, ки мебинад, мехонад.</string>
+  <string name="settings_excluded_remove">Қатъи гузаронидани %1$s</string>
+  <string name="settings_excluded_bad">Ин ҷузвдонро аз ин ҷо интихоб кардан мумкин нест. Ҷузвдонеро аз хотираи асосии телефон интихоб кунед.</string>
+  <string name="onb_scope_eyebrow">Интихоби шумо</string>
+  <string name="scope_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> чиро ҷустуҷӯ кунад?</string>
+  <string name="scope_intro">Ҳар чизеро, ки намехоҳед ёфт шавад, хомӯш кунед. Файлҳои он фавран аз ҷустуҷӯ хориҷ мешаванд ва бо фаъол кардан дубора бармегарданд.</string>
+  <string name="scope_counts_unknown">Шумораи файлҳо пас аз дидани файлҳои шумо аз ҷониби <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> намоён мешавад.</string>
+  <string name="scope_private">Ҷузвдонҳои пинҳонӣ, ҷузвдонҳои дорои .nomedia ва ҷузвдонҳои шахсии барномаҳои дигар ҳеҷ гоҳ хонда намешаванд.</string>
+  <string name="scope_added_title">Ҷузвдонҳои иловакардаи шумо</string>
+  <string name="scope_add">Иловаи ҷузвдон</string>
+  <string name="scope_added_remove">Қатъи ҷустуҷӯи %1$s</string>
+  <string name="scope_exclude">Истисно кардани ҷузвдон</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d файл барои хотираи ин телефон хеле калон буд, бинобар ин гузаронида шуд. Боқимонда ҳамааш барои ҷустуҷӯ омода аст.</item>
+    <item quantity="other">%1$d файл барои хотираи ин телефон хеле калон буд, бинобар ин гузаронида шуд. Боқимонда ҳамааш барои ҷустуҷӯ омода аст.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d файл хонда нашуд (вайрон аст ё форматаш дар ин телефон кушода намешавад). Онро аз рӯи ном ёфтан мумкин аст.</item>
+    <item quantity="other">%1$d файл хонда нашуд (вайрон аст ё форматаш дар ин телефон кушода намешавад). Онҳоро аз рӯи ном ёфтан мумкин аст.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s файл</item>
+    <item quantity="other">%1$s файл</item>
+  </plurals>
+  <string name="scope_group_camera">Камера</string>
+  <string name="scope_group_screenshots">Скриншотҳо</string>
+  <string name="scope_group_whatsapp_images">Аксҳои WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Видеоҳои WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Ҳуҷҷатҳои WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Паёмҳои овозии WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Вазъияти WhatsApp</string>
+  <string name="scope_group_downloads">Боргириҳо</string>
+  <string name="scope_group_documents">Ҳуҷҷатҳо</string>
+  <string name="scope_group_music">Мусиқӣ ва сабтҳо</string>
+  <string name="scope_group_other">Ҷузвдонҳои дигар</string>
+  <string name="settings_section_storage">Хотираи истифодашуда</string>
+  <string name="settings_storage_index">Индекси ҷустуҷӯ</string>
+  <string name="settings_storage_model">Модели ЗС</string>
+  <string name="settings_delete">Нест кардани ҳамаи донистаҳои <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="settings_delete_hint">Он чиро, ки <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> аз файлҳои шумо хондааст, ва файлҳои муваққатиашро нест мекунад. Ба файлҳои худи шумо даст намерасонад.</string>
+  <string name="settings_delete_title">Ҳамаи донистаҳои <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> нест карда шавад?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ҳоло индекси файлҳои шуморо нест мекунад: номҳо, калимаҳои дохили ҳуҷҷатҳо, матни аз аксҳо ва скриншотҳо хондашуда, нутқи аз видеоҳо ва паёмҳои овозӣ навишташуда ва он чи ЗС дар бораи ҳар файл қайд кардааст. Файлҳои муваққатӣ ва гузоришҳои мушкилот низ нест мешаванд.\n\nБа файлҳои худи шумо даст намерасонад. Танзимоти шумо, аз ҷумла ҷузвдонҳои гузаронидашуда, боқӣ мемонанд.\n\nСипас <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> хонданро қатъ мекунад. То «Идома додан»-ро пахш накунед, ҷустуҷӯ холӣ мемонад.</string>
+  <string name="settings_delete_done">%1$s нест шуд. То «Идома додан»-ро пахш накунед, <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> дар таваққуф мемонад.</string>
+  <string name="settings_storage_model_hint">Барои ҷустуҷӯ аз рӯи маъно лозим аст.</string>
+  <string name="settings_storage_index_hint">Пойгоҳи додаҳо ва журнали он.</string>
+  <string name="settings_storage_estimate">Вақте ҳамаи файлҳо хонда шаванд</string>
+  <string name="settings_storage_estimate_value">Тақрибан %1$s</string>
+  <string name="settings_storage_memory">Хотира ҳангоми ҷустуҷӯ</string>
+  <string name="settings_storage_memory_hint">Танҳо ҳангоми кушода будани <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> нигоҳ дошта мешавад. Тақрибан %1$s пас аз хондани ҳамаи файлҳо.</string>
+  <string name="settings_storage_remove">Нест кардан</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ҳеҷ гоҳ трафики мобилиро истифода намебарад: он дастрасӣ ба интернет надорад.</string>
+  <string name="settings_delete_confirm">Нест кардан</string>
+  <string name="settings_cancel">Бекор кардан</string>
+  <string name="settings_section_appearance">Намуди зоҳирӣ</string>
+  <string name="settings_theme_system">Системавӣ</string>
+  <string name="settings_theme_light">Равшан</string>
+  <string name="settings_theme_dark">Торик</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ногаҳон қатъ шуд. Барои ислоҳаш гузориш мефиристед?</string>
+  <string name="report_card_body">Дар гузориш номҳои файл, ҷустуҷӯҳо ё матни файлҳои шумо нест. Аввал худатон мехонед ва то дар барномаи почта «Фиристодан»-ро пахш накунед, чизе фиристода намешавад.</string>
+  <string name="report_send">Фиристодан</string>
+  <string name="report_not_now">Ҳоло не</string>
+  <string name="report_view">Дидани гузориш</string>
+  <string name="report_close">Пӯшидан</string>
+  <string name="report_send_email">Фиристодан тавассути почта</string>
+  <string name="report_send_whatsapp">Фиристодан дар WhatsApp</string>
+  <string name="report_send_whatsapp_file">Фиристодани гузориши пурра дар WhatsApp</string>
+  <string name="report_no_email">Дар ин телефон барномаи почта ёфт нашуд. Барои хондан «Дидани гузориш»-ро пахш кунед ё барномаи почта насб намоед.</string>
+  <string name="report_no_whatsapp">WhatsApp кушода нашуд.</string>
+  <string name="report_building">Омодасозии гузориш…</string>
+  <string name="report_dialog_title">Гузориши мушкилот</string>
+  <string name="report_dialog_hint">Ҳамаи он чи фиристода мешавад, ҳамин аст. Файлҳо, ҷузвдонҳо ва ҷустуҷӯҳои шумо дар он нестанд.</string>
+  <string name="settings_section_report">Гузориш дар бораи мушкилот</string>
+  <string name="settings_report_hint">Барномаи почтаи шуморо бо гузориши омода мекушояд. Он версияи телефон ва <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ва хатогиҳои дидаи <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ро дар бар мегирад — бе номҳои файл, ҷустуҷӯҳо ё матни файлҳо. Аввал худатон мехонед ва то «Фиристодан»-ро пахш накунед, чизе фиристода намешавад.</string>
+  <string name="settings_report_note">Чӣ хато шуд? (ихтиёрӣ)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> дар ин телефон ҳадди аксар 10 гузориш нигоҳ медорад (тақрибан 100 КБ). «Нест кардани ҳамаи донистаҳои <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>» онҳоро нест мекунад.</string>
+  <string name="settings_section_about">Дар бораи барнома</string>
+  <string name="settings_about_version">Версияи %1$s</string>
+  <string name="settings_about_model">Ҷустуҷӯ бо EmbeddingGemma 2 аз Google (Apache 2.0) комилан дар ҳамин телефон кор мекунад.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> иҷозати интернет надорад. Файлҳои шумо ва он чи аз онҳо меомӯзад, ҳеҷ гоҳ аз телефон берун намераванд.</string>
+  <string name="settings_about_maker">Аз ҷониби Crane AI Labs сохта шудааст.</string>
+  <string name="settings_check_updates">Санҷиши навсозиҳо</string>
+  <string name="settings_check_updates_hint">Саҳифаи боргириҳоро дар браузери шумо мекушояд.</string>
+  <string name="settings_licences">Иҷозатномаҳо ва сипосгузорӣ</string>
+  <string name="licences_title">Иҷозатномаҳо ва сипосгузорӣ</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> дар асоси корҳои зерин сохта шудааст. Ин огоҳиномаҳо талаби иҷозатномаҳо ва инчунин сипосгузории мо мебошанд.</string>
+  <string name="licences_section_required">Огоҳиномаҳо</string>
+  <string name="licences_section_components">Қисмҳои дигари <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Матнҳои пурраи иҷозатномаҳо</string>
+  <string name="licences_show">Намоиши матни пурра</string>
+  <string name="licences_hide">Пинҳони матни пурра</string>
+  <string name="settings_close">Пӯшидан</string>
+  <string name="section_apps">Барномаҳо</string>
+  <string name="app_badge_label">Барнома</string>
+  <string name="app_open_failed">%1$s кушода нашуд.</string>
+  <string name="bg_title">Ин телефон барномаҳоро бозмедорад</string>
+  <string name="bg_body">Баъзе телефонҳо, аз ҷумла ин телефон, ҳангоми хомӯш шудани экран барномаҳоро бозмедоранд, бинобар ин <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> танҳо ҳангоми кушода будан меомӯзад. Барои омӯхтани галереяи калон, шабона дар барқ «Идомаи омӯзиш ҳоло»-ро истифода баред.</string>
+  <string name="bg_open">Кушодани танзимоти телефон</string>
+  <string name="bg_settings_section">Дар ин телефон</string>
+  <string name="bg_settings_hint">Баъзе телефонҳо, аз ҷумла ин телефон, ҳангоми хомӯш шудани экран барномаҳоро бозмедоранд, бинобар ин <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> танҳо ҳангоми кушода будан меомӯзад. Барои галереяи калон дар барқ «Идомаи омӯзиш ҳоло»-ро истифода баред. Танзимоти зерин танҳо ба барнома иҷозат медиҳад пас аз бозоғозӣ дубора кор кунад.</string>
+  <string name="bgs_title">Samsung метавонад ин барномаро шабона қатъ кунад</string>
+  <string name="bgs_body">Телефонҳои Samsung метавонанд шабона барномаҳоро ба хоб фиристанд ё пӯшанд, ки дар натиҷа <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> омӯхтани файлҳоро қатъ мекунад. Дар Батарея барои <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> «Бе маҳдудият»-ро интихоб кунед.</string>
+  <string name="bgs_open">Кушодани танзимоти батарея</string>
+  <string name="bgx_title">Ба <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> иҷозат диҳед ҳангоми истифода набурдан низ хонад</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлҳои шуморо дар пасзамина мехонад ва ҳангоми истифодаи барномаи дигар меистад. Ин танҳо ба Android мегӯяд, ки онро ба хоб нафиристад.</string>
+  <string name="bgx_allow">Иҷозати хониш дар пасзамина</string>
+  <string name="bgx_not_now">Ҳоло не</string>
+  <string name="bgx_granted">Иҷозат дода шуд. Android онро ба хоб намефиристад.</string>
+  <string name="bgx_denied">Иҷозат дода нашуд. Баъдтар дар Танзимот тағйир додан мумкин аст.</string>
+  <string name="bgx_page_hint">Дар саҳифаи кушодашуда «Бе маҳдудият» (дар баъзе телефонҳо «Оптимизатсия нашуда»)-ро интихоб карда, баргардед.</string>
+  <string name="bento_offline_badge">ОФЛАЙН</string>
+  <string name="bento_filter_by_kind">ФИЛТР АЗ РӮИ НАМУД</string>
+  <string name="bento_files_offline">%1$s ФАЙЛ ОФЛАЙН</string>
+  <string name="bento_total_files_compact">%1$s файл</string>
+  <string name="bento_open_filters">Кушодани филтрҳо ва мураттабсозӣ</string>
+  <string name="bento_close_filters">Пӯшидани филтрҳо</string>
+  <string name="bento_expand_search">Васеъ кардани сатри ҷустуҷӯ</string>
+  <string name="bento_search_placeholder_pill">Ҷустуҷӯ</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Сатри ҷустуҷӯ хурд шудааст, %1$s, %2$s. Барои васеъ кардан пахш кунед.</string>
+  <string name="bento_more_sorts">Тартибҳои дигари мураттабсозӣ</string>
+  <string name="bento_sheet_dismiss_desc">Пӯшидани равзанаи филтр</string>
+  <string name="topics_title">Мавзӯъҳо</string>
+  <string name="topics_subtitle">Маҷмӯаҳои худкор дар ҷузвдонҳои шумо — бе кӯчонидани файлҳо</string>
+  <string name="topics_header_summary">%1$s мавзӯъ · %2$s файл</string>
+  <string name="topics_card_meta">%1$s файл · %2$s ҷузвдон</string>
+  <string name="topics_loading">Ҷустуҷӯи мавзӯъҳо дар файлҳои шумо…</string>
+  <string name="topics_refresh">Навсозии мавзӯъҳо</string>
+  <string name="topics_empty_title">Ҳанӯз мавзӯъҳо нестанд</string>
+  <string name="topics_empty_body">Вақте китобхонаи шумо хондани файлҳоро анҷом диҳад, ҳуҷҷатҳо ва аксҳои ба ҳам марбут худкор дар ин ҷо пайдо мешаванд.</string>
+  <string name="clean_retry">Дубора кӯшиш кардан</string>
+  <string name="organize_title">Мураттабсозӣ</string>
+  <string name="organize_subtitle">Пеш аз кӯчонидани чизе ҷузвдонҳои ҳушмандро пешакӣ бубинед</string>
+  <string name="organize_storage_label">Хотира</string>
+  <string name="organize_strategy_smart">Ҷузвдонҳои ҳушманд</string>
+  <string name="organize_strategy_type">Аз рӯи намуди файл</string>
+  <string name="organize_strategy_date">Аз рӯи сана</string>
+  <string name="organize_access_needed">Дастрасӣ ба ҳамаи файлҳоро иҷозат диҳед, то <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлҳоро ба ҷузвдонҳо ботартиб кӯчонад.</string>
+  <string name="organize_allow_access">Иҷозат додан</string>
+  <string name="organize_scanning">Омодасозии пешниҳодҳои ҷузвдон…</string>
+  <string name="organize_no_folders">Ҳанӯз ҷузвдони омода барои мураттабсозӣ нест.</string>
+  <string name="organize_nothing_to_move">Ин ҷузвдон аллакай ботартиб ба назар мерасад.</string>
+  <string name="organize_plan_summary">%1$s файл ба %2$s ҷузвдон</string>
+  <string name="organize_badge_existing">Ҷузвдони мавҷуда</string>
+  <string name="organize_badge_new">Ҷузвдони нав</string>
+  <string name="organize_folder_count">%1$s файл</string>
+  <string name="organize_apply_cta">Мураттаб кардани %1$s файл</string>
+  <string name="organize_applying">Мураттабсозӣ…</string>
+  <string name="organize_undo">Бекор кардан</string>
+  <string name="organize_applied_summary">%1$s файл мураттаб шуд.</string>
+  <string name="organize_undone_summary">%1$s файл ба ҷойи пешинаашон баргардонида шуд.</string>
+  <string name="datamap_title">Харитаи додаҳои шумо</string>
+  <string name="datamap_counts">%1$s файл · %2$s бурҷ</string>
+  <string name="datamap_controls_hint">Барои гардонидан кашед · Барои бузург кардан ду ангушт занед · Ситораро пахш кунед</string>
+  <string name="datamap_reset_view">Барқарори намоиш</string>
+  <string name="datamap_close">Пӯшидани харитаи додаҳо</string>
+  <string name="datamap_loading">Сохтани харитаи китобхонаи шумо…</string>
+  <string name="datamap_empty_title">Осмони шумо ҳанӯз ором аст</string>
+  <string name="datamap_empty_body">Вақте файлҳои бештар хонда шаванд, бурҷҳои китобхонаи шумо дар ин ҷо пайдо мешаванд.</string>
+  <string name="datamap_open_file">Кушодан</string>
+  <string name="datamap_all_stars">Ҳама</string>
+  <string name="datamap_zoom_in">Бузург кардан</string>
+  <string name="datamap_zoom_out">Хурд кардан</string>
+  <string name="bento_tools_heading">МАҶМӮАҲО &amp; ТОЗАКУНӢ</string>
+  <string name="top_clean_action">Тозакунӣ</string>
+  <string name="clean_hub_title">Тозакунӣ</string>
+  <string name="clean_hub_tab_clean">Тозакунӣ</string>
+  <string name="clean_hub_tab_organize">Мураттабсозӣ</string>
+  <string name="clean_hub_refresh">Дубора санҷидан</string>
+  <string name="clean_scanning">Ҷустуҷӯи ҷойе, ки холӣ кардан мумкин аст…</string>
+  <string name="clean_hero_reclaim_title">То %1$s ҷой холӣ кунед</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s нусхаи зиёдатӣ &amp; скриншоти кӯҳна барои баррасӣ омодаанд</string>
+  <string name="clean_hero_large_only_title">%1$s дар файлҳои калон</string>
+  <string name="clean_hero_large_only_subtitle">Нусхаҳои такрорӣ ёфт нашуданд — агар ҷой лозим бошад, %1$s файли калонро баррасӣ кунед</string>
+  <string name="clean_hero_tidy_title">Хотираи шумо тоза ба назар мерасад</string>
+  <string name="clean_hero_tidy_subtitle">Нусхаҳои такрорӣ, кадрҳои пайдарпай ё скриншотҳои кӯҳна ёфт нашуданд.</string>
+  <string name="clean_hero_cta_duplicates">Баррасии нусхаҳо</string>
+  <string name="clean_hero_cta_similar">Баррасии аксҳои монанд</string>
+  <string name="clean_hero_cta_screenshots">Баррасии скриншотҳои кӯҳна</string>
+  <string name="clean_hero_cta_large">Баррасии файлҳои калон</string>
+  <string name="clean_hero_cta_organize">Мураттаб кардани ҷузвдонҳо</string>
+  <string name="clean_bucket_exact_title">Нусхаҳои дақиқ</string>
+  <string name="clean_bucket_exact_sub">Нусхаҳои якхелае, ки ҷойи зиёдатӣ мегиранд</string>
+  <string name="clean_bucket_similar_title">Аксҳои монанд</string>
+  <string name="clean_bucket_similar_sub">Аксҳои пайдарпай ва қариб якхела</string>
+  <string name="clean_bucket_similar_go_note">Муқоисаи визуалии аксҳо дар версияи пурра дастрас аст</string>
+  <string name="clean_bucket_large_title">Файлҳои калон</string>
+  <string name="clean_bucket_large_sub">Файлҳои 25 МБ ва калонтар</string>
+  <string name="clean_bucket_screenshots_title">Скриншотҳои кӯҳна</string>
+  <string name="clean_bucket_screenshots_sub">Скриншотҳои аз 30 рӯз кӯҳнатар</string>
+  <string name="clean_bucket_groups_meta">%1$s гурӯҳ · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s файл · %2$s</string>
+  <string name="clean_bucket_empty">Ёфт нашуд</string>
+  <string name="clean_bucket_detail_empty">Дар ин ҷо дигар чизе барои тоза кардан намонд.</string>
+  <string name="clean_match_exact">Мувофиқати дақиқ</string>
+  <string name="clean_match_similar">%1$s%% монанд</string>
+  <string name="clean_reclaim_amount">Холӣ кардани %1$s</string>
+  <string name="clean_keep_project">НИГОҲ ДОШТАН · Файли лоиҳа</string>
+  <string name="clean_keep_quality">НИГОҲ ДОШТАН · Беҳтарин сифат</string>
+  <string name="clean_keep_original">НИГОҲ ДОШТАН · Аслӣ</string>
+  <string name="clean_keep_folder">НИГОҲ ДОШТАН · Ҷузвдони мураттаб</string>
+  <string name="clean_keep_name">НИГОҲ ДОШТАН · Номи аслӣ</string>
+  <string name="clean_keep_larger">НИГОҲ ДОШТАН · Файли калонтар</string>
+  <string name="clean_select_extras">Интихоби зиёдатиҳо</string>
+  <string name="clean_clear_selection">Тоза кардан</string>
+  <string name="clean_trash_cta">Интиқоли %1$s ба Сабад (%2$s)</string>
+  <string name="clean_trashing">Интиқол ба Сабад…</string>
+  <string name="clean_trash_confirm_title">%1$s файл ба Сабад интиқол дода шавад?</string>
+  <string name="clean_trash_confirm_body">Ин %1$s ҷой холӣ мекунад. Файлҳои ба Сабад интиқолёфтаро то 30 рӯз аз Сабади телефон барқарор кардан мумкин аст.</string>
+  <string name="clean_trash_confirm_direct_body">Ин %1$s файлҳоеро, ки Сабади системаро истифода намебаранд, ҳамешагӣ нест мекунад. Пеш аз идома интихоби худро санҷед.</string>
+  <string name="clean_trash_confirm_action">Интиқол ба Сабад</string>
+  <string name="clean_trash_cancel">Бекор кардан</string>
+  <string name="clean_trash_done">%1$s файл ба Сабад интиқол ёфт (%2$s холӣ шуд).</string>
+  <string name="clean_trash_partial_error">%1$s файлро интиқол додан нашуд. Дастрасии хотираро санҷида, дубора кӯшиш кунед.</string>
+  <string name="organize_folder_label">Ҷузвдон</string>
+  <string name="organize_choose_folder">Интихоби ҷузвдон</string>
+  <string name="organize_strategy_short_smart">Ҳушманд</string>
+  <string name="organize_strategy_short_type">Намуд</string>
+  <string name="organize_strategy_short_date">Сана</string>
+  <string name="clean_preview_action">Пешнамоиши файл</string>
+  <string name="clean_preview_open_external">Кушодан дар барнома</string>
+  <string name="clean_preview_share">Мубодила</string>
+  <string name="clean_preview_close">Пӯшидан</string>
+  <string name="clean_preview_private_title">Акси шахсӣ пинҳон аст</string>
+  <string name="clean_preview_private_reveal">Барои дидан пахш кунед</string>
+  <string name="clean_preview_unavailable">Пешнамоиши визуалӣ барои ин намуди файл дастрас нест.</string>
+  <string name="clean_bucket_one_group">1 гурӯҳ · %1$s</string>
+  <string name="clean_bucket_one_file">1 файл · %1$s</string>
+  <string name="clean_badge_keep_short">НИГОҲ ДОШТАН</string>
+  <string name="clean_reason_project_short">Файли лоиҳа</string>
+  <string name="clean_reason_quality_short">Беҳтарин сифат</string>
+  <string name="clean_reason_original_short">Аслӣ</string>
+  <string name="clean_reason_folder_short">Ҷузвдони мураттаб</string>
+  <string name="clean_reason_name_short">Номи аслӣ</string>
+  <string name="clean_reason_larger_short">Файли калонтар</string>
+  <string name="clean_compare_action">Муқоиса</string>
+  <string name="clean_compare_title">Муқоисаи аксҳо</string>
+  <string name="clean_compare_top_label">БОЛО</string>
+  <string name="clean_compare_bottom_label">ПОЁН</string>
+  <string name="clean_compare_copy_of">Нусхаи %1$s аз %2$s</string>
+  <string name="clean_compare_pinch_hint">Барои бузургкунии ҳамзамон ду ангушт занед</string>
+  <string name="clean_compare_keep_top">Болоро нигоҳ доштан</string>
+  <string name="clean_compare_keep_bottom">Поёнро нигоҳ доштан</string>
+  <string name="clean_compare_keep_both">Ҳар дуро нигоҳ доштан</string>
+  <string name="clean_compare_zoom_reset">Барқарори андоза</string>
+  <string name="clean_tile_select_trash">Интихоб барои Сабад</string>
+  <string name="clean_tile_selected_trash">Барои Сабад интихоб шуд</string>
+  <string name="clean_section_visual_media">Аксҳо &amp; видеоҳо</string>
+  <string name="clean_section_other_files">Ҳуҷҷатҳо &amp; файлҳои дигар</string>
+  <string name="clean_deselect_all">Бекор кардани интихоб</string>
+  <string name="clean_select_duplicates">Интихоби нусхаҳо</string>
+  <string name="clean_select_all">Интихоби ҳама</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> пешнамоишҳоеро, ки метавонанд шахсӣ бошанд, хира мекунад. Барои дидан пахш кунед. Инро дар Танзимот хомӯш кардан мумкин аст.</string>
+  <string name="models_eyebrow">Як боргирӣ</string>
+  <string name="models_title">Гирифтани моделҳои ҷустуҷӯ</string>
+  <string name="models_body">Агар имкон бошад, Wi-Fi истифода баред: як файли %1$d МБ як бор боргирӣ мешавад. Номҳо ва калимаҳо фавран кор мекунанд. Ҷустуҷӯи маъноӣ бо омӯзиши <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> беҳтар мешавад, махсусан пас аз як шаб дар барқ.</string>
+  <string name="models_get">Гирифтани моделҳо (%1$d МБ)</string>
+  <string name="models_search_installed">Модели ҷустуҷӯ насб шудааст.</string>
+  <string name="models_missing_packs">Модели ҷустуҷӯ насб шудааст. Бастаҳои намерасида: %1$s.</string>
+  <string name="models_missing_full_bundle">Боргирии алоҳидаи ин бастаҳо дар ин ҷо дастрас нест. Барои илова кардани онҳо маҷмӯи пурраро гиред.</string>
+  <string name="models_get_full_bundle">Гирифтани маҷмӯи пурра (%1$d МБ)</string>
+  <string name="models_refused_installed_safe">Файли боргиришударо истифода бурдан нашуд. Модели ҷустуҷӯи насбшудаи шумо бетағйир монд.</string>
+  <string name="models_choose">Интихоби файл</string>
+  <string name="models_hint_choose">Файл аллакай доред? Онро аз телефони худ интихоб кунед.</string>
+  <string name="models_hint_access">Пас аз иҷозати дастрасӣ ба файлҳо, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> пас аз анҷоми боргирӣ файлро худаш илова мекунад. Ё аз «Интихоби файл» истифода баред.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> пас аз анҷоми боргирӣ файлро худаш илова мекунад. Акнун оғоз карда метавонед.</string>
+  <string name="models_no_browser">Дар ин телефон браузер ёфт нашуд. Файлро бо роҳи дигар нусхабардорӣ кунед ва сипас аз ин ҷо интихоб намоед.</string>
+  <string name="models_downloading">Боргирӣ… то ҳол %1$s</string>
+  <string name="models_installing_pct">Санҷиш ва иловаи моделҳо… %1$d%%</string>
+  <string name="models_installing">Санҷиш ва иловаи моделҳо…</string>
+  <string name="models_cancel">Бекор кардан</string>
+  <string name="models_done">Моделҳо насб шуданд. Ҷустуҷӯ омода аст.</string>
+  <string name="models_done_already">Моделҳо аллакай насб шудаанд.</string>
+  <string name="models_ok">Хуб</string>
+  <string name="models_free_question">Барои холӣ кардани %1$s файли боргиришуда нест карда шавад?</string>
+  <string name="models_free_yes">Бале, нест шавад</string>
+  <string name="models_free_no">Не, бимонад</string>
+  <string name="models_try_again">Дубора кӯшиш кардан</string>
+  <string name="models_refused_wrong_class">Ин файл барои навъи дигари телефон аст. Барои боргирии файли ин телефон «Гирифтани моделҳо»-ро истифода баред.</string>
+  <string name="models_refused_damaged">Файли боргиришуда вайрон аст, бинобар ин <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> онро истифода набурд. Онро дубора боргирӣ карда, боз санҷед.</string>
+  <string name="models_refused_incomplete">Боргирӣ анҷом наёфт. Тугмаи боргириро дубора пахш кунед, то браузер онро идома диҳад.</string>
+  <string name="models_refused_incomplete_progress">%1$d аз %2$d МБ расид.</string>
+  <string name="models_refused_unreadable">Файл кушода нашуд. Боварӣ ҳосил кунед, ки он ҳанӯз дар телефон аст, сипас дубора санҷед.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> аслӣ будани ин файлро тасдиқ карда натавонист, бинобар ин истифода набурд. Барои боргирии дубора «Гирифтани моделҳо»-ро пахш кунед.</string>
+  <string name="models_refused_older">Ин файл аз моделҳои аллакай дар ин телефон буда кӯҳнатар аст, бинобар ин <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> навтарҳоро нигоҳ дошт.</string>
+  <string name="models_refused_no_space">Дар ин телефон ҷойи холии кофӣ нест. Тақрибан %1$d МБ холӣ кунед ва дубора санҷед.</string>
+  <string name="models_refused_cancelled">Қатъ шуд. Чизе тағйир наёфт.</string>
+  <string name="models_choice_title">Интихоб кунед чӣ қадар боргирӣ шавад</string>
+  <string name="models_choice_standard">Стандартӣ: %1$d МБ (тавсияшуда)</string>
+  <string name="models_choice_standard_hint">Беҳтарин ҷустуҷӯ бо ҳар забон, шинохти нутқ дар видеоҳо ва паёмҳои овозӣ.</string>
+  <string name="models_choice_save">Сарфаи трафик: %1$d МБ</string>
+  <string name="models_choice_save_hint">Ҷустуҷӯи англисӣ ҳамон қадар хуб; ҷустуҷӯи акс ба луганда ва суахилӣ сусттар; дар видеоҳо ва паёмҳои овозӣ нутқ хонда намешавад. Боқимондаро баъдтар илова кардан мумкин аст.</string>
+  <string name="models_choice_switch_standard">Истифодаи Стандартӣ (%1$d МБ)</string>
+  <string name="models_choice_switch_save">Истифодаи Сарфаи трафик (%1$d МБ)</string>
+  <string name="models_pack_title">Бастаи модели шумо</string>
+  <string name="models_pack_save_body">Шумо бастаи «Сарфаи трафик» доред. Ҷустуҷӯи англисӣ ҳамон қадар хуб аст; ҷустуҷӯи акс ба луганда ва суахилӣ сусттар буда, дар видеоҳо ва паёмҳои овозӣ нутқ хонда намешавад.</string>
+  <string name="models_pack_standard_body">Шумо бастаи «Стандартӣ» доред: беҳтарин ҷустуҷӯ бо ҳар забон ва шинохти нутқ дар видеоҳо ва паёмҳои овозӣ.</string>
+  <string name="models_pack_upgrade_note">Илова кардани бастаи Стандартӣ боис мешавад, ки <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлҳои шуморо бо модели беҳтар дубора хонад. Рӯйхати файлҳо мемонад: ҷустуҷӯ аз рӯи ном ва нигоҳи зуди аксҳо кор мекунанд. Калимаҳои дохили ҳуҷҷатҳо ва скриншотҳо ва ҷустуҷӯи маъноӣ бо хонда шудани ҳар файл бармегарданд — беҳтараш ҳангоми барқгирӣ.</string>
+  <string name="models_pack_get_standard">Гирифтани бастаи Стандартӣ (%1$d МБ)</string>
+  <string name="models_pack_upgraded">Бастаи Стандартӣ насб шуд. Барои истифода <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ро пӯшида, дубора кушоед. Сипас он файлҳои шуморо бо модели беҳтар дубора мехонад. Номҳои файл ва ҷустуҷӯи зуди акс кор мекунанд; калимаҳои дохили ҳуҷҷатҳо ва скриншотҳо бо хондани файлҳо бармегарданд.</string>
+  <string name="models_update_title">Модели беҳтар дастрас аст</string>
+  <string name="models_update_body_reread">Илова кардани он боис мешавад, ки <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлҳои шуморо дубора хонад. Ин ҳангоми барқгирӣ иҷро мешавад ва ҷустуҷӯ кор мекунад.</string>
+  <string name="models_update_body_light">Илова кардани он <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ро ба дубора хондани файлҳои шумо водор намекунад.</string>
+  <string name="models_update_get">Гирифтани навсозӣ (%1$d МБ)</string>
+  <string name="models_update_not_now">Ҳоло не</string>
+  <string name="err_out_of_memory">Барои ин амал хотираи <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> камӣ кард. Ҷузвдони хурдтарро санҷед ё барномаҳои дигарро пӯшида, дубора кӯшиш кунед.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ба яке аз он файлҳо ё ҷузвдонҳо иҷозати дастрасӣ надорад.</string>
+  <string name="err_file_missing">Пеш аз анҷоми кори <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> яке аз он файлҳо кӯчонида ё нест шудааст.</string>
+  <string name="err_disk_full">Ин хотира пур аст. Каме ҷой холӣ карда, дубора санҷед.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> бо навсозии китобхонаи шумо машғул аст. Лаҳзае интизор шуда, дубора санҷед.</string>
+  <string name="err_generic_action_failed">Хатогие рух дод. Лаҳзае интизор шуда, дубора санҷед.</string>
+  <string name="pack_size_mb">%1$d МБ</string>
+  <string name="pack_speech_name">Ҷустуҷӯи нутқ</string>
+  <string name="pack_speech_benefit">Суханони дар видеоҳо ва паёмҳои овозӣ гуфташударо меёбад: файли лозимӣ ба ҷойи %2$d%% дар %1$d%% ҳолатҳо дар ҷойи аввал мебарояд.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Ҳангоми хондан ба ҳар дақиқаи видео тақрибан %1$d сония илова мекунад. Ҳоло танҳо нутқи англисӣ.</item>
+    <item quantity="other">Ҳангоми хондан ба ҳар дақиқаи видео тақрибан %1$d сония илова мекунад. Ҳоло танҳо нутқи англисӣ.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Нигоҳи зуд барои аксҳо</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Тамоми галереяи шуморо на дар соатҳо, балки дар дақиқаҳо аз рӯи маъно ҷустуҷӯшаванда мекунад: дар телефони одӣ тақрибан %1$s акс дар як соат ба ҷойи %2$d (ҷустуҷӯҳои англисӣ). Сифати пурра паси он пурра мешавад.</item>
+    <item quantity="other">Тамоми галереяи шуморо на дар соатҳо, балки дар дақиқаҳо аз рӯи маъно ҷустуҷӯшаванда мекунад: дар телефони одӣ тақрибан %1$s акс дар як соат ба ҷойи %2$d (ҷустуҷӯҳои англисӣ). Сифати пурра паси он пурра мешавад.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Танҳо ҷустуҷӯҳои англисӣ: ҷустуҷӯ бо забонҳои дигар хондани пурраро интизор мешаванд. Ҳангоми кор хондани пурра тақрибан %1$d%% сусттар мешавад ва каме хотираи иловагӣ мегирад.</string>
+  <string name="pack_privacy_name">Хира кардани пешнамоишҳои ба назар шахсӣ</string>
+  <string name="pack_privacy_benefit">Пешнамоиши хурди аксҳоеро, ки шахсӣ менамоянд (бараҳнагӣ, либоси таг), хира мекунад, то касе аз пушти китф назари зиёдатӣ набинад. Барои кушодан пахш кунед. Танҳо хира мекунад: чизе аз натиҷаҳо пинҳон ё кӯчонида намешавад.</string>
+  <string name="pack_privacy_cost">Он метавонад ба ҳар ду тараф хато кунад ва аксҳои тиббӣ (доначаҳо, модари ширдеҳ) низ метавонанд хира шаванд. Ҳангоми барқгирӣ дар пасзамина мехонад ва хондани пурраро тақрибан %1$d%% суст мекунад.</string>
+  <string name="pack_privacy_recommended">Агар панели ҷустуҷӯи зудро истифода баред, тавсия мешавад</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> ҳеҷ гоҳ онлайн намешавад, бинобар ин инро худаш боргирӣ карда наметавонад. Файли %1$s (%2$s)-ро аз Crane AI Labs гирифта, ба ҷузвдони Боргириҳои ин телефон нусхабардорӣ кунед. Сипас «Насб кардан»-ро пахш кунед: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> файлро санҷида илова мекунад. Баъдан файли .zip-ро нест карда метавонед.</string>
+  <string name="pack_how_to_add_play">Ҳангоми пахши «Насб кардан» Play %1$s (%2$s)-ро мерасонад. Дигар коре кардан лозим нест.</string>
+  <string name="notif_channel_name">Омӯзиши телефони шумо</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> телефони шуморо меомӯзад</string>
+  <string name="notif_getting_ready">Омода мешавад…</string>
+  <string name="notif_reading_photo">Хондани акс</string>
+  <string name="notif_reading_screenshot">Хондани скриншот</string>
+  <string name="notif_reading_video">Хондани видео</string>
+  <string name="notif_reading_document">Хондани ҳуҷҷат</string>
+  <string name="notif_reading_recording">Хондани сабт</string>
+  <string name="notif_reading_file">Хондани файл</string>
+  <string name="notif_waiting_polite">Ҳангоми истифодаи телефон интизор мешавад</string>
+  <string name="notif_waiting_other_app">Ҳангоми истифодаи барномаи дигар интизор мешавад</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Кушодани индекси шумо</string>
+  <string name="index_opening_detail">Вақте индекс омода шавад, натиҷаҳо пайдо мешаванд.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> индекси худро кушода натавонист; дубора месанҷад</string>
+  <string name="open_problem_busy">Вазифаи дигар онро истифода мебарад. Каме баъд дубора кӯшиш мекунад.</string>
+  <string name="open_problem_storage_full">Хотираи телефон пур аст. Каме баъд дубора кӯшиш мекунад.</string>
+  <string name="open_problem_io">Телефон онро хонда натавонист. Каме баъд дубора кӯшиш мекунад.</string>
+  <string name="open_problem_memory">Хотираи фаврии телефон кам аст. Каме баъд дубора кӯшиш мекунад.</string>
+  <string name="open_problem_other">Каме баъд дубора кӯшиш мекунад.</string>
+  <string name="open_problem_detail">Натиҷаҳои пешинаи шумо эминанд ва чизе нест нашуд. Он худаш дубора месанҷад, ё «Дубора кӯшиш кардан»-ро пахш кунед.</string>
+  <string name="keep_action">Идомаи омӯзиш ҳоло</string>
+  <string name="keep_action_hint">Экранро бо равшании кам фаъол нигоҳ медорад, то <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> вақте телефонро истифода намебаред, омӯзишро идома диҳад. Беҳтараш дар барқ. Ҳангоми кор телефон бе қулф мемонад, бинобар ин танҳо дар ҷойи боэътимод иҷро кунед.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> файлҳои шуморо меомӯзад</string>
+  <string name="keep_counts">%1$s аз %2$s файл фаҳмида шуд</string>
+  <string name="keep_time_left">Вақти боқимонда: %1$s</string>
+  <string name="keep_time_unknown">Ҳисоб кардани вақти зарурӣ</string>
+  <string name="keep_charging">Барқ мегирад</string>
+  <string name="keep_on_battery">Барқ намегирад. Дар барқ зудтар кор мекунад.</string>
+  <string name="keep_unlocked">То <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> меомӯзад, экран фаъол ва телефон бе қулф мемонад. Танҳо дар ҷойи боэътимод гузоред.</string>
+  <string name="keep_tap_to_stop">Барои қатъ кардан ба дилхоҳ ҷой пахш кунед</string>
+  <string name="keep_stop_done_title">Ҳамааш анҷом ёфт</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ҳамаи файлҳои шуморо омӯхт. Акнун ҷустуҷӯ онҳоро медонад.</string>
+  <string name="keep_stop_battery_title">Қатъ шуд: батарея кам аст</string>
+  <string name="keep_stop_battery">Батарея аз 20 фоиз камтар аст. Барқгирро пайваст карда, аз экрани пешрафт дубора оғоз кунед.</string>
+  <string name="keep_stop_hot_title">Қатъ шуд: телефон гарм шудааст</string>
+  <string name="keep_stop_hot">Телефон хеле гарм шуд, бинобар ин <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> барои хунук шудани он истод. Баъдтар дубора оғоз карда метавонед.</string>
+  <string name="keep_stop_unplugged_title">Қатъ шуд: барқгир ҷудо шуд</string>
+  <string name="keep_stop_unplugged">Барқгирро дубора пайваст карда, аз экрани пешрафт оғоз кунед.</string>
+  <string name="keep_stop_charger_title">Интизории барқгир</string>
+  <string name="keep_stop_charger">Дар батарея <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> танҳо кори сабукро иҷро мекунад ва он анҷом ёфт. Барқгирро пайваст карда, дубора оғоз кунед.</string>
+  <string name="keep_stop_paused_title">Қатъ шуд: омӯзиш дар таваққуф аст</string>
+  <string name="keep_stop_paused">Барои дидани сабаб ва идома додан экрани пешрафтро дар <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> кушоед.</string>
+  <string name="keep_screen_will_sleep">Экран акнун мисли пештара худаш хомӯш мешавад.</string>
+  <string name="keep_close">Пӯшидан</string>
+  <string name="section_photos_videos_count">Аксҳо ва видеоҳо (%1$d)</string>
+  <string name="scope_add_files">Иловаи файлҳо</string>
+  <string name="scope_added_files_one">Аз файлҳои интихобшуда 1 ҷузвдон илова шуд</string>
+  <string name="scope_added_files_many">Аз файлҳои интихобшуда %1$d ҷузвдон илова шуд</string>
+  <string name="scope_added_files_partial">%1$d ҷузвдон илова шуд; %2$d файли дастгиринашаванда ё абрӣ гузаронида шуд.</string>
+  <string name="scope_add_files_bad">Ҷузвдони ин файлҳо хонда нашуд. Файлҳои дар ҳамин дастгоҳ сабтшударо интихоб кунед, на танҳо абриро.</string>
+  <string name="action_more_for_file">Амалҳои дигар барои %1$s</string>
+  <string name="action_open_containing_folder">Кушодани ҷузвдони файл</string>
+  <string name="action_copy_file_path">Нусхабардории масири файл</string>
+  <string name="action_open_with">Кушодан бо…</string>
+  <string name="snack_path_copied">Масири файл нусхабардорӣ шуд</string>
+  <string name="snack_no_folder_app">Барои кушодани ин ҷузвдон мудири файл ёфт нашуд.</string>
+  <string name="report_copy">Нусхабардории гузориш</string>
+  <string name="report_copied">Гузориш нусхабардорӣ шуд</string>
+  <string name="player_play">Пахш</string>
+  <string name="player_pause">Таваққуф</string>
+  <string name="player_rewind_10">10 сония қафо</string>
+  <string name="player_forward_10">10 сония пеш</string>
+  <string name="player_jump_match">Гузариш ба %1$s</string>
+  <string name="player_open_external">Кушодан дар барнома</string>
+  <string name="player_error">Ин файлро дар ин ҷо пахш кардан нашуд.</string>
+  <string name="player_loading">Боркунии пахш…</string>
+  <string name="player_seek_position">Мавқеи пахш</string>
+  <string name="action_preview">Пешнамоиш</string>
+  <string name="action_show_preview">Намоиши пешнамоиш</string>
+  <string name="preview_loading">Боркунии пешнамоиш…</string>
+  <string name="preview_unavailable">Пешнамоиш барои ин файл дастрас нест.</string>
+  <string name="preview_empty">Ин файл холӣ аст.</string>
+  <string name="preview_truncated">Намоиши %1$d сатри аввал</string>
+  <string name="preview_bytes_truncated">Намоиши қисми аввали ин файл</string>
+  <string name="preview_rows_cols">%1$d сатр · %2$d сутун</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> қулф шудааст</string>
+  <string name="lock_body">Бо изи ангушт, чеҳра, PIN ё нақши телефони худ кушоед.</string>
+  <string name="lock_button">Кушодани қулф</string>
+  <string name="quick_device_locked">Барои ҷустуҷӯ қулфи телефонро кушоед.</string>
+  <string name="lock_prompt_title">Кушодани <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Аз қулфи экрани телефон истифода баред</string>
+  <string name="settings_section_privacy">Махфият</string>
+  <string name="privacy_lock_title">Қулф кардани <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Пеш аз намоиши чизе изи ангушт, чеҳра, PIN ё нақшро мепурсад.</string>
+  <string name="privacy_lock_needs_screen_lock">Аввал дар телефони худ қулфи экран гузоред (Танзимот, Амният). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ҳамон қулфро истифода мебарад.</string>
+  <string name="privacy_lock_on_prompt">Фаъол кардани қулфи <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Хомӯш кардани қулфи <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Қулфи дубора пас аз</string>
+  <string name="privacy_lock_after_now">Ҳар дафъа</string>
+  <string name="privacy_lock_after_minutes">%1$d дақ</string>
+  <string name="privacy_lock_after_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> пеш аз дубора пурсидан чӣ қадар дар пасзамина истода метавонад. Ҳангоми хомӯш шудани экран низ қулф мешавад.</string>
+  <string name="privacy_recents_title">Пинҳони <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> дар барномаҳои охирин</string>
+  <string name="privacy_recents_hint">Корти <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> дар рӯйхати барномаҳои охирин холӣ менамояд. Дар баробари ин скриншотҳои <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> низ масдуд мешаванд.</string>
+  <string name="privacy_show_title">Намоиши натиҷаҳои махфӣ</string>
+  <string name="privacy_show_hint">Хомӯш: файлҳои махфӣ ва файлҳои ҷузвдонҳои шахсӣ то кушодани қулф дар натиҷаҳо ва панели зуд наменамоянд.</string>
+  <string name="privacy_show_prompt">Намоиши натиҷаҳои махфӣ</string>
+  <string name="privacy_pin_note">Ҳар касе PIN-и телефони шуморо медонад, метавонад натиҷаҳои махфиро кушояд. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> PIN-и алоҳида надорад.</string>
+  <string name="privacy_no_screen_lock_note">Телефони шумо қулфи экран надорад, бинобар ин ҳар касе онро ба даст гирад, метавонад <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ро кушода ҳама чизро бинад. Барои муҳофизат қулфи экран гузоред.</string>
+  <string name="privacy_folders_title">Ҷузвдонҳои шахсӣ</string>
+  <string name="privacy_folders_hint">Ҳама чиз дар ҷузвдони шахсӣ махфӣ ҳисобида мешавад. Баръакси ҷузвдонҳои истисношуда, он хонда мешавад, то пас аз кушодани қулф ҷустуҷӯ кунед.</string>
+  <string name="privacy_folders_empty">Ҷузвдони шахсӣ нест.</string>
+  <string name="privacy_folders_add">Иловаи ҷузвдони шахсӣ</string>
+  <string name="privacy_folders_bad">Ин ҷузвдонро шахсӣ кардан мумкин нест. Ҷузвдонеро аз хотираи асосии телефон интихоб кунед.</string>
+  <string name="privacy_folders_remove">Дигар %1$s-ро шахсӣ наҳисобидан</string>
+  <string name="privacy_folders_remove_prompt">Ғайришахсӣ кардани ҷузвдон</string>
+  <string name="onb_lock_title">Қулф кардани <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (ихтиёрӣ)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> метавонад пеш аз намоиши чизе изи ангушт, чеҳра, PIN ё нақши телефонро пурсад, то касе бо телефони шумо ҷустуҷӯ карда натавонад. Инро дар Танзимот тағйир додан мумкин аст.</string>
+  <string name="onb_lock_action">Фаъол кардани қулф</string>
+  <string name="onb_lock_on">Қулф фаъол аст</string>
+  <string name="onb_lock_no_screen_lock">Телефони шумо ҳанӯз қулфи экран надорад. Барои истифодаи ин, дар Танзимоти телефон қулф гузоред.</string>
+  <string name="privacy_hidden_chip">%1$d пинҳон</string>
+  <string name="privacy_hidden_action">Намоиш</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">%1$d натиҷаи махфӣ пинҳон аст. Барои кушодани қулф ва дидани он ду бор пахш кунед.</item>
+    <item quantity="other">%1$d натиҷаи махфӣ пинҳон аст. Барои кушодани қулф ва дидани онҳо ду бор пахш кунед.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Натиҷаҳои махфӣ намоёнанд</string>
+  <string name="privacy_shown_action">Пинҳон</string>
+  <string name="privacy_reveal_title">Намоиши натиҷаҳои махфӣ</string>
+  <string name="privacy_reveal_subtitle">Аз қулфи экрани телефон истифода баред</string>
+  <string name="action_mark_sensitive">Махфӣ кардан</string>
+  <string name="action_unmark_sensitive">Ғайримахфӣ</string>
+  <string name="snack_marked_sensitive">Махфӣ қайд шуд. Акнун аз натиҷаҳо пинҳон аст.</string>
+  <string name="snack_unmarked_sensitive">Дигар махфӣ нест.</string>
+  <string name="sensitive_share_title">Мубодилаи файли махфӣ?</string>
+  <string name="sensitive_share_body">Шумо инро махфӣ қайд кардаед. Ҳар касе онро мегирад, метавонад нигоҳ дорад ва ба дигарон фиристад.</string>
+  <string name="sensitive_share_confirm">Мубодила</string>
+  <string name="sensitive_copy_title">Нусхабардории файли махфӣ?</string>
+  <string name="sensitive_copy_body">Шумо инро махфӣ қайд кардаед. Ҳар ҷое гузоред, худи файл ба он ҷо мегузарад.</string>
+  <string name="sensitive_copy_confirm">Нусхабардорӣ</string>
+  <string name="sensitive_cancel">Бекор кардан</string>
+  <string name="settings_section_previews">Пешнамоишҳо</string>
+  <string name="settings_blur_title">Хира кардани пешнамоишҳои ба назар шахсӣ</string>
+  <string name="settings_blur_hint">Худкор кор мекунад, бинобар ин метавонад хато кунад. Танҳо акси хурд хира мешавад; файл ҳанӯз ёфт мешавад. Барои дидан нишонаи чашмро пахш кунед.</string>
+  <string name="settings_blur_panel_title">Хиракунӣ дар ҷустуҷӯи зуд</string>
+  <string name="settings_blur_panel_hint">Худкор кор мекунад, бинобар ин метавонад хато кунад. Чун панел болои барномаҳои дигар кушода мешавад, бо нобаёнӣ фаъол аст. Барои дидани акс кушодани қулфи телефон лозим аст.</string>
+  <string name="settings_blur_needs_pack">Ба иловаи «Хира кардани пешнамоишҳои ба назар шахсӣ» дар поён ниёз дорад. То он илова нашавад, чизе хира намешавад.</string>
+  <string name="action_show_picture">Намоиши акс</string>
+  <string name="preview_hidden">пешнамоиш пинҳон аст, шояд шахсӣ бошад</string>
+  <string name="preview_checking">пешнамоиш то санҷиш пинҳон аст</string>
+  <string name="quick_unlock_to_show">Барои дидани ин акс қулфи телефонро кушоед.</string>
+  <string name="quick_name">Ҷустуҷӯи зуд</string>
+  <string name="quick_shortcut_long">Ҷустуҷӯи зуди файлҳои шумо</string>
+  <string name="quick_widget_hint">Ҷустуҷӯи файлҳои шумо</string>
+  <string name="quick_widget_description">Сатри ҷустуҷӯе, ки ҷустуҷӯи зуди <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ро болои барномаи кушода мекушояд.</string>
+  <string name="quick_hint">Ҷустуҷӯи файлҳои шумо</string>
+  <string name="quick_close">Пӯшидани ҷустуҷӯи зуд</string>
+  <string name="quick_clear">Тоза кардан</string>
+  <string name="quick_nothing">Барои «%1$s» чизе ёфт нашуд.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ҳанӯз файлҳои шуморо меомӯзад, бинобар ин ин метавонад тағйир ёбад.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ҳанӯз файлҳои шуморо нахондааст. Барои оғоз <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ро кушоед.</string>
+  <string name="quick_open_findr">Кушодани <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Ҷустуҷӯи маъно…</string>
+  <string name="quick_copied">Нусхабардорӣ шуд. Дар чат гузоред.</string>
+  <string name="quick_copy_failed">Нусхабардории ин файл ноком шуд.</string>
+  <string name="quick_no_app">Ҳеҷ барнома ин файлро кушода наметавонад.</string>
+  <string name="quick_add_tile_title">«Ҷустуҷӯи зуд» ба танзимоти зуд илова шавад?</string>
+  <string name="quick_add_tile_body">Он гоҳ метавонед бо ду лағжиш аз ҳар барнома файлҳои худро ҷустуҷӯ кунед.</string>
+  <string name="quick_add_tile_yes">Иловаи тугма</string>
+  <string name="quick_add_tile_no">Ҳоло не</string>
+  <string name="quick_widget_hint_expanded">Ҷустуҷӯи акс, PDF, овоз…</string>
+  <string name="quick_widget_chip_photos">Аксҳо</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Скриншот</string>
+  <string name="quick_widget_chip_voice">Овоз</string>
+  <string name="quick_widget_chip_video">Видео</string>
+  <string name="quick_full_app">Барномаи пурра</string>
+  <string name="quick_settings_card_title">Ҷустуҷӯ аз экрани асосӣ</string>
+  <string name="quick_settings_card_body">Ба экрани асосӣ сатри ҷустуҷӯ илова кунед, то аксҳо, расидҳо ва ёддоштҳоро аз ҳар барнома ёбед.</string>
+  <string name="quick_settings_add_widget">Илова ба экрани асосӣ</string>
+  <string name="quick_settings_add_tile">Иловаи тугмаи танзимоти зуд</string>
+  <string name="quick_settings_pin_manual_hint">Экрани асосиро дароз пахш кунед, Виҷетҳоро кушоед ва <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>-ро интихоб кунед.</string>
+  <string name="quick_settings_widget_requested">Барои ҷойгир кардани сатри ҷустуҷӯ экрани асосии худро санҷед.</string>
+  <string name="quick_settings_tile_added">Тугмаи ҷустуҷӯи зуд илова шуд.</string>
+  <string name="quick_share_action">Мубодила</string>
+  <string name="quick_calc_label">Натиҷа</string>
+  <string name="quick_calc_copy">Нусхабардорӣ</string>
+  <string name="quick_calc_copied">Нусхабардорӣ шуд</string>
+  <string name="settings_storage_remove_named">Нест кардани <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Намоиши матни пурраи <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Пинҳони матни пурраи <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Мушкилот</string>
+  <string name="action_find_similar">Ёфтани монандҳо</string>
+  <string name="action_find_similar_help">«Ёфтани монандҳо» аксҳоеро нишон медиҳад, ки ба ин монанданд.</string>
+  <string name="similar_chip">Монанд ба %1$s</string>
+  <string name="similar_remove">Қатъи ёфтани монандҳо</string>
+  <string name="similar_nothing_body">Дар файлҳои шумо ҳанӯз чизе ба %1$s монанд нест.</string>
+  <string name="sort_best">Беҳтарин мувофиқат</string>
+  <string name="sort_newest">Санаи тағйир (навтарин)</string>
+  <string name="sort_oldest">Санаи тағйир (кӯҳнатарин)</string>
+  <string name="sort_created_newest">Санаи эҷод (навтарин)</string>
+  <string name="sort_created_oldest">Санаи эҷод (кӯҳнатарин)</string>
+  <string name="sort_largest">Калонтарин</string>
+  <string name="sort_smallest">Хурдтарин</string>
+  <string name="sort_name">Аз А то Я</string>
+  <string name="sort_chip_best">Мувофиқат</string>
+  <string name="sort_chip_newest">Навтарин</string>
+  <string name="sort_chip_oldest">Кӯҳнатарин</string>
+  <string name="sort_chip_created_newest">Эҷодшуда</string>
+  <string name="sort_chip_created_oldest">Эҷодшуда</string>
+  <string name="sort_chip_largest">Калонтарин</string>
+  <string name="sort_chip_smallest">Хурдтарин</string>
+  <string name="sort_chip_name">Ном</string>
+  <string name="sort_group">Мураттабсозӣ</string>
+  <string name="subtype_group">Намуди файл</string>
+  <string name="subtype_all">Ҳама намудҳо</string>
+  <string name="subtype_remove">Бардоштани филтри намуди файл</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Матн &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Матн / MD</string>
+  <string name="subtype_code_menu">Код &amp; додаҳо (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Код / Додаҳо</string>
+  <string name="view_mode_group">Усули намоиш</string>
+  <string name="view_grid">Тӯр</string>
+  <string name="view_list">Рӯйхат</string>
+  <string name="label_modified_short">Тағй. %1$s</string>
+  <string name="label_created_short">Эҷод %1$s</string>
+  <string name="date_any_time">Сана</string>
+  <string name="date_group">Сана</string>
+  <string name="date_today">Имрӯз</string>
+  <string name="date_yesterday">Дирӯз</string>
+  <string name="date_this_week">Ин ҳафта</string>
+  <string name="date_last_week">Ҳафтаи гузашта</string>
+  <string name="date_this_month">Ин моҳ</string>
+  <string name="date_last_month">Моҳи гузашта</string>
+  <string name="date_this_year">Имсол</string>
+  <string name="date_last_year">Соли гузашта</string>
+  <string name="date_weekend">Охири ҳафтаи гузашта</string>
+  <string name="date_last_night">Шаби гузашта</string>
+  <string name="date_this_morning">Имрӯз саҳар</string>
+  <string name="date_this_afternoon">Имрӯз баъди нисфирӯзӣ</string>
+  <string name="date_this_evening">Имрӯз бегоҳ</string>
+  <string name="date_yesterday_morning">Дирӯз саҳар</string>
+  <string name="date_yesterday_afternoon">Дирӯз баъди нисфирӯзӣ</string>
+  <string name="date_yesterday_evening">Дирӯз бегоҳ</string>
+  <string name="date_pick_range">Интихоби санаҳо…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Бардоштани филтри сана</string>
+  <string name="date_from_words">%1$s, аз калимаҳои ҷустуҷӯи шумо</string>
+  <string name="date_picker_title">Рӯзи аввал ва охиринро интихоб кунед</string>
+  <string name="date_picker_ok">Татбиқ</string>
+  <plurals name="date_past_days">
+    <item quantity="one">%d рӯзи охир</item>
+    <item quantity="other">%d рӯзи охир</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">%d ҳафтаи охир</item>
+    <item quantity="other">%d ҳафтаи охир</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">%d моҳи охир</item>
+    <item quantity="other">%d моҳи охир</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">%d соли охир</item>
+    <item quantity="other">%d соли охир</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">%d рӯз пеш</item>
+    <item quantity="other">%d рӯз пеш</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">%d ҳафта пеш</item>
+    <item quantity="other">%d ҳафта пеш</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">%d моҳ пеш</item>
+    <item quantity="other">%d моҳ пеш</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">%d сол пеш</item>
+    <item quantity="other">%d сол пеш</item>
+  </plurals>
+  <string name="action_select">Интихоб</string>
+  <plurals name="select_count">
+    <item quantity="one">%d интихоб шуд</item>
+    <item quantity="other">%d интихоб шуд</item>
+  </plurals>
+  <string name="select_all">Интихоби ҳама</string>
+  <string name="select_none">Интихоб накардан</string>
+  <string name="select_exit">Қатъи интихоб</string>
+  <string name="select_share_limit">Шумо дар як бор то %d файл мубодила карда метавонед.</string>
+  <string name="sensitive_share_body_many">Баъзе аз инҳо махфӣ қайд шудаанд. Ҳар касе онҳоро мегирад, метавонад нигоҳ дорад ва ба дигарон фиристад.</string>
+  <string name="sensitive_copy_body_many">Баъзе аз инҳо махфӣ қайд шудаанд. Ҳар ҷое гузоред, худи файлҳо ба он ҷо мегузаранд.</string>
+  <string name="snack_marked_sensitive_many">Махфӣ қайд шуданд. Акнун аз натиҷаҳо пинҳонанд.</string>
+  <string name="snack_unmarked_sensitive_many">Қайд бардошта шуд. Онҳо метавонанд дубора дар натиҷаҳо намоянд.</string>
+  <string name="nothing_in_dates">Дар %1$s чизе ёфт нашуд. Санаи дигарро санҷед.</string>
+  <string name="pack_speech_lg_name">Нутқ ба забони луганда</string>
+  <string name="pack_speech_nyn_name">Нутқ ба забони рунянколе</string>
+  <string name="pack_speech_ach_name">Нутқ ба забони ачолӣ</string>
+  <string name="pack_speech_sw_name">Нутқ ба забони суахилӣ</string>
+  <string name="pack_speech_xog_name">Нутқ ба забони лусога (бета)</string>
+  <string name="speech_language_lg">Луганда</string>
+  <string name="speech_language_nyn">Рунянколе</string>
+  <string name="speech_language_ach">Ачолӣ</string>
+  <string name="speech_language_sw">Суахилӣ</string>
+  <string name="speech_language_xog">Лусога</string>
+  <string name="pack_speech_language_benefit">Суханони дар паёмҳои овозӣ ва видеоҳои бо забони %1$s гуфташударо меёбад, ки ҷустуҷӯи нутқи англисӣ онро хонда наметавонад. Дар санҷишҳои мо паёми овозии лозимӣ бе он ба ҷойи %3$d%% дар %2$d%% ҳолатҳо дар ҷойи аввал баромад.</string>
+  <string name="pack_speech_language_cost">Нутқи ғайрианглисиро бори дуюм мехонад, бинобар ин хондани он файлҳо вақти бештар мегирад ва бехато нест: баъзе калимаҳои нодуруст имконпазиранд. Нутқи англисӣ мисли пештара хонда мешавад. Дар як вақт як забони нутқ; хотираи иловагӣ танҳо ҳангоми кор лозим аст.</string>
+  <string name="switch_on">Фаъол</string>
+  <string name="switch_off">Хомӯш</string>
+  <string name="language_title">Забони худро интихоб кунед</string>
+  <string name="language_intro">Экранҳои <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> бо ин забон хоҳанд буд. Баъдтар дар Танзимот тағйир додан мумкин аст.</string>
+  <string name="language_system">Забони телефон</string>
+  <string name="language_system_hint">Аз танзимоти телефони шумо пайравӣ мекунад</string>
+  <string name="language_preview">Пешнамоиш</string>
+  <string name="settings_language">Забон</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">То ҳол %1$d · маъно пас аз лаҳзае</item>
+    <item quantity="other">То ҳол %1$d · маъно пас аз лаҳзае</item>
+  </plurals>
+  <string name="search_status_words">Ҳоло калимаҳо · маъно пас аз лаҳзае</string>
+  <plurals name="search_status_found">
+    <item quantity="one">%1$d ёфт шуд</item>
+    <item quantity="other">%1$d ёфт шуд</item>
+  </plurals>
+  <string name="action_share_file">Мубодилаи %1$s</string>
+  <string name="action_copy_file">Нусхабардории %1$s</string>
+  <string name="preview_hidden_words">Шахсӣ менамояд · барои дидан пахш кунед</string>
+  <string name="preview_checking_words">Санҷиш · барои дидан пахш кунед</string>
+  <string name="filter_group">Кадом файлҳо нишон дода шаванд</string>
+  <string name="typing_learning">Ҳанӯз меомӯзад: %1$s аз %2$s · натиҷаҳои бештар метавонанд пайдо шаванд</string>
+  <string name="typing_learning_charger">Ҳанӯз меомӯзад: %1$s аз %2$s · боқимонда дар барқ</string>
+  <string name="typing_learning_paused">То ҳол %1$s аз %2$s омӯхта шуд · натиҷаҳои бештар метавонанд пайдо шаванд</string>
+  <string name="settings_colours">Рангҳо</string>
+  <string name="colours_sunlight">Нури офтоб</string>
+  <string name="colours_sunlight_hint">Ранги гарми коғаз ва як зард — дар офтоби равшан ба осонӣ хонда мешавад.</string>
+  <string name="colours_wallpaper">Рангҳои тасвири замина</string>
+  <string name="colours_wallpaper_hint">Рангҳоро аз тасвири заминаи шумо мегирад ва ҳангоми тағйири он нав мешавад.</string>
+  <string name="settings_brightness">Равшан ё торик</string>
+  <string name="strip_group">Кадрҳои видео дар атрофи %1$s</string>
+  <string name="strip_open_at">Кушодани видео дар %1$s</string>
+  <string name="strip_open_at_match">Кушодани видео дар лаҳзаи ёфтшудаи %1$s</string>
+  <string name="strip_peek_label">Намоиши кадрҳо дар атрофи ин лаҳза</string>
+  <string name="strip_peek_around">Дар атрофи %1$s</string>
+  <string name="strip_peek_hint">Барои кушодани видео аз ҳамон ҷо кадрро пахш кунед.</string>
+</resources>

@@ -1,0 +1,882 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Këyit</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Nataal</string>
+  <string name="kind_screenshot">Jàppu ekraŋ</string>
+  <string name="kind_video">Widewo</string>
+  <string name="kind_audio">Ojoo</string>
+  <string name="kind_other">Fise</string>
+  <string name="filter_all">Lépp</string>
+  <string name="filter_photos">Nataal yi</string>
+  <string name="filter_screenshots">Jàppu ekraŋ yi</string>
+  <string name="filter_videos">Widewo yi</string>
+  <string name="filter_documents">Këyit yi</string>
+  <string name="filter_audio">Ojoo</string>
+  <string name="kind_plural_screenshots">Jàppu ekraŋ yi</string>
+  <string name="kind_plural_photos">Nataal yi</string>
+  <string name="kind_plural_documents">Këyit yi ak PDF</string>
+  <string name="kind_plural_videos">Widewo yi</string>
+  <string name="kind_plural_audio">Ojoo</string>
+  <string name="section_photos_videos">Nataal yi ak widewo yi</string>
+  <string name="section_documents_text">Këyit yi ak mbind yi</string>
+  <string name="section_recent_documents">Këyit yu bees yi</string>
+  <string name="section_recent_photos_videos">Nataal ak widewo yu bees yi</string>
+  <string name="badge_page">x. %1$d</string>
+  <string name="badge_at_time">ci %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="other">%d xët</item>
+  </plurals>
+  <string name="action_open">Ubbi</string>
+  <string name="action_share">Séddoo</string>
+  <string name="action_copy">Duppil</string>
+  <string name="action_show_folder">Wone ci dosiye bi</string>
+  <string name="action_more">Yeneen jëf</string>
+  <string name="snack_copied">Duppil nañu ko</string>
+  <string name="meter_title_not_started">Tàmbaliwul jàng ba tey</string>
+  <string name="meter_title_scanning">Mi ngi seet ci sa telefon</string>
+  <string name="meter_title_indexing">Mi ngi jàng say fise</string>
+  <string name="meter_title_needs_models">Mi ngi xaar model yu wut yi</string>
+  <string name="meter_title_up_to_date">Lépp pare na</string>
+  <string name="meter_title_error">Njumte am na</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dina tàmbali bu gisee say fise rekk.</string>
+  <string name="meter_sub_scanning">Gis na %1$s fise ba fii mu nekk.</string>
+  <string name="meter_sub_names_first">Tur yi ak baat yi jëkk, ngir nga man a wut léegi.</string>
+  <string name="meter_sub_progress_eta">%1$s ci %2$s xam nañu ko · des na lu tollook %3$s</string>
+  <string name="meter_sub_progress_estimating">%1$s ci %2$s xam nañu ko · mi ngi xayma waxtu wi</string>
+  <string name="meter_sub_needs_charger">Tur yi ak baat yi léegi. Maanaa mi dina tàmbali soo ko teg ci sarsëër.</string>
+  <string name="meter_sub_needs_models">Tur yi ak baat yi ñu ngi dox léegi. Maanaa mi dina tàmbali bu model yi duggee ci sa telefon.</string>
+  <string name="meter_sub_reembed">Mi ngi yeesal nataal yi ngir model bu bees bi: %1$s ci %2$s. Wut bi mi ngi dox ba tey.</string>
+  <string name="meter_sub_reembed_eta">Mi ngi yeesal nataal yi ngir model bu bees bi: %1$s ci %2$s · des na lu tollook %3$s</string>
+  <string name="meter_sub_reembed_battery">Mi ngi yeesal nataal yi ngir model bu bees bi: %1$s ci %2$s. Li des dina kontine soo ko teg ci sarsëër.</string>
+  <string name="meter_sub_light_reading">Mi ngi jàng say nataal ngir wut bu gaaw. Kalite bu mat dina jeex soo ko teg ci sarsëër.</string>
+  <string name="meter_sub_light_done">Lépp manees na koo wut léegi. Kalite bu mat dina jeex soo ko teg ci sarsëër.</string>
+  <string name="meter_sub_paused">%1$s ci %2$s xam nañu ko. Wut bi mi ngi dox ba tey.</string>
+  <string name="meter_sub_up_to_date">%1$s fise pare nañu ngir wut.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="other">%1$s fise pare nañu ngir wut. %2$d maneesu leen a jàng, waaye man nga leen a gis ci seen tur.</item>
+  </plurals>
+  <string name="meter_sub_error">Bësal ngir gis faramfacce yi.</string>
+  <string name="meter_a11y">%1$s. %2$s. %3$d ci téeméer xam nañu ko.</string>
+  <string name="meter_open_details">Wone faramfacce jàng mi</string>
+  <string name="pause_not_charging">Mi ngi xaar sarsëër bi</string>
+  <string name="pause_not_charging_detail">Jàng lépp ci kalite bu mat dafay jëfandikoo batari bu bare, moo tax <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> di def pàcc boobu bu telefon bi di sarse. Wut bi mi ngi dox diggante boobu.</string>
+  <string name="pause_too_hot">Mi ngi sedd</string>
+  <string name="pause_too_hot_detail">Telefon bi dafa tàng, moo tax <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> di noppalu tuuti ngir aar ko. Dina kontine ci boppam bu telefon bi seddee.</string>
+  <string name="pause_battery_low">Batari bi dafa néew</string>
+  <string name="pause_battery_low_detail">Batari bi mu ngi suufu 30%%, moo tax <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> di jàng tur yi ak baat yi rekk ngir samm li des. Dina kontine ci boppam bu telefon bi sarse.</string>
+  <string name="pause_user">Yaw yaa ko taxawal</string>
+  <string name="pause_user_detail">Jàng mi taxaw na. Wut bi mi ngi dox ba tey ci li <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jàng ba léegi.</string>
+  <string name="pause_no_permission">Dafa soxla ndigal ngir gis say fise</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> manul gis say fise ndare soo mayee ndigalu fise yépp. Jàng rekk lay def te du soppi dara.</string>
+  <string name="pause_storage_low">Dencukaayu telefon bi xaw na fees</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dafa soxla barab bu tuuti ngir denc lim bi. Wàññil tuuti te dina kontine.</string>
+  <string name="action_pause">Taxawal</string>
+  <string name="action_resume">Kontine</string>
+  <string name="action_read_on_battery">Jàng ci batari bi rekk</string>
+  <string name="action_allow_access">May ndigal</string>
+  <string name="action_free_space">Wàññi barab</string>
+  <string name="action_retry">Jéemaat</string>
+  <string name="eta_under_minute">ci suufu benn simili</string>
+  <string name="eta_minutes">%d sim.</string>
+  <string name="eta_hours_single">%d wax.</string>
+  <string name="eta_hours_range">%1$d ba %2$d wax.</string>
+  <string name="eta_while_charging">%1$s ci sarsëër bi</string>
+  <string name="sheet_title">Mi ngi jàng say fise</string>
+  <string name="sheet_detail_up_to_date">Bépp fise bu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> man a gis pare na. Yu bees yi dañu leen di yokk saa yu ñu feeñee.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mi ngi def limu say fise. Lii day jël benn walla ñaari simili.</string>
+  <string name="sheet_detail_light_on_battery">Tur yi ak baat yi ñu ngi leen di jàng léegi te nataal yi dañu leen di seet bu gaaw, kon wut bi mi ngi dox ba pare. Kalite bu mat, bi joxe tontu yi gën a baax, dina jeex bu telefon bi di sarse.</string>
+  <string name="sheet_detail_needs_charger">Tur yi ak baat yi ñu ngi leen di jàng léegi, kon wut bi mi ngi dox ba pare. Xam li nataal yi ak këyit yi wax dina tàmbali bu telefon bi di sarse.</string>
+  <string name="sheet_detail_needs_models">Tur yi ak baat yi ñu ngi leen di jàng léegi, kon wut bi mi ngi dox ba pare. Xam li nataal yi ak këyit yi wax dina tàmbali bu model yu wut yi duggee ci telefon bi. Sarse du ko tàmbali bala loolu.</string>
+  <string name="sheet_detail_indexing">Tur yi ak baat yi ñooy jëkk, kon wut bi day dox ci saa si. Xam li nataal yi ak këyit yi wax day yàgg, te mu gën a baax mu def ko guddi ci sarsëër bi.</string>
+  <string name="sheet_detail_error">Jàng mi taxaw na ci anam gu ñu yaakaarul. Say tontu yu jëkk yi dañu aaru.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tàmbaliwul jàng ba tey.</string>
+  <string name="sheet_by_kind">Ci xeetu fise</string>
+  <string name="sheet_reading_now">Mi ngi jàng léegi</string>
+  <string name="sheet_resumes_by_itself">Dina kontine ci boppam bu ñu saafaraa lii.</string>
+  <string name="level_searchable">Manees na koo wut ci tur ak baat</string>
+  <string name="level_searchable_hint">Gaaw. Day tax nga gis fise ci li ñu bind ci biir.</string>
+  <string name="level_understood">Xam nañu ko ci maanaa</string>
+  <string name="level_understood_hint">Ndànk. Day tax nga gis fise ci li mu wax.</string>
+  <string name="level_quicklook">Xool bu gaaw: nataal ak widewo</string>
+  <string name="level_quicklook_hint">Gaaw. Model bu tuuti day gis nataal yi ci li nekk ci biir, ngir wut ci Àngale. Faramfacce bu mat day wuutu saa yu ñu xamee nataal bu nekk.</string>
+  <string name="meter_quicklook">Xool bu gaaw: %1$s ci %3$s nataal · Mat: %2$s ci %3$s</string>
+  <string name="level_a11y">%1$s: %2$s ci %3$s</string>
+  <string name="count_of">%1$s ci %2$s</string>
+  <string name="stat_time_left">Waxtu wi des</string>
+  <string name="stat_speed">Gaawaay</string>
+  <string name="stat_index_size">Dayoo lim bi</string>
+  <string name="stat_model_size">Dayoo model bi</string>
+  <string name="stat_when_charging">Day tàmbali ci sarsëër bi</string>
+  <string name="stat_estimating">Mi ngi xayma</string>
+  <string name="stat_measuring">Mi ngi natt</string>
+  <string name="stat_done">Jeex na</string>
+  <string name="stat_rate_value">%1$s fise/wax.</string>
+  <string name="onb_next">Ci kanam</string>
+  <string name="onb_back">Dellu</string>
+  <string name="onb_start">Tàmbali <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dafa soxla ndigalu fise yépp bala mu tàmbali</string>
+  <string name="onb_allow_access">May ndigalu fise yi</string>
+  <string name="onb_page_of">Jéego %1$d ci %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dafay gis say këyit, nataal ak jàppu ekraŋ ci li ñu wax ak li ñu wone.</string>
+  <string name="welcome_point_ai_body">AI bi xam say fise mi ngi dox ci telefon bii. Duñu yónnee dara ci serwëër.</string>
+  <string name="welcome_point_reads_title">Say fise rekk lay jàng</string>
+  <string name="welcome_point_reads_body">Du soppi, du toxal te du far dara mukk. Man nga far li mu jàng saa yu la neexee.</string>
+  <string name="onb_choose_folders">Tànn dosiye yi</string>
+  <string name="onb1_eyebrow">Sutura dalee ca cosaan</string>
+  <string name="onb1_title">Say fise duñu génn mukk ci telefon bii.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dafay gis këyit, PDF, jàppu ekraŋ, nataal, mem ak widewo ci li ñu wax ak li ñu wone. Lépp fii lay ame, ci telefon bii.</string>
+  <string name="onb1_point_internet_title">Amul ndigalu Enternet</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> manul jokkoo ak Enternet mukk. Android ci boppam moo koy téye mu bañ a yónnee dara biti.</string>
+  <string name="onb1_point_model_title">AI bi ci sa telefon la dëkk</string>
+  <string name="onb1_point_model_body">Model bi xam say fise, EmbeddingGemma 2 bu Google, mi ngi dox ci telefon bii. Duñu yónnee dara ci serwëër ngir xam ko.</string>
+  <string name="onb1_point_delete_title">Yaw yaa yor sa bopp</string>
+  <string name="onb1_point_delete_body">Tëb bépp dosiye, walla far lépp li <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jàng, saa yu la neexee.</string>
+  <string name="onb2_eyebrow">Li ci topp</string>
+  <string name="onb2_title">Wut bi day dox ci ay simili. Xam bi day jël benn guddi.</string>
+  <string name="onb2_step1_title">Ci ay simili yu néew</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> day def limu say fise te jàng seen tur ak baat yi nekk ci biir. Man nga wut ci saa si.</string>
+  <string name="onb2_step2_title">Ci waxtu yi di ñëw</string>
+  <string name="onb2_step2_body">Ci ginnaaw gi day jàng li nataal ak këyit bu nekk wax, ngir wut niki “këyit fay ekool” gis bi baax sax bu baat yooyu nekkul ci biir. Lii liggéey bu yeex la ngir telefon.</string>
+  <string name="onb2_step3_title">Li ëpp ci biir sarse</string>
+  <string name="onb2_step3_body">Ngir samm sa batari, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> day def pàcc bu yeex bi ci sarsëër bi. Bàyyi ko mu sarse benn guddi rekk. Man nga seet doxin wi, taxawal, walla soppi lii saa yu nekk.</string>
+  <string name="onb3_eyebrow">Ñaari ndigal</string>
+  <string name="onb3_title">Bàyyi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gis say fise</string>
+  <string name="onb3_files_title">Ndigalu fise yépp</string>
+  <string name="onb3_files_body">Dafa soxlaa ngir gis fise yi ci bépp dosiye, niki këyiti WhatsApp. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jàng rekk lay def. Du soppi, du toxal te du far dara mukk.</string>
+  <string name="onb3_files_action">Ubbi tëralin yi</string>
+  <string name="onb3_files_granted">May nañu ko</string>
+  <string name="onb3_files_hint">Ci lim bi ubbiku, taal “May ndigal ngir saytu fise yépp”, boo noppee dellusi.</string>
+  <string name="onb3_notif_title">Yégle yi (lu ñu tànn)</string>
+  <string name="onb3_notif_body">Ngir <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> man laa wax rekk bu noppee jàng. Amul leneen.</string>
+  <string name="onb3_notif_action">May ndigal</string>
+  <string name="onb3_notif_granted">May nañu ko</string>
+  <string name="onb4_eyebrow">Yokkute yu ñu tànn</string>
+  <string name="onb4_title">Yokk ay yokkute?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> day dox ci lu dul yii. Ku nekk day gën a baaxal benn mbir. Ku nekk fise la boo duppil ci Downloads, ndax <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> du dem ci Enternet mukk.</string>
+  <string name="onb4_add">Yokk</string>
+  <string name="onb4_not_now">Du léegi</string>
+  <string name="onb4_added">Yokk nañu ko</string>
+  <string name="onb4_skipped">Tëb nañu ko. Man nga ko yokk ci kanam.</string>
+  <string name="onb4_footer">Man nga soppi lii ci kanam ci Tëralin yi → Yokkute yi.</string>
+  <string name="search_hint">Wut ci say fise</string>
+  <string name="search_hint_a11y">Wut say fise ci li ñu wax walla li ñu wone</string>
+  <string name="search_clear">Far wut bi</string>
+  <string name="search_searching">Mi ngi wut</string>
+  <string name="search_settings">Tëralin yi</string>
+  <string name="search_nothing_title">Gisuñu dara</string>
+  <string name="search_nothing_body">Amul benn fise bu méngook “%1$s”.</string>
+  <string name="search_nothing_try_all">Jéemal baat yu néew walla yeneen, walla wut ci Lépp.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mi ngi jàng say fise ba tey, kon lii man na soppiku. Jéemaatal ci kanam tuuti.</string>
+  <string name="search_repairing_note">Wut bi mi ngi defaraat boppam. Tur yi ak baat yi ñu ngi dox ba tey; wut ci maanaa dina dellusi ci ay simili yu néew.</string>
+  <string name="search_incomplete_note">Tur yi ak baat yi ñu ngi dox léegi. Wut ci maanaa mi ngi ci yoonu jàng, kon yeneen tontu man nañu feeñ.</string>
+  <string name="search_incomplete_note_charger">Tur yi ak baat yi ñu ngi dox léegi. Wut ci maanaa (niki “jakkarta” ngir nataalu moto) day tàmbali bu telefon bi di sarse.</string>
+  <string name="search_weak_toggle">Tontu yu néew doole (%1$d)</string>
+  <string name="search_weak_only">Amul tontu yu dëgër. Yii ñoo gën a jege.</string>
+  <string name="search_weak_expand">Wone tontu yu néew doole</string>
+  <string name="search_weak_collapse">Nëbb tontu yu néew doole</string>
+  <string name="search_fresh_title">Amul dara lu ñuy wone ba tey</string>
+  <string name="search_fresh_body">Saa yu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gisee say fise, yu gën a bees yi dañuy feeñ fii. Bindal ci kaw ngir wut.</string>
+  <string name="search_recent_empty_filter">Amul fise yu xeet wii ba tey.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> manul gis say fise ba tey</string>
+  <string name="access_banner_body">May ndigalu fise yépp ngir mu man leen a jàng. Du soppi dara mukk.</string>
+  <string name="snack_no_app">Amul benn ap ci telefon bii bu man a ubbi fise bii.</string>
+  <string name="snack_sample">Lii fise misaal la, kon maneesu koo ubbi.</string>
+  <string name="settings_title">Tëralin yi</string>
+  <string name="settings_back">Dellu</string>
+  <string name="settings_section_reading">Jàng mi</string>
+  <string name="learn_speed_title">Gaawaayu jàng</string>
+  <string name="learn_gentle">Ndànk</string>
+  <string name="learn_gentle_hint">Day jàng ci sarsëër rekk, ak doole ju néew. Day samm batari te du tàngal; lépp lu bees day xaar sarsëër bi.</string>
+  <string name="learn_balanced">Yamale</string>
+  <string name="learn_balanced_hint">Anam gi gën a tàmmoo. Sarsëër bi day jàng sa galeri yépp; ci batari bi fise yu bees yi ak xool bu gaaw rekk ñoo dox.</string>
+  <string name="learn_fast">Gaaw</string>
+  <string name="learn_fast_hint">Day jàng lépp ci batari bi itam te taxaw rekk soo jëfandikoo beneen ap. Day jeex lu gaaw, jëfandikoo batari bu bare te tàngal.</string>
+  <string name="settings_section_kinds">Li ñuy jàng</string>
+  <string name="settings_recordings">Bataaxal yu baat ak kàddu</string>
+  <string name="settings_recordings_hint">Jàng li ñu wax ak li ñu dégg, ngir nga man leen a wut.</string>
+  <string name="settings_deeper">Wut bu xóot ci baat (yeex): misig ak yeneen riir</string>
+  <string name="settings_deeper_hint">Day gis riir yi ci ni ñu mel, du ci baat yi rekk. Day jël lu tollook 15 saa jàng ci simili riir bu nekk ci telefon bu ndaw.</string>
+  <string name="settings_section_addons">Yokkute yi</string>
+  <string name="addons_intro">Yokkute yu ñu tànn yuy gën a baaxal wut bi. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> du dem ci Enternet mukk, moo tax ku nekk di fise boo duppil ci Downloads jëkk. Lépp ci telefon bii lay des.</string>
+  <string name="addons_status_not_added">Yokkuñu ko</string>
+  <string name="addons_status_adding">Mi ngi yokk</string>
+  <string name="addons_status_added">Yokk nañu ko</string>
+  <string name="addons_status_soon">Mi ngi ñëw léegi</string>
+  <string name="addons_size">Dayoo: %1$s</string>
+  <string name="addons_add">Yokk</string>
+  <string name="addons_add_with_size">Yokk (%1$s)</string>
+  <string name="addons_remove">Dindi, wàññi %1$s</string>
+  <string name="addons_on">Taal na</string>
+  <string name="addons_off">Fey na</string>
+  <string name="addons_adding_pct">Mi ngi seet te di yokk… %1$d%%</string>
+  <string name="addons_adding">Mi ngi seet te di yokk…</string>
+  <string name="addons_try_again">Jéemaat</string>
+  <string name="addons_soon_hint">Parewul ba tey. Dina feeñ fii bu paree.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> gisul %1$s ci Downloads. Duppil ko foofu, boo noppee jéemaat.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dafa soxla ndigalu fise yépp ngir jàng Downloads. Taal ko, boo noppee jéemaat.</string>
+  <string name="addons_problem_bad">Fise bi nekk ci Downloads dafa yàqu walla du bi baax, moo tax <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jëfandikoowu ko. Duppil ko waat, boo noppee jéemaat.</string>
+  <string name="addons_problem_unavailable">Yokkute bii maneesu koo yokk ci sumb bii ba tey.</string>
+  <string name="addons_add_title">Yokk %1$s</string>
+  <string name="addons_add_install">Samp</string>
+  <string name="addons_download_browser">Yeb ci joowkat bi</string>
+  <string name="addons_download_return_hint">Bu fise bi noppee yeb ci Downloads, dellusi fii te bësal Samp.</string>
+  <string name="addons_no_browser">Gisuñu benn ap joowkat ngir ubbi lëkkalekaayu yeb bi.</string>
+  <string name="addons_remove_title">Dindi %1$s?</string>
+  <string name="addons_remove_body">Lii day wàññi %1$s te fey ko. Baat yi ak maanaa yi <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> jàng ba pare dañuy des ba ñu jàngaat fise yooyu. Man nga ko yokkaat saa yu nekk.</string>
+  <string name="addons_remove_confirm">Dindi</string>
+  <string name="settings_section_excluded">Dosiye yu ñu tëb</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> du jàng dara ci biir dosiye yii.</string>
+  <string name="settings_excluded_empty">Amul. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> day jàng bépp dosiye bu mu man a gis.</string>
+  <string name="settings_excluded_remove">Bàyyi tëb %1$s</string>
+  <string name="settings_excluded_bad">Dosiye boobu maneesu koo tànn fii. Tànnal benn ci dencukaay bu mag bu telefon bi.</string>
+  <string name="onb_scope_eyebrow">Sa tànnéef</string>
+  <string name="scope_title">Lan la <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> war a wut?</string>
+  <string name="scope_intro">Feyal lépp loo bëggul ñu gis ko. Say fise dañuy génn ci wut bi ci saa si, te dellusi soo ko taalaatee.</string>
+  <string name="scope_counts_unknown">Limu fise yi dinañu feeñ bu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> manee gis say fise.</string>
+  <string name="scope_private">Dosiye yu nëbbu, dosiye yu am .nomedia ak dosiye yu sutura yu yeneen ap duñu leen jàng mukk.</string>
+  <string name="scope_added_title">Dosiye yi nga yokk</string>
+  <string name="scope_add">Yokk dosiye</string>
+  <string name="scope_added_remove">Bàyyi wut ci %1$s</string>
+  <string name="scope_exclude">Tëb dosiye</string>
+  <plurals name="sheet_too_large">
+    <item quantity="other">%1$d fise dafa rëy lool ngir mémuwaaru telefon bii, moo tax ñu bàyyi ko. Li des yépp manees na koo wut.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="other">%1$d fise maneesu leen a jàng (yàqu na, walla xeet woo xam ne telefon bii manul koo ubbi). Man nga leen a gis ci seen tur ba tey.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="other">%1$s fise</item>
+  </plurals>
+  <string name="scope_group_camera">Kamera</string>
+  <string name="scope_group_screenshots">Jàppu ekraŋ yi</string>
+  <string name="scope_group_whatsapp_images">Nataali WhatsApp</string>
+  <string name="scope_group_whatsapp_video">Widewo WhatsApp</string>
+  <string name="scope_group_whatsapp_documents">Këyiti WhatsApp</string>
+  <string name="scope_group_whatsapp_voice">Bataaxal yu baat WhatsApp</string>
+  <string name="scope_group_whatsapp_status">Statut WhatsApp</string>
+  <string name="scope_group_downloads">Downloads</string>
+  <string name="scope_group_documents">Këyit yi</string>
+  <string name="scope_group_music">Misig ak kàddu yi</string>
+  <string name="scope_group_other">Yeneen dosiye</string>
+  <string name="settings_section_storage">Dencukaay bi ñu jëfandikoo</string>
+  <string name="settings_storage_index">Limu wut bi</string>
+  <string name="settings_storage_model">Model AI</string>
+  <string name="settings_delete">Far lépp li <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> xam</string>
+  <string name="settings_delete_hint">Day far li <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jàng ci say fise, ak ay fiseem yu diiru. Say fise ci seen bopp duñu leen laal.</string>
+  <string name="settings_delete_title">Far lépp li <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> xam?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mi ngi far limu say fise léegi: seen tur, baat yi nekk ci say këyit, mbind mi mu jàng ci nataal yi ak jàppu ekraŋ yi, wax ji mu bind ci widewo yi ak bataaxal yu baat yi, ak li AI bi bind ci fise bu nekk. Ay fiseem yu diiru ak raapoor yu jafe-jafe yépp dañuy dem itam.\n\nSay fise ci seen bopp duñu leen laal. Say tëralin dañuy des, ba ci dosiye yi nga tëb.\n\nCi ginnaaw gi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> day taxawal jàng mi. Wut bi day des wéet ba nga bës Kontine.</string>
+  <string name="settings_delete_done">Far nañu %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> taxaw na ba nga bës Kontine.</string>
+  <string name="settings_storage_model_hint">Dafa soxlaa ngir wut ci maanaa.</string>
+  <string name="settings_storage_index_hint">Dencukaayu xibaar bi ak kayeem.</string>
+  <string name="settings_storage_estimate">Bu ñu jàngee fise bu nekk</string>
+  <string name="settings_storage_estimate_value">Lu tollook %1$s</string>
+  <string name="settings_storage_memory">Mémuwaar ci biir wut</string>
+  <string name="settings_storage_memory_hint">Denc nañu ko rekk bu <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> ubbeekoo. Lu tollook %1$s bu ñu jàngee fise bu nekk.</string>
+  <string name="settings_storage_remove">Dindi</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> du jëfandikoo data telefon mukk: amul ndigalu Enternet.</string>
+  <string name="settings_delete_confirm">Far</string>
+  <string name="settings_cancel">Neenal</string>
+  <string name="settings_section_appearance">Melokaan</string>
+  <string name="settings_theme_system">Sistem</string>
+  <string name="settings_theme_light">Leer</string>
+  <string name="settings_theme_dark">Lëndëm</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> taxaw na ci anam gu ñu yaakaarul. Yónnee raapoor ngir dimbali defar ko?</string>
+  <string name="report_card_body">Raapoor bi amul turu fise, wut walla mbind bu jóge ci say fise. Danga koy jàng jëkk, te duñu yónnee dara ba nga bës Yónnee ci sa ap imel.</string>
+  <string name="report_send">Yónnee</string>
+  <string name="report_not_now">Du léegi</string>
+  <string name="report_view">Xool raapoor bi</string>
+  <string name="report_close">Tëj</string>
+  <string name="report_send_email">Yónnee ci imel</string>
+  <string name="report_send_whatsapp">Yónnee ci WhatsApp</string>
+  <string name="report_send_whatsapp_file">Yónnee raapoor bu mat bi ci WhatsApp</string>
+  <string name="report_no_email">Gisuñu benn ap imel ci telefon bii. Jëfandikool Xool raapoor bi ngir jàng ko, walla sampal ap imel.</string>
+  <string name="report_no_whatsapp">Maneesul ubbi WhatsApp.</string>
+  <string name="report_building">Mi ngi waajal raapoor bi…</string>
+  <string name="report_dialog_title">Raapooru jafe-jafe</string>
+  <string name="report_dialog_hint">Lii moo di lépp li ñuy yónnee. Say fise, say dosiye ak say wut nekkuñu ci biir.</string>
+  <string name="settings_section_report">Yégle jafe-jafe</string>
+  <string name="settings_report_hint">Day ubbi sa ap imel ak raapoor bu pare ngir yónnee. Mu ngi ëmb sumbu telefon bi ak <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, ak njumte yi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gis, ci lu amul turu fise, wut walla mbind bu jóge ci say fise. Danga koy jàng jëkk, te duñu yónnee dara ba nga bës Yónnee foofu.</string>
+  <string name="settings_report_note">Lan moo yàqu? (lu ñu tànn)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> day denc lu ëpp 10 raapoor ci telefon bii, lu tollook 100 KB. “Far lépp li <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> xam” day dindi leen.</string>
+  <string name="settings_section_about">Ci mbirum</string>
+  <string name="settings_about_version">Sumb %1$s</string>
+  <string name="settings_about_model">Wut bi mi ngi dox ci EmbeddingGemma 2 bu Google (Apache 2.0), lépp ci telefon bii.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> amul ndigalu Enternet. Say fise ak li mu jàng ci ñoom duñu génn mukk ci telefon bi.</string>
+  <string name="settings_about_maker">Crane AI Labs moo ko defar.</string>
+  <string name="settings_check_updates">Seet ndax am na yeesal</string>
+  <string name="settings_check_updates_hint">Day ubbi xëtu yeb bi ci sa joowkat.</string>
+  <string name="settings_licences">Ndigal yi ak cant yi</string>
+  <string name="licences_title">Ndigal yi ak cant yi</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tabax nañu ko ci liggéey yi ci suuf. Yégle yii ndigal yi ñoo ko laaj, te noonu itam lañuy sante.</string>
+  <string name="licences_section_required">Yégle yi</string>
+  <string name="licences_section_components">Li des yépp ci <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Mbindu ndigal yu mat yi</string>
+  <string name="licences_show">Wone mbind mu mat mi</string>
+  <string name="licences_hide">Nëbb mbind mu mat mi</string>
+  <string name="settings_close">Tëj</string>
+  <string name="section_apps">Ap yi</string>
+  <string name="app_badge_label">Ap</string>
+  <string name="app_open_failed">Maneesul ubbi %1$s.</string>
+  <string name="bg_title">Telefon bii dafay taxawal ap yi</string>
+  <string name="bg_body">Yenn telefon yi, bii bokk na ci, dañuy taxawal ap yi bu ekraŋ bi feyee, moo tax <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> di jàng bu ubbeekoo. Ngir jàng galeri bu mag, jëfandikool Kontine jàng ci sarsëër bi guddi.</string>
+  <string name="bg_open">Ubbi tëralini telefon bi</string>
+  <string name="bg_settings_section">Ci telefon bii</string>
+  <string name="bg_settings_hint">Yenn telefon yi, bii bokk na ci, dañuy taxawal ap yi bu ekraŋ bi feyee, moo tax <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> di jàng bu ubbeekoo. Ngir galeri bu mag, jëfandikool Kontine jàng ci sarsëër bi. Tëralinu telefon bi ci suuf dafay may ap bi rekk mu tàmbaliwaat ginnaaw tàmbaliwaat.</string>
+  <string name="bgs_title">Samsung man na taxawal ap bii guddi</string>
+  <string name="bgs_body">Telefoni Samsung man nañu nelawal walla tëj ap yi guddi, moo tax <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> di bàyyi jàng say fise. Ci Batari, tànnal Amul àpp ngir <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Ubbi tëralini batari bi</string>
+  <string name="bgx_title">Bàyyi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kontine jàng soo ko jëfandikoowul</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> day jàng say fise ci ginnaaw te taxaw saa yoo jëfandikoo beneen ap. Lii day téye Android rekk mu bañ koo nelawal.</string>
+  <string name="bgx_allow">May ndigalu jàng ci ginnaaw</string>
+  <string name="bgx_not_now">Du léegi</string>
+  <string name="bgx_granted">May nañu ko. Android du ko nelawal.</string>
+  <string name="bgx_denied">Mayuñu ko. Man nga soppi lii ci kanam ci Tëralin yi.</string>
+  <string name="bgx_page_hint">Ci xët bi ubbiku, tànnal “Amul àpp” (ci yenn telefon yi “Baaxaluñu ko”), boo noppee dellusi.</string>
+  <string name="bento_offline_badge">AMUL ENTERNET</string>
+  <string name="bento_filter_by_kind">TÀNN CI XEET</string>
+  <string name="bento_files_offline">%1$s FISE CI LU DUL ENTERNET</string>
+  <string name="bento_total_files_compact">%1$s fise</string>
+  <string name="bento_open_filters">Ubbi tànn yi ak nos bi</string>
+  <string name="bento_close_filters">Tëj tànn yi</string>
+  <string name="bento_expand_search">Yaatal barabu wut bi</string>
+  <string name="bento_search_placeholder_pill">Wut</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Barabu wut bi wàññi nañu ko, %1$s, %2$s. Bësal ngir yaatal.</string>
+  <string name="bento_more_sorts">Yeneen anami nos</string>
+  <string name="bento_sheet_dismiss_desc">Tëj xëtu tànn bi</string>
+  <string name="topics_title">Bopp yi</string>
+  <string name="topics_subtitle">Mbooloo yu bopp ci say dosiye — toxaluñu benn fise</string>
+  <string name="topics_header_summary">%1$s bopp · %2$s fise</string>
+  <string name="topics_card_meta">%1$s fise · %2$s dosiye</string>
+  <string name="topics_loading">Mi ngi wut bopp yi ci say fise…</string>
+  <string name="topics_refresh">Yeesal bopp yi</string>
+  <string name="topics_empty_title">Amul bopp ba tey</string>
+  <string name="topics_empty_body">Bu sa dencukaay noppee jàng fise yi, këyit ak nataal yi bokk mbir dañuy feeñ fii ci seen bopp.</string>
+  <string name="clean_retry">Jéemaat</string>
+  <string name="organize_title">Nos</string>
+  <string name="organize_subtitle">Xool dosiye yu xel yi bala ngay toxal dara</string>
+  <string name="organize_storage_label">Dencukaay</string>
+  <string name="organize_strategy_smart">Dosiye yu xel</string>
+  <string name="organize_strategy_type">Ci xeetu fise</string>
+  <string name="organize_strategy_date">Ci bés bi</string>
+  <string name="organize_access_needed">May ndigalu fise yépp ngir <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> man a toxal fise yi ci dosiye yi bu set.</string>
+  <string name="organize_allow_access">May ndigal</string>
+  <string name="organize_scanning">Mi ngi waajal xalaati dosiye…</string>
+  <string name="organize_no_folders">Amul dosiye bu pare ngir nos ba tey.</string>
+  <string name="organize_nothing_to_move">Dosiye bii mel na ni nos na ba pare.</string>
+  <string name="organize_plan_summary">%1$s fise ci %2$s dosiye</string>
+  <string name="organize_badge_existing">Dosiye bu am</string>
+  <string name="organize_badge_new">Dosiye bu bees</string>
+  <string name="organize_folder_count">%1$s fise</string>
+  <string name="organize_apply_cta">Nos %1$s fise</string>
+  <string name="organize_applying">Mi ngi nos…</string>
+  <string name="organize_undo">Neenal</string>
+  <string name="organize_applied_summary">Nos nañu %1$s fise.</string>
+  <string name="organize_undone_summary">Delloo nañu %1$s fise fa ñu nekkoon.</string>
+  <string name="datamap_title">Sa Kàrtu Xibaar</string>
+  <string name="datamap_counts">%1$s fise · %2$s mbooloo biddiiw</string>
+  <string name="datamap_controls_hint">Diri ngir wër · Xëcc ngir magal · Bës biddiiw</string>
+  <string name="datamap_reset_view">Delloo gis-gis bi</string>
+  <string name="datamap_close">Tëj kàrtu xibaar bi</string>
+  <string name="datamap_loading">Mi ngi nataal sa dencukaay…</string>
+  <string name="datamap_empty_title">Sa asamaan dafa dal ba tey</string>
+  <string name="datamap_empty_body">Bu ñu jàngee fise yu ëpp, mbooloo biddiiwi sa dencukaay dinañu feeñ fii.</string>
+  <string name="datamap_open_file">Ubbi</string>
+  <string name="datamap_all_stars">Lépp</string>
+  <string name="datamap_zoom_in">Magal</string>
+  <string name="datamap_zoom_out">Wàññi</string>
+  <string name="bento_tools_heading">MBOOLOO &amp; SETAL</string>
+  <string name="top_clean_action">Setal</string>
+  <string name="clean_hub_title">Setal</string>
+  <string name="clean_hub_tab_clean">Setal</string>
+  <string name="clean_hub_tab_organize">Nos</string>
+  <string name="clean_hub_refresh">Seetaat</string>
+  <string name="clean_scanning">Mi ngi wut barab boo man a wàññi…</string>
+  <string name="clean_hero_reclaim_title">Amwaat ba %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">%1$s duppil yu ëpp &amp; jàppu ekraŋ yu màgget pare ngir seet</string>
+  <string name="clean_hero_large_only_title">%1$s ci fise yu mag</string>
+  <string name="clean_hero_large_only_subtitle">Gisuñu fise yu duppil — seetal %1$s fise yu mag soo soxlaa barab</string>
+  <string name="clean_hero_tidy_title">Sa dencukaay dafa set</string>
+  <string name="clean_hero_tidy_subtitle">Gisuñu fise yu duppil, nataal yu ñu jël lu gaaw walla jàppu ekraŋ yu màgget.</string>
+  <string name="clean_hero_cta_duplicates">Seet duppil yi</string>
+  <string name="clean_hero_cta_similar">Seet nataal yu niroo yi</string>
+  <string name="clean_hero_cta_screenshots">Seet jàppu ekraŋ yu màgget</string>
+  <string name="clean_hero_cta_large">Seet fise yu mag yi</string>
+  <string name="clean_hero_cta_organize">Nos dosiye yi</string>
+  <string name="clean_bucket_exact_title">Duppil yu yem</string>
+  <string name="clean_bucket_exact_sub">Duppil yu niroo kepp yuy jël barab</string>
+  <string name="clean_bucket_similar_title">Nataal yu niroo</string>
+  <string name="clean_bucket_similar_sub">Nataal yu ñu jël lu gaaw ak yu xaw a yem</string>
+  <string name="clean_bucket_similar_go_note">Mengoole nataal ci gis-gis mi ngi ci sumb bu mat bi rekk</string>
+  <string name="clean_bucket_large_title">Fise yu mag</string>
+  <string name="clean_bucket_large_sub">Fise yu tollu ci 25 MB walla lu ko ëpp</string>
+  <string name="clean_bucket_screenshots_title">Jàppu ekraŋ yu màgget</string>
+  <string name="clean_bucket_screenshots_sub">Jàppu ekraŋ yu weesu 30 fan</string>
+  <string name="clean_bucket_groups_meta">%1$s mbooloo · %2$s</string>
+  <string name="clean_bucket_files_meta">%1$s fise · %2$s</string>
+  <string name="clean_bucket_empty">Gisuñu dara</string>
+  <string name="clean_bucket_detail_empty">Amul lu des lu ñuy setal fii.</string>
+  <string name="clean_match_exact">Yem kepp</string>
+  <string name="clean_match_similar">niroo %1$s%%</string>
+  <string name="clean_reclaim_amount">Wàññi %1$s</string>
+  <string name="clean_keep_project">DENC · Fise porsë</string>
+  <string name="clean_keep_quality">DENC · Kalite bu gën</string>
+  <string name="clean_keep_original">DENC · Cosaan</string>
+  <string name="clean_keep_folder">DENC · Dosiye bu nos</string>
+  <string name="clean_keep_name">DENC · Turu cosaan</string>
+  <string name="clean_keep_larger">DENC · Fise bu gën a mag</string>
+  <string name="clean_select_extras">Tànn yu ëpp yi</string>
+  <string name="clean_clear_selection">Far</string>
+  <string name="clean_trash_cta">Yóbbu %1$s ci Mbëlit (%2$s)</string>
+  <string name="clean_trashing">Mi ngi yóbbu ci Mbëlit…</string>
+  <string name="clean_trash_confirm_title">Yóbbu %1$s fise ci Mbëlit?</string>
+  <string name="clean_trash_confirm_body">Lii day wàññi %1$s. Fise yi ñu yóbbu ci Mbëlit manees na leen a jëlwaat ci Mbëlitu sa telefon ci diiru 30 fan.</string>
+  <string name="clean_trash_confirm_direct_body">Lii day far ba fàww %1$s ci fise yu manul jëfandikoo Mbëlitu sistem bi. Seetal sa tànnéef bu baax bala ngay kontine.</string>
+  <string name="clean_trash_confirm_action">Yóbbu ci Mbëlit</string>
+  <string name="clean_trash_cancel">Neenal</string>
+  <string name="clean_trash_done">Yóbbu nañu %1$s fise ci Mbëlit (%2$s wàññi nañu ko).</string>
+  <string name="clean_trash_partial_error">Maneesul toxal %1$s fise. Seetal ndigalu dencukaay bi te jéemaat.</string>
+  <string name="organize_folder_label">Dosiye</string>
+  <string name="organize_choose_folder">Tànn dosiye</string>
+  <string name="organize_strategy_short_smart">Xel</string>
+  <string name="organize_strategy_short_type">Xeet</string>
+  <string name="organize_strategy_short_date">Bés</string>
+  <string name="clean_preview_action">Xool fise bi</string>
+  <string name="clean_preview_open_external">Ubbi ci ap</string>
+  <string name="clean_preview_share">Séddoo</string>
+  <string name="clean_preview_close">Tëj</string>
+  <string name="clean_preview_private_title">Nataalu sutura nëbb na</string>
+  <string name="clean_preview_private_reveal">Bësal ngir wone</string>
+  <string name="clean_preview_unavailable">Xoolu nataal amul ngir xeetu fise bii.</string>
+  <string name="clean_bucket_one_group">1 mbooloo · %1$s</string>
+  <string name="clean_bucket_one_file">1 fise · %1$s</string>
+  <string name="clean_badge_keep_short">DENC</string>
+  <string name="clean_reason_project_short">Fise porsë</string>
+  <string name="clean_reason_quality_short">Kalite bu gën</string>
+  <string name="clean_reason_original_short">Cosaan</string>
+  <string name="clean_reason_folder_short">Dosiye bu nos</string>
+  <string name="clean_reason_name_short">Turu cosaan</string>
+  <string name="clean_reason_larger_short">Fise bu gën a mag</string>
+  <string name="clean_compare_action">Mengoole</string>
+  <string name="clean_compare_title">Mengoole nataal yi</string>
+  <string name="clean_compare_top_label">KAW</string>
+  <string name="clean_compare_bottom_label">SUUF</string>
+  <string name="clean_compare_copy_of">Duppil %1$s ci %2$s</string>
+  <string name="clean_compare_pinch_hint">Xëcc ngir magal lépp benn yoon</string>
+  <string name="clean_compare_keep_top">Denc bu Kaw bi</string>
+  <string name="clean_compare_keep_bottom">Denc bu Suuf bi</string>
+  <string name="clean_compare_keep_both">Denc Ñaar Yépp</string>
+  <string name="clean_compare_zoom_reset">Delloo magal bi</string>
+  <string name="clean_tile_select_trash">Tànn ngir Mbëlit</string>
+  <string name="clean_tile_selected_trash">Tànn nañu ko ngir Mbëlit</string>
+  <string name="clean_section_visual_media">Nataal &amp; widewo</string>
+  <string name="clean_section_other_files">Këyit &amp; yeneen fise</string>
+  <string name="clean_deselect_all">Dindi tànn lépp</string>
+  <string name="clean_select_duplicates">Tànn duppil yi</string>
+  <string name="clean_select_all">Tànn lépp</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> day lëndëmal xool yi man a nekk sutura. Bësal ngir wone. Man nga fey lii ci Tëralin yi.</string>
+  <string name="models_eyebrow">Benn yeb</string>
+  <string name="models_title">Jël model yu wut yi</string>
+  <string name="models_body">Jëfandikool Wi-Fi soo ko manee: benn fise bu %1$d MB, bu ñuy yeb benn yoon. Tur yi ak baat yi ñu ngi dox ci saa si. Wut ci maanaa day gën a baax ni <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> di jànge, mu gën a baax ginnaaw benn guddi ci sarsëër bi.</string>
+  <string name="models_get">Jël model yi (%1$d MB)</string>
+  <string name="models_search_installed">Modelu wut bi samp na.</string>
+  <string name="models_missing_packs">Modelu wut bi samp na. Pàkk yi des: %1$s.</string>
+  <string name="models_missing_full_bundle">Yeb yu beru ngir pàkk yii amuñu fii. Jëlal pàkk bu mat bi ngir yokk leen.</string>
+  <string name="models_get_full_bundle">Jël pàkk bu mat bi (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Fise bi ñu yeb maneesu koo jëfandikoo. Sa modelu wut bi samp mi ngi ci barabam ba tey.</string>
+  <string name="models_choose">Tànn fise bi</string>
+  <string name="models_hint_choose">Am nga fise bi ba pare? Tànn ko ci sa telefon.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ci boppam day yokk fise bi bu yeb bi jeexee, soo mayee ndigal ci say fise. Walla jëfandikool Tànn fise bi.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ci boppam day yokk fise bi bu yeb bi jeexee. Man nga tàmbali léegi.</string>
+  <string name="models_no_browser">Gisuñu benn joowkat ci telefon bii. Duppil fise bi ci beneen yoon, boo noppee tànn ko fii.</string>
+  <string name="models_downloading">Mi ngi yeb… %1$s ba fii mu nekk</string>
+  <string name="models_installing_pct">Mi ngi seet te di yokk model yi… %1$d%%</string>
+  <string name="models_installing">Mi ngi seet te di yokk model yi…</string>
+  <string name="models_cancel">Neenal</string>
+  <string name="models_done">Model yi samp nañu. Wut bi pare na.</string>
+  <string name="models_done_already">Model yi samp nañu ba pare.</string>
+  <string name="models_ok">Waaw</string>
+  <string name="models_free_question">Dindi fise bi ñu yeb ngir wàññi %1$s?</string>
+  <string name="models_free_yes">Waaw, dindi ko</string>
+  <string name="models_free_no">Déedéet, denc ko</string>
+  <string name="models_try_again">Jéemaat</string>
+  <string name="models_refused_wrong_class">Fise bii bu beneen xeetu telefon la. Jëfandikool Jël model yi ngir yeb bi bu telefon bii.</string>
+  <string name="models_refused_damaged">Fise bi ñu yeb dafa yàqu, moo tax <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jëfandikoowu ko. Yeb ko waat, boo noppee jéemaat.</string>
+  <string name="models_refused_incomplete">Yeb bi jeexul. Bësal butoŋu yeb bi waat ngir sa joowkat kontine ko.</string>
+  <string name="models_refused_incomplete_progress">%1$d ci %2$d MB ñëw nañu.</string>
+  <string name="models_refused_unreadable">Fise bi maneesu koo ubbi. Seetal ndax mu ngi ci sa telefon ba tey, boo noppee jéemaat.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> manul wóoral ndax fise bii dëgg la, moo tax jëfandikoowu ko. Jëfandikool Jël model yi ngir yeb ko waat.</string>
+  <string name="models_refused_older">Fise bii dafa màgget model yi nekk ci telefon bii ba pare, moo tax <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> denc yu bees yi.</string>
+  <string name="models_refused_no_space">Barab bu wéet doyul ci telefon bii. Wàññil lu tollook %1$d MB, boo noppee jéemaat.</string>
+  <string name="models_refused_cancelled">Taxaw na. Soppiñu dara.</string>
+  <string name="models_choice_title">Tànn ñaata ngay yeb</string>
+  <string name="models_choice_standard">Bu mat (Standard): %1$d MB (ñu ngi ko la digal)</string>
+  <string name="models_choice_standard_hint">Wut bi gën a baax ci bépp làmmiñ, wax ci widewo yi ak bataaxal yu baat yi.</string>
+  <string name="models_choice_save">Samm data: %1$d MB</string>
+  <string name="models_choice_save_hint">Wut ci Àngale baax na ni noonu; wutu nataal ci Luganda ak Swahili dafa néew doole; amul wax ci widewo walla bataaxal yu baat. Man nga yokk li des ci kanam.</string>
+  <string name="models_choice_switch_standard">Jëfandikoo Bu mat (Standard) (%1$d MB)</string>
+  <string name="models_choice_switch_save">Jëfandikoo Samm data (%1$d MB)</string>
+  <string name="models_pack_title">Sa pàkku model</string>
+  <string name="models_pack_save_body">Am nga pàkku Samm data. Wut ci Àngale baax na ni noonu; wutu nataal ci Luganda ak Swahili dafa néew doole, te widewo yi ak bataaxal yu baat yi duñu leen jàng ngir wax.</string>
+  <string name="models_pack_standard_body">Am nga pàkku Bu mat (Standard): wut bi gën a baax ci bépp làmmiñ, ak wax ci widewo yi ak bataaxal yu baat yi.</string>
+  <string name="models_pack_upgrade_note">Yokk pàkku Bu mat (Standard) day tax <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jàngaat say fise ak model bi gën a baax. Sa limu fise day des: wut ci turu fise ak gis nataal yi ci xool bu gaaw dañuy kontine dox diggante boobu. Baat yi nekk ci këyit yi ak jàppu ekraŋ yi, ak wut ci maanaa, dañuy dellusi saa yu ñu jàngaatee fise bu nekk, mu gën a baax bu telefon bi di sarse.</string>
+  <string name="models_pack_get_standard">Jël pàkku Bu mat (Standard) (%1$d MB)</string>
+  <string name="models_pack_upgraded">Pàkku Bu mat (Standard) samp na. Tëjal <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> te ubbi ko waat ngir tàmbali jëfandikoo ko. Ci ginnaaw gi day jàngaat say fise ak model bi gën a baax. Turu fise yi ak wutu nataal bu gaaw dañuy kontine dox diggante boobu; baat yi nekk ci këyit yi ak jàppu ekraŋ yi dañuy dellusi saa yu ñu jàngee fise yi.</string>
+  <string name="models_update_title">Model bu gën a baax am na</string>
+  <string name="models_update_body_reread">Yokk ko day tax <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jàngaat say fise. Loolu day am bu telefon bi di sarse, te wut bi mi ngi kontine dox diggante boobu.</string>
+  <string name="models_update_body_light">Yokk ko du tax <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jàngaat say fise.</string>
+  <string name="models_update_get">Jël yeesal bi (%1$d MB)</string>
+  <string name="models_update_not_now">Du léegi</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> amatul mémuwaar bu doy ngir jëf jii. Jéemal dosiye bu gën a tuuti walla tëj yeneen ap te jéemaat.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> amul ndigal ngir dugg ci benn ci fise walla dosiye yooyu.</string>
+  <string name="err_file_missing">Benn ci fise yooyu toxal nañu ko walla far ko bala <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> di jeexal.</string>
+  <string name="err_disk_full">Dencukaay bii dafa fees. Wàññil tuuti te jéemaat.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mi ngi yeesal sa dencukaay. Xaaral tuuti te jéemaat.</string>
+  <string name="err_generic_action_failed">Njumte am na. Xaaral tuuti te jéemaat.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Wutu wax</string>
+  <string name="pack_speech_benefit">Day gis li ñu wax ci widewo yi ak bataaxal yu baat yi: fise bi baax day ñëw jëkk %1$d%% ci yoon yi ci barabu %2$d%%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="other">Day yokk lu tollook %1$d saa ci simili widewo bu nekk ci biir jàng. Wax ci Àngale rekk ba léegi.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Xool bu gaaw ngir nataal yi</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="other">Day tax sa galeri yépp manees koo wut ci maanaa ci ay simili ci barabu waxtu yi: lu tollook %1$s nataal ci waxtu ci barabu %2$d ci telefon bu ndaw (wut ci Àngale). Faramfacce bu mat day kontine ci ginnaawam.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Wut ci Àngale rekk: wut ci yeneen làmmiñ day xaar jàng mu mat mi. Jàng mu mat mi day yeex lu tollook %1$d%% bu muy dox, te day jëfandikoo tuuti mémuwaar bu yokku ci biir jàng.</string>
+  <string name="pack_privacy_name">Lëndëmal xool yi mel ni sutura</string>
+  <string name="pack_privacy_benefit">Day lëndëmal xool bu tuuti bu nataal bu mel ni sutura (neen, yére suuf), ngir ku xool sa ekraŋ ci sa ginnaaw gis lu néew. Bësal xool bi ngir wone ko. Lëndëmal rekk lay def: nëbbuñu te toxaluñu dara ci tontu yi.</string>
+  <string name="pack_privacy_cost">Man na juum ci ñaari wàll yépp, te nataali wér-gu-yaram (feebaru der, yaay buy nàmpal) man nañu leen a lëndëmal. Day jàng nataal yi ci ginnaaw bu muy sarse, te day yeexal jàng mu mat mi lu tollook %1$d%% bu muy dox.</string>
+  <string name="pack_privacy_recommended">Ñu ngi ko la digal soo jëfandikoo pànelu wut bu gaaw bi</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> du dem ci Enternet mukk, kon manul yeb lii ci boppam. Jëlal fise %1$s (%2$s) ci Crane AI Labs te duppil ko ci dosiye Downloads bu telefon bii. Boo noppee bësal Samp: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> day seet fise bi te yokk ko. Man nga far .zip bi ci ginnaaw gi.</string>
+  <string name="pack_how_to_add_play">Play dina indi %1$s (%2$s) soo bësee Samp. Amul leneen loo war a def.</string>
+  <string name="notif_channel_name">Mi ngi jàng sa telefon</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mi ngi jàng sa telefon</string>
+  <string name="notif_getting_ready">Mi ngi waaj…</string>
+  <string name="notif_reading_photo">Mi ngi jàng nataal</string>
+  <string name="notif_reading_screenshot">Mi ngi jàng jàppu ekraŋ</string>
+  <string name="notif_reading_video">Mi ngi jàng widewo</string>
+  <string name="notif_reading_document">Mi ngi jàng këyit</string>
+  <string name="notif_reading_recording">Mi ngi jàng kàddu</string>
+  <string name="notif_reading_file">Mi ngi jàng fise</string>
+  <string name="notif_waiting_polite">Mi ngi xaar ci biir ngay jëfandikoo sa telefon</string>
+  <string name="notif_waiting_other_app">Mi ngi xaar ci biir ngay jëfandikoo beneen ap</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Mi ngi ubbi sa lim</string>
+  <string name="index_opening_detail">Tontu yi dañuy feeñ bu lim bi paree.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> manul ubbi limam; mi ngi jéemaat</string>
+  <string name="open_problem_busy">Beneen liggéey mi ngi koy jëfandikoo. Dina jéemaat léegi.</string>
+  <string name="open_problem_storage_full">Dencukaayu telefon bi dafa fees. Dina jéemaat léegi.</string>
+  <string name="open_problem_io">Telefon bi manul koo jàng. Dina jéemaat léegi.</string>
+  <string name="open_problem_memory">Telefon bi dafa ñàkk mémuwaar. Dina jéemaat léegi.</string>
+  <string name="open_problem_other">Dina jéemaat léegi.</string>
+  <string name="open_problem_detail">Say tontu yu jëkk yi dañu aaru te faruñu dara. Dina jéemaat ci boppam, walla bësal Jéemaat.</string>
+  <string name="keep_action">Kontine jàng léegi</string>
+  <string name="keep_action_hint">Day bàyyi ekraŋ bi taal, wàññi leeram, ngir <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> man a jàng soo jëfandikoowul telefon bi. Mu gën a baax ci sarsëër bi. Telefon bi day des ubbiku bu muy dox, kon defal lii rekk ci barab boo wóolu.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mi ngi jàng say fise</string>
+  <string name="keep_counts">%1$s ci %2$s fise xam nañu ko</string>
+  <string name="keep_time_left">Waxtu wi des: %1$s</string>
+  <string name="keep_time_unknown">Mi ngi xayma ñaata la lii di jël</string>
+  <string name="keep_charging">Mi ngi sarse</string>
+  <string name="keep_on_battery">Sarsewul. Dafay gën a gaaw ci sarsëër bi.</string>
+  <string name="keep_unlocked">Ekraŋ bi day des taal te telefon bi day des ubbiku ci biir <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> di jàng. Bàyyi ko rekk ci barab boo wóolu.</string>
+  <string name="keep_tap_to_stop">Bësal fenn ngir taxawal</string>
+  <string name="keep_stop_done_title">Lépp jeex na</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jàng na say fise yépp. Wut bi xam na leen léegi.</string>
+  <string name="keep_stop_battery_title">Taxaw na: batari bi dafa néew</string>
+  <string name="keep_stop_battery">Batari bi mu ngi suufu 20 ci téeméer. Lëkkalel sarsëër bi, boo noppee tàmbaliwaat ci ekraŋu doxin wi.</string>
+  <string name="keep_stop_hot_title">Taxaw na: telefon bi dafa tàng</string>
+  <string name="keep_stop_hot">Telefon bi dafa tàng lool, moo tax <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> taxaw ngir bàyyi ko mu sedd. Man nga tàmbaliwaat ci kanam.</string>
+  <string name="keep_stop_unplugged_title">Taxaw na: dindi nañu sarsëër bi</string>
+  <string name="keep_stop_unplugged">Lëkkalewaatal sarsëër bi, boo noppee tàmbaliwaat ci ekraŋu doxin wi.</string>
+  <string name="keep_stop_charger_title">Mi ngi xaar sarsëër bi</string>
+  <string name="keep_stop_charger">Ci batari bi, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> liggéey bu woyof bi rekk lay def, te loolu jeex na. Lëkkalel sarsëër bi, boo noppee tàmbaliwaat.</string>
+  <string name="keep_stop_paused_title">Taxaw na: jàng mi taxaw na</string>
+  <string name="keep_stop_paused">Ubbil ekraŋu doxin wi ci <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ngir gis li tax te kontine.</string>
+  <string name="keep_screen_will_sleep">Ekraŋ bi dina fey ci boppam léegi ni mu ko baaxoo.</string>
+  <string name="keep_close">Tëj</string>
+  <string name="section_photos_videos_count">Nataal yi ak widewo yi (%1$d)</string>
+  <string name="scope_add_files">Yokk fise yi</string>
+  <string name="scope_added_files_one">Yokk nañu 1 dosiye ci fise yi ñu tànn</string>
+  <string name="scope_added_files_many">Yokk nañu %1$d dosiye ci fise yi ñu tànn</string>
+  <string name="scope_added_files_partial">Yokk nañu %1$d dosiye; tëb nañu %2$d fise yu ñu nanguwul walla yu nekk ci cloud.</string>
+  <string name="scope_add_files_bad">Maneesul jàng dosiye bi ngir fise yooyu. Tànnal fise yu denc ci aparey bii, du yu cloud rekk.</string>
+  <string name="action_more_for_file">Yeneen jëf ngir %1$s</string>
+  <string name="action_open_containing_folder">Ubbi dosiye bi ko ëmb</string>
+  <string name="action_copy_file_path">Duppil yoonu fise bi</string>
+  <string name="action_open_with">Ubbi ak…</string>
+  <string name="snack_path_copied">Duppil nañu yoonu fise bi</string>
+  <string name="snack_no_folder_app">Gisuñu benn ap saytukatu fise ngir ubbi dosiye bii.</string>
+  <string name="report_copy">Duppil raapoor bi</string>
+  <string name="report_copied">Duppil nañu raapoor bi</string>
+  <string name="player_play">Tàmbali</string>
+  <string name="player_pause">Taxawal</string>
+  <string name="player_rewind_10">Dellu ginnaaw 10 saa</string>
+  <string name="player_forward_10">Jëm kanam 10 saa</string>
+  <string name="player_jump_match">Tëb ba %1$s</string>
+  <string name="player_open_external">Ubbi ci ap</string>
+  <string name="player_error">Fise bii maneesu koo jàng fii.</string>
+  <string name="player_loading">Mi ngi yeb…</string>
+  <string name="player_seek_position">Barabu jàng mi</string>
+  <string name="action_preview">Xool</string>
+  <string name="action_show_preview">Wone xool bi</string>
+  <string name="preview_loading">Mi ngi yeb xool bi…</string>
+  <string name="preview_unavailable">Xool amul ngir fise bii.</string>
+  <string name="preview_empty">Fise bii dafa wéet.</string>
+  <string name="preview_truncated">Mi ngi wone %1$d rëdd yu jëkk yi</string>
+  <string name="preview_bytes_truncated">Mi ngi wone pàcc bu jëkk bu fise bii</string>
+  <string name="preview_rows_cols">%1$d rëdd · %2$d kolon</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tëj na</string>
+  <string name="lock_body">Ubbil ak baaraam, kanam, PIN walla nataalu sa telefon.</string>
+  <string name="lock_button">Ubbi</string>
+  <string name="quick_device_locked">Ubbil sa telefon ngir wut.</string>
+  <string name="lock_prompt_title">Ubbi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Jëfandikool tëju ekraŋu sa telefon</string>
+  <string name="settings_section_privacy">Sutura</string>
+  <string name="privacy_lock_title">Tëj <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Laaj sa baaraam, kanam, PIN walla nataal bala wone dara.</string>
+  <string name="privacy_lock_needs_screen_lock">Defal tëju ekraŋ ci sa telefon jëkk (Tëralin yi, Kaaraange). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ubbin boobu rekk lay jëfandikoo.</string>
+  <string name="privacy_lock_on_prompt">Taal tëju <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_off_prompt">Fey tëju <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_after_title">Tëjaat ginnaaw</string>
+  <string name="privacy_lock_after_now">Saa yu nekk</string>
+  <string name="privacy_lock_after_minutes">%1$d sim.</string>
+  <string name="privacy_lock_after_hint">Ñaata la <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> man a des ci ginnaaw bala mu laajaat. Day tëj itam bu ekraŋ bi feyee.</string>
+  <string name="privacy_recents_title">Nëbb <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ci ap yu bees yi</string>
+  <string name="privacy_recents_hint">Kàrtu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> day weex ci limu ap yu bees yi. Li mu jur: jàppu ekraŋ yi ci <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> itam dañuy tëju.</string>
+  <string name="privacy_show_title">Wone tontu yu sutura yi</string>
+  <string name="privacy_show_hint">Fey na: fise yi nga màndargaal sutura, ak fise yi nekk ci dosiye yu sutura, dañuy des ci biti tontu yi ak pànel bu gaaw bi ba nga ubbi leen.</string>
+  <string name="privacy_show_prompt">Wone tontu yu sutura yi</string>
+  <string name="privacy_pin_note">Ku xam PIN sa telefon man na wone tontu yu sutura yi. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> amul PIN boppam.</string>
+  <string name="privacy_no_screen_lock_note">Sa telefon amul tëju ekraŋ, kon ku ko yor man na ubbi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> te gis lépp. Defal tëju ekraŋ ngir aar ko.</string>
+  <string name="privacy_folders_title">Dosiye yu sutura</string>
+  <string name="privacy_folders_hint">Lépp lu nekk ci dosiye bu sutura dañu koy jàppe sutura. Wuute na ak dosiye yu ñu tëb, dañu koy jàng ba tey, ngir nga man a wut ci biir ginnaaw ubbi.</string>
+  <string name="privacy_folders_empty">Amul dosiye bu sutura.</string>
+  <string name="privacy_folders_add">Yokk dosiye bu sutura</string>
+  <string name="privacy_folders_bad">Dosiye boobu maneesu koo màndargaal sutura. Tànnal dosiye ci dencukaay bu mag bu telefon bi.</string>
+  <string name="privacy_folders_remove">Bàyyi jàppe %1$s sutura</string>
+  <string name="privacy_folders_remove_prompt">Dindi sutura ci dosiye bi</string>
+  <string name="onb_lock_title">Tëj <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (lu ñu tànn)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> man na laaj baaraam, kanam, PIN walla nataalu sa telefon bala mu wone dara, ngir ku yor sa telefon bañ a man a wut ci biir. Man nga soppi lii ci Tëralin yi.</string>
+  <string name="onb_lock_action">Taal tëj bi</string>
+  <string name="onb_lock_on">Tëj bi taal na</string>
+  <string name="onb_lock_no_screen_lock">Sa telefon amul tëju ekraŋ ba tey. Defal benn ci Tëralini telefon bi ngir jëfandikoo lii.</string>
+  <string name="privacy_hidden_chip">%1$d nëbb na</string>
+  <string name="privacy_hidden_action">Wone</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="other">%1$d tontu bu sutura nëbb na. Bësal ñaari yoon ngir ubbi te wone ko.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Tontu yu sutura yi wone nañu leen</string>
+  <string name="privacy_shown_action">Nëbb</string>
+  <string name="privacy_reveal_title">Wone tontu yu sutura yi</string>
+  <string name="privacy_reveal_subtitle">Jëfandikool tëju ekraŋu sa telefon</string>
+  <string name="action_mark_sensitive">Màndargaal sutura</string>
+  <string name="action_unmark_sensitive">Du sutura</string>
+  <string name="snack_marked_sensitive">Màndargaal nañu ko sutura. Nëbb nañu ko ci tontu yi léegi.</string>
+  <string name="snack_unmarked_sensitive">Nekkatul sutura.</string>
+  <string name="sensitive_share_title">Séddoo mbir bu sutura?</string>
+  <string name="sensitive_share_body">Màndargaal nga lii sutura. Ku ko jot man na ko denc te jox ko ñeneen.</string>
+  <string name="sensitive_share_confirm">Séddoo</string>
+  <string name="sensitive_copy_title">Duppil mbir bu sutura?</string>
+  <string name="sensitive_copy_body">Màndargaal nga lii sutura. Lépp loo ko taf ci biir dina jot fise bi ci boppam.</string>
+  <string name="sensitive_copy_confirm">Duppil</string>
+  <string name="sensitive_cancel">Neenal</string>
+  <string name="settings_section_previews">Xool yi</string>
+  <string name="settings_blur_title">Lëndëmal xool yi mel ni sutura</string>
+  <string name="settings_blur_hint">Ci boppam lay dox, kon man na juum. Nataal bu tuuti bi rekk lañuy lëndëmal; fise bi dañu koy gis ba tey. Bësal bët bi ngir wone ko.</string>
+  <string name="settings_blur_panel_title">Lëndëmal ci wut bu gaaw</string>
+  <string name="settings_blur_panel_hint">Ci boppam lay dox, kon man na juum. Taal na ci cosaan fii, ndax pànel bi dafay ubbi ci kaw yeneen ap. Wone nataal dafa laaj sa telefon ubbiku.</string>
+  <string name="settings_blur_needs_pack">Dafa soxla yokkute \"Lëndëmal xool yi mel ni sutura\", ci suuf. Ba ñu koy yokk, duñu lëndëmal dara.</string>
+  <string name="action_show_picture">Wone nataal bi</string>
+  <string name="preview_hidden">xool bi nëbb na, man na nekk sutura</string>
+  <string name="preview_checking">xool bi nëbb na ba ñu seet ko</string>
+  <string name="quick_unlock_to_show">Ubbil sa telefon ngir wone nataal bii.</string>
+  <string name="quick_name">Wut bu gaaw</string>
+  <string name="quick_shortcut_long">Wut say fise bu gaaw</string>
+  <string name="quick_widget_hint">Wut ci say fise</string>
+  <string name="quick_widget_description">Barabu wut buy ubbi wut bu gaaw bu <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ci kaw ap bi nga nekk.</string>
+  <string name="quick_hint">Wut ci say fise</string>
+  <string name="quick_close">Tëj wut bu gaaw</string>
+  <string name="quick_clear">Far</string>
+  <string name="quick_nothing">Gisuñu dara ngir “%1$s”.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mi ngi jàng say fise ba tey, kon lii man na soppiku.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jàngul say fise ba tey. Ubbil <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ngir tàmbali.</string>
+  <string name="quick_open_findr">Ubbi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Mi ngi wut maanaa…</string>
+  <string name="quick_copied">Duppil nañu ko. Taf ko ci waxtaan wi.</string>
+  <string name="quick_copy_failed">Maneesul duppil fise bii.</string>
+  <string name="quick_no_app">Amul benn ap bu man a ubbi fise bii.</string>
+  <string name="quick_add_tile_title">Yokk Wut bu gaaw ci say tëralin yu gaaw?</string>
+  <string name="quick_add_tile_body">Noonu man nga wut say fise ci bépp ap ak ñaari rëdd rekk.</string>
+  <string name="quick_add_tile_yes">Yokk butoŋ</string>
+  <string name="quick_add_tile_no">Du léegi</string>
+  <string name="quick_widget_hint_expanded">Wut nataal, PDF, baat…</string>
+  <string name="quick_widget_chip_photos">Nataal</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Ekraŋ</string>
+  <string name="quick_widget_chip_voice">Baat</string>
+  <string name="quick_widget_chip_video">Widewo</string>
+  <string name="quick_full_app">Ap bu mat bi</string>
+  <string name="quick_settings_card_title">Wut dalee ci sa ekraŋu dalal</string>
+  <string name="quick_settings_card_body">Yokkal barabu wut ci sa ekraŋu dalal ngir gis nataal, këyit fay ak mbind ci bépp ap.</string>
+  <string name="quick_settings_add_widget">Yokk ci Ekraŋu Dalal</string>
+  <string name="quick_settings_add_tile">Yokk butoŋ Tëralin yu Gaaw</string>
+  <string name="quick_settings_pin_manual_hint">Bësal lu yàgg ci sa ekraŋu dalal, ubbi Widgets, te tànn <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Seetal sa ekraŋu dalal ngir teg barabu wut bi.</string>
+  <string name="quick_settings_tile_added">Yokk nañu butoŋu wut bu gaaw bi.</string>
+  <string name="quick_share_action">Séddoo</string>
+  <string name="quick_calc_label">Tontu</string>
+  <string name="quick_calc_copy">Duppil</string>
+  <string name="quick_calc_copied">Duppil nañu ko</string>
+  <string name="settings_storage_remove_named">Dindi <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Wone mbind mu mat mu <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="licences_hide_named">Nëbb mbind mu mat mu <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g></string>
+  <string name="sheet_error_word">Jafe-jafe</string>
+  <string name="action_find_similar">Wut yu niroo</string>
+  <string name="action_find_similar_help">Wut yu niroo day wone nataal yi niroo ak bii.</string>
+  <string name="similar_chip">Niroo ak %1$s</string>
+  <string name="similar_remove">Bàyyi wut yu niroo</string>
+  <string name="similar_nothing_body">Amul dara ci say fise bu niroo ak %1$s ba tey.</string>
+  <string name="sort_best">Bi gën a méngoo</string>
+  <string name="sort_newest">Bés bi ñu soppi (bi gën a bees)</string>
+  <string name="sort_oldest">Bés bi ñu soppi (bi gën a màgget)</string>
+  <string name="sort_created_newest">Bés bi ñu sos (bi gën a bees)</string>
+  <string name="sort_created_oldest">Bés bi ñu sos (bi gën a màgget)</string>
+  <string name="sort_largest">Bi gën a mag</string>
+  <string name="sort_smallest">Bi gën a tuuti</string>
+  <string name="sort_name">A ba Z</string>
+  <string name="sort_chip_best">Méngoo</string>
+  <string name="sort_chip_newest">Bi gën a bees</string>
+  <string name="sort_chip_oldest">Bi gën a màgget</string>
+  <string name="sort_chip_created_newest">Sos na</string>
+  <string name="sort_chip_created_oldest">Sos na</string>
+  <string name="sort_chip_largest">Bi gën a mag</string>
+  <string name="sort_chip_smallest">Bi gën a tuuti</string>
+  <string name="sort_chip_name">Tur</string>
+  <string name="sort_group">Nos ci</string>
+  <string name="subtype_group">Xeetu fise</string>
+  <string name="subtype_all">Xeet yépp</string>
+  <string name="subtype_remove">Dindi tànnu xeetu fise</string>
+  <string name="subtype_spreadsheet_menu">Excel &amp; CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Mbind &amp; Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Mbind / MD</string>
+  <string name="subtype_code_menu">Kod &amp; Xibaar (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Kod / Xibaar</string>
+  <string name="view_mode_group">Anamu gis-gis</string>
+  <string name="view_grid">Kaare yi</string>
+  <string name="view_list">Lim</string>
+  <string name="label_modified_short">Soppi %1$s</string>
+  <string name="label_created_short">Sos %1$s</string>
+  <string name="date_any_time">Bés</string>
+  <string name="date_group">Bés</string>
+  <string name="date_today">Tey</string>
+  <string name="date_yesterday">Démb</string>
+  <string name="date_this_week">Ayu-bés bii</string>
+  <string name="date_last_week">Ayu-bés bi weesu</string>
+  <string name="date_this_month">Weer wii</string>
+  <string name="date_last_month">Weer wi weesu</string>
+  <string name="date_this_year">Ren</string>
+  <string name="date_last_year">Daaw</string>
+  <string name="date_weekend">Jeexitalu ayu-bés bi weesu</string>
+  <string name="date_last_night">Biig</string>
+  <string name="date_this_morning">Tey ci suba</string>
+  <string name="date_this_afternoon">Tey ci ngoon</string>
+  <string name="date_this_evening">Tey ci timis</string>
+  <string name="date_yesterday_morning">Démb ci suba</string>
+  <string name="date_yesterday_afternoon">Démb ci ngoon</string>
+  <string name="date_yesterday_evening">Démb ci timis</string>
+  <string name="date_pick_range">Tànn ay bés…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Dindi tànnu bés</string>
+  <string name="date_from_words">%1$s, jóge ci say baati wut</string>
+  <string name="date_picker_title">Tànn bés bi jëkk ak bi mujj</string>
+  <string name="date_picker_ok">Jëfe</string>
+  <plurals name="date_past_days">
+    <item quantity="other">%d fan yu weesu</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="other">%d ayu-bés yu weesu</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="other">%d weer yu weesu</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="other">%d at yu weesu</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="other">am na %d fan</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="other">am na %d ayu-bés</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="other">am na %d weer</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="other">am na %d at</item>
+  </plurals>
+  <string name="action_select">Tànn</string>
+  <plurals name="select_count">
+    <item quantity="other">%d tànn na</item>
+  </plurals>
+  <string name="select_all">Tànn lépp</string>
+  <string name="select_none">Bul tànn dara</string>
+  <string name="select_exit">Bàyyi tànn</string>
+  <string name="select_share_limit">Man nga séddoo ba %d fise benn yoon.</string>
+  <string name="sensitive_share_body_many">Yenn ci yii màndargaal nañu leen sutura. Ku leen jot man na leen denc te jox leen ñeneen.</string>
+  <string name="sensitive_copy_body_many">Yenn ci yii màndargaal nañu leen sutura. Lépp loo leen taf ci biir dina jot fise yi ci seen bopp.</string>
+  <string name="snack_marked_sensitive_many">Màndargaal nañu leen sutura. Nëbb nañu leen ci tontu yi léegi.</string>
+  <string name="snack_unmarked_sensitive_many">Dindi nañu màndarga bi. Man nañu feeñ ci tontu yi waat.</string>
+  <string name="nothing_in_dates">Gisuñu dara ci %1$s. Jéemal beneen bés.</string>
+  <string name="pack_speech_lg_name">Wax ci Luganda</string>
+  <string name="pack_speech_nyn_name">Wax ci Runyankole</string>
+  <string name="pack_speech_ach_name">Wax ci Acholi</string>
+  <string name="pack_speech_sw_name">Wax ci Swahili</string>
+  <string name="pack_speech_xog_name">Wax ci Lusoga (beta)</string>
+  <string name="speech_language_lg">Luganda</string>
+  <string name="speech_language_nyn">Runyankole</string>
+  <string name="speech_language_ach">Acholi</string>
+  <string name="speech_language_sw">Swahili</string>
+  <string name="speech_language_xog">Lusoga</string>
+  <string name="pack_speech_language_benefit">Day gis li ñu wax ci bataaxal yu baat ak widewo yu %1$s, yi wutu wax ci Àngale manul jàng. Ci sunuy nattu bataaxal bu baat bi baax ñëw na jëkk %2$d%% ci yoon yi, ci %3$d%% bu mu amul.</string>
+  <string name="pack_speech_language_cost">Day jàng wax ju dul Àngale ñaareel yoon, moo tax fise yooyu gën a yàgg ngir jàng, te matul kepp: xaaral ay baat yu juum. Wax ci Àngale dañu koy jàng ni ko jëkk. Benn làmmiñu wax ci benn waxtu; dafa soxla mémuwaar bu yokku bu muy dox rekk.</string>
+  <string name="switch_on">Taal na</string>
+  <string name="switch_off">Fey na</string>
+  <string name="language_title">Tànn sa làmmiñ</string>
+  <string name="language_intro">Ekraŋi <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dinañu nekk ci làmmiñ wii. Man nga ko soppi ci kanam ci Tëralin yi.</string>
+  <string name="language_system">Làmmiñu telefon bi</string>
+  <string name="language_system_hint">Day topp tëralini sa telefon</string>
+  <string name="language_preview">Xool</string>
+  <string name="settings_language">Làmmiñ</string>
+  <plurals name="search_status_so_far">
+    <item quantity="other">%1$d ba fii mu nekk · maanaa ci tuuti</item>
+  </plurals>
+  <string name="search_status_words">Baat yi léegi · maanaa ci tuuti</string>
+  <plurals name="search_status_found">
+    <item quantity="other">Gis nañu %1$d</item>
+  </plurals>
+  <string name="action_share_file">Séddoo %1$s</string>
+  <string name="action_copy_file">Duppil %1$s</string>
+  <string name="preview_hidden_words">Mel na ni sutura · bësal ngir gis</string>
+  <string name="preview_checking_words">Mi ngi seet · bësal ngir gis</string>
+  <string name="filter_group">Wone yan fise</string>
+  <string name="typing_learning">Mi ngi jàng ba tey: %1$s ci %2$s · yeneen tontu man nañu feeñ</string>
+  <string name="typing_learning_charger">Mi ngi jàng ba tey: %1$s ci %2$s · li des soo ko teg ci sarsëër</string>
+  <string name="typing_learning_paused">Jàng na %1$s ci %2$s ba fii mu nekk · yeneen tontu man nañu feeñ</string>
+  <string name="settings_colours">Melo yi</string>
+  <string name="colours_sunlight">Leeru jant</string>
+  <string name="colours_sunlight_hint">Këyit bu tàng ak mboq bu benn, yomb a jàng ci naaj bu tar.</string>
+  <string name="colours_wallpaper">Meloy nataalu ginnaaw</string>
+  <string name="colours_wallpaper_hint">Day jël ay meloom ci sa nataalu ginnaaw, te soppiku bu mu soppikoo.</string>
+  <string name="settings_brightness">Leer walla lëndëm</string>
+  <string name="strip_group">Nataal yu jóge ci widewo bi ci lu tollook %1$s</string>
+  <string name="strip_open_at">Ubbi widewo bi ci %1$s</string>
+  <string name="strip_open_at_match">Ubbi widewo bi ci %1$s, waxtu wi méngoo</string>
+  <string name="strip_peek_label">Wone nataal yi wër waxtu wii</string>
+  <string name="strip_peek_around">Lu tollook %1$s</string>
+  <string name="strip_peek_hint">Bësal nataal ngir ubbi widewo bi foofu.</string>
+</resources>

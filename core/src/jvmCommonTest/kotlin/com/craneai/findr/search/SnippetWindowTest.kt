@@ -125,4 +125,18 @@ class SnippetWindowTest {
       }
     }
   }
+
+  @Test fun fallbackHighlighterDoesNotCrashWhenMatchIsPastMaxLen() {
+    val padding = "background administrative notes and routine entries ".repeat(20) // > 1000 chars
+    val body = "$padding official National ID verification card number 884210 at the end"
+    val snippet = com.craneai.findr.lang.ScriptNormalizer.highlightFallbackSnippet(
+      body = body,
+      terms = listOf("national", "id"),
+      prefixLast = true,
+      maxLen = 180,
+    )
+    assertTrue("expected non-null snippet", snippet != null && snippet.isNotBlank())
+    assertTrue("expected highlighted National in snippet: $snippet", snippet!!.contains("${SnippetEdges.OPEN}National${SnippetEdges.CLOSE}"))
+    assertTrue("expected highlighted ID in snippet: $snippet", snippet.contains("${SnippetEdges.OPEN}ID${SnippetEdges.CLOSE}"))
+  }
 }

@@ -50,7 +50,7 @@ class IdleWakeupAndVectorIoCeilingTest {
       val pumpsBefore = w.pumpWakeups.get()
 
       Thread.sleep(2200)
-      assertEquals(0L, w.tickCount.get() - ticksBefore, "FolderWatcher must fire 0 flush ticks while idle")
+      assertEquals(0, w.tickCount.get() - ticksBefore, "FolderWatcher must fire 0 flush ticks while idle")
       assertEquals(0L, w.pumpWakeups.get() - pumpsBefore, "FolderWatcher must incur 0 WatchService pump wakeups while idle")
 
       File(sub, "report.txt").writeText("hardware wakeup check")
@@ -59,7 +59,7 @@ class IdleWakeupAndVectorIoCeilingTest {
       Thread.sleep(500)
       val ticksAfterChange = w.tickCount.get()
       Thread.sleep(1500)
-      assertEquals(0L, w.tickCount.get() - ticksAfterChange, "FolderWatcher must return to 0 idle ticks after flush")
+      assertEquals(0, w.tickCount.get() - ticksAfterChange, "FolderWatcher must return to 0 idle ticks after flush")
     }
     root.deleteRecursively()
   }

@@ -375,7 +375,7 @@ fun SearchScreen(
   val morphChrome = rememberMorphChromeState(
     gridState = gridState,
     allowCollapse = !selecting && !bentoOpen && !fieldFocused.value && state.feed.isNotEmpty() && !state.nothingFound,
-    resetKey = Triple(state.mode, state.filter, state.resultsQuery),
+    resetKey = listOf(state.mode, state.filter, state.resultsQuery, state.similar?.id, state.viewMode),
     autoCollapseOnReset = shouldAutoCollapseOnKindPick(state.filter, state.query),
   )
   val shownCount = remember(state.feed, state.mode, state.query, state.similar, state.nothingFound) {
@@ -449,11 +449,36 @@ fun SearchScreen(
     }
   }
 
+  // Non-short windows keep ActiveContextChipsRow ("Similar to ..."), homeCards, and meter INSIDE the LazyVerticalGrid
+  // as top full-span header items so they scroll smoothly 1:1 with the user's finger instead of unmounting above the grid
+  // and resizing the viewport (which caused scroll-clamp oscillation and jolting on "Find similar" / "Weaker matches").
+  val feedTopChrome: (@Composable () -> Unit)? = if (short) null else {
+    {
+      Column(Modifier.fillMaxWidth()) {
+        ActiveContextChipsRow(
+          similar = state.similar?.name,
+          onClearSimilar = searchViewModel::clearSimilar,
+          date = state.date,
+          onDatePreset = searchViewModel::setDatePreset,
+          onPickDates = { pickingDates = true },
+          onClearDate = searchViewModel::clearDate,
+          filter = state.filter,
+          subType = state.subType,
+          onSubType = searchViewModel::setSubType,
+        )
+        homeCards()
+        meter(meterPadding)
+        sensitiveChip()
+      }
+    }
+  }
+
   Box(
     Modifier
       .fillMaxSize()
       .background(MaterialTheme.colorScheme.background),
   ) {
+    val topBarOverlayHeight = if (!selecting && !short) 58.dp else 0.dp
     Column(
       Modifier
         .fillMaxSize()
@@ -469,44 +494,17 @@ fun SearchScreen(
           onSelectAll = searchViewModel::selectAll,
           onExit = searchViewModel::clearSelection,
         )
-      } else if (!short) {
-        SlimTopStrip(
-          visible = !morphChrome.collapsed || bentoOpen,
-          statusText = currentDockStatus?.text,
-          totalFiles = state.kindCounts[KindFilter.ALL] ?: 0,
-          onOpenSettings = onOpenSettings,
-          onOpenClean = onOpenOrganize,
-          onOpenTopics = onOpenTopics,
-          onOpenDataMap = onOpenDataMap,
-        )
-      }
-      if (!short && (!morphChrome.collapsed || bentoOpen)) {
-        ActiveContextChipsRow(
-          similar = state.similar?.name,
-          onClearSimilar = searchViewModel::clearSimilar,
-          date = state.date,
-          onDatePreset = searchViewModel::setDatePreset,
-          onPickDates = { pickingDates = true },
-          onClearDate = searchViewModel::clearDate,
-          filter = state.filter,
-          subType = state.subType,
-          onSubType = searchViewModel::setSubType,
-        )
-        homeCards()
-        meter(meterPadding)
-      }
-      if (!short) {
-        // Keep sensitive reveal/hide control reachable even while scrolled down into the pill.
-        sensitiveChip()
       }
 
-      Box(Modifier.weight(1f).fillMaxWidth()) {
+      Box(Modifier.weight(1f).fillMaxWidth().testTag("results-viewport")) {
         CompositionLocalProvider(LocalClockSkewMs provides state.clockSkewMs) {   // ages count from the proven "now" when the clock is behind its files
           Results(
             state, indexViewModel, onOpen, onShare, onCopy, searchViewModel::toggleSelected, searchViewModel::toggleWeak, searchViewModel::setInteracting,
             listCovered = showSheet, onListVisible = searchViewModel::setListVisible,
             fieldFocused = fieldFocused,
             shortTop = shortTop,
+            feedTopChrome = feedTopChrome,
+            topOverlayPadding = topBarOverlayHeight,
             onOpenAt = onOpenAt, onPeek = { f, ms -> peekUri = f.uri; peekMs = ms },
             onOpenApp = { app ->
               if (!AndroidAppCatalog.launch(context, app)) {
@@ -515,9 +513,27 @@ fun SearchScreen(
               }
             },
             gridState = gridState, onConsumeScrollRestore = searchViewModel::consumeScrollRestore,
-            bottomDockPadding = if (selecting) 84.dp else if (morphChrome.collapsed && !bentoOpen) 76.dp else 88.dp,
+            // Constant generous bottom clearance (never toggling 76 <-> 88 dp on collapse) so "Weaker matches" and
+            // the last result always scroll cleanly above the floating dock with zero viewport resize jolt.
+            bottomDockPadding = if (selecting) 92.dp else 104.dp,
             onMoreOptions = { f -> actionUri = f.uri },
             onOpenIndexSheet = openSheet,
+          )
+        }
+        // Overlaid top strip: collapsing/expanding fades & slides over the fixed viewport without ever resizing
+        // LazyVerticalGrid or shifting a single list item underneath the user's thumb.
+        if (!selecting && !short) {
+          SlimTopStrip(
+            visible = !morphChrome.collapsed || bentoOpen,
+            statusText = currentDockStatus?.text,
+            totalFiles = state.kindCounts[KindFilter.ALL] ?: 0,
+            onOpenSettings = onOpenSettings,
+            onOpenClean = onOpenOrganize,
+            onOpenTopics = onOpenTopics,
+            onOpenDataMap = onOpenDataMap,
+            modifier = Modifier
+              .align(Alignment.TopCenter)
+              .background(MaterialTheme.colorScheme.background),
           )
         }
       }
@@ -946,6 +962,10 @@ private fun Results(
   fieldFocused: State<Boolean> = mutableStateOf(false),
   /** A short window (ShortWindow): the header, cards and meter drawn as the first thing in the list so they scroll away with it. */
   shortTop: (@Composable () -> Unit)? = null,
+  /** Non-short top feed header (active context chips, home cards, meter, sensitive chip) that scrolls 1:1 inside the grid. */
+  feedTopChrome: (@Composable () -> Unit)? = null,
+  /** Fixed top clearance for the overlaid SlimTopStrip so the grid viewport never resizes on collapse/expand. */
+  topOverlayPadding: androidx.compose.ui.unit.Dp = 0.dp,
   /** Opens a video at a time: the pictures of a video row's strip (MomentStrip). */
   onOpenAt: ((IndexedFile, Long) -> Unit)? = null,
   /** Opens the sheet with the pictures around a video tile's matched moment. */
@@ -984,8 +1004,8 @@ private fun Results(
   val shownList = rememberSaveable { mutableStateOf<String?>(null) }
   // True when this screen was built again over a list that was already showing: the two "back to the top" effects below skip their first run.
   val rebuilt = remember { mutableStateOf(shownList.value != null) }
-  LaunchedEffect(state.resultsQuery, state.filter, state.subType, state.similar?.id, state.mode) {
-    val now = "${state.resultsQuery}|${state.filter}|${state.subType}|${state.similar?.id}|${state.mode}"
+  LaunchedEffect(state.resultsQuery, state.filter, state.subType, state.similar?.id, state.mode, state.viewMode, state.sort) {
+    val now = "${state.resultsQuery}|${state.filter}|${state.subType}|${state.similar?.id}|${state.mode}|${state.viewMode}|${state.sort}"
     if (shownList.value == now) return@LaunchedEffect
     shownList.value = now
     if (state.pendingScrollRestore == null) {
@@ -1050,8 +1070,11 @@ private fun Results(
             }
           }
         } else {
-          Box(Modifier.weight(1f).fillMaxWidth().padding(bottom = bottomDockPadding), contentAlignment = Alignment.Center) {
-            NothingFound(query = state.resultsQuery, indexIncomplete = state.indexIncomplete, date = state.date?.filter?.label, similarTo = state.similar?.name)
+          Column(Modifier.weight(1f).fillMaxWidth().padding(top = topOverlayPadding, bottom = bottomDockPadding)) {
+            feedTopChrome?.invoke()
+            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+              NothingFound(query = state.resultsQuery, indexIncomplete = state.indexIncomplete, date = state.date?.filter?.label, similarTo = state.similar?.name)
+            }
           }
         }
       }
@@ -1064,8 +1087,11 @@ private fun Results(
             }
           }
         } else {
-          Box(Modifier.weight(1f).fillMaxWidth().padding(bottom = bottomDockPadding), contentAlignment = Alignment.Center) {
-            EmptyHome(indexViewModel)
+          Column(Modifier.weight(1f).fillMaxWidth().padding(top = topOverlayPadding, bottom = bottomDockPadding)) {
+            feedTopChrome?.invoke()
+            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+              EmptyHome(indexViewModel)
+            }
           }
         }
       }
@@ -1099,21 +1125,27 @@ private fun Results(
         val baseFeedModifier = remember { Modifier.testTag("feed-item") }
         val isListMode = state.viewMode == ResultViewMode.LIST
         val compactItem = compactRows || short
-        // B1: the answers and the home list are different lists, so each gets its own grid. One grid carried across the switch kept
-        // what the answers had laid out (cells with a placement animation in flight, the retiring cells of an exit animation, a node
-        // sized for the one-line filter row reused for the tiles) in the middle of the home list. A new grid starts clean.
-        key(state.mode) {
+        // B1: answers, home list, and Grid/List view modes have different item spans/keys, so each gets a clean grid
+        // instead of flying tiles across columns or inheriting mismatched scroll indices when switching looks.
+        key(state.mode, state.viewMode) {
         LazyVerticalGrid(
           columns = GridCells.Adaptive(104.dp),
           state = gridState,
           modifier = Modifier.weight(1f).fillMaxWidth().fadeAtBottom(gridState, MaterialTheme.colorScheme.background),
-          contentPadding = PaddingValues(start = listInset, end = listInset, top = if (compactRows) 2.dp else 4.dp, bottom = bottomDockPadding),
+          contentPadding = PaddingValues(
+            start = listInset,
+            end = listInset,
+            top = topOverlayPadding + if (compactRows) 2.dp else 4.dp,
+            bottom = bottomDockPadding,
+          ),
           horizontalArrangement = Arrangement.spacedBy(6.dp),
           verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
           // A short window: the top of the screen is the first thing in the list (full width, so it scrolls away with it).
           if (showTop || showNotes) {
             item(key = "short-top", span = { GridItemSpan(maxLineSpan) }, contentType = "short-top") { Column { shortLead() } }
+          } else if (feedTopChrome != null) {
+            item(key = "feed-top-chrome", span = { GridItemSpan(maxLineSpan) }, contentType = "feed-top-chrome") { feedTopChrome() }
           }
           items(
             items = shownFeed,
@@ -1121,14 +1153,16 @@ private fun Results(
             span = { item -> if (item is FeedItem.Cell) GridItemSpan(1) else GridItemSpan(maxLineSpan) },
             contentType = { it::class },
           ) { item ->
-            // Placement animation is for search answers re-ordering as the meaning step lands; on the recent grid (thousands
-            // of cells) it is a per-cell cost on every scroll frame for a move that almost never happens.
-            val motion = if (reduce || state.mode != SearchMode.RESULTS) baseFeedModifier else Modifier.animateItem().testTag("feed-item")
+            // Placement animation is strictly for active progressive search re-ranking (words -> meaning); once results
+            // have settled, or in Find similar / Weaker matches expansion / Recent browse, skip animateItem() so items
+            // never jolt or fly across the screen when scrolling or tapping "Weaker matches".
+            val animatePlacement = !reduce && state.mode == SearchMode.RESULTS && state.similar == null && state.searching
+            val motion = if (!animatePlacement) baseFeedModifier else Modifier.animateItem(fadeInSpec = null, fadeOutSpec = null).testTag("feed-item")
             when (item) {
               is FeedItem.Header -> SectionHeader(stringResource(item.title), motion)
               is FeedItem.PhotosPeek -> PhotosPeekHeader(item, onOpen = {
                 val target = shownFeed.indexOfFirst { it.key == "header-${R.string.section_photos_videos}" }
-                val lead = if (showTop || showNotes) 1 else 0
+                val lead = if (showTop || showNotes || feedTopChrome != null) 1 else 0
                 if (target >= 0) scope.launch { gridState.animateScrollToItem(target + lead) }
               }, motion)
               is FeedItem.Cell -> {
@@ -1186,7 +1220,7 @@ private fun Results(
                 val openApp = remember(app, onOpenApp) { { onOpenApp(app) } }
                 MainAppRow(app = app, onOpen = openApp, compact = compactItem, modifier = motion)
               }
-              is FeedItem.WeakToggle -> WeakToggle(item, onToggleWeak, motion)
+              is FeedItem.WeakToggle -> WeakToggle(item, onToggleWeak, Modifier.testTag("weak-toggle"))
             }
           }
           if (showLearningFooter(state.mode, state.indexIncomplete, state.nothingFound, shownFeed.isNotEmpty())) {

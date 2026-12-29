@@ -26,22 +26,29 @@ if ($null -eq $engine -and $availableLangs.Count -gt 0) {
     if ($null -ne $engine) { break }
   }
 }
-$stdout = [Console]::Out
-while ($null -ne ($path = [Console]::In.ReadLine())) {
+$utf8 = New-Object System.Text.UTF8Encoding($false)
+$stdin = New-Object System.IO.StreamReader([Console]::OpenStandardInput(), $utf8)
+$stdout = [Console]::OpenStandardOutput()
+function WriteJsonLine($obj) {
+  $json = ($obj | ConvertTo-Json -Compress) + "`n"
+  $bytes = $utf8.GetBytes($json)
+  $stdout.Write($bytes, 0, $bytes.Length)
+  $stdout.Flush()
+}
+while ($null -ne ($path = $stdin.ReadLine())) {
   if ($path -eq '__HANDSHAKE__') {
-    $stdout.WriteLine((@{
+    WriteJsonLine @{
       ready = ($null -ne $engine)
       languages = $availableLangs
       error = if ($null -eq $engine) { 'no_ocr_language_pack_installed' } else { '' }
-    } | ConvertTo-Json -Compress))
-    $stdout.Flush()
+    }
     continue
   }
   $text = ''
   $err = ''
   if ($null -eq $engine) {
     $err = 'no_ocr_language_pack_installed'
-  } else {
+  } elseif ($path.Length -gt 0) {
     $stream = $null
     $raw = $null
     $converted = $null
@@ -61,13 +68,12 @@ while ($null -ne ($path = [Console]::In.ReadLine())) {
       $text = ''
       $err = $_.Exception.Message
     } finally {
-      if ($null -ne $converted) { $converted.Dispose() }
-      if ($null -ne $raw) { $raw.Dispose() }
-      if ($null -ne $stream) { $stream.Dispose() }
+      if ($null -ne $converted) { try { $converted.Dispose() } catch { } }
+      if ($null -ne $raw) { try { $raw.Dispose() } catch { } }
+      if ($null -ne $stream) { try { $stream.Dispose() } catch { } }
     }
   }
   $payload = @{ path = $path; text = $text }
   if ($err -ne '') { $payload['error'] = $err }
-  $stdout.WriteLine(($payload | ConvertTo-Json -Compress))
-  $stdout.Flush()
+  WriteJsonLine $payload
 }

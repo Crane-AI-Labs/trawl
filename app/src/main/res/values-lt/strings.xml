@@ -1,0 +1,920 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="kind_document">Dokumentas</string>
+  <string name="kind_pdf">PDF</string>
+  <string name="kind_photo">Nuotrauka</string>
+  <string name="kind_screenshot">Ekrano kopija</string>
+  <string name="kind_video">Vaizdo įrašas</string>
+  <string name="kind_audio">Garsas</string>
+  <string name="kind_other">Failas</string>
+  <string name="filter_all">Visi</string>
+  <string name="filter_photos">Nuotraukos</string>
+  <string name="filter_screenshots">Ekrano kopijos</string>
+  <string name="filter_videos">Vaizdo įrašai</string>
+  <string name="filter_documents">Dokumentai</string>
+  <string name="filter_audio">Garsas</string>
+  <string name="kind_plural_screenshots">Ekrano kopijos</string>
+  <string name="kind_plural_photos">Nuotraukos</string>
+  <string name="kind_plural_documents">Dokumentai ir PDF</string>
+  <string name="kind_plural_videos">Vaizdo įrašai</string>
+  <string name="kind_plural_audio">Garsas</string>
+  <string name="section_photos_videos">Nuotraukos ir vaizdo įrašai</string>
+  <string name="section_documents_text">Dokumentai ir tekstas</string>
+  <string name="section_recent_documents">Naujausi dokumentai</string>
+  <string name="section_recent_photos_videos">Naujausios nuotraukos ir vaizdo įrašai</string>
+  <string name="badge_page">%1$d psl.</string>
+  <string name="badge_at_time">ties %1$s</string>
+  <plurals name="pages_count">
+    <item quantity="one">%d puslapis</item>
+    <item quantity="few">%d puslapiai</item>
+    <item quantity="other">%d puslapių</item>
+  </plurals>
+  <string name="action_open">Atidaryti</string>
+  <string name="action_share">Bendrinti</string>
+  <string name="action_copy">Kopijuoti</string>
+  <string name="action_show_folder">Rodyti aplanke</string>
+  <string name="action_more">Daugiau veiksmų</string>
+  <string name="snack_copied">Nukopijuota</string>
+  <string name="meter_title_not_started">Dar neskaitoma</string>
+  <string name="meter_title_scanning">Peržiūrimas telefonas</string>
+  <string name="meter_title_indexing">Susipažįstama su failais</string>
+  <string name="meter_title_needs_models">Laukiama paieškos modelių</string>
+  <string name="meter_title_up_to_date">Viskas atnaujinta</string>
+  <string name="meter_title_error">Kažkas nepavyko</string>
+  <string name="meter_sub_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pradės, kai tik galės matyti jūsų failus.</string>
+  <string name="meter_sub_scanning">Kol kas rasta failų: %1$s.</string>
+  <string name="meter_sub_names_first">Pirmiausia pavadinimai ir žodžiai, kad jau galėtumėte ieškoti.</string>
+  <string name="meter_sub_progress_eta">Suprasta %1$s iš %2$s · liko apie %3$s</string>
+  <string name="meter_sub_progress_estimating">Suprasta %1$s iš %2$s · skaičiuojamas laikas</string>
+  <string name="meter_sub_needs_charger">Dabar veikia pavadinimai ir žodžiai. Paieška pagal prasmę prasideda kraunant.</string>
+  <string name="meter_sub_needs_models">Pavadinimai ir žodžiai jau veikia. Prasmė prasidės, kai modeliai bus telefone.</string>
+  <string name="meter_sub_reembed">Nuotraukos atnaujinamos naujam modeliui: %1$s iš %2$s. Paieška veikia toliau.</string>
+  <string name="meter_sub_reembed_eta">Nuotraukos atnaujinamos naujam modeliui: %1$s iš %2$s · liko apie %3$s</string>
+  <string name="meter_sub_reembed_battery">Nuotraukos atnaujinamos naujam modeliui: %1$s iš %2$s. Likusi dalis tęsis kraunant.</string>
+  <string name="meter_sub_light_reading">Greita nuotraukų peržiūra paieškai. Visa kokybė bus baigta kraunant.</string>
+  <string name="meter_sub_light_done">Dabar galima ieškoti visur. Visa kokybė bus baigta kraunant.</string>
+  <string name="meter_sub_paused">Suprasta %1$s iš %2$s. Paieška vis tiek veikia.</string>
+  <string name="meter_sub_up_to_date">Paieškai paruoštų failų: %1$s.</string>
+  <plurals name="meter_sub_up_to_date_unreadable">
+    <item quantity="one">Paieškai paruoštų failų: %1$s. %2$d nepavyko perskaityti, bet vis tiek rasite jį pagal pavadinimą.</item>
+    <item quantity="few">Paieškai paruoštų failų: %1$s. %2$d nepavyko perskaityti, bet vis tiek rasite juos pagal pavadinimą.</item>
+    <item quantity="other">Paieškai paruoštų failų: %1$s. %2$d nepavyko perskaityti, bet vis tiek rasite juos pagal pavadinimą.</item>
+  </plurals>
+  <string name="meter_sub_error">Bakstelėkite dėl išsamios informacijos.</string>
+  <string name="meter_a11y">%1$s. %2$s. Suprasta %3$d procentų.</string>
+  <string name="meter_open_details">Rodyti skaitymo detales</string>
+  <string name="pause_not_charging">Laukiama įkroviklio</string>
+  <string name="pause_not_charging_detail">Viso turinio skaitymas pilna kokybe eikvoja daug baterijos, todėl <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tai atlieka kraunant telefoną. Paieška tuo metu veikia.</string>
+  <string name="pause_too_hot">Vėsta</string>
+  <string name="pause_too_hot_detail">Telefonas šiltas, todėl <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> daro pertrauką, kad jį apsaugotų. Jis pats tęs, kai telefonas atvės.</string>
+  <string name="pause_battery_low">Senka baterija</string>
+  <string name="pause_battery_low_detail">Baterijos liko mažiau nei 30 %%, todėl <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> skaito tik pavadinimus ir žodžius, kad tausotų likutį. Jis pats tęs, kai prijungsite įkroviklį.</string>
+  <string name="pause_user">Pristabdėte jūs</string>
+  <string name="pause_user_detail">Skaitymas pristabdytas. Paieška vis dar veikia tam, ką <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jau spėjo išmokti.</string>
+  <string name="pause_no_permission">Reikia prieigos prie failų</string>
+  <string name="pause_no_permission_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> negali matyti jūsų failų, kol nesuteiksite prieigos prie visų failų. Jis tik skaito ir nieko nekeičia.</string>
+  <string name="pause_storage_low">Telefono atmintis beveik pilna</string>
+  <string name="pause_storage_low_detail"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> reikia šiek tiek vietos indeksui. Atlaisvinkite vietos ir darbas tęsis.</string>
+  <string name="action_pause">Pristabdyti</string>
+  <string name="action_resume">Tęsti</string>
+  <string name="action_read_on_battery">Vis tiek skaityti su baterija</string>
+  <string name="action_allow_access">Suteikti prieigą</string>
+  <string name="action_free_space">Atlaisvinti vietos</string>
+  <string name="action_retry">Bandyti dar kartą</string>
+  <string name="eta_under_minute">mažiau nei minutė</string>
+  <string name="eta_minutes">%d min.</string>
+  <string name="eta_hours_single">%d val.</string>
+  <string name="eta_hours_range">%1$d–%2$d val.</string>
+  <string name="eta_while_charging">%1$s kraunant</string>
+  <string name="sheet_title">Skaitomi jūsų failai</string>
+  <string name="sheet_detail_up_to_date">Kiekvienas failas, kurį mato <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, yra paruoštas. Nauji pridedami jiems atsiradus.</string>
+  <string name="sheet_detail_scanning"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sudaro jūsų failų sąrašą. Tai užtrunka minutę ar dvi.</string>
+  <string name="sheet_detail_light_on_battery">Pavadinimai ir žodžiai skaitomi dabar, o nuotraukos greitai peržiūrimos, todėl paieška jau veikia. Visa kokybė, duodanti geriausius rezultatus, baigiama kraunant telefoną.</string>
+  <string name="sheet_detail_needs_charger">Pavadinimai ir žodžiai skaitomi dabar, todėl paieška jau veikia. Nuotraukų ir dokumentų prasmės supratimas prasideda kraunant telefoną.</string>
+  <string name="sheet_detail_needs_models">Pavadinimai ir žodžiai skaitomi dabar, todėl paieška jau veikia. Nuotraukų ir dokumentų prasmės supratimas prasideda, kai telefone atsiranda paieškos modeliai. Krovimas anksčiau jo nepaleis.</string>
+  <string name="sheet_detail_indexing">Pirmiausia apdorojami pavadinimai ir žodžiai, tad paieška veikia beveik iškart. Nuotraukų ir dokumentų prasmės supratimas trunka ilgiau ir geriausia jį palikti nakčiai su įkrovikliu.</string>
+  <string name="sheet_detail_error">Skaitymas netikėtai sustojo. Jūsų ankstesni rezultatai saugūs.</string>
+  <string name="sheet_detail_not_started"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dar nepradėjo skaityti.</string>
+  <string name="sheet_by_kind">Pagal failo tipą</string>
+  <string name="sheet_reading_now">Dabar skaitoma</string>
+  <string name="sheet_resumes_by_itself">Pratęs savaime, kai tai bus išspręsta.</string>
+  <string name="level_searchable">Ieškoma pagal pavadinimą ir žodžius</string>
+  <string name="level_searchable_hint">Greita. Leidžia rasti failą pagal tai, kas jame parašyta.</string>
+  <string name="level_understood">Suprasta pagal prasmę</string>
+  <string name="level_understood_hint">Lėčiau. Leidžia rasti failą pagal tai, apie ką jis yra.</string>
+  <string name="level_quicklook">Greita peržiūra: nuotraukos ir vaizdo įrašai</string>
+  <string name="level_quicklook_hint">Greita. Mažesnis modelis randa nuotraukas pagal tai, kas jose matoma, ieškant anglų kalba. Visa kokybė jį pakeičia apdorojus kiekvieną nuotrauką.</string>
+  <string name="meter_quicklook">Greita peržiūra: %1$s iš %3$s nuotraukų · Visos detalės: %2$s iš %3$s</string>
+  <string name="level_a11y">%1$s: %2$s iš %3$s</string>
+  <string name="count_of">%1$s iš %2$s</string>
+  <string name="stat_time_left">Liko laiko</string>
+  <string name="stat_speed">Greitis</string>
+  <string name="stat_index_size">Indekso dydis</string>
+  <string name="stat_model_size">Modelio dydis</string>
+  <string name="stat_when_charging">Prasideda kraunant</string>
+  <string name="stat_estimating">Skaičiuojama</string>
+  <string name="stat_measuring">Matuojama</string>
+  <string name="stat_done">Atlikta</string>
+  <string name="stat_rate_value">%1$s fail./val.</string>
+  <string name="onb_next">Toliau</string>
+  <string name="onb_back">Atgal</string>
+  <string name="onb_start">Paleisti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="onb_start_locked"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> prieš pradedant reikia prieigos prie visų failų</string>
+  <string name="onb_allow_access">Suteikti prieigą prie failų</string>
+  <string name="onb_page_of">%1$d žingsnis iš %2$d</string>
+  <string name="welcome_line"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> randa jūsų dokumentus, nuotraukas ir ekrano kopijas pagal tai, kas jose parašyta ir pavaizduota.</string>
+  <string name="welcome_point_ai_body">Dirbtinis intelektas, suprantantis jūsų failus, veikia šiame telefone. Niekas nesiunčiama į serverį.</string>
+  <string name="welcome_point_reads_title">Tik skaito jūsų failus</string>
+  <string name="welcome_point_reads_body">Niekada nieko nekeičia, neperkelia ir neištrina. Bet kada galite ištrinti viską, ką jis išmoko.</string>
+  <string name="onb_choose_folders">Pasirinkti aplankus</string>
+  <string name="onb1_eyebrow">Sukurta privatumui</string>
+  <string name="onb1_title">Jūsų failai niekada neišeina iš šio telefono.</string>
+  <string name="onb1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> randa dokumentus, PDF, ekrano kopijas, nuotraukas, memus ir vaizdo įrašus pagal tai, kas juose parašyta ir matoma. Viskas vyksta čia, šiame telefone.</string>
+  <string name="onb1_point_internet_title">Be interneto leidimo</string>
+  <string name="onb1_point_internet_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> visiškai negali prisijungti prie interneto. Pati Android sistema neleidžia nieko išsiųsti į išorę.</string>
+  <string name="onb1_point_model_title">DI gyvena jūsų telefone</string>
+  <string name="onb1_point_model_body">Modelis, suprantantis jūsų failus, Google sukurtas EmbeddingGemma 2, veikia šiame telefone. Niekas nesiunčiama į serverį apdorojimui.</string>
+  <string name="onb1_point_delete_title">Valdote jūs</string>
+  <string name="onb1_point_delete_body">Praleiskite bet kurį aplanką arba ištrinkite viską, ką <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> išmoko, kada tik panorėsite.</string>
+  <string name="onb2_eyebrow">Kas vyksta toliau</string>
+  <string name="onb2_title">Paieška veikia per kelias minutes. Supratimas užtrunka naktį.</string>
+  <string name="onb2_step1_title">Per kelias minutes</string>
+  <string name="onb2_step1_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sudaro jūsų failų sąrašą ir išmoksta jų pavadinimus bei žodžius viduje. Galite ieškoti iškart.</string>
+  <string name="onb2_step2_title">Per kitas valandas</string>
+  <string name="onb2_step2_body">Tada jis išmoksta, apie ką yra kiekviena nuotrauka ir dokumentas, tad užklausa „mokestis už mokyklą kvitas“ randa tinkamą failą net jei šių žodžių jame nėra. Telefonui tai lėtas darbas.</string>
+  <string name="onb2_step3_title">Dažniausiai kraunant</string>
+  <string name="onb2_step3_body">Kad tausotų bateriją, <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> lėtąją dalį atlieka kraunant. Palikite telefoną krautis vieną naktį. Galite stebėti eigą, pristabdyti arba tai pakeisti bet kada.</string>
+  <string name="onb3_eyebrow">Du leidimai</string>
+  <string name="onb3_title">Leiskite <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> matyti jūsų failus</string>
+  <string name="onb3_files_title">Prieiga prie visų failų</string>
+  <string name="onb3_files_body">Reikalinga matyti failus visuose aplankuose, pavyzdžiui, WhatsApp dokumentus. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> tik skaito. Niekada nieko nekeičia, neperkelia ir neištrina.</string>
+  <string name="onb3_files_action">Atidaryti nustatymus</string>
+  <string name="onb3_files_granted">Leista</string>
+  <string name="onb3_files_hint">Atsidariusiame sąraše įjunkite „Leisti prieigą tvarkyti visus failus“, tada grįžkite.</string>
+  <string name="onb3_notif_title">Pranešimai (nebūtina)</string>
+  <string name="onb3_notif_body">Tik tam, kad <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> galėtų pranešti baigęs skaityti. Daugiau niekam.</string>
+  <string name="onb3_notif_action">Leisti</string>
+  <string name="onb3_notif_granted">Leista</string>
+  <string name="onb4_eyebrow">Papildomos galimybės</string>
+  <string name="onb4_title">Pridėti papildinių?</string>
+  <string name="onb4_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> veikia ir be jų. Kiekvienas pagerina vieną sritį. Kiekvienas yra failas, kurį nukopijuojate į Atsisiuntimus, nes <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> niekada nesijungia prie interneto.</string>
+  <string name="onb4_add">Pridėti</string>
+  <string name="onb4_not_now">Ne dabar</string>
+  <string name="onb4_added">Pridėta</string>
+  <string name="onb4_skipped">Praleista. Galite pridėti vėliau.</string>
+  <string name="onb4_footer">Tai galite pakeisti vėliau skiltyje Nustatymai → Papildiniai.</string>
+  <string name="search_hint">Ieškoti failų</string>
+  <string name="search_hint_a11y">Ieškokite failų pagal tai, kas juose parašyta ar pavaizduota</string>
+  <string name="search_clear">Išvalyti paiešką</string>
+  <string name="search_searching">Ieškoma</string>
+  <string name="search_settings">Nustatymai</string>
+  <string name="search_nothing_title">Nieko nerasta</string>
+  <string name="search_nothing_body">Nė vienas failas neatitinka „%1$s“.</string>
+  <string name="search_nothing_try_all">Pabandykite mažiau ar kitų žodžių arba ieškokite skiltyje Visi.</string>
+  <string name="search_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dar mokosi jūsų failų, todėl tai gali pasikeisti. Pabandykite vėliau.</string>
+  <string name="search_repairing_note">Paieška pati taisosi. Pavadinimai ir žodžiai tebeveikia; paieška pagal prasmę grįš po kelių minučių.</string>
+  <string name="search_incomplete_note">Pavadinimai ir žodžiai jau veikia. Paieška pagal prasmę dar mokoma, tad gali atsirasti daugiau rezultatų.</string>
+  <string name="search_incomplete_note_charger">Pavadinimai ir žodžiai jau veikia. Paieška pagal prasmę (pavyzdžiui, „motociklas“ nuotraukai) prasidės kraunant telefoną.</string>
+  <string name="search_weak_toggle">Silpnesni atitikmenys (%1$d)</string>
+  <string name="search_weak_only">Stiprių atitikmenų nėra. Šie yra artimiausi.</string>
+  <string name="search_weak_expand">Rodyti silpnesnius atitikmenis</string>
+  <string name="search_weak_collapse">Slėpti silpnesnius atitikmenis</string>
+  <string name="search_fresh_title">Dar nėra ką rodyti</string>
+  <string name="search_fresh_body">Kai tik <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pamatys jūsų failus, naujausi atsiras čia. Rašykite viršuje, kad ieškotumėte.</string>
+  <string name="search_recent_empty_filter">Šio tipo failų dar nėra.</string>
+  <string name="access_banner_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dar nemato jūsų failų</string>
+  <string name="access_banner_body">Suteikite prieigą prie visų failų, kad galėtų juos skaityti. Jis niekada nieko nekeičia.</string>
+  <string name="snack_no_app">Nė viena šio telefono programėlė negali atidaryti šio failo.</string>
+  <string name="snack_sample">Tai pavyzdinis failas, todėl jo negalima atidaryti.</string>
+  <string name="settings_title">Nustatymai</string>
+  <string name="settings_back">Atgal</string>
+  <string name="settings_section_reading">Skaitymas</string>
+  <string name="learn_speed_title">Mokymosi greitis</string>
+  <string name="learn_gentle">Švelnus</string>
+  <string name="learn_gentle_hint">Skaito tik kraunant, naudojant mažiau gijų. Mažiausiai eikvoja bateriją ir šildo; viskas nauja laukia įkroviklio.</string>
+  <string name="learn_balanced">Subalansuotas</string>
+  <string name="learn_balanced_hint">Įprastas būdas. Kraunant perskaito visą galeriją; su baterija veikia tik nauji failai ir greita peržiūra.</string>
+  <string name="learn_fast">Greitas</string>
+  <string name="learn_fast_hint">Viską skaito ir su baterija, o palaukia tik kai naudojate kitą programėlę. Baigia greičiau, labiau eikvoja bateriją ir labiau šyla.</string>
+  <string name="settings_section_kinds">Ką skaityti</string>
+  <string name="settings_recordings">Balso žinutės ir įrašai</string>
+  <string name="settings_recordings_hint">Skaito kalbą ir garsus, kad galėtumėte jų ieškoti.</string>
+  <string name="settings_deeper">Gilesnė garso paieška (lėta): muzika ir kiti garsai</string>
+  <string name="settings_deeper_hint">Randa garsus pagal skambesį, ne tik pagal žodžius. Paprastesniame telefone vienai garso minutei prireikia apie 15 sekundžių skaitymo.</string>
+  <string name="settings_section_addons">Papildiniai</string>
+  <string name="addons_intro">Pasirenkami priedai, gerinantys paiešką. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> niekada nesijungia prie interneto, todėl kiekvieną pirmiausia nukopijuokite į Atsisiuntimus. Viskas lieka šiame telefone.</string>
+  <string name="addons_status_not_added">Nepridėta</string>
+  <string name="addons_status_adding">Pridedama</string>
+  <string name="addons_status_added">Pridėta</string>
+  <string name="addons_status_soon">Netrukus</string>
+  <string name="addons_size">Dydis: %1$s</string>
+  <string name="addons_add">Pridėti</string>
+  <string name="addons_add_with_size">Pridėti (%1$s)</string>
+  <string name="addons_remove">Pašalinti, atlaisvina %1$s</string>
+  <string name="addons_on">Įjungta</string>
+  <string name="addons_off">Išjungta</string>
+  <string name="addons_adding_pct">Tikrinama ir pridedama… %1$d%%</string>
+  <string name="addons_adding">Tikrinama ir pridedama…</string>
+  <string name="addons_try_again">Bandyti dar kartą</string>
+  <string name="addons_soon_hint">Dar neparuošta. Atsiras čia, kai bus.</string>
+  <string name="addons_problem_not_found"><xliff:g id="app_name" example="Trawl">%2$s</xliff:g> nerado %1$s aplanke Atsisiuntimai. Nukopijuokite ten ir bandykite dar kartą.</string>
+  <string name="addons_problem_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> reikia prieigos prie visų failų, kad galėtų skaityti Atsisiuntimus. Įjunkite ją ir bandykite dar kartą.</string>
+  <string name="addons_problem_bad">Failas aplanke Atsisiuntimai pažeistas arba netinkamas, todėl <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jo nenaudojo. Nukopijuokite iš naujo ir bandykite dar kartą.</string>
+  <string name="addons_problem_unavailable">Šio papildinio šioje versijoje dar negalima pridėti.</string>
+  <string name="addons_add_title">Pridėti %1$s</string>
+  <string name="addons_add_install">Įdiegti</string>
+  <string name="addons_download_browser">Atsisiųsti naršyklėje</string>
+  <string name="addons_download_return_hint">Kai failas bus atsisiųstas į Atsisiuntimus, grįžkite čia ir bakstelėkite Įdiegti.</string>
+  <string name="addons_no_browser">Nerasta naršyklė atsisiuntimo nuorodai atidaryti.</string>
+  <string name="addons_remove_title">Pašalinti %1$s?</string>
+  <string name="addons_remove_body">Tai atlaisvins %1$s ir jį išjungs. Žodžiai ir prasmės, kuriuos <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> jau išmoko, išliks, kol tie failai bus perskaityti iš naujo. Bet kada galėsite pridėti atgal.</string>
+  <string name="addons_remove_confirm">Pašalinti</string>
+  <string name="settings_section_excluded">Praleisti aplankai</string>
+  <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> neskaitys nieko šiuose aplankuose.</string>
+  <string name="settings_excluded_empty">Nėra. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> skaito visus matomus aplankus.</string>
+  <string name="settings_excluded_remove">Nebepraleisti %1$s</string>
+  <string name="settings_excluded_bad">Šio aplanko čia pasirinkti negalima. Pasirinkite aplanką pagrindinėje telefono atmintyje.</string>
+  <string name="onb_scope_eyebrow">Jūsų pasirinkimas</string>
+  <string name="scope_title">Ko ieškoti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>?</string>
+  <string name="scope_intro">Išjunkite viską, ko nenorite rasti. Tie failai iškart dings iš paieškos ir grįš, jei vėl įjungsite.</string>
+  <string name="scope_counts_unknown">Failų skaičiai pasirodys, kai <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> galės matyti jūsų failus.</string>
+  <string name="scope_private">Paslėpti aplankai, aplankai su .nomedia ir kitų programėlių privatūs aplankai niekada neskaitomi.</string>
+  <string name="scope_added_title">Jūsų pridėti aplankai</string>
+  <string name="scope_add">Pridėti aplanką</string>
+  <string name="scope_added_remove">Nebieškoti %1$s</string>
+  <string name="scope_exclude">Neįtraukti aplanko</string>
+  <plurals name="sheet_too_large">
+    <item quantity="one">%1$d failas buvo per didelis šio telefono atminčiai, todėl buvo praleistas. Visa kita galima rasti paieškoje.</item>
+    <item quantity="few">%1$d failai buvo per dideli šio telefono atminčiai, todėl buvo praleisti. Visa kita galima rasti paieškoje.</item>
+    <item quantity="other">%1$d failų buvo per dideli šio telefono atminčiai, todėl buvo praleisti. Visa kita galima rasti paieškoje.</item>
+  </plurals>
+  <plurals name="sheet_unreadable">
+    <item quantity="one">%1$d failo nepavyko perskaityti (pažeistas arba šis telefonas neatidaro formato). Vis tiek galite rasti jį pagal pavadinimą.</item>
+    <item quantity="few">%1$d failų nepavyko perskaityti (pažeisti arba šis telefonas neatidaro formato). Vis tiek galite rasti juos pagal pavadinimą.</item>
+    <item quantity="other">%1$d failų nepavyko perskaityti (pažeisti arba šis telefonas neatidaro formato). Vis tiek galite rasti juos pagal pavadinimą.</item>
+  </plurals>
+  <plurals name="scope_files">
+    <item quantity="one">%1$s failas</item>
+    <item quantity="few">%1$s failai</item>
+    <item quantity="other">%1$s failų</item>
+  </plurals>
+  <string name="scope_group_camera">Kamera</string>
+  <string name="scope_group_screenshots">Ekrano kopijos</string>
+  <string name="scope_group_whatsapp_images">WhatsApp vaizdai</string>
+  <string name="scope_group_whatsapp_video">WhatsApp vaizdo įrašai</string>
+  <string name="scope_group_whatsapp_documents">WhatsApp dokumentai</string>
+  <string name="scope_group_whatsapp_voice">WhatsApp balso žinutės</string>
+  <string name="scope_group_whatsapp_status">WhatsApp būsena</string>
+  <string name="scope_group_downloads">Atsisiuntimai</string>
+  <string name="scope_group_documents">Dokumentai</string>
+  <string name="scope_group_music">Muzika ir įrašai</string>
+  <string name="scope_group_other">Kiti aplankai</string>
+  <string name="settings_section_storage">Naudojama atmintis</string>
+  <string name="settings_storage_index">Paieškos indeksas</string>
+  <string name="settings_storage_model">DI modelis</string>
+  <string name="settings_delete">Ištrinti viską, ką <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> žino</string>
+  <string name="settings_delete_hint">Ištrina viską, ką <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> perskaitė iš jūsų failų, ir laikinus failus. Jūsų pačių failai neliečiami.</string>
+  <string name="settings_delete_title">Ištrinti viską, ką <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> žino?</string>
+  <string name="settings_delete_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dabar ištrins savo failų indeksą: jų pavadinimus, dokumentų žodžius, tekstą iš nuotraukų ir ekrano kopijų, kalbą iš vaizdo įrašų ir balso žinučių bei tai, ką DI užfiksavo apie kiekvieną failą. Taip pat bus pašalinti laikini failai ir trikčių ataskaitos.\n\nJūsų pačių failai neliečiami. Nustatymai išliks, įskaitant praleistus aplankus.\n\nPo to <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nustos skaityti. Paieška liks tuščia, kol bakstelėsite Tęsti.</string>
+  <string name="settings_delete_done">Ištrinta %1$s. <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> pristabdytas, kol bakstelėsite Tęsti.</string>
+  <string name="settings_storage_model_hint">Reikalingas paieškai pagal prasmę.</string>
+  <string name="settings_storage_index_hint">Duomenų bazė ir jos žurnalas.</string>
+  <string name="settings_storage_estimate">Kai perskaityti visi failai</string>
+  <string name="settings_storage_estimate_value">Apie %1$s</string>
+  <string name="settings_storage_memory">Atmintis ieškant</string>
+  <string name="settings_storage_memory_hint">Naudojama tik kol <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> atidarytas. Apie %1$s, kai perskaityti visi failai.</string>
+  <string name="settings_storage_remove">Pašalinti</string>
+  <string name="settings_storage_no_data"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> niekada nenaudoja mobiliųjų duomenų: jis neturi prieigos prie interneto.</string>
+  <string name="settings_delete_confirm">Ištrinti</string>
+  <string name="settings_cancel">Atšaukti</string>
+  <string name="settings_section_appearance">Išvaizda</string>
+  <string name="settings_theme_system">Sistemos</string>
+  <string name="settings_theme_light">Šviesi</string>
+  <string name="settings_theme_dark">Tamsi</string>
+  <string name="report_card_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> netikėtai sustojo. Išsiųsti ataskaitą, kad padėtumėte sutaisyti?</string>
+  <string name="report_card_body">Ataskaitoje nėra failų pavadinimų, paieškų ar teksto iš jūsų failų. Pirmiausia ją perskaitote, o niekas neišsiunčiama, kol nepaspaudžiate Siųsti savo el. pašto programėlėje.</string>
+  <string name="report_send">Siųsti</string>
+  <string name="report_not_now">Ne dabar</string>
+  <string name="report_view">Peržiūrėti ataskaitą</string>
+  <string name="report_close">Uždaryti</string>
+  <string name="report_send_email">Siųsti el. paštu</string>
+  <string name="report_send_whatsapp">Siųsti per WhatsApp</string>
+  <string name="report_send_whatsapp_file">Siųsti visą ataskaitą per WhatsApp</string>
+  <string name="report_no_email">Šiame telefone nerasta el. pašto programėlė. Norėdami perskaityti, naudokite Peržiūrėti ataskaitą arba įdiekite el. pašto programėlę.</string>
+  <string name="report_no_whatsapp">Nepavyko atidaryti WhatsApp.</string>
+  <string name="report_building">Ruošiama ataskaita…</string>
+  <string name="report_dialog_title">Trikčių ataskaita</string>
+  <string name="report_dialog_hint">Tai viskas, kas būtų išsiųsta. Jūsų failų, aplankų ir paieškų čia nėra.</string>
+  <string name="settings_section_report">Pranešti apie problemą</string>
+  <string name="settings_report_hint">Atidaro jūsų el. pašto programėlę su paruošta ataskaita. Joje nurodyta telefono ir <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> versija bei klaidos, kurias <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> matė, be jokių failų pavadinimų, paieškų ar teksto iš jūsų failų. Pirmiausia ją perskaitote ir niekas neišsiunčiama, kol ten nepaspaudžiate Siųsti.</string>
+  <string name="settings_report_note">Kas nutiko? (nebūtina)</string>
+  <string name="settings_report_kept"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> šiame telefone saugo daugiausia 10 ataskaitų, apie 100 KB. „Ištrinti viską, ką <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> žino“ jas pašalina.</string>
+  <string name="settings_section_about">Apie programą</string>
+  <string name="settings_about_version">%1$s versija</string>
+  <string name="settings_about_model">Paiešką vykdo Google sukurtas EmbeddingGemma 2 (Apache 2.0), visiškai šiame telefone.</string>
+  <string name="settings_about_private"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> neturi interneto leidimo. Jūsų failai ir visa, ką jis iš jų išmoksta, niekada neišeina iš telefono.</string>
+  <string name="settings_about_maker">Sukūrė Crane AI Labs.</string>
+  <string name="settings_check_updates">Tikrinti, ar yra naujinių</string>
+  <string name="settings_check_updates_hint">Atidaro atsisiuntimų puslapį naršyklėje.</string>
+  <string name="settings_licences">Licencijos ir padėkos</string>
+  <string name="licences_title">Licencijos ir padėkos</string>
+  <string name="licences_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> remiasi žemiau pateiktais darbais. Šių pranešimų reikalauja licencijos, o kartu tai mūsų būdas padėkoti.</string>
+  <string name="licences_section_required">Pranešimai</string>
+  <string name="licences_section_components">Visa kita programėlėje <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="licences_section_texts">Visi licencijų tekstai</string>
+  <string name="licences_show">Rodyti visą tekstą</string>
+  <string name="licences_hide">Slėpti visą tekstą</string>
+  <string name="settings_close">Uždaryti</string>
+  <string name="section_apps">Programėlės</string>
+  <string name="app_badge_label">Programėlė</string>
+  <string name="app_open_failed">Nepavyko atidaryti %1$s.</string>
+  <string name="bg_title">Šis telefonas pristabdo programėles</string>
+  <string name="bg_body">Kai kurie telefonai, įskaitant šį, pristabdo programėles išjungus ekraną, todėl <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mokosi būdamas atidarytas. Didelei galerijai naudokite Tęsti mokymąsi nakčiai prijungus įkroviklį.</string>
+  <string name="bg_open">Atidaryti telefono nustatymus</string>
+  <string name="bg_settings_section">Šiame telefone</string>
+  <string name="bg_settings_hint">Kai kurie telefonai, įskaitant šį, pristabdo programėles išjungus ekraną, todėl <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mokosi būdamas atidarytas. Didelei galerijai naudokite Tęsti mokymąsi su įkrovikliu. Žemiau esantis telefono nustatymas tik leidžia programėlei pasileisti po perkrovimo.</string>
+  <string name="bgs_title">Samsung gali sustabdyti šią programėlę naktį</string>
+  <string name="bgs_body">Samsung telefonai naktį gali užmigdyti arba uždaryti programėles, todėl <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nustoja mokytis jūsų failų. Baterijos skiltyje pasirinkite Neribojama programėlei <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="bgs_open">Atidaryti baterijos nustatymus</string>
+  <string name="bgx_title">Leiskite <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> skaityti, kai ja nesinaudojate</string>
+  <string name="bgx_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> skaito jūsų failus fone ir sustoja, kai naudojate kitą programėlę. Tai tik neleidžia Android jos užmigdyti.</string>
+  <string name="bgx_allow">Leisti skaityti fone</string>
+  <string name="bgx_not_now">Ne dabar</string>
+  <string name="bgx_granted">Leista. Android jos neužmigdys.</string>
+  <string name="bgx_denied">Neleista. Tai galite pakeisti vėliau Nustatymuose.</string>
+  <string name="bgx_page_hint">Atsidariusiame puslapyje pasirinkite „Neribojama“ (kai kuriuose telefonuose „Neoptimizuota“), tada grįžkite.</string>
+  <string name="bento_offline_badge">BE INTERNETO</string>
+  <string name="bento_filter_by_kind">FILTRUOTI PAGAL TIPĄ</string>
+  <string name="bento_files_offline">%1$s FAILŲ BE INTERNETO</string>
+  <string name="bento_total_files_compact">%1$s fail.</string>
+  <string name="bento_open_filters">Atidaryti filtrus ir rikiavimą</string>
+  <string name="bento_close_filters">Uždaryti filtrus</string>
+  <string name="bento_expand_search">Išskleisti paieškos juostą</string>
+  <string name="bento_search_placeholder_pill">Paieška</string>
+  <string name="bento_pill_filter_count">%1$s · %2$s</string>
+  <string name="bento_lens_pill_desc">Paieškos juosta sumažinta, %1$s, %2$s. Bakstelėkite, kad išskleistumėte.</string>
+  <string name="bento_more_sorts">Daugiau rikiavimo būdų</string>
+  <string name="bento_sheet_dismiss_desc">Uždaryti filtrų langą</string>
+  <string name="topics_title">Temos</string>
+  <string name="topics_subtitle">Automatinės kolekcijos visuose aplankuose — neperkeliant failų</string>
+  <string name="topics_header_summary">Temos: %1$s · Failai: %2$s</string>
+  <string name="topics_card_meta">Failai: %1$s · Aplankai: %2$s</string>
+  <string name="topics_loading">Ieškoma temų jūsų failuose…</string>
+  <string name="topics_refresh">Atnaujinti temas</string>
+  <string name="topics_empty_title">Temų dar nėra</string>
+  <string name="topics_empty_body">Kai jūsų biblioteka baigs skaityti failus, susiję dokumentai ir nuotraukos čia atsiras automatiškai.</string>
+  <string name="clean_retry">Bandyti dar kartą</string>
+  <string name="organize_title">Tvarkyti</string>
+  <string name="organize_subtitle">Peržiūrėkite išmaniuosius aplankus prieš ką nors perkeliant</string>
+  <string name="organize_storage_label">Atmintis</string>
+  <string name="organize_strategy_smart">Išmanieji aplankai</string>
+  <string name="organize_strategy_type">Pagal failo tipą</string>
+  <string name="organize_strategy_date">Pagal datą</string>
+  <string name="organize_access_needed">Suteikite prieigą prie visų failų, kad <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> galėtų tvarkingai perkelti failus į aplankus.</string>
+  <string name="organize_allow_access">Suteikti prieigą</string>
+  <string name="organize_scanning">Ruošiami aplankų pasiūlymai…</string>
+  <string name="organize_no_folders">Dar nėra aplankų, paruoštų tvarkymui.</string>
+  <string name="organize_nothing_to_move">Šis aplankas jau atrodo tvarkingas.</string>
+  <string name="organize_plan_summary">%1$s fail. į %2$s apl.</string>
+  <string name="organize_badge_existing">Esamas aplankas</string>
+  <string name="organize_badge_new">Naujas aplankas</string>
+  <string name="organize_folder_count">Failai: %1$s</string>
+  <string name="organize_apply_cta">Tvarkyti failus (%1$s)</string>
+  <string name="organize_applying">Tvarkoma…</string>
+  <string name="organize_undo">Atšaukti</string>
+  <string name="organize_applied_summary">Sutvarkyta failų: %1$s.</string>
+  <string name="organize_undone_summary">Grąžinta failų į ankstesnes vietas: %1$s.</string>
+  <string name="datamap_title">Jūsų duomenų žemėlapis</string>
+  <string name="datamap_counts">Failai: %1$s · Žvaigždynai: %2$s</string>
+  <string name="datamap_controls_hint">Vilkite sukimui · Sugnybkite masteliui · Bakstelėkite žvaigždę</string>
+  <string name="datamap_reset_view">Atstatyti rodinį</string>
+  <string name="datamap_close">Uždaryti duomenų žemėlapį</string>
+  <string name="datamap_loading">Braižoma jūsų biblioteka…</string>
+  <string name="datamap_empty_title">Jūsų dangus dar tylus</string>
+  <string name="datamap_empty_body">Kai bus perskaityta daugiau failų, čia pasirodys jūsų bibliotekos žvaigždynai.</string>
+  <string name="datamap_open_file">Atidaryti</string>
+  <string name="datamap_all_stars">Visi</string>
+  <string name="datamap_zoom_in">Priartinti</string>
+  <string name="datamap_zoom_out">Atitolinti</string>
+  <string name="bento_tools_heading">KOLEKCIJOS IR TVARKYMAS</string>
+  <string name="top_clean_action">Valyti</string>
+  <string name="clean_hub_title">Valyti</string>
+  <string name="clean_hub_tab_clean">Valyti</string>
+  <string name="clean_hub_tab_organize">Tvarkyti</string>
+  <string name="clean_hub_refresh">Nuskaityti dar kartą</string>
+  <string name="clean_scanning">Ieškoma vietos, kurią galima atlaisvinti…</string>
+  <string name="clean_hero_reclaim_title">Atlaisvinkite iki %1$s</string>
+  <string name="clean_hero_reclaim_subtitle">Papildomų kopijų ir senų ekrano kopijų peržiūrai: %1$s</string>
+  <string name="clean_hero_large_only_title">%1$s dideliuose failuose</string>
+  <string name="clean_hero_large_only_subtitle">Dublikatų nerasta — peržiūrėkite didelius failus (%1$s), jei reikia vietos</string>
+  <string name="clean_hero_tidy_title">Jūsų atmintis atrodo tvarkinga</string>
+  <string name="clean_hero_tidy_subtitle">Nerasta dublikatų, serijinių kadrų pertekliaus ar senų ekrano kopijų.</string>
+  <string name="clean_hero_cta_duplicates">Peržiūrėti dublikatus</string>
+  <string name="clean_hero_cta_similar">Peržiūrėti panašias nuotraukas</string>
+  <string name="clean_hero_cta_screenshots">Peržiūrėti senas ekrano kopijas</string>
+  <string name="clean_hero_cta_large">Peržiūrėti didelius failus</string>
+  <string name="clean_hero_cta_organize">Tvarkyti aplankus</string>
+  <string name="clean_bucket_exact_title">Tikslūs dublikatai</string>
+  <string name="clean_bucket_exact_sub">Identiškos kopijos, užimančios papildomą vietą</string>
+  <string name="clean_bucket_similar_title">Panašios nuotraukos</string>
+  <string name="clean_bucket_similar_sub">Serijinės ir beveik identiškos nuotraukos</string>
+  <string name="clean_bucket_similar_go_note">Vizualus nuotraukų lyginimas galimas pilnoje versijoje</string>
+  <string name="clean_bucket_large_title">Dideli failai</string>
+  <string name="clean_bucket_large_sub">25 MB ar didesni failai</string>
+  <string name="clean_bucket_screenshots_title">Senos ekrano kopijos</string>
+  <string name="clean_bucket_screenshots_sub">Senesnės nei 30 dienų ekrano kopijos</string>
+  <string name="clean_bucket_groups_meta">Grupės: %1$s · %2$s</string>
+  <string name="clean_bucket_files_meta">Failai: %1$s · %2$s</string>
+  <string name="clean_bucket_empty">Nieko nerasta</string>
+  <string name="clean_bucket_detail_empty">Čia nebėra ko valyti.</string>
+  <string name="clean_match_exact">Tikslus atitikmuo</string>
+  <string name="clean_match_similar">%1$s %% panašu</string>
+  <string name="clean_reclaim_amount">Atlaisvinti %1$s</string>
+  <string name="clean_keep_project">PALIKTI · Projekto failas</string>
+  <string name="clean_keep_quality">PALIKTI · Geriausia kokybė</string>
+  <string name="clean_keep_original">PALIKTI · Originalas</string>
+  <string name="clean_keep_folder">PALIKTI · Sutvarkytas aplankas</string>
+  <string name="clean_keep_name">PALIKTI · Originalus pavadinimas</string>
+  <string name="clean_keep_larger">PALIKTI · Didesnis failas</string>
+  <string name="clean_select_extras">Pažymėti perteklinius</string>
+  <string name="clean_clear_selection">Išvalyti</string>
+  <string name="clean_trash_cta">Perkelti į Šiukšlinę: %1$s (%2$s)</string>
+  <string name="clean_trashing">Perkeliama į Šiukšlinę…</string>
+  <string name="clean_trash_confirm_title">Perkelti %1$s fail. į Šiukšlinę?</string>
+  <string name="clean_trash_confirm_body">Tai atlaisvins %1$s. Į Šiukšlinę perkeltus failus galima atkurti iš telefono Šiukšlinės per 30 dienų.</string>
+  <string name="clean_trash_confirm_direct_body">Tai visam laikui pašalins %1$s failų, kuriems negalima naudoti sistemos Šiukšlinės. Prieš tęsdami patikrinkite pasirinkimą.</string>
+  <string name="clean_trash_confirm_action">Perkelti į Šiukšlinę</string>
+  <string name="clean_trash_cancel">Atšaukti</string>
+  <string name="clean_trash_done">Į Šiukšlinę perkelta failų: %1$s (atlaisvinta %2$s).</string>
+  <string name="clean_trash_partial_error">Nepavyko perkelti %1$s failų. Patikrinkite prieigą prie atminties ir bandykite dar kartą.</string>
+  <string name="organize_folder_label">Aplankas</string>
+  <string name="organize_choose_folder">Pasirinkti aplanką</string>
+  <string name="organize_strategy_short_smart">Išmaniai</string>
+  <string name="organize_strategy_short_type">Tipas</string>
+  <string name="organize_strategy_short_date">Data</string>
+  <string name="clean_preview_action">Peržiūrėti failą</string>
+  <string name="clean_preview_open_external">Atidaryti programėlėje</string>
+  <string name="clean_preview_share">Bendrinti</string>
+  <string name="clean_preview_close">Uždaryti</string>
+  <string name="clean_preview_private_title">Privati nuotrauka paslėpta</string>
+  <string name="clean_preview_private_reveal">Bakstelėkite, kad parodytumėte</string>
+  <string name="clean_preview_unavailable">Šio tipo failui vaizdinė peržiūra negalima.</string>
+  <string name="clean_bucket_one_group">1 grupė · %1$s</string>
+  <string name="clean_bucket_one_file">1 failas · %1$s</string>
+  <string name="clean_badge_keep_short">PALIKTI</string>
+  <string name="clean_reason_project_short">Projekto failas</string>
+  <string name="clean_reason_quality_short">Geriausia kokybė</string>
+  <string name="clean_reason_original_short">Originalas</string>
+  <string name="clean_reason_folder_short">Sutvarkytas aplankas</string>
+  <string name="clean_reason_name_short">Originalus pavadinimas</string>
+  <string name="clean_reason_larger_short">Didesnis failas</string>
+  <string name="clean_compare_action">Palyginti</string>
+  <string name="clean_compare_title">Palyginti nuotraukas</string>
+  <string name="clean_compare_top_label">VIRŠUJE</string>
+  <string name="clean_compare_bottom_label">APAČIOJE</string>
+  <string name="clean_compare_copy_of">%1$s kopija iš %2$s</string>
+  <string name="clean_compare_pinch_hint">Sugnybkite sinchroniniam masteliui</string>
+  <string name="clean_compare_keep_top">Palikti viršutinę</string>
+  <string name="clean_compare_keep_bottom">Palikti apatinę</string>
+  <string name="clean_compare_keep_both">Palikti abi</string>
+  <string name="clean_compare_zoom_reset">Atstatyti mastelį</string>
+  <string name="clean_tile_select_trash">Pažymėti Šiukšlinei</string>
+  <string name="clean_tile_selected_trash">Pažymėta Šiukšlinei</string>
+  <string name="clean_section_visual_media">Nuotraukos ir vaizdo įrašai</string>
+  <string name="clean_section_other_files">Dokumentai ir kiti failai</string>
+  <string name="clean_deselect_all">Atžymėti visus</string>
+  <string name="clean_select_duplicates">Pažymėti dublikatus</string>
+  <string name="clean_select_all">Pažymėti visus</string>
+  <string name="blur_first_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sulieja peržiūras, kurios gali būti privačios. Bakstelėkite, kad parodytumėte. Tai galite išjungti Nustatymuose.</string>
+  <string name="models_eyebrow">Vienas atsisiuntimas</string>
+  <string name="models_title">Gaukite paieškos modelius</string>
+  <string name="models_body">Jei galite, naudokite Wi-Fi: vienas %1$d MB failas, atsisiunčiamas vieną kartą. Pavadinimai ir žodžiai veikia iškart. Paieška pagal prasmę gerėja, kai <xliff:g id="app_name" example="Trawl">%2$s</xliff:g> mokosi, o geriausia po nakties su įkrovikliu.</string>
+  <string name="models_get">Gauti modelius (%1$d MB)</string>
+  <string name="models_search_installed">Paieškos modelis įdiegtas.</string>
+  <string name="models_missing_packs">Paieškos modelis įdiegtas. Trūkstami paketai: %1$s.</string>
+  <string name="models_missing_full_bundle">Atskiri šių paketų atsisiuntimai čia negalimi. Norėdami juos pridėti, atsisiųskite visą rinkinį.</string>
+  <string name="models_get_full_bundle">Gauti visą rinkinį (%1$d MB)</string>
+  <string name="models_refused_installed_safe">Atsisiųsto failo nepavyko panaudoti. Jūsų įdiegtas paieškos modelis liko savo vietoje.</string>
+  <string name="models_choose">Pasirinkti failą</string>
+  <string name="models_hint_choose">Jau turite failą? Pasirinkite jį iš savo telefono.</string>
+  <string name="models_hint_access"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pats prideda failą baigus atsisiųsti, kai tik suteikiate prieigą prie failų. Arba naudokite Pasirinkti failą.</string>
+  <string name="models_hint_wait"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pats prideda failą baigus atsisiųsti. Galite pradėti dabar.</string>
+  <string name="models_no_browser">Šiame telefone nerasta naršyklė. Nukopijuokite failą į jį kitu būdu, tada pasirinkite čia.</string>
+  <string name="models_downloading">Atsisiunčiama… kol kas %1$s</string>
+  <string name="models_installing_pct">Tikrinami ir pridedami modeliai… %1$d%%</string>
+  <string name="models_installing">Tikrinami ir pridedami modeliai…</string>
+  <string name="models_cancel">Atšaukti</string>
+  <string name="models_done">Modeliai įdiegti. Paieška paruošta.</string>
+  <string name="models_done_already">Modeliai jau įdiegti.</string>
+  <string name="models_ok">Gerai</string>
+  <string name="models_free_question">Pašalinti atsisiųstą failą ir atlaisvinti %1$s?</string>
+  <string name="models_free_yes">Taip, pašalinti</string>
+  <string name="models_free_no">Ne, palikti</string>
+  <string name="models_try_again">Bandyti dar kartą</string>
+  <string name="models_refused_wrong_class">Šis failas skirtas kitokio tipo telefonui. Naudokite Gauti modelius, kad atsisiųstumėte šiam telefonui skirtą failą.</string>
+  <string name="models_refused_damaged">Atsisiųstas failas pažeistas, todėl <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> jo nenaudojo. Atsisiųskite dar kartą ir bandykite vėl.</string>
+  <string name="models_refused_incomplete">Atsisiuntimas nebaigtas. Dar kartą bakstelėkite atsisiuntimo mygtuką, kad naršyklė jį pratęstų.</string>
+  <string name="models_refused_incomplete_progress">Gauta %1$d iš %2$d MB.</string>
+  <string name="models_refused_unreadable">Failo nepavyko atidaryti. Patikrinkite, ar jis vis dar telefone, ir bandykite dar kartą.</string>
+  <string name="models_refused_not_signed"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> negalėjo patvirtinti šio failo tikrumo, todėl jo nenaudojo. Naudokite Gauti modelius, kad atsisiųstumėte iš naujo.</string>
+  <string name="models_refused_older">Šis failas senesnis nei telefone jau esantys modeliai, todėl <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pasiliko naujesnius.</string>
+  <string name="models_refused_no_space">Šiame telefone nepakanka laisvos vietos. Atlaisvinkite apie %1$d MB ir bandykite dar kartą.</string>
+  <string name="models_refused_cancelled">Sustabdyta. Nieko nepakeista.</string>
+  <string name="models_choice_title">Pasirinkite, kiek atsisiųsti</string>
+  <string name="models_choice_standard">Standartinis: %1$d MB (rekomenduojama)</string>
+  <string name="models_choice_standard_hint">Geriausia paieška visomis kalbomis, kalba vaizdo įrašuose ir balso žinutėse.</string>
+  <string name="models_choice_save">Taupyti duomenis: %1$d MB</string>
+  <string name="models_choice_save_hint">Paieška anglų kalba tokia pat gera; nuotraukų paieška lugandų ir suahilių kalbomis silpnesnė; nėra kalbos vaizdo įrašuose ar balso žinutėse. Likusius galite pridėti vėliau.</string>
+  <string name="models_choice_switch_standard">Naudoti Standartinį (%1$d MB)</string>
+  <string name="models_choice_switch_save">Naudoti Taupyti duomenis (%1$d MB)</string>
+  <string name="models_pack_title">Jūsų modelių paketas</string>
+  <string name="models_pack_save_body">Turite Taupyti duomenis paketą. Paieška anglų kalba tokia pat gera; nuotraukų paieška lugandų ir suahilių kalbomis silpnesnė, o vaizdo įrašai bei balso žinutės neskaitomi kalbai.</string>
+  <string name="models_pack_standard_body">Turite Standartinį paketą: geriausia paieška visomis kalbomis bei kalba vaizdo įrašuose ir balso žinutėse.</string>
+  <string name="models_pack_upgrade_note">Pridėjus Standartinį paketą <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iš naujo perskaito jūsų failus geresniu modeliu. Failų sąrašas išlieka: paieška pagal pavadinimą ir greita nuotraukų peržiūra tuo metu tebeveikia. Žodžiai dokumentuose ir ekrano kopijose bei paieška pagal prasmę grįžta perskaičius kiekvieną failą, geriausia kraunant telefoną.</string>
+  <string name="models_pack_get_standard">Gauti Standartinį paketą (%1$d MB)</string>
+  <string name="models_pack_upgraded">Standartinis paketas įdiegtas. Uždarykite <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ir vėl atidarykite, kad pradėtumėte jį naudoti. Tada jis iš naujo perskaitys jūsų failus geresniu modeliu. Failų pavadinimai ir greita nuotraukų paieška tuo metu tebeveikia; žodžiai dokumentuose ir ekrano kopijose grįžta skaitant failus.</string>
+  <string name="models_update_title">Yra geresnis modelis</string>
+  <string name="models_update_body_reread">Jį pridėjus <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> iš naujo perskaitys jūsų failus. Tai vyksta kraunant telefoną, o paieška tuo metu veikia.</string>
+  <string name="models_update_body_light">Jį pridėjus <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> nereikės iš naujo skaityti jūsų failų.</string>
+  <string name="models_update_get">Gauti naujinį (%1$d MB)</string>
+  <string name="models_update_not_now">Ne dabar</string>
+  <string name="err_out_of_memory"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> pritrūko atminties šiam veiksmui. Pabandykite mažesnį aplanką arba uždarykite kitas programėles ir bandykite dar kartą.</string>
+  <string name="err_permission_denied"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> neturi leidimo pasiekti vieno iš tų failų ar aplankų.</string>
+  <string name="err_file_missing">Vienas iš tų failų buvo perkeltas arba pašalintas, kol <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dar nebaigė.</string>
+  <string name="err_disk_full">Ši atmintis pilna. Atlaisvinkite vietos ir bandykite dar kartą.</string>
+  <string name="err_index_busy"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> šiuo metu atnaujina jūsų biblioteką. Palaukite akimirką ir bandykite dar kartą.</string>
+  <string name="err_generic_action_failed">Kažkas nepavyko. Palaukite akimirką ir bandykite dar kartą.</string>
+  <string name="pack_size_mb">%1$d MB</string>
+  <string name="pack_speech_name">Kalbos paieška</string>
+  <string name="pack_speech_benefit">Randa pasakytus žodžius vaizdo įrašuose ir balso žinutėse: tinkamas failas pirmas %1$d %% atvejų vietoj %2$d %%.</string>
+  <plurals name="pack_speech_cost">
+    <item quantity="one">Skaitant prideda apie %1$d sekundę kiekvienai vaizdo įrašo minutei. Kol kas tik anglų kalbai.</item>
+    <item quantity="few">Skaitant prideda apie %1$d sekundes kiekvienai vaizdo įrašo minutei. Kol kas tik anglų kalbai.</item>
+    <item quantity="other">Skaitant prideda apie %1$d sekundžių kiekvienai vaizdo įrašo minutei. Kol kas tik anglų kalbai.</item>
+  </plurals>
+  <string name="pack_quicklook_name">Greita nuotraukų peržiūra</string>
+  <plurals name="pack_quicklook_benefit">
+    <item quantity="one">Leidžia ieškoti visoje galerijoje pagal prasmę per kelias minutes vietoj valandų: apie %1$s nuotrauka per valandą vietoj %2$d paprastame telefone (ieškant anglų kalba). Visos detalės užpildomos vėliau fone.</item>
+    <item quantity="few">Leidžia ieškoti visoje galerijoje pagal prasmę per kelias minutes vietoj valandų: apie %1$s nuotraukos per valandą vietoj %2$d paprastame telefone (ieškant anglų kalba). Visos detalės užpildomos vėliau fone.</item>
+    <item quantity="other">Leidžia ieškoti visoje galerijoje pagal prasmę per kelias minutes vietoj valandų: apie %1$s nuotraukų per valandą vietoj %2$d paprastame telefone (ieškant anglų kalba). Visos detalės užpildomos vėliau fone.</item>
+  </plurals>
+  <string name="pack_quicklook_cost">Tik paieškoms anglų kalba: paieškos kitomis kalbomis laukia pilno skaitymo. Kol tai veikia, pilnas skaitymas vyksta apie %1$d %% lėčiau ir naudoja šiek tiek papildomos atminties.</string>
+  <string name="pack_privacy_name">Sulieti galimai privačias peržiūras</string>
+  <string name="pack_privacy_benefit">Sulieja mažą nuotraukos, atrodančios privačiai (nuogumas, apatiniai), peržiūrą, kad žvilgsnis per petį matytų mažiau. Bakstelėkite peržiūrą, kad atidengtumėte. Tik sulieja: niekas rezultatuose neslepiama ir neperkeliama.</string>
+  <string name="pack_privacy_cost">Gali klysti į abi puses, tad gali būti sulietos ir sveikatos nuotraukos (bėrimas, maitinanti mama). Nuotraukas skaito fone kraunant ir tuo metu sulėtina pilną skaitymą apie %1$d %%.</string>
+  <string name="pack_privacy_recommended">Rekomenduojama, jei naudojate greitos paieškos skydelį</string>
+  <string name="pack_how_to_add_downloads"><xliff:g id="app_name" example="Trawl">%3$s</xliff:g> niekada nesijungia prie interneto, todėl pats negali to atsisiųsti. Gaukite failą %1$s (%2$s) iš Crane AI Labs ir nukopijuokite jį į šio telefono aplanką Atsisiuntimai. Tada bakstelėkite Įdiegti: <xliff:g id="app_name" example="Trawl">%3$s</xliff:g> patikrins failą ir jį pridės. Vėliau .zip failą galite ištrinti.</string>
+  <string name="pack_how_to_add_play">Play pristatys %1$s (%2$s), kai bakstelėsite Įdiegti. Daugiau nieko daryti nereikia.</string>
+  <string name="notif_channel_name">Susipažinimas su telefonu</string>
+  <string name="notif_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mokosi jūsų telefono</string>
+  <string name="notif_getting_ready">Ruošiamasi…</string>
+  <string name="notif_reading_photo">Skaitoma nuotrauka</string>
+  <string name="notif_reading_screenshot">Skaitoma ekrano kopija</string>
+  <string name="notif_reading_video">Skaitomas vaizdo įrašas</string>
+  <string name="notif_reading_document">Skaitomas dokumentas</string>
+  <string name="notif_reading_recording">Skaitomas įrašas</string>
+  <string name="notif_reading_file">Skaitomas failas</string>
+  <string name="notif_waiting_polite">Laukia, kol naudojatės telefonu</string>
+  <string name="notif_waiting_other_app">Laukia, kol naudojate kitą programėlę</string>
+  <string name="chip_label_action">%1$s  ·  %2$s</string>
+  <string name="a11y_description_note">%1$s. %2$s</string>
+  <string name="meter_a11y_extra">%1$s %2$s.</string>
+  <string name="message_then_sentence">%1$s %2$s</string>
+  <string name="index_opening_title">Atidaromas indeksas</string>
+  <string name="index_opening_detail">Rezultatai pasirodys, kai indeksas bus paruoštas.</string>
+  <string name="open_problem_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> negalėjo atidaryti indekso; bandoma vėl</string>
+  <string name="open_problem_busy">Jį naudoja kita užduotis. Netrukus bandys dar kartą.</string>
+  <string name="open_problem_storage_full">Telefono atmintis pilna. Netrukus bandys dar kartą.</string>
+  <string name="open_problem_io">Telefonas negalėjo jo perskaityti. Netrukus bandys dar kartą.</string>
+  <string name="open_problem_memory">Telefonui trūksta atminties. Netrukus bandys dar kartą.</string>
+  <string name="open_problem_other">Netrukus bandys dar kartą.</string>
+  <string name="open_problem_detail">Jūsų ankstesni rezultatai saugūs ir niekas neištrinta. Jis pabandys pats arba bakstelėkite Bandyti dar kartą.</string>
+  <string name="keep_action">Tęsti mokymąsi dabar</string>
+  <string name="keep_action_hint">Laiko ekraną įjungtą ir pritemdytą, kad <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> galėtų mokytis, kai nesinaudojate telefonu. Geriausia su įkrovikliu. Telefonas tuo metu lieka atrakintas, tad darykite tai tik patikimoje vietoje.</string>
+  <string name="keep_heading"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mokosi jūsų failų</string>
+  <string name="keep_counts">Suprasta %1$s iš %2$s failų</string>
+  <string name="keep_time_left">Liko laiko: %1$s</string>
+  <string name="keep_time_unknown">Skaičiuojama, kiek tai užtruks</string>
+  <string name="keep_charging">Kraunama</string>
+  <string name="keep_on_battery">Nekraunama. Su įkrovikliu vyksta greičiau.</string>
+  <string name="keep_unlocked">Ekranas lieka įjungtas, o telefonas atrakintas, kol <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> mokosi. Palikite jį tik patikimoje vietoje.</string>
+  <string name="keep_tap_to_stop">Bakstelėkite bet kur, kad sustabdytumėte</string>
+  <string name="keep_stop_done_title">Viskas atlikta</string>
+  <string name="keep_stop_done"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> išmoko visus jūsų failus. Paieška dabar juos pažįsta.</string>
+  <string name="keep_stop_battery_title">Sustabdyta: senka baterija</string>
+  <string name="keep_stop_battery">Baterijos liko mažiau nei 20 procentų. Prijunkite įkroviklį ir vėl paleiskite iš eigos ekrano.</string>
+  <string name="keep_stop_hot_title">Sustabdyta: telefonas šiltas</string>
+  <string name="keep_stop_hot">Telefonas per daug sušilo, todėl <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> sustojo, kad jis atvėstų. Galite pradėti vėl vėliau.</string>
+  <string name="keep_stop_unplugged_title">Sustabdyta: įkroviklis atjungtas</string>
+  <string name="keep_stop_unplugged">Vėl prijunkite įkroviklį ir paleiskite iš eigos ekrano.</string>
+  <string name="keep_stop_charger_title">Laukiama įkroviklio</string>
+  <string name="keep_stop_charger">Su baterija <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> atlieka tik lengvąjį darbą ir jis jau baigtas. Prijunkite įkroviklį ir pradėkite vėl.</string>
+  <string name="keep_stop_paused_title">Sustabdyta: mokymasis pristabdytas</string>
+  <string name="keep_stop_paused">Atidarykite eigos ekraną programėlėje <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, kad sužinotumėte priežastį ir tęstumėte.</string>
+  <string name="keep_screen_will_sleep">Ekranas dabar pats išsijungs kaip įprasta.</string>
+  <string name="keep_close">Uždaryti</string>
+  <string name="section_photos_videos_count">Nuotraukos ir vaizdo įrašai (%1$d)</string>
+  <string name="scope_add_files">Pridėti failus</string>
+  <string name="scope_added_files_one">Pridėtas 1 aplankas iš pasirinktų failų</string>
+  <string name="scope_added_files_many">Pridėta aplankų iš pasirinktų failų: %1$d</string>
+  <string name="scope_added_files_partial">Pridėta aplankų: %1$d; praleista nepalaikomų ar debesijos failų: %2$d.</string>
+  <string name="scope_add_files_bad">Nepavyko perskaityti aplanko šiems failams. Pasirinkite failus, saugomus šiame įrenginyje, o ne tik debesijoje.</string>
+  <string name="action_more_for_file">Daugiau veiksmų failui %1$s</string>
+  <string name="action_open_containing_folder">Atidaryti talpinantį aplanką</string>
+  <string name="action_copy_file_path">Kopijuoti failo kelią</string>
+  <string name="action_open_with">Atidaryti naudojant…</string>
+  <string name="snack_path_copied">Failo kelias nukopijuotas</string>
+  <string name="snack_no_folder_app">Nerasta failų tvarkyklės programėlė šiam aplankui atidaryti.</string>
+  <string name="report_copy">Kopijuoti ataskaitą</string>
+  <string name="report_copied">Ataskaita nukopijuota</string>
+  <string name="player_play">Leisti</string>
+  <string name="player_pause">Pristabdyti</string>
+  <string name="player_rewind_10">Atgal 10 sekundžių</string>
+  <string name="player_forward_10">Pirmyn 10 sekundžių</string>
+  <string name="player_jump_match">Pereiti prie %1$s</string>
+  <string name="player_open_external">Atidaryti programėlėje</string>
+  <string name="player_error">Šio failo čia nepavyko paleisti.</string>
+  <string name="player_loading">Įkeliamas atkūrimas…</string>
+  <string name="player_seek_position">Atkūrimo vieta</string>
+  <string name="action_preview">Peržiūra</string>
+  <string name="action_show_preview">Rodyti peržiūrą</string>
+  <string name="preview_loading">Įkeliama peržiūra…</string>
+  <string name="preview_unavailable">Šio failo peržiūra negalima.</string>
+  <string name="preview_empty">Šis failas tuščias.</string>
+  <string name="preview_truncated">Rodoma pirmųjų %1$d eilučių</string>
+  <string name="preview_bytes_truncated">Rodoma šio failo pradžia</string>
+  <string name="preview_rows_cols">Eilutės: %1$d · Stulpeliai: %2$d</string>
+  <string name="lock_title"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> užrakinta</string>
+  <string name="lock_body">Atrakinkite telefono piršto atspaudu, veidu, PIN kodu ar piešiniu.</string>
+  <string name="lock_button">Atrakinti</string>
+  <string name="quick_device_locked">Atrakinkite telefoną, kad galėtumėte ieškoti.</string>
+  <string name="lock_prompt_title">Atrakinti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="lock_prompt_subtitle">Naudokite telefono ekrano užraktą</string>
+  <string name="settings_section_privacy">Privatumas</string>
+  <string name="privacy_lock_title">Užrakinti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="privacy_lock_hint">Prieš ką nors rodant prašyti piršto atspaudo, veido, PIN kodo ar piešinio.</string>
+  <string name="privacy_lock_needs_screen_lock">Pirmiausia nustatykite telefono ekrano užraktą (Nustatymai, Sauga). <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> naudoja tą patį atrakinimą.</string>
+  <string name="privacy_lock_on_prompt">Įjungti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> užraktą</string>
+  <string name="privacy_lock_off_prompt">Išjungti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> užraktą</string>
+  <string name="privacy_lock_after_title">Vėl užrakinti po</string>
+  <string name="privacy_lock_after_now">Kiekvieną kartą</string>
+  <string name="privacy_lock_after_minutes">%1$d min.</string>
+  <string name="privacy_lock_after_hint">Kiek laiko <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gali būti fone, kol vėl paprašys atrakinti. Taip pat užsirakina išjungus ekraną.</string>
+  <string name="privacy_recents_title">Slėpti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> naujausiose programėlėse</string>
+  <string name="privacy_recents_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> kortelė naujausių programėlių sąraše bus tuščia. Kompromisas: <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ekrano kopijos taip pat bus blokuojamos.</string>
+  <string name="privacy_show_title">Rodyti jautrius rezultatus</string>
+  <string name="privacy_show_hint">Išjungta: jautriais pažymėti failai ir failai privačiuose aplankuose nerodomi rezultatuose bei greitajame skydelyje, kol jų neatrakinate.</string>
+  <string name="privacy_show_prompt">Rodyti jautrius rezultatus</string>
+  <string name="privacy_pin_note">Kiekvienas, žinantis jūsų telefono PIN kodą, gali atskleisti jautrius rezultatus. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> neturi atskiro PIN kodo.</string>
+  <string name="privacy_no_screen_lock_note">Jūsų telefonas neturi ekrano užrakto, tad bet kas, jį laikantis, gali atidaryti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ir matyti viską. Nustatykite ekrano užraktą apsaugai.</string>
+  <string name="privacy_folders_title">Privatūs aplankai</string>
+  <string name="privacy_folders_hint">Viskas privačiame aplanke laikoma jautriu. Skirtingai nei neįtraukti aplankai, jis vis tiek skaitomas, tad atrakinę galėsite jame ieškoti.</string>
+  <string name="privacy_folders_empty">Privačių aplankų nėra.</string>
+  <string name="privacy_folders_add">Pridėti privatų aplanką</string>
+  <string name="privacy_folders_bad">Šio aplanko negalima pažymėti privačiu. Pasirinkite aplanką pagrindinėje telefono atmintyje.</string>
+  <string name="privacy_folders_remove">Nebelaikyti %1$s privačiu</string>
+  <string name="privacy_folders_remove_prompt">Panaikinti privataus aplanko žymą</string>
+  <string name="onb_lock_title">Užrakinti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> (nebūtina)</string>
+  <string name="onb_lock_body"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> gali prašyti jūsų telefono piršto atspaudo, veido, PIN kodo ar piešinio prieš ką nors rodydamas, kad kitas žmogus negalėtų ieškoti jūsų telefone. Tai galite pakeisti Nustatymuose.</string>
+  <string name="onb_lock_action">Įjungti užraktą</string>
+  <string name="onb_lock_on">Užraktas įjungtas</string>
+  <string name="onb_lock_no_screen_lock">Jūsų telefonas dar neturi ekrano užrakto. Norėdami tai naudoti, nustatykite jį telefono nustatymuose.</string>
+  <string name="privacy_hidden_chip">Paslėpta: %1$d</string>
+  <string name="privacy_hidden_action">Rodyti</string>
+  <plurals name="privacy_hidden_chip_description">
+    <item quantity="one">Paslėptas %1$d jautrus rezultatas. Dukart bakstelėkite, kad atrakintumėte ir parodytumėte.</item>
+    <item quantity="few">Paslėpti %1$d jautrūs rezultatai. Dukart bakstelėkite, kad atrakintumėte ir parodytumėte.</item>
+    <item quantity="other">Paslėpta %1$d jautrių rezultatų. Dukart bakstelėkite, kad atrakintumėte ir parodytumėte.</item>
+  </plurals>
+  <string name="privacy_shown_chip">Jautrūs rezultatai rodomi</string>
+  <string name="privacy_shown_action">Slėpti</string>
+  <string name="privacy_reveal_title">Rodyti jautrius rezultatus</string>
+  <string name="privacy_reveal_subtitle">Naudokite telefono ekrano užraktą</string>
+  <string name="action_mark_sensitive">Pažymėti jautriu</string>
+  <string name="action_unmark_sensitive">Ne jautrus</string>
+  <string name="snack_marked_sensitive">Pažymėta jautriu. Dabar paslėpta iš rezultatų.</string>
+  <string name="snack_unmarked_sensitive">Nebėra jautrus.</string>
+  <string name="sensitive_share_title">Bendrinti jautrų elementą?</string>
+  <string name="sensitive_share_body">Pažymėjote tai kaip jautrų. Gavėjas galės jį išsaugoti ir persiųsti kitiems.</string>
+  <string name="sensitive_share_confirm">Bendrinti</string>
+  <string name="sensitive_copy_title">Kopijuoti jautrų elementą?</string>
+  <string name="sensitive_copy_body">Pažymėjote tai kaip jautrų. Viskas, kur jį įklijuosite, gaus patį failą.</string>
+  <string name="sensitive_copy_confirm">Kopijuoti</string>
+  <string name="sensitive_cancel">Atšaukti</string>
+  <string name="settings_section_previews">Peržiūros</string>
+  <string name="settings_blur_title">Sulieti galimai privačias peržiūras</string>
+  <string name="settings_blur_hint">Automatinė funkcija, todėl gali klysti. Suliejamas tik mažas paveikslėlis; failas vis tiek randamas. Bakstelėkite akį, kad parodytumėte.</string>
+  <string name="settings_blur_panel_title">Sulieti greitoje paieškoje</string>
+  <string name="settings_blur_panel_hint">Automatinė funkcija, todėl gali klysti. Čia įjungta pagal numatytuosius nustatymus, nes skydelis atsidaro virš kitų programėlių. Norint pamatyti nuotrauką, telefonas turi būti atrakintas.</string>
+  <string name="settings_blur_needs_pack">Reikalingas žemiau esantis papildinys „Sulieti galimai privačias peržiūras“. Kol jis nepridėtas, niekas nesuliejama.</string>
+  <string name="action_show_picture">Rodyti nuotrauką</string>
+  <string name="preview_hidden">peržiūra paslėpta, gali būti privati</string>
+  <string name="preview_checking">peržiūra paslėpta, kol tikrinama</string>
+  <string name="quick_unlock_to_show">Atrakinkite telefoną, kad pamatytumėte šią nuotrauką.</string>
+  <string name="quick_name">Greita paieška</string>
+  <string name="quick_shortcut_long">Greita jūsų failų paieška</string>
+  <string name="quick_widget_hint">Ieškoti failų</string>
+  <string name="quick_widget_description">Paieškos juosta, atidaranti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> greitą paiešką virš naudojamos programėlės.</string>
+  <string name="quick_hint">Ieškoti failų</string>
+  <string name="quick_close">Uždaryti greitą paiešką</string>
+  <string name="quick_clear">Išvalyti</string>
+  <string name="quick_nothing">Nieko nerasta pagal „%1$s“.</string>
+  <string name="quick_nothing_incomplete"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dar mokosi jūsų failų, todėl tai gali pasikeisti.</string>
+  <string name="quick_not_set_up"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> dar neperskaitė jūsų failų. Atidarykite <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>, kad pradėtumėte.</string>
+  <string name="quick_open_findr">Atidaryti <xliff:g id="app_name" example="Trawl">%1$s</xliff:g></string>
+  <string name="quick_still_meaning">Ieškoma pagal prasmę…</string>
+  <string name="quick_copied">Nukopijuota. Įklijuokite pokalbyje.</string>
+  <string name="quick_copy_failed">Nepavyko nukopijuoti šio failo.</string>
+  <string name="quick_no_app">Nė viena programėlė negali atidaryti šio failo.</string>
+  <string name="quick_add_tile_title">Pridėti Greitą paiešką prie sparčiųjų nustatymų?</string>
+  <string name="quick_add_tile_body">Tada galėsite ieškoti failų iš bet kurios programėlės dviem brūkštelėjimais.</string>
+  <string name="quick_add_tile_yes">Pridėti plytelę</string>
+  <string name="quick_add_tile_no">Ne dabar</string>
+  <string name="quick_widget_hint_expanded">Ieškoti nuotraukų, PDF, balso…</string>
+  <string name="quick_widget_chip_photos">Nuotraukos</string>
+  <string name="quick_widget_chip_docs">PDF</string>
+  <string name="quick_widget_chip_screens">Ekranai</string>
+  <string name="quick_widget_chip_voice">Balsas</string>
+  <string name="quick_widget_chip_video">Vaizdas</string>
+  <string name="quick_full_app">Visa programėlė</string>
+  <string name="quick_settings_card_title">Ieškokite iš pagrindinio ekrano</string>
+  <string name="quick_settings_card_body">Pridėkite paieškos juostą prie pagrindinio ekrano, kad rastumėte nuotraukas, kvitus ir užrašus iš bet kurios programėlės.</string>
+  <string name="quick_settings_add_widget">Pridėti prie pagrindinio ekrano</string>
+  <string name="quick_settings_add_tile">Pridėti sparčiųjų nustatymų plytelę</string>
+  <string name="quick_settings_pin_manual_hint">Ilgai paspauskite pagrindinį ekraną, atidarykite Valdikliai ir pasirinkite <xliff:g id="app_name" example="Trawl">%1$s</xliff:g>.</string>
+  <string name="quick_settings_widget_requested">Patikrinkite pagrindinį ekraną, kad padėtumėte paieškos juostą.</string>
+  <string name="quick_settings_tile_added">Greitos paieškos plytelė pridėta.</string>
+  <string name="quick_share_action">Bendrinti</string>
+  <string name="quick_calc_label">Rezultatas</string>
+  <string name="quick_calc_copy">Kopijuoti</string>
+  <string name="quick_calc_copied">Nukopijuota</string>
+  <string name="settings_storage_remove_named">Pašalinti <xliff:g id="item" example="Speech pack">%1$s</xliff:g></string>
+  <string name="licences_show_named">Rodyti visą <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> tekstą</string>
+  <string name="licences_hide_named">Slėpti visą <xliff:g id="licence" example="Apache License 2.0">%1$s</xliff:g> tekstą</string>
+  <string name="sheet_error_word">Problema</string>
+  <string name="action_find_similar">Rasti panašias</string>
+  <string name="action_find_similar_help">Rasti panašias rodo nuotraukas, kurios atrodo panašiai į šią.</string>
+  <string name="similar_chip">Panašu į %1$s</string>
+  <string name="similar_remove">Nebieškoti panašių</string>
+  <string name="similar_nothing_body">Niekas jūsų failuose kol kas nepanašu į %1$s.</string>
+  <string name="sort_best">Geriausias atitikmuo</string>
+  <string name="sort_newest">Keitimo data (naujausi)</string>
+  <string name="sort_oldest">Keitimo data (seniausi)</string>
+  <string name="sort_created_newest">Sukūrimo data (naujausi)</string>
+  <string name="sort_created_oldest">Sukūrimo data (seniausi)</string>
+  <string name="sort_largest">Didžiausi</string>
+  <string name="sort_smallest">Mažiausi</string>
+  <string name="sort_name">Nuo A iki Ž</string>
+  <string name="sort_chip_best">Atitikmuo</string>
+  <string name="sort_chip_newest">Naujausi</string>
+  <string name="sort_chip_oldest">Seniausi</string>
+  <string name="sort_chip_created_newest">Sukurta</string>
+  <string name="sort_chip_created_oldest">Sukurta</string>
+  <string name="sort_chip_largest">Didžiausi</string>
+  <string name="sort_chip_smallest">Mažiausi</string>
+  <string name="sort_chip_name">Pavadinimas</string>
+  <string name="sort_group">Rikiuoti pagal</string>
+  <string name="subtype_group">Failo tipas</string>
+  <string name="subtype_all">Visi tipai</string>
+  <string name="subtype_remove">Pašalinti failo tipo filtrą</string>
+  <string name="subtype_spreadsheet_menu">Excel ir CSV (.xlsx, .csv)</string>
+  <string name="subtype_text_menu">Tekstas ir Markdown (.txt, .md)</string>
+  <string name="subtype_text_chip">Tekstas / MD</string>
+  <string name="subtype_code_menu">Kodas ir duomenys (.json, .xml, …)</string>
+  <string name="subtype_code_chip">Kodas / duomenys</string>
+  <string name="view_mode_group">Rodinio režimas</string>
+  <string name="view_grid">Tinklelis</string>
+  <string name="view_list">Sąrašas</string>
+  <string name="label_modified_short">Keista %1$s</string>
+  <string name="label_created_short">Sukurta %1$s</string>
+  <string name="date_any_time">Data</string>
+  <string name="date_group">Data</string>
+  <string name="date_today">Šiandien</string>
+  <string name="date_yesterday">Vakar</string>
+  <string name="date_this_week">Šią savaitę</string>
+  <string name="date_last_week">Praėjusią savaitę</string>
+  <string name="date_this_month">Šį mėnesį</string>
+  <string name="date_last_month">Praėjusį mėnesį</string>
+  <string name="date_this_year">Šiemet</string>
+  <string name="date_last_year">Pernai</string>
+  <string name="date_weekend">Praėjusį savaitgalį</string>
+  <string name="date_last_night">Praėjusią naktį</string>
+  <string name="date_this_morning">Šįryt</string>
+  <string name="date_this_afternoon">Šią popietę</string>
+  <string name="date_this_evening">Šįvakar</string>
+  <string name="date_yesterday_morning">Vakar ryte</string>
+  <string name="date_yesterday_afternoon">Vakar popiet</string>
+  <string name="date_yesterday_evening">Vakar vakare</string>
+  <string name="date_pick_range">Pasirinkti datas…</string>
+  <string name="date_range">%1$s – %2$s</string>
+  <string name="date_remove">Pašalinti datos filtrą</string>
+  <string name="date_from_words">%1$s, iš jūsų paieškos žodžių</string>
+  <string name="date_picker_title">Pasirinkite pirmą ir paskutinę dieną</string>
+  <string name="date_picker_ok">Taikyti</string>
+  <plurals name="date_past_days">
+    <item quantity="one">Pastaroji %d diena</item>
+    <item quantity="few">Pastarosios %d dienos</item>
+    <item quantity="other">Pastarosios %d dienų</item>
+  </plurals>
+  <plurals name="date_past_weeks">
+    <item quantity="one">Pastaroji %d savaitė</item>
+    <item quantity="few">Pastarosios %d savaitės</item>
+    <item quantity="other">Pastarosios %d savaičių</item>
+  </plurals>
+  <plurals name="date_past_months">
+    <item quantity="one">Pastarasis %d mėnuo</item>
+    <item quantity="few">Pastarieji %d mėnesiai</item>
+    <item quantity="other">Pastarieji %d mėnesių</item>
+  </plurals>
+  <plurals name="date_past_years">
+    <item quantity="one">Pastarieji %d metai</item>
+    <item quantity="few">Pastarieji %d metai</item>
+    <item quantity="other">Pastarieji %d metų</item>
+  </plurals>
+  <plurals name="date_ago_days">
+    <item quantity="one">Prieš %d dieną</item>
+    <item quantity="few">Prieš %d dienas</item>
+    <item quantity="other">Prieš %d dienų</item>
+  </plurals>
+  <plurals name="date_ago_weeks">
+    <item quantity="one">Prieš %d savaitę</item>
+    <item quantity="few">Prieš %d savaites</item>
+    <item quantity="other">Prieš %d savaičių</item>
+  </plurals>
+  <plurals name="date_ago_months">
+    <item quantity="one">Prieš %d mėnesį</item>
+    <item quantity="few">Prieš %d mėnesius</item>
+    <item quantity="other">Prieš %d mėnesių</item>
+  </plurals>
+  <plurals name="date_ago_years">
+    <item quantity="one">Prieš %d metus</item>
+    <item quantity="few">Prieš %d metus</item>
+    <item quantity="other">Prieš %d metų</item>
+  </plurals>
+  <string name="action_select">Pasirinkti</string>
+  <plurals name="select_count">
+    <item quantity="one">Pasirinkta: %d</item>
+    <item quantity="few">Pasirinkta: %d</item>
+    <item quantity="other">Pasirinkta: %d</item>
+  </plurals>
+  <string name="select_all">Pasirinkti visus</string>
+  <string name="select_none">Nieko nepasirinkti</string>
+  <string name="select_exit">Baigti pasirinkimą</string>
+  <string name="select_share_limit">Vienu metu galite bendrinti iki %d failų.</string>
+  <string name="sensitive_share_body_many">Kai kurie iš jų pažymėti kaip jautrūs. Gavėjas galės juos išsaugoti ir persiųsti kitiems.</string>
+  <string name="sensitive_copy_body_many">Kai kurie iš jų pažymėti kaip jautrūs. Viskas, kur juos įklijuosite, gaus pačius failus.</string>
+  <string name="snack_marked_sensitive_many">Pažymėta kaip jautrūs. Dabar jie paslėpti iš rezultatų.</string>
+  <string name="snack_unmarked_sensitive_many">Žymos panaikintos. Jie vėl gali būti rodomi rezultatuose.</string>
+  <string name="nothing_in_dates">Laikotarpyje %1$s nieko nerasta. Pabandykite kitą datą.</string>
+  <string name="pack_speech_lg_name">Kalba lugandų kalba</string>
+  <string name="pack_speech_nyn_name">Kalba runjankolės kalba</string>
+  <string name="pack_speech_ach_name">Kalba ačolių kalba</string>
+  <string name="pack_speech_sw_name">Kalba suahilių kalba</string>
+  <string name="pack_speech_xog_name">Kalba lusogos kalba (beta)</string>
+  <string name="speech_language_lg">Lugandų</string>
+  <string name="speech_language_nyn">Runjankolės</string>
+  <string name="speech_language_ach">Ačolių</string>
+  <string name="speech_language_sw">Suahilių</string>
+  <string name="speech_language_xog">Lusogos</string>
+  <string name="pack_speech_language_benefit">Randa, kas pasakyta balso žinutėse ir vaizdo įrašuose (%1$s), kurių anglų kalbos paieška negali perskaityti. Mūsų testuose tinkama balso žinutė buvo pirma %2$d %% atvejų, palyginti su %3$d %% be jos.</string>
+  <string name="pack_speech_language_cost">Ne anglišką kalbą skaito antrą kartą, todėl šie failai skaitomi ilgiau, ir rezultatas nėra tobulas: tikėkitės kelių klaidingų žodžių. Anglų kalba skaitoma lygiai taip pat kaip anksčiau. Vienu metu viena kalba; papildomą atmintį naudoja tik dirbdama.</string>
+  <string name="switch_on">Įjungta</string>
+  <string name="switch_off">Išjungta</string>
+  <string name="language_title">Pasirinkite kalbą</string>
+  <string name="language_intro"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> ekranai bus šia kalba. Vėliau tai galėsite pakeisti Nustatymuose.</string>
+  <string name="language_system">Telefono kalba</string>
+  <string name="language_system_hint">Atitinka jūsų telefono nustatymus</string>
+  <string name="language_preview">Peržiūra</string>
+  <string name="settings_language">Kalba</string>
+  <plurals name="search_status_so_far">
+    <item quantity="one">Kol kas %1$d · prasmė po akimirkos</item>
+    <item quantity="few">Kol kas %1$d · prasmė po akimirkos</item>
+    <item quantity="other">Kol kas %1$d · prasmė po akimirkos</item>
+  </plurals>
+  <string name="search_status_words">Žodžiai dabar · prasmė po akimirkos</string>
+  <plurals name="search_status_found">
+    <item quantity="one">Rasta: %1$d</item>
+    <item quantity="few">Rasta: %1$d</item>
+    <item quantity="other">Rasta: %1$d</item>
+  </plurals>
+  <string name="action_share_file">Bendrinti %1$s</string>
+  <string name="action_copy_file">Kopijuoti %1$s</string>
+  <string name="preview_hidden_words">Atrodo privatu · bakstelėkite, kad pamatytumėte</string>
+  <string name="preview_checking_words">Tikrinama · bakstelėkite, kad pamatytumėte</string>
+  <string name="filter_group">Kuriuos failus rodyti</string>
+  <string name="typing_learning">Dar mokosi: %1$s iš %2$s · gali atsirasti daugiau rezultatų</string>
+  <string name="typing_learning_charger">Dar mokosi: %1$s iš %2$s · likusi dalis kraunant</string>
+  <string name="typing_learning_paused">Kol kas išmokta %1$s iš %2$s · gali atsirasti daugiau rezultatų</string>
+  <string name="settings_colours">Spalvos</string>
+  <string name="colours_sunlight">Saulės šviesa</string>
+  <string name="colours_sunlight_hint">Šiltas popierius ir viena geltona, lengva skaityti ryškioje saulėje.</string>
+  <string name="colours_wallpaper">Ekrano fono spalvos</string>
+  <string name="colours_wallpaper_hint">Perima spalvas iš jūsų ekrano fono ir keičiasi kartu su juo.</string>
+  <string name="settings_brightness">Šviesi arba tamsi</string>
+  <string name="strip_group">Vaizdo įrašo kadrai aplink %1$s</string>
+  <string name="strip_open_at">Atidaryti vaizdo įrašą ties %1$s</string>
+  <string name="strip_open_at_match">Atidaryti vaizdo įrašą ties %1$s, atitikimo vietoje</string>
+  <string name="strip_peek_label">Rodyti kadrus aplink šią akimirką</string>
+  <string name="strip_peek_around">Aplink %1$s</string>
+  <string name="strip_peek_hint">Bakstelėkite paveikslėlį, kad atidarytumėte vaizdo įrašą toje vietoje.</string>
+</resources>

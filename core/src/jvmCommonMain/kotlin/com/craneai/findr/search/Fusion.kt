@@ -35,7 +35,31 @@ object Fusion {
   const val NAME_BONUS = PHRASE_BONUS
   /** A file whose words cover at least this share of the query's words qualifies even with no meaning match. */
   const val MIN_COVERAGE = 0.5
+  /**
+   * Relaxed meaning z-threshold used ONLY when paired with >= 2 distinct lexical keyword matches on a long
+   * conversational query (5+ terms), rescuing filler-diluted embeddings without admitting pure noise.
+   */
+  const val JOINT_Z_GATE = 1.5
   const val STRONG_RATIO = 0.5
+  /**
+   * Minimum share of query terms required to qualify lexically without a meaning hit.
+   * Preserves exact 0.50 behavior for all 1-6 term queries; uses a flat 3-term content quorum
+   * for long conversational and unpunctuated run-on sentences (7+ terms) so rambling clauses do not
+   * disqualify a file that matches 3 distinct content words.
+   */
+  fun minCoverageFor(termCount: Int): Double {
+    if (termCount <= 6) return MIN_COVERAGE
+    val minMatched = 3
+    return (minMatched.toDouble() - 1e-6) / termCount.toDouble()
+  }
+
+  /**
+   * Normalizes lexical coverage for scoring on long queries (> 6 terms) so 3-6 exact keyword matches
+   * in a verbose sentence carry full lexical weight instead of collapsing under `coverage^1.5`.
+   * Identical to raw [coverage] for all 1-6 term queries.
+   */
+  fun effectiveCoverage(coverage: Double, termCount: Int): Double =
+    if (termCount <= 6) coverage else minOf(1.0, (coverage * termCount.toDouble()) / 6.0)
   /**
    * Exact-form minimal-pair tie-breaker: added when a query has both exact lossless (`fts`) and folded-only
    * (`fts_fold`) candidates so exact forms (`всё`, `café`, `ọmọ`, `كِتَابٌ`) always outrank folded counterparts
@@ -56,6 +80,42 @@ object Fusion {
   )
 
   /**
+   * Non-penalizing conversational filler & major-language grammar glue for long sentences (`6+` raw words).
+   * NEVER stripped from [terms]: every word stays searchable in FTS5, eligible for exact-phrase bonus (`+2.0`),
+   * and highlighted in snippets when it actually appears in a file or image OCR. Used strictly by [coreTermIndices]
+   * so absent conversational fluff in rambling run-on queries never penalizes coverage or quorum.
+   */
+  private val LONG_SENTENCE_GLUE = setOf(
+    // English conversational & run-on narrative phrasing
+    "am", "can", "could", "would", "should", "will", "have", "has", "had", "been", "being",
+    "do", "does", "did", "just", "really", "please", "trying", "looking", "remember", "want",
+    "need", "help", "locate", "pull", "check", "sent", "saved", "taken", "took", "still",
+    "very", "also", "there", "here", "into", "their", "your", "our", "they", "them", "we",
+    "us", "you", "he", "she", "him", "her", "his", "someone", "something", "up", "if", "by",
+    "as", "so", "but", "not", "while", "during", "through", "pretty", "funny", "snapshot",
+    "paper", "letter", "email", "emailed", "phone", "note",
+    "think", "thought", "maybe", "probably", "actually", "basically", "because", "before",
+    "after", "then", "than", "like", "around", "went", "going", "gave", "give", "told",
+    "tell", "said", "say", "know", "knew", "got", "get", "getting", "made", "make", "making",
+    "came", "come", "put", "kept", "stored", "thing", "things", "stuff", "anything",
+    "everything", "somehow", "somewhere", "whatever", "received", "opened", "all", "right",
+    "out", "down", "over", "back", "ago", "hey", "believe", "printout",
+    // French grammar & conversational glue
+    "je", "tu", "il", "elle", "nous", "vous", "ils", "elles", "cherche", "vraiment", "pour",
+    "mon", "ma", "mes", "ton", "ta", "tes", "son", "sa", "ses", "du", "de", "la", "le", "les",
+    "des", "au", "aux", "qui", "que", "un", "une", "dans", "sur", "avec", "est", "ete", "été",
+    "avoir", "etre", "être", "ce", "cette", "ces", "mois", "payee", "payée",
+    // Spanish grammar & conversational glue
+    "estoy", "buscando", "el", "los", "las", "del", "mi", "mis", "su", "unos", "unas",
+    "donde", "dónde", "para", "con", "por", "en", "aparece", "sobre",
+    // Arabic grammar & conversational glue
+    "أريد", "اريد", "أن", "ان", "أجد", "اجد", "في", "من", "على", "مع", "إلى", "الى", "عن",
+    "هذا", "هذه", "التي", "الذي", "الخاصة", "يوم",
+    // Swahili conversational glue
+    "tafadhali", "nitafutie", "ile", "hii", "hizo", "ya", "kwa", "wa", "na", "la", "za", "katika", "ni",
+  )
+
+  /**
    * The query's content words: lower-cased, split on anything that is not a letter or digit, words of two letters
    * or more, no stopwords (English ones and the Luganda and Swahili grammar words of [LocalStopwords]), no repeats, in order.
    * (Unlike Python's `\w`, an underscore splits: file names such as `IMG_2026_receipt` are indexed that way by FTS5's unicode61
@@ -69,6 +129,21 @@ object Fusion {
     return words.filter {
       it.length >= 2 && it !in STOPWORDS && it !in LocalStopwords.WORDS && it !in LocalStopwords.PICTURE_WORDS && seen.add(it)
     }
+  }
+
+  /**
+   * Indices of non-glue core content terms for long conversational and run-on queries (`rawWordCount >= 6`
+   * and `terms.size > 4`, when at least 3 core terms exist and at least 1 glue term is present).
+   * Returns empty set for short queries or when no glue terms exist, keeping short queries 100% unchanged
+   * while ensuring zero words are ever forfeited from FTS5, exact-phrase bonus, or snippet highlighting.
+   */
+  fun coreTermIndices(terms: List<String>, rawWordCount: Int): Set<Int> {
+    if (rawWordCount < 6 || terms.size <= 4) return emptySet()
+    val core = HashSet<Int>(terms.size)
+    for (i in terms.indices) {
+      if (terms[i] !in LONG_SENTENCE_GLUE) core += i
+    }
+    return if (core.size in 3 until terms.size) core else emptySet()
   }
 
   /**

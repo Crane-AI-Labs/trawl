@@ -481,12 +481,58 @@ class VectorFile private constructor(
         c = dirty.nextSetBit(c + 1)
       }
     }
+    writeChunkCrcs()
     dirty.clear()
     open = false
     generation = gen
     writeHeader()
     header?.force()
     settleBarriers++
+  }
+
+  /**
+   * Verifies every chunk's live contents against its stored CRC32 checksum in the 4 KB header.
+   * Returns the list of corrupted chunk indices (empty when healthy or when no chunk CRCs were recorded yet).
+   */
+  fun verifyChunkCrcs(): List<Int> {
+    val h = header ?: return emptyList()
+    if (h.getInt(CHUNK_CRC_MAGIC_OFFSET) != CHUNK_CRC_MAGIC) return emptyList()
+    val storedCount = h.getInt(CHUNK_CRC_COUNT_OFFSET)
+    val limit = minOf(chunks.size, storedCount, MAX_HEADER_CHUNK_CRCS)
+    val bad = ArrayList<Int>()
+    for (c in 0 until limit) {
+      val expected = h.getInt(CHUNK_CRC_TABLE_OFFSET + c * 4)
+      val actual = chunkCrc(chunks[c])
+      if (actual != expected) bad += c
+    }
+    return bad
+  }
+
+  private fun writeChunkCrcs() {
+    val h = header ?: return
+    val hasExisting = h.getInt(CHUNK_CRC_MAGIC_OFFSET) == CHUNK_CRC_MAGIC
+    val prevCount = if (hasExisting) h.getInt(CHUNK_CRC_COUNT_OFFSET) else 0
+    val limit = minOf(chunks.size, MAX_HEADER_CHUNK_CRCS)
+    for (c in 0 until limit) {
+      if (!hasExisting || c >= prevCount || dirty.get(c)) {
+        h.putInt(CHUNK_CRC_TABLE_OFFSET + c * 4, chunkCrc(chunks[c]))
+      }
+    }
+    h.putInt(CHUNK_CRC_MAGIC_OFFSET, CHUNK_CRC_MAGIC)
+    h.putInt(CHUNK_CRC_COUNT_OFFSET, limit)
+  }
+
+  private fun chunkCrc(buf: MappedByteBuffer): Int {
+    val dup = buf.duplicate()
+    dup.position(0)
+    val chunkCrc = CRC32()
+    val tmp = ByteArray(65_536)
+    while (dup.hasRemaining()) {
+      val n = minOf(tmp.size, dup.remaining())
+      dup.get(tmp, 0, n)
+      chunkCrc.update(tmp, 0, n)
+    }
+    return chunkCrc.value.toInt()
   }
 
   private fun writeHeader() {
@@ -535,6 +581,12 @@ class VectorFile private constructor(
     private const val ZERO_BLOCK = 64 * 1024
     private val IS_WINDOWS = System.getProperty("os.name").orEmpty().startsWith("Windows", ignoreCase = true)
     private val MAGIC = "FNDRVEC1".toByteArray(Charsets.US_ASCII)
+    /** Backward-compatible per-chunk CRC32 table stored in unused header bytes [64..4095] (up to 1,006 chunks = 4.12M rows). */
+    private const val CHUNK_CRC_MAGIC_OFFSET = 64
+    private const val CHUNK_CRC_COUNT_OFFSET = 68
+    private const val CHUNK_CRC_TABLE_OFFSET = 72
+    private const val CHUNK_CRC_MAGIC = 0x31435243 // "CRC1" little-endian
+    private const val MAX_HEADER_CHUNK_CRCS = (HEADER - CHUNK_CRC_TABLE_OFFSET) / 4
 
     /**
      * Explicit direct/mapped buffer unmapper via `sun.misc.Unsafe.invokeCleaner(ByteBuffer)` (JDK 9+ desktop JVMs,

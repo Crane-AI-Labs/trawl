@@ -13,19 +13,6 @@ import com.craneai.findr.index.IndexStore
  */
 object IndexAdmin {
 
-  fun configureCodeProjects(store: IndexStore, mode: CodeProjects): Boolean = store.write { db ->
-    val before = CodeProjects.of(db.text("SELECT value FROM meta WHERE key = ?", "desktop_code_projects"))
-    val reread = (before == CodeProjects.EVERYTHING) != (mode == CodeProjects.EVERYTHING)
-    db.transaction {
-      if (reread) {
-        db.run("DELETE FROM segments WHERE kind != 'name' AND file IN (SELECT id FROM files WHERE kind IN ('DOCUMENT', 'PDF') AND state NOT IN ('new', 'skipped'))")
-        db.run("UPDATE files SET state = 'searchable', detail = NULL, info = NULL, indexed_at = NULL WHERE kind IN ('DOCUMENT', 'PDF') AND state NOT IN ('new', 'skipped')")
-      }
-      db.run("INSERT INTO meta(key, value) VALUES(?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value", "desktop_code_projects", mode.id)
-    }
-    reread
-  }
-
   /** Why a file could not be read. [key] is the strings.properties key of the plain sentence. */
   enum class FailReason(val key: String) {
     TOO_BIG("fail_too_big"),
@@ -182,33 +169,6 @@ object IndexAdmin {
     }
     store.setMeta(LEGACY_WORKBOOKS_KEY, "1")
     if (n > 0) log("$n legacy Excel workbooks go back in the queue: this build reads them")
-    return n
-  }
-
-  /** The note that says the files failed by the full vector index ([rereadVectorOverflow]) went back in the queue. */
-  const val VECTOR_OVERFLOW_KEY = "vector-overflow-retry-v1"
-
-  /**
-   * Builds up to 1.0.9 kept every vector on the 1 GB heap. A library past ~265,000 vectors ran out of memory growing them, and from
-   * then on every file failed with "arraycopy: last destination index ... out of bounds" (the 12 Nov crash on a Mac). The vectors now
-   * live in a file, so those files, and the ones that failed on "Java heap space", go back in the queue once. Runs once per index; a
-   * failure here does not stop the index opening. Returns how many files went back.
-   */
-  fun rereadVectorOverflow(store: IndexStore, log: (String) -> Unit = {}): Int {
-    if (store.meta(VECTOR_OVERFLOW_KEY) != null) return 0
-    val n = try {
-      store.write { db ->
-        val where = "state = 'failed' AND (detail LIKE 'arraycopy: last destination index % out of bounds for short[%' OR detail = 'Java heap space')"
-        val count = db.long("SELECT COUNT(*) FROM files WHERE $where") ?: 0L
-        if (count > 0) db.run("UPDATE files SET state = 'searchable', detail = NULL WHERE $where")
-        count.toInt()
-      }
-    } catch (t: Throwable) {
-      log("vector overflow clean-up skipped: ${t.javaClass.simpleName}")
-      return 0
-    }
-    store.setMeta(VECTOR_OVERFLOW_KEY, "1")
-    if (n > 0) log("$n files go back in the queue: they failed when the vectors outgrew the memory")
     return n
   }
 
