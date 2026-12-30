@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+
+PackageIdentifier: CraneAILabs.Trawl
+PackageVersion: 1.4.0
+InstallerLocale: en-US
+MinimumOSVersion: 10.0.19041.0
+InstallerType: msi
+Scope: user
+UpgradeBehavior: install
+AppsAndFeaturesEntries:
+  - UpgradeCode: "{6f1d1f7e-3c0e-4a5e-9d57-2b1f5e0c7a11}"
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/Crane-AI-Labs/trawl/releases/download/v1.4.0/Trawl-1.4.0.msi
+    InstallerSha256: 1234b182c3c4bdcfa440a5f902d52edf0a25c19770c09d960c48364d0f63fb8d
+ManifestType: installer
+ManifestVersion: 1.6.0

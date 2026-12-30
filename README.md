@@ -7,7 +7,7 @@
 <h1>Trawl</h1>
 
 <p>
-  <strong>Private, offline search across your photos, documents, screenshots, voice notes, videos, and apps — by meaning, OCR, or speech, in 100 languages.</strong>
+  <strong>Private, offline search across your photos, documents, screenshots, voice notes, videos, and apps: by meaning, OCR, or speech, in 100 languages.</strong>
 </p>
 
 <p>
@@ -21,6 +21,7 @@
 <p>
   <a href="#download">Download</a> &nbsp;·&nbsp;
   <a href="#what-trawl-finds">Features</a> &nbsp;·&nbsp;
+  <a href="#supported-file-types">File Types</a> &nbsp;·&nbsp;
   <a href="#verifiable-privacy">Why Offline</a> &nbsp;·&nbsp;
   <a href="#benchmarks">Benchmarks</a> &nbsp;·&nbsp;
   <a href="#build-from-source">Build from Source</a>
@@ -36,27 +37,38 @@ https://github.com/user-attachments/assets/ccb3d680-b544-4a83-812f-eb773df30507
 
 ## What Trawl Finds
 
-Describe what is *inside* a file — even when its filename is `IMG_4821.jpg`, `Scan_004.pdf`, or `PTT-20260412-WA0008.opus`:
+Describe what is *inside* a file, even when its filename is `IMG_4821.jpg`, `Scan_004.pdf`, or `PTT-20260412-WA0008.opus`:
 
 | Capability | Example Queries | How It Works Locally |
 |---|---|---|
-| **Visual & Scene Search** | `"happy man singing"`, `"sunset by the water"`, `"the dog at the lake"` | On-device multimodal image & video-frame search with smooth 30 fps hardware video preview — no cloud tagging. |
-| **Text Inside Images & PDFs (OCR)** | `"wifi password"`, `"receipt from hardware shop"`, `"50000"` *(matches `50k` / `50,000`)* | Reads screenshots, photographed receipts, scanned PDFs, Office docs & `.xls` sheets with Apple Vision Rev3 multi-script OCR on macOS and on-device OCR across Android, Windows & Linux. |
-| **100 Languages & Dual-Layer Multilingual Search** | Russian, Arabic, French, Swahili, Japanese, Luganda, Spanish, Hindi & 92 more | **100 interface languages** with full RTL BiDi isolation plus **Schema v10 dual-layer FTS5** (exact lossless forms + folded diacritic/Cyrillic `ё`/`е`/Arabic harakat/CJK bigram recall). |
-| **Long & Run-On Conversational Queries** | `"where did I save that boarding pass from entebbe to nairobi..."` | Sub-linear content quorum, conversational glue pruning & joint semantic-lexical rescue handle long rambling queries cleanly on both Desktop and Android without false positives. |
+| **Visual & Scene Search** | `"happy man singing"`, `"sunset by the water"`, `"the dog at the lake"` | On-device multimodal image and video-frame search with smooth 30 fps hardware video preview. No cloud tagging. |
+| **Text Inside Images & PDFs (OCR)** | `"wifi password"`, `"receipt from hardware shop"`, `"50000"` *(matches `50k` / `50,000`)* | Reads screenshots, photographed receipts, scanned PDFs, Office docs, and `.xls` sheets with Apple Vision Rev3 multi-script OCR on macOS and on-device OCR across Android, Windows, and Linux. |
+| **100 Languages & Dual-Layer Multilingual Search** | Russian, Arabic, French, Swahili, Japanese, Luganda, Spanish, Hindi & 92 more | **100 interface languages** with full RTL BiDi layout plus **Schema v10 dual-layer FTS5** (lossless original text alongside script-folded recall for Cyrillic `ё`/`е`, diacritics, Arabic harakat, and CJK bigrams). |
+| **Zero-Forfeit Run-On & Natural Queries** | `"where did I save that boarding pass from entebbe to nairobi..."` | Soft-glue core weighting keeps every word active in FTS5 exact-phrase matching and highlighting (never forfeiting literal OCR phrases) while handling 6 to 35+ word conversational queries cleanly on Desktop and Android. |
 | **Spoken Words in Audio & Video** | `"meeting about the budget"`, `"school fees due Friday"` | On-device speech transcription in **English** plus optional offline packs on Desktop 1.3.0+ & Android 1.2.0+ for **5 East African languages**: Luganda, Swahili, Runyankole, Acholi, and Lusoga *(beta)*. |
-| **Clean, Organize & Virtual Topics** | Open **Clean**, **Organize**, or **Topics** | Review exact duplicates & similar photos (Desktop Grid/Stack cards + Android 50/50 Split Loupe), organize messy folders into smart collections with 1-click Undo, and browse automatic Virtual Topics. |
+| **Clean, Organize & Virtual Topics** | Open **Clean**, **Organize**, or **Topics** | Review exact duplicates and similar photos (Desktop Grid/Stack cards + Android 50/50 Split Loupe), organize messy folders into smart collections with 1-click Undo, and browse automatic Virtual Topics. |
 | **Semantic App Search & Calculator** | `type:app music production`, `18% of 450000`, `2.5 GB to MB` | Find installed apps by what they do (macOS, Windows, Linux, Android) and evaluate math or unit conversions offline. |
-| **Local AI Agents (MCP, Opt-in)** | Connect Claude Code CLI, Claude Desktop, Cursor, or local tools | Opt-in loopback-only (`127.0.0.1` / `stdio`) Model Context Protocol server in Trawl Desktop with 1-click Claude Code CLI setup, expandable agent prompt preview & per-folder allow/exclude scopes ([`skills/trawl-mcp/SKILL.md`](skills/trawl-mcp/SKILL.md)). |
+| **Local AI Agents (MCP, Opt-in)** | Connect Claude Code CLI, Claude Desktop, Cursor, or local tools | Opt-in loopback-only (`127.0.0.1` / `stdio`) Model Context Protocol server in Trawl Desktop with 1-click Claude Code CLI setup, expandable agent prompt preview, and per-folder allow/exclude scopes ([`skills/trawl-mcp/SKILL.md`](skills/trawl-mcp/SKILL.md)). |
 
-<details>
-<summary><strong>Supported file formats (241-file real-device sweep)</strong></summary>
-<br />
+---
+
+## Supported File Types
+
+Verified across a **241-file real-device format sweep** (0 crashes on damaged, truncated, or misnamed files):
+
+| Category | Read by Content (Meaning, OCR, Speech, Full Text) | Name-Only / Safe Handling |
+|---|---|---|
+| **Photos** | `JPG`/`JPEG`, `PNG`, `GIF`, `WebP`, `BMP`, `ICO`, `HEIC`, `AVIF`, `TIFF`, `JPEG 2000`, `TGA`, `PCX`, `PPM`, `JPEG XL` | Visual + OCR indexing; skips thumbnail caches, sticker packs, and tiny icons automatically. |
+| **Screenshots** | `JPEG`, `PNG` | Full OCR text extraction (including amounts, receipts, Wi-Fi passwords, and IDs) + visual search. |
+| **Video** | `MP4`, `MOV`, `M4V`, `3GP`, `3G2`, `MKV`, `WebM`, `AVI`, `FLV`, `MPEG-TS`, `WMV`, `MPEG-PS`, `OGV` | Searches keyframe visuals, on-screen text (OCR), and spoken audio; unsupported codecs fall back safely to filename. |
+| **Audio & Voice Notes** | `MP3`, `MP2`, `AAC`, `M4A`, `WAV`, `FLAC`, `OGG`, `OPUS`, `WAPTT` *(WhatsApp)*, `AMR`, `3GA`, `MKA`, `WebM`, `Speex`, `WMA`, `AC-3`, `AIFF`, `CAF`, `AU` | On-device speech transcription + sound labels (voice notes, recordings, meetings). |
+| **Documents & Office** | `PDF` *(text + scanned OCR)*, `DOCX`, `DOC`, `ODT`, `RTF`, `XLSX`, `XLS`, `ODS`, `PPTX`, `ODP`, `EPUB` | Extracts full text, tables, slides, and scanned pages; structured previews on Desktop. |
+| **Text, Web & Code** | `TXT`, `Markdown` (`.md`), `HTML`, `CSV`, `TSV`, `JSON`, `XML`, `SVG`, `VCF`, and common source code files | Indexed verbatim with exact-phrase + semantic search. |
+| **Archives, Clutter & Damaged Files** | `ZIP`, `APK` *(indexed by filename)* | Hidden folders, `.nomedia`, trash, temp/log files, and chat databases stay out of your index; corrupted files are logged and skipped without crashing. |
+
 <p align="center">
-  <img src="docs/formats.svg" width="520" alt="Chart of file formats Trawl reads by content vs filename, plus skipped clutter and graceful handling of damaged files." />
+  <img src="docs/formats.svg" width="560" alt="Chart of file formats Trawl reads by content vs filename, plus skipped clutter and graceful handling of damaged files." />
 </p>
-<p align="center"><em>Damaged or malformed files are logged and skipped without crashing. Clutter folders, thumbnails, and chat databases stay out of your index.</em></p>
-</details>
 
 ---
 
@@ -66,21 +78,21 @@ All desktop and mobile releases are free, open source, and published directly on
 
 | Platform | Download (`v1.4.0`) | Notes |
 |---|---|---|
-| **macOS** *(Apple Silicon, 13+)* | [`Trawl-1.4.0-arm64.dmg`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.4.0/Trawl-1.4.0-arm64.dmg) | Apple Vision Rev3 OCR, Full-Screen Quick Search (`⌘Space`), 100 UI languages & MCP. Right-click → **Open** on first launch if unsigned. |
-| **Windows** *(64-bit x64)* | [`Trawl-1.4.0.msi`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.4.0/Trawl-1.4.0.msi) | Unsigned release — SmartScreen → **More info** → **Run anyway**. |
+| **macOS** *(Apple Silicon, 13+)* | [`Trawl-1.4.0-arm64.dmg`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.4.0/Trawl-1.4.0-arm64.dmg) | Apple Vision Rev3 OCR, Full-Screen Quick Search (`⌘Space`), 100 UI languages & MCP. Right-click -> **Open** on first launch if unsigned. |
+| **Windows** *(64-bit x64)* | [`Trawl-1.4.0.msi`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.4.0/Trawl-1.4.0.msi) | Unsigned release: SmartScreen -> **More info** -> **Run anyway**. |
 | **Linux** *(Debian/Ubuntu x64)* | [`trawl_1.4.0_amd64.deb`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.4.0/trawl_1.4.0_amd64.deb) | `sudo apt install ./trawl_1.4.0_amd64.deb` (`ffmpeg` for video). |
-| **Android** *(64-bit, Android 11+)* | [`trawl-1.4.0.apk`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.4.0/trawl-1.4.0.apk) | Full semantic, OCR, 100 languages, Elastic Lens search bar, Clean Split Loupe, Topics, App Search, 4×2 Widget & voice-note search (`~49 MB`, 25× lower flash wear). |
-| **Android Go** *(32/64-bit, 2 GB RAM)* | [`trawl-go-1.4.0.apk`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.4.0/trawl-go-1.4.0.apk) | Lightweight dual-ABI words + OCR edition (`~27 MB`) — no model download needed. |
+| **Android** *(64-bit, Android 11+)* | [`trawl-1.4.0.apk`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.4.0/trawl-1.4.0.apk) | Full semantic, OCR, 100 languages, Elastic Lens search bar, Clean Split Loupe, Topics, App Search, 1-tap `⋮` file actions, Add files picker, 4x2 Widget & voice-note search (`~49 MB`, 25x lower flash wear). |
+| **Android Go** *(32/64-bit, 2 GB RAM)* | [`trawl-go-1.4.0.apk`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.4.0/trawl-go-1.4.0.apk) | Lightweight dual-ABI words + OCR edition (`~27 MB`). No model download needed. |
 | **Web Demo** *(Any modern browser)* | [**app.trawlsearch.com**](https://app.trawlsearch.com) | Runs locally in WebAssembly + OPFS. Zero file uploads. |
 | **iPhone (iOS)** | *In progress* | Native on-device iOS app under active development (`PrivacyInfo.xcprivacy` with "Data Not Collected"). |
 
 ### Offline Model Bundles & East African Speech Packs
 
-All AI weights are optional offline zips published in [**`models-v1`**](https://github.com/Crane-AI-Labs/trawl/releases/tag/models-v1) — drop a zip into your `Downloads` folder and Trawl verifies its signature and SHA-256 checksums locally before loading:
+All AI weights are optional offline zips published in [**`models-v1`**](https://github.com/Crane-AI-Labs/trawl/releases/tag/models-v1). Drop a zip into your `Downloads` folder and Trawl verifies its signature and SHA-256 checksums locally before loading:
 
 - **Core search bundles:**
-  - `trawl-models.zip` *(670 MB)* — Desktop & Android devices with 3 GB+ RAM.
-  - `trawl-models-lite.zip` *(304 MB)* — Android devices with 2 GB RAM.
+  - `trawl-models.zip` *(670 MB)*: Desktop & Android devices with 3 GB+ RAM.
+  - `trawl-models-lite.zip` *(304 MB)*: Android devices with 2 GB RAM.
 - **Offline East African speech packs on Desktop 1.3.0+ & Android 1.2.0+ (~101 MB each):**
   - Luganda (`trawl-speech-lg.zip`), Swahili (`trawl-speech-sw.zip`), Runyankole (`trawl-speech-nyn.zip`), Acholi (`trawl-speech-ach.zip`), and Lusoga beta (`trawl-speech-xog.zip`) on Android 1.2.0+ & Desktop 1.3.0+.
 
@@ -97,7 +109,7 @@ All AI weights are optional offline zips published in [**`models-v1`**](https://
 
 ## Verifiable Privacy
 
-Trawl doesn't ask you to trust a privacy policy — it is built so you can verify it yourself ([`PRIVACY.md`](PRIVACY.md)):
+Trawl does not ask you to trust a privacy policy; it is built so you can verify it yourself ([`PRIVACY.md`](PRIVACY.md)):
 
 - **Zero internet permission on Android:** `trawl-1.4.0.apk` and `trawl-go-1.4.0.apk` declare **zero `android.permission.INTERNET`** and **zero `QUERY_ALL_PACKAGES`**. Verify any APK yourself:
   ```bash
@@ -117,15 +129,15 @@ Measured on real consumer hardware with zero cloud assistance. Full methodology 
 |---|---|---:|---:|
 | **macOS** *(Apple M5)* | Opaque-filename corpus *(semantic, OCR, visual, speech)* | **24 / 24** | 6 / 24 *(Spotlight)* |
 | **macOS** *(Apple M5)* | Exact document keyword queries *(fair baseline)* | **6 / 6** | 6 / 6 *(Spotlight)* |
-| **Core Engine (`v1.4.0`)** | Long & run-on conversational sentences *(12–35 words, 6 languages, 0 NegFP)* | **24 / 24 (100% R@1)** | — |
+| **Core Engine (`v1.4.0`)** | Zero-forfeit run-on & literal-glue queries *(6 to 35 words, 6 languages, 0/6 NegFP)* | **26 / 26 (100% R@1)** | n/a |
 | **Android** *(Galaxy A06 & TECNO KN4)* | Semantic, OCR & spoken-word queries | **5 / 5** | 0 / 5 *(Built-in)* |
-| **Android** *(Galaxy A06, 4 GB RAM)* | Scroll smoothness (heavy frame jank) | **6.1%** *(4.1× fewer stutters)* | 25.3% *(Samsung Gallery)* |
+| **Android** *(Galaxy A06, 4 GB RAM)* | Scroll smoothness (heavy frame jank) | **6.1%** *(4.1x fewer stutters)* | 25.3% *(Samsung Gallery)* |
 
 ---
 
 ## Build from Source
 
-Requires **JDK 21** (Android SDK platform 36 for Android builds). See [`ARCHITECTURE.md`](ARCHITECTURE.md) for system internals.
+Requires **JDK 21** (Android SDK platform 36/37 for Android builds). See [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md) for system internals and development workflow.
 
 ```bash
 # Desktop (macOS / Windows / Linux)
@@ -177,4 +189,4 @@ Inspired in design philosophy by [DigUp](https://github.com/ARahim3/DigUp) (MIT)
 
 ## License
 
-Copyright 2026 **Crane AI Labs**. Open source under the [**Apache License, Version 2.0**](LICENSE) — see [`NOTICE`](NOTICE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for bundled model and library attributions.
+Copyright 2026 **Crane AI Labs**. Open source under the [**Apache License, Version 2.0**](LICENSE). See [`NOTICE`](NOTICE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for bundled model and library attributions.
