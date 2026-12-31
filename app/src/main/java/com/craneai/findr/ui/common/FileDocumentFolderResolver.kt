@@ -131,6 +131,9 @@ object FileDocumentFolderResolver {
       root.equals("home", ignoreCase = true) -> {
         if (slash <= 0) "Documents" else sanitizeRelativeFolder("Documents/${normalized.substring(0, slash)}")
       }
+      isRemovableVolumeId(root) -> {
+        if (slash <= 0) null else sanitizeRelativeFolder(normalized.substring(0, slash))
+      }
       else -> null
     }
   }
@@ -151,8 +154,22 @@ object FileDocumentFolderResolver {
       if (cleanRoot.isNotEmpty()) add("$cleanRoot/")
       addAll(PRIMARY_ROOT_PREFIXES)
     }.distinct()
-    val matchedPrefix = prefixes.firstOrNull { normalized.startsWith(it) } ?: return null
-    val rel = normalized.substring(matchedPrefix.length).trim('/')
+    val matchedPrefix = prefixes.firstOrNull { normalized.startsWith(it) }
+    val rel = if (matchedPrefix != null) {
+      normalized.substring(matchedPrefix.length).trim('/')
+    } else if (normalized.startsWith("/storage/")) {
+      // Removable SD card raw path: `/storage/<volume-id>/<folder>/<file>` (skip `/storage/emulated/` & `/storage/self/`).
+      val rest = normalized.removePrefix("/storage/")
+      val volSlash = rest.indexOf('/')
+      if (volSlash <= 0) return null
+      val volId = rest.substring(0, volSlash)
+      if (volId.equals("emulated", ignoreCase = true) || volId.equals("self", ignoreCase = true) || !isRemovableVolumeId(volId)) {
+        return null
+      }
+      rest.substring(volSlash + 1).trim('/')
+    } else {
+      return null
+    }
     if (rel.isEmpty() || hasUnsafePathSegment(rel)) return null
     val slash = rel.lastIndexOf('/')
     if (slash <= 0) return null

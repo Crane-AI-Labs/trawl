@@ -68,17 +68,27 @@ class PickerAndExternalActionsTest {
     assertEquals("Documents/Work", FileDocumentFolderResolver.relativeParentFromExternalStorageDocId("raw:/storage/emulated/0/Documents/Work/a.pdf"))
     assertEquals("Download", FileDocumentFolderResolver.relativeParentFromExternalStorageDocId("raw:/storage/emulated/0/Download/sheet.xlsx"))
 
-    // Root file with no parent folder, non-primary SD volume, and traversal segments MUST be rejected!
+    // Removable SD card volumes (including Russian/Cyrillic folder names, Issue #2)
+    assertEquals("Download", FileDocumentFolderResolver.relativeParentFromExternalStorageDocId("1234-ABCD:Download/file.pdf"))
+    assertEquals("пробная", FileDocumentFolderResolver.relativeParentFromExternalStorageDocId("9016-4EF8:пробная/Голос.m4a"))
+    assertEquals("Документы/Книги", FileDocumentFolderResolver.relativeParentFromExternalStorageDocId("9016-4EF8:Документы/Книги/текст.pdf"))
+    assertEquals("пробная", FileDocumentFolderResolver.relativeParentFromExternalStorageDocId("raw:/storage/9016-4EF8/пробная/ыы.txt"))
+
+    // Root file with no parent folder, virtual prefixes, private app paths, and traversal segments MUST be rejected!
     assertNull(FileDocumentFolderResolver.relativeParentFromExternalStorageDocId("primary:root_only.pdf"))
+    assertNull(FileDocumentFolderResolver.relativeParentFromExternalStorageDocId("9016-4EF8:root_only.pdf"))
     assertNull(FileDocumentFolderResolver.relativeParentFromExternalStorageDocId("primary:"))
+    assertNull(FileDocumentFolderResolver.relativeParentFromExternalStorageDocId("9016-4EF8:"))
     assertNull(FileDocumentFolderResolver.relativeParentFromExternalStorageDocId("home:"))
     assertNull(FileDocumentFolderResolver.relativeParentFromExternalStorageDocId("home:../Secret/a.pdf"))
     assertNull(FileDocumentFolderResolver.relativeParentFromExternalStorageDocId("home:Invoices/../Secret/a.pdf"))
-    assertNull(FileDocumentFolderResolver.relativeParentFromExternalStorageDocId("1234-ABCD:Download/file.pdf"))
+    assertNull(FileDocumentFolderResolver.relativeParentFromExternalStorageDocId("document:12345/file.pdf"))
     assertNull(FileDocumentFolderResolver.relativeParentFromExternalStorageDocId("primary:Download/../Secret/a.pdf"))
+    assertNull(FileDocumentFolderResolver.relativeParentFromExternalStorageDocId("9016-4EF8:пробная/../Secret/a.pdf"))
     assertNull(FileDocumentFolderResolver.relativeParentFromExternalStorageDocId("primary:../a.pdf"))
     assertNull(FileDocumentFolderResolver.relativeParentFromExternalStorageDocId("primary:Download/./a.pdf"))
     assertNull(FileDocumentFolderResolver.relativeParentFromExternalStorageDocId("raw:/storage/emulated/0/Documents/../Secret/a.pdf"))
+    assertNull(FileDocumentFolderResolver.relativeParentFromExternalStorageDocId("raw:/storage/9016-4EF8/пробная/../Secret/a.pdf"))
     assertNull(FileDocumentFolderResolver.relativeParentFromExternalStorageDocId("raw:/data/user/0/com.craneai.findr/files/a.pdf"))
   }
 

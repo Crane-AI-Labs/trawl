@@ -127,6 +127,18 @@ interface SearchEngine {
   /** "Mark as sensitive" / "Not sensitive" on one file. */
   suspend fun setSensitive(file: IndexedFile, sensitive: Boolean) {}
 
+  /** Reads the current locally recognized OCR / speech / document text for [fileId]. */
+  suspend fun readRecognizedText(fileId: Long): String = ""
+
+  /** Updates the locally indexed recognized text for [fileId] without touching the original file on disk. */
+  suspend fun updateRecognizedText(fileId: Long, newText: String): Boolean = false
+
+  /** Immediately removes user-trashed or deleted files from the local index and vector cache. */
+  suspend fun pruneDeletedFiles(fileIds: Collection<Long>): Int = 0
+
+  /** Updates a moved file's folder location and URI in the local index immediately. */
+  suspend fun updateFileLocation(fileId: Long, newRelativePath: String, newUri: String? = null, newName: String? = null): Boolean = false
+
   /**
    * "What should Findr search?": how many files each folder group holds (group id to count), as the phone has them now
    * and independent of the switches, so a group that is off still shows what turning it on would add. Empty when the

@@ -29,8 +29,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.DriveFileMove
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.AudioFile
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.Forward10
 import androidx.compose.material.icons.outlined.Replay10
 import androidx.compose.material.icons.outlined.Share
@@ -110,6 +114,11 @@ internal fun MomentPlayerSheet(
   onShare: () -> Unit,
   onReveal: () -> Unit,
   onDismiss: () -> Unit,
+  onCopy: (() -> Unit)? = null,
+  onEditText: (() -> Unit)? = null,
+  onMove: (() -> Unit)? = null,
+  onTrash: (() -> Unit)? = null,
+  onOpenWith: (() -> Unit)? = null,
 ) {
   ModalBottomSheet(
     onDismissRequest = onDismiss,
@@ -125,6 +134,11 @@ internal fun MomentPlayerSheet(
         onOpenExternal = onOpenExternal,
         onShare = onShare,
         onReveal = onReveal,
+        onCopy = onCopy,
+        onEditText = onEditText,
+        onMove = onMove,
+        onTrash = onTrash,
+        onOpenWith = onOpenWith,
       )
     }
   }
@@ -139,6 +153,11 @@ private fun MomentPlayerContent(
   onOpenExternal: (Long) -> Unit,
   onShare: () -> Unit,
   onReveal: () -> Unit,
+  onCopy: (() -> Unit)? = null,
+  onEditText: (() -> Unit)? = null,
+  onMove: (() -> Unit)? = null,
+  onTrash: (() -> Unit)? = null,
+  onOpenWith: (() -> Unit)? = null,
 ) {
   val context = LocalContext.current
   val lifecycleOwner = LocalLifecycleOwner.current
@@ -332,7 +351,9 @@ private fun MomentPlayerContent(
         overflow = TextOverflow.MiddleEllipsis,
         modifier = Modifier.weight(1f),
       )
-      Pill(stringResource(R.string.badge_at_time, formatDuration(momentMs)), strong = true)
+      if (momentMs > 0L) {
+        Pill(stringResource(R.string.badge_at_time, formatDuration(momentMs)), strong = true)
+      }
     }
 
     if (hidden) {
@@ -426,7 +447,8 @@ private fun MomentPlayerContent(
           when {
             failed -> stringResource(R.string.player_error)
             !prepared -> stringResource(R.string.player_loading)
-            else -> stringResource(R.string.strip_peek_around, formatDuration(momentMs))
+            momentMs > 0L -> stringResource(R.string.strip_peek_around, formatDuration(momentMs))
+            else -> stringResource(R.string.player_audio_ready)
           },
           style = SunType.Body,
           color = t.ink2,
@@ -512,39 +534,71 @@ private fun MomentPlayerContent(
         ) {
           Icon(Icons.Outlined.Forward10, contentDescription = stringResource(R.string.player_forward_10), tint = t.ink)
         }
-        Row(
-          Modifier
-            .heightIn(min = Sun.Target)
-            .clip(MaterialTheme.shapes.small)
-            .background(t.marker)
-            .border(1.dp, t.onMarker, MaterialTheme.shapes.small)
-            .clickable(enabled = prepared, role = Role.Button) {
-              player?.let { mp -> seekPlayer(mp, initialSeekMs) }
-            }
-            .padding(horizontal = Sun.S12, vertical = Sun.S8),
-          verticalAlignment = Alignment.CenterVertically,
-        ) {
-          Text(
-            stringResource(R.string.player_jump_match, formatDuration(momentMs)),
-            style = SunType.CaptionBold,
-            color = t.onMarker,
-          )
+        if (momentMs > 0L) {
+          Row(
+            Modifier
+              .heightIn(min = Sun.Target)
+              .clip(MaterialTheme.shapes.small)
+              .background(t.marker)
+              .border(1.dp, t.onMarker, MaterialTheme.shapes.small)
+              .clickable(enabled = prepared, role = Role.Button) {
+                player?.let { mp -> seekPlayer(mp, initialSeekMs) }
+              }
+              .padding(horizontal = Sun.S12, vertical = Sun.S8),
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            Text(
+              stringResource(R.string.player_jump_match, formatDuration(momentMs)),
+              style = SunType.CaptionBold,
+              color = t.onMarker,
+            )
+          }
         }
       }
     }
 
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Sun.S8)) {
-      PlayerActionButton(
-        icon = Icons.AutoMirrored.Outlined.OpenInNew,
-        label = stringResource(R.string.player_open_external),
-        onClick = { onOpenExternal(positionMs) },
-        modifier = Modifier.weight(1f),
-      )
+    FlowRow(
+      Modifier.fillMaxWidth(),
+      horizontalArrangement = Arrangement.spacedBy(Sun.S8),
+      verticalArrangement = Arrangement.spacedBy(Sun.S8),
+    ) {
       PlayerActionButton(
         icon = Icons.Outlined.Share,
         label = stringResource(R.string.action_share),
         onClick = onShare,
-        modifier = Modifier.weight(1f),
+      )
+      if (onCopy != null) {
+        PlayerActionButton(
+          icon = Icons.Outlined.ContentCopy,
+          label = stringResource(R.string.action_copy),
+          onClick = onCopy,
+        )
+      }
+      if (onEditText != null) {
+        PlayerActionButton(
+          icon = Icons.Outlined.EditNote,
+          label = stringResource(R.string.action_edit_text),
+          onClick = onEditText,
+        )
+      }
+      if (onMove != null) {
+        PlayerActionButton(
+          icon = Icons.AutoMirrored.Outlined.DriveFileMove,
+          label = stringResource(R.string.action_move),
+          onClick = onMove,
+        )
+      }
+      if (onTrash != null) {
+        PlayerActionButton(
+          icon = Icons.Outlined.DeleteOutline,
+          label = stringResource(R.string.action_delete_trash),
+          onClick = onTrash,
+        )
+      }
+      PlayerActionButton(
+        icon = Icons.AutoMirrored.Outlined.OpenInNew,
+        label = stringResource(if (onOpenWith != null) R.string.action_open_with else R.string.player_open_external),
+        onClick = { if (onOpenWith != null) onOpenWith() else onOpenExternal(positionMs) },
       )
     }
   }

@@ -672,7 +672,7 @@ compose.desktop {
       // The name people see: Trawl.app and Trawl-1.3.1.dmg on a Mac, the Start menu and the .msi on Windows. A per-OS `packageName` in the
       // macOS block only sets the menu-bar name (jpackage --mac-package-name), not the file names, so the top-level one has to be "Trawl".
       packageName = "Trawl"
-      packageVersion = "1.4.0"
+      packageVersion = "1.4.1"
       appResourcesRootDir.set(layout.buildDirectory.dir("appres"))   // appres/windows/ lands in the app's resources folder on Windows only
       description = "Search your own files by meaning, on this computer. Nothing leaves it."
       vendor = "Crane AI Labs"

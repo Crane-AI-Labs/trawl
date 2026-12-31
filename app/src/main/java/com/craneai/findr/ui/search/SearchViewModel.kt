@@ -344,6 +344,28 @@ class SearchViewModel(
     }
   }
 
+  /** Reads the locally stored OCR / speech transcript / document text for [file]. */
+  suspend fun readRecognizedText(file: IndexedFile): String = engine.readRecognizedText(file.id)
+
+  /** Updates the locally indexed recognized text for [file] and refreshes search immediately. */
+  suspend fun saveRecognizedText(file: IndexedFile, newText: String): Boolean {
+    val ok = engine.updateRecognizedText(file.id, newText)
+    if (ok) request.update { r -> r.copy(immediate = true, nonce = r.nonce + 1) }
+    return ok
+  }
+
+  /** Prunes a user-trashed file from the local index and reloads the current feed immediately. */
+  suspend fun onFileDeleted(fileId: Long) {
+    engine.pruneDeletedFiles(listOf(fileId))
+    request.update { r -> r.copy(immediate = true, nonce = r.nonce + 1) }
+  }
+
+  /** Updates a moved file's folder location in the local index and reloads the current feed immediately. */
+  suspend fun onFileMoved(fileId: Long, newRelativePath: String, newUri: String?, newName: String? = null) {
+    engine.updateFileLocation(fileId, newRelativePath, newUri, newName)
+    request.update { r -> r.copy(immediate = true, nonce = r.nonce + 1) }
+  }
+
   fun setQuery(text: String) {
     if (text == request.value.query) return
     if (text.isNotBlank() && similarTo != null) {

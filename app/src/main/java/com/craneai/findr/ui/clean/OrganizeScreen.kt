@@ -1,5 +1,6 @@
 package com.craneai.findr.ui.clean
 
+import com.craneai.findr.ui.common.appString
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -270,7 +271,7 @@ internal fun OrganizeTabContent(
       ) {
         Column(Modifier.fillMaxWidth().padding(Sun.S12), verticalArrangement = Arrangement.spacedBy(8.dp)) {
           Text(
-            stringResource(R.string.organize_access_needed, stringResource(R.string.app_name)),
+            appString(R.string.organize_access_needed),
             style = SunType.Body,
             color = t.ink,
           )

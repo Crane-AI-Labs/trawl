@@ -22,8 +22,11 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.DriveFileMove
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Share
@@ -100,6 +103,9 @@ internal fun StructuredPreviewSheet(
   onOpenContainingFolder: (() -> Unit)? = null,
   onCopyFilePath: (() -> Unit)? = null,
   onOpenWith: (() -> Unit)? = null,
+  onEditText: (() -> Unit)? = null,
+  onMove: (() -> Unit)? = null,
+  onTrash: (() -> Unit)? = null,
 ) {
   ModalBottomSheet(
     onDismissRequest = onDismiss,
@@ -118,6 +124,9 @@ internal fun StructuredPreviewSheet(
       onOpenContainingFolder = onOpenContainingFolder,
       onCopyFilePath = onCopyFilePath,
       onOpenWith = onOpenWith,
+      onEditText = onEditText,
+      onMove = onMove,
+      onTrash = onTrash,
     )
   }
 }
@@ -135,6 +144,9 @@ private fun StructuredPreviewContent(
   onOpenContainingFolder: (() -> Unit)? = null,
   onCopyFilePath: (() -> Unit)? = null,
   onOpenWith: (() -> Unit)? = null,
+  onEditText: (() -> Unit)? = null,
+  onMove: (() -> Unit)? = null,
+  onTrash: (() -> Unit)? = null,
 ) {
   val context = LocalContext.current
   val blur = LocalPreviewBlur.current
@@ -280,6 +292,30 @@ private fun StructuredPreviewContent(
             Modifier.fillMaxWidth().testTag("structured-preview-open-with"),
           )
         }
+        if (onEditText != null) {
+          PreviewActionButton(
+            Icons.Outlined.EditNote,
+            stringResource(R.string.action_edit_text),
+            { ExternalFileActions.guardPrivacyBlur(blur, file) { onEditText() } },
+            Modifier.fillMaxWidth().testTag("structured-preview-edit-text"),
+          )
+        }
+        if (onMove != null) {
+          PreviewActionButton(
+            Icons.AutoMirrored.Outlined.DriveFileMove,
+            stringResource(R.string.action_move),
+            { ExternalFileActions.guardPrivacyBlur(blur, file) { onMove() } },
+            Modifier.fillMaxWidth().testTag("structured-preview-move"),
+          )
+        }
+        if (onTrash != null) {
+          PreviewActionButton(
+            Icons.Outlined.DeleteOutline,
+            stringResource(R.string.action_delete_trash),
+            { ExternalFileActions.guardPrivacyBlur(blur, file) { onTrash() } },
+            Modifier.fillMaxWidth().testTag("structured-preview-trash"),
+          )
+        }
       }
     } else {
       FlowRow(
@@ -312,6 +348,30 @@ private fun StructuredPreviewContent(
             stringResource(R.string.action_open_with),
             { ExternalFileActions.guardPrivacyBlur(blur, file) { onOpenWith() } },
             Modifier.testTag("structured-preview-open-with"),
+          )
+        }
+        if (onEditText != null) {
+          PreviewActionButton(
+            Icons.Outlined.EditNote,
+            stringResource(R.string.action_edit_text),
+            { ExternalFileActions.guardPrivacyBlur(blur, file) { onEditText() } },
+            Modifier.testTag("structured-preview-edit-text"),
+          )
+        }
+        if (onMove != null) {
+          PreviewActionButton(
+            Icons.AutoMirrored.Outlined.DriveFileMove,
+            stringResource(R.string.action_move),
+            { ExternalFileActions.guardPrivacyBlur(blur, file) { onMove() } },
+            Modifier.testTag("structured-preview-move"),
+          )
+        }
+        if (onTrash != null) {
+          PreviewActionButton(
+            Icons.Outlined.DeleteOutline,
+            stringResource(R.string.action_delete_trash),
+            { ExternalFileActions.guardPrivacyBlur(blur, file) { onTrash() } },
+            Modifier.testTag("structured-preview-trash"),
           )
         }
       }

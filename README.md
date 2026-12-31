@@ -12,7 +12,7 @@
 
 <p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-111111?style=flat" alt="Apache-2.0 License" /></a>
-  <a href="https://github.com/Crane-AI-Labs/trawl/releases/tag/v1.4.0"><img src="https://img.shields.io/badge/Release-v1.4.0-111111?style=flat&logo=github&logoColor=FFD400" alt="Release v1.4.0" /></a>
+  <a href="https://github.com/Crane-AI-Labs/trawl/releases/tag/v1.4.1"><img src="https://img.shields.io/badge/Release-v1.4.1-111111?style=flat&logo=github&logoColor=FFD400" alt="Release v1.4.1" /></a>
   <a href="PRIVACY.md"><img src="https://img.shields.io/badge/Telemetry-None-146B37?style=flat" alt="Zero Telemetry" /></a>
   <a href="https://trawlsearch.com"><img src="https://img.shields.io/badge/Website-trawlsearch.com-FFD400?style=flat&labelColor=111111" alt="trawlsearch.com" /></a>
   <a href="https://app.trawlsearch.com"><img src="https://img.shields.io/badge/Web%20Demo-Try%20in%20Browser-FFD400?style=flat&labelColor=111111" alt="Try Web Demo" /></a>
@@ -74,15 +74,15 @@ Verified across a **241-file real-device format sweep** (0 crashes on damaged, t
 
 ## Download
 
-All desktop and mobile releases are free, open source, and published directly on [GitHub Releases (`v1.4.0`)](https://github.com/Crane-AI-Labs/trawl/releases/tag/v1.4.0) with `SHA256SUMS`.
+All desktop and mobile releases are free, open source, and published directly on [GitHub Releases (`v1.4.1`)](https://github.com/Crane-AI-Labs/trawl/releases/tag/v1.4.1) with `SHA256SUMS`.
 
-| Platform | Download (`v1.4.0`) | Notes |
+| Platform | Download (`v1.4.1`) | Notes |
 |---|---|---|
-| **macOS** *(Apple Silicon, 13+)* | [`Trawl-1.4.0-arm64.dmg`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.4.0/Trawl-1.4.0-arm64.dmg) | Apple Vision Rev3 OCR, Full-Screen Quick Search (`⌘Space`), 100 UI languages & MCP. Right-click -> **Open** on first launch if unsigned. |
-| **Windows** *(64-bit x64)* | [`Trawl-1.4.0.msi`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.4.0/Trawl-1.4.0.msi) | Unsigned release: SmartScreen -> **More info** -> **Run anyway**. |
-| **Linux** *(Debian/Ubuntu x64)* | [`trawl_1.4.0_amd64.deb`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.4.0/trawl_1.4.0_amd64.deb) | `sudo apt install ./trawl_1.4.0_amd64.deb` (`ffmpeg` for video). |
-| **Android** *(64-bit, Android 11+)* | [`trawl-1.4.0.apk`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.4.0/trawl-1.4.0.apk) | Full semantic, OCR, 100 languages, Elastic Lens search bar, Clean Split Loupe, Topics, App Search, 1-tap `⋮` file actions, Add files picker, 4x2 Widget & voice-note search (`~49 MB`, 25x lower flash wear). |
-| **Android Go** *(32/64-bit, 2 GB RAM)* | [`trawl-go-1.4.0.apk`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.4.0/trawl-go-1.4.0.apk) | Lightweight dual-ABI words + OCR edition (`~27 MB`). No model download needed. |
+| **macOS** *(Apple Silicon, 13+)* | [`Trawl-1.4.1-arm64.dmg`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.4.1/Trawl-1.4.1-arm64.dmg) | Apple Vision Rev3 OCR, Full-Screen Quick Search (`⌘Space`), 100 UI languages & MCP. Right-click -> **Open** on first launch if unsigned. |
+| **Windows** *(64-bit x64)* | [`Trawl-1.4.1.msi`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.4.1/Trawl-1.4.1.msi) | Unsigned release: SmartScreen -> **More info** -> **Run anyway**. |
+| **Linux** *(Debian/Ubuntu x64)* | [`trawl_1.4.1_amd64.deb`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.4.1/trawl_1.4.1_amd64.deb) | `sudo apt install ./trawl_1.4.1_amd64.deb` (`ffmpeg` for video). |
+| **Android** *(64-bit, Android 11+)* | [`trawl-1.4.1.apk`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.4.1/trawl-1.4.1.apk) | Full semantic, OCR, 100 languages, Elastic Lens search bar, Clean Split Loupe, Topics, App Search, 1-tap `⋮` file actions, Add files picker, 4x2 Widget & voice-note search (`~49 MB`, 25x lower flash wear). |
+| **Android Go** *(32/64-bit, 2 GB RAM)* | [`trawl-go-1.4.1.apk`](https://github.com/Crane-AI-Labs/trawl/releases/download/v1.4.1/trawl-go-1.4.1.apk) | Lightweight dual-ABI words + OCR edition (`~27 MB`). No model download needed. |
 | **Web Demo** *(Any modern browser)* | [**app.trawlsearch.com**](https://app.trawlsearch.com) | Runs locally in WebAssembly + OPFS. Zero file uploads. |
 | **iPhone (iOS)** | *In progress* | Native on-device iOS app under active development (`PrivacyInfo.xcprivacy` with "Data Not Collected"). |
 
@@ -111,9 +111,9 @@ All AI weights are optional offline zips published in [**`models-v1`**](https://
 
 Trawl does not ask you to trust a privacy policy; it is built so you can verify it yourself ([`PRIVACY.md`](PRIVACY.md)):
 
-- **Zero internet permission on Android:** `trawl-1.4.0.apk` and `trawl-go-1.4.0.apk` declare **zero `android.permission.INTERNET`** and **zero `QUERY_ALL_PACKAGES`**. Verify any APK yourself:
+- **Zero internet permission on Android:** `trawl-1.4.1.apk` and `trawl-go-1.4.1.apk` declare **zero `android.permission.INTERNET`** and **zero `QUERY_ALL_PACKAGES`**. Verify any APK yourself:
   ```bash
-  aapt dump permissions trawl-1.4.0.apk | grep INTERNET || echo "0 network permissions"
+  aapt dump permissions trawl-1.4.1.apk | grep INTERNET || echo "0 network permissions"
   ```
 - **100% on-device storage & indexing:** Your index lives exclusively in local SQLite/FTS5 + quantized vectors on your device. No account, no telemetry, no analytics, no ads, and Trawl only moves or trashes files when you explicitly review and confirm in Clean or Organize.
 - **Opt-in loopback-only Local AI Agents (MCP):** Off by default; when enabled on Desktop, binds strictly to `127.0.0.1` or local `stdio`, requires a per-device bearer token, and enforces explicit per-folder allow/exclude scopes.
@@ -129,7 +129,7 @@ Measured on real consumer hardware with zero cloud assistance. Full methodology 
 |---|---|---:|---:|
 | **macOS** *(Apple M5)* | Opaque-filename corpus *(semantic, OCR, visual, speech)* | **24 / 24** | 6 / 24 *(Spotlight)* |
 | **macOS** *(Apple M5)* | Exact document keyword queries *(fair baseline)* | **6 / 6** | 6 / 6 *(Spotlight)* |
-| **Core Engine (`v1.4.0`)** | Zero-forfeit run-on & literal-glue queries *(6 to 35 words, 6 languages, 0/6 NegFP)* | **26 / 26 (100% R@1)** | n/a |
+| **Core Engine (`v1.4.1`)** | Zero-forfeit run-on & literal-glue queries *(6 to 35 words, 6 languages, 0/6 NegFP)* | **26 / 26 (100% R@1)** | n/a |
 | **Android** *(Galaxy A06 & TECNO KN4)* | Semantic, OCR & spoken-word queries | **5 / 5** | 0 / 5 *(Built-in)* |
 | **Android** *(Galaxy A06, 4 GB RAM)* | Scroll smoothness (heavy frame jank) | **6.1%** *(4.1x fewer stutters)* | 25.3% *(Samsung Gallery)* |
 

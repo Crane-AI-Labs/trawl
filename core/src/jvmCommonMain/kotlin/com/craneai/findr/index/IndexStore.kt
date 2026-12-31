@@ -1969,6 +1969,84 @@ class IndexStore private constructor(
   /** The `info` string the engine stored with a file (where a long file's reading got to, for instance). */
   fun infoOf(fileId: Long): String? = read { it.text("SELECT info FROM files WHERE id = ?", fileId) }
 
+  /**
+   * Returns all user-editable recognized text for [fileId] (OCR, speech transcript, or extracted text segments)
+   * joined with blank lines in segment order.
+   */
+  fun recognizedTextOfFile(fileId: Long): String =
+    segmentTextsOfFile(fileId, listOf(SegmentKind.OCR, SegmentKind.TRANSCRIPT, SegmentKind.CHUNK, SegmentKind.PAGE))
+      .joinToString("\n\n")
+
+  /**
+   * Replaces a file's recognized text segments (`ocr`, `transcript`, `chunk`, `page`) locally in SQLite without
+   * altering the original file on disk, keeping `segments`, `fts`, `fts_fold`, and `segment_text` 100% consistent.
+   * Preserves `name`, visual (`image`/`frame`), `sound`, and `sees` segments untouched.
+   */
+  fun updateRecognizedText(fileId: Long, newText: String): Boolean {
+    if (readOnly) return false
+    return write { db ->
+      db.transaction {
+        val kindStr = db.text("SELECT kind FROM files WHERE id = ?", fileId) ?: return@transaction false
+        val fileKind = runCatching { FileKind.valueOf(kindStr) }.getOrDefault(FileKind.OTHER)
+        val targetSegKind = when (fileKind) {
+          FileKind.IMAGE, FileKind.SCREENSHOT -> SegmentKind.OCR
+          FileKind.AUDIO, FileKind.VIDEO -> SegmentKind.TRANSCRIPT
+          else -> SegmentKind.CHUNK
+        }
+        deleteFoldRows(db, "s.file = ? AND s.kind IN ('ocr', 'transcript', 'chunk', 'page')", fileId)
+        db.run("DELETE FROM segments WHERE file = ? AND kind IN ('ocr', 'transcript', 'chunk', 'page')", fileId)
+        val cleaned = HighlightMarkers.stripControlMarkers(newText).trim()
+        if (cleaned.isNotEmpty()) {
+          insertSegment(db, fileId, Segment(targetSegKind, text = cleaned))
+        }
+        true
+      }
+    }
+  }
+
+  /**
+   * Updates a moved file's `relative_path` (and optional `uri`/`name`) in place inside SQLite, refreshing its
+   * `name` FTS5 + `fts_fold` entries so Search reflects the new folder immediately without waiting for a rescan.
+   */
+  fun updateFileLocation(
+    fileId: Long,
+    newRelativePath: String,
+    newUri: String? = null,
+    newName: String? = null,
+  ): Boolean {
+    if (readOnly) return false
+    return write { db ->
+      db.transaction {
+        var curName: String? = null
+        var curUri: String? = null
+        db.query("SELECT name, uri FROM files WHERE id = ?", fileId) {
+          curName = it.getText(0)
+          curUri = it.getText(1)
+        }
+        val finalName = newName?.takeIf { it.isNotBlank() } ?: curName ?: return@transaction false
+        val finalUri = newUri?.takeIf { it.isNotBlank() } ?: curUri ?: return@transaction false
+        val normalizedRel = newRelativePath.replace('\\', '/').trim('/').let { if (it.isEmpty()) "" else "$it/" }
+        db.run(
+          "UPDATE files SET rel_path = ?, uri = ?, name = ? WHERE id = ?",
+          normalizedRel,
+          finalUri,
+          finalName,
+          fileId,
+        )
+        deleteFoldRows(db, "s.file = ? AND s.kind = 'name'", fileId)
+        db.run("DELETE FROM segments WHERE file = ? AND kind = 'name'", fileId)
+        val cleanName = HighlightMarkers.stripControlMarkers(finalName)
+        val cleanPath = HighlightMarkers.stripControlMarkers(normalizedRel.trim('/').replace('/', ' '))
+        db.run("INSERT INTO segments(file, kind, modality) VALUES(?, 'name', 'none')", fileId)
+        val segId = db.lastInsertId()
+        db.run("INSERT INTO fts(rowid, name, body) VALUES(?, ?, ?)", segId, cleanName, cleanPath)
+        val fold = ScriptNormalizer.buildSparseFold(cleanName, cleanPath)
+        if (fold.isNotEmpty()) db.run("INSERT INTO fts_fold(rowid, fold) VALUES(?, ?)", segId, fold)
+        true
+      }
+    }
+  }
+
   // ---- Virtual Topics, Organize / Folder Magnet & Data Map queries (read-only + in-place move update; zero schema bump) ----
 
   /** Unit-normalized front-weighted file embedding tagged with its modality space (`"text_vision"` vs `"sound"`). */

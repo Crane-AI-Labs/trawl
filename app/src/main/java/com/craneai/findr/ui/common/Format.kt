@@ -80,9 +80,38 @@ fun dayBucket(epochDayOfFile: Long, epochDayNow: Long): DayBucket = when (epochD
   else -> DayBucket.EARLIER
 }
 
-/** A folder path from the picker's document id: "primary:DCIM/Private" -> "DCIM/Private". Null for non-primary volumes. */
+private val REMOVABLE_VOLUME_ID_RE = Regex("^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$")
+private val NON_VOLUME_DOC_PREFIXES = setOf(
+  "raw", "msf", "msd", "image", "video", "audio", "document", "tree", "content", "http", "https",
+)
+
+/** True when a SAF tree URI belongs to Android's local device/SD-card provider (rejects cloud drives). */
+fun isExternalStorageAuthority(authority: String?): Boolean =
+  authority.equals("com.android.externalstorage.documents", ignoreCase = true)
+
+/** True when [volumeId] is a valid Android removable storage volume identifier (e.g. `9016-4EF8`, `1234-ABCD`). */
+internal fun isRemovableVolumeId(volumeId: String): Boolean =
+  volumeId.lowercase(Locale.ROOT) !in NON_VOLUME_DOC_PREFIXES && REMOVABLE_VOLUME_ID_RE.matches(volumeId)
+
+/**
+ * Extracts a safe device-relative folder path from an `ExternalStorageProvider` SAF document id:
+ * - `"primary:DCIM/Private"` -> `"DCIM/Private"`
+ * - `"home:Книги"` -> `"Documents/Книги"`, `"home:"` -> `"Documents"`
+ * - `"9016-4EF8:пробная"` -> `"пробная"` (removable SD card / USB volume, full UTF-8/Cyrillic support)
+ * Returns null for volume roots (`"primary:"`, `"9016-4EF8:"`), virtual prefixes (`"document:123"`), or traversal (`..`).
+ */
 fun relativeFolderFromDocumentId(documentId: String): String? {
   val parts = documentId.split(":", limit = 2)
-  if (parts.size != 2 || !parts[0].equals("primary", ignoreCase = true)) return null
-  return parts[1].trim('/').takeIf { it.isNotEmpty() }
+  if (parts.size != 2) return null
+  val volume = parts[0].trim()
+  val rel = parts[1].replace('\\', '/').trim('/')
+  if (rel.any { it.code < 0x20 || it == ':' }) return null
+  val segments = if (rel.isEmpty()) emptyList() else rel.split('/')
+  if (segments.any { it.isEmpty() || it == "." || it == ".." }) return null
+  return when {
+    volume.equals("primary", ignoreCase = true) -> rel.takeIf { it.isNotEmpty() }
+    volume.equals("home", ignoreCase = true) -> if (rel.isEmpty()) "Documents" else "Documents/$rel"
+    isRemovableVolumeId(volume) -> rel.takeIf { it.isNotEmpty() }
+    else -> null
+  }
 }

@@ -235,7 +235,7 @@
   <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> не будет читать ничего внутри этих папок.</string>
   <string name="settings_excluded_empty">Нет. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> читает все доступные папки.</string>
   <string name="settings_excluded_remove">Больше не пропускать %1$s</string>
-  <string name="settings_excluded_bad">Эту папку нельзя выбрать отсюда. Выберите папку в основной памяти телефона.</string>
+  <string name="settings_excluded_bad">Эту папку нельзя выбрать отсюда. Выберите подпапку в памяти телефона или на SD-карте.</string>
   <string name="onb_scope_eyebrow">Ваш выбор</string>
   <string name="scope_title">Где <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> должен искать?</string>
   <string name="scope_intro">Отключите всё, что не хотите видеть в поиске. Файлы сразу исчезнут из выдачи и вернутся, если включить категорию снова.</string>
@@ -330,4 +330,21 @@
   <string name="licences_show">Показать полный текст</string>
   <string name="licences_hide">Скрыть полный текст</string>
   <string name="settings_close">Закрыть</string>
+
+  <!-- Встроенный просмотр, действия с файлами и редактирование распознанного текста (v1.4.1) -->
+  <string name="action_move">Переместить</string>
+  <string name="action_delete_trash">Удалить</string>
+  <string name="action_edit_text">Изменить текст</string>
+  <string name="edit_text_title">Изменить распознанный текст</string>
+  <string name="edit_text_hint">Сохраняется только в локальном индексе поиска. Исходный файл не изменяется.</string>
+  <string name="edit_text_placeholder">Добавьте или исправьте слова для поиска этого файла…</string>
+  <string name="edit_text_save">Сохранить</string>
+  <string name="snack_text_saved">Распознанный текст обновлён.</string>
+  <string name="snack_file_moved">Перемещено в %1$s.</string>
+  <string name="snack_file_move_failed">Не удалось переместить файл.</string>
+  <string name="snack_file_trashed">Перемещено в корзину.</string>
+  <string name="snack_file_trash_failed">Не удалось удалить файл.</string>
+  <string name="confirm_trash_title">Переместить в корзину?</string>
+  <string name="confirm_trash_body">Переместить «%1$s» в корзину?</string>
+  <string name="player_audio_ready">Готово к воспроизведению</string>
 </resources>

@@ -70,6 +70,7 @@ import com.craneai.findr.R
 import com.craneai.findr.core.FindrSettings
 import com.craneai.findr.privacy.PrivacyController
 import com.craneai.findr.privacy.PrivacyPrefs
+import com.craneai.findr.ui.common.isExternalStorageAuthority
 import com.craneai.findr.ui.common.relativeFolderFromDocumentId
 import com.craneai.findr.ui.settings.SunErrorText
 import com.craneai.findr.ui.settings.SwitchRow
@@ -258,7 +259,10 @@ fun PrivacySettings(settings: FindrSettings, update: ((FindrSettings) -> FindrSe
 
   val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
     if (uri == null) return@rememberLauncherForActivityResult
-    val folder = runCatching { relativeFolderFromDocumentId(DocumentsContract.getTreeDocumentId(uri)) }.getOrNull()
+    val folder = runCatching {
+      if (!isExternalStorageAuthority(uri.authority)) null
+      else relativeFolderFromDocumentId(DocumentsContract.getTreeDocumentId(uri))
+    }.getOrNull()
     if (folder == null) folderError = true else {
       folderError = false
       update { it.copy(privateFolders = it.privateFolders + folder) }   // hiding more never needs the unlock

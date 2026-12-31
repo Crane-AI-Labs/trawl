@@ -15,6 +15,8 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,8 +36,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.DriveFileMove
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Share
@@ -56,6 +62,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -63,7 +70,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -81,6 +91,7 @@ import com.craneai.findr.ui.common.FileActions
 import com.craneai.findr.ui.common.FileThumbnail
 import com.craneai.findr.ui.common.LocalPreviewBlur
 import com.craneai.findr.ui.common.OpenResult
+import com.craneai.findr.ui.common.SingleFileOps
 import com.craneai.findr.ui.common.formatBytes
 import com.craneai.findr.ui.common.formatShortDate
 import com.craneai.findr.ui.search.MomentPlayerSheet
@@ -112,6 +123,10 @@ fun CleanFilePreviewSheet(
   onOpenExternal: (IndexedFile) -> Unit,
   onShare: (IndexedFile) -> Unit,
   onDismiss: () -> Unit,
+  onCopy: ((IndexedFile) -> Unit)? = null,
+  onEditText: ((IndexedFile) -> Unit)? = null,
+  onMove: ((IndexedFile) -> Unit)? = null,
+  onTrash: ((IndexedFile) -> Unit)? = null,
 ) {
   val blur = LocalPreviewBlur.current
   val hidden = blur.hides(file)
@@ -300,12 +315,47 @@ fun CleanFilePreviewSheet(
 
           previewBitmap != null -> {
             previewBitmap?.let { bmp ->
-              Image(
-                bitmap = bmp.asImageBitmap(),
-                contentDescription = file.name,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.fillMaxSize().padding(Sun.S8),
-              )
+              var zoomScale by remember(file.id) { mutableFloatStateOf(1f) }
+              var panOffset by remember(file.id) { mutableStateOf(Offset.Zero) }
+              Box(
+                Modifier
+                  .fillMaxSize()
+                  .pointerInput(file.id) {
+                    detectTapGestures(
+                      onDoubleTap = {
+                        if (zoomScale > 1.1f) {
+                          zoomScale = 1f
+                          panOffset = Offset.Zero
+                        } else {
+                          zoomScale = 2.5f
+                        }
+                      },
+                    )
+                  }
+                  .pointerInput(file.id) {
+                    detectTransformGestures { _, pan, zoom, _ ->
+                      val nextScale = (zoomScale * zoom).coerceIn(1f, 4f)
+                      zoomScale = nextScale
+                      panOffset = if (nextScale <= 1.05f) Offset.Zero else panOffset + pan
+                    }
+                  },
+                contentAlignment = Alignment.Center,
+              ) {
+                Image(
+                  bitmap = bmp.asImageBitmap(),
+                  contentDescription = file.name,
+                  contentScale = ContentScale.Fit,
+                  modifier = Modifier
+                    .fillMaxSize()
+                    .padding(Sun.S8)
+                    .graphicsLayer(
+                      scaleX = zoomScale,
+                      scaleY = zoomScale,
+                      translationX = panOffset.x,
+                      translationY = panOffset.y,
+                    ),
+                )
+              }
             }
           }
 
@@ -358,6 +408,54 @@ fun CleanFilePreviewSheet(
             Icon(Icons.Outlined.Share, contentDescription = null, tint = t.ink, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
             Text(stringResource(R.string.clean_preview_share), style = SunType.Label, color = t.ink)
+          }
+          if (onCopy != null) {
+            OutlinedButton(
+              onClick = { onDismiss(); onCopy(file) },
+              border = BorderStroke(1.dp, t.line),
+              shape = RoundedCornerShape(12.dp),
+              modifier = Modifier.heightIn(min = 48.dp).testTag("clean-preview-copy-btn"),
+            ) {
+              Icon(Icons.Outlined.ContentCopy, contentDescription = null, tint = t.ink, modifier = Modifier.size(18.dp))
+              Spacer(Modifier.width(6.dp))
+              Text(stringResource(R.string.action_copy), style = SunType.Label, color = t.ink)
+            }
+          }
+          if (onEditText != null) {
+            OutlinedButton(
+              onClick = { onDismiss(); onEditText(file) },
+              border = BorderStroke(1.dp, t.line),
+              shape = RoundedCornerShape(12.dp),
+              modifier = Modifier.heightIn(min = 48.dp).testTag("clean-preview-edit-text-btn"),
+            ) {
+              Icon(Icons.Outlined.EditNote, contentDescription = null, tint = t.ink, modifier = Modifier.size(18.dp))
+              Spacer(Modifier.width(6.dp))
+              Text(stringResource(R.string.action_edit_text), style = SunType.Label, color = t.ink)
+            }
+          }
+          if (onMove != null) {
+            OutlinedButton(
+              onClick = { onDismiss(); onMove(file) },
+              border = BorderStroke(1.dp, t.line),
+              shape = RoundedCornerShape(12.dp),
+              modifier = Modifier.heightIn(min = 48.dp).testTag("clean-preview-move-btn"),
+            ) {
+              Icon(Icons.AutoMirrored.Outlined.DriveFileMove, contentDescription = null, tint = t.ink, modifier = Modifier.size(18.dp))
+              Spacer(Modifier.width(6.dp))
+              Text(stringResource(R.string.action_move), style = SunType.Label, color = t.ink)
+            }
+          }
+          if (onTrash != null) {
+            OutlinedButton(
+              onClick = { onDismiss(); onTrash(file) },
+              border = BorderStroke(1.dp, t.line),
+              shape = RoundedCornerShape(12.dp),
+              modifier = Modifier.heightIn(min = 48.dp).testTag("clean-preview-trash-btn"),
+            ) {
+              Icon(Icons.Outlined.DeleteOutline, contentDescription = null, tint = t.ink, modifier = Modifier.size(18.dp))
+              Spacer(Modifier.width(6.dp))
+              Text(stringResource(R.string.action_delete_trash), style = SunType.Label, color = t.ink)
+            }
           }
           OutlinedButton(
             onClick = {
@@ -454,7 +552,8 @@ private fun decodePreviewBitmap(context: Context, file: IndexedFile): Bitmap? {
 
 internal fun decodeImageBitmap(context: Context, file: IndexedFile, maxDim: Int = MAX_PREVIEW_DIM): Bitmap? {
   val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-  val disk = CleanPathResolver.resolveDiskFile(file, OrganizeEngine.defaultStorageRoot())
+  val disk = SingleFileOps.resolveAbsoluteFile(context, file, OrganizeEngine.defaultStorageRoot())
+    ?: CleanPathResolver.resolveDiskFile(file, OrganizeEngine.defaultStorageRoot())
   val useDisk = disk.isFile && disk.canRead()
   if (useDisk) {
     BitmapFactory.decodeFile(disk.absolutePath, bounds)
@@ -545,7 +644,8 @@ private fun decodePdfFirstPage(context: Context, file: IndexedFile, maxDim: Int 
 }
 
 private fun openPfd(context: Context, file: IndexedFile): ParcelFileDescriptor? {
-  val disk: File = CleanPathResolver.resolveDiskFile(file, OrganizeEngine.defaultStorageRoot())
+  val disk: File = SingleFileOps.resolveAbsoluteFile(context, file, OrganizeEngine.defaultStorageRoot())
+    ?: CleanPathResolver.resolveDiskFile(file, OrganizeEngine.defaultStorageRoot())
   if (disk.isFile && disk.canRead()) {
     return runCatching { ParcelFileDescriptor.open(disk, ParcelFileDescriptor.MODE_READ_ONLY) }.getOrNull()
   }

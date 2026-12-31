@@ -5,9 +5,11 @@ import android.content.Context
 import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
+import com.craneai.findr.core.FileKind
 import com.craneai.findr.core.FindrLog as Log
 import com.craneai.findr.core.IndexedFile
 import com.craneai.findr.core.rethrowIfCancellationOrFatal
+import com.craneai.findr.ui.common.SingleFileOps
 import java.io.File
 
 /**
@@ -34,10 +36,13 @@ object SafeTrashHelper {
       return TrashPlan(emptyList(), null, files)
     }
     val mediaCandidates = ArrayList<IndexedFile>(files.size)
+    val trashUris = ArrayList<Uri>(files.size)
     val direct = ArrayList<IndexedFile>()
     for (f in files) {
-      if (isMediaStoreTrashableUri(f.uri)) {
+      val trashUri = mediaTrashUriStringFor(f)
+      if (trashUri != null) {
         mediaCandidates += f
+        trashUris += Uri.parse(trashUri)
       } else {
         direct += f
       }
@@ -45,9 +50,8 @@ object SafeTrashHelper {
     if (mediaCandidates.isEmpty()) {
       return TrashPlan(emptyList(), null, direct)
     }
-    val uris = mediaCandidates.map { Uri.parse(it.uri) }
     val pending = try {
-      MediaStore.createTrashRequest(context.contentResolver, uris, true)
+      MediaStore.createTrashRequest(context.contentResolver, trashUris, true)
     } catch (t: Throwable) {
       t.rethrowIfCancellationOrFatal()
       Log.w(TAG, "createTrashRequest unavailable (${t.javaClass.simpleName}); falling back to direct delete")
@@ -68,8 +72,32 @@ object SafeTrashHelper {
    */
   private val MEDIA_COLLECTION_URI_RE =
     Regex("""^content://media/[^/]+/(?:images|video|audio)/media/\d+$""", RegexOption.IGNORE_CASE)
+  private val GENERIC_FILES_URI_RE =
+    Regex("""^content://media/([^/]+)/file/(\d+)$""", RegexOption.IGNORE_CASE)
 
   fun isMediaStoreTrashableUri(uri: String): Boolean = MEDIA_COLLECTION_URI_RE.matches(uri)
+
+  /**
+   * Resolves a MediaStore URI eligible for Android 11+ [MediaStore.createTrashRequest]:
+   * - Direct `images/media/<id>`, `video/media/<id>`, `audio/media/<id>` URIs are returned as-is.
+   * - Crawler `MediaStore.Files` URIs (`content://media/<vol>/file/<id>`, including SD card volumes)
+   *   for photos, screenshots, videos, and audio are mapped to their typed media collection URI so
+   *   `createTrashRequest` moves them cleanly into Android's recoverable 30-day Trash.
+   * - Documents/PDFs return `null` and route to [directFiles].
+   */
+  internal fun mediaTrashUriStringFor(file: IndexedFile): String? {
+    if (isMediaStoreTrashableUri(file.uri)) return file.uri
+    val m = GENERIC_FILES_URI_RE.matchEntire(file.uri) ?: return null
+    val vol = m.groupValues[1]
+    val id = m.groupValues[2]
+    val collection = when (file.kind) {
+      FileKind.IMAGE, FileKind.SCREENSHOT -> "images/media"
+      FileKind.VIDEO -> "video/media"
+      FileKind.AUDIO -> "audio/media"
+      else -> return null
+    }
+    return "content://media/$vol/$collection/$id"
+  }
 
   private fun isContentUriReadable(context: Context?, rawUri: String): Boolean {
     if (context == null || !rawUri.startsWith("content://", ignoreCase = true)) return false
@@ -115,7 +143,8 @@ object SafeTrashHelper {
         }
       }
       if (!deleted) {
-        val disk = CleanPathResolver.resolveDiskFile(f, storageRoot)
+        val disk = context?.let { SingleFileOps.resolveAbsoluteFile(it, f, storageRoot) }
+          ?: CleanPathResolver.resolveDiskFile(f, storageRoot)
         try {
           if (disk.exists()) {
             if (disk.delete()) {

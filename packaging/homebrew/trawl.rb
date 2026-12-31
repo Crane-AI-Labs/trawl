@@ -1,13 +1,13 @@
 cask "trawl" do
   arch arm: "arm64"
 
-  version "1.4.0"
-  sha256 "c8408c91aae4379fe29c6b0307598d07a892c29994724dc6272af6c0c99c6ff6"
+  version "1.4.1"
+  sha256 "e1453a061842a0fd3d0a22fc06fc48702860752ae7c792bf60bb2b172f24bd4c"
 
   url "https://github.com/Crane-AI-Labs/trawl/releases/download/v#{version}/Trawl-#{version}-#{arch}.dmg",
       verified: "github.com/Crane-AI-Labs/trawl/"
   name "Trawl"
-  desc "Offline semantic search for your local files — nothing leaves your computer"
+  desc "Offline semantic search for your local files, nothing leaves your computer"
   homepage "https://trawlsearch.com/"
 
   livecheck do

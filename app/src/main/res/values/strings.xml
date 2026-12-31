@@ -265,7 +265,7 @@
   <string name="settings_excluded_hint"><xliff:g id="app_name" example="Trawl">%1$s</xliff:g> will not read anything inside these folders.</string>
   <string name="settings_excluded_empty">None. <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> reads every folder it can see.</string>
   <string name="settings_excluded_remove">Stop skipping %1$s</string>
-  <string name="settings_excluded_bad">That folder cannot be chosen from here. Pick one on the phone’s main storage.</string>
+  <string name="settings_excluded_bad">That folder cannot be chosen from here. Pick a subfolder on your phone or SD card.</string>
   <string name="onb_scope_eyebrow">Your choice</string>
   <string name="scope_title">What should <xliff:g id="app_name" example="Trawl">%1$s</xliff:g> search?</string>
   <string name="scope_intro">Switch off anything you do not want found. Its files leave search straight away, and come back if you switch it on again.</string>
@@ -354,4 +354,21 @@
   <string name="licences_show">Show full text</string>
   <string name="licences_hide">Hide full text</string>
   <string name="settings_close">Close</string>
+
+  <!-- In-app media/photo preview actions & local recognized text editing (v1.4.1 / Issue #2) -->
+  <string name="action_move">Move</string>
+  <string name="action_delete_trash">Delete</string>
+  <string name="action_edit_text">Edit text</string>
+  <string name="edit_text_title">Edit recognized text</string>
+  <string name="edit_text_hint">Saved in the local search index only. Your original file is not changed.</string>
+  <string name="edit_text_placeholder">Add or correct searchable words for this file…</string>
+  <string name="edit_text_save">Save</string>
+  <string name="snack_text_saved">Recognized text updated.</string>
+  <string name="snack_file_moved">Moved to %1$s.</string>
+  <string name="snack_file_move_failed">Could not move that file.</string>
+  <string name="snack_file_trashed">Moved to Trash.</string>
+  <string name="snack_file_trash_failed">Could not delete that file.</string>
+  <string name="confirm_trash_title">Move to Trash?</string>
+  <string name="confirm_trash_body">Move “%1$s” to Trash?</string>
+  <string name="player_audio_ready">Ready to play</string>
 </resources>

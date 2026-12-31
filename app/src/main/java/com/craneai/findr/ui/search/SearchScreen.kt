@@ -3,10 +3,22 @@ package com.craneai.findr.ui.search
 import com.craneai.findr.apps.AndroidAppCatalog
 import com.craneai.findr.apps.AppSearchEntry
 import com.craneai.findr.engine.Edition
+import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.IntentSenderRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import com.craneai.findr.clean.SafeTrashHelper
+import com.craneai.findr.ui.clean.CleanFilePreviewSheet
+import com.craneai.findr.ui.common.SingleFileOps
+import com.craneai.findr.ui.common.SingleMoveResult
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -264,20 +276,33 @@ fun SearchScreen(
     }
     showSnack(message)
   }
-  // The video/audio file open in the in-app seekable moment player sheet (null = closed), and its target moment (ms).
+  // The video/audio file open in the in-app seekable player sheet (null = closed), and its target moment (ms).
   var playUri by rememberSaveable { mutableStateOf<String?>(null) }
   var playMs by rememberSaveable { mutableStateOf(0L) }
-  // The JSON / CSV / Excel / code file open in the in-app structured preview sheet (null = closed).
+  // The photo / screenshot / PDF open in the in-app zoomable viewer sheet (null = closed).
+  var mediaPreviewUri by rememberSaveable { mutableStateOf<String?>(null) }
+  // The JSON / CSV / Excel / code / document file open in the in-app structured preview sheet (null = closed).
   var previewUri by rememberSaveable { mutableStateOf<String?>(null) }
+  // The file whose locally recognized OCR / transcript text is being edited (null = closed).
+  var editTextUri by rememberSaveable { mutableStateOf<String?>(null) }
+  // The file pending Move-to-folder via OpenDocumentTree (null = idle).
+  var moveTargetUri by rememberSaveable { mutableStateOf<String?>(null) }
+  // The file pending Move-to-Trash confirmation dialog (null = closed).
+  var trashConfirmUri by rememberSaveable { mutableStateOf<String?>(null) }
+  // Active MediaStore trash plan waiting on Android's system Trash confirmation dialog.
+  var pendingTrashFileId by rememberSaveable { mutableStateOf<Long?>(null) }
   // Remembered so the grid's cells see the same lambdas on every recomposition and can be skipped.
   val reportState = rememberUpdatedState(::report)
   val onOpen: (IndexedFile, Long?) -> Unit = remember(context) {
     { file, atMs ->
       when {
         file.uri.startsWith("fake://") -> reportState.value(OpenResult.SAMPLE)
-        atMs != null && (file.kind == FileKind.VIDEO || file.kind == FileKind.AUDIO) -> {
+        file.kind == FileKind.VIDEO || file.kind == FileKind.AUDIO -> {
           playUri = file.uri
-          playMs = atMs
+          playMs = atMs ?: 0L
+        }
+        file.kind == FileKind.IMAGE || file.kind == FileKind.SCREENSHOT || file.kind == FileKind.PDF -> {
+          mediaPreviewUri = file.uri
         }
         StructuredPreview.isDirectPreviewable(file.name) -> previewUri = file.uri
         else -> {
@@ -340,10 +365,65 @@ fun SearchScreen(
   val onOpenWith: (IndexedFile) -> Unit = remember(context) {
     { f -> reportState.value(ExternalFileActions.openWith(context, f)) }
   }
+  val textSavedMsg = stringResource(R.string.snack_text_saved)
+  val fileMoveFailedMsg = stringResource(R.string.snack_file_move_failed)
+  val fileTrashedMsg = stringResource(R.string.snack_file_trashed)
+  val fileTrashFailedMsg = stringResource(R.string.snack_file_trash_failed)
   // The file whose single-file sheet is open (null = closed). Opened from "More" on the selection bar with one file ticked.
   // Held by uri so it survives a rotation.
   var actionUri by rememberSaveable { mutableStateOf<String?>(null) }
   fun fileByUri(uri: String?): IndexedFile? = uri?.let { u -> state.feed.shownFiles().firstOrNull { it.uri == u } }
+  val moveFolderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { treeUri ->
+    val targetFile = fileByUri(moveTargetUri)
+    moveTargetUri = null
+    if (treeUri == null || targetFile == null) return@rememberLauncherForActivityResult
+    scope.launch {
+      val result = withContext(Dispatchers.IO) {
+        SingleFileOps.moveFileToTree(context, targetFile, treeUri)
+      }
+      when (result) {
+        is SingleMoveResult.Moved -> {
+          searchViewModel.onFileMoved(targetFile.id, result.newRelativePath, result.newUri, result.newName)
+          showSnackState.value(context.getString(R.string.snack_file_moved, result.newRelativePath))
+        }
+        is SingleMoveResult.Failed -> {
+          showSnackState.value(fileMoveFailedMsg)
+        }
+      }
+    }
+  }
+  val trashIntentLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
+    val trashedId = pendingTrashFileId
+    pendingTrashFileId = null
+    if (res.resultCode == Activity.RESULT_OK && trashedId != null) {
+      scope.launch {
+        searchViewModel.onFileDeleted(trashedId)
+        showSnackState.value(fileTrashedMsg)
+      }
+    }
+  }
+  val onStartMove: (IndexedFile) -> Unit = { f ->
+    if (f.uri.startsWith("fake://")) {
+      reportState.value(OpenResult.SAMPLE)
+    } else {
+      moveTargetUri = f.uri
+      moveFolderPicker.launch(null)
+    }
+  }
+  val onStartTrash: (IndexedFile) -> Unit = { f ->
+    if (f.uri.startsWith("fake://")) {
+      reportState.value(OpenResult.SAMPLE)
+    } else {
+      trashConfirmUri = f.uri
+    }
+  }
+  val onStartEditText: (IndexedFile) -> Unit = { f ->
+    if (f.uri.startsWith("fake://")) {
+      reportState.value(OpenResult.SAMPLE)
+    } else {
+      editTextUri = f.uri
+    }
+  }
   val actionFile = fileByUri(actionUri)
   val selecting = state.selected.isNotEmpty()
   val leaveFiles = remember(leaveIds, state.feed) {
@@ -662,6 +742,18 @@ fun SearchScreen(
         actionUri = null
         previewUri = file.uri
       }) else null,
+      onEditText = if (!file.uri.startsWith("fake://")) ({
+        actionUri = null
+        onStartEditText(file)
+      }) else null,
+      onMove = if (!file.uri.startsWith("fake://")) ({
+        actionUri = null
+        onStartMove(file)
+      }) else null,
+      onTrash = if (!file.uri.startsWith("fake://")) ({
+        actionUri = null
+        onStartTrash(file)
+      }) else null,
       onMarkSensitive = { on ->
         actionUri = null
         searchViewModel.markSensitive(file, on)
@@ -691,8 +783,26 @@ fun SearchScreen(
       hidden = playBlur.hides(file),
       onOpenExternal = { posMs -> playUri = null; reportState.value(FileActions.open(context, file, posMs)) },
       onShare = { playUri = null; onShare(file) },
+      onCopy = { playUri = null; onCopy(file) },
+      onEditText = { playUri = null; onStartEditText(file) },
+      onMove = { playUri = null; onStartMove(file) },
+      onTrash = { playUri = null; onStartTrash(file) },
+      onOpenWith = { playUri = null; onOpenWith(file) },
       onReveal = { playBlur.reveal(file) },
       onDismiss = { playUri = null },
+    )
+  }
+
+  fileByUri(mediaPreviewUri)?.let { file ->
+    CleanFilePreviewSheet(
+      file = file,
+      onOpenExternal = { f -> mediaPreviewUri = null; reportState.value(FileActions.open(context, f, null)) },
+      onShare = { f -> mediaPreviewUri = null; onShare(f) },
+      onCopy = { f -> mediaPreviewUri = null; onCopy(f) },
+      onEditText = { f -> mediaPreviewUri = null; onStartEditText(f) },
+      onMove = { f -> mediaPreviewUri = null; onStartMove(f) },
+      onTrash = { f -> mediaPreviewUri = null; onStartTrash(f) },
+      onDismiss = { mediaPreviewUri = null },
     )
   }
 
@@ -710,6 +820,70 @@ fun SearchScreen(
       onOpenContainingFolder = { previewUri = null; onShowFolder(file) },
       onCopyFilePath = { onCopyFilePath(file) },
       onOpenWith = { previewUri = null; onOpenWith(file) },
+      onEditText = { previewUri = null; onStartEditText(file) },
+      onMove = { previewUri = null; onStartMove(file) },
+      onTrash = { previewUri = null; onStartTrash(file) },
+    )
+  }
+
+  fileByUri(editTextUri)?.let { file ->
+    EditRecognizedTextDialog(
+      file = file,
+      loadText = { searchViewModel.readRecognizedText(file) },
+      onSave = { updated ->
+        editTextUri = null
+        scope.launch {
+          val ok = searchViewModel.saveRecognizedText(file, updated)
+          if (ok) showSnackState.value(textSavedMsg)
+        }
+      },
+      onDismiss = { editTextUri = null },
+    )
+  }
+
+  fileByUri(trashConfirmUri)?.let { file ->
+    val t = LocalSunlight.current
+    AlertDialog(
+      onDismissRequest = { trashConfirmUri = null },
+      containerColor = t.paper,
+      title = { Text(stringResource(R.string.confirm_trash_title), style = SunType.BodyLarge, color = t.ink) },
+      text = { Text(stringResource(R.string.confirm_trash_body, file.name), style = SunType.Body, color = t.ink2) },
+      dismissButton = {
+        TextButton(onClick = { trashConfirmUri = null }) {
+          Text(stringResource(R.string.settings_cancel), style = SunType.Label, color = t.ink2)
+        }
+      },
+      confirmButton = {
+        TextButton(
+          onClick = {
+            trashConfirmUri = null
+            val plan = SafeTrashHelper.buildTrashPlan(context, listOf(file))
+            if (plan.mediaStorePendingIntent != null) {
+              pendingTrashFileId = file.id
+              runCatching {
+                trashIntentLauncher.launch(IntentSenderRequest.Builder(plan.mediaStorePendingIntent.intentSender).build())
+              }.onFailure {
+                pendingTrashFileId = null
+                showSnackState.value(fileTrashFailedMsg)
+              }
+            } else {
+              scope.launch {
+                val outcome = withContext(Dispatchers.IO) {
+                  SafeTrashHelper.deleteDirectFiles(plan.directFiles, context = context)
+                }
+                if (outcome.trashedIds.isNotEmpty()) {
+                  searchViewModel.onFileDeleted(file.id)
+                  showSnackState.value(fileTrashedMsg)
+                } else {
+                  showSnackState.value(fileTrashFailedMsg)
+                }
+              }
+            }
+          },
+        ) {
+          Text(stringResource(R.string.action_delete_trash), style = SunType.Label, color = t.ink)
+        }
+      },
     )
   }
 

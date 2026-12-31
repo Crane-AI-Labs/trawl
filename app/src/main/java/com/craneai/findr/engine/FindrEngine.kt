@@ -1484,11 +1484,38 @@ class FindrEngine internal constructor(
     changed
   }
 
+  override suspend fun readRecognizedText(fileId: Long): String = withContext(Dispatchers.IO) {
+    val st = awaitStore() ?: return@withContext ""
+    st.recognizedTextOfFile(fileId)
+  }
+
+  override suspend fun updateRecognizedText(fileId: Long, newText: String): Boolean = withContext(Dispatchers.IO) {
+    val st = awaitStore() ?: return@withContext false
+    val ok = st.updateRecognizedText(fileId, newText)
+    if (ok) clearQueryCache()
+    ok
+  }
+
+  override suspend fun updateFileLocation(
+    fileId: Long,
+    newRelativePath: String,
+    newUri: String?,
+    newName: String?,
+  ): Boolean = withContext(Dispatchers.IO) {
+    val st = awaitStore() ?: return@withContext false
+    val ok = st.updateFileLocation(fileId, newRelativePath, newUri, newName)
+    if (ok) {
+      clearQueryCache()
+      refreshStatus()
+    }
+    ok
+  }
+
   /**
    * Removes user-trashed or deleted file rows from SQLite and evicts their in-memory vectors & privacy cache
    * immediately so Clean & Search stay 100% consistent without waiting for the next MediaStore crawl.
    */
-  suspend fun pruneDeletedFiles(fileIds: Collection<Long>): Int = withContext(Dispatchers.IO) {
+  override suspend fun pruneDeletedFiles(fileIds: Collection<Long>): Int = withContext(Dispatchers.IO) {
     if (fileIds.isEmpty()) return@withContext 0
     val st = awaitStore() ?: return@withContext 0
     val deleted = st.markDeleted(fileIds, checkpoint = true)
@@ -1497,6 +1524,7 @@ class FindrEngine internal constructor(
       vectors.removeFiles(fileIds)
       quickVectors.removeFiles(fileIds)
     }
+    clearQueryCache()
     refreshStatus()
     deleted
   }

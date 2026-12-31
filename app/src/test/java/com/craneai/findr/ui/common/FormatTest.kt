@@ -48,8 +48,17 @@ class FormatTest {
   @Test fun pickerFolderFromDocumentId() {
     assertEquals("DCIM/Private", relativeFolderFromDocumentId("primary:DCIM/Private"))
     assertEquals("Download", relativeFolderFromDocumentId("primary:Download/"))
+    assertEquals("Documents", relativeFolderFromDocumentId("home:"))
+    assertEquals("Documents/Books", relativeFolderFromDocumentId("home:Books/"))
+    // Removable SD card / USB volumes (including Cyrillic / non-Latin folder names, Issue #2)
+    assertEquals("Music", relativeFolderFromDocumentId("1234-ABCD:Music"))
+    assertEquals("пробная", relativeFolderFromDocumentId("9016-4EF8:пробная"))
+    assertEquals("Документы/Книги", relativeFolderFromDocumentId("9016-4EF8:Документы/Книги/"))
+    // Volume roots, virtual non-volume prefixes, and traversal paths remain rejected
     assertNull(relativeFolderFromDocumentId("primary:"))
-    assertNull(relativeFolderFromDocumentId("1234-ABCD:Music"))
+    assertNull(relativeFolderFromDocumentId("9016-4EF8:"))
+    assertNull(relativeFolderFromDocumentId("primary:../etc"))
+    assertNull(relativeFolderFromDocumentId("document:12345"))
     assertNull(relativeFolderFromDocumentId("garbage"))
   }
 }

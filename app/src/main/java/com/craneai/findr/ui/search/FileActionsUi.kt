@@ -24,9 +24,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.DriveFileMove
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.ImageSearch
 import androidx.compose.material.icons.outlined.Link
@@ -231,6 +234,12 @@ fun FileActionSheet(
   onOpenWith: (() -> Unit)? = null,
   /** Copies the human-readable device path to clipboard; null leaves the action out. */
   onCopyFilePath: (() -> Unit)? = null,
+  /** Opens the local recognized-text editor dialog; null leaves the action out. */
+  onEditText: (() -> Unit)? = null,
+  /** Opens the folder picker to move the file; null leaves the action out. */
+  onMove: (() -> Unit)? = null,
+  /** Opens the Move-to-Trash confirmation dialog; null leaves the action out. */
+  onTrash: (() -> Unit)? = null,
 ) {
   ModalBottomSheet(
     onDismissRequest = onDismiss,
@@ -249,6 +258,9 @@ fun FileActionSheet(
       onPreview = onPreview,
       onOpenWith = onOpenWith,
       onCopyFilePath = onCopyFilePath,
+      onEditText = onEditText,
+      onMove = onMove,
+      onTrash = onTrash,
     )
   }
 }
@@ -265,6 +277,9 @@ internal fun FileActionSheetContent(
   onPreview: (() -> Unit)? = null,
   onOpenWith: (() -> Unit)? = null,
   onCopyFilePath: (() -> Unit)? = null,
+  onEditText: (() -> Unit)? = null,
+  onMove: (() -> Unit)? = null,
+  onTrash: (() -> Unit)? = null,
 ) {
   val blur = LocalPreviewBlur.current
   val stacked = androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f
@@ -323,6 +338,36 @@ internal fun FileActionSheetContent(
       )
       if (onFindSimilar != null && file.kind in SIMILAR_KINDS) {
         add(SheetActionSpec(Icons.Outlined.ImageSearch, stringResource(R.string.action_find_similar), onFindSimilar, hint = stringResource(R.string.action_find_similar_help)))
+      }
+      if (onEditText != null) {
+        add(
+          SheetActionSpec(
+            Icons.Outlined.EditNote,
+            stringResource(R.string.action_edit_text),
+            { ExternalFileActions.guardPrivacyBlur(blur, file) { onEditText() } },
+            testTag = "sheet-action-edit-text",
+          ),
+        )
+      }
+      if (onMove != null) {
+        add(
+          SheetActionSpec(
+            Icons.AutoMirrored.Outlined.DriveFileMove,
+            stringResource(R.string.action_move),
+            { ExternalFileActions.guardPrivacyBlur(blur, file) { onMove() } },
+            testTag = "sheet-action-move",
+          ),
+        )
+      }
+      if (onTrash != null) {
+        add(
+          SheetActionSpec(
+            Icons.Outlined.DeleteOutline,
+            stringResource(R.string.action_delete_trash),
+            { ExternalFileActions.guardPrivacyBlur(blur, file) { onTrash() } },
+            testTag = "sheet-action-trash",
+          ),
+        )
       }
       // User marking is one of the only two ways a file becomes sensitive (the other is a private folder). Never a guess.
       // A file that is sensitive only because of its folder is un-hidden by changing the folder, not here.
